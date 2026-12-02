@@ -141,3 +141,11 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Full offline suite: **275 passed, 0 failed, 0 skipped**; clean-extraction retest: **275 passed**; tenant-boundary tests: **8 passed**.
 - This round changes test coverage only. Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
 - Candidate-only; production remains **NO-GO**.
+
+
+## Round 38 — tenant aggregation stage safety (2 December 2026)
+
+- Tenant aggregation safety now rejects first-stage-only, collectionless, change-stream and global/server-introspection stages that cannot safely coexist with the plugin's prepended tenant filter; nested $facet cases are covered.
+- Full offline suite: **276 passed, 0 failed, 0 skipped**; clean-extraction retest: **276 passed**; focused tenant/aggregation tests: **14 passed**.
+- Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing vite/client types.
+- Candidate-only; no application source merged to canonical main; production remains **NO-GO**.
