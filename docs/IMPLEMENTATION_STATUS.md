@@ -98,3 +98,12 @@ All these areas still require the specific live tests and completion gates below
 Production approval requires, at minimum: reproducible dependency installation and lockfile; clean frontend/backend build; live disposable multi-tenant MongoDB/API tests; cross-tenant and cross-chapter negative tests; moderation evidence storage/scanner lifecycle tests; privacy erasure/backup/receipt verification; browser E2E/accessibility checks; TLS, secrets, monitoring and restore drills; and reconciled source provenance.
 
 Until every applicable gate has evidence, status remains **NO-GO**.
+
+
+## Round 33 — step-up protection for moderation evidence metadata (2 December 2026)
+
+- Added `requireStepUp` to `GET /api/admin/moderation/cases/:id/evidence`; both sensitive evidence read routes now require recent step-up authentication, the evidence-read permission and admin/master-admin role.
+- Extended the route-contract regression test to enforce the metadata-list step-up requirement.
+- Full offline suite: **271 passed, 0 failed, 0 skipped**; focused evidence access tests: **3 passed**; syntax check passed.
+- Runtime preflight remains **0/15 passed; 15 blocked**. Build remains blocked by missing `vite/client` type definitions.
+- Candidate-only; no application source merged to canonical `main`. Production remains **NO-GO**.
