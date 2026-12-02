@@ -11,7 +11,7 @@ Round26 hardened demo-batch deletion but did not provide a way to discover orpha
 ## Changes
 
 1. Added `listEvidenceFiles()` as a read-only directory inventory. It accepts only regular files with the 48-hex-character `.enc` naming convention and does not follow symlinks.
-2. Added `auditEvidenceStorage({ evidenceModel, listFiles })`, returning missing files, orphan files, invalid metadata record IDs, unexpected directory entries and inventory counts.
+2. Added `auditEvidenceStorage({ listMetadata, listFiles })`, returning missing files, orphan files, invalid metadata record IDs, unexpected directory entries and inventory counts.
 3. Kept the audit non-destructive. It never deletes files or changes database records.
 4. Documented that the helper requires a system-wide evidence metadata view because the evidence directory is shared. It is intentionally not exposed as a tenant-scoped HTTP endpoint.
 5. Added temporary-directory tests for orphan/missing detection, invalid metadata, unexpected entries, missing directory behaviour, and non-destructive audit.
@@ -19,8 +19,8 @@ Round26 hardened demo-batch deletion but did not provide a way to discover orpha
 
 ## Verification
 
-- Full offline suite: **263 passed, 0 failed, 0 skipped**.
-- New focused reconciliation tests: **2 passed, 0 failed**.
+- Full offline suite at Round27: **263 passed, 0 failed, 0 skipped**. Round28 follow-up regression suite: **264 passed, 0 failed, 0 skipped**.
+- Focused reconciliation tests at Round27: **2 passed, 0 failed**. Round28 follow-up: **3 passed, 0 failed**.
 - JavaScript syntax checks across `scripts`, `server` and `src`: exit 0.
 - The new test creates actual encrypted files in a temporary directory and verifies that an orphan file remains untouched by the audit.
 - No live MongoDB/system-wide evidence-volume run was possible; no real-world orphan/missing count is claimed.
