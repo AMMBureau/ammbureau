@@ -66,7 +66,7 @@ All these areas still require the specific live tests and completion gates below
 - Approved retention policy, erasure executor, backup propagation and deletion receipts.
 - Monitoring, incident runbooks, TLS, restore drills and production deployment.
 
-## Round 31 verification snapshot
+## Round 32 verification snapshot
 
 - Focused evidence storage and reconciliation tests: **17 passed, 0 failed**.
 - JavaScript syntax checks: passed.
@@ -82,11 +82,11 @@ All these areas still require the specific live tests and completion gates below
 - Docker, Podman, MongoDB binaries and ClamAV are unavailable in the verification environment.
 - No live database/API, cross-tenant integration, browser E2E, backup/restore or production deployment verification is claimed.
 
-## Source-control and evidence governance
+- Round32 offline suite: **270 passed, 0 failed, 0 skipped**, including after patch extraction. Focused evidence access-audit tests: **2/2 passed**; syntax checks passed.\n- Evidence-list and download access now emit audit events in the isolated candidate. Audit writes remain best-effort; durable fail-closed delivery is outstanding.\n- Runtime preflight remains **0/15 blocked**; build remains blocked by missing `vite/client` types.\n\n## Source-control and evidence governance
 
 - Canonical repository: `AMMBureau/ammbureau`.
 - `main` contains project documentation; application source remains in isolated recovery candidates.
-- The Round30 candidate archive includes hidden files and was extracted and retested. Round31 hardens evidence reads/deletes against symlinked storage roots and reconciles two stale backlog statuses. The Round31 candidate remains isolated; see its dated report and verification evidence.
+- The Round30 candidate archive includes hidden files and was extracted and retested. Round31 hardens evidence reads/deletes against symlinked storage roots and reconciles two stale backlog statuses. The Round31 and Round32 candidates remain isolated; see their dated reports and verification evidence. Round32 adds evidence-list/download access audit events but does not make audit persistence durable.
 - The archive reconciliation previously identified 143 normalized paths with divergent contents. Source packages must not be overlaid until provenance and conflicts are resolved.
 - Historical archives and evidence must remain preserved. Never replace the canonical source based on archive date or file count alone.
 - Demo data remains synthetic and MAC-controlled; hide/show/delete operations must remain tenant- and batch-scoped.
