@@ -32,6 +32,7 @@ The runtime currently fails closed when the enable/approval variables are unset,
 - Candidate inventory cross-check: **106** explicit API route declarations and **26** Mongoose model declarations, matching the existing 27 November candidate inventory.
 - All three changed/new patch files match their SHA-256 values in `ROUND23_PATCH_MANIFEST.json`.
 - Runtime preflight: **0/15 passed, 15 blocked**. Project dependencies, lockfile, Docker/Podman, MongoDB tools and ClamAV are unavailable; npm registry DNS returned `ECONNREFUSED`.
+- Offline dependency recovery was attempted: npm cache verification found **0 cached entries**, and `npm install --offline --ignore-scripts --no-audit --no-fund --package-lock=false` failed with `ENOTCACHED`; no dependencies or lockfile were produced.
 - `npm run build`: blocked with `TS2688: Cannot find type definition file for 'vite/client'`.
 
 ## Safety boundary
