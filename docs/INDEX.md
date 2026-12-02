@@ -3,6 +3,7 @@
 **Updated:** 2 December 2026
 
 ## Current recovery and audit records
+- [Round 36 Complete Tenant Backfill Model Coverage](./ROUND36_TENANT_BACKFILL_MODEL_COVERAGE_2026-12-02.md) — asserts startup legacy backfill inventory covers every tenant-owned model; 274 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 35 Null and Malformed Tenant ID Backfill Safety](./ROUND35_NULL_AND_MALFORMED_TENANT_ID_BACKFILL_2026-12-02.md) — detects null/empty tenant IDs and blocks malformed non-ObjectId values; 273 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 34 Legacy Tenant Backfill Inventory Coverage](./ROUND34_LEGACY_TENANT_BACKFILL_INVENTORY_2026-12-02.md) — adds omitted tenant-owned collections to the fail-closed legacy migration inventory; 272 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 33 Step-up Protection for Evidence Metadata Access](./ROUND33_EVIDENCE_METADATA_STEP_UP_2026-12-02.md) — requires recent step-up authentication for evidence metadata listing as well as download; 271 offline tests pass. Candidate-only; production remains NO-GO.
