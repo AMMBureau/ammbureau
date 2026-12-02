@@ -125,3 +125,11 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Full offline suite: **273 passed, 0 failed, 0 skipped**; tenant-boundary tests: **6 passed**.
 - No live database migration was run. Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
 - Candidate-only; production remains **NO-GO**.
+
+
+## Round 36 — complete tenant backfill model coverage (2 December 2026)
+
+- Expanded the tenant-boundary regression test from four selected collections to every tenant-owned Mongoose model collection, excluding the global Tenant registry.
+- Full offline suite: **274 passed, 0 failed, 0 skipped**; clean-extraction retest: **274 passed**; tenant-boundary focused tests: **7 passed**.
+- No application runtime source or database data changed. Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
+- Candidate-only; production remains **NO-GO**.
