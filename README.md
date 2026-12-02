@@ -1,34 +1,36 @@
 # Africa Muslim Marriage Bureau (AMMB)
 
-## Repository recovery notice — 2026-11-29
+## Repository recovery and verification status — 2 December 2026
 
-The project source was recovered from the ChatGPT Library archive **AMMB Iteration 16**. The recovered workspace contains the Vite/React frontend, Express/TypeScript backend, MongoDB/Mongoose models, scripts, documentation, Docker files, and CI workflow.
+The project has multiple recovered source archives. The Iteration 16 recovery archive contains 163 files (2,229,588 uncompressed bytes; SHA-256 `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`). The Round 20 archive contains 233 files (2,063,948 uncompressed bytes; SHA-256 `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`).
 
-**Important:** this repository was previously empty. This recovery bootstrap commit is not yet the complete source-code import. The full recovered archive is available in the ChatGPT conversation as **AMMBureau_iteration16_recovery_2026-11-29.zip** (SHA-256 below). The GitHub connector available during this recovery work can create/edit text files but cannot upload the complete local ZIP or bulk-push binary/source files. No claim is made that the entire project is now on GitHub.
+These archives are materially divergent: 114 shared relative paths, 66 changed shared files, 119 Round 20-only paths and 49 Iteration 16-only paths. Do not overwrite one archive with the other or assume the latest filename is canonical. See [Archive Comparison and Reproduced Tests](docs/ARCHIVE_COMPARISON_AND_REPRODUCED_TESTS.md).
 
-Archive SHA-256:
-`86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`
+**The complete application source is not yet verified in this GitHub repository.** This repository currently contains recovery documentation and audit records, not the verified full application tree. The connected GitHub file operations can edit individual text files but cannot bulk-push the recovered source archives.
 
-## Recovered baseline (dated 2026-11-29)
+## Reproduced offline test result
 
-- Iteration 16 recovery snapshot
-- 163 files in archive; 2,229,588 uncompressed bytes
-- 79 Express routes inventoried
-- Offline contract suite: 126/126 passed in that recovery verification
-- Full install/build, Vitest, MongoDB integration, E2E, deployment, and remote CI were unverified in that snapshot
+The Round 20 archive was extracted and `npm run test:offline` was independently executed using Node.js v22.16.0 and npm v10.9.2:
 
-Later Library evidence includes audit/remediation rounds through Round 20. Round 20 records 244 offline tests passing but also a blocked production build, dependency preflight 0/15, and open live runtime checks. Those later reports have not yet been reproduced against a canonical GitHub source commit. See [Documentation Audit Register](docs/DOCUMENTATION_AUDIT_REGISTER.md).
+- 244 passed
+- 0 failed
+- 0 skipped
+
+This is an offline source/contract test result only. It does not establish a successful production build, live MongoDB/API operation, browser E2E, or production readiness.
+
+## Outstanding release blockers
+
+The Round 20 build log reports missing `vite/client` type definitions. Its runtime preflight reports 0/15 passed: required packages and lockfile are missing, container/MongoDB/ClamAV tools are unavailable, and registry DNS was refused. Live integration verification remains outstanding.
+
+**Production status: NO-GO** pending canonical source reconciliation/import, reproducible dependencies, successful build, live database/API/browser tests, and security/privacy/operations release gates.
 
 ## Documentation
 
 - [Documentation Index](docs/INDEX.md)
 - [UMMB Learnings and AMMB Product Requirements](docs/UMMB_LEARNINGS_AND_AMMB_PRODUCT_REQUIREMENTS.md)
 - [Documentation Audit Register](docs/DOCUMENTATION_AUDIT_REGISTER.md)
+- [Archive Comparison and Reproduced Tests](docs/ARCHIVE_COMPARISON_AND_REPRODUCED_TESTS.md)
 - [Recovery Status](RECOVERY_STATUS.md)
-
-## Next required step
-
-Import the verified canonical source workspace at repository root, preserving its files and excluding real secrets, dependency folders, generated build outputs, and environment files. Then verify tree/file count, commit, push, CI, build, tests, and deployment connection. Do not treat this documentation bootstrap as the full source import.
 
 ## Security
 
