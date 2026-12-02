@@ -3,6 +3,7 @@
 **Updated:** 2 December 2026
 
 ## Current recovery and audit records
+- [Round 25 Demo-batch Moderation Cleanup](./ROUND25_DEMO_BATCH_MODERATION_CLEANUP_2026-12-02.md) — closes the MAC batch-cleanup gap for moderation cases, appeals and encrypted evidence lifecycle; 257 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 24 Demo Data Visibility Remediation](./ROUND24_DEMO_DATA_VISIBILITY_REMEDIATION_2026-12-02.md) — candidate-only hidden-by-default demo records, per-batch demo-account isolation, and privileged MAC show/hide controls.
 - [Round 23 Erasure Environment Defaults Remediation](./ROUND23_ERASURE_ENV_DEFAULTS_REMEDIATION_2026-12-02.md) — candidate-only fail-closed erasure environment defaults and 2 regression checks; policy approval remains false.
 - [Round 22 Documentation, Roadmap and Module Reconciliation](./ROUND22_DOCUMENTATION_ROADMAP_MODULE_RECONCILIATION_2026-12-02.md) — reconciles the 26 tracked workstreams, P0/P1/P2 counts, roadmap phases, stale documentation and release gates.
@@ -51,4 +52,5 @@ The following source documents exist in the project Library or recovered project
 - The refreshed inventory contains 85 distinct original archives (88 ZIP entries including three duplicate generated-handoff copies). The 2 December reconciliation identified 143 normalized paths with divergent contents; do not select or overlay a source package until conflicts are resolved.
 - The Round 20 recovery candidate's manifest is verified but it is not yet the canonical GitHub application source.
 - Round23 configuration changes are candidate-only and are not yet part of the canonical GitHub application source.
-- See Round21–23 audit records, Autonomous Handoff Status, Holistic Continuation Status and Documentation Audit Register for remaining work and limitations.
+- Round24 demo visibility and Round25 moderation cleanup changes remain isolated recovery-candidate patches; neither is merged into canonical GitHub application source.
+- See Round21–25 audit records, Autonomous Handoff Status, Holistic Continuation Status and Documentation Audit Register for remaining work and limitations.
