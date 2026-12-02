@@ -3,6 +3,7 @@
 **Updated:** 2 December 2026
 
 ## Current recovery and audit records
+- [GitHub Repository Verification](./GITHUB_REPOSITORY_VERIFICATION_2026-12-02.md) — current branch/source inventory, permissions, PR/CI and branch-protection state.
 - [Autonomous Handoff and Evidence-Based Status](./AUTONOMOUS_HANDOFF_STATUS_2026-12-02.md) — refreshed 85-archive handoff, source conflict inventory, implementation workstream status and production release gate.
 - [Source Archive Reconciliation](./SOURCE_ARCHIVE_RECONCILIATION_2026-12-02.md) — all 85 nested archives inspected; 10,931 file entries, 376 normalized paths, 143 conflicting paths and zero ZIP CRC failures.
 - [UMMB Learnings and AMMB Product Requirements](./UMMB_LEARNINGS_AND_AMMB_PRODUCT_REQUIREMENTS.md) — source-derived lessons mapped to AMMB requirements.
