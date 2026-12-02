@@ -3,7 +3,7 @@
 **Updated:** 2 December 2026
 
 ## Current recovery and audit records
-- [Autonomous Handoff and Evidence-Based Status](./AUTONOMOUS_HANDOFF_STATUS_2026-12-02.md) — handoff package location, 78 packaged archive integrity status, implementation workstream status, release gate and next execution order.
+- [Autonomous Handoff and Evidence-Based Status](./AUTONOMOUS_HANDOFF_STATUS_2026-12-02.md) — corrected handoff package location, 85 distinct original archive integrity status, implementation workstream status, release gate and next execution order.
 - [UMMB Learnings and AMMB Product Requirements](./UMMB_LEARNINGS_AND_AMMB_PRODUCT_REQUIREMENTS.md) — source-derived lessons mapped to AMMB requirements.
 - [Documentation Audit Register](./DOCUMENTATION_AUDIT_REGISTER.md) — document inventory, evidence hierarchy, contradictions and continuation passes.
 - [Archive Comparison and Reproduced Tests](./ARCHIVE_COMPARISON_AND_REPRODUCED_TESTS.md) — five extracted ZIP integrity checks, pairwise source-tree comparisons, fresh 244-test offline run and outstanding release blockers.
@@ -39,5 +39,5 @@ The following source documents exist in the project Library or recovered project
 ## Governance
 - GitHub source plus fresh evidence from its exact commit govern implementation status.
 - Historical documents and archives remain evidence; do not silently overwrite them.
-- Archive lineage is currently divergent. See the Archive Comparison report; do not select or overlay a source package until the changed shared files are reconciled.
-- See the Documentation Audit Register for remaining audit passes and limitations.
+- The refreshed inventory contains 85 distinct original archives (88 ZIP entries including three duplicate generated-handoff copies). Archive lineage is divergent; do not select or overlay a source package until changed shared files are reconciled.
+- See the Autonomous Handoff Status and Documentation Audit Register for remaining audit passes and limitations.
