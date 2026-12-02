@@ -3,6 +3,7 @@
 **Updated:** 2 December 2026
 
 ## Current recovery and audit records
+- [Round 27 Read-only Evidence Storage Reconciliation](./ROUND27_EVIDENCE_STORAGE_RECONCILIATION_2026-12-02.md) — adds non-destructive inventory and metadata/file reconciliation for encrypted moderation evidence; 263 offline tests pass. Live system-wide database/volume verification remains outstanding.
 - [Round 26 Legacy Demo Evidence Cleanup](./ROUND26_LEGACY_DEMO_EVIDENCE_CLEANUP_2026-12-02.md) — finds older evidence through demo-case IDs, validates storage keys before deletion, removes encrypted files before metadata, and preserves metadata on storage failure; 261 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 25 Demo-batch Moderation Cleanup](./ROUND25_DEMO_BATCH_MODERATION_CLEANUP_2026-12-02.md) — closes the MAC batch-cleanup gap for moderation cases, appeals and encrypted evidence lifecycle; 257 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 24 Demo Data Visibility Remediation](./ROUND24_DEMO_DATA_VISIBILITY_REMEDIATION_2026-12-02.md) — candidate-only hidden-by-default demo records, per-batch demo-account isolation, and privileged MAC show/hide controls.
