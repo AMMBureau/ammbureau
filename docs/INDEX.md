@@ -6,6 +6,7 @@
 - [UMMB Learnings and AMMB Product Requirements](./UMMB_LEARNINGS_AND_AMMB_PRODUCT_REQUIREMENTS.md) — source-derived lessons mapped to AMMB requirements.
 - [Documentation Audit Register](./DOCUMENTATION_AUDIT_REGISTER.md) — document inventory, evidence hierarchy, contradictions and continuation passes.
 - [Archive Comparison and Reproduced Tests](./ARCHIVE_COMPARISON_AND_REPRODUCED_TESTS.md) — five extracted ZIP integrity checks, pairwise source-tree comparisons, fresh 244-test offline run and outstanding release blockers.
+- [Platform, Notifications, Entitlements and Privacy Archive Review](./PLATFORM_NOTIFICATIONS_ENTITLEMENTS_ARCHIVE_REVIEW.md) — five focused ZIP integrity checks and a reproduced 68-test platform lifecycle/authorization suite.
 - [Privacy, Moderation and Runtime Archive Review](./PRIVACY_MODERATION_RUNTIME_ARCHIVE_REVIEW.md) — five archive integrity checks, erasure and moderation status, live verification blockers, and a reproduced test-package omission.
 - [Focused Security Archive Review](./FOCUSED_SECURITY_ARCHIVE_REVIEW.md) — five authorization, RBAC, MFA/step-up and live HTTP harness packages; ZIP hashes and integration cautions.
 - [Full-Project Audit Rounds 8–12](./ARCHIVE_ROUNDS_8_TO_12.md) — five archive integrity checks, normalized sequential hash comparisons and a reproduced 189-test offline run.
