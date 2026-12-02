@@ -55,7 +55,8 @@ The following source documents exist in the project Library or recovered project
 - The Round 20 recovery candidate's manifest is verified but it is not yet the canonical GitHub application source.
 - Round23 configuration changes are candidate-only and are not yet part of the canonical GitHub application source.
 - Round24 demo visibility and Round25 moderation cleanup changes remain isolated recovery-candidate patches; neither is merged into canonical GitHub application source.
-- See Round21–25 audit records, Autonomous Handoff Status, Holistic Continuation Status and Documentation Audit Register for remaining work and limitations.
+- See Round21–29 audit records, Autonomous Handoff Status, Holistic Continuation Status and Documentation Audit Register for remaining work and limitations.
 
 ## Round 28
 - [Tenant-Safe Evidence Audit Contract](./ROUND28_TENANT_SAFE_EVIDENCE_AUDIT_2026-12-02.md) — corrects the evidence reconciliation contract so tenant-scoped model queries cannot be mistaken for a global inventory; 264 offline tests pass. Live all-tenant database and shared-volume verification remain outstanding.
+- [Round 29 Infected Evidence Reconciliation Semantics](./ROUND29_INFECTED_EVIDENCE_RECONCILIATION_2026-12-02.md) — excludes intentionally deleted infected file blobs from missing-file findings while retaining their audit metadata; 265 offline tests pass. Live volume verification remains outstanding.
