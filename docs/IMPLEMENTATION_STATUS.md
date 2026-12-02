@@ -107,3 +107,12 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Full offline suite: **271 passed, 0 failed, 0 skipped**; focused evidence access tests: **3 passed**; syntax check passed.
 - Runtime preflight remains **0/15 passed; 15 blocked**. Build remains blocked by missing `vite/client` type definitions.
 - Candidate-only; no application source merged to canonical `main`. Production remains **NO-GO**.
+
+
+## Round 34 — legacy tenant backfill inventory coverage (2 December 2026)
+
+- Added the missing `authtokens`, `erasureplans`, `erasurereceipts`, and `erasurelegalholds` collections to the startup legacy-tenant backfill inventory.
+- This ensures the fail-closed startup migration guard detects unassigned records in these tenant-owned collections before tenant-scoped access. No database migration was run.
+- Full offline suite: **272 passed, 0 failed, 0 skipped**; tenant-boundary contract tests: **5 passed**.
+- Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
+- Candidate-only; production remains **NO-GO**.
