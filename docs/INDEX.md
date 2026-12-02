@@ -3,6 +3,7 @@
 **Updated:** 2 December 2026
 
 ## Current recovery and audit records
+- [Round 31 Evidence Storage Root Access Hardening and Backlog Reconciliation](./ROUND31_EVIDENCE_STORAGE_ROOT_ACCESS_AND_BACKLOG_RECONCILIATION_2026-12-02.md) — protects evidence reads/deletes from symlinked storage roots, corrects two stale backlog statuses, and records 268/268 offline tests; candidate-only and production remains NO-GO.
 - [Round 27 Read-only Evidence Storage Reconciliation](./ROUND27_EVIDENCE_STORAGE_RECONCILIATION_2026-12-02.md) — adds non-destructive inventory and metadata/file reconciliation for encrypted moderation evidence; 263 offline tests pass. Live system-wide database/volume verification remains outstanding.
 - [Round 26 Legacy Demo Evidence Cleanup](./ROUND26_LEGACY_DEMO_EVIDENCE_CLEANUP_2026-12-02.md) — finds older evidence through demo-case IDs, validates storage keys before deletion, removes encrypted files before metadata, and preserves metadata on storage failure; 261 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 25 Demo-batch Moderation Cleanup](./ROUND25_DEMO_BATCH_MODERATION_CLEANUP_2026-12-02.md) — closes the MAC batch-cleanup gap for moderation cases, appeals and encrypted evidence lifecycle; 257 offline tests pass. Candidate-only; production remains NO-GO.
@@ -55,7 +56,7 @@ The following source documents exist in the project Library or recovered project
 - The Round 20 recovery candidate's manifest is verified but it is not yet the canonical GitHub application source.
 - Round23 configuration changes are candidate-only and are not yet part of the canonical GitHub application source.
 - Round24 demo visibility and Round25 moderation cleanup changes remain isolated recovery-candidate patches; neither is merged into canonical GitHub application source.
-- See Round21–29 audit records, Autonomous Handoff Status, Holistic Continuation Status and Documentation Audit Register for remaining work and limitations.
+- See Round21–31 audit records, Autonomous Handoff Status, Holistic Continuation Status and Documentation Audit Register for remaining work and limitations.
 
 ## Round 28
 - [Tenant-Safe Evidence Audit Contract](./ROUND28_TENANT_SAFE_EVIDENCE_AUDIT_2026-12-02.md) — corrects the evidence reconciliation contract so tenant-scoped model queries cannot be mistaken for a global inventory; 264 offline tests pass. Live all-tenant database and shared-volume verification remain outstanding.
