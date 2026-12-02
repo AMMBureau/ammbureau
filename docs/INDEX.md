@@ -6,6 +6,7 @@
 - [UMMB Learnings and AMMB Product Requirements](./UMMB_LEARNINGS_AND_AMMB_PRODUCT_REQUIREMENTS.md) — source-derived lessons mapped to AMMB requirements.
 - [Documentation Audit Register](./DOCUMENTATION_AUDIT_REGISTER.md) — document inventory, evidence hierarchy, contradictions and continuation passes.
 - [Archive Comparison and Reproduced Tests](./ARCHIVE_COMPARISON_AND_REPRODUCED_TESTS.md) — five extracted ZIP integrity checks, pairwise source-tree comparisons, fresh 244-test offline run and outstanding release blockers.
+- [Iteration Archive Lineage 10–15](./ITERATION_ARCHIVE_LINEAGE_10_TO_15.md) — six consecutive archive manifests, hash comparisons, a folder-name anomaly and an independently reproduced 126-test run.
 
 ## Canonical documentation still to be imported/reconciled
 The following source documents exist in the project Library or recovered project snapshots and must be reconciled against the canonical source before being labelled current:
