@@ -3,6 +3,7 @@
 **Updated:** 2 December 2026
 
 ## Current recovery and audit records
+- [Round 38 Tenant Aggregation Stage Safety](./ROUND38_TENANT_AGGREGATION_STAGE_SAFETY_2026-12-02.md) — rejects aggregation stages incompatible with automatic tenant scoping; 276 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 37 Raw MongoDB Collection Access Boundary Audit](./ROUND37_RAW_COLLECTION_ACCESS_BOUNDARY_AUDIT_2026-12-02.md) — confines direct collection access to the explicit legacy migration; 275 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 36 Complete Tenant Backfill Model Coverage](./ROUND36_TENANT_BACKFILL_MODEL_COVERAGE_2026-12-02.md) — asserts startup legacy backfill inventory covers every tenant-owned model; 274 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 35 Null and Malformed Tenant ID Backfill Safety](./ROUND35_NULL_AND_MALFORMED_TENANT_ID_BACKFILL_2026-12-02.md) — detects null/empty tenant IDs and blocks malformed non-ObjectId values; 273 offline tests pass. Candidate-only; production remains NO-GO.
