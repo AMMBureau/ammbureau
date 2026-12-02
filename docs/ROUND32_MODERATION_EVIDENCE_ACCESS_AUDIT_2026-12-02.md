@@ -9,21 +9,21 @@ The moderation evidence download endpoint verified tenant-scoped metadata, malwa
 
 ## Remediation
 
-- Added `moderation.evidence_download` audit event after integrity verification and before response transmission. The event records case ID, evidence ID, byte count and MIME type; it does not record file contents, storage keys or hashes.
-- Added `moderation.evidence_list` audit event for successful restricted metadata-list access, recording case ID and result count. Response projection continues excluding `storageKey` and `sha256`.
+- Added a fail-closed `moderation.evidence_download` audit event after integrity verification and before response transmission. The event records case ID, evidence ID, byte count and MIME type; it does not record file contents, storage keys or hashes.
+- Added a fail-closed `moderation.evidence_list` audit event for successful restricted metadata-list access, recording case ID and result count. Response projection continues excluding `storageKey` and `sha256`.
 - Added two route-contract regression tests and wired them into `npm run test:offline`.
 - Documented the endpoints and event names in the candidate API reference.
 
 ## Verification
 
-- Full offline suite: **270 passed, 0 failed, 0 skipped**, both in the working tree and after applying the patch to a clean Round31 candidate extraction.
-- Focused access-audit tests: **2 passed, 0 failed**.
+- Full offline suite: **271 passed, 0 failed, 0 skipped**, both in the working tree and after applying the patch to a clean Round31 candidate extraction.
+- Focused access-audit tests: **3 passed, 0 failed**.
 - JavaScript syntax checks: passed.
 - Runtime preflight: **0/15 passed; 15 blocked** (project dependencies/lockfile unavailable, registry DNS ECONNREFUSED, Docker/Podman/MongoDB/ClamAV unavailable).
 - Build: blocked by `TS2688: Cannot find type definition file for 'vite/client'`.
 
 ## Limitations and release decision
 
-The shared audit helper catches audit-write errors and logs a warning; therefore these access events are currently best-effort, not durable fail-closed proof. A transactional audit outbox or equivalent durable mechanism, live cross-tenant authorization tests, operational alerting and retention policy are still required.
+Evidence-list and download access events use a separate fail-closed database write before sensitive data is returned. If persistence fails, the route errors and withholds the file/metadata. This does not provide a transactional outbox for every audit workflow; operational alerting, retention policy and live authorization tests remain required.
 
 **Production decision: NO-GO.** Source remains candidate-only and is not merged to canonical `main`.
