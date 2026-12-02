@@ -1,0 +1,92 @@
+# AMMB Implementation Status — 2 December 2026
+
+> **Release decision: NO-GO.** The canonical GitHub `main` branch is still documentation-only. The application source described below exists in isolated recovery-candidate archives and has not been merged into `main`. “Source implemented” means code is present in that candidate, not that the feature is runtime-verified, secure in production, or approved for release.
+
+## Scope and module counts
+
+The recovered implementation backlog contains **97 requirement/module rows**. These are backlog requirements, not 97 independently deployable applications or UI screens.
+
+| Status | Count | Meaning |
+|---|---:|---|
+| Source implemented, runtime unverified | 15 | Candidate source exists; acceptance and production verification are incomplete |
+| Foundation | 12 | Shared infrastructure or partial capability exists |
+| Partial | 22 | Some workflows exist; required scope or controls remain |
+| Planned | 43 | Not implemented in the candidate |
+| Release gate | 2 | Security/migration controls block release |
+| Prototype / concept / metadata only | 3 | UI concept or metadata exists without full workflow |
+| **Total** | **97** | Full backlog inventory |
+
+**Built in source:** 15/97 (15.5%) have an implemented-source classification.  
+**Not yet complete to acceptance:** 82/97 (84.5%) are foundation, partial, planned, release-gate, or prototype/metadata work.  
+**Production-certified modules:** 0/97. No module has completed the required live runtime, tenant-boundary, privacy, security, operational and release checks.
+
+These counts use the recovered backlog's 97 requirement rows, not a count of files, routes, React components or database models. A source-implemented label is not a production-completion claim.
+
+## Implemented source areas (candidate only)
+
+- Registration, login/logout, email verification, password reset/change and session-version revocation.
+- Profile CRUD, field-visibility controls, member discovery, introductions, Wali invitation/review foundations and saved discovery filters.
+- Reports and structured moderation case/appeal/enforcement workflows.
+- Tenant registry/context and Mongoose tenant-scoping foundations.
+- Chapters, events/registration, Nikah checklist, Mahr drafts and counseling/appointment foundations.
+- Consent ledger, personal-data export and deletion-request/review workflow.
+- Notification preferences, inbox/outbox and selected workflow notifications.
+- Tenant settings, plan catalog and main feature-route entitlement gates.
+- MAC demo-data visibility controls and batch cleanup.
+- Encrypted moderation evidence storage, malware-scan quarantine rules and offline reconciliation safeguards.
+
+All these areas still require the specific live tests and completion gates below. Some are only partial implementations of the broader product requirement.
+
+## Critical outstanding areas
+
+### Platform, tenant and security
+- Deterministic dependency lockfile, clean install and complete frontend/backend build.
+- Live tenant-scoped MongoDB/API tests, cross-tenant and cross-chapter negative tests.
+- Complete route-by-route authorization and entitlement review.
+- Passkeys, full MFA user experience, broader step-up coverage and distributed rate limiting.
+- CSP/CSRF/XSS controls, secrets lifecycle, staff separation of duties and operational monitoring.
+- Tenant offboarding, export/delete, dedicated-region routing and tested backup/restore.
+
+### Member, family and community
+- Full onboarding, matching/compatibility, likes/interests and broader discovery filters.
+- Complete Wali identity/relationship verification, multiple guardians and family scheduling.
+- Chaperoned messaging, real-time chat, voice/video and notification provider integrations.
+- Identity-document verification, anti-scam controls, incident response and moderation operations.
+
+### Media, services and regionalization
+- Member photo/media storage, consent-based reveal/revocation and retention.
+- Secure object-storage adapter, malware scanner runtime, lifecycle and backup propagation.
+- Complete counseling/provider credential and confidential-record workflows.
+- Country/legal localization, translations, currency/timezone handling and low-bandwidth UX.
+- Event lifecycle, reminders, waitlists, attendance and partner/service catalog.
+
+### SaaS operations and privacy
+- Subscription billing, payment integrations, receipts/refunds, quotas and usage metering.
+- Full MAC/MAD administration, platform analytics, support and audit export.
+- Approved retention policy, erasure executor, backup propagation and deletion receipts.
+- Monitoring, incident runbooks, TLS, restore drills and production deployment.
+
+## Round 30 verification snapshot
+
+- Offline contract suite: **267 passed, 0 failed, 0 skipped**, including after extracting the recovery ZIP.
+- JavaScript syntax checks: passed.
+- Runtime preflight: **0/15 passed; 15 blocked**.
+- Build: blocked by `TS2688: Cannot find type definition file for 'vite/client'`.
+- npm registry DNS: `ECONNREFUSED`; no dependency lockfile could be generated.
+- Docker, Podman, MongoDB binaries and ClamAV are unavailable in the verification environment.
+- No live database/API, cross-tenant integration, browser E2E, backup/restore or production deployment verification is claimed.
+
+## Source-control and evidence governance
+
+- Canonical repository: `AMMBureau/ammbureau`.
+- `main` contains project documentation; application source remains in isolated recovery candidates.
+- The Round30 candidate archive includes hidden files and was extracted and retested. Its exact SHA-256 and verification evidence are in the Round30 deliverables.
+- The archive reconciliation previously identified 143 normalized paths with divergent contents. Source packages must not be overlaid until provenance and conflicts are resolved.
+- Historical archives and evidence must remain preserved. Never replace the canonical source based on archive date or file count alone.
+- Demo data remains synthetic and MAC-controlled; hide/show/delete operations must remain tenant- and batch-scoped.
+
+## Release acceptance
+
+Production approval requires, at minimum: reproducible dependency installation and lockfile; clean frontend/backend build; live disposable multi-tenant MongoDB/API tests; cross-tenant and cross-chapter negative tests; moderation evidence storage/scanner lifecycle tests; privacy erasure/backup/receipt verification; browser E2E/accessibility checks; TLS, secrets, monitoring and restore drills; and reconciled source provenance.
+
+Until every applicable gate has evidence, status remains **NO-GO**.
