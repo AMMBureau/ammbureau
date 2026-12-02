@@ -133,3 +133,11 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Full offline suite: **274 passed, 0 failed, 0 skipped**; clean-extraction retest: **274 passed**; tenant-boundary focused tests: **7 passed**.
 - No application runtime source or database data changed. Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
 - Candidate-only; production remains **NO-GO**.
+
+
+## Round 37 — raw MongoDB collection access boundary audit (2 December 2026)
+
+- Added a source-boundary regression test rejecting native MongoDB collection access and direct model collection access outside the explicit `migrateLegacyRecords()` function.
+- Full offline suite: **275 passed, 0 failed, 0 skipped**; clean-extraction retest: **275 passed**; tenant-boundary tests: **8 passed**.
+- This round changes test coverage only. Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
+- Candidate-only; production remains **NO-GO**.
