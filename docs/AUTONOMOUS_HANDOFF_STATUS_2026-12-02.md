@@ -4,17 +4,17 @@ Repository: https://github.com/AMMBureau/ammbureau
 
 ## Handoff package
 
-A downloadable handoff package was assembled in the ChatGPT working environment and preserved in the user's ChatGPT Library under `/AMMB Autonomous Handoff 2026-12-02/`.
+The refreshed ChatGPT Library inventory contained 88 ZIP entries: 85 distinct original AMMB project archives plus three duplicate copies of the generated handoff bundle. The corrected complete handoff now contains all **85 distinct original project archives** found in that inventory. Each archive passed ZIP CRC/integrity validation during the rebuild. The package includes a per-archive manifest and SHA-256 checksums and is preserved in the ChatGPT Library under `/AMMB Autonomous Handoff 2026-12-02/`.
 
-The ZIP contains 78 distinct recovered archive deliverables, an archive manifest, SHA-256 checksums, a README and this evidence-based implementation register. All 78 packaged ZIP files passed ZIP CRC/integrity checks at packaging time. The ZIP is a preservation bundle, not a canonical merged application source tree.
+The corrected package is named `AMMB_autonomous_finished_deliverables_2026-12-02_COMPLETE.zip`. This is a provenance-preserving archive collection, not a canonical merged application source tree. The historical snapshots have divergent shared files and must be reconciled before integration.
 
-The complete binary handoff ZIP has **not** been committed to this repository. The available GitHub file-writing connection creates UTF-8 text files; it does not upload an 80+ MB archive or recursively import a source tree. The Library copy is retained separately for future retrieval.
+The binary handoff ZIP itself has **not** been committed to this repository. GitHub documentation references the handoff; the complete application source tree is also not yet verified committed/pushed.
 
 ## Implementation status
 
 | Workstream | Status | Remaining proof |
 |---|---|---|
-| Archive handoff | Complete for 78 packaged archives | Reconcile against the complete Library inventory and older audit folders |
+| Original archive inventory and integrity | Complete for 85 distinct ZIPs in refreshed Library inventory | Recheck inventory when new files are added |
 | Canonical source integration | In progress | Compare conflicting snapshots and select an authoritative version per file |
 | GitHub application source import | Not verified | Commit and verify the complete application tree |
 | Security and CSRF | Partial; offline contract checks exist | Live API authorization, CSRF and headers |
@@ -32,17 +32,17 @@ The complete binary handoff ZIP has **not** been committed to this repository. T
 
 ## Test evidence boundaries
 
-Historical archive-specific offline test runs are recorded in the audit documents linked from [the documentation index](./INDEX.md). Results apply only to their named snapshots and commands; they must not be treated as a combined integration-suite pass or live runtime evidence.
+Historical archive-specific offline test runs are recorded in the audit documents linked from [the documentation index](./INDEX.md). Results apply only to their named snapshots and commands; they are not a combined integration-suite pass or live runtime evidence.
 
 A recent Iteration 13 broad test discovery run produced 122 passes and 3 failures in the dependency-limited environment. Two failures required the absent `dotenv` dependency; the tenant smoke test required an explicit non-production `API_URL`. A separate targeted offline command passed 121 tests. These results do not establish a successful live API/database.
 
 ## Release gate
 
-**Production status: NO-GO.** Do not approve production until the canonical source is integrated, clean dependency installation/builds pass, MongoDB/API and live security/tenant tests pass, privacy erasure and demo-data lifecycle are verified, browser E2E completes, and deployment/backup/restore operations are demonstrated.
+**Production status: NO-GO.** Do not approve production until canonical source integration, clean dependency installation/builds, MongoDB/API and live security/tenant tests, privacy erasure, demo-data lifecycle, browser E2E, deployment and backup/restore evidence all pass.
 
 ## Execution order
 
-1. Reconcile all archive names against the complete Library inventory and preserve provenance.
+1. Reconcile all 85 archives and preserve provenance.
 2. Compare normalized file manifests and content hashes; resolve security-sensitive conflicts deliberately.
 3. Create and test a canonical integration candidate; never overlay snapshots blindly.
 4. Restore reproducible dependencies and clean builds.
