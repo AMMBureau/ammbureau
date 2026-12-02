@@ -82,7 +82,9 @@ All these areas still require the specific live tests and completion gates below
 - Docker, Podman, MongoDB binaries and ClamAV are unavailable in the verification environment.
 - No live database/API, cross-tenant integration, browser E2E, backup/restore or production deployment verification is claimed.
 
-- Round32 offline suite: **270 passed, 0 failed, 0 skipped**, including after patch extraction. Focused evidence access-audit tests: **2/2 passed**; syntax checks passed.\n- Evidence-list and download access now emit fail-closed audit events in the isolated candidate: if audit persistence fails, the API withholds the sensitive response. Other audit workflows still use the best-effort helper.\n- Runtime preflight remains **0/15 blocked**; build remains blocked by missing `vite/client` types.\n\n## Source-control and evidence governance
+- Round32 offline suite: **271 passed, 0 failed, 0 skipped**, including after patch extraction. Focused evidence access-audit tests: **3 passed, 0 failed**; syntax checks passed.
+- Evidence-list and download access now emit fail-closed audit events in the isolated candidate: if audit persistence fails, the API withholds the sensitive response. Other audit workflows still use the best-effort helper.
+- Runtime preflight remains **0/15 blocked**; build remains blocked by missing `vite/client` types.\n\n## Source-control and evidence governance
 
 - Canonical repository: `AMMBureau/ammbureau`.
 - `main` contains project documentation; application source remains in isolated recovery candidates.
