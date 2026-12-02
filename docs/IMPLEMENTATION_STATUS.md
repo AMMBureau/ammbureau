@@ -10,8 +10,8 @@ The recovered implementation backlog contains **97 requirement/module rows**. Th
 |---|---:|---|
 | Source implemented, runtime unverified | 15 | Candidate source exists; acceptance and production verification are incomplete |
 | Foundation | 12 | Shared infrastructure or partial capability exists |
-| Partial | 22 | Some workflows exist; required scope or controls remain |
-| Planned | 43 | Not implemented in the candidate |
+| Partial | 24 | Some workflows exist; required scope or controls remain |
+| Planned | 41 | Not implemented in the candidate |
 | Release gate | 2 | Security/migration controls block release |
 | Prototype / concept / metadata only | 3 | UI concept or metadata exists without full workflow |
 | **Total** | **97** | Full backlog inventory |
@@ -66,9 +66,15 @@ All these areas still require the specific live tests and completion gates below
 - Approved retention policy, erasure executor, backup propagation and deletion receipts.
 - Monitoring, incident runbooks, TLS, restore drills and production deployment.
 
-## Round 30 verification snapshot
+## Round 31 verification snapshot
 
-- Offline contract suite: **267 passed, 0 failed, 0 skipped**, including after extracting the recovery ZIP.
+- Focused evidence storage and reconciliation tests: **17 passed, 0 failed**.
+- JavaScript syntax checks: passed.
+- Runtime preflight: **0/15 passed; 15 blocked**.
+- Build: blocked by `TS2688: Cannot find type definition file for 'vite/client'`.
+- npm registry DNS: `ECONNREFUSED`; no dependency lockfile could be generated.
+
+- Round30 offline contract suite: **267 passed**. Round31 offline contract suite: **268 passed, 0 failed, 0 skipped**.
 - JavaScript syntax checks: passed.
 - Runtime preflight: **0/15 passed; 15 blocked**.
 - Build: blocked by `TS2688: Cannot find type definition file for 'vite/client'`.
@@ -80,7 +86,7 @@ All these areas still require the specific live tests and completion gates below
 
 - Canonical repository: `AMMBureau/ammbureau`.
 - `main` contains project documentation; application source remains in isolated recovery candidates.
-- The Round30 candidate archive includes hidden files and was extracted and retested. Its exact SHA-256 and verification evidence are in the Round30 deliverables.
+- The Round30 candidate archive includes hidden files and was extracted and retested. Round31 hardens evidence reads/deletes against symlinked storage roots and reconciles two stale backlog statuses. The Round31 candidate remains isolated; see its dated report and verification evidence.
 - The archive reconciliation previously identified 143 normalized paths with divergent contents. Source packages must not be overlaid until provenance and conflicts are resolved.
 - Historical archives and evidence must remain preserved. Never replace the canonical source based on archive date or file count alone.
 - Demo data remains synthetic and MAC-controlled; hide/show/delete operations must remain tenant- and batch-scoped.
