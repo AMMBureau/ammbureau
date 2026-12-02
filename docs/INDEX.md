@@ -3,6 +3,7 @@
 **Updated:** 2 December 2026
 
 ## Current recovery and audit records
+- [Autonomous Handoff and Evidence-Based Status](./AUTONOMOUS_HANDOFF_STATUS_2026-12-02.md) — handoff package location, 78 packaged archive integrity status, implementation workstream status, release gate and next execution order.
 - [UMMB Learnings and AMMB Product Requirements](./UMMB_LEARNINGS_AND_AMMB_PRODUCT_REQUIREMENTS.md) — source-derived lessons mapped to AMMB requirements.
 - [Documentation Audit Register](./DOCUMENTATION_AUDIT_REGISTER.md) — document inventory, evidence hierarchy, contradictions and continuation passes.
 - [Archive Comparison and Reproduced Tests](./ARCHIVE_COMPARISON_AND_REPRODUCED_TESTS.md) — five extracted ZIP integrity checks, pairwise source-tree comparisons, fresh 244-test offline run and outstanding release blockers.
