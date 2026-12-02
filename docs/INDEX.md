@@ -3,6 +3,7 @@
 **Updated:** 2 December 2026
 
 ## Current recovery and audit records
+- [Round 22 Documentation, Roadmap and Module Reconciliation](./ROUND22_DOCUMENTATION_ROADMAP_MODULE_RECONCILIATION_2026-12-02.md) — reconciles the 26 tracked workstreams, P0/P1/P2 counts, roadmap phases, stale documentation and release gates.
 - [Round 21 Static Source Audit](./ROUND21_STATIC_SOURCE_AUDIT_2026-12-02.md) — 234/234 source-manifest entries verified, JavaScript syntax checks passed, fresh runtime preflight 0/15 due unavailable dependencies and infrastructure, plus documentation/backlog inventory.
 - [Holistic continuation status](./AMMB_CONTINUATION_STATUS_2026-12-02.md) — recovered Round 20 candidate, fresh 244-test verification, dependency/build blockers, workstream implementation status and production acceptance gates.
 - [Round 20 Source Candidate Reproduced Verification](./ROUND20_SOURCE_CANDIDATE_REPRODUCED_VERIFICATION_2026-12-02.md) — isolated 233-file source extraction, 244/244 offline tests passed, build blocked by missing vite/client dependency types and no lockfile.
@@ -47,4 +48,4 @@ The following source documents exist in the project Library or recovered project
 - Historical documents and archives remain evidence; do not silently overwrite them.
 - The refreshed inventory contains 85 distinct original archives (88 ZIP entries including three duplicate generated-handoff copies). The 2 December reconciliation identified 143 normalized paths with divergent contents; do not select or overlay a source package until conflicts are resolved.
 - The Round 20 recovery candidate's manifest is verified but it is not yet the canonical GitHub application source.
-- See the Round 21 Static Source Audit, Autonomous Handoff Status, Holistic Continuation Status and Documentation Audit Register for remaining audit passes and limitations.
+- See the Round 21 Static Source Audit, Round 22 reconciliation, Autonomous Handoff Status, Holistic Continuation Status and Documentation Audit Register for remaining audit passes and limitations.
