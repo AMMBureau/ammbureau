@@ -3,6 +3,7 @@
 **Updated:** 2 December 2026
 
 ## Current recovery and audit records
+- [Round 20 Source Candidate Reproduced Verification](./ROUND20_SOURCE_CANDIDATE_REPRODUCED_VERIFICATION_2026-12-02.md) — isolated 233-file source extraction, 244/244 offline tests passed, build blocked by missing vite/client dependency types and no lockfile.
 - [Deliverables Package Verification](./DELIVERABLES_PACKAGE_VERIFICATION_2026-12-02.md) — exact package composition, SHA-256, integrity result and important distinction between preserved archives and an integrated application release.
 - [GitHub Repository Verification](./GITHUB_REPOSITORY_VERIFICATION_2026-12-02.md) — current branch/source inventory, permissions, PR/CI and branch-protection state.
 - [Autonomous Handoff and Evidence-Based Status](./AUTONOMOUS_HANDOFF_STATUS_2026-12-02.md) — refreshed 85-archive handoff, source conflict inventory, implementation workstream status and production release gate.
