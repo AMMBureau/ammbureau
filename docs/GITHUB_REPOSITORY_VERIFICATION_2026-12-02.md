@@ -2,7 +2,7 @@
 
 **Repository:** https://github.com/AMMBureau/ammbureau  
 **Branch:** `main`  
-**Verified branch HEAD:** `0557a59416930c40b47bb220873cf9357c900432`
+**Source tree inspected at commit:** `0557a59416930c40b47bb220873cf9357c900432` (the verification note and index were committed immediately afterward).
 
 ## Repository access and structure
 
