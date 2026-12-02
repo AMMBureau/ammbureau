@@ -1,53 +1,55 @@
-# AMMB Recovery Status — 2026-11-29
+# AMMB Recovery Status — 2 December 2026
 
 ## Summary
 
-The original source repository was confirmed empty. A recoverable Iteration 16 workspace was found in the ChatGPT Library and packaged as a ZIP. This repository now contains an initial README recovery notice only; the full source import remains outstanding.
+The repository was initially recovered with a README notice while application source remained in multiple ZIP snapshots. The refreshed handoff now preserves 85 distinct original project archives and includes a provenance inventory and source-conflict report. The full application source tree is still **not verified as committed to this repository**.
 
-## Verified recovered archive
+## Verified archive evidence
 
-- Archive: AMMBureau_iteration16_recovery_2026-11-29.zip
-- SHA-256: 86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4
-- Archive files: 163
-- Uncompressed archive content: 2,229,588 bytes
-- Route inventory: 79 Express routes
-- Offline contract test results in recovered verification: 126 passed, 0 failed
+- Distinct original archives: 85
+- ZIP CRC/integrity failures: 0
+- File entries across archives (including repeated paths): 10,931
+- Distinct normalized paths: 376
+- Paths with divergent SHA-256 versions: 143
+- Paths appearing in only one archive: 55
 
-## What is NOT verified
+These archives are historical source snapshots, not one ready-to-import application tree. Do not overlay them by filename or date. See [Source Archive Reconciliation](docs/SOURCE_ARCHIVE_RECONCILIATION_2026-12-02.md) and [Archive Comparison and Reproduced Tests](docs/ARCHIVE_COMPARISON_AND_REPRODUCED_TESTS.md).
 
-- npm dependency install in a clean environment
-- full frontend/backend build and type checking
-- Vitest suite
-- MongoDB integration and real database index migrations
-- tenant isolation against a real database
-- browser end-to-end testing
-- Docker runtime
-- deployment identity, branch, commit and environment
-- production readiness or security certification
+## Test evidence
 
-## Repository status
+The separately extracted Round 20 archive passed its offline Node test command: 244 passed, 0 failed, 0 skipped, using Node.js v22.16.0 and npm v10.9.2. This is archive-specific offline contract evidence only. It is not a full integration test, production build, or live service verification.
 
-- Bootstrap README committed
-- Full source import: NOT DONE
-- CI: NOT run (source import incomplete)
-- Deployment link: NOT verified
+## What remains unverified or blocked
 
-## Blocker
+- Canonical source selection and provenance-tracked reconciliation of divergent files.
+- Full application source import to GitHub.
+- Reproducible dependency installation, lockfile and frontend/backend builds.
+- MongoDB runtime, migrations, API startup and live health checks.
+- Live tenant isolation, authorization, CSRF, MFA/step-up and moderation/evidence tests.
+- Privacy erasure, retention and backup/processor propagation.
+- MAC-controlled synthetic demo-data enable/disable/hide/delete lifecycle.
+- Notification delivery/retry, billing/entitlement runtime, browser E2E, accessibility, deployment, monitoring and backup/restore.
 
-The GitHub connector exposed in this ChatGPT session supports text-file edits and Git objects, but no supported action for bulk upload of the recovered ZIP or filesystem push. A full source transfer must be completed using a Git-capable environment or upload workflow that can access the archive.
+## GitHub repository status
 
-## Import checklist
+- Recovery, audit and reconciliation documentation is committed.
+- The repository default branch is `main`.
+- No open pull requests were returned by the latest check.
+- Full application source import: **NOT DONE / NOT VERIFIED**.
+- Production readiness: **NO-GO**.
 
-- [ ] Extract the archive and import the workspace at repository root
-- [ ] Exclude actual secrets, real environment files, node_modules, generated output, and local user data
-- [ ] Preserve all source, docs, test scripts, CI, Docker and config files
-- [ ] Confirm imported file count and source audit inventory
-- [ ] Run npm install / npm ci using a generated lockfile as appropriate
-- [ ] Run full build and tests, recording failures honestly
-- [ ] Validate database integration and migration/index preflights
-- [ ] Validate tenant isolation and security controls
-- [ ] Confirm deployment project/repository/branch/commit mapping
-- [ ] Verify remote commit and CI run
-- [ ] Update roadmap and release status to match evidence
+## Import and release checklist
 
-Do not mark the project production-ready until these gates have passed.
+- [ ] Select an authoritative source baseline and preserve file-level provenance.
+- [ ] Resolve all divergent security, tenancy, privacy, moderation, demo-data and dependency files.
+- [ ] Build a separate candidate tree; do not overwrite source archives.
+- [ ] Reconcile package manifests and lockfiles as a compatible set.
+- [ ] Run offline tests against the exact candidate.
+- [ ] Run clean dependency install, frontend/backend build and typecheck.
+- [ ] Verify disposable MongoDB, API, migrations and live security/tenant boundaries.
+- [ ] Verify privacy erasure, evidence quarantine, notification delivery and MAC demo-data lifecycle.
+- [ ] Complete browser E2E, accessibility, deployment, monitoring and restore drills.
+- [ ] Commit and verify the complete application source tree.
+- [ ] Update roadmap/module counts only from the canonical tree and exact tested commit.
+
+Never mark AMMB production-ready until all required gates have passed.
