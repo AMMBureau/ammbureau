@@ -1,0 +1,142 @@
+# AMMBureau Documentation Audit Register
+
+**Audit snapshot:** 2 December 2026  
+**Repository:** https://github.com/AMMBureau/ammbureau  
+**Branch checked:** `main`  
+**Purpose:** Track source-document coverage, evidence hierarchy, contradictions, and follow-up needed to maintain a single truthful project record.
+
+## 1. Audit scope and coverage statement
+
+The project Library contains original UMMB source documents, AMMB master requirements, architecture/research, implementation and security specifications, status/backlog documents, test logs, audit reports and many ZIP snapshots.
+
+The inventory includes (not an exhaustive claim about the contents of every archive):
+- Original UMMB: About document, FAQ PDF, Terms and Conditions, Wise Sayings.
+- Product: AMMB master documentation in DOCX/Markdown.
+- Research/architecture: global ecosystem research, reusable ecosystem catalog, multi-tenancy architecture.
+- Engineering: implementation backlog/status, authentication/security, authorization permissions, platform lifecycle, tenant configuration/entitlements.
+- Privacy/operations: consent ledger, notification preferences/dispatcher, demo data/autonomous testing, deployment/API/security documentation.
+- Evidence: offline verification reports, per-round build/preflight/test/focused/syntax/route-audit/zip-check logs, Round 17 and Round 20 audit reports.
+- Snapshots: initial scaffold, research packages, implementation/remediation rounds, Iteration 16 recovery, and additional no-omission/release-gate archives.
+
+The Library listing shows multiple overlapping snapshots and duplicate document formats. Full pairwise archive manifests and content diffs have **not** been completed. Therefore this register does not claim that every page of every file and every member of every archive has been individually inspected. Continue by inventorying archive members, hashes, duplicate content and supersession relationships.
+
+## 2. Evidence hierarchy
+
+Use this order when resolving conflicting statements:
+
+1. Current canonical GitHub source and its verified commit.
+2. Fresh reproducible CI/runtime evidence produced from that exact commit.
+3. Latest dated audit report/log tied to a known source snapshot.
+4. Current canonical master requirements, backlog and implementation status.
+5. Earlier implementation handoffs and dated DOCX/Markdown reports.
+6. Original UMMB source documents for historical operating practices and mission context.
+7. Older ZIP snapshots and prototype descriptions.
+
+A newer date alone does not prove that an archive contains a more complete or correct source tree. Compare manifests, checksums, commit identifiers and changes.
+
+## 3. Material contradictions and reconciliation decisions
+
+| Conflict / ambiguity | Correct handling |
+|---|---|
+| Early master doc says prototype only; later handoffs describe extensive implementation | Preserve early document as historical; derive current status from canonical source plus fresh evidence |
+| Older backlog says feature planned while later reports say source implemented | Update status only after verifying code and tests in canonical source |
+| Historical UMMB FAQ includes youth membership categories | Never interpret this as permission for minors in marriage discovery; AMMB master requires adult/18+ validation |
+| UMMB FAQ says no background checks | Do not repeat this as AMMB's safety standard; disclose exact verification scope and limitations |
+| Historical event prices/cancellation windows | Treat as historical policy examples, not AMMB defaults |
+| MAC and MAD sometimes conflated | MAC is operational controls; MAD is analytics/overview |
+| Region/dataRegion metadata could be mistaken for residency | Metadata is not geographic storage enforcement |
+| Consent preference records could be mistaken for active marketing/analytics | Only active provider/event wiring and lawful purpose enable collection/delivery |
+| Offline test pass could be mistaken for runtime/production pass | Report source-contract, unit, build, DB, API, browser and production evidence separately |
+| Multiple ZIP rounds and Iteration 16 archive | Do not merge snapshots; establish canonical package using manifests/checksums and commit linkage |
+| Original organisation's broad objectives | Do not convert unrelated objectives into AMMB product modules without an explicit product decision |
+
+## 4. Latest located technical evidence
+
+The Round 20 audit report records:
+- Offline suite: **244 passed, 0 failed, 0 skipped**.
+- Focused evidence compensation: 7 passed.
+- Focused report/case creation: 7 passed.
+- Evidence storage tests: 10 passed.
+- Build blocked by missing `vite/client` type definitions.
+- Dependency preflight: 0/15.
+- Live database/runtime tests remain open.
+- Compensation is best-effort and not transactional/crash-recoverable.
+- Durable evidence reconciliation and audit fail-closed review remain open.
+- Production remains **NO-GO**.
+
+These are dated report claims, not fresh execution on 2 December 2026. Re-run against the verified canonical GitHub commit.
+
+## 5. GitHub state observed during this audit
+
+At the time of this audit:
+- Repository `AMMBureau/ammbureau` exists and is public.
+- Default branch is `main`.
+- Connected account has repository push/admin permissions.
+- Root contains `.gitignore`, `README.md`, `RECOVERY_STATUS.md` and `docs/`.
+- The `docs/` directory was initially empty.
+- Open pull request list returned empty.
+- Repository metadata reported size 4 KB and last push on 29 November 2026.
+- The complete recovered application source has **not been verified in GitHub** by this audit.
+
+Two documentation files have now been committed directly to `main`:
+- `docs/UMMB_LEARNINGS_AND_AMMB_PRODUCT_REQUIREMENTS.md`
+- `docs/DOCUMENTATION_AUDIT_REGISTER.md`
+
+These commits do not constitute importing the application source.
+
+## 6. Document governance rules
+
+Every canonical project document should state:
+- Document owner / accountable role.
+- Last updated date.
+- Status: draft, current, superseded, or archived.
+- Source revision or commit when describing implementation.
+- Whether facts are requirements, proposals, source implementation, tests, runtime verification or production approval.
+- Links to dependent documents and acceptance evidence.
+
+Maintain one canonical copy of each of:
+- Master product requirements.
+- Architecture and security baseline.
+- Implementation backlog.
+- Implementation status and module counts.
+- Roadmap.
+- API catalogue.
+- Deployment/release runbook.
+- Privacy, retention and data-rights policy.
+- Document index.
+
+Keep historical evidence; do not silently overwrite audit history. Superseded documents should link to their successor and be labelled accordingly.
+
+## 7. Required next audit passes
+
+### Pass A — Archive completeness
+- List every ZIP member and compute SHA-256.
+- Compare manifests between all numbered rounds and remediation archives.
+- Identify additions, deletions and changed files.
+- Determine whether Round 20 is the latest source, or whether later archives exist.
+- Flag divergent snapshots and source files that cannot be reconciled.
+- Select one canonical source package and record its hash.
+
+### Pass B — Documentation reconciliation
+- Compare DOCX and Markdown variants.
+- Reconcile every backlog row with source and test evidence.
+- Create stable requirement IDs.
+- Calculate module totals only from the reconciled canonical backlog.
+- Update roadmap phase progress without implying production completion.
+- Update index and supersession links.
+
+### Pass C — Source and runtime verification
+- Import source into GitHub.
+- Establish reproducible lockfile/dependency install.
+- Run lint/typecheck/build/offline tests.
+- Run MongoDB staging and migration rehearsal.
+- Run tenant isolation and permission negative tests.
+- Run privacy export/deletion, evidence storage, moderation, event concurrency and notification delivery tests.
+- Run browser E2E, accessibility and UAT.
+- Perform backup/restore, incident and security exercises.
+
+## 8. Release decision
+
+**Production status remains NO-GO** until the complete source is present in the canonical repository, source revision is identified, build and runtime tests pass, and security/privacy/operational release gates are evidenced.
+
+Do not mark this register or the broader documentation audit as 100% complete until Pass A and Pass B have been completed and independently checked.
