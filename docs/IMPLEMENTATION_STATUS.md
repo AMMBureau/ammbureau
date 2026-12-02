@@ -116,3 +116,12 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Full offline suite: **272 passed, 0 failed, 0 skipped**; tenant-boundary contract tests: **5 passed**.
 - Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
 - Candidate-only; production remains **NO-GO**.
+
+
+## Round 35 — null and malformed tenant ID backfill safety (2 December 2026)
+
+- Legacy tenant migration now inventories and backfills missing, `null`, and empty-string tenant IDs using the same predicate for count and update.
+- Existing non-empty, non-ObjectId tenant identifiers are separately inventoried and cause startup to fail closed for manual ownership reconciliation; they are never silently reassigned.
+- Full offline suite: **273 passed, 0 failed, 0 skipped**; tenant-boundary tests: **6 passed**.
+- No live database migration was run. Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
+- Candidate-only; production remains **NO-GO**.
