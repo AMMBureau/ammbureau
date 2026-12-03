@@ -177,3 +177,12 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Full offline suite: **279 passed, 0 failed, 0 skipped**; focused tenant-boundary/query-safety suite: **17 passed**.
 - Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
 - Candidate-only; no application source merged to canonical `main`; production remains **NO-GO**.
+
+
+## MongoDB Atlas onboarding — credential rotation required (2 December 2026)
+
+- Atlas cluster host details were supplied, but a database password was exposed in conversation and must be rotated before use. No secret is stored in this repository.
+- Added `docs/MONGODB_ATLAS_RUNTIME_ONBOARDING_2026-12-02.md` with least-privilege application-user guidance, restricted network access, isolated validation database setup, and migration/startup safety warnings.
+- No Atlas connection was attempted and no database was modified. The supplied Atlas IP allowlist entry does not prove this execution environment has matching outbound IP access.
+- First verification must use an empty disposable database, not production: candidate startup creates tenants, may backfill records when explicitly enabled, bootstraps admin, creates indexes, migrates legacy reports and starts workers.
+- Runtime/build verification remains blocked; production remains **NO-GO**.
