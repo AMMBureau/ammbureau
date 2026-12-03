@@ -3,6 +3,8 @@
 **Updated:** 2 December 2026
 
 ## Current recovery and audit records
+- [Round 39 Mongoose Bypass and Tenant Index Audit](./ROUND39_MONGOOSE_BYPASS_AND_TENANT_INDEX_AUDIT_2026-12-02.md) — fences middleware-bypass APIs and scopes AuthToken uniqueness by tenant; includes a controlled index migration runbook. 278 offline tests pass; production remains NO-GO.
+- [Tenant Index Migration Runbook — AuthToken](./TENANT_INDEX_MIGRATION_RUNBOOK.md) — operator-controlled replacement of the legacy global token-hash index; requires backup, duplicate checks and post-migration verification.
 - [Round 38 Tenant Aggregation Stage Safety](./ROUND38_TENANT_AGGREGATION_STAGE_SAFETY_2026-12-02.md) — rejects aggregation stages incompatible with automatic tenant scoping; 276 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 37 Raw MongoDB Collection Access Boundary Audit](./ROUND37_RAW_COLLECTION_ACCESS_BOUNDARY_AUDIT_2026-12-02.md) — confines direct collection access to the explicit legacy migration; 275 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 36 Complete Tenant Backfill Model Coverage](./ROUND36_TENANT_BACKFILL_MODEL_COVERAGE_2026-12-02.md) — asserts startup legacy backfill inventory covers every tenant-owned model; 274 offline tests pass. Candidate-only; production remains NO-GO.
