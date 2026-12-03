@@ -149,3 +149,13 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Full offline suite: **276 passed, 0 failed, 0 skipped**; clean-extraction retest: **276 passed**; focused tenant/aggregation tests: **14 passed**.
 - Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing vite/client types.
 - Candidate-only; no application source merged to canonical main; production remains **NO-GO**.
+
+
+## Round 39 — Mongoose bypass and tenant index audit (2 December 2026)
+
+- Added regression coverage prohibiting Mongoose change streams, bulkSave/bulkWrite and direct collection access outside the audited startup migration.
+- Changed AuthToken token-hash uniqueness from a global field-level unique index to a tenant-scoped compound unique index `{ tenantId: 1, tokenHash: 1 }`.
+- Added a controlled index migration runbook. Existing production `tokenHash_1` indexes are not automatically dropped; no database was modified or migrated.
+- Full offline suite: **278 passed, 0 failed, 0 skipped**; clean-extraction retest: **278 passed**; focused tenant-boundary/query-safety tests: **16 passed**.
+- Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
+- Candidate-only; no application source merged to canonical `main`; production remains **NO-GO**.
