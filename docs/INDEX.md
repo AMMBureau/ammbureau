@@ -72,3 +72,7 @@ The following source documents exist in the project Library or recovered project
 - [Round 29 Infected Evidence Reconciliation Semantics](./ROUND29_INFECTED_EVIDENCE_RECONCILIATION_2026-12-02.md) — excludes intentionally deleted infected file blobs from missing-file findings while retaining their audit metadata; 265 offline tests pass. Live volume verification remains outstanding.
 - [Round 30 Evidence Inventory Symlink Hardening](./ROUND30_EVIDENCE_INVENTORY_SYMLINK_HARDENING_2026-12-02.md) — refuses symlinked evidence storage roots and malformed inventory keys; restores the hidden environment template in the recovery archive; 267 offline tests pass, including after archive extraction. Runtime preflight remains blocked.
 - [Implementation Status and Module Counts](./IMPLEMENTATION_STATUS.md) — reconciled 97-row requirement inventory, candidate-only implementation state, remaining scope and production release gates.
+
+
+## Round 41 continuation — 2 December 2026
+- [Round 41 Dotted Tenant-Ownership Update Guard](./ROUND41_DOTTED_TENANT_OWNERSHIP_UPDATE_GUARD_2026-12-02.md) — rejects direct, dotted and positional tenant ownership mutation paths, including dotted `$setOnInsert`; full offline suite 279 passing, focused tenant suites 17 passing. Candidate-only; runtime/build blockers remain and production is NO-GO.
