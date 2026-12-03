@@ -76,3 +76,7 @@ The following source documents exist in the project Library or recovered project
 
 ## Round 41 continuation — 2 December 2026
 - [Round 41 Dotted Tenant-Ownership Update Guard](./ROUND41_DOTTED_TENANT_OWNERSHIP_UPDATE_GUARD_2026-12-02.md) — rejects direct, dotted and positional tenant ownership mutation paths, including dotted `$setOnInsert`; full offline suite 279 passing, focused tenant suites 17 passing. Candidate-only; runtime/build blockers remain and production is NO-GO.
+
+
+## MongoDB runtime setup — 2 December 2026
+- [MongoDB Atlas Runtime Onboarding](./MONGODB_ATLAS_RUNTIME_ONBOARDING_2026-12-02.md) — credential rotation, least-privilege app user, network allowlist, isolated validation DB, startup side-effect warnings and staged verification. No credentials are stored in the repository.
