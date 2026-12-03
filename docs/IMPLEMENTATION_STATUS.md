@@ -168,3 +168,12 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Full offline suite: **279 passed, 0 failed, 0 skipped**; clean-extraction retest: **279 passed**; focused tenant-boundary/query-safety tests: **17 passed**.
 - Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
 - Candidate-only; no database migration or canonical application-source merge; production remains **NO-GO**.
+
+
+## Round 41 — dotted tenant-ownership update guard (2 December 2026)
+
+- Closed an update-path gap: tenant ownership mutations through `tenantId.*` dotted and positional paths are now rejected, including under `$setOnInsert`; only exact `$setOnInsert.tenantId` is permitted for middleware validation/stamping.
+- Added regression coverage for `$set`, `$unset`, `$inc` and `$setOnInsert` dotted paths.
+- Full offline suite: **279 passed, 0 failed, 0 skipped**; focused tenant-boundary/query-safety suite: **17 passed**.
+- Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
+- Candidate-only; no application source merged to canonical `main`; production remains **NO-GO**.
