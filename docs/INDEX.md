@@ -80,3 +80,8 @@ The following source documents exist in the project Library or recovered project
 
 ## MongoDB runtime setup — 2 December 2026
 - [MongoDB Atlas Runtime Onboarding](./MONGODB_ATLAS_RUNTIME_ONBOARDING_2026-12-02.md) — credential rotation, least-privilege app user, network allowlist, isolated validation DB, startup side-effect warnings and staged verification. No credentials are stored in the repository.
+
+
+## Round 42 continuation — 2 December 2026
+- [MAC/MAD and Environment Governance](./MAC_MAD_AND_ENVIRONMENT_GOVERNANCE.md) — MAC operational controls vs MAD analytics, encrypted environment registry, Vercel target synchronization, bootstrap trust boundary and demo-data controls.
+- [Round 42 MAC/MAD Environment Control](./ROUND42_MAC_MAD_ENVIRONMENT_CONTROL_2026-12-02.md) — 300 offline tests pass; clean-extraction retest passes; live Vercel/Atlas and deployment verification remain outstanding; production NO-GO.
