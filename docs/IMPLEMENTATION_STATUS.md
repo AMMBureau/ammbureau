@@ -159,3 +159,12 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Full offline suite: **278 passed, 0 failed, 0 skipped**; clean-extraction retest: **278 passed**; focused tenant-boundary/query-safety tests: **16 passed**.
 - Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
 - Candidate-only; no application source merged to canonical `main`; production remains **NO-GO**.
+
+
+## Round 40 — legacy count query tenant scoping (2 December 2026)
+
+- Added Mongoose's deprecated `count` query operation to tenant-scoped middleware; previously only `countDocuments` was covered and `estimatedDocumentCount` was denied.
+- Expanded tenant-owned model contracts to reject field-level global unique declarations and require `tenantId` in every explicit unique compound index.
+- Full offline suite: **279 passed, 0 failed, 0 skipped**; clean-extraction retest: **279 passed**; focused tenant-boundary/query-safety tests: **17 passed**.
+- Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types.
+- Candidate-only; no database migration or canonical application-source merge; production remains **NO-GO**.
