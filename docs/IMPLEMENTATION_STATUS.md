@@ -10,8 +10,8 @@ The recovered implementation backlog contains **97 requirement/module rows**. Th
 |---|---:|---|
 | Source implemented, runtime unverified | 15 | Candidate source exists; acceptance and production verification are incomplete |
 | Foundation | 12 | Shared infrastructure or partial capability exists |
-| Partial | 24 | Some workflows exist; required scope or controls remain |
-| Planned | 41 | Not implemented in the candidate |
+| Partial | 25 | Some workflows exist; required scope or controls remain |
+| Planned | 40 | Not implemented in the candidate |
 | Release gate | 2 | Security/migration controls block release |
 | Prototype / concept / metadata only | 3 | UI concept or metadata exists without full workflow |
 | **Total** | **97** | Full backlog inventory |
@@ -32,7 +32,7 @@ These counts use the recovered backlog's 97 requirement rows, not a count of fil
 - Consent ledger, personal-data export and deletion-request/review workflow.
 - Notification preferences, inbox/outbox and selected workflow notifications.
 - Tenant settings, plan catalog and main feature-route entitlement gates.
-- MAC demo-data visibility controls and batch cleanup.
+- MAC demo-data generation and visibility controls and batch cleanup.
 - Encrypted moderation evidence storage, malware-scan quarantine rules and offline reconciliation safeguards.
 
 All these areas still require the specific live tests and completion gates below. Some are only partial implementations of the broader product requirement.
@@ -186,3 +186,29 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - No Atlas connection was attempted and no database was modified. The supplied Atlas IP allowlist entry does not prove this execution environment has matching outbound IP access.
 - First verification must use an empty disposable database, not production: candidate startup creates tenants, may backfill records when explicitly enabled, bootstraps admin, creates indexes, migrates legacy reports and starts workers.
 - Runtime/build verification remains blocked; production remains **NO-GO**.
+
+
+## Round 42 — MAC/MAD governance, environment vault and demo controls (2 December 2026)
+
+- MAC manages operations and configuration; MAD measures and reports. Platform-wide deployment secrets are restricted to Platform Admin; tenant Master Admin controls tenant operational settings and demo lifecycle.
+- Added a MAC allowlisted environment inventory covering every `.env.example` key, AES-256-GCM encrypted storage, masked status, write-only editing, MFA step-up protected APIs and Vercel Production/Preview/Development synchronization.
+- Bootstrap root-of-trust values are visible but cannot be edited from the vault. Local Compose credentials are catalogued but never synchronized to Vercel. Duplicate/overlapping Vercel target conflicts fail closed.
+- Added typed confirmation for MongoDB URI and JWT rotation; evidence-key rotation is blocked pending keyring/re-encryption support. Routine MAC edits cannot enable erasure execution/policy approval or legacy tenant backfill.
+- Added tenant-level demo generation enable/disable, independent from show/hide and batch removal.
+- Full offline suite: **300 passed, 0 failed, 0 skipped**; clean-extraction retest: **300 passed**; JavaScript syntax checks passed.
+- Runtime preflight remains **0/15 passed; 15 blocked**; build remains blocked by missing `vite/client` types. No live Vercel request, Atlas connection, database mutation or deployment was performed.
+- Candidate-only application source; no application source merged to canonical `main`; production remains **NO-GO**.
+
+### Reconciled 97-row requirement inventory
+
+| Classification | Rows |
+|---|---:|
+| Source implemented, runtime unverified | 15 |
+| Foundation | 12 |
+| Partial | 25 |
+| Planned | 40 |
+| Release gates | 2 |
+| Prototype/concept/metadata | 3 |
+| **Total** | **97** |
+
+**Production-certified: 0/97.** Round42 changes one existing Secret Management row from Planned to Partial; the backlog remains 97 rows.
