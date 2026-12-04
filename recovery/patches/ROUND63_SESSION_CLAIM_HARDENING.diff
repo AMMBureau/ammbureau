@@ -1,0 +1,45 @@
+--- a/server/security.mjs
++++ b/server/security.mjs
+@@ -14,6 +14,19 @@
+ 
+ export function signSession(account, secret, now = Date.now(), additionalClaims = {}) {
+   if (!secret || secret.length < 32) throw new Error('Session signing secret must be at least 32 characters.');
++  if (!additionalClaims || typeof additionalClaims !== 'object' || Array.isArray(additionalClaims) || Object.getPrototypeOf(additionalClaims) !== Object.prototype) {
++    throw new Error('Session additional claims must be a plain object.');
++  }
++  // Only application-owned MFA state may be added. Identity, tenant, issuer,
++  // audience, expiry and revocation claims are always derived from the account.
++  const allowedAdditionalClaims = new Set(['mfaSetupOnly', 'mfaVerifiedAt', 'stepUpUntil']);
++  for (const [key, value] of Object.entries(additionalClaims)) {
++    if (!allowedAdditionalClaims.has(key)) throw new Error(`Unsupported session claim: ${key}`);
++    if (key === 'mfaSetupOnly' && typeof value !== 'boolean') throw new Error('mfaSetupOnly must be a boolean.');
++    if ((key === 'mfaVerifiedAt' || key === 'stepUpUntil') && (!Number.isFinite(value) || value < 0)) {
++      throw new Error(`${key} must be a non-negative timestamp.`);
++    }
++  }
+   const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+   const header = encode({ alg: 'HS256', typ: 'JWT' });
+   const payload = encode({
+@@ -48,3 +61,22 @@
+   assert.equal(await verifyPassword(password, 'invalid-hash'), false);
+   await assert.rejects(() => hashPassword('short'));
+ });
++
++
++test('session additional claims cannot override identity, tenant, expiry or revocation claims', () => {
++  for (const key of ['sub', 'tenantId', 'role', 'platformRole', 'sessionVersion', 'iss', 'aud', 'iat', 'exp', 'alg']) {
++    assert.throws(() => signSession(account, secret, 1_700_000_000_000, { [key]: 'attacker-controlled' }), /Unsupported session claim/);
++  }
++  assert.throws(() => signSession(account, secret, Date.now(), { isPlatformAdmin: true }), /Unsupported session claim/);
++  assert.throws(() => signSession(account, secret, Date.now(), { mfaVerifiedAt: 'now' }), /non-negative timestamp/);
++  assert.throws(() => signSession(account, secret, Date.now(), []), /plain object/);
++});
++
++test('session additional claims accept only typed MFA state', () => {
++  const token = signSession(account, secret, 1_700_000_000_000, { mfaVerifiedAt: 1_700_000_000_000, stepUpUntil: 1_700_000_300_000 });
++  const payload = verifySession(token, secret, 1_700_000_001_000);
++  assert.equal(payload.sub, account._id);
++  assert.equal(payload.tenantId, account.tenantId);
++  assert.equal(payload.mfaVerifiedAt, 1_700_000_000_000);
++  assert.equal(payload.stepUpUntil, 1_700_000_300_000);
++});
