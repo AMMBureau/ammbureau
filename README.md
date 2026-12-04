@@ -8,6 +8,7 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
+- Latest file-level source inventory: [Round66 Round20/Iteration16 file inventory matrix](docs/ROUND66_ROUND20_ITERATION16_FILE_INVENTORY_2026-12-04.md) — 114 shared paths, 66 content divergences, 119 Round20-only project paths and 49 Iteration16-only project paths.
 - Latest source-lineage comparison: [Round65 semantic source-lineage comparison](docs/ROUND65_SEMANTIC_SOURCE_LINEAGE_COMPARISON_2026-12-04.md) — byte-exact comparison of nine high-risk shared files, route-surface difference, security/feature trade-offs and candidate disposition.
 - Latest repository governance reconciliation: [Round64 repository status and governance reconciliation](docs/ROUND64_REPOSITORY_STATUS_RECONCILIATION_2026-12-04.md) — current 11-branch inventory, open-PR snapshot, source-presence check and release blockers.
 - Latest isolated source hardening: [Round63 session claim boundary hardening](docs/ROUND63_SESSION_CLAIM_HARDENING_2026-12-04.md) — 249 offline tests and 71 syntax checks pass; the patch hardens optional session claims but remains candidate-only.
@@ -19,9 +20,6 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 - Iteration16 recovery: [Round47 candidate recovery and verification](docs/ROUND47_ITERATION16_CANDIDATE_RECOVERY_AND_VERIFICATION_2026-12-04.md) — 126 offline tests and 29/29 syntax checks passed.
 - [Documentation Index](docs/INDEX.md)
 - [Implementation Status and 97-row requirement inventory](docs/IMPLEMENTATION_STATUS.md)
-- [Autonomous Handoff Status](docs/AUTONOMOUS_HANDOFF_STATUS_2026-12-02.md)
-- [Source Archive Reconciliation](docs/SOURCE_ARCHIVE_RECONCILIATION_2026-12-02.md)
-- [Archive Comparison and Reproduced Tests](docs/ARCHIVE_COMPARISON_AND_REPRODUCED_TESTS.md)
 
 Candidate offline tests are source-level evidence only. The results above apply to different isolated candidates and must not be combined or presented as tests of an integrated application.
 
@@ -32,8 +30,8 @@ Candidate offline tests are source-level evidence only. The results above apply 
 - Reproducible dependency installation and a verified lockfile.
 - Frontend/backend build; latest recorded build is blocked by TS2688 (missing `vite/client` type definitions).
 - Disposable MongoDB/API startup and live migrations, authorization and tenant-boundary tests.
-- MAC demo-data runtime enable/disable and reversible hide/unhide controls ([issue #3](https://github.com/AMMBureau/ammbureau/issues/3)). Later Round24/Round42 candidates document parts of these controls, but they are not integrated or live-runtime verified.
-- Complete demo cleanup inventory, external evidence-object lifecycle and fail-closed durable receipts ([issue #4](https://github.com/AMMBureau/ammbureau/issues/4)). Later Round26/27/29/35/36 candidates document cleanup and reconciliation safeguards, but complete model classification and live all-tenant verification remain open.
+- MAC demo-data runtime enable/disable and reversible hide/unhide controls ([issue #3](https://github.com/AMMBureau/ammbureau/issues/3)).
+- Complete demo cleanup inventory, external evidence-object lifecycle and fail-closed durable receipts ([issue #4](https://github.com/AMMBureau/ammbureau/issues/4)).
 - Moderation, privacy erasure, browser E2E, accessibility, deployment, monitoring and backup/restore evidence.
 - Protect `main` with branch rules before canonical source integration ([issue #1](https://github.com/AMMBureau/ammbureau/issues/1)).
 
@@ -55,7 +53,7 @@ The current recovered backlog has **97 requirement rows**, not 97 independently 
 
 ## Repository governance and safety
 
-The latest audit observed **11 branches** and **0 open pull requests** at the time of the Round64 pre-PR snapshot. The default branch protection blocker remains open under issue #1. See the Round64 report for the exact branch list and evidence boundary.
+The latest audit observed 11 branches at the Round64 snapshot; PRs #14 and #15 were later merged as documentation/recovery-only changes. The default branch protection blocker remains open under issue #1.
 
 Never commit real credentials, production environment files, tokens, database passwords, private keys or personal data. Use synthetic test data only. Do not promote an isolated recovery candidate to canonical source until its provenance, divergent files, clean build and runtime acceptance have been verified.
 
