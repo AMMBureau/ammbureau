@@ -1,0 +1,241 @@
+--- a/server/tenantQuerySafety.mjs
++++ b/server/tenantQuerySafety.mjs
+@@ -1,9 +1,23 @@
+ const PROHIBITED_AGGREGATION_STAGES = new Set([
+-  '$lookup', '$unionWith', '$graphLookup', '$out', '$merge'
++  '$lookup', '$unionWith', '$graphLookup', '$out', '$merge',
+ ]);
+ 
+-/** Recursively inspect aggregation pipelines, including nested $facet pipelines. */
++// These stages cannot be safely preceded by the tenant match, or operate outside
++// the ordinary collection scan. Reject them anywhere in a tenant-owned pipeline.
++const POSITIONAL_OR_UNSCOPED_STAGES = new Set([
++  '$search', '$searchMeta', '$geoNear', '$vectorSearch', '$changeStream',
++  '$collStats', '$indexStats', '$documents',
++]);
++
++const PROTECTED_TENANT_PATHS = new Set(['tenantId', 'demoBatchId', 'isDemoData']);
++
++function touchesProtectedTenantPath(path) {
++  return String(path).split('.').some((part) => PROTECTED_TENANT_PATHS.has(part));
++}
++
++/** Recursively inspect aggregation pipelines, including nested arrays/objects. */
+ export function hasUnsafeTenantAggregation(pipeline) {
++  if (!Array.isArray(pipeline)) return true;
+   const seen = new Set();
+   const inspect = (value) => {
+     if (!value || typeof value !== 'object') return false;
+@@ -11,7 +25,7 @@
+     if (Array.isArray(value)) return value.some(inspect);
+     for (const [key, nested] of Object.entries(value)) {
+-      if (PROHIBITED_AGGREGATION_STAGES.has(key)) return true;
++      if (PROHIBITED_AGGREGATION_STAGES.has(key) || POSITIONAL_OR_UNSCOPED_STAGES.has(key)) return true;
+       if (inspect(nested)) return true;
+     }
+     return false;
+@@ -19,14 +33,23 @@
+   return inspect(pipeline);
+ }
+ 
+-/** Reject query updates that can rename fields into or out of tenant ownership. */
++/**
++ * Reject update pipelines, renames, and writes to tenant/demo ownership metadata.
++ * Direct $setOnInsert metadata is allowed because tenant middleware overwrites it
++ * with trusted scope values before MongoDB receives the upsert.
++ */
+ export function hasUnsafeTenantUpdate(update) {
+-  if (Array.isArray(update)) return true; // Update pipelines are unsupported.
++  if (Array.isArray(update)) return true;
+   if (!update || typeof update !== 'object') return false;
+   for (const [operator, values] of Object.entries(update)) {
+     if (operator === '$rename') return true;
+-    if (operator === '$setOnInsert') continue; // Caller validates and stamps this operator.
+-    if (values && typeof values === 'object' && Object.prototype.hasOwnProperty.call(values, 'tenantId')) return true;
++    if (!values || typeof values !== 'object' || Array.isArray(values)) return true;
++    const fields = Object.keys(values);
++    if (operator === '$setOnInsert') {
++      if (fields.some((field) => touchesProtectedTenantPath(field) && !PROTECTED_TENANT_PATHS.has(field))) return true;
++      continue;
++    }
++    if (fields.some(touchesProtectedTenantPath)) return true;
+   }
+   return false;
+ }
+--- a/server/tenantContext.ts
++++ b/server/tenantContext.ts
+@@ -18,8 +18,14 @@
+     if (!scope) return next(new Error('Tenant context is required for tenant-owned writes.'));
+     if (!this.get('tenantId')) this.set('tenantId', scope.tenantId);
+     if (String(this.get('tenantId')) !== scope.tenantId) return next(new Error('Cross-tenant write denied.'));
+-    // Auto-tag newly created documents written by demo accounts so MAC batch cleanup also removes test-created data.
+-    if (this.isNew && scope.demoBatchId) { this.set('demoBatchId', scope.demoBatchId); this.set('isDemoData', true); }
++    // Demo metadata is server-owned. Stamp it on every new document, including
++    // ordinary (non-demo) writes, so caller-supplied flags cannot forge demo data.
++    if (this.isNew) {
++      this.set('demoBatchId', scope.demoBatchId || undefined);
++      this.set('isDemoData', Boolean(scope.demoBatchId));
++    } else if (this.isModified('demoBatchId') || this.isModified('isDemoData')) {
++      return next(new Error('Demo-data metadata is server-managed and cannot be changed through document saves.'));
++    }
+     next();
+   });
+ 
+@@ -40,7 +46,9 @@
+     for (const doc of docs || []) {
+       if (doc.tenantId && String(doc.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant insert denied.'));
+       doc.tenantId = scope.tenantId;
+-      if (scope.demoBatchId) { doc.demoBatchId = scope.demoBatchId; doc.isDemoData = true; }
++      // Always overwrite caller-supplied demo flags with trusted tenant context.
++      doc.demoBatchId = scope.demoBatchId || undefined;
++      doc.isDemoData = Boolean(scope.demoBatchId);
+     }
+     next();
+   });
+@@ -54,37 +62,38 @@
+     return next(new Error('estimatedDocumentCount is not allowed for tenant-owned collections; use countDocuments with tenant context.'));
+   });
+ 
+-  const queryOps = ['find', 'findOne', 'findOneAndUpdate', 'findOneAndDelete', 'findOneAndReplace', 'updateOne', 'updateMany', 'deleteOne', 'deleteMany', 'countDocuments', 'distinct', 'replaceOne'];
++  const queryOps = ['find', 'findOne', 'findOneAndUpdate', 'findOneAndDelete', 'findOneAndRemove', 'findOneAndReplace', 'updateOne', 'updateMany', 'deleteOne', 'deleteMany', 'count', 'countDocuments', 'distinct', 'replaceOne'];
+   for (const operation of queryOps) schema.pre(operation, function (next) {
+     const scope = currentTenant();
+     if (!scope) return next(new Error('Tenant context is required for tenant-owned queries.'));
+     const current = this.getFilter() || {};
+     if (current.tenantId && String(current.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant query denied.'));
+     const update: any = this.getUpdate();
+-    if (hasUnsafeTenantUpdate(update)) return next(new Error('Unsafe tenant ownership mutation or update pipeline is disabled for tenant-owned collections.'));
++    if (hasUnsafeTenantUpdate(update)) return next(new Error('Tenant ownership cannot be changed through tenant-scoped updates. Demo-data metadata is server-managed.'));
+     if (update && typeof update === 'object') {
+-      // Replacement documents are scoped/stamped; operator updates cannot alter tenant ownership.
++      // Replacement writes can erase tenant/demo metadata; fail closed.
+       const isReplacement = !Object.keys(update).some((key) => key.startsWith('$'));
+-      if (isReplacement) {
+-        if (update.tenantId && String(update.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant replacement denied.'));
+-        update.tenantId = scope.tenantId;
+-        if (scope.demoBatchId && this.getOptions().upsert) { update.demoBatchId = scope.demoBatchId; update.isDemoData = true; }
+-      } else {
+-        for (const [operator, values] of Object.entries(update)) {
+-          if (operator === '$setOnInsert') {
+-            const setOnInsert = values as any;
+-            if (setOnInsert?.tenantId && String(setOnInsert.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant upsert denied.'));
+-            if (setOnInsert) { setOnInsert.tenantId = scope.tenantId; if (scope.demoBatchId) { setOnInsert.demoBatchId = scope.demoBatchId; setOnInsert.isDemoData = true; } }
+-            continue;
+-          }
+-          if (values && typeof values === 'object' && Object.prototype.hasOwnProperty.call(values, 'tenantId')) return next(new Error('Tenant ownership cannot be changed through tenant-scoped updates.'));
++      if (isReplacement) return next(new Error('Cross-tenant replacement denied. Replacement updates are disabled for tenant-owned collections.'));
++      if (update.$setOnInsert) {
++        const setOnInsert = update.$setOnInsert as any;
++        if (setOnInsert?.tenantId && String(setOnInsert.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant upsert denied.'));
++        if (setOnInsert) {
++          setOnInsert.tenantId = scope.tenantId;
++          setOnInsert.demoBatchId = scope.demoBatchId || undefined;
++          setOnInsert.isDemoData = Boolean(scope.demoBatchId);
+         }
+       }
+-      if (scope.demoBatchId && this.getOptions().upsert && !update.$setOnInsert) update.$setOnInsert = { demoBatchId: scope.demoBatchId, isDemoData: true };
++      if (this.getOptions().upsert && !update.$setOnInsert) {
++        update.$setOnInsert = { tenantId: scope.tenantId, demoBatchId: scope.demoBatchId || undefined, isDemoData: Boolean(scope.demoBatchId) };
++      }
+     }
+     this.where({ tenantId: scope.tenantId });
+     next();
+   });
++
++  // Replacement operations can remove tenant and demo metadata entirely.
++  schema.pre('replaceOne', async function () { throw new Error('Replacement updates are disabled for tenant-owned collections.'); });
++  schema.pre('findOneAndReplace', async function () { throw new Error('Replacement updates are disabled for tenant-owned collections.'); });
+ 
+   schema.pre('deleteOne', { document: true, query: false }, function (next) {
+     const scope = currentTenant();
+--- a/scripts/tenant-query-safety-tests.mjs
++++ b/scripts/tenant-query-safety-tests.mjs
+@@ -7,6 +7,10 @@
+     assert.equal(hasUnsafeTenantAggregation([{ [stage]: {} }]), true, `${stage} blocked`);
+   }
+   assert.equal(hasUnsafeTenantAggregation([{ $match: { active: true } }, { $sort: { createdAt: -1 } }]), false);
++  for (const stage of ['$search', '$searchMeta', '$geoNear', '$vectorSearch', '$changeStream', '$collStats', '$indexStats', '$documents']) {
++    assert.equal(hasUnsafeTenantAggregation([{ [stage]: {} }]), true, `${stage} blocked`);
++  }
++  assert.equal(hasUnsafeTenantAggregation(null), true);
+ });
+ 
+ test('tenant aggregation recursively blocks cross-tenant stages nested in $facet', () => {
+@@ -19,7 +19,7 @@
+   assert.equal(hasUnsafeTenantAggregation([{ $facet: { nested: [{ $merge: 'unsafe' }] } }]), true);
+ });
+ 
+ test('tenant query updates reject $rename and direct tenant ownership mutations', () => {
+   assert.equal(hasUnsafeTenantUpdate({ $rename: { tenantId: 'oldTenantId' } }), true);
+@@ -35,4 +35,13 @@
+ test('tenant update pipeline remains rejected; $setOnInsert is handled by scoped middleware', () => {
+   assert.equal(hasUnsafeTenantUpdate([{ $set: { tenantId: 'other' } }]), true);
+   assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { tenantId: 'expected' } }), false);
++  assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { 'profile.tenantId': 'forged' } }), true);
++  assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { 'profile.demoBatchId': 'forged' } }), true);
++  assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: [] }), true);
++  assert.equal(hasUnsafeTenantUpdate({ $set: [] }), true);
++  for (const path of ['demoBatchId', 'isDemoData', 'profile.tenantId', 'nested.demoBatchId', 'profile.isDemoData']) {
++    assert.equal(hasUnsafeTenantUpdate({ $set: { [path]: true } }), true, `${path} is server-managed`);
++    assert.equal(hasUnsafeTenantUpdate({ $unset: { [path]: 1 } }), true, `${path} is server-managed`);
++  }
++  assert.equal(hasUnsafeTenantUpdate({ $set: { profile: { name: 'member' } } }), false);
+ });
+--- a/scripts/tenant-boundary-contract-tests.mjs
++++ b/scripts/tenant-boundary-contract-tests.mjs
+@@ -24,6 +24,7 @@
+     'Cross-tenant insert denied.',
+     'Cross-tenant replacement denied.',
+     'Cross-tenant upsert denied.',
++    'Demo-data metadata is server-managed',
+     'Tenant ownership cannot be changed through tenant-scoped updates.',
+     'bulkWrite is disabled for tenant-owned collections.',
+     'estimatedDocumentCount is not allowed'
+@@ -32,11 +33,14 @@
+ 
+ test('Tenant query middleware scopes all supported query operations and aggregation',()=>{
+   const source=read('server/tenantContext.ts');
+-  assert.match(source,/const queryOps = ['find', 'findOne', 'findOneAndUpdate', 'findOneAndDelete', 'findOneAndReplace', 'updateOne', 'updateMany', 'deleteOne', 'deleteMany', 'countDocuments', 'distinct', 'replaceOne']/);
++  assert.match(source,/const queryOps = ['find', 'findOne', 'findOneAndUpdate', 'findOneAndDelete', 'findOneAndRemove', 'findOneAndReplace', 'updateOne', 'updateMany', 'deleteOne', 'deleteMany', 'count', 'countDocuments', 'distinct', 'replaceOne']/);
+   assert.match(source,/this.where({ tenantId: scope.tenantId })/);
+   assert.match(source,/pipeline.unshift({ $match: { tenantId: new mongoose.Types.ObjectId(scope.tenantId) } })/);
+   assert.match(source,/hasUnsafeTenantAggregation(pipeline)/);
+   assert.match(source,/hasUnsafeTenantUpdate(update)/);
++  assert.match(source,/schema.pre('replaceOne'/);
++  assert.match(source,/schema.pre('findOneAndReplace'/);
++  assert.match(source,/doc.isDemoData = Boolean(scope.demoBatchId)/);
+   assert.match(source,/tenantQuerySafety.mjs/);
+ });
+@@ -47,3 +50,16 @@
+   assert.match(source,/Tenant not found or inactive./);
+   assert.match(source,/if(!/^[a-z0-9-]{2,48}$/.test(slug))/);
+ });
++
++test('Demo metadata is server-owned on save, insertMany and upsert paths',()=>{
++  const source=read('server/tenantContext.ts');
++  assert.match(source,/this.set('demoBatchId', scope.demoBatchId || undefined)/);
++  assert.match(source,/this.set('isDemoData', Boolean(scope.demoBatchId))/);
++  assert.match(source,/this.isModified('demoBatchId')/);
++  assert.match(source,/this.isModified('isDemoData')/);
++  assert.match(source,/doc.demoBatchId = scope.demoBatchId || undefined/);
++  assert.match(source,/doc.isDemoData = Boolean(scope.demoBatchId)/);
++  assert.match(source,/setOnInsert.tenantId = scope.tenantId/);
++  assert.match(source,/setOnInsert.demoBatchId = scope.demoBatchId || undefined/);
++  assert.match(source,/setOnInsert.isDemoData = Boolean(scope.demoBatchId)/);
++});
+--- a/scripts/demo-data-safety-tests.mjs
++++ b/scripts/demo-data-safety-tests.mjs
+@@ -29,8 +29,11 @@
+  const route=server.slice(server.indexOf("app.delete('/api/platform/demo-data/"),server.indexOf("app.get('/api/platform/tenants"));
+  assert.match(route,/deleteMany({demoBatchId:batchId})/);
+  assert.match(route,/demo_data.cleanup/);
+- assert.match(tenant,/if (this.isNew && scope.demoBatchId)/);
+- assert.match(tenant,/if (scope.demoBatchId && this.getOptions().upsert/);
++ assert.match(tenant,/if (this.isNew)/);
++ assert.match(tenant,/this.set('demoBatchId', scope.demoBatchId || undefined)/);
++ assert.match(tenant,/doc.demoBatchId = scope.demoBatchId || undefined/);
++ assert.match(tenant,/if (this.getOptions().upsert/);
++ assert.match(tenant,/this.isModified('demoBatchId')/);
+  assert.match(server,/runWithTenant({...scope,demoBatchId:current.demoBatchId/);
+  assert.match(route,/AuthToken.deleteMany({accountId:{$in:accountIds}})/);
+ });
