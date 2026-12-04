@@ -3,6 +3,7 @@
 **Updated:** 3 December 2026
 
 ## Current recovery and audit records
+- [Round 45 Repository Control and Source Integration Gate](./ROUND45_REPOSITORY_CONTROL_AND_SOURCE_INTEGRATION_GATE_2026-12-03.md) — confirms documentation-only `main`, zero PRs/Actions runs/check-runs, unsigned latest commit, and branch-protection access limitation; candidate-only module counts unchanged and production NO-GO.
 - [Round 44 Recovery Environment and Build Preflight](./ROUND44_RECOVERY_ENVIRONMENT_AND_BUILD_PREFLIGHT_2026-12-03.md) — fresh 302/302 offline suite, 81/81 JavaScript syntax checks, 25/25 environment-variable coverage and documented install/runtime blockers; candidate-only, production NO-GO.
 - [Round 40 Legacy Count Query Tenant Scoping](./ROUND40_LEGACY_COUNT_QUERY_TENANT_SCOPE_2026-12-02.md) — adds deprecated Mongoose `count()` to tenant middleware and checks tenant-scoped uniqueness across all tenant-owned models; 279 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 39 Mongoose Bypass and Tenant Index Audit](./ROUND39_MONGOOSE_BYPASS_AND_TENANT_INDEX_AUDIT_2026-12-02.md) — fences middleware-bypass APIs and scopes AuthToken uniqueness by tenant; includes a controlled index migration runbook. 278 offline tests pass; production remains NO-GO.
