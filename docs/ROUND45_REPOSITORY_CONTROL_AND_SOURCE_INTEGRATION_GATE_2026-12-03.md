@@ -14,7 +14,7 @@
 - Repository size reported by GitHub: 359 KB. Only `main` was returned by the branch listing.
 - Pull-request collection returned zero entries (all states); therefore there is no eligible ULMS pull request to merge.
 - Actions run collection returned `total_count=0`; latest commit check-runs returned `total_count=0`.
-- Branch-protection read returned HTTP 403 `Resource not accessible by integration`. Branch protection therefore remains **UNKNOWN / NOT VERIFIED**, not “disabled”.
+- The branch-list API reports `main.protected=false`, so branch protection is **not enabled** on the default branch. The dedicated protection endpoint also returned HTTP 403 `Resource not accessible by integration`; the current integration cannot configure it.
 - The GitHub Actions workflow collection endpoint was rejected by the connector; no workflow inventory is claimed.
 
 ## Corrected source-control and release boundary
@@ -52,7 +52,7 @@ These counts are unchanged because the canonical application source tree has not
 | Reproducible dependency install/lockfile/build unavailable | Critical | Open |
 | No CI workflow or check runs | High | Open |
 | Latest commit unsigned | Medium | Observed; signing policy not configured/verified |
-| Branch protection inaccessible to current connector | High | Unknown; administrative verification required |
+| Default branch is unprotected (`protected=false`); protection endpoint is access-restricted | Critical | Open; administrator action required |
 | MongoDB/API, security, E2E and operational gates unverified | Critical | Open |
 
 ## Verification limits
