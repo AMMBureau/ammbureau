@@ -289,3 +289,14 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - No MongoDB/API, browser E2E, deployment, or production verification was performed.
 - PR #2 contains documentation-only Round47 evidence and its initial PR workflow run completed successfully; application source remains absent from `main`.
 - Production-certified remains **0/97**; production remains **NO-GO**.
+
+
+### Round 48 archive candidate comparison — 4 December 2026
+
+- Compared the preserved Round20 full-project snapshot (233 files) with Iteration16 recovery (163 files), normalizing their known archive wrapper prefixes and comparing SHA-256 content hashes.
+- 114 normalized paths are shared: 48 byte-identical and 66 divergent; Round20 has 119 unique paths and Iteration16 has 49 unique paths.
+- Round20 candidate offline suite: **244 passed, 0 failed**; JavaScript syntax checks: **70/70 passed**.
+- Round20 build attempt remains blocked by TS2688 (`vite/client` types unavailable). No clean install, lockfile, MongoDB/API runtime, browser E2E or deployment test.
+- These snapshots are materially divergent; neither is declared canonical. No application source has been integrated into `main`.
+- Requirements inventory remains 97 rows; production-certified remains **0/97**; production remains **NO-GO**.
+- Evidence: [Round48 archive candidate comparison](./ROUND48_ARCHIVE_CANDIDATE_COMPARISON_2026-12-04.md).
