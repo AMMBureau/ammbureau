@@ -409,3 +409,21 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - This round updates documentation only. Canonical application source selection and import remain blocked; production remains **NO-GO**.
 
 Evidence: [Round57 current repository status reconciliation](./ROUND57_CURRENT_REPOSITORY_STATUS_2026-12-04.md).
+
+
+## Round 58 — demo-data and evidence-cleanup evidence reconciliation (4 December 2026)
+
+- Reconciled later candidate documentation and test logs against the Round50/51/57 gap statements. Those older findings remain valid for their named Round20 baseline but are superseded as a description of all preserved candidate work.
+- Round24 documents persisted tenant demo visibility (default false), tenant-safe filtering across query and aggregation paths, a privileged step-up-protected MAC visibility endpoint and explicit show/hide controls. Its candidate suite reported 256/256 offline tests; build and live DB/API/browser verification remained blocked.
+- Round26 documents legacy moderation-evidence discovery by demo batch or linked demo case, validation before destructive cleanup, encrypted-file deletion before metadata deletion and fail-closed storage-error handling. Its candidate suite reported 261/261 offline tests.
+- Round27 added a non-destructive all-tenant evidence storage inventory for missing/orphan objects, invalid keys and unexpected entries; Round29 distinguished intentionally purged infected evidence from active evidence expected to have backing files. These candidate suites reported 263/263 and 265/265 respectively; no live all-tenant volume run is claimed.
+- Round35/36 extracted test logs include demo cleanup coverage for moderation cases, appeals, evidence metadata and encrypted files, malformed-key aborts and storage-failure retry preservation. They also include a test that a required evidence-access audit helper propagates persistence errors. This does not by itself prove durable demo-cleanup receipt/outbox behaviour.
+- Round42 manifest reports 300/300 offline tests, while runtime preflight remains 0/15 and the TypeScript/Vite build remains blocked by TS2688 (missing vite/client types). It documents MAC environment catalogue controls and demo generation enable/disable as independent from show/hide and batch removal. No Atlas connection or database mutation was performed.
+- Round43 checksum metadata exists for patch, full-source candidate and verification ZIPs, but the corresponding ZIP payloads and patch manifest were not found in the current Library inventory during this pass. Their contents are not independently verified here.
+- GitHub issues #3 and #4 were updated with this candidate evidence and remaining acceptance criteria. Both remain open pending canonical source integration, live runtime/database/object-storage tests, complete model/retention classification, cross-tenant negatives and durable fail-closed cleanup receipts.
+- These test totals are separate candidate snapshots and are not additive. No application source was imported or changed in Round58.
+- Requirement inventory remains 97 rows: 15 source-implemented/runtime-unverified, 12 foundation, 25 partial, 40 planned, 2 release gates and 3 prototype/concept/metadata. Production-certified remains 0/97.
+- Main remains documentation-only; branch protection issue #1 remains open. Dependency lockfile/build, MongoDB/API, browser E2E, deployment and restore verification remain outstanding.
+- Evidence: [Round58 demo-data and evidence-cleanup reconciliation](./ROUND58_DEMO_DATA_EVIDENCE_RECONCILIATION_2026-12-04.md).
+
+**Production status: NO-GO.**
