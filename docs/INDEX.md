@@ -3,6 +3,7 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 51 Demo Cleanup Completeness Audit](./ROUND51_DEMO_CLEANUP_COMPLETENESS_AUDIT_2026-12-04.md) — 244 offline tests pass, but cleanup inventory omits seven tenant models and audit persistence is not fail-closed; see issue #4.
 - [Round 50 MAC Demo-Data Lifecycle Gap Audit](./ROUND50_MAC_DEMO_DATA_LIFECYCLE_GAP_AUDIT_2026-12-04.md) — confirms runtime enable/disable and data hide/unhide are missing from the candidate; tracks acceptance criteria in issue #3.
 - [Round 49 Deployment/Security Comparison](./ROUND49_DEPLOYMENT_SECURITY_COMPARISON_2026-12-04.md) — static Compose comparison; Round20 has stronger least-privilege DB/evidence scanning controls, Iteration16 has newer contract tests; no runtime claims.
 - [Round 48 Archive Candidate Comparison](./ROUND48_ARCHIVE_CANDIDATE_COMPARISON_2026-12-04.md) — compared Round20 and Iteration16: 114 shared paths, 66 byte-level divergences, 244/244 and 126/126 offline tests respectively; neither candidate is canonical and production remains NO-GO.
