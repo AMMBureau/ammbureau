@@ -1,6 +1,6 @@
 # AMMBureau Documentation Index
 
-**Updated:** 2 December 2026
+**Updated:** 3 December 2026
 
 ## Current recovery and audit records
 - [Round 40 Legacy Count Query Tenant Scoping](./ROUND40_LEGACY_COUNT_QUERY_TENANT_SCOPE_2026-12-02.md) — adds deprecated Mongoose `count()` to tenant middleware and checks tenant-scoped uniqueness across all tenant-owned models; 279 offline tests pass. Candidate-only; production remains NO-GO.
@@ -12,7 +12,8 @@
 - [Round 35 Null and Malformed Tenant ID Backfill Safety](./ROUND35_NULL_AND_MALFORMED_TENANT_ID_BACKFILL_2026-12-02.md) — detects null/empty tenant IDs and blocks malformed non-ObjectId values; 273 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 34 Legacy Tenant Backfill Inventory Coverage](./ROUND34_LEGACY_TENANT_BACKFILL_INVENTORY_2026-12-02.md) — adds omitted tenant-owned collections to the fail-closed legacy migration inventory; 272 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 33 Step-up Protection for Evidence Metadata Access](./ROUND33_EVIDENCE_METADATA_STEP_UP_2026-12-02.md) — requires recent step-up authentication for evidence metadata listing as well as download; 271 offline tests pass. Candidate-only; production remains NO-GO.
-- [Round 32 Moderation Evidence Access Audit Coverage](./ROUND32_MODERATION_EVIDENCE_ACCESS_AUDIT_2026-12-02.md) — adds access events for successful evidence metadata-list and file-download operations; 270 offline tests pass. Audit delivery remains best-effort; production remains NO-GO.\n- [Round 31 Evidence Storage Root Access Hardening and Backlog Reconciliation](./ROUND31_EVIDENCE_STORAGE_ROOT_ACCESS_AND_BACKLOG_RECONCILIATION_2026-12-02.md) — protects evidence reads/deletes from symlinked storage roots, corrects two stale backlog statuses, and records 268/268 offline tests; candidate-only and production remains NO-GO.
+- [Round 32 Moderation Evidence Access Audit Coverage](./ROUND32_MODERATION_EVIDENCE_ACCESS_AUDIT_2026-12-02.md) — adds access events for successful evidence metadata-list and file-download operations; 270 offline tests pass. Audit delivery remains best-effort; production remains NO-GO.
+- [Round 31 Evidence Storage Root Access Hardening and Backlog Reconciliation](./ROUND31_EVIDENCE_STORAGE_ROOT_ACCESS_AND_BACKLOG_RECONCILIATION_2026-12-02.md) — protects evidence reads/deletes from symlinked storage roots, corrects two stale backlog statuses, and records 268/268 offline tests; candidate-only and production remains NO-GO.
 - [Round 27 Read-only Evidence Storage Reconciliation](./ROUND27_EVIDENCE_STORAGE_RECONCILIATION_2026-12-02.md) — adds non-destructive inventory and metadata/file reconciliation for encrypted moderation evidence; 263 offline tests pass. Live system-wide database/volume verification remains outstanding.
 - [Round 26 Legacy Demo Evidence Cleanup](./ROUND26_LEGACY_DEMO_EVIDENCE_CLEANUP_2026-12-02.md) — finds older evidence through demo-case IDs, validates storage keys before deletion, removes encrypted files before metadata, and preserves metadata on storage failure; 261 offline tests pass. Candidate-only; production remains NO-GO.
 - [Round 25 Demo-batch Moderation Cleanup](./ROUND25_DEMO_BATCH_MODERATION_CLEANUP_2026-12-02.md) — closes the MAC batch-cleanup gap for moderation cases, appeals and encrypted evidence lifecycle; 257 offline tests pass. Candidate-only; production remains NO-GO.
