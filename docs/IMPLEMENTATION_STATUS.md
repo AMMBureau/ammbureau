@@ -250,7 +250,7 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 
 - GitHub `main` remains documentation-only; canonical application source is not imported.
 - Fresh repository audit: zero pull requests, zero Actions runs and zero latest-commit check-runs. The latest observed commit is unsigned.
-- Branch-protection status is **UNKNOWN / NOT VERIFIED** because the connected GitHub integration returned HTTP 403 for the protection endpoint; do not infer that protection is disabled.
+- GitHub branch metadata reports `main.protected=false`: default-branch protection is not enabled. The dedicated protection endpoint returned HTTP 403, so this integration cannot configure it. Administrator action is required.
 - The 85 preserved source archives and 143 divergent normalized paths still require provenance-aware reconciliation before import.
 - The 97-row candidate inventory is unchanged: 15 source-implemented/runtime-unverified, 12 foundation, 25 partial, 40 planned, 2 release gates, 3 prototype/concept/metadata; 0 production-certified.
 - No source-code change or live runtime verification is claimed in Round45. Production remains **NO-GO**.
