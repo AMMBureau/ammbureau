@@ -3,6 +3,7 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 71 Archive Integrity and Round20 Baseline Reproduction](./ROUND71_ARCHIVE_INTEGRITY_AND_BASELINE_REPRODUCTION_2026-12-04.md) — independently verifies all 85 preserved archives against the manifest, reproduces Round20's 244 offline tests and 70 syntax checks, and records exact build/runtime blockers.
 - [Round 70 Live Repository State Reconciliation](./ROUND70_LIVE_REPOSITORY_STATE_RECONCILIATION_2026-12-04.md) — fresh live GitHub branch/PR audit; 17 branches including the audit branch, PRs #14–#19 merged, canonical application source still absent from `main`, 97-row inventory and release blockers.
 - [Round 69 Tenant Model Coverage Audit](./ROUND69_TENANT_MODEL_COVERAGE_AUDIT_2026-12-04.md) — verifies isolation-plugin coverage across 25 tenant-owned models, startup index initialization for 26 models, and 254 offline tests; no live MongoDB claim.
 - [Round 68 Route Inventory Freshness and Authorization Contract](./ROUND68_ROUTE_INVENTORY_FRESHNESS_2026-12-04.md) — refreshes all 106 route line references in the isolated candidate, tightens exact route-count and duplicate checks, and verifies 251 offline tests; no runtime claim.
@@ -27,7 +28,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - Historical documents and archives remain evidence; do not silently overwrite them.
 - 85 original archives were inventoried; 143 normalized paths diverge across the full 85-archive recovery inventory. The Round66 pairwise matrix is a separate Round20-versus-Iteration16 comparison.
 - Round20 and Iteration16 remain separate candidate lineages, not canonical application source.
-- PRs #14–#19 merged documentation/recovery-only changes; PR #17 includes an isolated patch artifact, not application-source integration.
-- The Round70 audit recorded 17 branches including its audit branch and zero open PRs at audit start; see the report for the exact branch inventory.
+- PRs #14–#20 merged documentation/recovery-only changes; PR #17 includes an isolated patch artifact, not application-source integration.
+- The Round71 audit recorded 18 branches including its audit branch and zero open PRs at audit start; Round70's 17-branch count is historical. See the report for the exact current branch inventory.
 - Main branch protection remains open under issue #1; issues #3 and #4 track MAC demo-data lifecycle and cleanup integrity. Issue #6 tracks reproducible dependency installation and build.
-- Production remains NO-GO; see Round45–70 reports for dated evidence and limitations.
+- Production remains NO-GO; see Round45–71 reports for dated evidence and limitations.
