@@ -8,14 +8,13 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
+- Latest live repository state: [Round70 live repository state reconciliation](docs/ROUND70_LIVE_REPOSITORY_STATE_RECONCILIATION_2026-12-04.md) — 17 branches including the Round70 audit branch, zero open PRs at audit start, PRs #14–#19 confirmed merged, source still absent from `main`, and current release blockers.
 - Latest tenant-model coverage audit: [Round69 tenant model coverage](docs/ROUND69_TENANT_MODEL_COVERAGE_AUDIT_2026-12-04.md) — all 25 tenant-owned models use the isolation plugin, all 26 API models initialize indexes, and the candidate offline suite passes 254/254; static checks only.
-
 - Latest route inventory freshness audit: [Round68 route inventory and authorization contract](docs/ROUND68_ROUTE_INVENTORY_FRESHNESS_2026-12-04.md) — candidate-only; 106 unique routes, all inventory source-line references refreshed, 251 offline tests and 71 syntax checks pass.
-
 - Latest isolated tenant hardening: [Round67 tenant isolation and demo metadata hardening](docs/ROUND67_TENANT_DEMO_METADATA_HARDENING_2026-12-04.md) — 250 offline tests and 71 syntax checks pass; candidate-only patch, build/runtime blocked.
 - Latest file-level source inventory: [Round66 Round20/Iteration16 file inventory matrix](docs/ROUND66_ROUND20_ITERATION16_FILE_INVENTORY_2026-12-04.md) — 114 shared paths, 66 content divergences, 119 Round20-only project paths and 49 Iteration16-only project paths.
 - Latest source-lineage comparison: [Round65 semantic source-lineage comparison](docs/ROUND65_SEMANTIC_SOURCE_LINEAGE_COMPARISON_2026-12-04.md) — byte-exact comparison of nine high-risk shared files, route-surface difference, security/feature trade-offs and candidate disposition.
-- Latest repository governance reconciliation: [Round64 repository status and governance reconciliation](docs/ROUND64_REPOSITORY_STATUS_RECONCILIATION_2026-12-04.md) — current 11-branch inventory, open-PR snapshot, source-presence check and release blockers.
+- Latest repository governance reconciliation: [Round64 repository status and governance reconciliation](docs/ROUND64_REPOSITORY_STATUS_RECONCILIATION_2026-12-04.md) — historical 11-branch inventory, open-PR snapshot, source-presence check and release blockers.
 - Latest isolated source hardening: [Round63 session claim boundary hardening](docs/ROUND63_SESSION_CLAIM_HARDENING_2026-12-04.md) — 249 offline tests and 71 syntax checks pass; candidate-only.
 - Latest fresh reproduction and lineage audit: [Round62 Round61 recheck and Round42 lineage audit](docs/ROUND62_ROUND61_RECHECK_AND_ROUND42_LINEAGE_AUDIT_2026-12-04.md).
 - Latest source-lineage and runtime audit: [Round61 source lineage and runtime verification](docs/ROUND61_SOURCE_LINEAGE_AND_RUNTIME_VERIFICATION_2026-12-04.md).
@@ -57,7 +56,7 @@ The current recovered backlog has **97 requirement rows**, not 97 independently 
 
 ## Repository governance and safety
 
-PRs #14–#16 merged documentation/recovery-only changes. The default branch protection blocker remains open under issue #1; the application source tree is still absent from `main`.
+PRs #14–#19 merged documentation/recovery-only changes. PR #17 records a candidate patch artifact but does not integrate the application source tree. The Round70 live inventory records 17 branches including its audit branch and zero open PRs at audit start. The default branch protection blocker remains open under issue #1; the application source tree is still absent from `main`.
 
 Never commit real credentials, production environment files, tokens, database passwords, private keys or personal data. Use synthetic test data only. Do not promote an isolated recovery candidate to canonical source until its provenance, divergent files, clean build and runtime acceptance have been verified.
 
