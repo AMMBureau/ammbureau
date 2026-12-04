@@ -8,7 +8,8 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
-- Latest source-lineage and runtime audit: [Round61 source lineage and runtime verification](docs/ROUND61_SOURCE_LINEAGE_AND_RUNTIME_VERIFICATION_2026-12-04.md).\n- Latest repository status: [Round60 current repository status reconciliation](docs/ROUND60_CURRENT_REPOSITORY_STATUS_2026-12-04.md).
+- Latest source-lineage and runtime audit: [Round61 source lineage and runtime verification](docs/ROUND61_SOURCE_LINEAGE_AND_RUNTIME_VERIFICATION_2026-12-04.md).
+- Latest repository status: [Round60 current repository status reconciliation](docs/ROUND60_CURRENT_REPOSITORY_STATUS_2026-12-04.md).
 - Latest demo-data/evidence issue reconciliation: [Round58 candidate evidence reconciliation](docs/ROUND58_DEMO_DATA_EVIDENCE_RECONCILIATION_2026-12-04.md).
 - Latest Round20 baseline reproduction: [Round56 fresh candidate reproduction](docs/ROUND56_ROUND20_FRESH_REPRODUCTION_2026-12-04.md) — SHA-256 verified; 244 offline tests passed; 70/70 JavaScript syntax checks passed.
 - Separate Round52 patched candidate: [Round53 independent verification](docs/ROUND53_ROUND52_PATCH_INDEPENDENT_VERIFICATION_2026-12-04.md) — 249 offline tests passed. This is not the Round20 baseline and is not integrated.
