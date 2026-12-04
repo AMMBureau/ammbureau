@@ -300,3 +300,6 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - These snapshots are materially divergent; neither is declared canonical. No application source has been integrated into `main`.
 - Requirements inventory remains 97 rows; production-certified remains **0/97**; production remains **NO-GO**.
 - Evidence: [Round48 archive candidate comparison](./ROUND48_ARCHIVE_CANDIDATE_COMPARISON_2026-12-04.md).
+
+
+- Follow-up scan of all 85 source ZIPs found **zero** npm lockfiles among package-lock, npm-shrinkwrap, pnpm, yarn or Bun lockfile names. A reproducible lockfile must be generated only after the canonical manifest/config set is selected and a clean install succeeds.
