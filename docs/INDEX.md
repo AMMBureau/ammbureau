@@ -3,6 +3,7 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 64 Repository Status and Governance Reconciliation](./ROUND64_REPOSITORY_STATUS_RECONCILIATION_2026-12-04.md) — fresh 11-branch inventory, zero-open-PR snapshot, canonical source-presence check, and issues #1/#3/#4/#6.
 - [Round 63 Session Claim Boundary Hardening](./ROUND63_SESSION_CLAIM_HARDENING_2026-12-04.md) — restricts optional session claims to typed MFA state; includes regression tests and explicitly retains runtime/build NO-GO gates.
 - [Round 62 Round61 Recheck and Round42 Lineage Audit](./ROUND62_ROUND61_RECHECK_AND_ROUND42_LINEAGE_AUDIT_2026-12-04.md) — fresh 247-test/71-syntax reproduction, Round42 manifest-vs-Round20 hash comparison, Round43 checksum boundary, and canonical GitHub recheck.
 - [Round 61 Source Lineage and Runtime Verification](./ROUND61_SOURCE_LINEAGE_AND_RUNTIME_VERIFICATION_2026-12-04.md) — verifies all 85 archived ZIPs, compares Round20/Iteration16, records 247 isolated candidate tests, and preserves the CSRF patch.
@@ -14,7 +15,7 @@
 - [Round 54 Dependency Install Retry](./ROUND54_DEPENDENCY_INSTALL_RETRY_2026-12-04.md) — npm install timeout; no node_modules or lockfile generated.
 - [Round 53 Round52 Patch Independent Verification](./ROUND53_ROUND52_PATCH_INDEPENDENT_VERIFICATION_2026-12-04.md) — patched candidate test result (249/249); candidate-only.
 - [Round 52 Demo Cleanup Remediation Patch](./ROUND52_DEMO_CLEANUP_REMEDIATION_PATCH_2026-12-04.md) — candidate-only patch; build/runtime remain blocked.
-- [Round 51 Demo Cleanup Completeness Audit](./ROUND51_DEMO_CLEANUP_COMPLETENESS_AUDIT_2026-12-04.md) — cleanup inventory and audit persistence findings; issue #4.
+- [Round 51 Demo Batch Cleanup Completeness Audit](./ROUND51_DEMO_CLEANUP_COMPLETENESS_AUDIT_2026-12-04.md) — cleanup inventory and audit persistence findings; issue #4.
 - [Round 50 MAC Demo-Data Lifecycle Gap Audit](./ROUND50_MAC_DEMO_DATA_LIFECYCLE_GAP_AUDIT_2026-12-04.md) — runtime enable/disable and hide/unhide gaps; issue #3.
 - [Round 49 Deployment/Security Comparison](./ROUND49_DEPLOYMENT_SECURITY_COMPARISON_2026-12-04.md) — static Compose comparison; no runtime claims.
 - [Round 48 Archive Candidate Comparison](./ROUND48_ARCHIVE_CANDIDATE_COMPARISON_2026-12-04.md) — Round20 and Iteration16 remain divergent candidates.
@@ -34,6 +35,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - 85 original archives were inventoried. Source comparison found 143 normalized paths with divergent contents; do not overlay source packages before provenance-aware reconciliation.
 - Round20 and Iteration16 are preserved candidate lineages, not canonical application source.
 - PR #2 and PR #5 were merged documentation-only; application source was not integrated.
-- Latest repository audit observed three branches and no open pull requests. Recheck state before future merges.
-- Main branch protection remains open under issue #1; issues #3 and #4 track MAC demo-data lifecycle and cleanup integrity. Later candidate evidence is recorded in Round58 but remains unintegrated and unverified at runtime.
-- Production remains NO-GO; see Round45–58 reports for dated evidence and limitations.
+- Latest repository audit observed 11 branches and no open pull requests at the Round64 pre-PR snapshot. Recheck state before future merges.
+- Main branch protection remains open under issue #1; issues #3 and #4 track MAC demo-data lifecycle and cleanup integrity. Issue #6 tracks reproducible dependency installation and build. Later candidate evidence remains unintegrated and unverified at runtime.
+- Production remains NO-GO; see Round45–64 reports for dated evidence and limitations.
