@@ -8,12 +8,11 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
+- Latest repository governance reconciliation: [Round64 repository status and governance reconciliation](docs/ROUND64_REPOSITORY_STATUS_RECONCILIATION_2026-12-04.md) — current 11-branch inventory, open-PR snapshot, source-presence check and release blockers.
 - Latest isolated source hardening: [Round63 session claim boundary hardening](docs/ROUND63_SESSION_CLAIM_HARDENING_2026-12-04.md) — 249 offline tests and 71 syntax checks pass; the patch hardens optional session claims but remains candidate-only.
-
 - Latest fresh reproduction and lineage audit: [Round62 Round61 recheck and Round42 lineage audit](docs/ROUND62_ROUND61_RECHECK_AND_ROUND42_LINEAGE_AUDIT_2026-12-04.md) — reruns 247 offline tests and 71 syntax checks; confirms Round42 is a materially divergent candidate and `main` remains documentation-only.
-
 - Latest source-lineage and runtime audit: [Round61 source lineage and runtime verification](docs/ROUND61_SOURCE_LINEAGE_AND_RUNTIME_VERIFICATION_2026-12-04.md).
-- Latest repository status: [Round60 current repository status reconciliation](docs/ROUND60_CURRENT_REPOSITORY_STATUS_2026-12-04.md).
+- Latest repository status: [Round60 current repository status](docs/ROUND60_CURRENT_REPOSITORY_STATUS_2026-12-04.md).
 - Latest demo-data/evidence issue reconciliation: [Round58 candidate evidence reconciliation](docs/ROUND58_DEMO_DATA_EVIDENCE_RECONCILIATION_2026-12-04.md).
 - Latest Round20 baseline reproduction: [Round56 fresh candidate reproduction](docs/ROUND56_ROUND20_FRESH_REPRODUCTION_2026-12-04.md) — SHA-256 verified; 244 offline tests passed; 70/70 JavaScript syntax checks passed.
 - Separate Round52 patched candidate: [Round53 independent verification](docs/ROUND53_ROUND52_PATCH_INDEPENDENT_VERIFICATION_2026-12-04.md) — 249 offline tests passed. This is not the Round20 baseline and is not integrated.
@@ -56,7 +55,7 @@ The current recovered backlog has **97 requirement rows**, not 97 independently 
 
 ## Repository governance and safety
 
-The latest audit observed three branches and no open pull requests; PR #2 and PR #5 are merged documentation-only changes. The default branch protection blocker remains open. Recheck GitHub state before future merge decisions.
+The latest audit observed **11 branches** and **0 open pull requests** at the time of the Round64 pre-PR snapshot. The default branch protection blocker remains open under issue #1. See the Round64 report for the exact branch list and evidence boundary.
 
 Never commit real credentials, production environment files, tokens, database passwords, private keys or personal data. Use synthetic test data only. Do not promote an isolated recovery candidate to canonical source until its provenance, divergent files, clean build and runtime acceptance have been verified.
 
