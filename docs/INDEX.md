@@ -3,6 +3,7 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 56 Fresh Round20 Candidate Reproduction](./ROUND56_ROUND20_FRESH_REPRODUCTION_2026-12-04.md) — verified stored ZIP checksum, reproduced 244 offline tests and 70 JavaScript syntax checks; dependency/build/runtime remain blocked.
 - [Round 55 Repository Continuation and Merge Verification](./ROUND55_REPOSITORY_CONTINUATION_AND_MERGE_VERIFICATION_2026-12-04.md) — verifies documentation-only PR #2 squash-merged to main, zero open PRs, and preserves unresolved source, build, runtime and production gates.
 - [Round 54 Dependency Install Retry](./ROUND54_DEPENDENCY_INSTALL_RETRY_2026-12-04.md) — npm install timeout; no node_modules or lockfile generated.
 - [Round 53 Round52 Patch Independent Verification](./ROUND53_ROUND52_PATCH_INDEPENDENT_VERIFICATION_2026-12-04.md) — patched candidate test result (249/249); candidate-only.

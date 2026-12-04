@@ -381,3 +381,16 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - MAC runtime enable/disable and data hide/unhide remain open in issue #3. Cleanup integrity and live storage verification remain open in issue #4. Branch protection remains open in issue #1.
 - Requirements inventory remains 97 rows (15 source-implemented/runtime-unverified, 12 foundation, 25 partial, 40 planned, 2 release gates, 3 prototype/concept/metadata); production-certified remains 0/97. Production remains NO-GO.
 - Evidence: Round55 repository continuation and merge verification report.
+
+
+## Round 56 fresh Round20 candidate reproduction — 4 December 2026
+
+- Retrieved the Round20 source candidate from the Library handoff folder and verified SHA-256 `3639f2189be5a4333451bd4263778b987b2f8f5641450efc0b55e4fd0cf2433e` against its stored checksum.
+- Fresh `npm run test:offline`: **244 passed, 0 failed, 0 skipped** in the isolated candidate.
+- Node syntax checks: **70/70 passed** across JavaScript/MJS files in scripts, server and src.
+- Dependency installation exceeded the 90-second execution limit; no node_modules or lockfile was produced.
+- `npm run build` remains blocked by TS2688 missing `vite/client` type definitions.
+- No MongoDB/API, evidence storage, browser E2E or deployment runtime was run. Round20 remains candidate-only and must not be conflated with the separately patched Round52 candidate (249 tests).
+- Round20/Iteration16 source reconciliation remains unresolved; 66 of 114 shared normalized paths differ. No application source was imported into main.
+- Requirement inventory remains 97 rows and production-certified remains 0/97. Production remains **NO-GO**.
+- Evidence: [Round56 fresh Round20 candidate reproduction](./ROUND56_ROUND20_FRESH_REPRODUCTION_2026-12-04.md).
