@@ -303,3 +303,14 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 
 
 - Follow-up scan of all 85 source ZIPs found **zero** npm lockfiles among package-lock, npm-shrinkwrap, pnpm, yarn or Bun lockfile names. A reproducible lockfile must be generated only after the canonical manifest/config set is selected and a clean install succeeds.
+
+
+### Round 49 deployment/security comparison — 4 December 2026
+
+- Static YAML parsing passed for both candidate Compose files; referenced Dockerfiles and Round20's MongoDB initialization bind mount exist. No Docker build or runtime was performed.
+- Round20 includes a dedicated MongoDB app user, ClamAV, required evidence-encryption key and dedicated evidence volume. Iteration16's API uses MongoDB root credentials and its Compose does not define ClamAV/evidence-volume settings.
+- Iteration16 does not publish the API port to the host; Round20 binds its API port to loopback only. Both are restrictive host-exposure configurations in different ways.
+- Round20 contains 20 server-side .mjs files and copies them via wildcard; Iteration16 contains 3 and explicitly copies them. Final integration must reconcile the compiled module set.
+- Preserve Round20 deployment controls as requirements and Iteration16 security/privacy tests as candidate material; neither archive is declared canonical.
+- No application source merged to main; 97 requirements remain, production-certified 0/97, production NO-GO.
+- Evidence: [Round49 deployment/security configuration comparison](./ROUND49_DEPLOYMENT_SECURITY_COMPARISON_2026-12-04.md).
