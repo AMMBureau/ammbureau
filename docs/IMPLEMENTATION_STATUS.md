@@ -314,3 +314,14 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Preserve Round20 deployment controls as requirements and Iteration16 security/privacy tests as candidate material; neither archive is declared canonical.
 - No application source merged to main; 97 requirements remain, production-certified 0/97, production NO-GO.
 - Evidence: [Round49 deployment/security configuration comparison](./ROUND49_DEPLOYMENT_SECURITY_COMPARISON_2026-12-04.md).
+
+
+### Round 50 MAC demo-data lifecycle audit — 4 December 2026
+
+- Static inspection of Round20 confirms synthetic batch tagging, status/inventory, environment-gated seeding, MAC generation/count refresh, one-time credential display and batch deletion with an audit event.
+- The required MAC runtime enable/disable toggle is missing; current enablement is environment-only.
+- A true hide/unhide feature for synthetic records is missing. The current "Hide credentials" control only hides the one-time password display.
+- Batch deletion exists in source, but live MongoDB cleanup, tenant-boundary negatives, derived-record coverage and zero-remnant verification remain untested.
+- Created [GitHub issue #3](https://github.com/AMMBureau/ammbureau/issues/3) with required design, controls and acceptance criteria.
+- This is candidate-only static evidence; no source integrated to main. Inventory remains 97 requirements, production-certified 0/97; production NO-GO.
+- Evidence: [Round50 MAC demo-data lifecycle gap audit](./ROUND50_MAC_DEMO_DATA_LIFECYCLE_GAP_AUDIT_2026-12-04.md).
