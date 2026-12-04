@@ -325,3 +325,14 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Created [GitHub issue #3](https://github.com/AMMBureau/ammbureau/issues/3) with required design, controls and acceptance criteria.
 - This is candidate-only static evidence; no source integrated to main. Inventory remains 97 requirements, production-certified 0/97; production NO-GO.
 - Evidence: [Round50 MAC demo-data lifecycle gap audit](./ROUND50_MAC_DEMO_DATA_LIFECYCLE_GAP_AUDIT_2026-12-04.md).
+
+
+### Round 51 demo batch cleanup completeness — 4 December 2026
+
+- Re-ran Round20 candidate `npm run test:offline`: 244 passed, 0 failed, 0 skipped. This is offline source-level validation only.
+- Static inventory found 25 tenant-owned models. The demo cleanup registry covers 17; AuthToken is handled separately. Seven other models are not classified or purged: ModerationCase, ModerationEvidence, ModerationAppeal, ErasureLegalHold, ErasurePlan, ErasureReceipt and AuditLog.
+- Audit/legal/safeguarding records require explicit retention classification; do not blindly delete them. Moderation evidence requires external object-storage cleanup verification.
+- Shared audit helper swallows AuditLog.create failures; demo cleanup can return success while claiming an audit was retained even if persistence failed.
+- Created [GitHub issue #4](https://github.com/AMMBureau/ammbureau/issues/4) for authoritative cleanup inventory, retention classification, object cleanup and fail-closed receipts.
+- Issues #3 and #4 are candidate-only remediation; no source code integrated into main. Production remains NO-GO.
+- Evidence: [Round51 demo cleanup completeness audit](./ROUND51_DEMO_CLEANUP_COMPLETENESS_AUDIT_2026-12-04.md).
