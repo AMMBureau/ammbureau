@@ -3,12 +3,13 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 70 Live Repository State Reconciliation](./ROUND70_LIVE_REPOSITORY_STATE_RECONCILIATION_2026-12-04.md) — fresh live GitHub branch/PR audit; 17 branches including the audit branch, PRs #14–#19 merged, canonical application source still absent from `main`, 97-row inventory and release blockers.
 - [Round 69 Tenant Model Coverage Audit](./ROUND69_TENANT_MODEL_COVERAGE_AUDIT_2026-12-04.md) — verifies isolation-plugin coverage across 25 tenant-owned models, startup index initialization for 26 models, and 254 offline tests; no live MongoDB claim.
 - [Round 68 Route Inventory Freshness and Authorization Contract](./ROUND68_ROUTE_INVENTORY_FRESHNESS_2026-12-04.md) — refreshes all 106 route line references in the isolated candidate, tightens exact route-count and duplicate checks, and verifies 251 offline tests; no runtime claim.
 - [Round 67 Tenant Isolation and Demo Metadata Hardening](./ROUND67_TENANT_DEMO_METADATA_HARDENING_2026-12-04.md) — candidate patch hardens tenant/demo metadata ownership and aggregation/query guards; 250 offline tests and 71 syntax checks pass; build/runtime remain blocked.
-- [Round 66 Round20/Iteration16 File Inventory Matrix](./ROUND66_ROUND20_ITERATION16_FILE_INVENTORY_2026-12-04.md) — exact pairwise path counts, all 66 shared-but-divergent paths, one-sided server/test inventory and prioritized reconciliation plan.
+- [Round 66 Round20/Iteration16 File Inventory Matrix](./ROUND66_ROUND20_ITERATION16_FILE_INVENTORY_2026-12-04.md) — exact pairwise path counts, all 66 shared-but-divergent paths, one-sided server and test-support inventories and prioritized reconciliation plan.
 - [Round 65 Semantic Source-Lineage Comparison](./ROUND65_SEMANTIC_SOURCE_LINEAGE_COMPARISON_2026-12-04.md) — byte-exact Round20/Iteration16 comparison of high-risk files, route-surface differences, security trade-offs and no-wholesale-import disposition.
-- [Round 64 Repository Status and Governance Reconciliation](./ROUND64_REPOSITORY_STATUS_RECONCILIATION_2026-12-04.md) — fresh 11-branch inventory, zero-open-PR snapshot, canonical source-presence check, and issues #1/#3/#4/#6.
+- [Round 64 Repository Status and Governance Reconciliation](./ROUND64_REPOSITORY_STATUS_RECONCILIATION_2026-12-04.md) — historical 11-branch inventory, zero-open-PR snapshot, canonical source-presence check, and issues #1/#3/#4/#6.
 - [Round 63 Session Claim Boundary Hardening](./ROUND63_SESSION_CLAIM_HARDENING_2026-12-04.md) — restricts optional session claims to typed MFA state; includes regression tests and explicitly retains runtime/build NO-GO gates.
 - [Round 62 Round61 Recheck and Round42 Lineage Audit](./ROUND62_ROUND61_RECHECK_AND_ROUND42_LINEAGE_AUDIT_2026-12-04.md) — fresh 247-test/71-syntax reproduction, Round42 manifest-vs-Round20 hash comparison, Round43 checksum boundary, and canonical GitHub recheck.
 - [Round 61 Source Lineage and Runtime Verification](./ROUND61_SOURCE_LINEAGE_AND_RUNTIME_VERIFICATION_2026-12-04.md) — verifies all 85 archived ZIPs, compares Round20/Iteration16, records 247 isolated candidate tests, and preserves the CSRF patch.
@@ -24,8 +25,9 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 ## Governance
 - GitHub source plus fresh evidence from its exact commit govern implementation status.
 - Historical documents and archives remain evidence; do not silently overwrite them.
-- 85 original archives were inventoried; 143 normalized paths diverge across the full archive family. The Round66 pairwise matrix is a separate Round20-versus-Iteration16 comparison.
+- 85 original archives were inventoried; 143 normalized paths diverge across the full 85-archive recovery inventory. The Round66 pairwise matrix is a separate Round20-versus-Iteration16 comparison.
 - Round20 and Iteration16 remain separate candidate lineages, not canonical application source.
-- PRs #14–#16 merged documentation/recovery-only changes; application source was not integrated.
+- PRs #14–#19 merged documentation/recovery-only changes; PR #17 includes an isolated patch artifact, not application-source integration.
+- The Round70 audit recorded 17 branches including its audit branch and zero open PRs at audit start; see the report for the exact branch inventory.
 - Main branch protection remains open under issue #1; issues #3 and #4 track MAC demo-data lifecycle and cleanup integrity. Issue #6 tracks reproducible dependency installation and build.
-- Production remains NO-GO; see Round45–67 reports for dated evidence and limitations.
+- Production remains NO-GO; see Round45–70 reports for dated evidence and limitations.
