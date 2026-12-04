@@ -45,3 +45,12 @@ Round20's `npm run build` failed at TypeScript TS2688 because `vite/client` type
 ## Release and module accounting
 
 The requirements inventory remains **97 rows** (15 source-implemented/runtime-unverified, 12 foundation, 25 partial, 40 planned, 2 release gates, 3 prototype/concept/metadata). Production-certified remains **0/97**. These two archive test runs do not change module completion status. Production remains **NO-GO**.
+
+
+## Dependency provenance scan across all 85 archives
+
+A separate inventory pass inspected every file entry in all 85 nested source ZIPs for supported npm lockfile names: `package-lock.json`, `npm-shrinkwrap.json`, `pnpm-lock.yaml`, `yarn.lock`, `bun.lock` and `bun.lockb`.
+
+- Lockfiles found: **0**
+- The Round20 and Iteration16 package manifests declare the same direct dependency and dev-dependency version ranges, but their npm scripts differ.
+- No lockfile should be fabricated from a partial or guessed dependency tree. Select and validate the manifest/config set, then generate a lockfile from a successful clean install against the intended registry/cache.
