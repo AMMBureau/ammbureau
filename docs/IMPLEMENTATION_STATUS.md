@@ -1,4 +1,4 @@
-# AMMB Implementation Status — 2 December 2026
+# AMMB Implementation Status — 3 December 2026
 
 > **Release decision: NO-GO.** The canonical GitHub `main` branch is still documentation-only. The application source described below exists in isolated recovery-candidate archives and has not been merged into `main`. “Source implemented” means code is present in that candidate, not that the feature is runtime-verified, secure in production, or approved for release.
 
@@ -84,7 +84,9 @@ All these areas still require the specific live tests and completion gates below
 
 - Round32 offline suite: **271 passed, 0 failed, 0 skipped**, including after patch extraction. Focused evidence access-audit tests: **3 passed, 0 failed**; syntax checks passed.
 - Evidence-list and download access now emit fail-closed audit events in the isolated candidate: if audit persistence fails, the API withholds the sensitive response. Other audit workflows still use the best-effort helper.
-- Runtime preflight remains **0/15 blocked**; build remains blocked by missing `vite/client` types.\n\n## Source-control and evidence governance
+- Runtime preflight remains **0/15 blocked**; build remains blocked by missing `vite/client` types.
+
+## Source-control and evidence governance
 
 - Canonical repository: `AMMBureau/ammbureau`.
 - `main` contains project documentation; application source remains in isolated recovery candidates.
@@ -221,3 +223,13 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Full offline suite: **302 passed, 0 failed, 0 skipped**; new focused contracts: **2 passed**.
 - Runtime preflight remains **0/15 passed; 15 blocked**. Build remains blocked by missing `vite/client` type definitions. No live database or deployment action was performed.
 - Candidate-only application change; no application source merged to canonical `main`; production remains **NO-GO**.
+
+
+## Round 43 verification snapshot — 3 December 2026
+
+- Isolated Round43 recovery candidate offline suite: **302 passed, 0 failed, 0 skipped**; clean-extraction retest also **302/302**.
+- Chapter analytics regression contracts: **2 passed**; member counts use the canonical `Member.chapterId` projection and unassigned chapter administrators fail closed.
+- Runtime preflight: **0/15 passed; 15 blocked**. Project dependencies and lockfile are absent; Docker, Podman, MongoDB and ClamAV runtimes are unavailable; npm registry DNS returned `ECONNREFUSED`.
+- Build: blocked by `TS2688: Cannot find type definition file for 'vite/client'`.
+- No live MongoDB/Atlas connection, API integration test, browser E2E, Vercel environment mutation or deployment was performed.
+- These are isolated candidate results, not verification of source integrated into `main`. The canonical `main` branch remains documentation-only; production remains **NO-GO**.
