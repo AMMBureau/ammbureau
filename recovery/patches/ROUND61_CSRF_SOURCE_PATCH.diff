@@ -1,0 +1,53 @@
+--- a/server/index.ts
++++ b/server/index.ts
+@@ -62,6 +62,20 @@
+ const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+ app.use(cors({ origin: clientOrigin, credentials: true }));
+ app.use((req,res,next)=>{const origin=req.headers.origin;if(origin&&origin!==clientOrigin){res.status(403).json({error:'Cross-origin request denied.'});return;}next();});
++// CSRF defense for browser-cookie authenticated mutations. Bearer-token clients are
++// not ambient-cookie authenticated and may use non-browser clients without Origin.
++app.use((req,res,next)=>{
++  const method=req.method.toUpperCase();
++  if(!['POST','PUT','PATCH','DELETE'].includes(method)){next();return;}
++  const cookie=req.headers.cookie||'';
++  const hasSessionCookie=cookie.split(';').some(part=>part.trim().startsWith('ammb_session='));
++  if(!hasSessionCookie){next();return;}
++  const origin=req.headers.origin;
++  let effectiveOrigin=origin;
++  if(!effectiveOrigin&&req.headers.referer){try{effectiveOrigin=new URL(req.headers.referer).origin;}catch{effectiveOrigin=undefined;}}
++  if(effectiveOrigin!==clientOrigin){res.status(403).json({error:'CSRF origin validation failed.'});return;}
++  next();
++});
+ app.use((req,res,next)=>express.json({limit:req.path.endsWith('/evidence/upload')?'14mb':'300kb'})(req,res,next));
+ app.use((req, res, next) => { res.setHeader('X-Content-Type-Options','nosniff'); res.setHeader('X-Frame-Options','DENY'); res.setHeader('Referrer-Policy','strict-origin-when-cross-origin'); res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()'); res.setHeader('Cache-Control','no-store'); if (isProd) res.setHeader('Strict-Transport-Security','max-age=31536000; includeSubDomains'); next(); });
+
+--- a/package.json
++++ b/package.json
+@@ -18,7 +18,7 @@
+     "test:security": "node --test scripts/security-tests.mjs",
+     "test:demo-data": "node --test scripts/demo-data-safety-tests.mjs",
+     "test:offline-contracts": "node --test scripts/offline-contract-tests.mjs",
+-    "test:offline": "node --test scripts/offline-contract-tests.mjs scripts/demo-data-safety-tests.mjs scripts/security-tests.mjs scripts/privacy-consent-contract-tests.mjs scripts/notification-preferences-contract-tests.mjs scripts/notification-dispatcher-contract-tests.mjs scripts/notification-lease-tests.mjs scripts/tenant-entitlements-contract-tests.mjs scripts/entitlement-enforcement-contract-tests.mjs scripts/authorization-contract-tests.mjs scripts/production-compose-safety-tests.mjs scripts/tenant-boundary-contract-tests.mjs scripts/tenant-query-safety-tests.mjs scripts/route-rate-limiter-tests.mjs scripts/mfa-crypto-tests.mjs scripts/route-authorization-audit-tests.mjs scripts/moderation-workflow-contract-tests.mjs scripts/evidence-storage-tests.mjs scripts/live-http-security-contract-tests.mjs scripts/holistic-audit-safety-tests.mjs scripts/runtime-preflight-contract-tests.m scripts/local-env-setup-contract-tests.mjs scripts/erasure-governance-contract-tests.mjs scripts/erasure-lifecycle-safety-tests.mjs scripts/disposable-erasure-executor-tests.mjs scripts/mfa-enrollment-ui-tests.mjs scripts/api-client-contract-tests.mjs scripts/privacy-export-contract-tests.mjs scripts/runtime-artifact-contract-tests.mjs scripts/nginx-security-header-contract-tests.mjs scripts/account-access-change-session-revocation-tests.mjs scripts/block-list-atomic-limit-tests.mjs scripts/discovery-pagination-boundary-tests.mjs scripts/moderation-appeal-claim-tests.mjs scripts/moderation-appeal-decision-tests.mjs scripts/moderation-appeal-submission-tests.mjs scripts/moderation-enforcement-compensation-tests.mjs scripts/moderation-appeal-decision-commit-tests.mjs scripts/account-role-chapter-commit-tests.mjs scripts/moderation-suspension-expiry-tests.mjs scripts/moderation-suspension-expiry-contract-tests.mjs scripts/moderation-evidence-upload-compensation-tests.mjs scripts/moderation-evidence-upload-compensation-contract-tests.mjs scripts/moderation-report-case-creation-tests.mjs scripts/moderation-report-case-creation-contract-tests.mjs",
++    "test:offline": "node --test scripts/offline-contract-tests.mjs scripts/demo-data-safety-tests.mjs scripts/security-tests.mjs scripts/csrf-contract-tests.mjs scripts/privacy-consent-contract-tests.mjs scripts/notification-preferences-contract-tests.mjs scripts/notification-dispatcher-contract-tests.mjs scripts/notification-lease-tests.mjs scripts/tenant-entitlements-contract-tests.mjs scripts/entitlement-enforcement-contract-tests.mjs scripts/authorization-contract-tests.mjs scripts/production-compose-safety-tests.mjs scripts/tenant-boundary-contract-tests.mjs scripts/tenant-query-safety-tests.mjs scripts/route-rate-limiter-tests.mjs scripts/mfa-crypto-tests.mjs scripts/route-authorization-audit-tests.mjs scripts/moderation-workflow-contract-tests.mjs scripts/evidence-storage-tests.mjs scripts/live-http-security-contract-tests.mjs scripts/holistic-audit-safety-tests.mjs scripts/runtime-preflight-contract-tests.m scripts/local-env-setup-contract-tests.mjs scripts/erasure-governance-contract-tests.mjs scripts/erasure-lifecycle-safety-tests.mjs scripts/disposable-erasure-executor-tests.mjs scripts/mfa-enrollment-ui-tests.mjs scripts/api-client-contract-tests.mjs scripts/privacy-export-contract-tests.mjs scripts/runtime-artifact-contract-tests.mjs scripts/nginx-security-header-contract-tests.mjs scripts/account-access-change-session-revocation-tests.mjs scripts/block-list-atomic-limit-tests.mjs scripts/discovery-pagination-boundary-tests.mjs scripts/moderation-appeal-claim-tests.mjs scripts/moderation-appeal-decision-tests.mjs scripts/moderation-appeal-submission-tests.mjs scripts/moderation-enforcement-compensation-tests.mjs scripts/moderation-appeal-decision-commit-tests.mjs scripts/account-role-chapter-commit-tests.mjs scripts/moderation-suspension-expiry-tests.mjs scripts/moderation-suspension-expiry-contract-tests.mjs scripts/moderation-evidence-upload-compensation-tests.mjs scripts/moderation-evidence-upload-compensation-contract-tests.mjs scripts/moderation-report-case-creation-tests.mjs scripts/moderation-report-case-creation-contract-tests.mjs",
+     "test:privacy-consent": "node --test scripts/privacy-consent-contract-tests.mjs",
+     "test:notification-preferences": "node --test scripts/notification-preferences-contract-tests.mjs",
+     "test:notification-dispatcher": "node --test scripts/notification-dispatcher-contract-tests.mjs",
+--- /dev/null
++++ b/scripts/csrf-contract-tests.mjs
+@@ -0,0 +1,16 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++const source=fs.readFileSync(new URL('../server/index.ts',import.meta.url),'utf8');
++test('CSRF guard applies only to mutating HTTP methods',()=>{
++  assert.match(source,/\['POST','PUT','PATCH','DELETE'\]\.includes\(method\)/);
++});
++test('CSRF guard identifies session cookie and validates Origin or Referer',()=>{
++  assert.match(source,/startsWith\('ammb_session='\)/);
++  assert.match(source,/new URL\(req\.headers\.referer\)\.origin/);
++  assert.match(source,/effectiveOrigin!==clientOrigin/);
++  assert.match(source,/CSRF origin validation failed/);
++});
++test('CSRF guard does not block bearer-only non-cookie requests',()=>{
++  assert.match(source,/if\(!hasSessionCookie\)\{next\(\);return;\}/);
++});

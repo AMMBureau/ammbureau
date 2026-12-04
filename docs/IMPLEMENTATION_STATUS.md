@@ -427,3 +427,19 @@ Evidence: [Round57 current repository status reconciliation](./ROUND57_CURRENT_R
 - Evidence: [Round58 demo-data and evidence-cleanup reconciliation](./ROUND58_DEMO_DATA_EVIDENCE_RECONCILIATION_2026-12-04.md).
 
 **Production status: NO-GO.**
+
+
+## Round 61 — source-lineage and runtime verification (4 December 2026)
+
+- Recovered the full 85-archive handoff bundle. All 85 ZIP SHA-256 values matched `evidence/archive_manifest.csv`; all 85 ZIP integrity checks passed.
+- Confirmed exact Round20 archive SHA-256 `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`. Its 233-file source tree passed 70/70 JavaScript/MJS syntax checks and 244/244 offline tests.
+- Re-ran Iteration16 independently: archive SHA-256 `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`; 163 files; 29/29 syntax checks; 126/126 offline tests.
+- Source comparison: 114 shared paths, 66 differing paths, 119 Round20-only paths and 49 Iteration16-only paths. Neither snapshot can safely replace or overlay the other.
+- Provisional integration base is Round20 because it preserves the broader moderation, appeals, MFA, erasure, evidence and lifecycle scope. Canonical approval remains withheld pending semantic review of all 66 conflicts and selective import of Iteration16 security/privacy improvements.
+- A separate Round61 copy of Round20 received Iteration16's cookie-session CSRF Origin/Referer guard plus three regression checks. Isolated candidate result: 247/247 offline tests and 71/71 JavaScript/MJS syntax checks. This is not a live HTTP security test and is not merged into application source.
+- Fresh npm registry ping failed with EAI_AGAIN. No lockfile exists. `npm run build` fails with TS2688 (`vite/client` missing); `npm run runtime:preflight` remains 0/15 passed, 15 blocked.
+- No MongoDB/API, migration, live authorization, tenant-boundary, MFA/step-up, moderation/evidence, erasure, notification, MAC lifecycle, browser E2E, accessibility, deployment or backup/restore runtime tests were completed.
+- Patch and full candidate remain isolated artifacts; canonical application source is still not integrated into GitHub main.
+- Evidence and patch: [Round61 report](./ROUND61_SOURCE_LINEAGE_AND_RUNTIME_VERIFICATION_2026-12-04.md) and [CSRF source patch](../recovery/patches/ROUND61_CSRF_SOURCE_PATCH.diff).
+
+**Production status: NO-GO.**
