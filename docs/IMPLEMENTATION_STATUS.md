@@ -233,3 +233,15 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Build: blocked by `TS2688: Cannot find type definition file for 'vite/client'`.
 - No live MongoDB/Atlas connection, API integration test, browser E2E, Vercel environment mutation or deployment was performed.
 - These are isolated candidate results, not verification of source integrated into `main`. The canonical `main` branch remains documentation-only; production remains **NO-GO**.
+
+
+## Round 44 — recovery environment and build preflight (3 December 2026)
+
+- Fresh isolated Round43 candidate offline suite: **302 passed, 0 failed, 0 skipped**.
+- JavaScript syntax validation: **81/81 `.mjs` files passed**.
+- Static source-to-`.env.example` comparison: all 25 referenced environment-variable names are declared; five additional local/build keys are documented as consumed by Compose, setup, Mongo initialization or the MAC environment catalog.
+- Runtime preflight remains **0/15 passed; 15 blocked**. npm registry DNS returned `ECONNREFUSED`; dependency installation and lockfile generation could not proceed. An explicit lockfile-only install attempt timed out; no lockfile was created.
+- Build remains blocked by missing installed dependencies, including `vite/client` type definitions. Removing the type reference would mask the missing dependency rather than repair it.
+- No live Atlas/MongoDB connection, migration, API, Vercel mutation, deployment or browser E2E was performed.
+- Candidate-only verification; no source integration. The 97-row module classifications remain unchanged; production remains **NO-GO**.
+- Full evidence: [Round44 recovery environment and build preflight](./ROUND44_RECOVERY_ENVIRONMENT_AND_BUILD_PREFLIGHT_2026-12-03.md).
