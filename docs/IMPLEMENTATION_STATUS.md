@@ -212,3 +212,12 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 | **Total** | **97** |
 
 **Production-certified: 0/97.** Round42 changes one existing Secret Management row from Planned to Partial; the backlog remains 97 rows.
+
+
+## Round 43 — chapter analytics scope reconciliation (3 December 2026)
+
+- Corrected chapter-admin MAD analytics to count members using the canonical `Member.chapterId` projection, matching the dashboard query. Account-derived IDs remain used for related account-owned metrics.
+- Added two chapter analytics/dashboard regression contracts, including fail-closed behavior for chapter administrators without an assignment.
+- Full offline suite: **302 passed, 0 failed, 0 skipped**; new focused contracts: **2 passed**.
+- Runtime preflight remains **0/15 passed; 15 blocked**. Build remains blocked by missing `vite/client` type definitions. No live database or deployment action was performed.
+- Candidate-only application change; no application source merged to canonical `main`; production remains **NO-GO**.
