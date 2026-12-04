@@ -9,6 +9,7 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 ## Latest repository and candidate evidence
 
 - Latest repository status: [Round57 current repository status reconciliation](docs/ROUND57_CURRENT_REPOSITORY_STATUS_2026-12-04.md).
+- Latest demo-data/evidence issue reconciliation: [Round58 candidate evidence reconciliation](docs/ROUND58_DEMO_DATA_EVIDENCE_RECONCILIATION_2026-12-04.md).
 - Latest Round20 baseline reproduction: [Round56 fresh candidate reproduction](docs/ROUND56_ROUND20_FRESH_REPRODUCTION_2026-12-04.md) — SHA-256 verified; 244 offline tests passed; 70/70 JavaScript syntax checks passed.
 - Separate Round52 patched candidate: [Round53 independent verification](docs/ROUND53_ROUND52_PATCH_INDEPENDENT_VERIFICATION_2026-12-04.md) — 249 offline tests passed. This is not the Round20 baseline and is not integrated.
 - Iteration16 recovery: [Round47 candidate recovery and verification](docs/ROUND47_ITERATION16_CANDIDATE_RECOVERY_AND_VERIFICATION_2026-12-04.md) — 126 offline tests and 29/29 syntax checks passed.
@@ -27,8 +28,8 @@ Candidate offline tests are source-level evidence only. The results above apply 
 - Reproducible dependency installation and a verified lockfile.
 - Frontend/backend build; latest recorded build is blocked by TS2688 (missing `vite/client` type definitions).
 - Disposable MongoDB/API startup and live migrations, authorization and tenant-boundary tests.
-- MAC demo-data runtime enable/disable and reversible hide/unhide controls ([issue #3](https://github.com/AMMBureau/ammbureau/issues/3)).
-- Complete demo cleanup inventory, external evidence-object lifecycle and fail-closed durable receipts ([issue #4](https://github.com/AMMBureau/ammbureau/issues/4)).
+- MAC demo-data runtime enable/disable and reversible hide/unhide controls ([issue #3](https://github.com/AMMBureau/ammbureau/issues/3)). Later Round24/Round42 candidates document parts of these controls, but they are not integrated or live-runtime verified.
+- Complete demo cleanup inventory, external evidence-object lifecycle and fail-closed durable receipts ([issue #4](https://github.com/AMMBureau/ammbureau/issues/4)). Later Round26/27/29/35/36 candidates document cleanup and reconciliation safeguards, but complete model classification and live all-tenant verification remain open.
 - Moderation, privacy erasure, browser E2E, accessibility, deployment, monitoring and backup/restore evidence.
 - Protect `main` with branch rules before canonical source integration ([issue #1](https://github.com/AMMBureau/ammbureau/issues/1)).
 
