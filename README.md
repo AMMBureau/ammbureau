@@ -8,11 +8,11 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
+- Latest source-lineage comparison: [Round65 semantic source-lineage comparison](docs/ROUND65_SEMANTIC_SOURCE_LINEAGE_COMPARISON_2026-12-04.md) — byte-exact comparison of nine high-risk shared files, route-surface difference, security/feature trade-offs and candidate disposition.
 - Latest repository governance reconciliation: [Round64 repository status and governance reconciliation](docs/ROUND64_REPOSITORY_STATUS_RECONCILIATION_2026-12-04.md) — current 11-branch inventory, open-PR snapshot, source-presence check and release blockers.
 - Latest isolated source hardening: [Round63 session claim boundary hardening](docs/ROUND63_SESSION_CLAIM_HARDENING_2026-12-04.md) — 249 offline tests and 71 syntax checks pass; the patch hardens optional session claims but remains candidate-only.
 - Latest fresh reproduction and lineage audit: [Round62 Round61 recheck and Round42 lineage audit](docs/ROUND62_ROUND61_RECHECK_AND_ROUND42_LINEAGE_AUDIT_2026-12-04.md) — reruns 247 offline tests and 71 syntax checks; confirms Round42 is a materially divergent candidate and `main` remains documentation-only.
 - Latest source-lineage and runtime audit: [Round61 source lineage and runtime verification](docs/ROUND61_SOURCE_LINEAGE_AND_RUNTIME_VERIFICATION_2026-12-04.md).
-- Latest repository status: [Round60 current repository status](docs/ROUND60_CURRENT_REPOSITORY_STATUS_2026-12-04.md).
 - Latest demo-data/evidence issue reconciliation: [Round58 candidate evidence reconciliation](docs/ROUND58_DEMO_DATA_EVIDENCE_RECONCILIATION_2026-12-04.md).
 - Latest Round20 baseline reproduction: [Round56 fresh candidate reproduction](docs/ROUND56_ROUND20_FRESH_REPRODUCTION_2026-12-04.md) — SHA-256 verified; 244 offline tests passed; 70/70 JavaScript syntax checks passed.
 - Separate Round52 patched candidate: [Round53 independent verification](docs/ROUND53_ROUND52_PATCH_INDEPENDENT_VERIFICATION_2026-12-04.md) — 249 offline tests passed. This is not the Round20 baseline and is not integrated.
