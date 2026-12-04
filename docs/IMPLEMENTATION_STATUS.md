@@ -245,3 +245,13 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - No live Atlas/MongoDB connection, migration, API, Vercel mutation, deployment or browser E2E was performed.
 - Candidate-only verification; no source integration. The 97-row module classifications remain unchanged; production remains **NO-GO**.
 - Full evidence: [Round44 recovery environment and build preflight](./ROUND44_RECOVERY_ENVIRONMENT_AND_BUILD_PREFLIGHT_2026-12-03.md).
+
+## Round 45 repository control audit — 3 December 2026
+
+- GitHub `main` remains documentation-only; canonical application source is not imported.
+- Fresh repository audit: zero pull requests, zero Actions runs and zero latest-commit check-runs. The latest observed commit is unsigned.
+- Branch-protection status is **UNKNOWN / NOT VERIFIED** because the connected GitHub integration returned HTTP 403 for the protection endpoint; do not infer that protection is disabled.
+- The 85 preserved source archives and 143 divergent normalized paths still require provenance-aware reconciliation before import.
+- The 97-row candidate inventory is unchanged: 15 source-implemented/runtime-unverified, 12 foundation, 25 partial, 40 planned, 2 release gates, 3 prototype/concept/metadata; 0 production-certified.
+- No source-code change or live runtime verification is claimed in Round45. Production remains **NO-GO**.
+- Evidence: [Round45 repository control and source integration gate](./ROUND45_REPOSITORY_CONTROL_AND_SOURCE_INTEGRATION_GATE_2026-12-03.md).
