@@ -258,10 +258,112 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 
 ## Round 46 CI and branch governance — 4 December 2026
 
-- Added a GitHub Actions recovery-documentation workflow and Python consistency validator. Workflow run **47284718532** completed successfully; this validates documentation invariants only and does not build or test the application.
+- Added a GitHub Actions recovery-documentation workflow and Python consistency validator. Workflow run **47284799165** completed successfully; this validates documentation invariants only and does not build or test the application.
 - Six module classifications independently matched the documented inventory: 15 + 12 + 25 + 40 + 2 + 3 = 97; production-certified remains 0/97.
 - GitHub reports `main.protected=false`. P0 administrator action is tracked in [Issue #1](https://github.com/AMMBureau/ammbureau/issues/1).
 - The Round43 checksum manifest is available, but the corresponding ZIP payloads were not present in the inspected handoff/materialized files; archive integrity and source import remain unverified.
 - Zero pull requests were returned in the all-states query; no eligible ULMS pull request was available to merge.
 - Canonical application source remains absent from `main`; no module count was promoted. Production remains **NO-GO**.
 - Evidence: [Round46 CI, branch governance and recovery report](./ROUND46_CI_BOOTSTRAP_BRANCH_GOVERNANCE_AND_RECOVERY_2026-12-04.md).
+
+
+## Round 47 Iteration16 candidate recovery and verification — 4 December 2026
+
+- Re-opened the preserved handoff bundle and located `AMMBureau_iteration16_recovery_2026-11-29.zip` among the 85 original archive snapshots.
+- Candidate ZIP passed CRC validation; 1,700,529 bytes and SHA-256 `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4` exactly match the archive manifest.
+- Reproduced candidate offline suites: **126 passed, 0 failed, 0 skipped** (102 + 9 + 6 + 9).
+- JavaScript syntax: **29/29 passed**. Static source audit: **79 Express routes** inventoried; 34 server files, 20 server models, 12 frontend files, 28 scripts and 78 docs.
+- These results apply only to the isolated historical Iteration16 candidate. Dependencies are not installed; no lockfile, production build, TypeScript build, MongoDB/API runtime, browser E2E or deployment verification is claimed.
+- The candidate archive is not the missing Round43 ZIP payload and does not resolve the 143 divergent normalized paths across all archives. No application source has been imported into GitHub `main`.
+- The 97-row classification remains unchanged; production-certified remains **0/97**. Production remains **NO-GO**.
+- Evidence: [Round47 Iteration16 candidate recovery and verification](./ROUND47_ITERATION16_CANDIDATE_RECOVERY_AND_VERIFICATION_2026-12-04.md).
+
+
+### Round 47 continuation recheck — 4 December 2026
+
+- Re-ran the Iteration16 candidate `npm run test:offline`: **126 passed, 0 failed, 0 skipped** (102 + 9 + 6 + 9).
+- Re-ran Node syntax checks for `scripts`, `server`, and `src`: **29/29 passed**.
+- Re-ran source audit: **79 Express routes** and route-group counts regenerated.
+- Dependency install did not complete within the 60-second execution limit; no `node_modules` or lockfile was produced.
+- `npm run build` was attempted and failed at TypeScript with **TS2688: cannot find type definition file for `vite/client`**. Build remains blocked, not passed.
+- No MongoDB/API, browser E2E, deployment, or production verification was performed.
+- PR #2 contains documentation-only Round47 evidence and its initial PR workflow run completed successfully; application source remains absent from `main`.
+- Production-certified remains **0/97**; production remains **NO-GO**.
+
+
+### Round 48 archive candidate comparison — 4 December 2026
+
+- Compared the preserved Round20 full-project snapshot (233 files) with Iteration16 recovery (163 files), normalizing their known archive wrapper prefixes and comparing SHA-256 content hashes.
+- 114 normalized paths are shared: 48 byte-identical and 66 divergent; Round20 has 119 unique paths and Iteration16 has 49 unique paths.
+- Round20 candidate offline suite: **244 passed, 0 failed**; JavaScript syntax checks: **70/70 passed**.
+- Round20 build attempt remains blocked by TS2688 (`vite/client` types unavailable). No clean install, lockfile, MongoDB/API runtime, browser E2E or deployment test.
+- These snapshots are materially divergent; neither is declared canonical. No application source has been integrated into `main`.
+- Requirements inventory remains 97 rows; production-certified remains **0/97**; production remains **NO-GO**.
+- Evidence: [Round48 archive candidate comparison](./ROUND48_ARCHIVE_CANDIDATE_COMPARISON_2026-12-04.md).
+
+
+- Follow-up scan of all 85 source ZIPs found **zero** npm lockfiles among package-lock, npm-shrinkwrap, pnpm, yarn or Bun lockfile names. A reproducible lockfile must be generated only after the canonical manifest/config set is selected and a clean install succeeds.
+
+
+### Round 49 deployment/security comparison — 4 December 2026
+
+- Static YAML parsing passed for both candidate Compose files; referenced Dockerfiles and Round20's MongoDB initialization bind mount exist. No Docker build or runtime was performed.
+- Round20 includes a dedicated MongoDB app user, ClamAV, required evidence-encryption key and dedicated evidence volume. Iteration16's API uses MongoDB root credentials and its Compose does not define ClamAV/evidence-volume settings.
+- Iteration16 does not publish the API port to the host; Round20 binds its API port to loopback only. Both are restrictive host-exposure configurations in different ways.
+- Round20 contains 20 server-side .mjs files and copies them via wildcard; Iteration16 contains 3 and explicitly copies them. Final integration must reconcile the compiled module set.
+- Preserve Round20 deployment controls as requirements and Iteration16 security/privacy tests as candidate material; neither archive is declared canonical.
+- No application source merged to main; 97 requirements remain, production-certified 0/97, production NO-GO.
+- Evidence: [Round49 deployment/security configuration comparison](./ROUND49_DEPLOYMENT_SECURITY_COMPARISON_2026-12-04.md).
+
+
+### Round 50 MAC demo-data lifecycle audit — 4 December 2026
+
+- Static inspection of Round20 confirms synthetic batch tagging, status/inventory, environment-gated seeding, MAC generation/count refresh, one-time credential display and batch deletion with an audit event.
+- The required MAC runtime enable/disable toggle is missing; current enablement is environment-only.
+- A true hide/unhide feature for synthetic records is missing. The current "Hide credentials" control only hides the one-time password display.
+- Batch deletion exists in source, but live MongoDB cleanup, tenant-boundary negatives, derived-record coverage and zero-remnant verification remain untested.
+- Created [GitHub issue #3](https://github.com/AMMBureau/ammbureau/issues/3) with required design, controls and acceptance criteria.
+- This is candidate-only static evidence; no source integrated to main. Inventory remains 97 requirements, production-certified 0/97; production NO-GO.
+- Evidence: [Round50 MAC demo-data lifecycle gap audit](./ROUND50_MAC_DEMO_DATA_LIFECYCLE_GAP_AUDIT_2026-12-04.md).
+
+
+### Round 51 demo batch cleanup completeness — 4 December 2026
+
+- Re-ran Round20 candidate `npm run test:offline`: 244 passed, 0 failed, 0 skipped. This is offline source-level validation only.
+- Static inventory found 25 tenant-owned models. The demo cleanup registry covers 17; AuthToken is handled separately. Seven other models are not classified or purged: ModerationCase, ModerationEvidence, ModerationAppeal, ErasureLegalHold, ErasurePlan, ErasureReceipt and AuditLog.
+- Audit/legal/safeguarding records require explicit retention classification; do not blindly delete them. Moderation evidence requires external object-storage cleanup verification.
+- Shared audit helper swallows AuditLog.create failures; demo cleanup can return success while claiming an audit was retained even if persistence failed.
+- Created [GitHub issue #4](https://github.com/AMMBureau/ammbureau/issues/4) for authoritative cleanup inventory, retention classification, object cleanup and fail-closed receipts.
+- Issues #3 and #4 are candidate-only remediation; no source code integrated into main. Production remains NO-GO.
+- Evidence: [Round51 demo cleanup completeness audit](./ROUND51_DEMO_CLEANUP_COMPLETENESS_AUDIT_2026-12-04.md).
+
+
+### Round 52 candidate demo cleanup remediation — 4 December 2026
+
+- Prepared a candidate-only source patch that purges tagged moderation cases, appeals and evidence; removes encrypted evidence objects; and verifies zero remaining purgeable tagged records and auth tokens.
+- Audit logs, erasure legal holds, erasure plans and erasure receipts are classified as retained records and separately counted, not blindly deleted.
+- Cleanup now uses a durable start receipt before destructive operations and finalizes it only after verification; audit/storage/verification failures do not return success.
+- Added five focused tests; full Round20 candidate offline suite now passes 249/249.
+- Patch dry-run against a fresh extraction of original Round20 archive passed. Patch SHA-256: `b98d5a8f9de10a572b2a28b1da11624587a4f4883d04decb4c1444e0a37cbf0b`.
+- TS build remains blocked by missing `@types/node` (TS2688); no dependency installation, MongoDB/API runtime or evidence-storage integration verification.
+- Candidate patch is not applied to GitHub main and does not resolve Round20/Iteration16 source selection. Issues #3 and #4 remain open; production NO-GO.
+- Evidence: [Round52 candidate cleanup remediation patch report](./ROUND52_DEMO_CLEANUP_REMEDIATION_PATCH_2026-12-04.md).
+
+
+### Round 53 independent verification — 4 December 2026
+
+- Freshly extracted the Round52 patched ZIP and reran `npm run test:offline`: **249 passed, 0 failed, 0 skipped**. The unpatched Round20 baseline separately remains 244/244; do not conflate the workspaces.
+- Confirmed 20 demo cleanup model entries use the central tenant plugin, which injects demo batch tags and automatically tags new records created in demo context.
+- Confirmed moderation cases/evidence/appeals are in the purge registry; encrypted evidence objects are deleted before evidence metadata rows.
+- Fresh build attempt is blocked by TS2688 missing `vite/client` types; no node_modules or lockfile is present.
+- No MongoDB/API/object-storage/browser runtime verification. MAC runtime toggle/hide controls remain open (#3); source reconciliation remains unresolved.
+- Production-certified remains 0/97; production NO-GO.
+- Evidence: [Round53 independent verification](./ROUND53_ROUND52_PATCH_INDEPENDENT_VERIFICATION_2026-12-04.md).
+
+
+### Round 54 dependency retry — 4 December 2026
+
+- Retried npm install with retries disabled and a 20-second fetch timeout; command did not complete within 35 seconds and was terminated.
+- No node_modules directory or lockfile was produced. No dependency versions were changed and no lockfile was fabricated.
+- The TS2688 missing `vite/client` build blocker remains unresolved.
+- Evidence: [Round54 dependency installation retry](./ROUND54_DEPENDENCY_INSTALL_RETRY_2026-12-04.md).
