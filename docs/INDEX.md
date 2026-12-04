@@ -3,6 +3,7 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 62 Round61 Recheck and Round42 Lineage Audit](./ROUND62_ROUND61_RECHECK_AND_ROUND42_LINEAGE_AUDIT_2026-12-04.md) — fresh 247-test/71-syntax reproduction, Round42 manifest-vs-Round20 hash comparison, Round43 checksum boundary, and canonical GitHub recheck.
 - [Round 61 Source Lineage and Runtime Verification](./ROUND61_SOURCE_LINEAGE_AND_RUNTIME_VERIFICATION_2026-12-04.md) — verifies all 85 archived ZIPs, compares Round20/Iteration16, records 247 isolated candidate tests, and preserves the CSRF patch.
 - [Round 60 Current Repository Status](./ROUND60_CURRENT_REPOSITORY_STATUS_2026-12-04.md) — verifies current branch/PR state, merges #8/#9, documents release blockers and distinguishes documentation checks from application verification.
 - [Round 58 Demo-Data and Evidence-Cleanup Evidence Reconciliation](./ROUND58_DEMO_DATA_EVIDENCE_RECONCILIATION_2026-12-04.md) — reconciles later Round24/26/27/29/35/36/42 candidate evidence, updates issues #3 and #4 and IMPLEMENTATION_STATUS.md, and records integration/runtime gates.

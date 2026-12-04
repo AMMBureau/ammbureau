@@ -8,6 +8,8 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
+- Latest fresh reproduction and lineage audit: [Round62 Round61 recheck and Round42 lineage audit](docs/ROUND62_ROUND61_RECHECK_AND_ROUND42_LINEAGE_AUDIT_2026-12-04.md) — reruns 247 offline tests and 71 syntax checks; confirms Round42 is a materially divergent candidate and `main` remains documentation-only.
+
 - Latest source-lineage and runtime audit: [Round61 source lineage and runtime verification](docs/ROUND61_SOURCE_LINEAGE_AND_RUNTIME_VERIFICATION_2026-12-04.md).
 - Latest repository status: [Round60 current repository status reconciliation](docs/ROUND60_CURRENT_REPOSITORY_STATUS_2026-12-04.md).
 - Latest demo-data/evidence issue reconciliation: [Round58 candidate evidence reconciliation](docs/ROUND58_DEMO_DATA_EVIDENCE_RECONCILIATION_2026-12-04.md).
