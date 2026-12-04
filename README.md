@@ -8,6 +8,8 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
+- Latest route inventory freshness audit: [Round68 route inventory and authorization contract](docs/ROUND68_ROUTE_INVENTORY_FRESHNESS_2026-12-04.md) — candidate-only; 106 unique routes, all inventory source-line references refreshed, 251 offline tests and 71 syntax checks pass.
+
 - Latest isolated tenant hardening: [Round67 tenant isolation and demo metadata hardening](docs/ROUND67_TENANT_DEMO_METADATA_HARDENING_2026-12-04.md) — 250 offline tests and 71 syntax checks pass; candidate-only patch, build/runtime blocked.
 - Latest file-level source inventory: [Round66 Round20/Iteration16 file inventory matrix](docs/ROUND66_ROUND20_ITERATION16_FILE_INVENTORY_2026-12-04.md) — 114 shared paths, 66 content divergences, 119 Round20-only project paths and 49 Iteration16-only project paths.
 - Latest source-lineage comparison: [Round65 semantic source-lineage comparison](docs/ROUND65_SEMANTIC_SOURCE_LINEAGE_COMPARISON_2026-12-04.md) — byte-exact comparison of nine high-risk shared files, route-surface difference, security/feature trade-offs and candidate disposition.
