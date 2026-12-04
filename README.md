@@ -8,6 +8,7 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
+- Latest archive/baseline verification: [Round71 archive integrity and Round20 baseline reproduction](docs/ROUND71_ARCHIVE_INTEGRITY_AND_BASELINE_REPRODUCTION_2026-12-04.md) — independently verifies all 85 source archives against the manifest, reproduces 244/244 Round20 offline tests and 70/70 syntax checks, and reconfirms the 0/15 runtime and missing-vite/client build blockers.
 - Latest live repository state: [Round70 live repository state reconciliation](docs/ROUND70_LIVE_REPOSITORY_STATE_RECONCILIATION_2026-12-04.md) — 17 branches including the Round70 audit branch, zero open PRs at audit start, PRs #14–#19 confirmed merged, source still absent from `main`, and current release blockers.
 - Latest tenant-model coverage audit: [Round69 tenant model coverage](docs/ROUND69_TENANT_MODEL_COVERAGE_AUDIT_2026-12-04.md) — all 25 tenant-owned models use the isolation plugin, all 26 API models initialize indexes, and the candidate offline suite passes 254/254; static checks only.
 - Latest route inventory freshness audit: [Round68 route inventory and authorization contract](docs/ROUND68_ROUTE_INVENTORY_FRESHNESS_2026-12-04.md) — candidate-only; 106 unique routes, all inventory source-line references refreshed, 251 offline tests and 71 syntax checks pass.
@@ -56,7 +57,7 @@ The current recovered backlog has **97 requirement rows**, not 97 independently 
 
 ## Repository governance and safety
 
-PRs #14–#19 merged documentation/recovery-only changes. PR #17 records a candidate patch artifact but does not integrate the application source tree. The Round70 live inventory records 17 branches including its audit branch and zero open PRs at audit start. The default branch protection blocker remains open under issue #1; the application source tree is still absent from `main`.
+PRs #14–#20 merged documentation/recovery-only changes. PR #17 records a candidate patch artifact but does not integrate the application source tree. The Round71 audit records 18 branches including its audit branch and zero open PRs at audit start; Round70's 17-branch inventory is historical. The default branch protection blocker remains open under issue #1; the application source tree is still absent from `main`.
 
 Never commit real credentials, production environment files, tokens, database passwords, private keys or personal data. Use synthetic test data only. Do not promote an isolated recovery candidate to canonical source until its provenance, divergent files, clean build and runtime acceptance have been verified.
 
