@@ -1,8 +1,9 @@
 # AMMBureau Documentation Index
 
-**Updated:** 3 December 2026
+**Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 47 Iteration16 Candidate Recovery and Verification](./ROUND47_ITERATION16_CANDIDATE_RECOVERY_AND_VERIFICATION_2026-12-04.md) — verified a preserved historical source archive against its SHA-256 manifest; reproduced 126 offline tests, 29 JavaScript syntax checks and a 79-route source inventory. Candidate-only; no source integration or runtime certification; production NO-GO.
 - [Round 46 CI Bootstrap, Branch Governance and Recovery](./ROUND46_CI_BOOTSTRAP_BRANCH_GOVERNANCE_AND_RECOVERY_2026-12-04.md) — recovery documentation CI passes; confirms `main.protected=false`, opens P0 Issue #1, and records Round43 ZIP payload verification gap. Application source remains absent; production NO-GO.
 - [Round 45 Repository Control and Source Integration Gate](./ROUND45_REPOSITORY_CONTROL_AND_SOURCE_INTEGRATION_GATE_2026-12-03.md) — confirms documentation-only `main`, zero PRs/Actions runs/check-runs, unsigned latest commit, and branch-protection access limitation; candidate-only module counts unchanged and production NO-GO.
 - [Round 44 Recovery Environment and Build Preflight](./ROUND44_RECOVERY_ENVIRONMENT_AND_BUILD_PREFLIGHT_2026-12-03.md) — fresh 302/302 offline suite, 81/81 JavaScript syntax checks, 25/25 environment-variable coverage and documented install/runtime blockers; candidate-only, production NO-GO.
