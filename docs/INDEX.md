@@ -3,6 +3,7 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 49 Deployment/Security Comparison](./ROUND49_DEPLOYMENT_SECURITY_COMPARISON_2026-12-04.md) — static Compose comparison; Round20 has stronger least-privilege DB/evidence scanning controls, Iteration16 has newer contract tests; no runtime claims.
 - [Round 48 Archive Candidate Comparison](./ROUND48_ARCHIVE_CANDIDATE_COMPARISON_2026-12-04.md) — compared Round20 and Iteration16: 114 shared paths, 66 byte-level divergences, 244/244 and 126/126 offline tests respectively; neither candidate is canonical and production remains NO-GO.
 - [Round 47 Iteration16 Candidate Recovery and Verification](./ROUND47_ITERATION16_CANDIDATE_RECOVERY_AND_VERIFICATION_2026-12-04.md) — verified a preserved historical source archive against its SHA-256 manifest; reproduced 126 offline tests, 29 JavaScript syntax checks and a 79-route source inventory. Candidate-only; no source integration or runtime certification; production NO-GO.
 - [Round 46 CI Bootstrap, Branch Governance and Recovery](./ROUND46_CI_BOOTSTRAP_BRANCH_GOVERNANCE_AND_RECOVERY_2026-12-04.md) — recovery documentation CI passes; confirms `main.protected=false`, opens P0 Issue #1, and records Round43 ZIP payload verification gap. Application source remains absent; production NO-GO.
