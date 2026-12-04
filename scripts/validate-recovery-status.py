@@ -38,8 +38,8 @@ if not errors:
         errors.append("Internal expected module counts do not sum to 97")
     if "0/97" not in status:
         errors.append("Status must explicitly state 0/97 production-certified modules")
-    if "Branch protection" not in gate or "UNKNOWN" not in gate:
-        errors.append("Round45 gate must preserve the branch-protection verification limitation")
+    if "main.protected=false" not in gate or "not enabled" not in gate:
+        errors.append("Round45 gate must accurately record the unprotected default branch")
 
 if errors:
     for error in errors:
