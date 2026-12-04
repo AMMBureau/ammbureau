@@ -3,6 +3,7 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 60 Current Repository Status](./ROUND60_CURRENT_REPOSITORY_STATUS_2026-12-04.md) — verifies current branch/PR state, merges #8/#9, documents release blockers and distinguishes documentation checks from application verification.
 - [Round 58 Demo-Data and Evidence-Cleanup Evidence Reconciliation](./ROUND58_DEMO_DATA_EVIDENCE_RECONCILIATION_2026-12-04.md) — reconciles later Round24/26/27/29/35/36/42 candidate evidence, updates issues #3 and #4 and IMPLEMENTATION_STATUS.md, and records integration/runtime gates.
 - [Round 57 Current Repository Status Reconciliation](./ROUND57_CURRENT_REPOSITORY_STATUS_2026-12-04.md) — fresh branch/PR/commit audit; corrects stale README status; records open release blockers.
 - [Round 56 Fresh Round20 Candidate Reproduction](./ROUND56_ROUND20_FRESH_REPRODUCTION_2026-12-04.md) — verified stored ZIP checksum, reproduced 244 offline tests and 70 JavaScript syntax checks; dependency/build/runtime remain blocked.
