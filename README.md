@@ -1,49 +1,57 @@
 # Africa Muslim Marriage Bureau (AMMB)
 
-## Repository recovery and implementation status — 3 December 2026
+## Current repository status — 4 December 2026
 
-AMMB is a multi-tenant, adult-only (18+) Islamic marriage bureau. This GitHub repository currently contains recovery, audit, reconciliation and product-governance documentation. **The complete application source tree has not yet been verified and integrated into this repository's `main` branch.**
+AMMB is a multi-tenant, adult-only (18+) Islamic marriage bureau. This repository currently contains recovery, audit, reconciliation, product-governance and CI documentation. **The canonical application source tree has not yet been selected and integrated into GitHub `main`.**
 
-The recovery handoff preserves 85 distinct original AMMB source archives. All 85 nested ZIP archives passed CRC/integrity validation. A path-normalized SHA-256 comparison found 10,931 file entries across the archives, 376 distinct paths, 143 paths with divergent content versions, and 55 paths appearing in only one archive. These snapshots must not be blindly overlaid.
+The recovery inventory preserves 85 distinct original AMMB source archives. Their contents must not be blindly overlaid: archive reconciliation found 143 normalized paths with divergent content across the archive set. Round20 and Iteration16 remain separate candidate lineages.
 
-See:
+## Latest repository and candidate evidence
+
+- Latest repository status: [Round57 current repository status reconciliation](docs/ROUND57_CURRENT_REPOSITORY_STATUS_2026-12-04.md).
+- Latest Round20 baseline reproduction: [Round56 fresh candidate reproduction](docs/ROUND56_ROUND20_FRESH_REPRODUCTION_2026-12-04.md) — SHA-256 verified; 244 offline tests passed; 70/70 JavaScript syntax checks passed.
+- Separate Round52 patched candidate: [Round53 independent verification](docs/ROUND53_ROUND52_PATCH_INDEPENDENT_VERIFICATION_2026-12-04.md) — 249 offline tests passed. This is not the Round20 baseline and is not integrated.
+- Iteration16 recovery: [Round47 candidate recovery and verification](docs/ROUND47_ITERATION16_CANDIDATE_RECOVERY_AND_VERIFICATION_2026-12-04.md) — 126 offline tests and 29/29 syntax checks passed.
 - [Documentation Index](docs/INDEX.md)
+- [Implementation Status and 97-row requirement inventory](docs/IMPLEMENTATION_STATUS.md)
 - [Autonomous Handoff Status](docs/AUTONOMOUS_HANDOFF_STATUS_2026-12-02.md)
 - [Source Archive Reconciliation](docs/SOURCE_ARCHIVE_RECONCILIATION_2026-12-02.md)
 - [Archive Comparison and Reproduced Tests](docs/ARCHIVE_COMPARISON_AND_REPRODUCED_TESTS.md)
-- [Recovery Status](RECOVERY_STATUS.md)
-- [Round43 chapter analytics scope reconciliation](docs/ROUND43_CHAPTER_ANALYTICS_SCOPE_RECONCILIATION_2026-12-03.md)
 
-## Latest recovery-candidate test evidence — Round43
+Candidate offline tests are source-level evidence only. The results above apply to different isolated candidates and must not be combined or presented as tests of an integrated application.
 
-The isolated Round43 recovery candidate's offline contract suite reports:
+## Current release blockers
 
-- **302 passed**
-- **0 failed**
-- **0 skipped**
-- Clean-extraction retest: **302 passed, 0 failed**
+- Canonical source selection and provenance-based reconciliation of divergent snapshots.
+- Complete application source import into this repository.
+- Reproducible dependency installation and a verified lockfile.
+- Frontend/backend build; latest recorded build is blocked by TS2688 (missing `vite/client` type definitions).
+- Disposable MongoDB/API startup and live migrations, authorization and tenant-boundary tests.
+- MAC demo-data runtime enable/disable and reversible hide/unhide controls ([issue #3](https://github.com/AMMBureau/ammbureau/issues/3)).
+- Complete demo cleanup inventory, external evidence-object lifecycle and fail-closed durable receipts ([issue #4](https://github.com/AMMBureau/ammbureau/issues/4)).
+- Moderation, privacy erasure, browser E2E, accessibility, deployment, monitoring and backup/restore evidence.
+- Protect `main` with branch rules before canonical source integration ([issue #1](https://github.com/AMMBureau/ammbureau/issues/1)).
 
-This is offline source/contract evidence for the isolated candidate. It is **not** a test run of an integrated application on `main`, and does not prove dependency installation, successful production build, live MongoDB/API operation, browser E2E, deployment, or production readiness.
+## Requirement/module inventory
 
-Historical evidence: the earlier Round20 archive-specific suite reported 244 passed, 0 failed and 0 skipped. That result is retained as historical evidence only; it is superseded by later candidate test runs and must not be presented as the current suite count.
+The current recovered backlog has **97 requirement rows**, not 97 independently deployable applications:
 
-## Current blockers and release gate
+| Classification | Count |
+|---|---:|
+| Source implemented, runtime unverified | 15 |
+| Foundation | 12 |
+| Partial | 25 |
+| Planned | 40 |
+| Release gate | 2 |
+| Prototype / concept / metadata only | 3 |
+| **Total** | **97** |
 
-- Canonical application source selection and integration across divergent snapshots.
-- Complete application source import and verification in this repository.
-- Reproducible dependency manifest and lockfile; clean install and frontend/backend builds.
-- The latest recorded candidate build is blocked by missing `vite/client` type definitions in the dependency-less workspace.
-- Runtime preflight: **0/15 passed; 15 blocked** in the latest recorded Round43 evidence.
-- Disposable MongoDB/API startup and live migration, authorization and tenant-boundary tests.
-- Live security/CSRF, MFA/step-up, moderation/evidence, privacy erasure, notification and MAC demo-data lifecycle verification.
-- Browser E2E, accessibility, deployment, monitoring and backup/restore evidence.
+**Production-certified: 0/97.** Source-implemented classifications do not imply runtime verification or production approval.
 
-**Production status: NO-GO.** Offline contract tests do not waive runtime, security, integration or operational release gates. See the handoff status and release-gate records for the implementation workstream status and execution order.
+## Repository governance and safety
 
-## Repository integration boundary
+The latest audit observed three branches and no open pull requests; PR #2 and PR #5 are merged documentation-only changes. The default branch protection blocker remains open. Recheck GitHub state before future merge decisions.
 
-The recovered application source remains isolated as a candidate pending provenance and divergent-file reconciliation. Do not overlay archive snapshots blindly or treat a passing offline suite as authorization to merge unverified source into `main`. The latest repository audit recorded only the `main` branch and zero open pull requests; re-check branch and PR state before any later merge decision.
+Never commit real credentials, production environment files, tokens, database passwords, private keys or personal data. Use synthetic test data only. Do not promote an isolated recovery candidate to canonical source until its provenance, divergent files, clean build and runtime acceptance have been verified.
 
-## Safety
-
-Never commit real credentials, production environment files, tokens, database passwords, private keys or personal data. Use example placeholders and synthetic test data only. Configure MongoDB using a rotated, least-privilege application credential in a trusted runtime secret store; do not place database credentials in source control or chat.
+**Production status: NO-GO.** Offline candidate tests and documentation CI do not waive runtime, security, integration or operational release gates.

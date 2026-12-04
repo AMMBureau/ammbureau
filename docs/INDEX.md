@@ -3,8 +3,9 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 57 Current Repository Status Reconciliation](./ROUND57_CURRENT_REPOSITORY_STATUS_2026-12-04.md) — fresh branch/PR/commit audit; corrects stale README status; records open release blockers.
 - [Round 56 Fresh Round20 Candidate Reproduction](./ROUND56_ROUND20_FRESH_REPRODUCTION_2026-12-04.md) — verified stored ZIP checksum, reproduced 244 offline tests and 70 JavaScript syntax checks; dependency/build/runtime remain blocked.
-- [Round 55 Repository Continuation and Merge Verification](./ROUND55_REPOSITORY_CONTINUATION_AND_MERGE_VERIFICATION_2026-12-04.md) — verifies documentation-only PR #2 squash-merged to main, zero open PRs, and preserves unresolved source, build, runtime and production gates.
+- [Round 55 Repository Continuation and Merge Verification](./ROUND55_REPOSITORY_CONTINUATION_AND_MERGE_VERIFICATION_2026-12-04.md) — verifies documentation-only PR #2 squash-merged to main and preserves unresolved source, build, runtime and production gates.
 - [Round 54 Dependency Install Retry](./ROUND54_DEPENDENCY_INSTALL_RETRY_2026-12-04.md) — npm install timeout; no node_modules or lockfile generated.
 - [Round 53 Round52 Patch Independent Verification](./ROUND53_ROUND52_PATCH_INDEPENDENT_VERIFICATION_2026-12-04.md) — patched candidate test result (249/249); candidate-only.
 - [Round 52 Demo Cleanup Remediation Patch](./ROUND52_DEMO_CLEANUP_REMEDIATION_PATCH_2026-12-04.md) — candidate-only patch; build/runtime remain blocked.
@@ -15,7 +16,6 @@
 - [Round 47 Iteration16 Candidate Recovery and Verification](./ROUND47_ITERATION16_CANDIDATE_RECOVERY_AND_VERIFICATION_2026-12-04.md) — verified historical source archive; candidate-only.
 - [Round 46 CI Bootstrap, Branch Governance and Recovery](./ROUND46_CI_BOOTSTRAP_BRANCH_GOVERNANCE_AND_RECOVERY_2026-12-04.md) — documentation CI and branch-governance findings; issue #1.
 - [Round 45 Repository Control and Source Integration Gate](./ROUND45_REPOSITORY_CONTROL_AND_SOURCE_INTEGRATION_GATE_2026-12-03.md) — repository control and source integration findings.
-- [Round 44 Recovery Environment and Build Preflight](./ROUND44_RECOVERY_ENVIRONMENT_AND_BUILD_PREFLIGHT_2026-12-03.md) — offline tests, syntax, environment coverage and blockers.
 
 ## Historical audit records
 See dated Round20–43 reports for archive, security, privacy, moderation, tenancy, deployment and roadmap evidence. Historical reports retain their original scope and are not current runtime certification.
@@ -28,6 +28,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - Historical documents and archives remain evidence; do not silently overwrite them.
 - 85 original archives were inventoried. Source comparison found 143 normalized paths with divergent contents; do not overlay source packages before provenance-aware reconciliation.
 - Round20 and Iteration16 are preserved candidate lineages, not canonical application source.
-- PR #2 was merged documentation-only in Round55; application source was not integrated.
+- PR #2 and PR #5 were merged documentation-only; application source was not integrated.
+- Latest repository audit observed three branches and no open pull requests. Recheck state before future merges.
 - Main branch protection remains open under issue #1; issues #3 and #4 track MAC demo-data lifecycle and cleanup integrity.
-- See Round20–55 records for dated evidence and limitations.
+- Production remains NO-GO; see Round45–57 reports for dated evidence and limitations.

@@ -1,4 +1,4 @@
-# AMMB Implementation Status — 3 December 2026
+# AMMB Implementation Status — 4 December 2026
 
 > **Release decision: NO-GO.** The canonical GitHub `main` branch is still documentation-only. The application source described below exists in isolated recovery-candidate archives and has not been merged into `main`. “Source implemented” means code is present in that candidate, not that the feature is runtime-verified, secure in production, or approved for release.
 
@@ -394,3 +394,18 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Round20/Iteration16 source reconciliation remains unresolved; 66 of 114 shared normalized paths differ. No application source was imported into main.
 - Requirement inventory remains 97 rows and production-certified remains 0/97. Production remains **NO-GO**.
 - Evidence: [Round56 fresh Round20 candidate reproduction](./ROUND56_ROUND20_FRESH_REPRODUCTION_2026-12-04.md).
+
+
+## Round 57 — current repository status reconciliation (4 December 2026)
+
+- Fresh GitHub audit confirms three branches: main, recovery/round47-iteration16-candidate-validation and recovery/round56-round20-reproduction.
+- PR #2 and PR #5 are merged documentation-only changes; no open PR was returned. Neither merged application source.
+- Root README's previous Round43-latest statement was stale; it is corrected to reference Round56 and Round57 evidence.
+- Main branch protection remains disabled (`main.protected=false`) and requires administrator action under issue #1.
+- MAC runtime enable/disable and hide/unhide remain open under issue #3. Demo cleanup completeness, external evidence lifecycle and fail-closed receipts remain open under issue #4.
+- The 97-row inventory remains unchanged: 15 source-implemented/runtime-unverified, 12 foundation, 25 partial, 40 planned, 2 release gates, 3 prototype/concept/metadata. Production-certified remains 0/97.
+- Round20 and Iteration16 remain divergent candidate lineages. Round20 baseline is 244/244 offline tests; Round52 patched candidate is separately 249/249; Iteration16 is 126/126. These are not integrated-main tests and must not be combined.
+- Dependency installation remains unsuccessful, no verified lockfile exists, and the build remains blocked by TS2688 missing `vite/client` types. MongoDB/API, object-storage, ClamAV, tenant integration, browser E2E and deployment runtime remain unverified.
+- This round updates documentation only. Canonical application source selection and import remain blocked; production remains **NO-GO**.
+
+Evidence: [Round57 current repository status reconciliation](./ROUND57_CURRENT_REPOSITORY_STATUS_2026-12-04.md).
