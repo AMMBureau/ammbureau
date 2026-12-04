@@ -8,6 +8,8 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
+- Latest tenant-model coverage audit: [Round69 tenant model coverage](docs/ROUND69_TENANT_MODEL_COVERAGE_AUDIT_2026-12-04.md) — all 25 tenant-owned models use the isolation plugin, all 26 API models initialize indexes, and the candidate offline suite passes 254/254; static checks only.
+
 - Latest route inventory freshness audit: [Round68 route inventory and authorization contract](docs/ROUND68_ROUTE_INVENTORY_FRESHNESS_2026-12-04.md) — candidate-only; 106 unique routes, all inventory source-line references refreshed, 251 offline tests and 71 syntax checks pass.
 
 - Latest isolated tenant hardening: [Round67 tenant isolation and demo metadata hardening](docs/ROUND67_TENANT_DEMO_METADATA_HARDENING_2026-12-04.md) — 250 offline tests and 71 syntax checks pass; candidate-only patch, build/runtime blocked.
