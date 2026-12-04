@@ -3,6 +3,7 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 53 Round52 Patch Independent Verification](./ROUND53_ROUND52_PATCH_INDEPENDENT_VERIFICATION_2026-12-04.md) — fresh patched ZIP test result (249/249), central demo-tagging confirmation and current build blocker.
 - [Round 52 Demo Cleanup Remediation Patch](./ROUND52_DEMO_CLEANUP_REMEDIATION_PATCH_2026-12-04.md) — candidate-only source patch, 249 offline tests pass, integration/build/runtime still blocked.
 - [Round 51 Demo Cleanup Completeness Audit](./ROUND51_DEMO_CLEANUP_COMPLETENESS_AUDIT_2026-12-04.md) — 244 offline tests pass, but cleanup inventory omits seven tenant models and audit persistence is not fail-closed; see issue #4.
 - [Round 50 MAC Demo-Data Lifecycle Gap Audit](./ROUND50_MAC_DEMO_DATA_LIFECYCLE_GAP_AUDIT_2026-12-04.md) — confirms runtime enable/disable and data hide/unhide are missing from the candidate; tracks acceptance criteria in issue #3.
