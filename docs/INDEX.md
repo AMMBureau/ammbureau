@@ -3,6 +3,7 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 58 Demo-Data and Evidence-Cleanup Evidence Reconciliation](./ROUND58_DEMO_DATA_EVIDENCE_RECONCILIATION_2026-12-04.md) — reconciles later Round24/26/27/29/35/36/42 candidate evidence, updates issues #3 and #4, and records integration/runtime gates.
 - [Round 57 Current Repository Status Reconciliation](./ROUND57_CURRENT_REPOSITORY_STATUS_2026-12-04.md) — fresh branch/PR/commit audit; corrects stale README status; records open release blockers.
 - [Round 56 Fresh Round20 Candidate Reproduction](./ROUND56_ROUND20_FRESH_REPRODUCTION_2026-12-04.md) — verified stored ZIP checksum, reproduced 244 offline tests and 70 JavaScript syntax checks; dependency/build/runtime remain blocked.
 - [Round 55 Repository Continuation and Merge Verification](./ROUND55_REPOSITORY_CONTINUATION_AND_MERGE_VERIFICATION_2026-12-04.md) — verifies documentation-only PR #2 squash-merged to main and preserves unresolved source, build, runtime and production gates.
@@ -30,5 +31,5 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - Round20 and Iteration16 are preserved candidate lineages, not canonical application source.
 - PR #2 and PR #5 were merged documentation-only; application source was not integrated.
 - Latest repository audit observed three branches and no open pull requests. Recheck state before future merges.
-- Main branch protection remains open under issue #1; issues #3 and #4 track MAC demo-data lifecycle and cleanup integrity.
-- Production remains NO-GO; see Round45–57 reports for dated evidence and limitations.
+- Main branch protection remains open under issue #1; issues #3 and #4 track MAC demo-data lifecycle and cleanup integrity. Later candidate evidence is recorded in Round58 but remains unintegrated and unverified at runtime.
+- Production remains NO-GO; see Round45–58 reports for dated evidence and limitations.
