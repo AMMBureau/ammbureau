@@ -336,3 +336,15 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Created [GitHub issue #4](https://github.com/AMMBureau/ammbureau/issues/4) for authoritative cleanup inventory, retention classification, object cleanup and fail-closed receipts.
 - Issues #3 and #4 are candidate-only remediation; no source code integrated into main. Production remains NO-GO.
 - Evidence: [Round51 demo cleanup completeness audit](./ROUND51_DEMO_CLEANUP_COMPLETENESS_AUDIT_2026-12-04.md).
+
+
+### Round 52 candidate demo cleanup remediation — 4 December 2026
+
+- Prepared a candidate-only source patch that purges tagged moderation cases, appeals and evidence; removes encrypted evidence objects; and verifies zero remaining purgeable tagged records and auth tokens.
+- Audit logs, erasure legal holds, erasure plans and erasure receipts are classified as retained records and separately counted, not blindly deleted.
+- Cleanup now uses a durable start receipt before destructive operations and finalizes it only after verification; audit/storage/verification failures do not return success.
+- Added five focused tests; full Round20 candidate offline suite now passes 249/249.
+- Patch dry-run against a fresh extraction of original Round20 archive passed. Patch SHA-256: `b98d5a8f9de10a572b2a28b1da11624587a4f4883d04decb4c1444e0a37cbf0b`.
+- TS build remains blocked by missing `@types/node` (TS2688); no dependency installation, MongoDB/API runtime or evidence-storage integration verification.
+- Candidate patch is not applied to GitHub main and does not resolve Round20/Iteration16 source selection. Issues #3 and #4 remain open; production NO-GO.
+- Evidence: [Round52 candidate cleanup remediation patch report](./ROUND52_DEMO_CLEANUP_REMEDIATION_PATCH_2026-12-04.md).
