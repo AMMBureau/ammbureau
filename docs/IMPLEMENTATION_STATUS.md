@@ -265,3 +265,15 @@ Until every applicable gate has evidence, status remains **NO-GO**.
 - Zero pull requests were returned in the all-states query; no eligible ULMS pull request was available to merge.
 - Canonical application source remains absent from `main`; no module count was promoted. Production remains **NO-GO**.
 - Evidence: [Round46 CI, branch governance and recovery report](./ROUND46_CI_BOOTSTRAP_BRANCH_GOVERNANCE_AND_RECOVERY_2026-12-04.md).
+
+
+## Round 47 Iteration16 candidate recovery and verification — 4 December 2026
+
+- Re-opened the preserved handoff bundle and located `AMMBureau_iteration16_recovery_2026-11-29.zip` among the 85 original archive snapshots.
+- Candidate ZIP passed CRC validation; 1,700,529 bytes and SHA-256 `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4` exactly match the archive manifest.
+- Reproduced candidate offline suites: **126 passed, 0 failed, 0 skipped** (102 + 9 + 6 + 9).
+- JavaScript syntax: **29/29 passed**. Static source audit: **79 Express routes** inventoried; 34 server files, 20 server models, 12 frontend files, 28 scripts and 78 docs.
+- These results apply only to the isolated historical Iteration16 candidate. Dependencies are not installed; no lockfile, production build, TypeScript build, MongoDB/API runtime, browser E2E or deployment verification is claimed.
+- The candidate archive is not the missing Round43 ZIP payload and does not resolve the 143 divergent normalized paths across all archives. No application source has been imported into GitHub `main`.
+- The 97-row classification remains unchanged; production-certified remains **0/97**. Production remains **NO-GO**.
+- Evidence: [Round47 Iteration16 candidate recovery and verification](./ROUND47_ITERATION16_CANDIDATE_RECOVERY_AND_VERIFICATION_2026-12-04.md).
