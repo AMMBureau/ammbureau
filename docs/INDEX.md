@@ -3,6 +3,7 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 69 Tenant Model Coverage Audit](./ROUND69_TENANT_MODEL_COVERAGE_AUDIT_2026-12-04.md) — verifies isolation-plugin coverage across 25 tenant-owned models, startup index initialization for 26 models, and 254 offline tests; no live MongoDB claim.
 - [Round 68 Route Inventory Freshness and Authorization Contract](./ROUND68_ROUTE_INVENTORY_FRESHNESS_2026-12-04.md) — refreshes all 106 route line references in the isolated candidate, tightens exact route-count and duplicate checks, and verifies 251 offline tests; no runtime claim.
 - [Round 67 Tenant Isolation and Demo Metadata Hardening](./ROUND67_TENANT_DEMO_METADATA_HARDENING_2026-12-04.md) — candidate patch hardens tenant/demo metadata ownership and aggregation/query guards; 250 offline tests and 71 syntax checks pass; build/runtime remain blocked.
 - [Round 66 Round20/Iteration16 File Inventory Matrix](./ROUND66_ROUND20_ITERATION16_FILE_INVENTORY_2026-12-04.md) — exact pairwise path counts, all 66 shared-but-divergent paths, one-sided server/test inventory and prioritized reconciliation plan.
