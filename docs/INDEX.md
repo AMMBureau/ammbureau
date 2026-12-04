@@ -3,6 +3,7 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 65 Semantic Source-Lineage Comparison](./ROUND65_SEMANTIC_SOURCE_LINEAGE_COMPARISON_2026-12-04.md) — byte-exact Round20/Iteration16 comparison of high-risk files, route-surface differences, security trade-offs and no-wholesale-import disposition.
 - [Round 64 Repository Status and Governance Reconciliation](./ROUND64_REPOSITORY_STATUS_RECONCILIATION_2026-12-04.md) — fresh 11-branch inventory, zero-open-PR snapshot, canonical source-presence check, and issues #1/#3/#4/#6.
 - [Round 63 Session Claim Boundary Hardening](./ROUND63_SESSION_CLAIM_HARDENING_2026-12-04.md) — restricts optional session claims to typed MFA state; includes regression tests and explicitly retains runtime/build NO-GO gates.
 - [Round 62 Round61 Recheck and Round42 Lineage Audit](./ROUND62_ROUND61_RECHECK_AND_ROUND42_LINEAGE_AUDIT_2026-12-04.md) — fresh 247-test/71-syntax reproduction, Round42 manifest-vs-Round20 hash comparison, Round43 checksum boundary, and canonical GitHub recheck.
@@ -37,4 +38,4 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - PR #2 and PR #5 were merged documentation-only; application source was not integrated.
 - Latest repository audit observed 11 branches and no open pull requests at the Round64 pre-PR snapshot. Recheck state before future merges.
 - Main branch protection remains open under issue #1; issues #3 and #4 track MAC demo-data lifecycle and cleanup integrity. Issue #6 tracks reproducible dependency installation and build. Later candidate evidence remains unintegrated and unverified at runtime.
-- Production remains NO-GO; see Round45–64 reports for dated evidence and limitations.
+- Production remains NO-GO; see Round45–65 reports for dated evidence and limitations.
