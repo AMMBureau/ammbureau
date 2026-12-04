@@ -76,3 +76,17 @@ The previous 97-row requirements classification is not changed by this candidate
 ## Release decision
 
 This is a meaningful source-recovery and offline-verification milestone, but it is not application integration or runtime certification. Production remains **NO-GO** until all release gates have evidence.
+
+
+## Round 47 continuation — independent recheck
+
+The preserved bundle and candidate were re-opened in the recovery workspace on 4 December 2026.
+
+- Re-ran the full `npm run test:offline` command: **126 passed, 0 failed, 0 skipped** across its four test groups (102 + 9 + 6 + 9).
+- Re-ran Node syntax checks across `scripts`, `server` and `src`: **29/29 passed**.
+- Re-ran `node scripts/source-audit.mjs docs/SOURCE_AUDIT_INVENTORY.json`: **79 Express routes**. Route groups: admin 15, auth 9, chapters 1, config 1, events 2, health 1, introductions 4, members 8, notifications 5, platform 7, privacy 6, ready 1, reports 1, services 9, tenant 3, verification 2, Wali 4.
+- Attempted dependency installation with scripts disabled, no audit/funding requests, and a 15-second fetch timeout. The command did not complete before the 60-second execution limit; no `node_modules` or `package-lock.json` was produced.
+- Attempted `npm run build`. It exited with TypeScript error TS2688: cannot find type definition file for `vite/client`. The missing dependency prevents build verification.
+- No database/runtime test was attempted because dependencies and a disposable MongoDB service are not available in this environment.
+
+This recheck confirms the candidate-only offline result but also confirms the build blocker. Do not interpret the 126 offline tests as build, integration, or release certification.
