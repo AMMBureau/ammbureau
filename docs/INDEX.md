@@ -1,8 +1,9 @@
 # AMMBureau Documentation Index
 
-**Updated:** 4 December 2026
+**Updated:** 5 December 2026
 
 ## Current recovery and audit records
+- [Round 74 MAC Demo-Data Lifecycle Hardening](./ROUND74_MAC_DEMO_DATA_LIFECYCLE_HARDENING_2026-12-05.md) — fixes trusted batch tagging, adds tenant-persisted MAC enable/disable and show/hide controls, schema-driven cleanup, evidence-object deletion and strict audit receipts; clean candidate passes 265 offline tests; build/runtime remain blocked and source is not merged.
 - [Round 73 Member Discovery Privacy Remediation](./ROUND73_MEMBER_DISCOVERY_PRIVACY_REMEDIATION_2026-12-04.md) — fixes field-level discovery consent regression; 258 offline tests and 73 syntax checks pass on a clean isolated candidate; build/runtime remain blocked and application source is not merged.
 - [Round 72 Selective Security and Tenant-Isolation Hardening](./ROUND72_SELECTIVE_SECURITY_TENANT_HARDENING_2026-12-04.md) — isolated Round20-derived patch reconstruction; fixes session-claim test placement and recursively rejects nested tenant/demo metadata updates; 250 offline tests and 72 syntax checks pass; no live runtime or production approval.
 - [Round 71 Archive Integrity and Round20 Baseline Reproduction](./ROUND71_ARCHIVE_INTEGRITY_AND_BASELINE_REPRODUCTION_2026-12-04.md) — independently verifies all 85 preserved archives against the manifest, reproduces Round20's 244 offline tests and 70 syntax checks, and records exact build/runtime blockers.
@@ -30,7 +31,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - Historical documents and archives remain evidence; do not silently overwrite them.
 - 85 original archives were inventoried; 143 normalized paths diverge across the full 85-archive recovery inventory. The Round66 pairwise matrix is a separate Round20-versus-Iteration16 comparison.
 - Round20 and Iteration16 remain separate candidate lineages, not canonical application source.
-- PRs #14–#23 merged documentation/recovery-only changes; PR #17 includes an isolated patch artifact, not application-source integration.
-- The Round73 audit recorded 20 branches including its audit branch; the post-merge search returned no open pull requests. Round71's 18-branch and Round70's 17-branch counts are historical.
+- PRs #14–#23 merged documentation/recovery-only changes; Round74 documentation PR is pending review. PR #17 includes an isolated patch artifact, not application-source integration.
+- The Round74 audit recorded 21 branches including its audit branch; the post-merge search returned no open pull requests. Round71's 18-branch and Round70's 17-branch counts are historical.
 - Main branch protection remains open under issue #1; issues #3 and #4 track MAC demo-data lifecycle and cleanup integrity. Issue #6 tracks reproducible dependency installation and build.
 - Production remains NO-GO; see Round45–71 reports for dated evidence and limitations.
