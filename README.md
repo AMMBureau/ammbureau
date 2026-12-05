@@ -8,6 +8,8 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
+- **Round78 live state and artifact lineage:** [Round78 audit](docs/ROUND78_CANDIDATE_ARTIFACT_LINEAGE_AND_CURRENT_STATE_2026-12-05.md) — main commit `5987d541bfab0d159793c0de313fb845b2408026`; 24 branches, all reported unprotected; zero open PRs; four open issues; documentation governance run #92 passed. Exact Round72–76 patch bytes were not found in the inspected repository/Library, so their published checksums and offline results remain historical candidate evidence until the artifacts are recovered and replayed. Production remains NO-GO.
+
 - Latest MAC settings audit correction: [Round76 MAC settings audit ordering](docs/ROUND76_MAC_SETTINGS_AUDIT_ORDER_2026-12-04.md) — durable intent audit precedes settings mutation; completion audit follows; clean incremental candidate passes 268/268 offline tests and 74/74 MJS syntax checks; build/runtime remain blocked; source patch is not merged.
 
 - Latest evidence cleanup correction: [Round75 evidence cleanup fail-closed correction](docs/ROUND75_EVIDENCE_CLEANUP_FAIL_CLOSED_2026-12-04.md) — malformed encrypted-evidence storage keys now fail closed instead of silently succeeding; clean incremental candidate passes 267/267 offline tests and 74/74 MJS syntax checks; build/runtime remain blocked; source patch is not merged.
