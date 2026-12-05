@@ -26,7 +26,7 @@ Do not apply Round74 directly to `main`, an unrelated branch, or an unverified s
 ## Changes in Round74
 
 - Added tenant-persisted `demoDataEnabled` and `demoDataVisible` settings.
-- Added a step-up protected MAC settings endpoint and UI toggles for enabling/disabling generation and showing/hiding demo records.
+- Added a step-up protected MAC settings endpoint and UI toggles for enabling/disabling generation and showing/hiding demo records. An explicit deployment-level `DEMO_DATA_ENABLED=false` remains a hard kill switch and cannot be overridden by a tenant MAC setting.
 - Tenant query and aggregation middleware now exclude demo records when a tenant hides them. Only authenticated platform/tenant master administrators on dedicated MAC demo-data lifecycle endpoints receive the explicit visibility bypass.
 - Wrapped seed writes in a server-created batch context, so tenant middleware stamps the batch ID and demo marker rather than trusting request/model payloads.
 - Added strict seed-start and seed-completion audit records.
@@ -39,7 +39,7 @@ Do not apply Round74 directly to `main`, an unrelated branch, or an unverified s
 ## Verification
 
 - Applied the Round74 patch to a fresh copy of the Round73 clean candidate: `git apply --check` passed.
-- `npm run test:offline`: **265 passed, 0 failed, 0 skipped** on the fresh extraction.
+- `npm run test:offline`: **266 passed, 0 failed, 0 skipped** on the fresh extraction.
 - Node syntax checks: **73 MJS files checked, 0 syntax errors**.
 - TypeScript/TSX parser contract in the offline suite passed for the source tree.
 - `git diff --check`: passed when generating the patch.
@@ -55,8 +55,8 @@ Do not apply Round74 directly to `main`, an unrelated branch, or an unverified s
 ## Patch artifact
 
 `ROUND74_MAC_DEMO_DATA_LIFECYCLE_HARDENING.patch`
-SHA-256: `431fdc8e6bc25c4955880ec3bd88dbcc0cc4108b09b04ada8e66a71b02700c4d`
-Size: 48,005 bytes; 283 lines.
+SHA-256: `18981420f27d019fd3cf52489f0bfa39cf6e78cacacb7ef019f2a8d850bcdf75`
+Size: 48,163 bytes; 287 lines.
 
 ## Delivery boundary
 
