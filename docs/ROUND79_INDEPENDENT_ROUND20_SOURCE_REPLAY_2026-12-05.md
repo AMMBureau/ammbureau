@@ -17,10 +17,11 @@
 | Root application source in recovered archive | Present: `server/`, `src/`, `scripts/`, `tests/` |
 | Root package manifest | Present |
 | Package lockfile | Absent |
-| Dependency installation / full build | Not verified in this round |
+| Installed dependencies | Absent in the extracted candidate |
+| Full build attempt | **Blocked: TS2688, cannot find type definition file for `vite/client`** |
 | API + MongoDB runtime / browser E2E | Not verified in this round |
 
-The archive hash was recalculated from the exact ZIP used for the test run. The test suite was executed directly from the extracted archive. The 244 passing tests are baseline contract tests; they do not establish a successful dependency installation, TypeScript/Vite production build, live API, database integration, or browser end-to-end run.
+The archive hash was recalculated from the exact ZIP used for the test run. The test suite was executed directly from the extracted archive. A fresh `npm run build` attempt failed immediately because dependencies are not installed and TypeScript cannot resolve `vite/client`. No successful dependency installation, TypeScript/Vite production build, live API, database integration, or browser end-to-end run is claimed.
 
 ## Critical repository reconciliation finding
 
@@ -34,7 +35,7 @@ Required next step:
 1. Recover the exact Round72–Round76 patch files or an archive whose contents and lineage can be independently matched.
 2. If they cannot be recovered, create a separately named reconstruction candidate from this verified Round20 baseline, assign fresh hashes, document every changed file, and run the full available checks.
 3. Reconcile the recovered application source with the documentation-only GitHub history through a reviewed PR; do not force-push or overwrite the current default branch.
-4. Restore deterministic dependency installation and a lockfile, then verify backend and frontend builds.
+4. Restore deterministic dependency installation and a lockfile, then verify backend and frontend builds. The immediate build blocker is unresolved `vite/client` type definitions due to the absent installed dependency tree.
 5. Run disposable-database integration, live HTTP security, tenant-isolation negative tests, and browser E2E before changing the production release decision.
 
 ## Release decision
