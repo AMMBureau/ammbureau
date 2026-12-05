@@ -7,12 +7,13 @@
 
 ## Evidence examined
 
-The consolidated Library handoff ZIP `AMMB_autonomous_finished_deliverables_2026-12-02_COMPLETE.zip` was inspected directly. Its 89-entry structure contains nested Round20 and Iteration16 ZIP archives. Both nested archives passed ZIP CRC validation.
+Two distinct Round20-named archives were verified; they must not be conflated:
 
-| Artifact | Bytes | SHA-256 | ZIP entries | Files |
-|---|---:|---|---:|---:|
-| Round20 nested in consolidated handoff | 1,317,096 | `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed` | 244 | 233 |
-| Iteration16 nested in consolidated handoff | 1,700,529 | `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4` | 176 | 163 |
+1. The separately preserved **Round20 Source Recovery Candidate** at Library path `/AMMB Autonomous Handoff 2026-12-02/AMMB_Round20_Source_Recovery_Candidate_2026-12-02.zip` was materialized and independently hashed. It is 1,311,792 bytes, SHA-256 `3639f2189be5a4333451bd4263778b987b2f8f5641450efc0b55e4fd0cf2433e`, has 235 ZIP entries, and passed ZIP CRC validation. Its sidecar `.sha256` file matches this checksum.
+2. The consolidated Library handoff ZIP `AMMB_autonomous_finished_deliverables_2026-12-02_COMPLETE.zip` contains a different archive named `AMMBureau_full_project_audit_remediation_round20_2026-11-27.zip`. That archive is 1,317,096 bytes, SHA-256 `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`, has 244 ZIP entries, and also passed CRC validation. Its checksum matches the consolidated handoff manifest.
+3. The Iteration16 recovery archive embedded in the consolidated handoff is 1,700,529 bytes, SHA-256 `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`, has 176 ZIP entries, and passed CRC validation.
+
+The earlier Round65 checksum was not a corrupted or mismatched Round20 artifact: it identifies the separately preserved Source Recovery Candidate, while 2df4… identifies the distinct full-project audit-remediation Round20 archive.
 
 ## Fresh normalized path comparison
 
@@ -20,23 +21,21 @@ The Round20 prefix `AMMBureau_app/` and Iteration16 prefix `AMMBureau_iteration1
 
 | Measure | Result |
 |---|---:|
-| Round20 files | 233 |
+| Round20 Source Recovery Candidate files | 235 |
 | Iteration16 files | 163 |
 | Shared relative paths | 114 |
 | Byte-identical shared paths | 48 |
 | Divergent shared paths | 66 |
-| Round20-only paths | 119 |
+| Round20-only paths | 121 |
 | Iteration16-only paths | 49 |
 
-The arithmetic reconciles: 48 + 66 = 114; 48 + 66 + 119 = 233; 48 + 66 + 49 = 163.
+The arithmetic reconciles: 48 + 66 = 114; 48 + 66 + 121 = 235; 48 + 66 + 49 = 163.
 
-## Important checksum discrepancy
+## Archive identity clarification
 
-An earlier audit record (Round65 lineage) reported a Round20 ZIP SHA-256 of `3639f2189be5a4333451bd4263778b987b2f8f5641450efc0b55e4fd0cf2433e` and size 1,311,792 bytes. The nested Round20 artifact in the consolidated handoff instead hashes to `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed` and is 1,317,096 bytes.
+The 3639… artifact was found in the Library and its exact SHA-256 and byte size were independently confirmed. The apparent checksum discrepancy is resolved: the 3639… archive is the separately preserved Round20 Source Recovery Candidate; the 2df4… archive is a distinct full-project audit-remediation archive. They are different named deliverables, not conflicting checksums for the same ZIP.
 
-These are not the same byte artifact. The consolidated handoff manifest agrees with the nested artifact's 2df4… hash and size. This report does not assume either artifact supersedes the other. Before source selection, retrieve the separately recorded 3639… artifact, verify its provenance and integrity, and run the same normalized comparison against it.
-
-The Iteration16 nested archive checksum `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4` matches the prior recorded checksum.
+The correct source comparison in this report uses the separately preserved Round20 Source Recovery Candidate (235 files), not the similarly named full-project audit-remediation ZIP (233 files after extraction). The Iteration16 archive checksum `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4` matches the prior record.
 
 ## Divergent source files requiring function-level review
 
@@ -64,4 +63,4 @@ No whole-file winner is selected. Each path must be reviewed by function, invari
 - Dependency installation and full TypeScript/Vite builds remain blocked by the previously recorded missing packages, missing lockfile and registry/cache failure.
 - Next: retrieve the separately checksummed 3639… Round20 archive, repeat this comparison, then produce a file-by-file decision register with provenance, security invariant, tests and selected implementation for every divergent path.
 
-**Conclusion:** the earlier Round66 path-count arithmetic is reproduced against the Round20 artifact embedded in the consolidated handoff. A material Round20 artifact checksum/size discrepancy remains open and must be reconciled before integration.
+**Conclusion:** the exact separately recorded Round20 Source Recovery Candidate was recovered and verified. Against Iteration16 it yields 235 / 163 files, 114 shared paths, 48 identical, 66 divergent, 121 Round20-only and 49 Iteration16-only. The earlier 233 / 119 count applies to the distinct full-project audit-remediation Round20 archive. Archive identity is now clarified; all 66 divergent paths still require provenance- and test-based review before integration.
