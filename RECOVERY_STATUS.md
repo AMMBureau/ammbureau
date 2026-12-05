@@ -104,9 +104,9 @@ Never mark AMMB production-ready until all required gates have passed.
 
 ## Round92 continuation — 5 December 2026
 
-- Isolated Round92 candidate archive: `AMMB_Round92_Candidate_Patched_2026-12-05.zip`; SHA-256 `b23a97b2992c9b0e8abbbbbcea4007a33d1fb14deeb136b7dc2ab4bacb328ffc`.
-- Round92 patch: `AMMB_Round92_Changes.patch`; SHA-256 `2d3f01a425f032a57a0d039d0772a642e6fb8d7538fcb295592a37b8667df08b`; dry-run against the Round91 archive passed.
-- Added a tenant-unique DemoSeedLease; MAC seeding now claims this lease before checking existing demo counts, serializes concurrent seed requests, renews/fences lease ownership during writes, and releases with owner-token protection in `finally`.
+- Final isolated Round92 candidate archive: `AMMB_Round92_Candidate_Patched_2026-12-05.zip`; SHA-256 `84077d690d570b378d02ce53ae799619c219ae950d0868e2c298303a2c543566`.
+- Final Round92 patch: `AMMB_Round92_Changes.patch`; SHA-256 `b730af4d318e26beb68011705caa1d6369d8ae19f3bda2e7697274f7f5b51088`; dry-run against the Round91 archive passed.
+- Added `DemoLifecycleLease`, a tenant-unique lease shared by MAC demo seeding and cleanup. Both operations serialize against one tenant-wide lifecycle mutex; cleanup additionally retains its per-batch cleanup lease. Heartbeat and per-operation owner-token fences are applied, and releases are owner-scoped in `finally`.
 - Fixed the bootstrap admin TypeScript defect by computing the password hash before the synchronous tenant callback.
 - Round92 offline suite: **279 passed, 0 failed, 0 skipped**. JavaScript/MJS syntax checks passed. TypeScript syntax-class diagnostic scan found zero syntax diagnostics; this is not a full typecheck.
 - Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`. Runtime preflight remains **0/15 passed; 15 blocked** due to missing project dependencies/lockfile, unavailable Docker/Podman/MongoDB/ClamAV tools and npm registry connectivity (`ECONNREFUSED`).
