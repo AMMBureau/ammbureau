@@ -1,8 +1,8 @@
 # Round86 — Round20 / Iteration16 source-lineage reconciliation
 
 **Date:** 2026-12-05  
-**Base:** main at `ba67183446ad858cc0bef270c66e2c1822c614e1`  
-**Status:** Read-only archive analysis; no application source selected or integrated.  
+**Base:** main at `61cd52ebb00d6256e61363e328ec6d209326871e`  
+**Status:** Read-only archive analysis; no application source selected or integrated. The 66-file divergence register is merged in PR #40.  
 **Release:** Production NO-GO.
 
 ## Evidence examined
@@ -61,6 +61,6 @@ No whole-file winner is selected. Each path must be reviewed by function, invari
 - Exact Round72–Round76 patch payloads remain a separate unresolved recovery question; this archive comparison does not claim to recover them.
 - Repository protection remains a prerequisite for application-source integration.
 - Dependency installation and full TypeScript/Vite builds remain blocked by the previously recorded missing packages, missing lockfile and registry/cache failure.
-- Next: retrieve the separately checksummed 3639… Round20 archive, repeat this comparison, then produce a file-by-file decision register with provenance, security invariant, tests and selected implementation for every divergent path.
+- The 66-path decision register is now recorded in `docs/ROUND86_66_FILE_DIVERGENCE_DECISION_REGISTER_2026-12-05.md` (merged PR #40). Next: review each critical application/configuration path with its imported modules, call sites and adversarial tests; record selected file hashes only after evidence supports a decision.
 
-**Conclusion:** the exact separately recorded Round20 Source Recovery Candidate was recovered and verified. Against Iteration16 it yields 235 / 163 files, 114 shared paths, 48 identical, 66 divergent, 121 Round20-only and 49 Iteration16-only. The earlier 233 / 119 count applies to the distinct full-project audit-remediation Round20 archive. Archive identity is now clarified; all 66 divergent paths still require provenance- and test-based review before integration.
+**Conclusion:** the exact separately recorded Round20 Source Recovery Candidate was recovered and verified. Against Iteration16 it yields 235 / 163 files, 114 shared paths, 48 identical, 66 divergent, 121 Round20-only and 49 Iteration16-only. The earlier 233 / 119 count applies to the distinct full-project audit-remediation Round20 archive. Archive identity is clarified; all 66 divergent paths still require provenance- and test-based review before integration.
