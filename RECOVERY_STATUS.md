@@ -2,7 +2,7 @@
 
 ## Current live GitHub state — 5 December 2026
 
-- Latest `main` commit before this status update: `a2d25a967e5dd6fff0e9f3c2d9c47df8254325ff` (Round86 tenant demo metadata regression documentation).
+- Latest `main` commit before this status update: the Round89 recovery-status update (commit `3f17dae552f146cf827ffaa70a0e9abba8656e34`).
 - The live recursive tree contains 98 entries: documentation, recovery records, scripts and the recovery-governance workflow; it has no root `package.json`, application `server/` tree or frontend `src/` tree.
 - `main` is confirmed `protected: false` by the branch metadata endpoint. The dedicated branch-protection endpoint returns 403 to the connected integration, so required status checks/rulesets cannot be independently inspected here. Issue [#1](https://github.com/AMMBureau/ammbureau/issues/1) remains a P0 administrator action.
 - Pull requests: one open PR, #37, which is a documentation-only draft candidate for issue #32 and is not eligible to merge.
