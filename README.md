@@ -8,6 +8,7 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
+- Latest selective candidate hardening: [Round72 selective security and tenant-isolation hardening](docs/ROUND72_SELECTIVE_SECURITY_TENANT_HARDENING_2026-12-04.md) — reconstructs CSRF, allowlisted MFA session claims, server-owned demo metadata and tenant-query protections; catches two defects in the prior candidate patch set; fresh clean extraction passes 250/250 offline tests and 72/72 JS/MJS syntax checks, while build/runtime remain blocked.
 - Latest archive/baseline verification: [Round71 archive integrity and Round20 baseline reproduction](docs/ROUND71_ARCHIVE_INTEGRITY_AND_BASELINE_REPRODUCTION_2026-12-04.md) — independently verifies all 85 source archives against the manifest, reproduces 244/244 Round20 offline tests and 70/70 syntax checks, and reconfirms the 0/15 runtime and missing-vite/client build blockers.
 - Latest live repository state: [Round70 live repository state reconciliation](docs/ROUND70_LIVE_REPOSITORY_STATE_RECONCILIATION_2026-12-04.md) — 17 branches including the Round70 audit branch, zero open PRs at audit start, PRs #14–#19 confirmed merged, source still absent from `main`, and current release blockers.
 - Latest tenant-model coverage audit: [Round69 tenant model coverage](docs/ROUND69_TENANT_MODEL_COVERAGE_AUDIT_2026-12-04.md) — all 25 tenant-owned models use the isolation plugin, all 26 API models initialize indexes, and the candidate offline suite passes 254/254; static checks only.
