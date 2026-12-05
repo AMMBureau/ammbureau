@@ -167,3 +167,13 @@ Never mark AMMB production-ready until all required gates have passed.
 - Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`; dependencies are not installed. No live MongoDB, API, multi-replica or browser E2E verification is claimed.
 - Round97 remains a candidate artifact; application source has not been pushed or merged to `main`. Production remains **NO-GO**.
 - Candidate SHA-256: `d8a894bc118af4451dd73641d55811c9207ea561b9e57cd097ba5f01c3b596f4`. Patch SHA-256: `2aa434c3c6c5bc2649af7453e0d2ca6e8bdf51d27ffd4e9cb46f0ba033219036`.
+
+
+## Round98 — 2026-12-05
+- Removed the shared audit helper's catch-and-log behavior. Audit persistence failures now propagate to request error handling instead of being silently treated as successful audit writes.
+- Retained tenant-required audit persistence and demo-batch scope removal. Added dedicated audit-integrity contract tests and included them in the full offline suite.
+- Full offline suite: **296 passed, 0 failed, 0 skipped**; focused audit-integrity suite: **3 passed, 0 failed**; JavaScript/MJS syntax: **80 files, 0 errors**; exact patch replay against Round97 baseline passed.
+- Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`; no live MongoDB/API/replica/browser E2E verification is claimed.
+- Important limitation: many routes still persist domain state before the audit write. Propagating failure avoids silent audit loss but does not provide atomic domain+audit commits. Transactional or durable-intent/reconciliation migration remains required.
+- Candidate only; no application source merged. Production remains **NO-GO**.
+- Candidate SHA-256: `32a0b3f3e2aab37471716335adfcc5db5c20c968782fb904a2d540a1d36883df`. Patch SHA-256: `014fe74aa54ca529643d57afa3f23c85412a32c5ac72c16ce7769b62a3f001ae`.
