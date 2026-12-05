@@ -2,7 +2,7 @@
 
 ## Current live GitHub state — 5 December 2026
 
-- Latest `main` commit before this status update: the Round89 recovery-status update (commit `3f17dae552f146cf827ffaa70a0e9abba8656e34`).
+- Latest `main` commit before this status update: the Round92 recovery-status update (commit `fc2307ccf9eb3376a69f15c72fa03b24a4c52d53`).
 - The live recursive tree contains 98 entries: documentation, recovery records, scripts and the recovery-governance workflow; it has no root `package.json`, application `server/` tree or frontend `src/` tree.
 - `main` is confirmed `protected: false` by the branch metadata endpoint. The dedicated branch-protection endpoint returns 403 to the connected integration, so required status checks/rulesets cannot be independently inspected here. Issue [#1](https://github.com/AMMBureau/ammbureau/issues/1) remains a P0 administrator action.
 - Pull requests: one open PR, #37, which is a documentation-only draft candidate for issue #32 and is not eligible to merge.
@@ -112,3 +112,14 @@ Never mark AMMB production-ready until all required gates have passed.
 - Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`. Runtime preflight remains **0/15 passed; 15 blocked** due to missing project dependencies/lockfile, unavailable Docker/Podman/MongoDB/ClamAV tools and npm registry connectivity (`ECONNREFUSED`).
 - No live MongoDB concurrency, replica-set, crash/restart, cross-tenant, API or browser E2E tests were possible. Leases are bounded coordination, not transactions. Partial seed rollback remains batch-tagged and recoverable through MAC cleanup.
 - Round92 remains isolated; no application source was pushed or merged to `main`. Production remains **NO-GO**.
+
+
+## Round93 continuation — 5 December 2026
+
+- Isolated Round93 candidate archive: `AMMB_Round93_Candidate_Patched_2026-12-05.zip`; SHA-256 `aa5875211268f9e08b726a7ddab402957b9586501b53de015d3f350cd15db297`.
+- Round93 patch: `AMMB_Round93_Changes.patch`; SHA-256 `2a578fc9f2365cbbaf3fae31c73a642bf8184fa2b8f13a957f9f8e3a45b92345`; dry-run against the exact Round92 candidate passed.
+- Added post-write tenant lifecycle lease checks after demo account and demo-record creation; added post-delete checks after each cleanup destructive database operation. This complements existing pre-operation fences and helps a request stop promptly if ownership expires during a slow operation.
+- Added contract tests for the new post-operation lease checks. Full offline suite: **281 passed, 0 failed, 0 skipped**; focused seed/cleanup lease suite: **12 passed**; JavaScript/MJS syntax checks passed with zero errors.
+- Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`. Runtime preflight remains blocked by absent project dependencies/lockfile, unavailable MongoDB/container/ClamAV tools and npm registry connectivity.
+- These leases remain bounded coordination, not a MongoDB transaction. A process pause or network partition during an already-started database operation still needs live failure-injection testing. No live MongoDB, multi-replica, API or browser E2E tests are claimed.
+- Round93 remains isolated; no application source was pushed or merged to `main`. Production remains **NO-GO**.
