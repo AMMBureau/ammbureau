@@ -1,12 +1,14 @@
 # Africa Muslim Marriage Bureau (AMMB)
 
-## Current repository status — 4 December 2026
+## Current repository status — 5 December 2026
 
 AMMB is a multi-tenant, adult-only (18+) Islamic marriage bureau. This repository currently contains recovery, audit, reconciliation, product-governance and CI documentation. **The canonical application source tree has not yet been selected and integrated into GitHub `main`.**
 
 The recovery inventory preserves 85 distinct original AMMB source archives. Their contents must not be blindly overlaid: archive reconciliation found 143 normalized paths with divergent content across the archive set. Round20 and Iteration16 remain separate candidate lineages.
 
 ## Latest repository and candidate evidence
+
+- Latest MAC demo-data lifecycle hardening: [Round74 MAC demo-data lifecycle hardening](docs/ROUND74_MAC_DEMO_DATA_LIFECYCLE_HARDENING_2026-12-05.md) — fixes server-owned batch tagging, adds per-tenant MAC enable/disable and hide/show controls, schema-driven all-model cleanup, encrypted evidence-object deletion, strict audit markers and post-cleanup token verification; clean candidate passes 265/265 offline tests and 73/73 MJS syntax checks; build/runtime remain blocked; application source patch is not merged.
 
 - Latest member-discovery privacy remediation: [Round73 member discovery privacy remediation](docs/ROUND73_MEMBER_DISCOVERY_PRIVACY_REMEDIATION_2026-12-04.md) — restores nine-field opt-in controls, requires opt-in for sensitive discovery filters, and applies an allowlisted response projection; clean candidate passes 258/258 offline tests and 73/73 JS/MJS syntax checks; build/runtime remain blocked. Source patch remains isolated and is not merged to main.
 - Previous selective candidate hardening: [Round72 selective security and tenant-isolation hardening](docs/ROUND72_SELECTIVE_SECURITY_TENANT_HARDENING_2026-12-04.md) — reconstructs CSRF, allowlisted MFA session claims, server-owned demo metadata and tenant-query protections; catches two defects in the prior candidate patch set; fresh clean extraction passes 250/250 offline tests and 72/72 JS/MJS syntax checks, while build/runtime remain blocked.
@@ -59,7 +61,7 @@ The current recovered backlog has **97 requirement rows**, not 97 independently 
 
 ## Repository governance and safety
 
-PRs #14–#23 merged documentation/recovery-only changes. PR #17 records a candidate patch artifact but does not integrate the application source tree. The Round73 audit records 20 branches including its audit branch and no open pull requests found in the post-merge search; Round71's 18-branch and Round70's 17-branch inventories are historical. The default branch protection blocker remains open under issue #1; the application source tree is still absent from `main`.
+PRs #14–#23 merged documentation/recovery-only changes; Round74 documentation PR is pending review. PR #17 records a candidate patch artifact but does not integrate the application source tree. The Round74 audit records 21 branches including its audit branch and no open pull requests found in the post-merge search; Round71's 18-branch and Round70's 17-branch inventories are historical. The default branch protection blocker remains open under issue #1; the application source tree is still absent from `main`.
 
 Never commit real credentials, production environment files, tokens, database passwords, private keys or personal data. Use synthetic test data only. Do not promote an isolated recovery candidate to canonical source until its provenance, divergent files, clean build and runtime acceptance have been verified.
 
