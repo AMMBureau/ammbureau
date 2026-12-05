@@ -144,3 +144,16 @@ Never mark AMMB production-ready until all required gates have passed.
 - Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`. No live MongoDB, multi-replica, API or browser E2E verification is claimed.
 - Known gaps: no dedicated MAC retry-rollback action; persisted MAC enable/disable and hide/unhide controls remain incomplete; stale `seeding` marker recovery still requires implementation and live verification.
 - Round95 remains isolated; no application source was pushed or merged to `main`. Production remains **NO-GO**.
+
+
+## Round96 continuation — 5 December 2026
+
+- Isolated Round96 candidate archive: `AMMB_Round96_Candidate_Patched_2026-12-05.zip`; SHA-256 `c378ef013e9a9bad2f09cb3f2b5af5ba07bb60eabb87699e0411426118d95e55`.
+- Round96 patch: `AMMB_Round96_Changes.patch`; SHA-256 `94d346e97c7f6c9d9056f33988cdfc393ba7ef99b63d5d15483a226059058a2d`; applies cleanly to the exact Round95 baseline and reproduces the candidate tree exactly.
+- Added tenant-persisted MAC demo settings: enable/disable seeding and hide/unhide synthetic data. Settings updates require step-up authentication, strict boolean validation, tenant-scoped authorization and audit intent/completion events.
+- Demo seeding now requires the persisted tenant enable switch plus deployment gate. `DEMO_DATA_ENABLED=false` is an unoverrideable kill switch; production additionally requires `DEMO_DATA_ENABLED=true` and the explicit seed confirmation phrase.
+- Added server-managed `isDemoDataHidden`; normal tenant query and aggregation reads exclude hidden synthetic rows. MAC inventory/count/cleanup use an explicit hidden-data override. Hide/unhide raw updates are constrained by the current tenant ObjectId and `isDemoData:true`; newly seeded records inherit tenant visibility.
+- MAC UI now exposes Enable/Disable and Hide/Unhide actions. Cleanup recognizes durable seed rollback markers as recoverable batches and persists cleanup intent before destructive deletes.
+- Full offline suite: **292 passed, 0 failed, 0 skipped**; focused demo/MAC lifecycle suite: **37 passed, 0 failed, 0 skipped**; JS/MJS syntax: **80 files, zero errors**; ZIP integrity and exact patch replay passed.
+- Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`; dependencies and lockfile are absent. No live MongoDB, API, multi-replica or browser E2E verification is claimed.
+- Round96 remains isolated; no application source was pushed or merged to `main`. Production remains **NO-GO**.
