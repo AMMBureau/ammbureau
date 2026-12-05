@@ -23,6 +23,17 @@
 - Round89 remains isolated and has not been integrated into `main`. The live repository tree still contains recovery/docs/scripts only, with no root `package.json`, `server/` application tree or frontend `src/` tree.
 - The Round89 report was posted to issues [#4](https://github.com/AMMBureau/ammbureau/issues/4) and [#6](https://github.com/AMMBureau/ammbureau/issues/6). Production remains **NO-GO**.
 
+## Round90 continuation — 5 December 2026
+
+- Isolated Round90 candidate archive: `AMMB_Round90_Candidate_Patched_2026-12-05.zip`; SHA-256 `d949a3fcd0f41b5f0467e6959e871368ff9f38535a6adf40455685ab056f7d78`.
+- Added tenant-scoped `DemoCleanupLease` model with unique `{ tenantId, batchId }` index, explicitly included in startup `createIndexes()` before `schemaReady`.
+- MAC cleanup now atomically claims a per-tenant/per-batch 15-minute lease, renews it every 60 seconds, returns retryable 409 on competing claim, fences later destructive steps after renewal loss, and releases only with its owner token.
+- Round90 offline suite: 273 passed, 0 failed, 0 skipped; focused cleanup/recovery/lease suite: 19 passed; JS/MJS syntax checks: zero errors; package.json valid. Patch dry-run against Round89 baseline passed.
+- No live MongoDB verification of index creation, atomic contention, lease renewal, crash recovery or multi-replica behavior. Lease is bounded coordination, not a distributed transaction or transactional outbox.
+- Build remains blocked by missing `vite/client`; runtime preflight 0/15; dependencies and lockfile missing; Docker/Podman/MongoDB/ClamAV tools unavailable; npm registry DNS/connectivity blocked.
+- Round90 remains an isolated candidate; no application source was pushed to `main`. Production remains **NO-GO**.
+- Round90 implementation details were posted to issues [#4](https://github.com/AMMBureau/ammbureau/issues/4) and [#32](https://github.com/AMMBureau/ammbureau/issues/32).
+
 ## Historical archive recovery snapshot — 2 December 2026
 
 ## Summary
