@@ -29,7 +29,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - Historical documents and archives remain evidence; do not silently overwrite them.
 - 85 original archives were inventoried; 143 normalized paths diverge across the full 85-archive recovery inventory. The Round66 pairwise matrix is a separate Round20-versus-Iteration16 comparison.
 - Round20 and Iteration16 remain separate candidate lineages, not canonical application source.
-- PRs #14–#20 merged documentation/recovery-only changes; PR #17 includes an isolated patch artifact, not application-source integration.
-- The Round71 audit recorded 18 branches including its audit branch and zero open PRs at audit start; Round70's 17-branch count is historical. See the report for the exact current branch inventory.
+- PRs #14–#22 merged documentation/recovery-only changes; PR #17 includes an isolated patch artifact, not application-source integration.
+- The Round72 audit recorded 19 branches including its audit branch; the post-merge search returned no open pull requests. Round71's 18-branch and Round70's 17-branch counts are historical.
 - Main branch protection remains open under issue #1; issues #3 and #4 track MAC demo-data lifecycle and cleanup integrity. Issue #6 tracks reproducible dependency installation and build.
 - Production remains NO-GO; see Round45–71 reports for dated evidence and limitations.
