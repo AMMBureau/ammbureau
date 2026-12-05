@@ -1,5 +1,7 @@
 # AMMB Implementation Status — 4 December 2026
 
+> **Live repository note — 5 December 2026 (Round100):** GitHub `main` is at `cba15ded911f654dc629901b103cce3c0e70f6c3` and still contains no root `package.json`, `server/` application tree, frontend `src/` tree, or dependency lockfile. The 97-row inventory below describes recovered candidate/backlog scope, not code integrated into `main`. The latest Round99 candidate reports 300 offline tests and 83 syntax checks, but those results are isolated candidate evidence; live MongoDB/API/E2E verification is not claimed. See [Round100 live repository reconciliation](./ROUND100_LIVE_REPOSITORY_RECONCILIATION_2026-12-05.md). Production remains **NO-GO**.
+
 > **Release decision: NO-GO.** The canonical GitHub `main` branch is still documentation-only. The application source described below exists in isolated recovery-candidate archives and has not been merged into `main`. “Source implemented” means code is present in that candidate, not that the feature is runtime-verified, secure in production, or approved for release.
 
 ## Scope and module counts
