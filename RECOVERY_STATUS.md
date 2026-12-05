@@ -1,4 +1,19 @@
-# AMMB Recovery Status — 2 December 2026
+# AMMB Recovery Status — current reconciliation 5 December 2026
+
+## Current live GitHub state — 5 December 2026
+
+- Latest `main` commit at this audit: `5987d541bfab0d159793c0de313fb845b2408026` (Round77 documentation audit merge).
+- The live recursive tree contains 98 entries: documentation, recovery records, scripts and the recovery-governance workflow; it has no root `package.json`, application `server/` tree or frontend `src/` tree.
+- Branch inventory: 24 branches; GitHub reports `protected: false` for all 24, including `main`. Issue [#1](https://github.com/AMMBureau/ammbureau/issues/1) remains a P0 administrator action; the connected integration cannot read or write the branch-protection endpoint.
+- Pull requests: 0 open; 24 merged in the retrieved collection.
+- Open issues: #1 branch protection, #3 MAC demo-data controls, #4 fail-closed complete demo cleanup, #6 reproducible dependencies/build.
+- Latest Actions run #92 passed the recovery-documentation governance checks only; it is not application build/runtime verification.
+- The exact Round72–Round76 patch bytes are not present in the inspected GitHub `recovery/patches/` directory or accessible Library inventory. Their recorded SHA-256 values and historical offline test reports are retained, but independent replay requires recovery of the exact artifacts or a newly named reconstruction.
+- Production remains **NO-GO**.
+
+---
+
+## Historical archive recovery snapshot — 2 December 2026
 
 ## Summary
 
