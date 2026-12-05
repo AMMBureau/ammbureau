@@ -157,3 +157,13 @@ Never mark AMMB production-ready until all required gates have passed.
 - Full offline suite: **292 passed, 0 failed, 0 skipped**; focused demo/MAC lifecycle suite: **37 passed, 0 failed, 0 skipped**; JS/MJS syntax: **80 files, zero errors**; ZIP integrity and exact patch replay passed.
 - Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`; dependencies and lockfile are absent. No live MongoDB, API, multi-replica or browser E2E verification is claimed.
 - Round96 remains isolated; no application source was pushed or merged to `main`. Production remains **NO-GO**.
+
+
+## Round97 — 2026-12-05
+- Added tenant-wide lifecycle serialization to MAC demo-data settings updates. Settings now acquire the same `DemoLifecycleLease` as seed and cleanup; concurrent operations receive a retryable conflict.
+- Lease ownership is renewed and verified before each tenant-scoped visibility collection update and before saving tenant settings; release is fenced by the owner token.
+- The persisted visibility setting changes only after the entire idempotent collection sweep succeeds, allowing a retry to finish an interrupted partial sweep without racing seed or cleanup.
+- Full offline suite: **293 passed, 0 failed, 0 skipped**; focused MAC controls suite: **7 passed, 0 failed**; JavaScript/MJS syntax checks: **0 errors**; patch replay against the exact Round96 candidate baseline passed.
+- Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`; dependencies are not installed. No live MongoDB, API, multi-replica or browser E2E verification is claimed.
+- Round97 remains a candidate artifact; application source has not been pushed or merged to `main`. Production remains **NO-GO**.
+- Candidate SHA-256: `d8a894bc118af4451dd73641d55811c9207ea561b9e57cd097ba5f01c3b596f4`. Patch SHA-256: `2aa434c3c6c5bc2649af7453e0d2ca6e8bdf51d27ffd4e9cb46f0ba033219036`.
