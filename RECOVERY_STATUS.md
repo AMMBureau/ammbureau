@@ -177,3 +177,13 @@ Never mark AMMB production-ready until all required gates have passed.
 - Important limitation: many routes still persist domain state before the audit write. Propagating failure avoids silent audit loss but does not provide atomic domain+audit commits. Transactional or durable-intent/reconciliation migration remains required.
 - Candidate only; no application source merged. Production remains **NO-GO**.
 - Candidate SHA-256: `32a0b3f3e2aab37471716335adfcc5db5c20c968782fb904a2d540a1d36883df`. Patch SHA-256: `014fe74aa54ca529643d57afa3f23c85412a32c5ac72c16ce7769b62a3f001ae`.
+
+## Round99 — 2026-12-05
+- Added a fail-closed audited transaction helper. It requires a transaction-capable MongoDB session, runs the domain mutation and audit write in the same transaction, propagates errors, and always ends the session.
+- Migrated chapter creation and event creation to the audited transaction helper. The audit writer now accepts an optional MongoDB session.
+- Added four audited-transaction contract tests. Focused audit/transaction suite: **7 passed, 0 failed**; full offline suite: **300 passed, 0 failed, 0 skipped**; JavaScript/MJS syntax: **83 files, 0 errors**.
+- Exact Round99 patch replay against the exact Round98 candidate produced a byte-identical 320-file tree (excluding Git metadata).
+- Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`. No live replica-set transaction, MongoDB/API, multi-replica or browser E2E verification is claimed.
+- Scope remains partial: other audited mutations still need transaction or durable-intent/reconciliation migration. Notification enqueue failures are still caught by `queueNotice` and require durable outbox/repair treatment.
+- Application source is still not integrated into GitHub `main`. The only open PR is #37, a draft documentation-only design candidate, not eligible to merge. Production remains **NO-GO**.
+- Candidate SHA-256: `21e68df3c1d082a40ebe7b31a51e7f305b74fa9a9863dfe09f035dd519bf9843`. Patch SHA-256: `3c718f441ad0126b723f06c225e628d9b0ee73307aa3b74bcca611500d424aa6`.
