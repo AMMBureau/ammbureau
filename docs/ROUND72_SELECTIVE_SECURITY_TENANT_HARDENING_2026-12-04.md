@@ -3,7 +3,7 @@
 **Date:** 4 December 2026  
 **Base:** exact Round20 recovery archive `AMMB_Round20_Source_Recovery_Candidate_2026-12-02.zip`  
 **Base SHA-256:** `3639f2189be5a4333451bd4263778b987b2f8f5641450efc0b55e4fd0cf2433e`  
-**Candidate patch SHA-256:** `6a8b2d80eb15fded4039c8e9e9a4407aa060d27e2866d5407d580a2afa9b585b`
+**Candidate patch SHA-256:** `221466bd095f5f5a105e28c8147894fdba3df76fd92f230a4fe078b55d1851bd`
 
 ## 1. Scope and provenance boundary
 
@@ -21,7 +21,7 @@ No candidate source was imported into GitHub `main`. No production database, cre
 4. Stamp demo-data ownership metadata from trusted tenant context on document saves, insertMany and upserts; reject caller changes to existing demo metadata.
 5. Reject replacement writes for tenant-owned collections and include `count` and `findOneAndRemove` in tenant-scoped query operations.
 6. Reject unsafe/unscoped aggregation stages including `$search`, `$searchMeta`, `$geoNear`, `$vectorSearch`, `$changeStream`, `$collStats`, `$indexStats`, and `$documents`.
-7. Recursively inspect update payload objects as well as dotted paths. The original Round67 helper checked dotted keys but did not recurse into object-form values such as `$set: { profile: { tenantId: 'forged' } }`. The candidate blocks nested `tenantId`, `demoBatchId`, and `isDemoData` fields while allowing ordinary nested profile updates and trusted direct `$setOnInsert` fields that the middleware overwrites.
+7. Recursively inspect update payload objects as well as dotted paths, and fail closed on cyclic payload objects. The original Round67 helper checked dotted keys but did not recurse into object-form values such as `$set: { profile: { tenantId: 'forged' } }`. The candidate blocks nested `tenantId`, `demoBatchId`, and `isDemoData` fields while allowing ordinary nested profile updates and trusted direct `$setOnInsert` fields that the middleware overwrites.
 8. Extend regression coverage and include all new security tests in `npm run test:offline`.
 
 ## 3. Verification — fresh clean extraction
