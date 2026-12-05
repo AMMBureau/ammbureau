@@ -65,7 +65,7 @@ The current recovered backlog has **97 requirement rows**, not 97 independently 
 
 ## Repository governance and safety
 
-PRs #14–#26 merged documentation/recovery-only changes; Round74 documentation PR #24 and checksum/test-count correction PR #25 passed recovery-governance checks and were squash-merged. PR #17 records a candidate patch artifact but does not integrate the application source tree. The Round75 audit records 23 branches including its audit branch; PR #26 is merged and the post-merge search found zero open pull requests; Round71's 18-branch and Round70's 17-branch inventories are historical. The default branch protection blocker remains open under issue #1; the application source tree is still absent from `main`.
+PRs #14–#27 merged documentation/recovery-only changes; Round74 documentation PR #24 and checksum/test-count correction PR #25 passed recovery-governance checks and were squash-merged. PR #17 records a candidate patch artifact but does not integrate the application source tree. The Round76 audit records 24 branches including its audit branch; PRs #26 and #27 are merged and the post-merge API check found zero open pull requests; Round71's 18-branch and Round70's 17-branch inventories are historical. The default branch protection blocker remains open under issue #1; the application source tree is still absent from `main`.
 
 Never commit real credentials, production environment files, tokens, database passwords, private keys or personal data. Use synthetic test data only. Do not promote an isolated recovery candidate to canonical source until its provenance, divergent files, clean build and runtime acceptance have been verified.
 
