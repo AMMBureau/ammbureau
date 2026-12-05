@@ -3,6 +3,7 @@
 **Updated:** 5 December 2026
 
 ## Current recovery and audit records
+- [Round 85 Round72–Round76 Artifact Recovery Audit](./ROUND85_ROUND72_76_ARTIFACT_RECOVERY_AUDIT_2026-12-05.md) — completes a 341-entry Library inventory, inspects the 89-entry consolidated archive and current GitHub patch tree, and confirms the exact historical patch bytes remain unrecovered; issue #30 remains open.
 - [Round 84 MAC-Managed MongoDB Atlas Connection Governance](./ROUND84_MAC_ATLAS_CONNECTION_GOVERNANCE_2026-12-05.md) — records MAC ownership of Atlas connection configuration and credential replacement, write-only AES-256-GCM secret handling, bootstrap boundaries, safe connection testing and release gates; documentation-only, no live Atlas/Vercel operation claimed.
 - [Round 83 Source Archive Recovery and Reconciliation Recheck](./ROUND83_SOURCE_ARCHIVE_RECOVERY_AND_RECONCILIATION_RECHECK_2026-12-05.md) — recovers and verifies Round20/Iteration16 baseline archives, identifies a path-count reconciliation discrepancy and preserves the Production NO-GO decision.
 - [Round 78 Candidate Artifact Lineage and Current State](./ROUND78_CANDIDATE_ARTIFACT_LINEAGE_AND_CURRENT_STATE_2026-12-05.md) — rechecks 24 unprotected branches, zero open PRs, four open issues and successful documentation CI; identifies that exact Round72–76 patch bytes are not present in the inspected repository/Library, so their reported hashes cannot be independently replayed.
