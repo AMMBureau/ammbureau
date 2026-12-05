@@ -2,16 +2,26 @@
 
 ## Current live GitHub state — 5 December 2026
 
-- Latest `main` commit at this audit: `5987d541bfab0d159793c0de313fb845b2408026` (Round77 documentation audit merge).
+- Latest `main` commit before this status update: `a2d25a967e5dd6fff0e9f3c2d9c47df8254325ff` (Round86 tenant demo metadata regression documentation).
 - The live recursive tree contains 98 entries: documentation, recovery records, scripts and the recovery-governance workflow; it has no root `package.json`, application `server/` tree or frontend `src/` tree.
-- Branch inventory: 24 branches; GitHub reports `protected: false` for all 24, including `main`. Issue [#1](https://github.com/AMMBureau/ammbureau/issues/1) remains a P0 administrator action; the connected integration cannot read or write the branch-protection endpoint.
-- Pull requests: 0 open; 24 merged in the retrieved collection.
-- Open issues: #1 branch protection, #3 MAC demo-data controls, #4 fail-closed complete demo cleanup, #6 reproducible dependencies/build.
+- `main` is confirmed `protected: false` by the branch metadata endpoint. The dedicated branch-protection endpoint returns 403 to the connected integration, so required status checks/rulesets cannot be independently inspected here. Issue [#1](https://github.com/AMMBureau/ammbureau/issues/1) remains a P0 administrator action.
+- Pull requests: one open PR, #37, which is a documentation-only draft candidate for issue #32 and is not eligible to merge.
+- Open issues: #1 branch protection, #3 MAC demo-data controls, #4 fail-closed complete demo cleanup, #6 reproducible dependencies/build, #30 exact patch replay, and #32 audit-integrity transactional outbox.
 - Latest Actions run #92 passed the recovery-documentation governance checks only; it is not application build/runtime verification.
 - The exact Round72–Round76 patch bytes are not present in the inspected GitHub `recovery/patches/` directory or accessible Library inventory. Their recorded SHA-256 values and historical offline test reports are retained, but independent replay requires recovery of the exact artifacts or a newly named reconstruction.
 - Production remains **NO-GO**.
 
 ---
+
+## Round89 continuation — 5 December 2026
+
+- Isolated Round89 candidate: `AMMB_Round89_Candidate_Patched_2026-12-05.zip`; SHA-256 `dde23cb80521c6aac1048eba1f7634a45f760d8b1fc4f6a89b02f1b80f7dceb0`.
+- Implemented MAC demo-cleanup retry recovery: partial deletion resumes; a missing completion audit can be finalized after all tracked rows are gone; tracked demo model/AuthToken counts must be zero before success; already-completed batches are recognized; residual rows trigger cleanup recovery audit.
+- Round89 full offline suite: 268 passed, 0 failed, 0 skipped. JavaScript/MJS syntax checks: 75 passed.
+- Cleanup recovery is audit-marker based, not a transactional outbox or atomic distributed lock. Live MongoDB failure-injection, process-crash and concurrency tests remain required.
+- Build remains blocked by missing `vite/client`; runtime preflight 0/15; project dependencies and lockfile missing; Docker/Podman/MongoDB/ClamAV tools unavailable; npm registry DNS/connectivity unavailable.
+- Round89 remains isolated and has not been integrated into `main`. The live repository tree still contains recovery/docs/scripts only, with no root `package.json`, `server/` application tree or frontend `src/` tree.
+- The Round89 report was posted to issues [#4](https://github.com/AMMBureau/ammbureau/issues/4) and [#6](https://github.com/AMMBureau/ammbureau/issues/6). Production remains **NO-GO**.
 
 ## Historical archive recovery snapshot — 2 December 2026
 
