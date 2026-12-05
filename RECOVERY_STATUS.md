@@ -100,3 +100,15 @@ Never mark AMMB production-ready until all required gates have passed.
 - Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`. Runtime preflight remains **0/15 passed; 15 blocked** because project dependencies and lockfile are absent, Docker/Podman/MongoDB/ClamAV tools are unavailable, and npm registry connectivity is blocked (`ECONNREFUSED`).
 - No live MongoDB lease contention, heartbeat-timeout, crash/restart, cross-tenant, HTTP or browser E2E tests were possible. Lease fencing is not a transaction; a process pause during an already-started database operation still requires live failure-injection validation.
 - Round91 remains isolated; no application source was pushed or merged to `main`. Production remains **NO-GO**.
+
+
+## Round92 continuation — 5 December 2026
+
+- Isolated Round92 candidate archive: `AMMB_Round92_Candidate_Patched_2026-12-05.zip`; SHA-256 `b23a97b2992c9b0e8abbbbbcea4007a33d1fb14deeb136b7dc2ab4bacb328ffc`.
+- Round92 patch: `AMMB_Round92_Changes.patch`; SHA-256 `2d3f01a425f032a57a0d039d0772a642e6fb8d7538fcb295592a37b8667df08b`; dry-run against the Round91 archive passed.
+- Added a tenant-unique DemoSeedLease; MAC seeding now claims this lease before checking existing demo counts, serializes concurrent seed requests, renews/fences lease ownership during writes, and releases with owner-token protection in `finally`.
+- Fixed the bootstrap admin TypeScript defect by computing the password hash before the synchronous tenant callback.
+- Round92 offline suite: **279 passed, 0 failed, 0 skipped**. JavaScript/MJS syntax checks passed. TypeScript syntax-class diagnostic scan found zero syntax diagnostics; this is not a full typecheck.
+- Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`. Runtime preflight remains **0/15 passed; 15 blocked** due to missing project dependencies/lockfile, unavailable Docker/Podman/MongoDB/ClamAV tools and npm registry connectivity (`ECONNREFUSED`).
+- No live MongoDB concurrency, replica-set, crash/restart, cross-tenant, API or browser E2E tests were possible. Leases are bounded coordination, not transactions. Partial seed rollback remains batch-tagged and recoverable through MAC cleanup.
+- Round92 remains isolated; no application source was pushed or merged to `main`. Production remains **NO-GO**.
