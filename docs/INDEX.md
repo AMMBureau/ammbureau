@@ -3,6 +3,7 @@
 **Updated:** 4 December 2026
 
 ## Current recovery and audit records
+- [Round 72 Selective Security and Tenant-Isolation Hardening](./ROUND72_SELECTIVE_SECURITY_TENANT_HARDENING_2026-12-04.md) — isolated Round20-derived patch reconstruction; fixes session-claim test placement and recursively rejects nested tenant/demo metadata updates; 250 offline tests and 72 syntax checks pass; no live runtime or production approval.
 - [Round 71 Archive Integrity and Round20 Baseline Reproduction](./ROUND71_ARCHIVE_INTEGRITY_AND_BASELINE_REPRODUCTION_2026-12-04.md) — independently verifies all 85 preserved archives against the manifest, reproduces Round20's 244 offline tests and 70 syntax checks, and records exact build/runtime blockers.
 - [Round 70 Live Repository State Reconciliation](./ROUND70_LIVE_REPOSITORY_STATE_RECONCILIATION_2026-12-04.md) — fresh live GitHub branch/PR audit; 17 branches including the audit branch, PRs #14–#19 merged, canonical application source still absent from `main`, 97-row inventory and release blockers.
 - [Round 69 Tenant Model Coverage Audit](./ROUND69_TENANT_MODEL_COVERAGE_AUDIT_2026-12-04.md) — verifies isolation-plugin coverage across 25 tenant-owned models, startup index initialization for 26 models, and 254 offline tests; no live MongoDB claim.
