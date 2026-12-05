@@ -137,10 +137,10 @@ Never mark AMMB production-ready until all required gates have passed.
 
 ## Round95 continuation — 5 December 2026
 
-- Isolated Round95 candidate archive: `AMMB_Round95_Candidate_Patched_2026-12-05.zip`; SHA-256 `e11fdbbbb6898eab5a07e78099633021f183b68590a3a1d83467c9a08ed532fd`.
-- Round95 patch: `AMMB_Round95_Changes.patch`; SHA-256 `3ef4ffd00a00c6a86bdcecfb7f6a749675c37d02d8cb39f713048e875736f335`; dry-run against the exact Round94 candidate passed.
+- Isolated Round95 candidate archive: `AMMB_Round95_Candidate_Patched_2026-12-05.zip`; SHA-256 `f490effe2df2c2f59088c01e475d87c6431c98c919ca5cfc2c05927b2af87cd2`.
+- Round95 patch: `AMMB_Round95_Changes.patch`; SHA-256 `6d8bbb9e7a9577b434d710d0e63ced1c5c6f43d9340ce2622b3a8347f81f7557`; dry-run against the exact Round94 candidate passed.
 - Added tenant-scoped durable demo seed attempt/rollback records. The seed route persists intent before creating demo records, records rollback intent before compensating writes, attempts each tenant-tagged collection independently, verifies residual counts, and exposes state/errors in the MAC demo inventory.
-- Full offline suite: **285 passed, 0 failed, 0 skipped**; focused demo seed/cleanup lease suite: **16 passed, 0 failed, 0 skipped**; JavaScript/MJS syntax checks: zero errors.
+- Full offline suite: **286 passed, 0 failed, 0 skipped**; focused demo seed/cleanup lease suite: **17 passed, 0 failed, 0 skipped**; JavaScript/MJS syntax checks: zero errors.
 - Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`. No live MongoDB, multi-replica, API or browser E2E verification is claimed.
 - Known gaps: no dedicated MAC retry-rollback action; persisted MAC enable/disable and hide/unhide controls remain incomplete; stale `seeding` marker recovery still requires implementation and live verification.
 - Round95 remains isolated; no application source was pushed or merged to `main`. Production remains **NO-GO**.
