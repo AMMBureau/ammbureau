@@ -123,3 +123,13 @@ Never mark AMMB production-ready until all required gates have passed.
 - Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`. Runtime preflight remains blocked by absent project dependencies/lockfile, unavailable MongoDB/container/ClamAV tools and npm registry connectivity.
 - These leases remain bounded coordination, not a MongoDB transaction. A process pause or network partition during an already-started database operation still needs live failure-injection testing. No live MongoDB, multi-replica, API or browser E2E tests are claimed.
 - Round93 remains isolated; no application source was pushed or merged to `main`. Production remains **NO-GO**.
+
+
+## Round94 continuation — 5 December 2026
+
+- Isolated Round94 candidate archive: `AMMB_Round94_Candidate_Patched_2026-12-05.zip`; SHA-256 `cff6a7e9575ddb72f86fb19adb0d57e66530aa474826d347f9f314559de0b012`.
+- Round94 patch: `AMMB_Round94_Changes.patch`; SHA-256 `3da862066bb1bf10f1ebd1b1b664eda70b392c159b4c86581f4b060b0f612050`; dry-run against the exact Round93 candidate passed.
+- Fixed a stale-snapshot race in MAC demo cleanup: the tenant-wide lifecycle lease is now acquired before batch counts and cleanup audit markers are read, so a request does not decide whether a batch is missing/already complete from a pre-lock snapshot. Added a regression contract test.
+- Full offline suite: **282 passed, 0 failed, 0 skipped**; focused demo seed/cleanup/recovery suite: **27 passed, 0 failed, 0 skipped**; JS/MJS syntax checks: **79 files, zero errors**; package.json parses.
+- Full build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`; dependencies are not installed. No live MongoDB, API, multi-replica or browser E2E verification is claimed.
+- Round94 remains isolated; no application source was pushed or merged to `main`. Production remains **NO-GO**.
