@@ -1,15 +1,15 @@
 # AMMB Recovery Status — current reconciliation 5 December 2026
 
-## Current live GitHub state — 5 December 2026
+## Current live GitHub state — Round100, 5 December 2026
 
-- Latest `main` commit before this status update: the Round92 recovery-status update (commit `fc2307ccf9eb3376a69f15c72fa03b24a4c52d53`).
-- The live recursive tree contains 98 entries: documentation, recovery records, scripts and the recovery-governance workflow; it has no root `package.json`, application `server/` tree or frontend `src/` tree.
-- `main` is confirmed `protected: false` by the branch metadata endpoint. The dedicated branch-protection endpoint returns 403 to the connected integration, so required status checks/rulesets cannot be independently inspected here. Issue [#1](https://github.com/AMMBureau/ammbureau/issues/1) remains a P0 administrator action.
-- Pull requests: one open PR, #37, which is a documentation-only draft candidate for issue #32 and is not eligible to merge.
-- Open issues: #1 branch protection, #3 MAC demo-data controls, #4 fail-closed complete demo cleanup, #6 reproducible dependencies/build, #30 exact patch replay, and #32 audit-integrity transactional outbox.
-- Latest Actions run #92 passed the recovery-documentation governance checks only; it is not application build/runtime verification.
-- The exact Round72–Round76 patch bytes are not present in the inspected GitHub `recovery/patches/` directory or accessible Library inventory. Their recorded SHA-256 values and historical offline test reports are retained, but independent replay requires recovery of the exact artifacts or a newly named reconstruction.
-- Production remains **NO-GO**.
+- Audited `main` head: `cba15ded911f654dc629901b103cce3c0e70f6c3`, commit message `docs(recovery): record Round99 audited transactions`.
+- Recursive tree: **107 entries**; no root `package.json`, `server/` application tree, frontend `src/` tree, or dependency lockfile.
+- One open PR: #37, draft documentation/design only, not merge-eligible.
+- Six open issues: #1, #3, #4, #6, #30, and #32.
+- Latest Actions run #131 passed the recovery-documentation workflow only; it does not build or test an application.
+- Branch-protection endpoint returned HTTP 403 to the connected integration; current branch protection and required checks remain unverified. Administrator verification under issue #1 is required.
+- Round99 candidate evidence is recorded below. It is isolated candidate evidence, not canonical application source integration.
+- Full details and disposition: [Round100 live repository reconciliation](docs/ROUND100_LIVE_REPOSITORY_RECONCILIATION_2026-12-05.md).
 
 ---
 
@@ -187,3 +187,14 @@ Never mark AMMB production-ready until all required gates have passed.
 - Scope remains partial: other audited mutations still need transaction or durable-intent/reconciliation migration. Notification enqueue failures are still caught by `queueNotice` and require durable outbox/repair treatment.
 - Application source is still not integrated into GitHub `main`. The only open PR is #37, a draft documentation-only design candidate, not eligible to merge. Production remains **NO-GO**.
 - Candidate SHA-256: `21e68df3c1d082a40ebe7b31a51e7f305b74fa9a9863dfe09f035dd519bf9843`. Patch SHA-256: `3c718f441ad0126b723f06c225e628d9b0ee73307aa3b74bcca611500d424aa6`.
+
+
+## Round100 — live repository reconciliation — 5 December 2026
+
+- Verified current main head `cba15ded911f654dc629901b103cce3c0e70f6c3`; recursive tree contains 107 entries.
+- Confirmed the canonical application source tree remains absent: no root package manifest, server application tree, frontend source tree, or dependency lockfile.
+- Current GitHub snapshot: one open draft documentation-only PR (#37) and six open issues (#1, #3, #4, #6, #30, #32).
+- Actions run #131 succeeded on the Round99 commit. The only workflow runs `scripts/validate-recovery-status.py`; this validates recovery-documentation invariants only.
+- Branch-protection endpoint returned HTTP 403 to the connected integration; branch protection and required checks are not independently verified. Do not mark issue #1 resolved based on this audit.
+- Round99's 300 offline tests and 83 syntax checks belong to its isolated candidate. Its audited transaction helper covers chapter and event creation only; broader sensitive mutation coverage, notification outbox reliability, and live transaction tests remain outstanding.
+- Production remains **NO-GO**. See [Round100 report](docs/ROUND100_LIVE_REPOSITORY_RECONCILIATION_2026-12-05.md).
