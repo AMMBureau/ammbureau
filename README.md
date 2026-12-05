@@ -8,6 +8,8 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
+- Latest MAC settings audit correction: [Round76 MAC settings audit ordering](docs/ROUND76_MAC_SETTINGS_AUDIT_ORDER_2026-12-04.md) — durable intent audit precedes settings mutation; completion audit follows; clean incremental candidate passes 268/268 offline tests and 74/74 MJS syntax checks; build/runtime remain blocked; source patch is not merged.
+
 - Latest evidence cleanup correction: [Round75 evidence cleanup fail-closed correction](docs/ROUND75_EVIDENCE_CLEANUP_FAIL_CLOSED_2026-12-04.md) — malformed encrypted-evidence storage keys now fail closed instead of silently succeeding; clean incremental candidate passes 267/267 offline tests and 74/74 MJS syntax checks; build/runtime remain blocked; source patch is not merged.
 
 - Latest MAC demo-data lifecycle hardening: [Round74 MAC demo-data lifecycle hardening](docs/ROUND74_MAC_DEMO_DATA_LIFECYCLE_HARDENING_2026-12-05.md) — fixes server-owned batch tagging, adds per-tenant MAC enable/disable and hide/show controls, schema-driven all-model cleanup, encrypted evidence-object deletion, strict audit markers and post-cleanup token verification; clean candidate passes 266/266 offline tests and 73/73 MJS syntax checks, with `DEMO_DATA_ENABLED=false` retained as a hard deployment kill switch; build/runtime remain blocked; application source patch is not merged.

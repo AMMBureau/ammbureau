@@ -3,6 +3,7 @@
 **Updated:** 5 December 2026
 
 ## Current recovery and audit records
+- [Round 76 MAC Settings Audit Ordering](./ROUND76_MAC_SETTINGS_AUDIT_ORDER_2026-12-04.md) — requires a durable intent audit before MAC settings mutate and a completion audit afterward; clean incremental candidate passes 268 offline tests and 74 MJS syntax checks; build/runtime remain blocked and source is not merged.
 - [Round 75 Evidence Cleanup Fail-Closed Correction](./ROUND75_EVIDENCE_CLEANUP_FAIL_CLOSED_2026-12-04.md) — rejects malformed evidence storage identifiers instead of silently succeeding; clean incremental candidate passes 267 offline tests and 74 MJS syntax checks; build/runtime remain blocked and source is not merged.
 - [Round 74 MAC Demo-Data Lifecycle Hardening](./ROUND74_MAC_DEMO_DATA_LIFECYCLE_HARDENING_2026-12-05.md) — fixes trusted batch tagging, adds tenant-persisted MAC enable/disable and show/hide controls, schema-driven cleanup, evidence-object deletion and strict audit receipts; clean candidate passes 266 offline tests and preserves the deployment-level demo-seeding kill switch; build/runtime remain blocked and source is not merged.
 - [Round 73 Member Discovery Privacy Remediation](./ROUND73_MEMBER_DISCOVERY_PRIVACY_REMEDIATION_2026-12-04.md) — fixes field-level discovery consent regression; 258 offline tests and 73 syntax checks pass on a clean isolated candidate; build/runtime remain blocked and application source is not merged.
