@@ -1,5 +1,17 @@
 # Africa Muslim Marriage Bureau (AMMB)
 
+## Live repository reconciliation — Round100 (5 December 2026)
+
+- Audited `main` head: `cba15ded911f654dc629901b103cce3c0e70f6c3` (Round99 record); the recursive tree contains **107 entries**.
+- The tree still has no root `package.json`, `server/` application tree, frontend `src/` tree, or dependency lockfile. Canonical application source is not integrated.
+- Current GitHub snapshot: **1 open PR** (#37, draft documentation-only design; not merge-eligible) and **6 open issues** (#1, #3, #4, #6, #30, #32).
+- Actions run **#131** passed, but the sole workflow validates recovery-documentation invariants only; it is not an application build or runtime test.
+- Branch-protection read returned HTTP 403 to the connected integration; current rules remain unverified here.
+- Round99 candidate evidence: 300 offline tests and 83 JS/MJS syntax checks passed on an isolated candidate; only chapter and event creation were migrated to the audited transaction helper. Live MongoDB replica-set/API/E2E verification is not claimed.
+- [Round100 live repository reconciliation](docs/ROUND100_LIVE_REPOSITORY_RECONCILIATION_2026-12-05.md) records evidence and the safe next steps.
+
+**Production remains NO-GO; 0/97 requirement rows are production-certified.**
+
 ## Current repository status — 5 December 2026
 
 AMMB is a multi-tenant, adult-only (18+) Islamic marriage bureau. This repository currently contains recovery, audit, reconciliation, product-governance and CI documentation. **The canonical application source tree has not yet been selected and integrated into GitHub `main`.**
@@ -8,7 +20,7 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
-- **Round78 live state and artifact lineage:** [Round78 audit](docs/ROUND78_CANDIDATE_ARTIFACT_LINEAGE_AND_CURRENT_STATE_2026-12-05.md) — main commit `5987d541bfab0d159793c0de313fb845b2408026`; 24 branches, all reported unprotected; zero open PRs; four open issues; documentation governance run #92 passed. Exact Round72–76 patch bytes were not found in the inspected repository/Library, so their published checksums and offline results remain historical candidate evidence until the artifacts are recovered and replayed. Production remains NO-GO.
+- **Historical Round78 snapshot (superseded by Round100 live reconciliation):** [Round78 audit](docs/ROUND78_CANDIDATE_ARTIFACT_LINEAGE_AND_CURRENT_STATE_2026-12-05.md) — main commit `5987d541bfab0d159793c0de313fb845b2408026`; 24 branches, all reported unprotected; zero open PRs; four open issues; documentation governance run #92 passed. Exact Round72–76 patch bytes were not found in the inspected repository/Library, so their published checksums and offline results remain historical candidate evidence until the artifacts are recovered and replayed. Production remains NO-GO.
 
 - Latest MAC settings audit correction: [Round76 MAC settings audit ordering](docs/ROUND76_MAC_SETTINGS_AUDIT_ORDER_2026-12-04.md) — durable intent audit precedes settings mutation; completion audit follows; clean incremental candidate passes 268/268 offline tests and 74/74 MJS syntax checks; build/runtime remain blocked; source patch is not merged.
 
@@ -67,8 +79,10 @@ The current recovered backlog has **97 requirement rows**, not 97 independently 
 
 ## Repository governance and safety
 
-PRs #14–#27 merged documentation/recovery-only changes; Round74 documentation PR #24 and checksum/test-count correction PR #25 passed recovery-governance checks and were squash-merged. PR #17 records a candidate patch artifact but does not integrate the application source tree. The Round76 audit records 24 branches including its audit branch; PRs #26 and #27 are merged and the post-merge API check found zero open pull requests; Round71's 18-branch and Round70's 17-branch inventories are historical. The default branch protection blocker remains open under issue #1; the application source tree is still absent from `main`.
+- The live GitHub snapshot is maintained in [Round100 live repository reconciliation](docs/ROUND100_LIVE_REPOSITORY_RECONCILIATION_2026-12-05.md); earlier round counts are historical snapshots, not current repository metadata.
+- The sole active workflow checks recovery-documentation invariants. A successful run must not be described as an application build, test suite, or runtime verification.
+- Branch protection is a P0 gate under [issue #1](https://github.com/AMMBureau/ammbureau/issues/1). The connected integration could not read the protection endpoint (HTTP 403), so administrators must verify the actual rules and required checks.
+- Preserve original archives and isolated candidate artifacts. Do not overlay Round20 and Iteration16 or promote a candidate based on date, file count, or offline tests alone.
+- Never commit real credentials, production environment files, tokens, database passwords, private keys or personal data. Use synthetic test data only.
 
-Never commit real credentials, production environment files, tokens, database passwords, private keys or personal data. Use synthetic test data only. Do not promote an isolated recovery candidate to canonical source until its provenance, divergent files, clean build and runtime acceptance have been verified.
-
-**Production status: NO-GO.** Offline candidate tests and documentation CI do not waive runtime, security, integration or operational release gates.
+**Production status: NO-GO.** Offline candidate tests and documentation CI do not waive source integration, clean build, runtime, security, privacy, tenant-isolation or operational release gates.
