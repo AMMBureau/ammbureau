@@ -89,3 +89,14 @@ The separately extracted Round 20 archive passed its offline Node test command: 
 - [ ] Update roadmap/module counts only from the canonical tree and exact tested commit.
 
 Never mark AMMB production-ready until all required gates have passed.
+
+
+## Round91 continuation — 5 December 2026
+
+- Isolated Round91 candidate archive: `AMMB_Round91_Candidate_Patched_2026-12-05.zip`; SHA-256 `af617627f89d22b6e0bdb30dd80f7f45d840b2bca5147775f27a4980ed4eed57`.
+- Round91 patch: `AMMB_Round91_Changes.patch`; SHA-256 `bcf3a0bedd4bd0b29772924f76c1a0685dfe2068a29aab83dfd498805b261abf`; patch dry-run against the Round90 candidate passed.
+- Strengthened MAC demo cleanup: each destructive boundary now performs a fresh tenant+batch+owner-token check against an unexpired lease and renews it; heartbeat overlap is prevented. The heartbeat is treated as a liveness aid rather than the authoritative ownership fence.
+- Round91 full offline suite: **273 passed, 0 failed, 0 skipped**. JavaScript/MJS syntax checks passed with zero errors.
+- Build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`. Runtime preflight remains **0/15 passed; 15 blocked** because project dependencies and lockfile are absent, Docker/Podman/MongoDB/ClamAV tools are unavailable, and npm registry connectivity is blocked (`ECONNREFUSED`).
+- No live MongoDB lease contention, heartbeat-timeout, crash/restart, cross-tenant, HTTP or browser E2E tests were possible. Lease fencing is not a transaction; a process pause during an already-started database operation still requires live failure-injection validation.
+- Round91 remains isolated; no application source was pushed or merged to `main`. Production remains **NO-GO**.
