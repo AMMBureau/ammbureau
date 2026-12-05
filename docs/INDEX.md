@@ -3,6 +3,7 @@
 **Updated:** 5 December 2026
 
 ## Current recovery and audit records
+- [Round 77 Live Repository and Governance Recheck](./ROUND77_LIVE_REPOSITORY_GOVERNANCE_RECHECK.md) — fresh repository tree, branch/PR/issue/CI state, Round20 checksum and independent 244-test reproduction; confirms application source remains absent from `main`, all listed branches are unprotected, and production remains NO-GO.
 - [Round 76 MAC Settings Audit Ordering](./ROUND76_MAC_SETTINGS_AUDIT_ORDER_2026-12-04.md) — requires a durable intent audit before MAC settings mutate and a completion audit afterward; clean incremental candidate passes 268 offline tests and 74 MJS syntax checks; build/runtime remain blocked and source is not merged.
 - [Round 75 Evidence Cleanup Fail-Closed Correction](./ROUND75_EVIDENCE_CLEANUP_FAIL_CLOSED_2026-12-04.md) — rejects malformed evidence storage identifiers instead of silently succeeding; clean incremental candidate passes 267 offline tests and 74 MJS syntax checks; build/runtime remain blocked and source is not merged.
 - [Round 74 MAC Demo-Data Lifecycle Hardening](./ROUND74_MAC_DEMO_DATA_LIFECYCLE_HARDENING_2026-12-05.md) — fixes trusted batch tagging, adds tenant-persisted MAC enable/disable and show/hide controls, schema-driven cleanup, evidence-object deletion and strict audit receipts; clean candidate passes 266 offline tests and preserves the deployment-level demo-seeding kill switch; build/runtime remain blocked and source is not merged.
