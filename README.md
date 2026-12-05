@@ -8,6 +8,8 @@ The recovery inventory preserves 85 distinct original AMMB source archives. Thei
 
 ## Latest repository and candidate evidence
 
+- Latest evidence cleanup correction: [Round75 evidence cleanup fail-closed correction](docs/ROUND75_EVIDENCE_CLEANUP_FAIL_CLOSED_2026-12-04.md) — malformed encrypted-evidence storage keys now fail closed instead of silently succeeding; clean incremental candidate passes 267/267 offline tests and 74/74 MJS syntax checks; build/runtime remain blocked; source patch is not merged.
+
 - Latest MAC demo-data lifecycle hardening: [Round74 MAC demo-data lifecycle hardening](docs/ROUND74_MAC_DEMO_DATA_LIFECYCLE_HARDENING_2026-12-05.md) — fixes server-owned batch tagging, adds per-tenant MAC enable/disable and hide/show controls, schema-driven all-model cleanup, encrypted evidence-object deletion, strict audit markers and post-cleanup token verification; clean candidate passes 266/266 offline tests and 73/73 MJS syntax checks, with `DEMO_DATA_ENABLED=false` retained as a hard deployment kill switch; build/runtime remain blocked; application source patch is not merged.
 
 - Latest member-discovery privacy remediation: [Round73 member discovery privacy remediation](docs/ROUND73_MEMBER_DISCOVERY_PRIVACY_REMEDIATION_2026-12-04.md) — restores nine-field opt-in controls, requires opt-in for sensitive discovery filters, and applies an allowlisted response projection; clean candidate passes 258/258 offline tests and 73/73 JS/MJS syntax checks; build/runtime remain blocked. Source patch remains isolated and is not merged to main.
