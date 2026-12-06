@@ -208,3 +208,12 @@ Never mark AMMB production-ready until all required gates have passed.
 - Change commit: `f978cf2459155d6d1ec801984d982bc2ac1555a9`; report commit: `2535fd63862cd014b2c5444634e0c2cfa49358f9`.
 - GitHub Actions result must be verified against the exact change SHA. This workflow remains documentation-only and does not build/test the app.
 - Production remains **NO-GO**. See [Round101 validator hardening](docs/ROUND101_RECOVERY_GOVERNANCE_VALIDATOR_HARDENING_2026-12-06.md).
+
+
+## Round101 verification correction — 6 December 2026
+
+- The first validator update failed CI because the check expected a different Markdown emphasis form from the actual Round100 release statement. This was a validator defect, not a change to the NO-GO decision.
+- Corrected the predicate to match the literal `Production remains NO-GO` wording. Commit: `a4ade57c8cace68c2ed6a1c9a02f64a8df3d64ca`.
+- GitHub Actions run #142 completed **successfully** against that exact commit: https://github.com/AMMBureau/ammbureau/actions/runs/47665276670.
+- Earlier intermediate runs #137–#141 failed on the same validator mismatch; these failures remain in the audit history and are not counted as passes.
+- The workflow still validates recovery documentation only. No application build, test, runtime, or deployment verification is implied. Production remains **NO-GO**.
