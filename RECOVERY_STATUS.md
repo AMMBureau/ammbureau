@@ -1,5 +1,16 @@
 # AMMB Recovery Status — current reconciliation 6 December 2026
 
+## Round107 — Round24 evidence and source payload examination — 6 December 2026
+
+- Inspected the 17,446-byte Round24 verification ZIP. It contains the patch manifest, checksums, historical test/runtime/build logs and report, but no changed source files or nested patch ZIP.
+- Round24 manifest confirms Round23 parent archive SHA `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`; expected Round24 patch SHA is `9e0c248e136e7910770461d0cc0ead72d92d7a45d8857c59af09342b46662d9f`; it lists 17 changed-file entries.
+- Historical Round24 test log reports 256 passed, 0 failed, 0 skipped, but cannot be independently replayed without the missing patch source. Runtime 0/15 and TS2688 build blocker are recorded; empty syntax log is not a syntax pass.
+- Round24 remains the earliest missing source patch. Do not infer or synthesize its source from manifests/logs; do not apply later deltas directly to Round23.
+- Full evidence: [Round107 Round24 evidence and payload examination](docs/ROUND107_ROUND24_EVIDENCE_AND_SOURCE_PAYLOAD_EXAMINATION_2026-12-06.md).
+
+---
+
+
 ## Round106 — Round20 base to Round23 candidate integrity verification — 6 December 2026
 
 - Recovered exact Round20 base archive SHA-256 `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`; Round23 candidate SHA-256 `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`.
