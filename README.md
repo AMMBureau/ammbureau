@@ -1,3 +1,9 @@
+## Latest recovery verification — Round110 (6 December 2026)
+
+- Independently fetched both preserved Round29 source files from the PR #43 branch and recomputed SHA-256 over their UTF-8 bytes. Both exact sizes and hashes match the Round29 patch manifest.
+- Updated the evidence-branch README with the byte-verification results. The branch remains an isolated, incomplete evidence fragment: six of eight Round29 files and the Round28 parent archive are still missing.
+- PR #43 remains draft and must not be merged as application source. See [Round110 verification report](docs/ROUND110_ROUND29_BRANCH_COPY_SHA256_VERIFICATION_2026-12-06.md).
+
 ## Latest repository and recovery update — Round109 (6 December 2026)
 
 - Fresh GitHub audit: **34 branches**, all reporting `protected=false`; `main` remains documentation/recovery-only with no root application `package.json`, backend application tree, frontend `src/` tree or dependency lockfile.
