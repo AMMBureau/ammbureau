@@ -1,5 +1,11 @@
 # Africa Muslim Marriage Bureau (AMMB)
 
+## Latest governance update — Round101 (6 December 2026)
+
+- Hardened `scripts/validate-recovery-status.py`: removed a duplicated release-gate predicate and require the current Round100 reconciliation report and its implementation-status link.
+- [Round101 validator hardening record](docs/ROUND101_RECOVERY_GOVERNANCE_VALIDATOR_HARDENING_2026-12-06.md).
+- This is a documentation-CI improvement only. It does not integrate application source or change the production NO-GO decision.
+
 ## Live repository reconciliation — Round100 (5 December 2026)
 
 - Audited `main` head: `cba15ded911f654dc629901b103cce3c0e70f6c3` (Round99 record); the recursive tree contains **107 entries**.
