@@ -1,5 +1,16 @@
 # AMMB Recovery Status — current reconciliation 6 December 2026
 
+## Round104 — incremental source-patch chain integrity audit — 6 December 2026
+
+- Recovered and independently SHA-256 checked Round31–Round38 delta ZIPs (7, 8, 7, 6, 6, 2, 2 and 3 entries respectively).
+- Round32's declared base hash matches Round31; Round33's declared base hash matches Round32; Round34–38 parent lineage is described in manifests/patch notes, with Round34's exact parent hash not explicitly stated.
+- Round31 requires `AMMB_Round30_Recovery_Candidate_Patch_2026-12-02.zip` with expected SHA-256 `a9df069e7f199c67efbda1f13078e8df3a3127967a57e426e95c9030b5d71210`. That payload and earlier Round24–30 chain artifacts are not present in the inspected Library/handoff inventory.
+- Applying Round31–38 directly to Round23 would omit intervening changes; no such unsafe replay was performed.
+- Full evidence: [Round104 patch-chain integrity audit](docs/ROUND104_INCREMENTAL_SOURCE_PATCH_CHAIN_INTEGRITY_AUDIT_2026-12-06.md).
+
+---
+
+
 ## Round103 — fresh candidate replay and Git branch audit — 6 December 2026
 
 - Freshly re-extracted and replayed Round23 archive SHA-256 `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`: **246 offline tests passed, 0 failed, 0 skipped**; **71 JS/MJS/CJS syntax files**, 0 errors.
