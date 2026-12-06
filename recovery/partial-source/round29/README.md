@@ -14,7 +14,7 @@ This directory preserves two exact source files recovered from the Round29 verif
 - `server/evidenceStorageAudit.mjs` — 2,100 bytes; SHA-256 `b3fb272cc9006e3680119fba155825b19858bebfdfd653afbf7083d961de0aac`
 - `scripts/evidence-storage-reconciliation-tests.mjs` — 3,416 bytes; SHA-256 `624059f76de1b548374e076e954f7a939803c84de01b9d8a7a520804a5bc436e`
 
-Both files were re-hashed after extraction and match the manifest. Both pass `node --check`.
+Both extracted archive files and the copies stored in this Git branch were independently SHA-256 re-hashed and match the manifest exactly:\n\n| File | Bytes | Verified SHA-256 |\n|---|---:|---|\n| `server/evidenceStorageAudit.mjs` | 2,100 | `b3fb272cc9006e3680119fba155825b19858bebfdfd653afbf7083d961de0aac` |\n| `scripts/evidence-storage-reconciliation-tests.mjs` | 3,416 | `624059f76de1b548374e076e954f7a939803c84de01b9d8a7a520804a5bc436e` |\n\nBoth files pass `node --check`. The branch copies were fetched from GitHub and hashed from their UTF-8 bytes; both hashes match the Round29 manifest exactly.
 
 ## Important limitations
 - The other six manifest-listed changed files are not included.
