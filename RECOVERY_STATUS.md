@@ -1,5 +1,17 @@
 # AMMB Recovery Status — current reconciliation 6 December 2026
 
+## Round103 — fresh candidate replay and Git branch audit — 6 December 2026
+
+- Freshly re-extracted and replayed Round23 archive SHA-256 `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`: **246 offline tests passed, 0 failed, 0 skipped**; **71 JS/MJS/CJS syntax files**, 0 errors.
+- Fresh Round23 build remains blocked by TS2688 missing `vite/client`; runtime preflight is **0/15**, missing lockfile and project dependencies, and npm registry DNS fails with ECONNREFUSED.
+- Audited current GitHub branches: Round47, Round56 and audit-integrity candidate branches are documentation/recovery-only; `main` reports `protected=false`. PR #37 remains draft and is not merge-eligible.
+- Inspected the 88.7 MB complete handoff bundle (89 entries, 85 historical source/research archives): it does not contain Round41/42/43 full-source or patch ZIP payloads. Related checksum/manifest metadata is not source payload evidence.
+- No application source was imported into `main`; 97-row requirement inventory remains **0/97 production-certified**.
+- Full evidence: [Round103 report](docs/ROUND103_FRESH_CANDIDATE_REPLAY_AND_BRANCH_AUDIT_2026-12-06.md).
+
+---
+
+
 ## Round102 — source candidate reproduction and lineage reconciliation — 6 December 2026
 
 - Verified the Round20 archive SHA-256 `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`; fresh tests: **244 passed, 0 failed**; syntax: **70 files, 0 errors**.
