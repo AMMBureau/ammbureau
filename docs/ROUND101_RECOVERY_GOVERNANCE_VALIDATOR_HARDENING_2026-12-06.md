@@ -3,7 +3,8 @@
 **Date:** 6 December 2026  
 **Repository:** [AMMBureau/ammbureau](https://github.com/AMMBureau/ammbureau)  
 **Base before this change:** `e69afe9baeedfad4e23891ab3e2d28b3fe4dd1ed`  
-**Change commit:** `f978cf2459155d6d1ec801984d982bc2ac1555a9`  
+**Initial change commit:** `f978cf2459155d6d1ec801984d982bc2ac1555a9`  
+**Predicate correction:** `a4ade57c8cace68c2ed6a1c9a02f64a8df3d64ca`  
 **Scope:** Recovery-documentation CI only; no application source changed.
 
 ## Finding
@@ -24,8 +25,8 @@ This validator intentionally does **not** assert that the application is built, 
 
 ## Verification
 
-Commit `f978cf2459155d6d1ec801984d982bc2ac1555a9` triggered the existing GitHub Actions recovery-governance workflow. Its result must be read from the run attached to that exact SHA; no success is claimed until GitHub reports a completed successful run.
+Commit `f978cf2459155d6d1ec801984d982bc2ac1555a9` initially failed because the new check expected a different Markdown emphasis form than the Round100 report actually uses. The predicate was corrected to match the report's literal `Production remains NO-GO` wording. GitHub Actions run **#142** then completed successfully against exact commit `a4ade57c8cace68c2ed6a1c9a02f64a8df3d64ca`: [view verified run](https://github.com/AMMBureau/ammbureau/actions/runs/47665276670). The failed intermediate runs remain visible in Actions history and are not represented as passes.
 
 ## Release status
 
-**Production remains NO-GO.** This is a narrow CI/documentation validator hardening change, not application implementation or production certification.
+**Production remains NO-GO.** This is a narrow CI/documentation validator hardening change, not application implementation or production certification. The successful check remains documentation-only.
