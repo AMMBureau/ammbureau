@@ -1,5 +1,17 @@
 # AMMB Recovery Status — current reconciliation 6 December 2026
 
+## Round105 — complete Library source-artifact inventory — 6 December 2026
+
+- Exhausted the recursive Library listing: **344 entries**, no remaining cursor.
+- Confirmed the earliest missing patch after Round23 is Round24 (expected SHA-256 `9e0c248e136e7910770461d0cc0ead72d92d7a45d8857c59af09342b46662d9f`). Round24–Round30 source patch payloads are absent.
+- Round25/26/27/29/30 verification archives are evidence-only; they do not contain complete patch source payloads. Round30 manifest lists ten changed files, but its evidence ZIP contains the manifest/report/logs, not those source files.
+- Round39–Round43 full-source and patch ZIP payloads are absent, although checksum and some manifest metadata exist. Round42's 300-test claim remains historical metadata, not independently replayed.
+- The only confirmed source-bearing archive groups are Round20, Round23, and Round31–Round38 patches.
+- Full evidence: [Round105 complete Library source-artifact inventory](docs/ROUND105_COMPLETE_LIBRARY_SOURCE_ARTIFACT_INVENTORY_2026-12-06.md).
+
+---
+
+
 ## Round104 — incremental source-patch chain integrity audit — 6 December 2026
 
 - Recovered and independently SHA-256 checked Round31–Round38 delta ZIPs (7, 8, 7, 6, 6, 2, 2 and 3 entries respectively).
