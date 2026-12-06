@@ -1,3 +1,11 @@
+## Latest repository and recovery update — Round109 (6 December 2026)
+
+- Fresh GitHub audit: **34 branches**, all reporting `protected=false`; `main` remains documentation/recovery-only with no root application `package.json`, backend application tree, frontend `src/` tree or dependency lockfile.
+- PR #37 (audit-outbox design) and PR #43 (partial Round29 source evidence) remain drafts and are not merge-eligible. PR #43 governance Actions run #182 passed; this is documentation validation, not an application build or runtime test.
+- Rechecked both consolidated handoff bundles: each contains 85 nested ZIP archives. No nested archive matched the recorded Round24–Round30 patch hashes or Round28 parent archive hash.
+- Round29's two recovered files remain isolated under `recovery/partial-source/round29/`; six of eight manifest entries and the Round28 parent remain unavailable. Do not replay later patches out of order.
+- Canonical application source remains absent from `main`; branch protection, clean dependency install/build, MongoDB/API, browser E2E and security/privacy acceptance remain outstanding. See [Round109 audit](docs/ROUND109_LIVE_REPOSITORY_AND_PARTIAL_RECOVERY_RECHECK_2026-12-06.md). Production remains **NO-GO**.
+
 # Africa Muslim Marriage Bureau (AMMB)
 
 ## Latest source-recovery update — Round108 (6 December 2026)
