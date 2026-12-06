@@ -1,5 +1,13 @@
 # Africa Muslim Marriage Bureau (AMMB)
 
+## Latest source-recovery update — Round108 (6 December 2026)
+
+- Inspected the Round24, Round25, Round26, Round27, Round29 and Round30 evidence ZIPs and recomputed their archive SHA-256 values.
+- Round29 evidence preserves two exact changed source files; both match the manifest's byte sizes and SHA-256 hashes and pass Node syntax checks. This is partial source recovery, not a complete candidate.
+- Round24–27 evidence packages do not contain their source patch payloads. Round29's six other manifest entries are not available as a complete patch, and Round28's parent archive is missing. Round30 evidence likewise contains no changed source files.
+- The sequential Round24–Round30 chain remains incomplete. Do not apply Round29 fragments or Round31–Round38 patches to Round23.
+- No application source was imported into `main`; branch protection remains disabled, PR #37 remains draft, and production remains **NO-GO**. See [Round108 audit](docs/ROUND108_ROUND24_TO_ROUND30_PARTIAL_SOURCE_RECOVERY_AUDIT_2026-12-06.md).
+
 ## Latest source-recovery update — Round107 (6 December 2026)
 
 - Freshly replayed the isolated Round23 candidate: **246 offline tests passed**, **71 JavaScript/MJS/CJS files passed syntax checks**.
@@ -13,106 +21,3 @@
 - Round23 fresh verification: 246 offline tests passed; 71 JS/MJS/CJS syntax checks passed; archive safety and high-confidence secret scans found no issues. Runtime preflight remains 0/15 and build remains blocked by missing `vite/client`.
 - Examined the Round24 evidence ZIP: it contains the exact parent-linked patch manifest (Round23 base hash matches), historical 256-test log and blocker logs, but none of the 17 changed source files. The Round24 patch archive itself remains missing.
 - No application source was imported into `main`; production remains **NO-GO**. See [Round107 Round24 evidence and payload examination](docs/ROUND107_ROUND24_EVIDENCE_AND_SOURCE_PAYLOAD_EXAMINATION_2026-12-06.md).
-
-
-## Latest source-recovery update — Round102 (6 December 2026)
-
-- Reproduced the Round20 source archive (**244/244** offline tests; **70/70** JS/MJS syntax checks) and its Round23 candidate patch (**246/246** offline tests; **71/71** syntax checks); the Round23 patch hashes match its manifest.
-- Re-tested Iteration16 separately (**126/126** offline tests; **29/29** syntax checks). Round20 and Iteration16 have **66 divergent shared paths** and remain separate source lineages.
-- Round23 runtime preflight remains **0/15**; the build is blocked by missing `vite/client` types. No lockfile, live MongoDB/API or browser runtime verification.
-- Round42 manifest metadata reports 300 tests, but the corresponding full-source/patch ZIP payloads were not present in the current Library ZIP inventory for replay.
-- This is recovery evidence only. No application source was imported into `main`; production remains **NO-GO**. See [Round102 source candidate reproduction and lineage reconciliation](docs/ROUND102_SOURCE_CANDIDATE_REPRODUCTION_AND_LINEAGE_RECONCILIATION_2026-12-06.md).
-
-
-## Latest governance update — Round101 (6 December 2026)
-
-- Hardened `scripts/validate-recovery-status.py`: removed a duplicated release-gate predicate and require the current Round100 reconciliation report and its implementation-status link.
-- [Round101 validator hardening record](docs/ROUND101_RECOVERY_GOVERNANCE_VALIDATOR_HARDENING_2026-12-06.md).
-- This is a documentation-CI improvement only. It does not integrate application source or change the production NO-GO decision.
-
-## Live repository reconciliation — Round100 (5 December 2026)
-
-- Audited `main` head: `cba15ded911f654dc629901b103cce3c0e70f6c3` (Round99 record); the recursive tree contains **107 entries**.
-- The tree still has no root `package.json`, `server/` application tree, frontend `src/` tree, or dependency lockfile. Canonical application source is not integrated.
-- Current GitHub snapshot: **1 open PR** (#37, draft documentation-only design; not merge-eligible) and **6 open issues** (#1, #3, #4, #6, #30, #32).
-- Actions run **#131** passed, but the sole workflow validates recovery-documentation invariants only; it is not an application build or runtime test.
-- Branch-protection read returned HTTP 403 to the connected integration; current rules remain unverified here.
-- Round99 candidate evidence: 300 offline tests and 83 JS/MJS syntax checks passed on an isolated candidate; only chapter and event creation were migrated to the audited transaction helper. Live MongoDB replica-set/API/E2E verification is not claimed.
-- [Round100 live repository reconciliation](docs/ROUND100_LIVE_REPOSITORY_RECONCILIATION_2026-12-05.md) records evidence and the safe next steps.
-
-**Production remains NO-GO; 0/97 requirement rows are production-certified.**
-
-## Current repository status — 5 December 2026
-
-AMMB is a multi-tenant, adult-only (18+) Islamic marriage bureau. This repository currently contains recovery, audit, reconciliation, product-governance and CI documentation. **The canonical application source tree has not yet been selected and integrated into GitHub `main`.**
-
-The recovery inventory preserves 85 distinct original AMMB source archives. Their contents must not be blindly overlaid: archive reconciliation found 143 normalized paths with divergent content across the archive set. Round20 and Iteration16 remain separate candidate lineages.
-
-## Latest repository and candidate evidence
-
-- **Historical Round78 snapshot (superseded by Round100 live reconciliation):** [Round78 audit](docs/ROUND78_CANDIDATE_ARTIFACT_LINEAGE_AND_CURRENT_STATE_2026-12-05.md) — main commit `5987d541bfab0d159793c0de313fb845b2408026`; 24 branches, all reported unprotected; zero open PRs; four open issues; documentation governance run #92 passed. Exact Round72–76 patch bytes were not found in the inspected repository/Library, so their published checksums and offline results remain historical candidate evidence until the artifacts are recovered and replayed. Production remains NO-GO.
-
-- Latest MAC settings audit correction: [Round76 MAC settings audit ordering](docs/ROUND76_MAC_SETTINGS_AUDIT_ORDER_2026-12-04.md) — durable intent audit precedes settings mutation; completion audit follows; clean incremental candidate passes 268/268 offline tests and 74/74 MJS syntax checks; build/runtime remain blocked; source patch is not merged.
-
-- Latest evidence cleanup correction: [Round75 evidence cleanup fail-closed correction](docs/ROUND75_EVIDENCE_CLEANUP_FAIL_CLOSED_2026-12-04.md) — malformed encrypted-evidence storage keys now fail closed instead of silently succeeding; clean incremental candidate passes 267/267 offline tests and 74/74 MJS syntax checks; build/runtime remain blocked; source patch is not merged.
-
-- Latest MAC demo-data lifecycle hardening: [Round74 MAC demo-data lifecycle hardening](docs/ROUND74_MAC_DEMO_DATA_LIFECYCLE_HARDENING_2026-12-05.md) — fixes server-owned batch tagging, adds per-tenant MAC enable/disable and hide/show controls, schema-driven all-model cleanup, encrypted evidence-object deletion, strict audit markers and post-cleanup token verification; clean candidate passes 266/266 offline tests and 73/73 MJS syntax checks, with `DEMO_DATA_ENABLED=false` retained as a hard deployment kill switch; build/runtime remain blocked; application source patch is not merged.
-
-- Latest member-discovery privacy remediation: [Round73 member discovery privacy remediation](docs/ROUND73_MEMBER_DISCOVERY_PRIVACY_REMEDIATION_2026-12-04.md) — restores nine-field opt-in controls, requires opt-in for sensitive discovery filters, and applies an allowlisted response projection; clean candidate passes 258/258 offline tests and 73/73 JS/MJS syntax checks; build/runtime remain blocked. Source patch remains isolated and is not merged to main.
-- Previous selective candidate hardening: [Round72 selective security and tenant-isolation hardening](docs/ROUND72_SELECTIVE_SECURITY_TENANT_HARDENING_2026-12-04.md) — reconstructs CSRF, allowlisted MFA session claims, server-owned demo metadata and tenant-query protections; catches two defects in the prior candidate patch set; fresh clean extraction passes 250/250 offline tests and 72/72 JS/MJS syntax checks, while build/runtime remain blocked.
-- Latest archive/baseline verification: [Round71 archive integrity and Round20 baseline reproduction](docs/ROUND71_ARCHIVE_INTEGRITY_AND_BASELINE_REPRODUCTION_2026-12-04.md) — independently verifies all 85 source archives against the manifest, reproduces 244/244 Round20 offline tests and 70/70 syntax checks, and reconfirms the 0/15 runtime and missing-vite/client build blockers.
-- Latest live repository state: [Round70 live repository state reconciliation](docs/ROUND70_LIVE_REPOSITORY_STATE_RECONCILIATION_2026-12-04.md) — 17 branches including the Round70 audit branch, zero open PRs at audit start, PRs #14–#19 confirmed merged, source still absent from `main`, and current release blockers.
-- Latest tenant-model coverage audit: [Round69 tenant model coverage](docs/ROUND69_TENANT_MODEL_COVERAGE_AUDIT_2026-12-04.md) — all 25 tenant-owned models use the isolation plugin, all 26 API models initialize indexes, and the candidate offline suite passes 254/254; static checks only.
-- Latest route inventory freshness audit: [Round68 route inventory and authorization contract](docs/ROUND68_ROUTE_INVENTORY_FRESHNESS_2026-12-04.md) — candidate-only; 106 unique routes, all inventory source-line references refreshed, 251 offline tests and 71 syntax checks pass.
-- Latest isolated tenant hardening: [Round67 tenant isolation and demo metadata hardening](docs/ROUND67_TENANT_DEMO_METADATA_HARDENING_2026-12-04.md) — 250 offline tests and 71 syntax checks pass; candidate-only patch, build/runtime blocked.
-- Latest file-level source inventory: [Round66 Round20/Iteration16 file inventory matrix](docs/ROUND66_ROUND20_ITERATION16_FILE_INVENTORY_2026-12-04.md) — 114 shared paths, 66 content divergences, 119 Round20-only project paths and 49 Iteration16-only project paths.
-- Latest source-lineage comparison: [Round65 semantic source-lineage comparison](docs/ROUND65_SEMANTIC_SOURCE_LINEAGE_COMPARISON_2026-12-04.md) — byte-exact comparison of nine high-risk shared files, route-surface difference, security/feature trade-offs and candidate disposition.
-- Latest repository governance reconciliation: [Round64 repository status and governance reconciliation](docs/ROUND64_REPOSITORY_STATUS_RECONCILIATION_2026-12-04.md) — historical 11-branch inventory, open-PR snapshot, source-presence check and release blockers.
-- Latest isolated source hardening: [Round63 session claim boundary hardening](docs/ROUND63_SESSION_CLAIM_HARDENING_2026-12-04.md) — 249 offline tests and 71 syntax checks pass; candidate-only.
-- Latest fresh reproduction and lineage audit: [Round62 Round61 recheck and Round42 lineage audit](docs/ROUND62_ROUND61_RECHECK_AND_ROUND42_LINEAGE_AUDIT_2026-12-04.md).
-- Latest source-lineage and runtime audit: [Round61 source lineage and runtime verification](docs/ROUND61_SOURCE_LINEAGE_AND_RUNTIME_VERIFICATION_2026-12-04.md).
-- Latest demo-data/evidence issue reconciliation: [Round58 candidate evidence reconciliation](docs/ROUND58_DEMO_DATA_EVIDENCE_RECONCILIATION_2026-12-04.md).
-- Latest Round20 baseline reproduction: [Round56 fresh candidate reproduction](docs/ROUND56_ROUND20_FRESH_REPRODUCTION_2026-12-04.md).
-- Iteration16 recovery: [Round47 candidate recovery and verification](docs/ROUND47_ITERATION16_CANDIDATE_RECOVERY_AND_VERIFICATION_2026-12-04.md).
-- [Documentation Index](docs/INDEX.md)
-- [Implementation Status and 97-row requirement inventory](docs/IMPLEMENTATION_STATUS.md)
-
-Candidate offline tests are source-level evidence only. The results above apply to different isolated candidates and must not be combined or presented as tests of an integrated application.
-
-## Current release blockers
-
-- Canonical source selection and provenance-based reconciliation of divergent snapshots.
-- Complete application source import into this repository.
-- Reproducible dependency installation and a verified lockfile.
-- Frontend/backend build; latest recorded build is blocked by missing `vite/client` type definitions; server type-check is blocked by missing Node type definitions.
-- Disposable MongoDB/API startup and live migrations, authorization and tenant-boundary tests.
-- MAC demo-data runtime enable/disable and reversible hide/unhide controls ([issue #3](https://github.com/AMMBureau/ammbureau/issues/3)).
-- Complete demo cleanup inventory, external evidence-object lifecycle and fail-closed durable receipts ([issue #4](https://github.com/AMMBureau/ammbureau/issues/4)).
-- Moderation, privacy erasure, browser E2E, accessibility, deployment, monitoring and backup/restore evidence.
-- Protect `main` with branch rules before canonical source integration ([issue #1](https://github.com/AMMBureau/ammbureau/issues/1)).
-
-## Requirement/module inventory
-
-The current recovered backlog has **97 requirement rows**, not 97 independently deployable applications:
-
-| Classification | Count |
-|---|---:|
-| Source implemented, runtime unverified | 15 |
-| Foundation | 12 |
-| Partial | 25 |
-| Planned | 40 |
-| Release gate | 2 |
-| Prototype / concept / metadata only | 3 |
-| **Total** | **97** |
-
-**Production-certified: 0/97.** Source-implemented classifications do not imply runtime verification or production approval.
-
-## Repository governance and safety
-
-- The live GitHub snapshot is maintained in [Round100 live repository reconciliation](docs/ROUND100_LIVE_REPOSITORY_RECONCILIATION_2026-12-05.md); earlier round counts are historical snapshots, not current repository metadata.
-- The sole active workflow checks recovery-documentation invariants. A successful run must not be described as an application build, test suite, or runtime verification.
-- Branch protection is a P0 gate under [issue #1](https://github.com/AMMBureau/ammbureau/issues/1). The connected integration could not read the protection endpoint (HTTP 403), so administrators must verify the actual rules and required checks.
-- Preserve original archives and isolated candidate artifacts. Do not overlay Round20 and Iteration16 or promote a candidate based on date, file count, or offline tests alone.
-- Never commit real credentials, production environment files, tokens, database passwords, private keys or personal data. Use synthetic test data only.
-
-**Production status: NO-GO.** Offline candidate tests and documentation CI do not waive source integration, clean build, runtime, security, privacy, tenant-isolation or operational release gates.
