@@ -198,3 +198,13 @@ Never mark AMMB production-ready until all required gates have passed.
 - Branch-protection endpoint returned HTTP 403 to the connected integration; branch protection and required checks are not independently verified. Do not mark issue #1 resolved based on this audit.
 - Round99's 300 offline tests and 83 syntax checks belong to its isolated candidate. Its audited transaction helper covers chapter and event creation only; broader sensitive mutation coverage, notification outbox reliability, and live transaction tests remain outstanding.
 - Production remains **NO-GO**. See [Round100 report](docs/ROUND100_LIVE_REPOSITORY_RECONCILIATION_2026-12-05.md).
+
+
+## Round101 — recovery governance validator hardening — 6 December 2026
+
+- Removed a duplicated production NO-GO predicate from `scripts/validate-recovery-status.py`.
+- Added explicit checks for the Round100 reconciliation report, its NO-GO release statement, and its link from implementation status.
+- Preserved the existing 97-row classification and 0/97 production-certified checks.
+- Change commit: `f978cf2459155d6d1ec801984d982bc2ac1555a9`; report commit: `2535fd63862cd014b2c5444634e0c2cfa49358f9`.
+- GitHub Actions result must be verified against the exact change SHA. This workflow remains documentation-only and does not build/test the app.
+- Production remains **NO-GO**. See [Round101 validator hardening](docs/ROUND101_RECOVERY_GOVERNANCE_VALIDATOR_HARDENING_2026-12-06.md).
