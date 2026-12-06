@@ -3,6 +3,7 @@
 **Updated:** 6 December 2026
 
 ## Current recovery and audit records
+- [Round103 Fresh Candidate Replay and Branch Audit](./ROUND103_FRESH_CANDIDATE_REPLAY_AND_BRANCH_AUDIT_2026-12-06.md) — fresh 246-test Round23 replay, 71-file syntax check, current branch-tree audit, protection status and missing Round41–43 payload inventory.
 - [Round102 Source Candidate Reproduction and Lineage Reconciliation](./ROUND102_SOURCE_CANDIDATE_REPRODUCTION_AND_LINEAGE_RECONCILIATION_2026-12-06.md) — independently re-hashes and re-tests Round20, Round23 and Iteration16 artifacts; confirms 66 divergent shared paths, reproduces 244/246/126 offline tests and 70/71/29 syntax checks, and records build/runtime blockers and missing Round42 payload boundary.
 - [Round101 Recovery Governance Validator Hardening](./ROUND101_RECOVERY_GOVERNANCE_VALIDATOR_HARDENING_2026-12-06.md) — removes a duplicated NO-GO predicate and makes the current Round100 reconciliation report/link part of the documentation CI invariants; application source and runtime status are unchanged.
 - [Round100 Live Repository Reconciliation](./ROUND100_LIVE_REPOSITORY_RECONCILIATION_2026-12-05.md) — verifies the Round99 main head, 107-entry documentation/recovery tree, absent canonical app source/build manifests, current PR/issues/Actions state, Round99 candidate scope, and explicit NO-GO release disposition.
