@@ -1,4 +1,19 @@
-# AMMB Recovery Status — current reconciliation 5 December 2026
+# AMMB Recovery Status — current reconciliation 6 December 2026
+
+## Round102 — source candidate reproduction and lineage reconciliation — 6 December 2026
+
+- Verified the Round20 archive SHA-256 `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`; fresh tests: **244 passed, 0 failed**; syntax: **70 files, 0 errors**.
+- Verified the Round23 patch SHA-256 `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`; its source manifest paths and declared patch hashes matched. Fresh tests: **246 passed, 0 failed**; syntax: **71 files, 0 errors**.
+- Re-tested Iteration16 archive SHA-256 `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`; fresh tests: **126 passed, 0 failed**; syntax: **29 files, 0 errors**.
+- Round20/Iteration16 comparison: 114 shared paths, 66 byte-divergent shared paths, 119 Round20-only and 49 Iteration16-only. No wholesale overlay is safe.
+- Round23 runtime preflight: **0/15 passed, 15 blocked**; build remains blocked by TS2688 missing `vite/client`; no dependency lockfile, MongoDB/API or browser runtime.
+- Round42 manifest/checksum metadata reports 300 offline tests, but the named Round42 full-source and patch ZIP payloads were not present in the current Library ZIP inventory for independent replay.
+- No application source was imported into `main`. Preserve the candidate lineages; production remains **NO-GO**, 0/97 production-certified.
+- Full evidence: [Round102 report](docs/ROUND102_SOURCE_CANDIDATE_REPRODUCTION_AND_LINEAGE_RECONCILIATION_2026-12-06.md).
+
+---
+
+## Current live GitHub state — Round100, 5 December 2026
 
 ## Current live GitHub state — Round100, 5 December 2026
 
