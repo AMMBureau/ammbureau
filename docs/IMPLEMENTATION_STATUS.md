@@ -1,4 +1,7 @@
-# AMMB Implementation Status — 4 December 2026
+# AMMB Implementation Status — 6 December 2026
+
+> **Live recovery update — Round102:** Current GitHub `main` now includes the Round102 recovery report but still has no root application manifest, server application tree, frontend source tree or dependency lockfile. Round20, Round23 and Iteration16 were independently re-hashed and re-tested as isolated artifacts (244/244, 246/246 and 126/126 offline tests respectively); these results do not apply to `main`. The 66 divergent shared paths remain unresolved. Round23 build/runtime gates remain blocked. See [Round102 source candidate reproduction and lineage reconciliation](./ROUND102_SOURCE_CANDIDATE_REPRODUCTION_AND_LINEAGE_RECONCILIATION_2026-12-06.md). Production remains **NO-GO**.
+
 
 > **Live repository note — 5 December 2026 (Round100):** GitHub `main` is at `cba15ded911f654dc629901b103cce3c0e70f6c3` and still contains no root `package.json`, `server/` application tree, frontend `src/` tree, or dependency lockfile. The 97-row inventory below describes recovered candidate/backlog scope, not code integrated into `main`. The latest Round99 candidate reports 300 offline tests and 83 syntax checks, but those results are isolated candidate evidence; live MongoDB/API/E2E verification is not claimed. See [Round100 live repository reconciliation](./ROUND100_LIVE_REPOSITORY_RECONCILIATION_2026-12-05.md). Production remains **NO-GO**.
 
@@ -443,5 +446,20 @@ Evidence: [Round57 current repository status reconciliation](./ROUND57_CURRENT_R
 - No MongoDB/API, migration, live authorization, tenant-boundary, MFA/step-up, moderation/evidence, erasure, notification, MAC lifecycle, browser E2E, accessibility, deployment or backup/restore runtime tests were completed.
 - Patch and full candidate remain isolated artifacts; canonical application source is still not integrated into GitHub main.
 - Evidence and patch: [Round61 report](./ROUND61_SOURCE_LINEAGE_AND_RUNTIME_VERIFICATION_2026-12-04.md) and [CSRF source patch](../recovery/patches/ROUND61_CSRF_SOURCE_PATCH.diff).
+
+**Production status: NO-GO.**
+
+
+## Round102 — source candidate reproduction and lineage reconciliation (6 December 2026)
+
+- Round20 archive: verified SHA-256; **244/244** offline tests and **70/70** JavaScript/MJS syntax checks pass.
+- Round23 candidate patch: verified SHA-256 and declared source/patch file hashes; **246/246** offline tests and **71/71** syntax checks pass.
+- Iteration16: verified SHA-256; **126/126** offline tests and **29/29** syntax checks pass.
+- Pairwise lineage comparison remains 114 shared paths, 66 divergent shared paths, 119 Round20-only paths and 49 Iteration16-only paths. These source histories must not be overlaid wholesale.
+- Round23 runtime preflight remains **0/15** and build remains blocked by TS2688 (`vite/client` missing). No lockfile or live database/API/browser runtime is available.
+- Round42 checksum/manifest metadata reports 300 offline tests, but the corresponding named full-source and patch ZIP payloads were not available for fresh replay.
+- No application source was imported into GitHub `main`; 97-row requirement inventory remains **0/97 production-certified**.
+
+Evidence: [Round102 report](./ROUND102_SOURCE_CANDIDATE_REPRODUCTION_AND_LINEAGE_RECONCILIATION_2026-12-06.md).
 
 **Production status: NO-GO.**
