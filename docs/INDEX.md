@@ -3,6 +3,7 @@
 **Updated:** 6 December 2026
 
 ## Current recovery and audit records
+- [Round104 Incremental Source Patch Chain Integrity Audit](./ROUND104_INCREMENTAL_SOURCE_PATCH_CHAIN_INTEGRITY_AUDIT_2026-12-06.md) — SHA-256 verification of recovered Round31–Round38 deltas; identifies the missing Round30 parent and prevents unsafe replay onto Round23.
 - [Round103 Fresh Candidate Replay and Branch Audit](./ROUND103_FRESH_CANDIDATE_REPLAY_AND_BRANCH_AUDIT_2026-12-06.md) — fresh 246-test Round23 replay, 71-file syntax check, current branch-tree audit, protection status and missing Round41–43 payload inventory.
 - [Round102 Source Candidate Reproduction and Lineage Reconciliation](./ROUND102_SOURCE_CANDIDATE_REPRODUCTION_AND_LINEAGE_RECONCILIATION_2026-12-06.md) — independently re-hashes and re-tests Round20, Round23 and Iteration16 artifacts; confirms 66 divergent shared paths, reproduces 244/246/126 offline tests and 70/71/29 syntax checks, and records build/runtime blockers and missing Round42 payload boundary.
 - [Round101 Recovery Governance Validator Hardening](./ROUND101_RECOVERY_GOVERNANCE_VALIDATOR_HARDENING_2026-12-06.md) — removes a duplicated NO-GO predicate and makes the current Round100 reconciliation report/link part of the documentation CI invariants; application source and runtime status are unchanged.
