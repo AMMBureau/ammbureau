@@ -1,5 +1,14 @@
 # Africa Muslim Marriage Bureau (AMMB)
 
+## Latest source-recovery update — Round102 (6 December 2026)
+
+- Reproduced the Round20 source archive (**244/244** offline tests; **70/70** JS/MJS syntax checks) and its Round23 candidate patch (**246/246** offline tests; **71/71** syntax checks); the Round23 patch hashes match its manifest.
+- Re-tested Iteration16 separately (**126/126** offline tests; **29/29** syntax checks). Round20 and Iteration16 have **66 divergent shared paths** and remain separate source lineages.
+- Round23 runtime preflight remains **0/15**; the build is blocked by missing `vite/client` types. No lockfile, live MongoDB/API or browser runtime verification.
+- Round42 manifest metadata reports 300 tests, but the corresponding full-source/patch ZIP payloads were not present in the current Library ZIP inventory for replay.
+- This is recovery evidence only. No application source was imported into `main`; production remains **NO-GO**. See [Round102 source candidate reproduction and lineage reconciliation](docs/ROUND102_SOURCE_CANDIDATE_REPRODUCTION_AND_LINEAGE_RECONCILIATION_2026-12-06.md).
+
+
 ## Latest governance update — Round101 (6 December 2026)
 
 - Hardened `scripts/validate-recovery-status.py`: removed a duplicated release-gate predicate and require the current Round100 reconciliation report and its implementation-status link.
