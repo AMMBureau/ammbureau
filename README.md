@@ -1,6 +1,6 @@
 # Africa Muslim Marriage Bureau (AMMB)
 
-## Latest source-recovery update — Round106 (6 December 2026)
+## Latest source-recovery update — Round107 (6 December 2026)
 
 - Freshly replayed the isolated Round23 candidate: **246 offline tests passed**, **71 JavaScript/MJS/CJS files passed syntax checks**.
 - The candidate build remains blocked by missing `vite/client`; runtime preflight remains **0/15**, with no dependency lockfile and no registry access.
@@ -11,7 +11,8 @@
 - Round25/26/27/29/30 evidence archives do not contain the complete source patch payloads; Round30's ten changed files cannot be reconstructed from its evidence ZIP.
 - Freshly verified the exact Round20 base SHA and Round23 candidate SHA. Of 233 base files, 231 are byte-identical and two replacements match the patch manifest; the added test file also matches its declared hash. Two supplemental documentation files are outside the patch manifest and are explicitly tracked as such.
 - Round23 fresh verification: 246 offline tests passed; 71 JS/MJS/CJS syntax checks passed; archive safety and high-confidence secret scans found no issues. Runtime preflight remains 0/15 and build remains blocked by missing `vite/client`.
-- No application source was imported into `main`; production remains **NO-GO**. See [Round106 Round20-to-Round23 candidate integrity verification](docs/ROUND106_ROUND20_TO_ROUND23_CANDIDATE_INTEGRITY_VERIFICATION_2026-12-06.md).
+- Examined the Round24 evidence ZIP: it contains the exact parent-linked patch manifest (Round23 base hash matches), historical 256-test log and blocker logs, but none of the 17 changed source files. The Round24 patch archive itself remains missing.
+- No application source was imported into `main`; production remains **NO-GO**. See [Round107 Round24 evidence and payload examination](docs/ROUND107_ROUND24_EVIDENCE_AND_SOURCE_PAYLOAD_EXAMINATION_2026-12-06.md).
 
 
 ## Latest source-recovery update — Round102 (6 December 2026)
