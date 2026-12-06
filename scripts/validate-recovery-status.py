@@ -23,7 +23,7 @@ if not errors:
     round100 = round100_path.read_text(encoding="utf-8")
     if "Release decision: NO-GO" not in status:
         errors.append("Implementation status must retain the explicit production NO-GO decision")
-    if "Production remains **NO-GO**" not in round100:
+    if "Production remains NO-GO" not in round100:
         errors.append("Round100 reconciliation must retain the explicit production NO-GO decision")
     expected = {
         "Source implemented, runtime unverified": 15,
