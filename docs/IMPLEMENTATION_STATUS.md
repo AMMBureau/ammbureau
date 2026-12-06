@@ -1,5 +1,8 @@
 # AMMB Implementation Status — 6 December 2026
 
+> **Latest source-lineage update — Round104:** Round31–Round38 patch archives have been recovered and SHA-256 checked. Round31's required Round30 base archive (expected SHA-256 `a9df069e7f199c67efbda1f13078e8df3a3127967a57e426e95c9030b5d71210`) and earlier Round24–30 chain artifacts are missing. These deltas cannot safely be applied to Round23 without omitting intervening changes. No application source was imported into `main`. See [Round104 patch-chain audit](./ROUND104_INCREMENTAL_SOURCE_PATCH_CHAIN_INTEGRITY_AUDIT_2026-12-06.md).
+
+
 > **Latest recovery update — Round103:** Round23 was freshly replayed: 246/246 offline tests and 71/71 JS/MJS/CJS syntax checks pass. The isolated candidate still fails its build gate (TS2688: missing `vite/client`), runtime preflight remains 0/15, dependency lockfile is absent, and npm registry access is blocked. Live branch audit found no app source on the existing recovery branches; `main` is unprotected. The 88.7 MB handoff bundle contains 85 historical archives but no Round41/42/43 full-source or patch payloads. No app source was imported into `main`; production remains **NO-GO**. See [Round103 report](./ROUND103_FRESH_CANDIDATE_REPLAY_AND_BRANCH_AUDIT_2026-12-06.md).
 
 
