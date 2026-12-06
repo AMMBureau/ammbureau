@@ -1,5 +1,17 @@
 # AMMB Recovery Status — current reconciliation 6 December 2026
 
+## Round106 — Round20 base to Round23 candidate integrity verification — 6 December 2026
+
+- Recovered exact Round20 base archive SHA-256 `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`; Round23 candidate SHA-256 `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`.
+- Round23 patch manifest's base hash matches the recovered base archive. File comparison: 233 base files, 231 byte-identical, 2 replacements matching manifest hashes, and the added test file matches its declared hash. No missing base file or undeclared source modification.
+- Two supplemental docs in the Round23 archive are not enumerated in the patch manifest; they are recorded as supplemental/unmanifested additions rather than silently included in the declared patch.
+- Both ZIPs passed path traversal, duplicate-path and symlink checks; high-confidence embedded-secret pattern scan returned 0 findings.
+- Fresh Round23 tests: **246 passed, 0 failed**; syntax: **71 checked, 0 errors**. Runtime preflight 0/15; build blocked by TS2688 missing `vite/client`.
+- Full evidence: [Round106 candidate integrity verification](docs/ROUND106_ROUND20_TO_ROUND23_CANDIDATE_INTEGRITY_VERIFICATION_2026-12-06.md).
+
+---
+
+
 ## Round105 — complete Library source-artifact inventory — 6 December 2026
 
 - Exhausted the recursive Library listing: **344 entries**, no remaining cursor.
