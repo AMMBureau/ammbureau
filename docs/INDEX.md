@@ -3,6 +3,7 @@
 **Updated:** 6 December 2026
 
 ## Current recovery and audit records
+- [Round106 Round20-to-Round23 Candidate Integrity Verification](./ROUND106_ROUND20_TO_ROUND23_CANDIDATE_INTEGRITY_VERIFICATION_2026-12-06.md) — verifies the exact base/candidate archive hashes, file-level patch manifest, supplemental documentation additions, ZIP safety, fresh offline tests and build/runtime blockers.
 - [Round105 Complete Library Source-Artifact Inventory](./ROUND105_COMPLETE_LIBRARY_SOURCE_ARTIFACT_INVENTORY_2026-12-06.md) — complete 344-entry Library audit; identifies Round24 as the earliest missing patch and confirms Round39–Round43 source payload gaps.
 - [Round104 Incremental Source Patch Chain Integrity Audit](./ROUND104_INCREMENTAL_SOURCE_PATCH_CHAIN_INTEGRITY_AUDIT_2026-12-06.md) — SHA-256 verification of recovered Round31–Round38 deltas; identifies the missing Round30 parent and prevents unsafe replay onto Round23.
 - [Round103 Fresh Candidate Replay and Branch Audit](./ROUND103_FRESH_CANDIDATE_REPLAY_AND_BRANCH_AUDIT_2026-12-06.md) — fresh 246-test Round23 replay, 71-file syntax check, current branch-tree audit, protection status and missing Round41–43 payload inventory.
