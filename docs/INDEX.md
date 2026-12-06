@@ -3,6 +3,7 @@
 **Updated:** 6 December 2026
 
 ## Current recovery and audit records
+- [Round109 Live Repository and Partial-Recovery Recheck](./ROUND109_LIVE_REPOSITORY_AND_PARTIAL_RECOVERY_RECHECK_2026-12-06.md) — rechecks 34 branches, both open draft PRs, the Round29 preservation branch and both 85-archive handoff bundles; confirms the missing Round24–Round30 chain and NO-GO gates.
 - [Round108 Round24–Round30 Partial Source-Recovery Audit](./ROUND108_ROUND24_TO_ROUND30_PARTIAL_SOURCE_RECOVERY_AUDIT_2026-12-06.md) — verifies six evidence archives, confirms two exact Round29 source files, and documents why the missing Round28 parent and incomplete patch payload prohibit sequential replay.
 - [Round107 Round24 Evidence and Source-Payload Examination](./ROUND107_ROUND24_EVIDENCE_AND_SOURCE_PAYLOAD_EXAMINATION_2026-12-06.md) — inspects the Round24 verification archive, confirms the Round23 parent hash and 17-file manifest, and distinguishes historical test evidence from unavailable source bytes.
 - [Round106 Round20-to-Round23 Candidate Integrity Verification](./ROUND106_ROUND20_TO_ROUND23_CANDIDATE_INTEGRITY_VERIFICATION_2026-12-06.md) — verifies the exact base/candidate archive hashes, file-level patch manifest, supplemental documentation additions, ZIP safety, fresh offline tests and build/runtime blockers.
