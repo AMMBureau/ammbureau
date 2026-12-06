@@ -1,5 +1,8 @@
 # AMMB Implementation Status — 6 December 2026
 
+> **Round107 recovery finding:** Round24 verification ZIP was inspected. Its manifest confirms the exact Round23 parent SHA and lists 17 changed files, but the ZIP contains no source payload. Historical log reports 256 offline tests passed, but this is not independently replayable; runtime preflight remains 0/15 and build TS2688. Round24 patch archive remains missing; no later patch may be applied directly to Round23. See [Round107](./ROUND107_ROUND24_EVIDENCE_AND_SOURCE_PAYLOAD_EXAMINATION_2026-12-06.md).
+
+
 > **Latest candidate integrity update — Round106:** The exact Round20 base archive SHA matches Round23's declared base hash. File-level comparison verifies 231 unchanged base files, two manifest-matching replacements and one manifest-matching added test; two supplemental docs are explicitly outside the patch manifest. ZIP path/symlink checks and high-confidence secret-pattern scans found no issues. Round23 fresh suite passes 246 tests and 71 JS/MJS/CJS syntax checks; build remains blocked by TS2688 and runtime preflight is 0/15. See [Round106 report](./ROUND106_ROUND20_TO_ROUND23_CANDIDATE_INTEGRITY_VERIFICATION_2026-12-06.md). Round24–Round30 lineage is still missing; no app source has been imported into `main`.
 
 
