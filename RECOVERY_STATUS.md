@@ -1,3 +1,13 @@
+## Round110 — Round29 branch-copy verification — 6 December 2026
+
+- Fetched both preserved Round29 source files back from PR #43 and independently re-hashed their UTF-8 bytes. Both exact byte sizes and SHA-256 hashes match the Round29 manifest.
+- This verifies only the two preserved branch copies. Six of eight Round29 patch files and the exact Round28 parent archive remain unavailable; the fragment is not a complete or executable application patch.
+- PR #43 remains draft and must not be merged or cherry-picked as application source. No application source has been integrated into `main`.
+- The latest implementation-status and documentation-index entries point to the Round110 verification report. Production remains **NO-GO**.
+- Full evidence: [Round110 branch-copy SHA-256 verification](docs/ROUND110_ROUND29_BRANCH_COPY_SHA256_VERIFICATION_2026-12-06.md).
+
+---
+
 # AMMB Recovery Status — current reconciliation 6 December 2026
 
 ## Round107 — Round24 evidence and source payload examination — 6 December 2026
