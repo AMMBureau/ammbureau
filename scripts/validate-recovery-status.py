@@ -27,7 +27,7 @@ if not errors:
     index = index_path.read_text(encoding="utf-8")
     if "Release decision: NO-GO" not in status:
         errors.append("Implementation status must retain the explicit production NO-GO decision")
-    if not re.search(r"Production remains\\s+\\*{0,2}NO-GO", round110):
+    if not re.search(r"Production remains\s+\*{0,2}NO-GO", round110):
         errors.append("Round110 verification must retain the explicit production NO-GO decision")
     expected = {
         "Source implemented, runtime unverified": 15,
