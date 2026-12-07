@@ -7,24 +7,28 @@ import sys
 root = Path(__file__).resolve().parents[1]
 status_path = root / "docs/IMPLEMENTATION_STATUS.md"
 gate_path = root / "docs/ROUND45_REPOSITORY_CONTROL_AND_SOURCE_INTEGRATION_GATE_2026-12-03.md"
-round100_path = root / "docs/ROUND100_LIVE_REPOSITORY_RECONCILIATION_2026-12-05.md"
+round110_path = root / "docs/ROUND110_ROUND29_BRANCH_COPY_SHA256_VERIFICATION_2026-12-06.md"
+index_path = root / "docs/INDEX.md"
 errors = []
 
 if not status_path.is_file():
     errors.append("Missing docs/IMPLEMENTATION_STATUS.md")
 if not gate_path.is_file():
     errors.append("Missing Round45 repository-control gate report")
-if not round100_path.is_file():
-    errors.append("Missing Round100 live repository reconciliation report")
+if not round110_path.is_file():
+    errors.append("Missing current Round110 branch-copy verification report")
+if not index_path.is_file():
+    errors.append("Missing docs/INDEX.md")
 
 if not errors:
     status = status_path.read_text(encoding="utf-8")
     gate = gate_path.read_text(encoding="utf-8")
-    round100 = round100_path.read_text(encoding="utf-8")
+    round110 = round110_path.read_text(encoding="utf-8")
+    index = index_path.read_text(encoding="utf-8")
     if "Release decision: NO-GO" not in status:
         errors.append("Implementation status must retain the explicit production NO-GO decision")
-    if "Production remains NO-GO" not in round100:
-        errors.append("Round100 reconciliation must retain the explicit production NO-GO decision")
+    if not re.search(r"Production remains\\s+\\*{0,2}NO-GO", round110):
+        errors.append("Round110 verification must retain the explicit production NO-GO decision")
     expected = {
         "Source implemented, runtime unverified": 15,
         "Foundation": 12,
@@ -44,8 +48,10 @@ if not errors:
         errors.append("Internal expected module counts do not sum to 97")
     if "0/97" not in status:
         errors.append("Status must explicitly state 0/97 production-certified modules")
-    if "Round100 live repository reconciliation" not in status:
-        errors.append("Implementation status must link the current Round100 repository reconciliation")
+    if "ROUND110_ROUND29_BRANCH_COPY_SHA256_VERIFICATION_2026-12-06.md" not in status:
+        errors.append("Implementation status must link the current Round110 verification report")
+    if "ROUND110_ROUND29_BRANCH_COPY_SHA256_VERIFICATION_2026-12-06.md" not in index:
+        errors.append("Documentation index must list the current Round110 verification report")
     if "main.protected=false" not in gate or "not enabled" not in gate:
         errors.append("Round45 gate must accurately record the unprotected default branch")
 
