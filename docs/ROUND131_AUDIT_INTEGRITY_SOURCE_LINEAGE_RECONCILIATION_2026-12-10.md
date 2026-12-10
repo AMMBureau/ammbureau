@@ -41,3 +41,16 @@ These statements cannot be reconciled by assuming that they describe the same so
 ## Decision
 
 Treat the audit-helper behavior as **UNRESOLVED — SOURCE LINEAGE CONFLICT**. Preserve both claims with their provenance; do not silently overwrite either record or infer that the canonical application has been fixed.
+
+
+## Additional archive-bundle inspection
+
+The preserved `AMMB_autonomous_finished_deliverables_2026-12-02_COMPLETE.zip` was materialized from the Library and independently inspected:
+
+- ZIP contains 89 top-level entries and passes CRC validation (`testzip() = None`).
+- It contains 85 original project archive ZIPs plus the handoff README/status and evidence manifest/checksum files.
+- The original project archive set in this bundle ends at the Round20 source archive; it contains no Round97, Round98, Round129 or Round130 source patch/archive payload.
+- The Round20 archive is therefore useful as an earlier baseline, but it cannot by itself establish the source lineage behind the later Round98 and Round130 claims.
+- The separate recovery history identifies Round24–Round30 payload gaps and other missing intermediate deltas. The bundle must not be treated as a complete replay chain to Round130.
+
+This inspection narrows the recovery route: obtain the exact later candidate source and intervening patch payloads from their original artifacts, or reconstruct the lineage from independently verified archives already held in the Library. Do not infer later source files from test logs, reports, manifests, or a later patch alone.
