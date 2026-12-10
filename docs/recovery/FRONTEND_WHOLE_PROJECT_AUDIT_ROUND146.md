@@ -11,12 +11,13 @@ Round146 continues the frontend work on the Round145 isolated source candidate.
 2. The reusable header accepts a page title, role label and optional description; it provides a named header landmark and marks its decorative role icon as hidden from assistive technology.
 3. Integrated the shared header into the authenticated shell so all role workspaces receive the same page-introduction component.
 4. Added responsive wrapping and narrow-screen layout behavior for long page titles, descriptions and role badges.
-5. Expanded frontend contract tests to assert the reusable header integration and that all eight declared account roles have display labels and a centralized navigation policy.
+5. Restricted Master Admin Console navigation to Master Admin and tenant Admin roles; chapter administrators and event organizers retain their scoped chapter/event surfaces without a console entry. Added a regression contract for this boundary.
+6. Expanded frontend contract tests to assert the reusable header integration and that all eight declared account roles have display labels and a centralized navigation policy.
 
 ## Verification
 
-- Frontend accessibility/navigation contract tests: **8 passed**.
-- Complete offline contract/security suite: **274 passed, 0 failed, 0 skipped**.
+- Frontend accessibility/navigation contract tests: **9 passed**.
+- Complete offline contract/security suite: **275 passed, 0 failed, 0 skipped**.
 - JavaScript module syntax checks (`.js` and `.mjs`): **76 checked, 0 failed**.
 - TypeScript compiler, Vite production build, component/browser tests and live API integration were not run: project dependencies and package lockfile are not available in the candidate workspace.
 
