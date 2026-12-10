@@ -11,14 +11,18 @@
     "sha256": "1ee20ab0c2cdd436fac95f9b432b4342a12c0ed0b408935f6b469200a65eb604",
     "bytes": 12536
   },
-  "report_sha256": "6833f9ddfc46a04de566dfad6d85b488a4949700264dcec82fa63ef299504787",
+  "report_sha256": "ed18a565b5ae81f27fc94bf149e883d1cd332f29aecab02b91ebcae78d1040ba",
   "test_log_sha256": "f98b59369846ced03553724909ac42a242de65843ad9b8b50ae0119441e4ad1a",
+  "runtime_preflight_log_sha256": "03dd54ce1efb4d63c6de1a7b763c8b08c050d64663036a4f3829b6faa7df1812",
+  "build_attempt_log_sha256": "27d33f0b35c83a2754f309a72598ff9e67cd66b030ac5f6d73f08c0f679d65b7",
   "verification": {
     "focused_contract_tests": "12 passed, 0 failed",
     "full_offline_suite": "258 passed, 0 failed, 0 skipped",
     "javascript_syntax": "passed for all .js and .mjs files",
     "patch_replay": "clean application and byte comparison",
-    "live_mongodb_http_build_browser_e2e_deployment": "not verified"
+    "runtime_preflight": "0/15 passed; 15 blocked",
+    "build_attempt": "blocked at TS2688 missing vite/client",
+    "live_mongodb_http_browser_e2e_deployment": "not verified"
   },
   "release_gate": "Production NO-GO"
 }
