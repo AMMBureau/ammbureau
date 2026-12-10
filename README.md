@@ -1,3 +1,7 @@
+## Machine-readable requirement evidence matrix
+
+- The [97-requirement JSON crosswalk](recovery/evidence/AMMB_97_REQUIREMENT_SOURCE_CROSSWALK_ROUND23_2026-12-10.json) contains 97 unique IDs, source/test mappings, 90 candidate file hashes and one isolated patch record. It is Round23 candidate evidence only; application source remains absent from canonical `main`.
+
 ## Latest complete requirement crosswalk — Round116 (10 December 2026)
 
 - All 97 original requirements now have an initial candidate source/test crosswalk: P0 26 (Round113), P1 56 (Round115), P2 15 (Round116).
