@@ -46,3 +46,15 @@
 - Added full `ROUND20_ITERATION16_FILE_RECONCILIATION.csv` to the isolated candidate archive. It records path, snapshot status, byte sizes and SHA-256 across 396 unique paths: 233 Round20, 163 Iteration16, 114 shared (48 identical, 66 divergent), 119 Round20-only and 49 Iteration16-only.
 - Rebuilt the candidate manifest and archive after adding the CSV. Final archive has 241 ZIP entries; 240/240 manifest file records independently match bytes and SHA-256; ZIP CRC passes. Final archive SHA-256: `8f36b599bd87eebc378c0190af13c1e8c21c64ecfc8f6a66a4fc72466984b50b`.
 - The full path/hash inventory does not replace semantic review of the 66 divergent files. No candidate source has been integrated into `main`.
+
+
+## Round143 — tenant ownership and demo-data integrity remediation — 10 December 2026
+
+- Continued semantic review of the 66 divergent Round20/Iteration16 shared paths in the isolated recovery candidate.
+- Found a further tenant-integrity regression: ordinary tenant writes could preserve or introduce caller-supplied `demoBatchId` / `isDemoData` markers; dotted and nested protected metadata paths were not comprehensively rejected. This could misclassify genuine records as synthetic and expose them to MAC batch cleanup.
+- Remediated the isolated candidate: trusted tenant middleware now overwrites or clears demo markers on new document saves and `insertMany`; existing document saves cannot alter demo metadata; query updates reject protected metadata in dotted/nested paths and replacement documents; upsert `$setOnInsert` metadata is validated before trusted stamping.
+- Added regression coverage. Full offline suite: **262 passed, 0 failed, 0 skipped**. JavaScript module syntax checks: **74 passed, 0 failed**.
+- Packaged a separately verified Round143 candidate archive: `AMMB_Round143_Tenant_Demo_Metadata_Integrity_Candidate.zip`; 242 ZIP entries, 241 file-manifest records, all 241/241 size and SHA-256 checks passed, ZIP CRC passed. Archive SHA-256: `eb24e40998b875ebf9abe827b7556e781b35d55ade6be9000fb787f4688bb961`.
+- This is offline/source-level evidence only. Dependency install, lockfile, TypeScript/Vite build, Docker/MongoDB/API runtime, live tenant-isolation tests, malware scanning, browser E2E, backup/restore and deployment verification remain outstanding. The 66-file semantic review is not complete.
+- No application source has been integrated into `main`. **Production remains NO-GO.**
+- Detailed report: `docs/recovery/ROUND143_TENANT_DEMO_METADATA_INTEGRITY.md`.
