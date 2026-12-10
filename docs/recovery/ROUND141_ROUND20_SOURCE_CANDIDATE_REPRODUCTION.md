@@ -44,3 +44,16 @@ Therefore:
 - Restore reproducible dependency installation and a clean build, then complete disposable MongoDB/API, cross-tenant negative, moderation, privacy, MAC demo-data, browser E2E and deployment/restore acceptance before production.
 
 **Canonical main still has no integrated application source under `src/`, `server/`, `client/`, `api/`, `apps/`, or `packages/`. Production remains NO-GO.**
+
+
+## Iteration16 comparison addendum — independently recomputed
+
+The preserved Iteration16 ZIP was re-extracted directly from the 85-archive handoff bundle and its bytes re-hashed. It has SHA-256 `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`, 176 ZIP entries, and passes CRC validation. Normalizing its workspace root and comparing its 163 files against the 233 original Round20 source files yields:
+
+- Common paths: **114**
+- Byte-identical common paths: **48**
+- Divergent common paths: **66**
+- Iteration16-only paths: **49**
+- Round20-only paths: **119**
+
+Material divergences include `package.json`, `server/index.ts`, authorization, account/member models, notification services, security helpers, tenant context, validation, `src/App.tsx`, and the API client. These are security- and behavior-sensitive files. Neither snapshot can safely be treated as a drop-in overlay for the other. A reviewed file-level reconciliation is required.
