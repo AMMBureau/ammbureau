@@ -24,3 +24,11 @@
 - Detailed report: [Round146 frontend componentization](docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND146.md).
 - Candidate archive SHA-256: `bc575e428d8a17ecba81918b59b2f653cbc4771a8a11498fbc31c859a5b3bf80`; 248 manifest records verified, 249 ZIP entries, CRC passed.
 - Round146 application source remains isolated in the candidate archive and is not integrated into `main`. Production remains **NO-GO**.
+
+
+### Round146 verification amendment
+
+- Follow-up role-navigation review found that the Master Admin Console menu entry was also visible to Chapter Admin and Event Organizer roles. The isolated candidate now restricts that console entry to Master Admin and tenant Admin; scoped chapter and event navigation remains separate.
+- Added a regression test for the restriction. Corrected Round146 counts: **9 frontend accessibility/navigation contract tests passed; 275 offline tests passed, 0 failed**.
+- Updated isolated candidate archive SHA-256: `acd7311660fbdf3e019d78d51449ff29afb7da4cc60bc3c82e43a0eb8a04c610`; all 248 manifest records verified and ZIP CRC passed.
+- This is a frontend navigation visibility safeguard only; server-side authorization remains authoritative and must be independently verified.
