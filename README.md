@@ -1,3 +1,10 @@
+## Latest complete requirement crosswalk — Round116 (10 December 2026)
+
+- All 97 original requirements now have an initial candidate source/test crosswalk: P0 26 (Round113), P1 56 (Round115), P2 15 (Round116).
+- The crosswalk includes exact Round23 candidate paths/hashes and explicit absent/partial feature findings. It is not acceptance: 0/97 production-certified and all rows remain unaccepted.
+- Major missing capabilities include chat/chaperone messaging, member media lifecycle, billing/payments/quotas, support, custom domains and dedicated data-region routing. Production remains **NO-GO**.
+- [Round116 P2 mapping](docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md).
+
 ## Latest P1 source-mapping update — Round115 (10 December 2026)
 
 - AMMB-027–AMMB-082 now have candidate source/test mappings and SHA-256 evidence in [Round115](docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md).
