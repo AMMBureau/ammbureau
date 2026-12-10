@@ -1,3 +1,12 @@
+## Round113 — P0 candidate source mapping — 10 December 2026
+
+- Mapped original backlog requirements AMMB-001–AMMB-026 to exact Round23 source/test paths and SHA-256 values.
+- Identified material gaps: tenant data-region metadata is not dedicated data routing; tenant identity federation has no source; CSRF implementation was not found; audit persistence is best-effort; tenant-wide erasure and migration safeguards are incomplete.
+- All 26 remain unaccepted; 71 remaining requirement rows still need row-level mapping. See [Round113](docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md).
+- Round23 remains candidate-only; production remains **NO-GO**.
+
+---
+
 # AMMB Recovery Status — live update 10 December 2026
 
 - PR #46 merged successfully into `main` (merge commit `251f19e3aca524bef12d7df49cf51982fda889d0`). It adds the 97-original-requirement register, 26-workstream/7-phase reconciliation and Round111 archive replay evidence.
