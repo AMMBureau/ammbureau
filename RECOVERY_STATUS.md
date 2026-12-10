@@ -440,3 +440,14 @@ Never mark AMMB production-ready until all required gates have passed.
 - Recovery-governance workflow run **48526121989** completed successfully for the Round128 documentation-index commit `bbef71a4c1c6415e32a93a74610bcc5692f12f11`. This workflow validates recovery documentation only; it is not an application build or runtime test.
 - Direct branch API recheck confirms `main.protected=false`; the repository rulesets API returns an empty list. Issue #1 remains a P0 administrator action and source integration must remain blocked until protection/rules are configured and verified.
 - The only open PRs remain #37 and #43, both drafts and not merge-ready. No eligible ULMS PR was present. The latest main commit is documentation-only; canonical application source is still absent from its root tree.
+
+
+## Round129 — demo-data cleanup completeness and fail-closed audit hardening — 10 December 2026
+
+- Audit found missing derived demo artifacts: moderation cases created from demo reports, appeals, encrypted evidence files, erasure plans/receipts linked to demo data-rights requests, and notifications sent to demo recipients without a batch marker.
+- Candidate adds a shared cleanup lifecycle helper that inventories linked records before deletion, deletes encrypted evidence before metadata/parents, blocks on active legal holds, removes auth tokens and recipient notifications, deletes accounts last, and explicitly retains AuditLog and ErasureLegalHold compliance records.
+- MAC counts now include linked moderation/evidence/appeal, notification/preference and erasure artifacts. Seed and cleanup write durable audit intent before mutations; strict completion receipts are required before success; failures return explicit retry/reconciliation responses.
+- Full offline suite: **276 passed, 0 failed, 0 skipped**; six focused lifecycle tests passed; JavaScript syntax: **77 files passed**; Round125–Round129 sequential replay passed with seven changed files byte-identical; diff check passed.
+- Round129 patch SHA-256: `e2d735db1a7d55162078781b05fadbedbb639ad9c194f7f2744ec8cfe9fca7e0`.
+- Report: [Round129 demo-data cleanup and audit hardening](docs/ROUND129_DEMO_DATA_CLEANUP_AUDIT_HARDENING_2026-12-10.md). Manifest: [Round129 evidence manifest](recovery/evidence/AMMB_Round129_Demo_Data_Cleanup_Manifest_2026-12-10.json).
+- Candidate-only: no source integration into canonical `main`; runtime preflight remains **0/15**, build blocked at missing `vite/client`, and live MongoDB/object-storage/API/browser/crash-retry verification is not claimed. The general audit helper still swallows failures outside this demo lifecycle; issue #32 remains open. MAC hide/show/enable/disable runtime gates remain open. Production remains **NO-GO**.
