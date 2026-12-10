@@ -73,3 +73,10 @@ Verification in the isolated candidate after remediation:
 - Created a fresh manifest for 239 files and packaged the candidate into `AMMB_Round142_Security_Reconciled_Source_Candidate.zip`; the archive has 240 entries, passes ZIP CRC validation, and has SHA-256 `ca109ab665ad6fab616eec27a6bd537024d6f717eca9c422455b0f6b11768a6e`.
 
 This remains an isolated candidate. The archive has not been imported into canonical `main`; full reconciliation of the remaining 66 divergent shared files and unique files is still required. See the candidate's `docs/ROUND142_SECURITY_RECONCILIATION.md` for scope and limits.
+
+
+## Complete path-level reconciliation inventory
+
+A new `ROUND20_ITERATION16_FILE_RECONCILIATION.csv` is included in the isolated candidate archive. It records normalized path, status, byte count and SHA-256 for both snapshots across the full union: 233 Round20 files, 163 Iteration16 files, 114 shared paths (48 byte-identical, 66 divergent), 119 Round20-only and 49 Iteration16-only. This is a complete path/hash inventory, not a substitute for reviewing each divergent file's semantics.
+
+The refreshed candidate archive has 241 ZIP entries and 240 manifest-verified files; ZIP CRC validation passed. SHA-256: `8f36b599bd87eebc378c0190af13c1e8c21c64ecfc8f6a66a4fc72466984b50b`.
