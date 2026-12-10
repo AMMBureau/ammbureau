@@ -18,3 +18,15 @@
 - Re-extracted the preserved Iteration16 archive from the 85-archive handoff bundle; independently verified SHA-256 `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`, 176 ZIP entries and CRC pass.
 - Independently compared its 163 normalized files with the 233 original Round20 source files: 114 common paths, 48 byte-identical, 66 divergent, 49 Iteration16-only and 119 Round20-only. Divergent security/behavior-sensitive paths include `package.json`, `server/index.ts`, authorization, account/member models, notification services, security helpers, tenant context, validation, `src/App.tsx` and API client.
 - This independently confirms that neither candidate can be overlaid onto the other by timestamp or copy order. A file-by-file review and explicit security decision are required before creating a canonical successor. See [Round141 reproduction and comparison](docs/recovery/ROUND141_ROUND20_SOURCE_CANDIDATE_REPRODUCTION.md).
+
+
+## Round142 — Round20/Iteration16 security regression audit — 10 December 2026
+
+- Compared security-sensitive Round20 and Iteration16 files directly. Confirmed Round20 bootstrap logic elevates an existing account to platform-admin/master-admin by email without verifying the configured bootstrap password; Iteration16 verifies active state and password hash before elevation. Treat this as **P0** until corrected.
+- Confirmed Iteration16's cookie-session CSRF guard for mutating requests is absent in Round20; Round20 generic Origin middleware does not reject a missing Origin. Treat as **P1**.
+- Confirmed proxy trust changed from opt-in `TRUST_PROXY=1` to hard-coded one hop, and Nginx changed from overwriting `X-Forwarded-For` with `$remote_addr` to appending `$proxy_add_x_forwarded_for`. Current Compose binds API to loopback, a mitigating constraint; still reconcile and test supported deployment topologies.
+- Confirmed frontend CSP weakened from `style-src 'self'` and restricted image sources to `style-src 'unsafe-inline'` and `img-src ... https:`; Round20 also removed API-side CSP. Restore the strictest compatible policy with tests.
+- Confirmed Round20 removed Iteration16's known-placeholder JWT-secret rejection; length-only validation can admit sufficiently long placeholders.
+- Copied Iteration16 CSRF, proxy-hardening and bootstrap security contract tests into an isolated Round20 workspace and ran them there: **1 passed, 13 failed**. These are static contract failures, not live exploit demonstrations. No dependencies/API/DB were started.
+- Round20's test command also omits several Iteration16 test files covering CSRF, source audit, proxy hardening, tenant aggregation and public/member discovery privacy. Preserve the later Round20 feature work while restoring these protections/tests; do not wholesale revert either snapshot.
+- Detailed findings and remediation order: [Round142 security regression audit](docs/recovery/ROUND142_ROUND20_ITERATION16_SECURITY_REGRESSION_AUDIT.md). No application source was imported into `main`; production remains **NO-GO**.
