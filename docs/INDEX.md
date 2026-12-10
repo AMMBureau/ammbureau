@@ -1,5 +1,14 @@
 # Latest recovery and QA updates — 10 December 2026
 
+- [Round125 Active-Request Uniqueness Remediation Candidate](./ROUND125_ACTIVE_REQUEST_UNIQUENESS_REMEDIATION_2026-12-10.md) — preserves the Round23-derived candidate patch manifest; 256 offline tests and clean replay pass; database/build runtime remains unverified.
+- [Round124 Round23 Archive and Crosswalk Hash Verification](./ROUND124_ROUND23_ARCHIVE_AND_CROSSWALK_HASH_VERIFICATION_2026-12-10.md) — independently verifies the Round23 ZIP SHA-256/CRC, 234-entry source manifest, all three patch entries and all 90 candidate-file hashes in the 97-requirement crosswalk (90/90).
+- [Round123 97-Requirement Crosswalk Structural QA](./ROUND123_REQUIREMENT_CROSSWALK_STRUCTURAL_QA_2026-12-10.md) — validates 97 unique IDs, 26/56/15 priority split, 26 workstreams, seven roadmap phases and identifies 45 requirements without dedicated acceptance tests.
+- [Round122 Round23 Validation Rerun](./ROUND122_ROUND23_VALIDATION_2026-12-10.md) — 246 offline tests and 71 JavaScript syntax checks pass; build, lockfile and runtime preflight remain blocked.
+- [Round121 Iteration16 Security-Control Drift Audit](./ROUND121_ITERATION16_SECURITY_DRIFT_AUDIT_2026-12-10.md) — documents active-request uniqueness, CSRF, aggregation, proxy-trust, CSP and member-privacy drift.
+- [Round120 Round20/Iteration16 Source-Lineage Reconciliation](./ROUND120_SOURCE_LINEAGE_RECONCILIATION_2026-12-10.md) — records exact archive lineage, 66 conflicting shared paths and isolated offline test results.
+
+# Latest recovery and QA updates — 10 December 2026
+
 - [Round124 Round23 Archive and Crosswalk Hash Verification](./ROUND124_ROUND23_ARCHIVE_AND_CROSSWALK_HASH_VERIFICATION_2026-12-10.md) — independently verifies the Round23 ZIP SHA-256/CRC, 234-entry source manifest, all three patch entries and all 90 candidate-file hashes in the 97-requirement crosswalk (90/90).
 - [Round123 97-Requirement Crosswalk Structural QA](./ROUND123_REQUIREMENT_CROSSWALK_STRUCTURAL_QA_2026-12-10.md) — validates 97 unique IDs, 26/56/15 priority split, 26 workstreams, seven roadmap phases and identifies 45 requirements without dedicated acceptance tests.
 - [Round122 Round23 Validation Rerun](./ROUND122_ROUND23_VALIDATION_2026-12-10.md) — 246 offline tests and 71 JavaScript syntax checks pass; build, lockfile and runtime preflight remain blocked.
