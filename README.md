@@ -1,3 +1,9 @@
+## Latest P1 source-mapping update — Round115 (10 December 2026)
+
+- AMMB-027–AMMB-082 now have candidate source/test mappings and SHA-256 evidence in [Round115](docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md).
+- Combined with Round113, 82/97 requirements have an initial candidate crosswalk; 15 P2 rows remain. Chat/chaperone messaging, compatibility/likes, voice/video, member media lifecycle, partner directory and service catalog are still missing in Round23.
+- Candidate status only; all rows remain unaccepted and production remains **NO-GO**.
+
 ## Latest candidate source correction — Round114 (10 December 2026)
 
 - Fixed an undefined schema identifier in the isolated Round23 Nikah checklist model.
