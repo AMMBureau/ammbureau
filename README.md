@@ -1,3 +1,9 @@
+## Latest P0 source-mapping update — Round113 (10 December 2026)
+
+- Mapped AMMB-001–AMMB-026 to exact Round23 candidate source/test paths and SHA-256 hashes in [Round113](docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md).
+- The P0 review found no complete dedicated tenant data-tier routing or identity-federation source, no CSRF implementation marker, best-effort audit persistence, and incomplete tenant-wide erasure and legacy migration controls.
+- All 26 P0 rows remain unaccepted pending build/runtime evidence; the other 71 requirements still need row-level source mapping. Production remains **NO-GO**.
+
 ## Latest live implementation and recovery update — Round112 (10 December 2026)
 
 - PR #46 merged: the [97-requirement traceability register](docs/AMMB_97_REQUIREMENT_TRACEABILITY_REGISTER.md) now preserves the original backlog's 97 exact requirement titles and acceptance criteria, mapped to 26 workstreams (8 P0, 11 P1, 7 P2) and seven roadmap phases.
