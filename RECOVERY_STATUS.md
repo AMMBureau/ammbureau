@@ -1,3 +1,11 @@
+## Machine-readable 97-row evidence matrix — 10 December 2026
+
+- Added `recovery/evidence/AMMB_97_REQUIREMENT_SOURCE_CROSSWALK_ROUND23_2026-12-10.json`.
+- Independently fetched and parsed the committed JSON: 97 unique requirement IDs, 97 source/test mapping records, 90 unique candidate file hashes and one isolated AMMB-075 patch record.
+- The JSON identifies Round23 as the candidate source and explicitly records `canonical_main.application_source_integrated=false`. It is not an acceptance or production-readiness claim.
+
+---
+
 ## Round116 — complete initial 97-requirement candidate crosswalk — 10 December 2026
 
 - Completed initial source/test mapping for all 97 original backlog IDs: P0 AMMB-001–026 (Round113), P1 AMMB-027–082 (Round115), P2 AMMB-083–097 (Round116).
