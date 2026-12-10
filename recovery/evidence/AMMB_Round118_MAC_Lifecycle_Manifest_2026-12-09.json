@@ -1,0 +1,149 @@
+{
+  "round": "Round118",
+  "date": "2026-12-09",
+  "project": "Africa Muslim Marriage Bureau (AMMB)",
+  "candidate_status": "CANDIDATE-ONLY; NOT INTEGRATED INTO CANONICAL MAIN",
+  "parent_archive": {
+    "filename": "AMMB_Round23_Recovery_Candidate_Patch_2026-12-02.zip",
+    "sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471"
+  },
+  "patch": {
+    "filename": "round118-mac-demo-lifecycle.patch",
+    "sha256": "75231d450d2f0e3b20fbdaf6c25662369e29cdd68e22b0ee4e067295bcd98163",
+    "bytes": 111830,
+    "repository_representation": {
+      "filenames": [
+        "round118-mac-demo-lifecycle.patch.gz.b64.part01",
+        "round118-mac-demo-lifecycle.patch.gz.b64.part02",
+        "round118-mac-demo-lifecycle.patch.gz.b64.part03",
+        "round118-mac-demo-lifecycle.patch.gz.b64.part04",
+        "round118-mac-demo-lifecycle.patch.gz.b64.part05"
+      ],
+      "encoding": "concatenate parts in numeric order, then base64-decode and gzip-decompress",
+      "sha256": "f34f1aa3b7960d8596e9aee7b7d1a5757d316588c1273cf8e64330c1f8d78229",
+      "bytes": 30764,
+      "decode": "cat part01 part02 part03 part04 part05 > round118.patch.gz.b64; base64-decode; gzip-decompress; then git apply"
+    }
+  },
+  "candidate_archive": {
+    "filename": "AMMB_Round118_MAC_Lifecycle_Candidate_2026-12-09.zip",
+    "sha256": "1d251dcaa08adce71c715c0e5cac9a8ac78905c2f99071c7be91609526e723c5",
+    "bytes": 1332395
+  },
+  "changed_files": [
+    {
+      "path": "scripts/demo-data-safety-tests.mjs",
+      "parent_sha256": "9df03385f0096e43c1f1c14a39949a3e29118a2e139801421228950661643c4f",
+      "candidate_sha256": "6bb565c0c3f7568708e11262e2d26cf803835139d4a49e8b07705015b7eca189",
+      "bytes": 8191
+    },
+    {
+      "path": "scripts/notification-dispatcher-contract-tests.mjs",
+      "parent_sha256": "e5382c8f2eb2e56fcf4e68c963a10aca44ca9dc1e278ac41fe0ace7771903faf",
+      "candidate_sha256": "f46053e4e8492dcf4321f1fcaff3a3bc36a91759bf392488a57a264cd0a8fb1e",
+      "bytes": 3592
+    },
+    {
+      "path": "scripts/notification-preferences-contract-tests.mjs",
+      "parent_sha256": "6a7cb3200ac24e173bb7e95bbb5657d4bdefe22b91225b6eae95893193b14e64",
+      "candidate_sha256": "541cc0a1ae8dec9d5b291922e6fcc044f355707c14b3eed20ac5dea39062b8ea",
+      "bytes": 2570
+    },
+    {
+      "path": "scripts/offline-contract-tests.mjs",
+      "parent_sha256": "c74150147b68c07aa38981cff77e4ba154ab8af4ac0a9328737efd28aab85bfa",
+      "candidate_sha256": "c8c4fc91faf0e969d71e106a2bc3f6eeca28337d285af0332036c7b189c43e0c",
+      "bytes": 9195
+    },
+    {
+      "path": "scripts/privacy-consent-contract-tests.mjs",
+      "parent_sha256": "5af2270d7982a82dbaaeeaf1ce58dcd8bb4744de41fe2c0d5e653ca563457a1d",
+      "candidate_sha256": "a78b1c17e2f8a8be36df881729b3c45d2e76da7d0e3015ad0cfd72e1cc223788",
+      "bytes": 2844
+    },
+    {
+      "path": "scripts/tenant-boundary-contract-tests.mjs",
+      "parent_sha256": "02531d1d39da0fa82374058109e972aec32c8a06ec4ed80ee7515131d5425eaf",
+      "candidate_sha256": "e8895d85816f87cb70d0a0e040e0c855bf8e2865b8613607e9f48c0f69ecfbaa",
+      "bytes": 2709
+    },
+    {
+      "path": "server/index.ts",
+      "parent_sha256": "0e00d003725faf2ef461b97b289eb599cade47aba7988dfc9dd16d2eb32eeda0",
+      "candidate_sha256": "d7ff3ab26dba9a12dd259ccdbfc375b2f7a8d2f46bd164774096eb75ef19b062",
+      "bytes": 164932
+    },
+    {
+      "path": "server/models/NikahChecklist.ts",
+      "parent_sha256": "61ab262aab5b946ce6348d70a56fe6b8a511957f8e5e1d317404acd07bff9d58",
+      "candidate_sha256": "8edb4a0d5fab6c15f792a8b17ca0437aa9d47d55a0d95f880146e8b191af5b34",
+      "bytes": 651
+    },
+    {
+      "path": "server/models/Tenant.ts",
+      "parent_sha256": "c076643682ba5ba9a21d6a5e7df9cf957da1c5ff550e285137af10e2737f7782",
+      "candidate_sha256": "ba21a14725130315a0fa2b6a2259bcf24be01d54bcae66c46ed92e37335e9874",
+      "bytes": 1350
+    },
+    {
+      "path": "server/tenantContext.ts",
+      "parent_sha256": "4275596bf8cf7712251e19e2739daeeb8a82246934e4f5f76fe8761035ed552b",
+      "candidate_sha256": "0c5a295d640a2f5d914c25267937333a99d7264704e3300685894a9dd510f6c0",
+      "bytes": 6078
+    },
+    {
+      "path": "src/App.tsx",
+      "parent_sha256": "e55c5dd16207d0d931abd635fd2d25c27200d5b0d79a2bb7a682205dafa82c3f",
+      "candidate_sha256": "d675016ac8c0a7a70394e316e3962b9e76ae730735fa31429976d5c679c67be1",
+      "bytes": 104112
+    }
+  ],
+  "validation": {
+    "offline_contract_tests": {
+      "passed": 254,
+      "failed": 0,
+      "skipped": 0,
+      "scope": "static/offline contract tests; not live application tests"
+    },
+    "javascript_syntax": {
+      "passed": 71,
+      "failed": 0
+    },
+    "typescript_parse_and_undefined_focused_scan": {
+      "matching_diagnostics": 0,
+      "total_diagnostics": 252,
+      "reason": "missing project dependencies/type declarations; not a full typecheck"
+    },
+    "full_build": {
+      "status": "BLOCKED",
+      "diagnostic": "TS2688: Cannot find type definition file for vite/client"
+    },
+    "runtime_preflight": {
+      "passed": 0,
+      "blocked": 15,
+      "diagnostic": "dependencies, lockfile, Docker/Podman, MongoDB tools, ClamAV and npm registry connectivity unavailable"
+    },
+    "patch_replay": {
+      "status": "PASSED",
+      "result": "clean git apply to fresh Round23 extraction; 254 offline tests and 71 JS syntax checks passed"
+    }
+  },
+  "implementation": [
+    "Persisted per-tenant demoDataEnabled (default false) and demoDataVisible (default true).",
+    "Generation requires both tenant opt-in and the existing deployment-level DEMO_DATA_ENABLED gate; production confirmation remains required.",
+    "Added step-up-protected MAC settings endpoint and UI controls for generation enable/disable and reversible hide/show.",
+    "Tenant query and aggregation middleware excludes hidden demo records; authorized MAC inventory/seed/cleanup routes explicitly bypass visibility filtering.",
+    "Authentication and token recovery lookups retain access to identity records while ordinary application data queries respect hidden visibility.",
+    "Demo cleanup dynamically discovers tenant-owned models with demo lifecycle schema fields, while excluding audit and erasure governance records.",
+    "Cleanup validates evidence storage keys, deletes encrypted evidence objects before metadata, removes auth tokens by batch and linked demo accounts, and verifies no batch records remain.",
+    "MAC settings, seed and cleanup operations use strict intent/completion audit writes.",
+    "Corrected the Round23 NikahChecklist schema identifier and an existing invalid ErrorOptions property; fixed candidate contract tests for dynamic model discovery."
+  ],
+  "limitations": [
+    "No MongoDB/API/browser runtime verification; feature remains candidate-only.",
+    "The historical Round72–Round76 patch chain was not replayed; this is a new Round118 reconstruction from the verified Round23 parent.",
+    "Critical audit events are strict writes but not yet transactionally coupled to all data mutations; partial cleanup requires reconciliation.",
+    "Production build remains blocked by missing vite/client and dependency installation remains blocked.",
+    "Canonical main still contains no application source tree."
+  ]
+}
