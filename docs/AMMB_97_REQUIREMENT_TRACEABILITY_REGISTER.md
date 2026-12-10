@@ -203,6 +203,8 @@ The following evidence is candidate-specific and must not be mistaken for canoni
 
 ### Per-requirement source evidence still required
 
+- Machine-readable evidence matrix: `recovery/evidence/AMMB_97_REQUIREMENT_SOURCE_CROSSWALK_ROUND23_2026-12-10.json` has 97 unique IDs, source/test mapping for every row, 90 deduplicated candidate file SHA-256 entries and one separately identified candidate patch. It is Round23-only and explicitly records that no application source is integrated into main.
+
 - Round116 P2 mapping completes the initial candidate crosswalk for all 97 IDs: 26 P0 (Round113), 56 P1 (Round115), and 15 P2 (Round116). This is source/test mapping, not acceptance. Missing capabilities include subscription lifecycle/payments/quotas, platform analytics, support, custom domains, dedicated data-region routing and actual backup/restore; MAC controls, audit export and data-rights execution remain partial. All 97 remain UNVERIFIED — NOT ACCEPTED. See [Round116](./ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md).
 
 - Round115 P1 mapping: AMMB-027–AMMB-082 now have candidate source/test mapping and SHA-256 evidence against Round23. Missing areas include compatibility/likes, chat/chaperone messaging, voice/video, member media lifecycle, partner directory and service catalog; partial workflows are explicitly recorded. Together with Round113, 82/97 requirements have an initial candidate crosswalk; 15 P2 rows remain. All remain unaccepted. See [Round115](./ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md).
