@@ -203,6 +203,8 @@ The following evidence is candidate-specific and must not be mistaken for canoni
 
 ### Per-requirement source evidence still required
 
+- Round116 P2 mapping completes the initial candidate crosswalk for all 97 IDs: 26 P0 (Round113), 56 P1 (Round115), and 15 P2 (Round116). This is source/test mapping, not acceptance. Missing capabilities include subscription lifecycle/payments/quotas, platform analytics, support, custom domains, dedicated data-region routing and actual backup/restore; MAC controls, audit export and data-rights execution remain partial. All 97 remain UNVERIFIED — NOT ACCEPTED. See [Round116](./ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md).
+
 - Round115 P1 mapping: AMMB-027–AMMB-082 now have candidate source/test mapping and SHA-256 evidence against Round23. Missing areas include compatibility/likes, chat/chaperone messaging, voice/video, member media lifecycle, partner directory and service catalog; partial workflows are explicitly recorded. Together with Round113, 82/97 requirements have an initial candidate crosswalk; 15 P2 rows remain. All remain unaccepted. See [Round115](./ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md).
 
 - Round114 source-level fix: AMMB-075's Round23 `NikahChecklist.ts` referenced undefined `NikahChecklistSchema` instead of declared `ChecklistSchema`. The one-line correction is preserved as a candidate patch and passes 246 offline tests, 71 syntax checks and a zero-undefined-symbol scan. Full build/runtime remain blocked; do not mark accepted. See [Round114](./ROUND114_ROUND23_NIKAH_CHECKLIST_SCHEMA_IDENTIFIER_FIX_2026-12-10.md).
