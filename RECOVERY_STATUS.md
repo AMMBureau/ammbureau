@@ -410,3 +410,9 @@ Never mark AMMB production-ready until all required gates have passed.
 - Patch SHA-256: `1ee20ab0c2cdd436fac95f9b432b4342a12c0ed0b408935f6b469200a65eb604`.
 - Report: [Round127 appointment concurrency and authorization remediation](docs/ROUND127_APPOINTMENT_CONCURRENCY_AUTHORIZATION_REMEDIATION_2026-12-10.md). Evidence manifest: [Round127 manifest](recovery/evidence/AMMB_Round127_Appointment_Concurrency_Authorization_Manifest_2026-12-10.json).
 - Candidate-only: no application source code has been integrated into canonical `main`; no live MongoDB/API concurrency, dependency install, TypeScript/Vite build, browser E2E, or deployment is claimed. Production remains **NO-GO**.
+
+
+## Round127 documentation workflow verification — 10 December 2026
+
+- GitHub Actions run **48520106648** completed successfully for the documentation-index commit `dd8fdaf849b836cd92b3317381ed0fee7633233d`.
+- This is the repository's recovery-governance/documentation validation workflow only. It does not build or test application source, validate MongoDB/API behavior, or constitute a deployment pass.
