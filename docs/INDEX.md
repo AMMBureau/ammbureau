@@ -3,6 +3,7 @@
 **Updated:** 10 December 2026
 
 ## Current recovery and audit records
+- [Machine-readable 97-Requirement Round23 Source Crosswalk](../recovery/evidence/AMMB_97_REQUIREMENT_SOURCE_CROSSWALK_ROUND23_2026-12-10.json) — 97 unique requirement records, 90 deduplicated candidate file hashes, test/source mapping and the isolated Nikah checklist patch; explicitly records no canonical app integration.
 - [Round116 P2 Requirements 083–097 Round23 Source Mapping](./ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md) — maps the final 15 P2 requirements to candidate source/test paths and hashes; records absent billing, quotas, support, custom domains, data-region routing and backup/restore capabilities.
 - [Round115 P1 Requirements 027–082 Round23 Source Mapping](./ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md) — maps 56 P1 requirements to candidate source/test paths and SHA-256 hashes; identifies missing chat, media, compatibility, partner and service-catalog capabilities.
 - [Round114 Round23 Nikah Checklist Schema Identifier Fix](./ROUND114_ROUND23_NIKAH_CHECKLIST_SCHEMA_IDENTIFIER_FIX_2026-12-10.md) — fixes an undefined schema identifier in the isolated Round23 candidate; 246 offline tests, 71 syntax checks and zero remaining undefined-symbol diagnostics pass; build/runtime remain blocked.
