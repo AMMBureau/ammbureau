@@ -1,3 +1,12 @@
+## Round118 — MAC demo-data lifecycle reconstruction (9 December 2026)
+
+- Created a newly named Round23-derived candidate patch; it does not claim historical Round72–Round76 replay.
+- Added tenant-persisted demo generation and visibility settings, MAC settings API/UI, hidden-demo query/aggregation filtering, strict intent/completion audits, schema-driven tenant-model cleanup, evidence-object deletion before metadata and cleanup remainder checks.
+- Candidate validation: 254/254 offline contract tests; 71/71 JS syntax checks; clean patch replay on a fresh Round23 extraction.
+- Full build blocked by TS2688 missing `vite/client`; runtime preflight 0/15; MongoDB/API/browser acceptance not verified.
+- Exact patch hash: `75231d450d2f0e3b20fbdaf6c25662369e29cdd68e22b0ee4e067295bcd98163`; five compressed patch parts, manifest and replay instructions are under `recovery/patches/round23/` and `recovery/evidence/`.
+- Candidate-only, not integrated into canonical `main`. Production remains **NO-GO**; 0/97 requirements production-certified. See [Round118 report](docs/ROUND118_MAC_DEMO_DATA_LIFECYCLE_RECONSTRUCTION_2026-12-09.md).
+
 ## Latest operational status matrix — Round117 (9 December 2026)
 
 - [Round117 operational status matrix](docs/ROUND117_OPERATIONAL_STATUS_MATRIX_2026-12-09.md) classifies components as FULLY OPERATIONAL, PARTIALLY OPERATIONAL, NOT OPERATIONAL, or BLOCKED / NOT VERIFIED.
