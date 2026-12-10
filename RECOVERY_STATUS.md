@@ -1,3 +1,12 @@
+## Round114 — Nikah checklist candidate defect fix — 10 December 2026
+
+- Found and corrected an undefined schema identifier in Round23 `server/models/NikahChecklist.ts` (`NikahChecklistSchema` → `ChecklistSchema`).
+- Patch and exact original/corrected hashes are preserved in [Round114](docs/ROUND114_ROUND23_NIKAH_CHECKLIST_SCHEMA_IDENTIFIER_FIX_2026-12-10.md) and `recovery/patches/round23/nikah-checklist-schema-identifier.patch`.
+- Corrected isolated candidate: 246/246 offline tests, 71/71 syntax checks, zero remaining undefined-symbol diagnostics.
+- Full build still blocked by TS2688; runtime preflight 0/15. Candidate-only; production remains **NO-GO**.
+
+---
+
 ## Round113 — P0 candidate source mapping — 10 December 2026
 
 - Mapped original backlog requirements AMMB-001–AMMB-026 to exact Round23 source/test paths and SHA-256 values.
