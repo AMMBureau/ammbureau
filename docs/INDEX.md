@@ -3,6 +3,7 @@
 **Updated:** 6 December 2026
 
 ## Current recovery and audit records
+- [Round112 Round23 Runtime Preflight and Build Blocker Recheck](./ROUND112_ROUND23_RUNTIME_PREFLIGHT_AND_BUILD_BLOCKER_RECHECK_2026-12-10.md) — fresh 0/15 runtime preflight, TS2688 Vite type-definition build failure, npm registry ECONNREFUSED, and unavailable Docker/Podman/MongoDB/ClamAV.
 - [Round111 Round20/Round23 Archive Replay and Round24 Source-Gap Verification](./ROUND111_ROUND20_ROUND23_ARCHIVE_REPLAY_AND_ROUND24_SOURCE_GAP_2026-12-10.md) — independently verifies archive SHA/CRC and Round23 patch hashes; freshly reproduces 246 offline tests and 71 syntax checks; records the missing Round24 source payload and dependency-install timeout.
 - [AMMB 97-Requirement Implementation Traceability Register](./AMMB_97_REQUIREMENT_TRACEABILITY_REGISTER.md) — individually numbers 97 requirements across 26 workstreams; separates legacy aggregate classifications from row-level acceptance evidence and defines source-lineage/release gates.
 - [Round110 Round29 Branch-Copy SHA-256 Verification](./ROUND110_ROUND29_BRANCH_COPY_SHA256_VERIFICATION_2026-12-06.md) — independently hashes both Round29 source files fetched back from PR #43; both exact byte sizes and manifest SHA-256 values match, while the six-file/parent recovery gap remains.
