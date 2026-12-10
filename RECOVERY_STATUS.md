@@ -433,3 +433,10 @@ Never mark AMMB production-ready until all required gates have passed.
 - Round128 patch SHA-256: `0452305156a6faa9a9a5cac7425253d27d51e626b326a3431d47dba8943f4fe4`.
 - Report: [Round128 CSRF Origin/Referer remediation](docs/ROUND128_CSRF_ORIGIN_REFERER_REMEDIATION_2026-12-10.md). Manifest: [Round128 evidence manifest](recovery/evidence/AMMB_Round128_CSRF_Origin_Referer_Manifest_2026-12-10.json).
 - Candidate-only: no application source code integrated into canonical `main`; runtime preflight remains **0/15**; build remains blocked by missing `vite/client`; no live HTTP/CSRF, MongoDB, browser E2E, or deployment verification. Production remains **NO-GO**.
+
+
+## Round128 GitHub governance recheck — 10 December 2026
+
+- Recovery-governance workflow run **48526121989** completed successfully for the Round128 documentation-index commit `bbef71a4c1c6415e32a93a74610bcc5692f12f11`. This workflow validates recovery documentation only; it is not an application build or runtime test.
+- Direct branch API recheck confirms `main.protected=false`; the repository rulesets API returns an empty list. Issue #1 remains a P0 administrator action and source integration must remain blocked until protection/rules are configured and verified.
+- The only open PRs remain #37 and #43, both drafts and not merge-ready. No eligible ULMS PR was present. The latest main commit is documentation-only; canonical application source is still absent from its root tree.
