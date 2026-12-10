@@ -390,3 +390,13 @@ Never mark AMMB production-ready until all required gates have passed.
 - Round125 active-request uniqueness remains an isolated candidate patch; it has not been integrated into canonical application source or deployed.
 - Main branch protection was last observed disabled; the connected integration previously received HTTP 403 when attempting the protection endpoint. Recheck with an organization/repository administrator before source integration.
 - Production remains **NO-GO**. Documentation governance success must not be interpreted as application verification.
+
+
+## Round126 — verification-request concurrency follow-up — 10 December 2026
+
+- Follow-up review of the isolated Round125 candidate found two verification-case race gaps: duplicate-key submission errors were not mapped to HTTP 409, and administrator review used read-modify-save without a conditional active-state predicate.
+- Round126 patch adds duplicate-key conflict handling and conditional review transitions restricted to `pending`/`in_review`, with 409 for stale/concurrent state and 404 for missing records.
+- Focused uniqueness suite: **11 passed, 0 failed**. Full offline suite: **257 passed, 0 failed, 0 skipped**. JavaScript/MJS syntax: **73 files, zero errors**. Round126 patch replayed after Round125 on the Round23 baseline; the two changed files matched byte-for-byte.
+- Patch SHA-256: `e2ff8bcacd1e19544d4aa29b2847a06fe78a69373eaaf8a00531f84a8fdad448`.
+- This is an isolated candidate follow-up only. No source integration into canonical `main`, live MongoDB index creation, replica-set concurrency test, API/browser E2E, dependency install, TypeScript/Vite build, or deployment is claimed.
+- CSRF Origin/Referer, tenant aggregation restrictions, proxy trust/forwarding, CSP and broader requirement acceptance remain outstanding. Production remains **NO-GO**.
