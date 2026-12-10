@@ -380,3 +380,13 @@ Never mark AMMB production-ready until all required gates have passed.
 - GitHub Actions run #142 completed **successfully** against that exact commit: https://github.com/AMMBureau/ammbureau/actions/runs/47665276670.
 - Earlier intermediate runs #137–#141 failed on the same validator mismatch; these failures remain in the audit history and are not counted as passes.
 - The workflow still validates recovery documentation only. No application build, test, runtime, or deployment verification is implied. Production remains **NO-GO**.
+
+
+## Current repository recheck — 10 December 2026
+
+- Canonical `main` head at this recheck: `234b0037f7ce0b7c0618a79ca4149f0202d46847`.
+- GitHub Actions run #268 (`48515837404`) completed successfully for that exact commit. Its sole check is **Recovery documentation invariants**; this is not an application build, test, runtime, or deployment pass.
+- Open pull requests: #37 is a draft documentation-only audit-integrity/outbox design; #43 is a draft evidence-only preservation of 2 of 8 Round29 files. Neither is merge-ready. No eligible ULMS pull request was present in the open-PR snapshot.
+- Round125 active-request uniqueness remains an isolated candidate patch; it has not been integrated into canonical application source or deployed.
+- Main branch protection was last observed disabled; the connected integration previously received HTTP 403 when attempting the protection endpoint. Recheck with an organization/repository administrator before source integration.
+- Production remains **NO-GO**. Documentation governance success must not be interpreted as application verification.
