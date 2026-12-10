@@ -16,9 +16,8 @@
 
 ## Latest repository verification — 10 December 2026
 
-- Latest canonical `main` commit: `271068e913ac10fee37b07fc105ad0eac6352585` (verified 10 December 2026).
-- GitHub Actions run ID `48515254132`, “AMMB recovery governance checks”, completed successfully for that exact commit; its only job was `Recovery documentation invariants`.
-- This workflow validates recovery-documentation invariants only. It is not an application build, application test suite, MongoDB/API runtime test or production certification.
+- During this status refresh, GitHub Actions run #267 (“AMMB recovery governance checks”) completed successfully.
+- Its only job is `Recovery documentation invariants`. This workflow validates recovery-documentation invariants only; it is not an application build, application test suite, MongoDB/API runtime test or production certification.
 
 ---
 
