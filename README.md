@@ -1,3 +1,11 @@
+## Latest repository verification — 10 December 2026
+
+- Latest canonical `main` commit: `f9db0a0f1f3c911e2a3a581816d00ecfac84acf3`.
+- GitHub Actions run #241, “AMMB recovery governance checks”, completed successfully.
+- This workflow validates recovery-documentation invariants only. It is not an application build, application test suite, MongoDB/API runtime test or production certification.
+
+---
+
 ## Machine-readable requirement evidence matrix
 
 - The [97-requirement JSON crosswalk](recovery/evidence/AMMB_97_REQUIREMENT_SOURCE_CROSSWALK_ROUND23_2026-12-10.json) contains 97 unique IDs, source/test mappings, 90 candidate file hashes and one isolated patch record. It is Round23 candidate evidence only; application source remains absent from canonical `main`.
