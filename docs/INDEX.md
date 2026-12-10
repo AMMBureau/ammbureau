@@ -3,6 +3,7 @@
 **Updated:** 10 December 2026
 
 ## Current recovery and audit records
+- [Round114 Round23 Nikah Checklist Schema Identifier Fix](./ROUND114_ROUND23_NIKAH_CHECKLIST_SCHEMA_IDENTIFIER_FIX_2026-12-10.md) — fixes an undefined schema identifier in the isolated Round23 candidate; 246 offline tests, 71 syntax checks and zero remaining undefined-symbol diagnostics pass; build/runtime remain blocked.
 - [Round113 P0 Requirements 001–026 Round23 Source Mapping](./ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md) — maps the 26 P0 requirements to exact Round23 source/test paths and SHA-256 hashes; explicitly records partial, planned and release-gate gaps.
 - [Round89 Audit Invocation Transaction Inventory](./ROUND89_AUDIT_INVOCATION_TRANSACTION_INVENTORY_2026-12-07.md) — inventories 63 candidate audit invocations across 60 source lines and documents the need for route-level transactions or durable outbox/failure-injection verification; candidate-only, no runtime certification.
 - [Round112 Round23 Runtime Preflight and Build Blocker Recheck](./ROUND112_ROUND23_RUNTIME_PREFLIGHT_AND_BUILD_BLOCKER_RECHECK_2026-12-10.md) — fresh 0/15 runtime preflight, TS2688 Vite type-definition build failure, npm registry ECONNREFUSED, and unavailable Docker/Podman/MongoDB/ClamAV.
