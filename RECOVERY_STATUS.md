@@ -416,3 +416,10 @@ Never mark AMMB production-ready until all required gates have passed.
 
 - GitHub Actions run **48520106648** completed successfully for the documentation-index commit `dd8fdaf849b836cd92b3317381ed0fee7633233d`.
 - This is the repository's recovery-governance/documentation validation workflow only. It does not build or test application source, validate MongoDB/API behavior, or constitute a deployment pass.
+
+
+## Round127 runtime blocker recheck — 10 December 2026
+
+- Re-ran the candidate runtime preflight: **0/15 passed; 15 blocked**. Project-local dependencies and lockfile are absent; Docker/Podman/MongoDB/ClamAV are unavailable; npm registry DNS returned `ECONNREFUSED`.
+- Re-ran the build: blocked immediately at `TS2688: Cannot find type definition file for 'vite/client'`. No dependency install or application build succeeded.
+- These environment blockers are recorded in the Round127 report and evidence manifest. Offline contract/syntax results do not substitute for live runtime verification. Production remains **NO-GO**.
