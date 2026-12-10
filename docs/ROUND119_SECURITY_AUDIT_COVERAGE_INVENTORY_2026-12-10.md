@@ -3,7 +3,7 @@
 **Date:** 10 December 2026  
 **Candidate:** Round23-derived Round118 source snapshot (isolated; not canonical `main`)  
 **Inspected file:** `server/index.ts`  
-**Source SHA-256:** `$(await (async()=>{const r=await tools.files__search({search_query:[{q:"Round118 source server index.ts audit helper route inventory"}],scope:{surfaces:["library"]},top_k:1});return r.results?.[0]?.snippets?.[0]?.text||"see candidate archive and manifest"})())`  
+**Source SHA-256:** Not recorded in this report; consult the separately preserved candidate archive and its manifest for byte-level provenance.  
 **Purpose:** Establish a route-by-route baseline for issue #32 before changing audit semantics.
 
 ## Executive finding
