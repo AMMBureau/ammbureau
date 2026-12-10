@@ -26,6 +26,11 @@ The counseling appointment PATCH route previously loaded an appointment, checked
 - Reverse patch check: passed.
 - Patch SHA-256: `1ee20ab0c2cdd436fac95f9b432b4342a12c0ed0b408935f6b469200a65eb604`.
 
+## Runtime environment recheck
+
+- Runtime preflight: **0/15 passed; 15 blocked**. Project-local Vite, TypeScript, React, React DOM, Express, Mongoose, Vitest and tsx are absent; no dependency lockfile; Docker, Podman, MongoDB server/shell and ClamAV scanner are unavailable; npm registry DNS returned `ECONNREFUSED`.
+- Build attempt stops at `TS2688: Cannot find type definition file for 'vite/client'`. This is an environment/dependency blocker; the application build did not complete.
+
 ## Limitations and release status
 
-The tests are offline source-contract tests, not live HTTP/database concurrency tests. MongoDB transaction/replica-set behavior, TypeScript/Vite build, dependency installation, browser E2E, and deployment remain unverified. The patch is a candidate artifact only. It has not been pushed as source code, merged, or deployed. Production remains **NO-GO** until repository lineage/source integration, dependency/build restoration, live runtime and security verification, and remaining privacy/security release gates are completed.
+The tests are offline source-contract tests, not live HTTP/database concurrency tests. MongoDB transaction/replica-set behavior, API runtime, dependency installation, TypeScript/Vite build, browser E2E, and deployment remain unverified. The patch is a candidate artifact only. It has not been pushed as source code, merged, or deployed. Production remains **NO-GO** until repository lineage/source integration, dependency/build restoration, live runtime and security verification, and remaining privacy/security release gates are completed.
