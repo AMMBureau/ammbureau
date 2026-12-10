@@ -32,3 +32,15 @@
 - Added a regression test for the restriction. Corrected Round146 counts: **9 frontend accessibility/navigation contract tests passed; 275 offline tests passed, 0 failed**.
 - Updated isolated candidate archive SHA-256: `acd7311660fbdf3e019d78d51449ff29afb7da4cc60bc3c82e43a0eb8a04c610`; all 248 manifest records verified and ZIP CRC passed.
 - This is a frontend navigation visibility safeguard only; server-side authorization remains authoritative and must be independently verified.
+
+
+## Round147 — role-aware frontend sidebar componentization — 10 December 2026
+
+- Continued frontend implementation in the isolated Round146 recovery candidate.
+- Extracted the authenticated role-aware sidebar into `src/components/AppSidebar.tsx` and integrated it into `src/App.tsx`. Role/platform-role visibility continues to use the centralized navigation policy.
+- Preserved the existing mobile backdrop and sidebar ID, active-page `aria-current`, navigation callback, account identity and sign-out behavior; added a named workspace navigation landmark and explicit accessible sign-out label.
+- Frontend accessibility/navigation contract tests: **10 passed, 0 failed**. Complete offline suite: **276 passed, 0 failed, 0 skipped**. JavaScript syntax checks: **76 checked, 0 failed**.
+- TypeScript check attempted but blocked before project compilation because `vite/client` type definitions are unavailable. Vite build, component/browser E2E and live API remain unverified; dependencies and lockfile remain unavailable.
+- Detailed report: [Round147 frontend sidebar componentization](docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND147.md).
+- Candidate archive SHA-256: `2b973f9b3689c815967af5d5444a3ef9834d257f014e346ba03f3624487cfa44`; 250 manifest records verified, 251 ZIP entries, ZIP CRC passed.
+- Round147 application source remains isolated in the candidate archive and is not integrated into `main`. This is a navigation visibility safeguard, not a substitute for server-side authorization. Production remains **NO-GO**.
