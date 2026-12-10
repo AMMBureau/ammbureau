@@ -1,3 +1,11 @@
+## Latest repository verification — 10 December 2026
+
+- Latest canonical `main` commit: `f9db0a0f1f3c911e2a3a581816d00ecfac84acf3`.
+- GitHub Actions run #241, “AMMB recovery governance checks”, completed successfully.
+- This workflow validates recovery-documentation invariants only. It is not an application build, application test suite, MongoDB/API runtime test or production certification.
+
+---
+
 > **Machine-readable crosswalk added:** `recovery/evidence/AMMB_97_REQUIREMENT_SOURCE_CROSSWALK_ROUND23_2026-12-10.json` now contains 97 unique requirement records, source/test mapping for all 97, 90 deduplicated candidate file hashes, and the separately identified AMMB-075 patch. It is candidate-only and does not represent canonical-main source integration.
 
 > **Round116 complete initial crosswalk — 10 December 2026:** AMMB-083–AMMB-097 now have candidate source/test mapping and key SHA-256 evidence. Together with Round113 (26 P0) and Round115 (56 P1), all **97/97** original requirement IDs have an initial Round23 source/test crosswalk, including explicit “no source found” entries for planned capabilities. This is not acceptance: 0/97 production-certified; all rows remain UNVERIFIED — NOT ACCEPTED. P2 gaps include billing/subscription lifecycle, payments, quotas, platform analytics, support, custom domains, dedicated data-region routing and backup/restore. See [Round116](./ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md).
