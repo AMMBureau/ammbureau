@@ -3,7 +3,7 @@
 **Date:** 10 December 2026  
 **Candidate:** Round23-derived Round118 source snapshot (isolated; not canonical `main`)  
 **Inspected file:** `server/index.ts`  
-**Source SHA-256:** Not recorded in this report; consult the separately preserved candidate archive and its manifest for byte-level provenance.  
+**Source SHA-256:** `d7ff3ab26dba9a12dd259ccdbfc375b2f7a8d2f46bd164774096eb75ef19b062` (Round118 manifest `server/index.ts` candidate hash; file size 164,932 bytes).  
 **Purpose:** Establish a route-by-route baseline for issue #32 before changing audit semantics.
 
 ## Executive finding
