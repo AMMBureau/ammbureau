@@ -1,0 +1,2792 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-10",
+  "candidate": {
+    "name": "Round23",
+    "archive": "AMMB_Round23_Recovery_Candidate_Patch_2026-12-02.zip",
+    "sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+    "isolated": true
+  },
+  "canonical_main": {
+    "application_source_integrated": false,
+    "production_release": "NO-GO"
+  },
+  "summary": {
+    "requirements": 97,
+    "initial_candidate_crosswalks": 97,
+    "p0": 26,
+    "p1": 56,
+    "p2": 15,
+    "production_certified": 0,
+    "accepted": 0,
+    "workstreams": 26,
+    "roadmap_phases": 7
+  },
+  "requirements": [
+    {
+      "id": "AMMB-001",
+      "title": "Tenant registry and slug",
+      "primary_workstream": "WS01 Tenant registry/context",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Foundation",
+      "acceptance_criteria": "Registry CRUD, canonical slug, uniqueness, lifecycle, tenant metadata",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/models/Tenant.ts`; `server/index.ts`",
+      "source_path_mentions": [
+        "`server/models/Tenant.ts`",
+        "`server/index.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/tenant-boundary-contract-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/tenant-boundary-contract-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Candidate schema includes unique validated slug, tenant type/status and settings. Runtime uniqueness/concurrency and provisioning integration are unverified.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-002",
+      "title": "Tenant selection/context",
+      "primary_workstream": "WS01 Tenant registry/context",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Foundation",
+      "acceptance_criteria": "Resolve selector; server context; mismatch session rejection; invalid tenant fails closed",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/tenantContext.ts`; `src/lib/tenant.ts`; `server/index.ts`",
+      "source_path_mentions": [
+        "`server/tenantContext.ts`",
+        "`src/lib/tenant.ts`",
+        "`server/index.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/tenant-boundary-contract-tests.mjs`; `scripts/tenant-isolation-smoke.mjs`",
+      "test_path_mentions": [
+        "`scripts/tenant-boundary-contract-tests.mjs`",
+        "`scripts/tenant-isolation-smoke.mjs`"
+      ],
+      "assessment_and_gaps": "Candidate resolves tenant slug, uses AsyncLocalStorage and rejects session/tenant mismatch. Live multi-tenant request tests are blocked.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-003",
+      "title": "Tenant query/write isolation",
+      "primary_workstream": "WS01 Tenant registry/context",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Foundation, unverified",
+      "acceptance_criteria": "TenantId required; query/write/aggregate guards; aggregation cross-collection stages and bulkWrite denied; missing context fails; negative tests for every route",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/tenantContext.ts`; `server/tenantQuerySafety.mjs`; tenant-owned models under `server/models/`",
+      "source_path_mentions": [
+        "`server/tenantContext.ts`",
+        "`server/tenantQuerySafety.mjs`",
+        "tenant-owned models under `server/models/`"
+      ],
+      "candidate_test_evidence": "`scripts/tenant-boundary-contract-tests.mjs`; `scripts/tenant-query-safety-tests.mjs`; `scripts/tenant-isolation-smoke.mjs`",
+      "test_path_mentions": [
+        "`scripts/tenant-boundary-contract-tests.mjs`",
+        "`scripts/tenant-query-safety-tests.mjs`",
+        "`scripts/tenant-isolation-smoke.mjs`"
+      ],
+      "assessment_and_gaps": "Candidate query/write/aggregation guards and negative contracts exist. Must verify every model, route, raw collection path, worker and cross-tenant failure against live MongoDB.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-004",
+      "title": "Tenant provisioning",
+      "primary_workstream": "WS01 Tenant registry/context",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Foundation",
+      "acceptance_criteria": "Registry + admin creation, compensating rollback and audit; transaction support, config/entitlements and failure integration tests",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/index.ts`; `server/models/Tenant.ts`; `server/models/Account.ts`",
+      "source_path_mentions": [
+        "`server/index.ts`",
+        "`server/models/Tenant.ts`",
+        "`server/models/Account.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/authorization-contract-tests.mjs`; `scripts/tenant-boundary-contract-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/authorization-contract-tests.mjs`",
+        "`scripts/tenant-boundary-contract-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Candidate creates tenant and initial admin with compensating cleanup. Code explicitly states this is not a MongoDB transaction on standalone deployments. Dedicated transaction/failure-injection integration tests remain.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-005",
+      "title": "Tenant lifecycle",
+      "primary_workstream": "WS01 Tenant registry/context",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Activate/suspend/archive exists; pending, deletion request, export, retention, deletion and restore remain",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/models/Tenant.ts`; `server/index.ts`",
+      "source_path_mentions": [
+        "`server/models/Tenant.ts`",
+        "`server/index.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/authorization-contract-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/authorization-contract-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Active/suspended/pending/archived schema and status route exist. Tenant deletion request, export, retention, deletion executor and restore lifecycle remain incomplete.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-006",
+      "title": "Tenant administrator",
+      "primary_workstream": "WS24 Tenant operations",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Foundation",
+      "acceptance_criteria": "Initial admin creation exists; invite, verification, MFA, onboarding and role grants remain",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/index.ts`; `server/models/Account.ts`; `server/authorization.ts`",
+      "source_path_mentions": [
+        "`server/index.ts`",
+        "`server/models/Account.ts`",
+        "`server/authorization.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/authorization-contract-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/authorization-contract-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Initial administrator bootstrap/provisioning exists. Tenant-admin invitation, independent verification, onboarding, MFA completion and governed role grants remain incomplete.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-007",
+      "title": "Tenant settings/branding",
+      "primary_workstream": "WS24 Tenant operations",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Foundation metadata",
+      "acceptance_criteria": "UI CRUD, theme, logo, domains, privacy policy, locale, region, currency, time zone",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/models/Tenant.ts`; `server/index.ts`; `src/App.tsx`",
+      "source_path_mentions": [
+        "`server/models/Tenant.ts`",
+        "`server/index.ts`",
+        "`src/App.tsx`"
+      ],
+      "candidate_test_evidence": "`scripts/tenant-entitlements-contract-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/tenant-entitlements-contract-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Settings endpoint and branding fields (display name, colors, HTTPS logo URL, locale/region/currency/time zone) exist. Full policy governance, accessibility and runtime authorization tests remain.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-008",
+      "title": "Tenant plan/entitlements",
+      "primary_workstream": "WS24 Tenant operations",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Metadata only",
+      "acceptance_criteria": "Feature enforcement, quota, usage metering, plan upgrade/downgrade, billing",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/entitlements.ts`; `server/models/Tenant.ts`; `server/index.ts`",
+      "source_path_mentions": [
+        "`server/entitlements.ts`",
+        "`server/models/Tenant.ts`",
+        "`server/index.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/tenant-entitlements-contract-tests.mjs`; `scripts/entitlement-enforcement-contract-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/tenant-entitlements-contract-tests.mjs`",
+        "`scripts/entitlement-enforcement-contract-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Plan catalog and feature overrides exist. Billing, invoices, usage metering, quotas, payment reconciliation and subscription lifecycle are not implemented.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-009",
+      "title": "Dedicated tenant data tier",
+      "primary_workstream": "WS24 Tenant operations",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "DB/cluster/region routing, migration, backup/restore and isolation options",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/models/Tenant.ts` has a `dataRegion` metadata field; architecture/deployment docs",
+      "source_path_mentions": [
+        "`server/models/Tenant.ts` has a `dataRegion` metadata field",
+        "architecture/deployment docs"
+      ],
+      "candidate_test_evidence": "No dedicated routing/restore test found",
+      "test_path_mentions": [
+        "No dedicated routing/restore test found"
+      ],
+      "assessment_and_gaps": "**Planned.** A metadata field is not database/cluster/region routing, isolated storage, migration or tenant-specific restore.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-010",
+      "title": "Tenant identity federation",
+      "primary_workstream": "WS24 Tenant operations",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Secure account/membership linking across tenants without account data leakage",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No federation implementation path identified in Round23",
+      "source_path_mentions": [
+        "No federation implementation path identified in Round23"
+      ],
+      "candidate_test_evidence": "No federation test identified",
+      "test_path_mentions": [
+        "No federation test identified"
+      ],
+      "assessment_and_gaps": "**Planned / no source evidence.** Secure account linking across tenants remains unimplemented.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-011",
+      "title": "Tenant export/delete",
+      "primary_workstream": "WS24 Tenant operations",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Full scoped export, deletion/retention, backups and storage, proof/receipt",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/disposableErasureExecutor.mjs`; `server/backupPropagation.mjs`; `server/erasurePolicy.mjs`; `server/erasureReceipt.mjs`; `server/retentionLifecycle.mjs`; `server/models/DataRightsRequest.ts`, `ErasurePlan.ts`, `ErasureReceipt.ts`, `ErasureLegalHold.ts`; `server/index.ts`",
+      "source_path_mentions": [
+        "`server/disposableErasureExecutor.mjs`",
+        "`server/backupPropagation.mjs`",
+        "`server/erasurePolicy.mjs`",
+        "`server/erasureReceipt.mjs`",
+        "`server/retentionLifecycle.mjs`",
+        "`server/models/DataRightsRequest.ts`, `ErasurePlan.ts`, `ErasureReceipt.ts`, `ErasureLegalHold.ts`",
+        "`server/index.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/privacy-export-contract-tests.mjs`; `scripts/erasure-governance-contract-tests.mjs`; `scripts/erasure-lifecycle-safety-tests.mjs`; `scripts/disposable-erasure-executor-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/privacy-export-contract-tests.mjs`",
+        "`scripts/erasure-governance-contract-tests.mjs`",
+        "`scripts/erasure-lifecycle-safety-tests.mjs`",
+        "`scripts/disposable-erasure-executor-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Account-level privacy/export/erasure foundations exist. They do not establish complete tenant offboarding, provider/backup deletion propagation or live deletion receipts. Backup provider integration is not connected.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-012",
+      "title": "Platform Admin Console",
+      "primary_workstream": "WS02 Platform Admin Console",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Foundation UI",
+      "acceptance_criteria": "Provision/list/suspend/activate; MFA, permissions, audit and support operations remain",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`src/App.tsx`; `server/index.ts`; `server/authorization.ts`; `server/models/Tenant.ts`",
+      "source_path_mentions": [
+        "`src/App.tsx`",
+        "`server/index.ts`",
+        "`server/authorization.ts`",
+        "`server/models/Tenant.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/authorization-contract-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/authorization-contract-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Tenant listing, provisioning, status/plan routes and admin UI foundations exist. Full staff governance, MFA enforcement, separation of duties and support tooling remain.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-013",
+      "title": "Platform Admin Dashboard",
+      "primary_workstream": "WS02 Platform Admin Console",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Tenant analytics, cross-tenant aggregate thresholds, billing and system alerts",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`src/App.tsx`; `server/index.ts` admin overview/analytics routes",
+      "source_path_mentions": [
+        "`src/App.tsx`",
+        "`server/index.ts` admin overview/analytics routes"
+      ],
+      "candidate_test_evidence": "No complete platform analytics acceptance suite identified",
+      "test_path_mentions": [
+        "No complete platform analytics acceptance suite identified"
+      ],
+      "assessment_and_gaps": "**Partial/planned.** Some dashboard/analytics endpoints exist; privacy-thresholded cross-tenant metrics, billing analytics, alerting and operational dashboards remain.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-014",
+      "title": "Registration/login/logout",
+      "primary_workstream": "WS03 Authentication",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Implemented (unverified)",
+      "acceptance_criteria": "Validation, password hash, tenant binding, secure session",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/index.ts`; `server/security.mjs`; `server/models/Account.ts`; `server/models/AuthToken.ts`",
+      "source_path_mentions": [
+        "`server/index.ts`",
+        "`server/security.mjs`",
+        "`server/models/Account.ts`",
+        "`server/models/AuthToken.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/security-tests.mjs`; `scripts/account-access-change-session-revocation-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/security-tests.mjs`",
+        "`scripts/account-access-change-session-revocation-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Candidate registration/login/logout and session-version controls exist. Provider delivery, abuse controls and live auth/session tests remain.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-015",
+      "title": "Email verification",
+      "primary_workstream": "WS03 Authentication",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Implemented (unverified)",
+      "acceptance_criteria": "Hashed single-use 24-hour token, resend, auth rate limit, email adapter; provider delivery and runtime tests",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/index.ts`; `server/email.ts`; `server/models/AuthToken.ts`",
+      "source_path_mentions": [
+        "`server/index.ts`",
+        "`server/email.ts`",
+        "`server/models/AuthToken.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/security-tests.mjs`; `scripts/mfa-crypto-tests.mjs` (token primitives only)",
+      "test_path_mentions": [
+        "`scripts/security-tests.mjs`",
+        "`scripts/mfa-crypto-tests.mjs` (token primitives only)"
+      ],
+      "assessment_and_gaps": "Hashed single-use token flow and email adapter exist. Real provider delivery, retry/observability and runtime expiry/replay tests remain.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-016",
+      "title": "Password reset/recovery",
+      "primary_workstream": "WS03 Authentication",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Implemented (unverified)",
+      "acceptance_criteria": "Hashed single-use 60-minute token, generic response, invalidates sessions; delivery/runtime tests",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/index.ts`; `server/security.mjs`; `server/email.ts`; `server/models/AuthToken.ts`",
+      "source_path_mentions": [
+        "`server/index.ts`",
+        "`server/security.mjs`",
+        "`server/email.ts`",
+        "`server/models/AuthToken.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/security-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/security-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Hashed single-use reset token and session-version revocation exist. Live email delivery, replay/expiry and recovery abuse tests remain.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-017",
+      "title": "Password change",
+      "primary_workstream": "WS03 Authentication",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Implemented (unverified)",
+      "acceptance_criteria": "Current-password check, 12+ new password, session-version revocation; UI exists",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/index.ts`; `server/security.mjs`; `server/models/Account.ts`",
+      "source_path_mentions": [
+        "`server/index.ts`",
+        "`server/security.mjs`",
+        "`server/models/Account.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/security-tests.mjs`; `scripts/account-access-change-session-revocation-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/security-tests.mjs`",
+        "`scripts/account-access-change-session-revocation-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Current-password check, password hashing and session-version invalidation exist. Live auth/session acceptance remains.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-018",
+      "title": "MFA for platform/tenant admins",
+      "primary_workstream": "WS03 Authentication",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Release gate",
+      "acceptance_criteria": "TOTP or passkey; recovery codes; enforced for privileged accounts",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/security.mjs`; `server/index.ts`; `server/models/Account.ts`",
+      "source_path_mentions": [
+        "`server/security.mjs`",
+        "`server/index.ts`",
+        "`server/models/Account.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/mfa-crypto-tests.mjs`; `scripts/mfa-enrollment-ui-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/mfa-crypto-tests.mjs`",
+        "`scripts/mfa-enrollment-ui-tests.mjs`"
+      ],
+      "assessment_and_gaps": "TOTP setup/confirm/disable and recovery-code foundations exist. Passkeys/WebAuthn are absent; privileged MFA enforcement and recovery need runtime verification. **Release gate remains open.**",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-019",
+      "title": "Session/device management",
+      "primary_workstream": "WS03 Authentication",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Foundation",
+      "acceptance_criteria": "Session version, logout/password reset/change revocation; device list, targeted revoke and inactivity policy remain",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/security.mjs`; `server/models/Account.ts`; `server/models/AuthToken.ts`; `server/index.ts`",
+      "source_path_mentions": [
+        "`server/security.mjs`",
+        "`server/models/Account.ts`",
+        "`server/models/AuthToken.ts`",
+        "`server/index.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/account-access-change-session-revocation-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/account-access-change-session-revocation-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Session version invalidates existing sessions after logout/password changes. Device inventory, targeted session revoke and inactivity policy remain.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-020",
+      "title": "RBAC/permission grants",
+      "primary_workstream": "WS05 RBAC/permissions",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Foundation",
+      "acceptance_criteria": "Roles plus permission matrix, tenant scope, resource attributes, separation of duties",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/authorization.ts`; `server/index.ts`",
+      "source_path_mentions": [
+        "`server/authorization.ts`",
+        "`server/index.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/authorization-contract-tests.mjs`; `scripts/route-authorization-audit-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/authorization-contract-tests.mjs`",
+        "`scripts/route-authorization-audit-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Explicit deny-by-default permission catalog and role restrictions exist. Complete route migration, resource attributes, custom grants and runtime negative tests remain.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-021",
+      "title": "Chapter scope",
+      "primary_workstream": "WS05 RBAC/permissions",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "All routes restricted to assigned chapter and tenant; negative tests",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/authorization.ts`; `server/tenantContext.ts`; `server/models/Chapter.ts`; `server/index.ts`",
+      "source_path_mentions": [
+        "`server/authorization.ts`",
+        "`server/tenantContext.ts`",
+        "`server/models/Chapter.ts`",
+        "`server/index.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/account-role-chapter-commit-tests.mjs`; `scripts/tenant-boundary-contract-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/account-role-chapter-commit-tests.mjs`",
+        "`scripts/tenant-boundary-contract-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Chapter role and assignment foundations exist. Every chapter-scoped route and cross-chapter access path still needs live negative tests.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-022",
+      "title": "CSRF/XSS/CSP",
+      "primary_workstream": "WS03 Authentication",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Release gate",
+      "acceptance_criteria": "CSRF defense for cookie auth, CSP, sanitization, security headers, tests",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`nginx.conf`; `server/index.ts`; `server/security.mjs`",
+      "source_path_mentions": [
+        "`nginx.conf`",
+        "`server/index.ts`",
+        "`server/security.mjs`"
+      ],
+      "candidate_test_evidence": "`scripts/security-tests.mjs`; `scripts/nginx-security-header-contract-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/security-tests.mjs`",
+        "`scripts/nginx-security-header-contract-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Nginx CSP/security headers exist. Static scan of this Round23 source found no CSRF implementation marker; CSRF defense and comprehensive XSS/sanitization acceptance are not established. **Release gate remains open.**",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-023",
+      "title": "Rate limits",
+      "primary_workstream": "WS03 Authentication",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Auth-route in-memory limits with recovery/login throttles; shared store, tenant/user/global limits and alerting remain",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/routeRateLimiter.mjs`; `server/index.ts`",
+      "source_path_mentions": [
+        "`server/routeRateLimiter.mjs`",
+        "`server/index.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/route-rate-limiter-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/route-rate-limiter-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Fixed-window in-memory throttles exist on selected routes. Shared/distributed storage, global/user/tenant coverage and multi-instance behavior remain.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-024",
+      "title": "Audit",
+      "primary_workstream": "WS26 Audit/observability",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Verified tenant, actor, target, action, correlation, redaction, retention and tamper protection",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/models/AuditLog.ts`; `server/index.ts`",
+      "source_path_mentions": [
+        "`server/models/AuditLog.ts`",
+        "`server/index.ts`"
+      ],
+      "candidate_test_evidence": "`scripts/holistic-audit-safety-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/holistic-audit-safety-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Audit model and calls exist, but the shared helper catches persistence errors and returns normally. This can silently lose mandatory audit evidence; transaction/outbox, tamper evidence and failure-injection remain.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-025",
+      "title": "Secret management",
+      "primary_workstream": "WS08 Deployment",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Environment/secret manager; rotation; no secrets in source/logs",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`.env.example`; `compose.yml`; `Dockerfile.api`; `Dockerfile.web`; `mongo-init/01-create-app-user.sh`; `docs/DEPLOYMENT.md`",
+      "source_path_mentions": [
+        "`.env.example`",
+        "`compose.yml`",
+        "`Dockerfile.api`",
+        "`Dockerfile.web`",
+        "`mongo-init/01-create-app-user.sh`",
+        "`docs/DEPLOYMENT.md`"
+      ],
+      "candidate_test_evidence": "`scripts/production-compose-safety-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/production-compose-safety-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Environment-based configuration and a least-privilege MongoDB app user are documented/configured. Secret-manager integration, rotation, production secret delivery and deployment verification remain.",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-026",
+      "title": "Secure migration",
+      "primary_workstream": "WS06 Tenant data migration",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Release gate",
+      "acceptance_criteria": "Backup, dry-run, owner validation, duplicate/index review, rollback",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "`server/index.ts` (`migrateLegacyRecords`); `server/tenantContext.ts`; `server/tenantQuerySafety.mjs`",
+      "source_path_mentions": [
+        "`server/index.ts` (`migrateLegacyRecords`)",
+        "`server/tenantContext.ts`",
+        "`server/tenantQuerySafety.mjs`"
+      ],
+      "candidate_test_evidence": "`scripts/tenant-boundary-contract-tests.mjs`; `scripts/tenant-query-safety-tests.mjs`",
+      "test_path_mentions": [
+        "`scripts/tenant-boundary-contract-tests.mjs`",
+        "`scripts/tenant-query-safety-tests.mjs`"
+      ],
+      "assessment_and_gaps": "Startup migration counts missing-`tenantId` rows, requires explicit opt-in and fails startup if modified count differs. It does not itself provide backup/dry-run/owner validation, malformed/null/empty ID inventory, duplicate/index review or rollback. **Release gate remains open.**",
+      "mapping_report": "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-027",
+      "title": "Member onboarding",
+      "primary_workstream": "WS09 Member onboarding/profile",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Steps, progress, consent, validation, accessibility, country-specific policy",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Member.ts; server/index.ts:228,264,286; src/App.tsx",
+      "source_path_mentions": [
+        "Member.ts",
+        "server/index.ts:228,264,286",
+        "src/App.tsx"
+      ],
+      "candidate_test_evidence": "api-client-contract-tests.mjs",
+      "test_path_mentions": [
+        "api-client-contract-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial: profile creation/edit exists; no complete onboarding progress/consent/country-policy wizard.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-028",
+      "title": "Profile CRUD",
+      "primary_workstream": "WS09 Member onboarding/profile",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Implemented (unverified)",
+      "acceptance_criteria": "Complete profile schema, field-level privacy, preview and edit history as needed",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Member.ts; server/index.ts:264,286; src/App.tsx",
+      "source_path_mentions": [
+        "Member.ts",
+        "server/index.ts:264,286",
+        "src/App.tsx"
+      ],
+      "candidate_test_evidence": "api-client-contract-tests.mjs",
+      "test_path_mentions": [
+        "api-client-contract-tests.mjs"
+      ],
+      "assessment_and_gaps": "Candidate CRUD exists; edit history and live validation remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-029",
+      "title": "Profile visibility",
+      "primary_workstream": "WS09 Member onboarding/profile",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Members/private discovery visibility; field-level visibility and policy authorization remain",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Member.ts; server/index.ts:287; ConsentRecord.ts",
+      "source_path_mentions": [
+        "Member.ts",
+        "server/index.ts:287",
+        "ConsentRecord.ts"
+      ],
+      "candidate_test_evidence": "privacy-consent-contract-tests.mjs",
+      "test_path_mentions": [
+        "privacy-consent-contract-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial: members/private and selected discovery visibility; full field-level policy authorization/preview remains.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-030",
+      "title": "Profile cards/tabs",
+      "primary_workstream": "WS09 Member onboarding/profile",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Existing prototype",
+      "acceptance_criteria": "Bio/Deen, family, compatibility, media/privacy; data-backed and privacy-filtered",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "src/App.tsx; Member.ts",
+      "source_path_mentions": [
+        "src/App.tsx",
+        "Member.ts"
+      ],
+      "candidate_test_evidence": "No dedicated card/tab test",
+      "test_path_mentions": [
+        "No dedicated card/tab test"
+      ],
+      "assessment_and_gaps": "Prototype: UI exists; full data-backed, privacy-filtered tabs not established.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-031",
+      "title": "Preferences",
+      "primary_workstream": "WS09 Member onboarding/profile",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Preference schema, validation, private preference access, purpose-limited filtering",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Member.ts; server/index.ts:287",
+      "source_path_mentions": [
+        "Member.ts",
+        "server/index.ts:287"
+      ],
+      "candidate_test_evidence": "discovery-pagination-boundary-tests.mjs",
+      "test_path_mentions": [
+        "discovery-pagination-boundary-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial: basic preferences; private access and purpose-limited filtering remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-032",
+      "title": "Discovery filters",
+      "primary_workstream": "WS10 Match discovery",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Age, country, region, gender exist; language, goals, education, values filters and pagination",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "server/index.ts:287; Member.ts",
+      "source_path_mentions": [
+        "server/index.ts:287",
+        "Member.ts"
+      ],
+      "candidate_test_evidence": "discovery-pagination-boundary-tests.mjs",
+      "test_path_mentions": [
+        "discovery-pagination-boundary-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial: age/country/region/gender and pagination; language/goals/education/values filters remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-033",
+      "title": "Compatibility",
+      "primary_workstream": "WS10 Match discovery",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Explainable, transparent, user-controlled dimensions; no sensitive inference without policy",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No compatibility engine found",
+      "source_path_mentions": [
+        "No compatibility engine found"
+      ],
+      "candidate_test_evidence": "No compatibility tests",
+      "test_path_mentions": [
+        "No compatibility tests"
+      ],
+      "assessment_and_gaps": "Planned: explainable, user-controlled compatibility and sensitive-inference policy absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-034",
+      "title": "Interest/likes",
+      "primary_workstream": "WS10 Match discovery",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Idempotent action, reciprocal interest, anti-spam, notification, block exclusion",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No Interest/Like model or route found",
+      "source_path_mentions": [
+        "No Interest/Like model or route found"
+      ],
+      "candidate_test_evidence": "No interest tests",
+      "test_path_mentions": [
+        "No interest tests"
+      ],
+      "assessment_and_gaps": "Planned: idempotent/reciprocal interest, anti-spam, notifications and block exclusion absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-035",
+      "title": "Introduction lifecycle",
+      "primary_workstream": "WS11 Introduction lifecycle",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Request, recipient decisions, Wali review gate, constrained transitions, meeting date and close; mutual meeting confirmation/supervised scheduler remains",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Introduction.ts; server/index.ts:295-304",
+      "source_path_mentions": [
+        "Introduction.ts",
+        "server/index.ts:295-304"
+      ],
+      "candidate_test_evidence": "No dedicated lifecycle integration test",
+      "test_path_mentions": [
+        "No dedicated lifecycle integration test"
+      ],
+      "assessment_and_gaps": "Partial: request/decision/Wali gate/meetingAt/close; mutual meeting confirmation and supervised scheduler remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-036",
+      "title": "Saved searches",
+      "primary_workstream": "WS10 Match discovery",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Tenant-scoped, private, notification preference, expiry",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "SavedSearch.ts; server/index.ts:289-291",
+      "source_path_mentions": [
+        "SavedSearch.ts",
+        "server/index.ts:289-291"
+      ],
+      "candidate_test_evidence": "discovery-pagination-boundary-tests.mjs",
+      "test_path_mentions": [
+        "discovery-pagination-boundary-tests.mjs"
+      ],
+      "assessment_and_gaps": "Foundation: tenant/account-scoped saved-filter CRUD; alerts/preferences/expiry absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-037",
+      "title": "Block",
+      "primary_workstream": "WS15 Safety/moderation",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Foundation, unverified",
+      "acceptance_criteria": "Block/unblock, discovery/inbox exclusion, new contact denial, close prior introductions, revoke linked Wali relationship and audit; safety policy tests/appeals remain",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Block.ts; server/index.ts:292-294",
+      "source_path_mentions": [
+        "Block.ts",
+        "server/index.ts:292-294"
+      ],
+      "candidate_test_evidence": "block-list-atomic-limit-tests.mjs",
+      "test_path_mentions": [
+        "block-list-atomic-limit-tests.mjs"
+      ],
+      "assessment_and_gaps": "Foundation: block/unblock; discovery/inbox exclusion, prior-introduction closure, Wali revocation and policy tests remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-038",
+      "title": "Match privacy",
+      "primary_workstream": "WS10 Match discovery",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "No indexing, scraping controls, private fields, rate limits, consent logs",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Member.ts; server/index.ts:287; routeRateLimiter.mjs",
+      "source_path_mentions": [
+        "Member.ts",
+        "server/index.ts:287",
+        "routeRateLimiter.mjs"
+      ],
+      "candidate_test_evidence": "discovery-pagination-boundary-tests.mjs; route-rate-limiter-tests.mjs",
+      "test_path_mentions": [
+        "discovery-pagination-boundary-tests.mjs",
+        "route-rate-limiter-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial: visibility and selected rate limits; anti-scraping/no-index/full consent controls remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-039",
+      "title": "Wali invitation",
+      "primary_workstream": "WS12 Wali/family",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Foundation",
+      "acceptance_criteria": "Email invitation, matching email, consent timestamp, revoke and audit; expiry and identity/relationship verification remain",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "WaliRelationship.ts; server/index.ts:306",
+      "source_path_mentions": [
+        "WaliRelationship.ts",
+        "server/index.ts:306"
+      ],
+      "candidate_test_evidence": "No dedicated Wali integration test",
+      "test_path_mentions": [
+        "No dedicated Wali integration test"
+      ],
+      "assessment_and_gaps": "Foundation: invitation/relationship fields; expiry and identity/relationship verification remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-040",
+      "title": "Wali acceptance",
+      "primary_workstream": "WS12 Wali/family",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Implemented (unverified)",
+      "acceptance_criteria": "Invite acceptance; verify identity and relationship as configured",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "WaliRelationship.ts; server/index.ts:317",
+      "source_path_mentions": [
+        "WaliRelationship.ts",
+        "server/index.ts:317"
+      ],
+      "candidate_test_evidence": "No dedicated acceptance integration test",
+      "test_path_mentions": [
+        "No dedicated acceptance integration test"
+      ],
+      "assessment_and_gaps": "Candidate source: acceptance route exists; identity/relationship verification and runtime tests remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-041",
+      "title": "Wali revocation",
+      "primary_workstream": "WS12 Wali/family",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Implemented (unverified)",
+      "acceptance_criteria": "Either linked party can revoke; relationship status/access checks stop; integration test and notifications remain",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "WaliRelationship.ts; server/index.ts:318",
+      "source_path_mentions": [
+        "WaliRelationship.ts",
+        "server/index.ts:318"
+      ],
+      "candidate_test_evidence": "No dedicated revocation integration test",
+      "test_path_mentions": [
+        "No dedicated revocation integration test"
+      ],
+      "assessment_and_gaps": "Candidate source: revocation route exists; linked access invalidation/notifications need proof.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-042",
+      "title": "Multiple guardians",
+      "primary_workstream": "WS12 Wali/family",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Configurable roles, consent/approval policy, no overbroad access",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "WaliRelationship.ts supports multiple records; no policy",
+      "source_path_mentions": [
+        "WaliRelationship.ts supports multiple records",
+        "no policy"
+      ],
+      "candidate_test_evidence": "No multiple-guardian tests",
+      "test_path_mentions": [
+        "No multiple-guardian tests"
+      ],
+      "assessment_and_gaps": "Planned: guardian roles, consent/approval and access policy absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-043",
+      "title": "Wali visibility/access policy",
+      "primary_workstream": "WS12 Wali/family",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Transparent access list; no silent message surveillance; user consent controls",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No explicit Wali access-list/visibility policy found",
+      "source_path_mentions": [
+        "No explicit Wali access-list/visibility policy found"
+      ],
+      "candidate_test_evidence": "No policy tests",
+      "test_path_mentions": [
+        "No policy tests"
+      ],
+      "assessment_and_gaps": "Planned: transparent access, user consent and revocation policy absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-044",
+      "title": "Wali review",
+      "primary_workstream": "WS12 Wali/family",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Explicit review-request state, linked Wali decision and recipient acceptance gate; policy/edge-case tests remain",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Introduction.ts; server/index.ts:319",
+      "source_path_mentions": [
+        "Introduction.ts",
+        "server/index.ts:319"
+      ],
+      "candidate_test_evidence": "No dedicated Wali-review integration test",
+      "test_path_mentions": [
+        "No dedicated Wali-review integration test"
+      ],
+      "assessment_and_gaps": "Partial: review decision and recipient acceptance gate; edge-case/policy tests remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-045",
+      "title": "Community matchmaker",
+      "primary_workstream": "WS12 Wali/family",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial role",
+      "acceptance_criteria": "Assignment, scoped cases, workflow, confidentiality, notes and audit",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Account.ts matchmaker role; authorization.ts; server/index.ts",
+      "source_path_mentions": [
+        "Account.ts matchmaker role",
+        "authorization.ts",
+        "server/index.ts"
+      ],
+      "candidate_test_evidence": "authorization-contract-tests.mjs",
+      "test_path_mentions": [
+        "authorization-contract-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial role only: assignment, scoped cases, confidentiality, notes and audit workflow absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-046",
+      "title": "Family introduction scheduling",
+      "primary_workstream": "WS12 Wali/family",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Availability, time zone, participant consent, reminders and cancellation",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Introduction.ts meetingAt only",
+      "source_path_mentions": [
+        "Introduction.ts meetingAt only"
+      ],
+      "candidate_test_evidence": "No family scheduling tests",
+      "test_path_mentions": [
+        "No family scheduling tests"
+      ],
+      "assessment_and_gaps": "Planned: availability/timezone/consent/reminders/cancellation absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-047",
+      "title": "Chaperoned messaging",
+      "primary_workstream": "WS13 Communication",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Optional, transparent participant; access authorization and removal/revocation",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No Chat/Conversation/Message model or route",
+      "source_path_mentions": [
+        "No Chat/Conversation/Message model or route"
+      ],
+      "candidate_test_evidence": "No messaging tests",
+      "test_path_mentions": [
+        "No messaging tests"
+      ],
+      "assessment_and_gaps": "Planned: no messaging implementation.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-048",
+      "title": "Family/mediator meeting",
+      "primary_workstream": "WS12 Wali/family",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Scheduling, secure notes, retention, scoped visibility",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Appointment.ts is counselor/member scheduling, not family mediation",
+      "source_path_mentions": [
+        "Appointment.ts is counselor/member scheduling, not family mediation"
+      ],
+      "candidate_test_evidence": "No mediator meeting tests",
+      "test_path_mentions": [
+        "No mediator meeting tests"
+      ],
+      "assessment_and_gaps": "Planned: secure family meeting scheduling/notes/retention absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-049",
+      "title": "Revert/no-Wali support",
+      "primary_workstream": "WS12 Wali/family",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Approved mediator/community process, safety and accessibility without exclusion",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No alternative mediator/no-Wali workflow",
+      "source_path_mentions": [
+        "No alternative mediator/no-Wali workflow"
+      ],
+      "candidate_test_evidence": "No no-Wali tests",
+      "test_path_mentions": [
+        "No no-Wali tests"
+      ],
+      "assessment_and_gaps": "Planned: safe accessible alternative pathway absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-050",
+      "title": "Manual identity/community verification",
+      "primary_workstream": "WS14 Verification",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Case request/review exists; workflow, audit, appeals, expiration",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "VerificationCase.ts; server/index.ts:339-343",
+      "source_path_mentions": [
+        "VerificationCase.ts",
+        "server/index.ts:339-343"
+      ],
+      "candidate_test_evidence": "No dedicated verification workflow test",
+      "test_path_mentions": [
+        "No dedicated verification workflow test"
+      ],
+      "assessment_and_gaps": "Partial: request/review states; complete workflow, expiry, appeals and evidence controls remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-051",
+      "title": "ID/selfie vendor",
+      "primary_workstream": "WS14 Verification",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Provider privacy review, data processing terms, deletion, exact badge semantics",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No ID/selfie provider adapter",
+      "source_path_mentions": [
+        "No ID/selfie provider adapter"
+      ],
+      "candidate_test_evidence": "No vendor tests",
+      "test_path_mentions": [
+        "No vendor tests"
+      ],
+      "assessment_and_gaps": "Planned: provider privacy/processing/deletion/badge semantics absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-052",
+      "title": "Community references",
+      "primary_workstream": "WS14 Verification",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Consent, reference contact privacy, review process, anti-coercion controls",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "VerificationCase type community_reference; server/index.ts:339-343",
+      "source_path_mentions": [
+        "VerificationCase type community_reference",
+        "server/index.ts:339-343"
+      ],
+      "candidate_test_evidence": "No dedicated community-reference privacy test",
+      "test_path_mentions": [
+        "No dedicated community-reference privacy test"
+      ],
+      "assessment_and_gaps": "Partial: request category exists; consent/contact privacy/anti-coercion/review remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-053",
+      "title": "Verification badge",
+      "primary_workstream": "WS14 Verification",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Explicit exact check, status/expiry and appeal; no unsupported claims",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "VerificationCase status model and review route",
+      "source_path_mentions": [
+        "VerificationCase status model and review route"
+      ],
+      "candidate_test_evidence": "No badge expiry/appeal tests",
+      "test_path_mentions": [
+        "No badge expiry/appeal tests"
+      ],
+      "assessment_and_gaps": "Partial: status exists; exact badge semantics, expiry and appeal remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-054",
+      "title": "Report",
+      "primary_workstream": "WS15 Safety/moderation",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Implemented (unverified)",
+      "acceptance_criteria": "Report category and description, moderation queue, scoped review",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Report.ts; server/index.ts:341,344-345",
+      "source_path_mentions": [
+        "Report.ts",
+        "server/index.ts:341,344-345"
+      ],
+      "candidate_test_evidence": "moderation-report-case-creation-tests.mjs; contract tests",
+      "test_path_mentions": [
+        "moderation-report-case-creation-tests.mjs",
+        "contract tests"
+      ],
+      "assessment_and_gaps": "Candidate source: report intake/review exists; live scoped review remains unverified.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-055",
+      "title": "Block/report action from profile/chat",
+      "primary_workstream": "WS15 Safety/moderation",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Block, report, safety confirmation, anti-retaliation controls",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Block/Report models and routes; App.tsx",
+      "source_path_mentions": [
+        "Block/Report models and routes",
+        "App.tsx"
+      ],
+      "candidate_test_evidence": "block-list-atomic-limit-tests.mjs; moderation-report-case-creation-tests.mjs",
+      "test_path_mentions": [
+        "block-list-atomic-limit-tests.mjs",
+        "moderation-report-case-creation-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial: endpoints exist; chat absent and in-context safety/anti-retaliation remains.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-056",
+      "title": "Moderation case management",
+      "primary_workstream": "WS15 Safety/moderation",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Assignment, priority, evidence, sanctions, appeal, closure and retention",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "ModerationCase.ts; server/index.ts:347-353,360-362; moderation helpers",
+      "source_path_mentions": [
+        "ModerationCase.ts",
+        "server/index.ts:347-353,360-362",
+        "moderation helpers"
+      ],
+      "candidate_test_evidence": "moderation-workflow-contract-tests.mjs; report/appeal tests",
+      "test_path_mentions": [
+        "moderation-workflow-contract-tests.mjs",
+        "report/appeal tests"
+      ],
+      "assessment_and_gaps": "Candidate lifecycle exists; live runtime, staff separation and tenant-negative tests remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-057",
+      "title": "Abuse/scam prevention",
+      "primary_workstream": "WS15 Safety/moderation",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Rate limiting, anti-scraping, fraud signals, review, user education",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "routeRateLimiter.mjs; report/block routes",
+      "source_path_mentions": [
+        "routeRateLimiter.mjs",
+        "report/block routes"
+      ],
+      "candidate_test_evidence": "route-rate-limiter-tests.mjs; block-list-atomic-limit-tests.mjs",
+      "test_path_mentions": [
+        "route-rate-limiter-tests.mjs",
+        "block-list-atomic-limit-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial: selected throttles and block/report; fraud signals/anti-scraping/education absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-058",
+      "title": "Incident response",
+      "primary_workstream": "WS15 Safety/moderation",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Incident roles, escalation, evidence preservation, notification, runbook",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No complete incident-response workflow/runbook found in Round23",
+      "source_path_mentions": [
+        "No complete incident-response workflow/runbook found in Round23"
+      ],
+      "candidate_test_evidence": "No incident-response tests",
+      "test_path_mentions": [
+        "No incident-response tests"
+      ],
+      "assessment_and_gaps": "Planned: incident roles/escalation/evidence/notifications/runbook absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-059",
+      "title": "Staff access governance",
+      "primary_workstream": "WS15 Safety/moderation",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Least privilege, staff MFA, access review, sensitive-record audit",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "authorization.ts; security.mjs; server/index.ts",
+      "source_path_mentions": [
+        "authorization.ts",
+        "security.mjs",
+        "server/index.ts"
+      ],
+      "candidate_test_evidence": "authorization-contract-tests.mjs; mfa-crypto-tests.mjs; route-authorization-audit-tests.mjs",
+      "test_path_mentions": [
+        "authorization-contract-tests.mjs",
+        "mfa-crypto-tests.mjs",
+        "route-authorization-audit-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial: roles/permissions/TOTP foundations; staff access review and full MFA coverage remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-060",
+      "title": "Chat",
+      "primary_workstream": "WS13 Communication",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Secure conversations, participants, tenant scope, retention, reporting, block",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No Chat/Conversation/Message model or route",
+      "source_path_mentions": [
+        "No Chat/Conversation/Message model or route"
+      ],
+      "candidate_test_evidence": "No chat tests",
+      "test_path_mentions": [
+        "No chat tests"
+      ],
+      "assessment_and_gaps": "Planned: secure tenant-scoped conversations/retention/reporting/block absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-061",
+      "title": "Wali/chaperone participant",
+      "primary_workstream": "WS13 Communication",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Invite, visible consent, permission boundary, revoke, participant audit",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No chaperone participant/consent model or messaging route",
+      "source_path_mentions": [
+        "No chaperone participant/consent model or messaging route"
+      ],
+      "candidate_test_evidence": "No chaperone tests",
+      "test_path_mentions": [
+        "No chaperone tests"
+      ],
+      "assessment_and_gaps": "Planned: participant invite/consent/permission/revoke/audit absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-062",
+      "title": "Message notifications",
+      "primary_workstream": "WS22 Notifications",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Privacy-safe previews, per-channel preferences, tenant templates",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "NotificationOutbox.ts; NotificationPreference.ts; notificationService.ts; server/index.ts:243-248",
+      "source_path_mentions": [
+        "NotificationOutbox.ts",
+        "NotificationPreference.ts",
+        "notificationService.ts",
+        "server/index.ts:243-248"
+      ],
+      "candidate_test_evidence": "notification-dispatcher-contract-tests.mjs; notification-preferences-contract-tests.mjs",
+      "test_path_mentions": [
+        "notification-dispatcher-contract-tests.mjs",
+        "notification-preferences-contract-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial: workflow notifications exist; chat-specific events and privacy-safe message previews absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-063",
+      "title": "Voice/video calls",
+      "primary_workstream": "WS13 Communication",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Provider adapter, no number exposure by default, safety controls, consent, logs minimized",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No voice/video provider adapter",
+      "source_path_mentions": [
+        "No voice/video provider adapter"
+      ],
+      "candidate_test_evidence": "No call tests",
+      "test_path_mentions": [
+        "No call tests"
+      ],
+      "assessment_and_gaps": "Planned: provider adapter, privacy, consent and safety controls absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-064",
+      "title": "Voice notes/profile media",
+      "primary_workstream": "WS21 Media/storage",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Upload controls, consent, storage lifecycle and access policy",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No member media model/storage workflow",
+      "source_path_mentions": [
+        "No member media model/storage workflow"
+      ],
+      "candidate_test_evidence": "No member media tests",
+      "test_path_mentions": [
+        "No member media tests"
+      ],
+      "assessment_and_gaps": "Planned: upload/consent/lifecycle/access absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-065",
+      "title": "Photo blur/hidden gallery",
+      "primary_workstream": "WS21 Media/storage",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "UI concept only",
+      "acceptance_criteria": "Private storage, consent ledger, per-person grant, expiry/revoke, signed URLs",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Member visibility/consent fields; ConsentRecord.ts; App.tsx",
+      "source_path_mentions": [
+        "Member visibility/consent fields",
+        "ConsentRecord.ts",
+        "App.tsx"
+      ],
+      "candidate_test_evidence": "privacy-consent-contract-tests.mjs",
+      "test_path_mentions": [
+        "privacy-consent-contract-tests.mjs"
+      ],
+      "assessment_and_gaps": "UI concept/metadata only: private storage, per-person grants, expiry/revoke and signed URLs absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-066",
+      "title": "Screenshot protection",
+      "primary_workstream": "WS21 Media/storage",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned/research",
+      "acceptance_criteria": "Platform-dependent; no absolute protection promises; watermark/notice where lawful",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No screenshot-protection implementation",
+      "source_path_mentions": [
+        "No screenshot-protection implementation"
+      ],
+      "candidate_test_evidence": "No screenshot tests",
+      "test_path_mentions": [
+        "No screenshot tests"
+      ],
+      "assessment_and_gaps": "Planned/research: no absolute protection promise; watermark/notice policy required.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-067",
+      "title": "Secure file/document upload",
+      "primary_workstream": "WS21 Media/storage",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Malware scanning, size/type validation, private storage, tenant/user scope",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "evidenceStorage.mjs; ModerationEvidence.ts",
+      "source_path_mentions": [
+        "evidenceStorage.mjs",
+        "ModerationEvidence.ts"
+      ],
+      "candidate_test_evidence": "evidence-storage-tests.mjs; moderation evidence compensation tests",
+      "test_path_mentions": [
+        "evidence-storage-tests.mjs",
+        "moderation evidence compensation tests"
+      ],
+      "assessment_and_gaps": "Partial: moderation evidence storage exists; member document upload and live malware scanner absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-068",
+      "title": "Media deletion/retention",
+      "primary_workstream": "WS21 Media/storage",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Delete object versions/replicas, signed URL expiry, audit and policy",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "retentionLifecycle.mjs and erasure helpers; no member-media object registry",
+      "source_path_mentions": [
+        "retentionLifecycle.mjs and erasure helpers",
+        "no member-media object registry"
+      ],
+      "candidate_test_evidence": "erasure-lifecycle-safety-tests.mjs; disposable-erasure-executor-tests.mjs",
+      "test_path_mentions": [
+        "erasure-lifecycle-safety-tests.mjs",
+        "disposable-erasure-executor-tests.mjs"
+      ],
+      "assessment_and_gaps": "Planned for member media: object-version/replica deletion, signed URL expiry and media receipts absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-069",
+      "title": "Chapter directory/create",
+      "primary_workstream": "WS16 Regional chapters",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Implemented (unverified)",
+      "acceptance_criteria": "Tenant-scoped, active status, region, country, languages, currency",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Chapter.ts; server/index.ts:321,364",
+      "source_path_mentions": [
+        "Chapter.ts",
+        "server/index.ts:321,364"
+      ],
+      "candidate_test_evidence": "account-role-chapter-commit-tests.mjs",
+      "test_path_mentions": [
+        "account-role-chapter-commit-tests.mjs"
+      ],
+      "assessment_and_gaps": "Candidate source: chapter list/create exists; runtime tenant/chapter acceptance remains.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-070",
+      "title": "Chapter admins",
+      "primary_workstream": "WS16 Regional chapters",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Tenant+chapter permission, assigned chapter checks on every route",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Account.ts; authorization.ts; Chapter.ts; server/index.ts:364-365",
+      "source_path_mentions": [
+        "Account.ts",
+        "authorization.ts",
+        "Chapter.ts",
+        "server/index.ts:364-365"
+      ],
+      "candidate_test_evidence": "account-role-chapter-commit-tests.mjs; authorization-contract-tests.mjs",
+      "test_path_mentions": [
+        "account-role-chapter-commit-tests.mjs",
+        "authorization-contract-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial: chapter_admin and scope helpers; all-route/cross-chapter live negative tests remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-071",
+      "title": "Country localization",
+      "primary_workstream": "WS20 Localization",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Country config, policy, civil/Islamic council info, consent and data transfer",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Tenant/Member/Chapter/Event country metadata; /api/config",
+      "source_path_mentions": [
+        "Tenant/Member/Chapter/Event country metadata",
+        "/api/config"
+      ],
+      "candidate_test_evidence": "No country-policy localization tests",
+      "test_path_mentions": [
+        "No country-policy localization tests"
+      ],
+      "assessment_and_gaps": "Planned: country policy, council data, consent and data-transfer policy absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-072",
+      "title": "Languages/translations",
+      "primary_workstream": "WS20 Localization",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Translation keys, fallback, translation QA, RTL where needed",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Tenant.languages; Member.language; Chapter.languages metadata",
+      "source_path_mentions": [
+        "Tenant.languages",
+        "Member.language",
+        "Chapter.languages metadata"
+      ],
+      "candidate_test_evidence": "No translation tests",
+      "test_path_mentions": [
+        "No translation tests"
+      ],
+      "assessment_and_gaps": "Planned: translation keys/fallback/QA/RTL absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-073",
+      "title": "Currency/time zone",
+      "primary_workstream": "WS20 Localization",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Metadata only",
+      "acceptance_criteria": "Display/formatting, service pricing, dates, timezone conversion",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Tenant currency/timezone and Event date metadata",
+      "source_path_mentions": [
+        "Tenant currency/timezone and Event date metadata"
+      ],
+      "candidate_test_evidence": "No formatting/conversion tests",
+      "test_path_mentions": [
+        "No formatting/conversion tests"
+      ],
+      "assessment_and_gaps": "Metadata only: conversion, service pricing and timezone-safe scheduling absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-074",
+      "title": "Low-bandwidth mobile",
+      "primary_workstream": "WS20 Localization",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Responsive, reduced payload, offline/poor-network graceful behavior",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "App.tsx; src/styles.css",
+      "source_path_mentions": [
+        "App.tsx",
+        "src/styles.css"
+      ],
+      "candidate_test_evidence": "No low-bandwidth acceptance tests",
+      "test_path_mentions": [
+        "No low-bandwidth acceptance tests"
+      ],
+      "assessment_and_gaps": "Planned: responsive UI is not proof of reduced payload/offline/poor-network behavior.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-075",
+      "title": "Nikah checklist",
+      "primary_workstream": "WS18 Nikah/Mahr",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Implemented (unverified)",
+      "acceptance_criteria": "Tenant/country configurable templates, versioning, source/legal disclaimer",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "NikahChecklist.ts; server/index.ts:324-325; App.tsx",
+      "source_path_mentions": [
+        "NikahChecklist.ts",
+        "server/index.ts:324-325",
+        "App.tsx"
+      ],
+      "candidate_test_evidence": "Round114 patch; 246 offline tests; 71 syntax checks",
+      "test_path_mentions": [
+        "Round114 patch",
+        "246 offline tests",
+        "71 syntax checks"
+      ],
+      "assessment_and_gaps": "Candidate source exists; original schema identifier defect fixed in separate Round23 patch; configurable templates/versioning/legal disclaimer remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-076",
+      "title": "Mahr preparation",
+      "primary_workstream": "WS18 Nikah/Mahr",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Implemented (unverified)",
+      "acceptance_criteria": "Private drafts, consent, version/history, no legal claim, sharing permission",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "MahrAgreement.ts; server/index.ts:330-332",
+      "source_path_mentions": [
+        "MahrAgreement.ts",
+        "server/index.ts:330-332"
+      ],
+      "candidate_test_evidence": "No dedicated Mahr lifecycle integration test",
+      "test_path_mentions": [
+        "No dedicated Mahr lifecycle integration test"
+      ],
+      "assessment_and_gaps": "Candidate source exists; consent/history/sharing-permission acceptance remains.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-077",
+      "title": "Service catalog",
+      "primary_workstream": "WS19 Counseling",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Tenant service offerings, providers, availability, localized details",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No service catalog/provider offering model",
+      "source_path_mentions": [
+        "No service catalog/provider offering model"
+      ],
+      "candidate_test_evidence": "No service catalog tests",
+      "test_path_mentions": [
+        "No service catalog tests"
+      ],
+      "assessment_and_gaps": "Planned: tenant offerings/availability/localized details absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-078",
+      "title": "Counseling",
+      "primary_workstream": "WS19 Counseling",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Provider credentials, confidential access, notes separation, policies",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Account counselor role; server/index.ts:326",
+      "source_path_mentions": [
+        "Account counselor role",
+        "server/index.ts:326"
+      ],
+      "candidate_test_evidence": "No provider credential tests",
+      "test_path_mentions": [
+        "No provider credential tests"
+      ],
+      "assessment_and_gaps": "Partial: counselor discovery exists; provider credentials/confidential records/notes separation remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-079",
+      "title": "Appointment",
+      "primary_workstream": "WS19 Counseling",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Availability, timezone, transitions, notifications, cancellations, privacy",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Appointment.ts; server/index.ts:327-329",
+      "source_path_mentions": [
+        "Appointment.ts",
+        "server/index.ts:327-329"
+      ],
+      "candidate_test_evidence": "No dedicated appointment lifecycle integration test",
+      "test_path_mentions": [
+        "No dedicated appointment lifecycle integration test"
+      ],
+      "assessment_and_gaps": "Partial: request/status exists; availability/timezone/reminders/cancellation/confidentiality remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-080",
+      "title": "Events/seminars",
+      "primary_workstream": "WS17 Events",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Event CRUD/list/register exists; waitlist, attendance, capacity-safe transaction, reminders",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Event.ts; server/index.ts:322,333,365",
+      "source_path_mentions": [
+        "Event.ts",
+        "server/index.ts:322,333,365"
+      ],
+      "candidate_test_evidence": "No dedicated event lifecycle integration test",
+      "test_path_mentions": [
+        "No dedicated event lifecycle integration test"
+      ],
+      "assessment_and_gaps": "Partial: create/list/register; waitlist/attendance/capacity-safe transaction/reminders remain.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-081",
+      "title": "Community workshops",
+      "primary_workstream": "WS17 Events",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Program/event templates, registration, participation privacy",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Event.ts only; no workshop program/template",
+      "source_path_mentions": [
+        "Event.ts only",
+        "no workshop program/template"
+      ],
+      "candidate_test_evidence": "No workshop tests",
+      "test_path_mentions": [
+        "No workshop tests"
+      ],
+      "assessment_and_gaps": "Planned: workshop templates/registration/participation privacy absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-082",
+      "title": "Mosque/community partners",
+      "primary_workstream": "WS16 Regional chapters",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Partner directory, approval, contracts, scope and service data",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Tenant type includes partner; no partner directory model",
+      "source_path_mentions": [
+        "Tenant type includes partner",
+        "no partner directory model"
+      ],
+      "candidate_test_evidence": "No partner directory tests",
+      "test_path_mentions": [
+        "No partner directory tests"
+      ],
+      "assessment_and_gaps": "Planned: partner directory/approval/contracts/scoped service data absent.",
+      "mapping_report": "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-083",
+      "title": "Tenant billing plans",
+      "primary_workstream": "WS23 Subscriptions/payments",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Plans, price/currency/tax, invoicing, receipts, refunds, entitlement checks",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "entitlements.ts; Tenant.ts; server/index.ts:136; App.tsx",
+      "source_path_mentions": [
+        "entitlements.ts",
+        "Tenant.ts",
+        "server/index.ts:136",
+        "App.tsx"
+      ],
+      "candidate_test_evidence": "tenant-entitlements-contract-tests.mjs; entitlement-enforcement-contract-tests.mjs",
+      "test_path_mentions": [
+        "tenant-entitlements-contract-tests.mjs",
+        "entitlement-enforcement-contract-tests.mjs"
+      ],
+      "assessment_and_gaps": "Foundation: plan catalog and server feature gates exist; pricing, tax, invoices, receipts, refunds and exhaustive route/plan review remain.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-084",
+      "title": "Subscriptions",
+      "primary_workstream": "WS23 Subscriptions/payments",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Upgrade/downgrade, renewal, cancellation, grace period, entitlements",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Tenant.ts plan field; server/index.ts plan mutation route",
+      "source_path_mentions": [
+        "Tenant.ts plan field",
+        "server/index.ts plan mutation route"
+      ],
+      "candidate_test_evidence": "No subscription lifecycle tests",
+      "test_path_mentions": [
+        "No subscription lifecycle tests"
+      ],
+      "assessment_and_gaps": "Planned: upgrade/downgrade, renewal, cancellation, grace period and payment state machine absent.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-085",
+      "title": "Service payment",
+      "primary_workstream": "WS23 Subscriptions/payments",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Provider adapters, country methods, webhook validation, refunds and reconciliation",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No payment provider adapter or payment model identified",
+      "source_path_mentions": [
+        "No payment provider adapter or payment model identified"
+      ],
+      "candidate_test_evidence": "No payment tests",
+      "test_path_mentions": [
+        "No payment tests"
+      ],
+      "assessment_and_gaps": "Planned: country methods, webhook validation, refunds and reconciliation absent.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-086",
+      "title": "Usage/quotas",
+      "primary_workstream": "WS23 Subscriptions/payments",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Tenant metering, fair-use, limit warnings, resource protection",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No usage meter, quota ledger or resource counter identified",
+      "source_path_mentions": [
+        "No usage meter, quota ledger or resource counter identified"
+      ],
+      "candidate_test_evidence": "No quota tests",
+      "test_path_mentions": [
+        "No quota tests"
+      ],
+      "assessment_and_gaps": "Planned: tenant metering, fair-use, warnings and resource protection absent.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-087",
+      "title": "Notification center",
+      "primary_workstream": "WS22 Notifications",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "In-app, email, SMS/push, channel opt-in, tenant template, delivery retry",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "NotificationOutbox.ts; NotificationPreference.ts; notificationService.ts; notificationLease.mjs; server/index.ts:243-248",
+      "source_path_mentions": [
+        "NotificationOutbox.ts",
+        "NotificationPreference.ts",
+        "notificationService.ts",
+        "notificationLease.mjs",
+        "server/index.ts:243-248"
+      ],
+      "candidate_test_evidence": "notification-dispatcher-contract-tests.mjs; notification-preferences-contract-tests.mjs; notification-lease-tests.mjs",
+      "test_path_mentions": [
+        "notification-dispatcher-contract-tests.mjs",
+        "notification-preferences-contract-tests.mjs",
+        "notification-lease-tests.mjs"
+      ],
+      "assessment_and_gaps": "Foundation: tenant inbox/read state, selected workflow notices, preferences and email retries exist; SMS/push, callbacks, reminders, broadcasts and dedicated worker remain.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-088",
+      "title": "MAC global controls",
+      "primary_workstream": "WS02 Platform Admin Console",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Tenant, roles, settings, feature flags, security controls, lifecycle",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Tenant.ts; Account.ts; server/index.ts:137-202; App.tsx",
+      "source_path_mentions": [
+        "Tenant.ts",
+        "Account.ts",
+        "server/index.ts:137-202",
+        "App.tsx"
+      ],
+      "candidate_test_evidence": "demo-data-safety-tests.mjs; production-compose-safety-tests.mjs",
+      "test_path_mentions": [
+        "demo-data-safety-tests.mjs",
+        "production-compose-safety-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial: tenant/roles/settings/feature flags and demo seed/count/batch cleanup exist. Demo enable is environment-only; persisted MAC enable/disable and reversible hide/unhide are absent in this candidate; cleanup coverage/audit receipts need runtime proof.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-089",
+      "title": "MAD tenant analytics",
+      "primary_workstream": "WS25 Analytics/MAD",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Member, introduction, Wali, chapter, event, service, safety metrics",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "server/index.ts:366-383; Tenant.ts; App.tsx",
+      "source_path_mentions": [
+        "server/index.ts:366-383",
+        "Tenant.ts",
+        "App.tsx"
+      ],
+      "candidate_test_evidence": "No complete analytics privacy/threshold test identified",
+      "test_path_mentions": [
+        "No complete analytics privacy/threshold test identified"
+      ],
+      "assessment_and_gaps": "Partial: tenant-scoped overview metrics exist; complete service/safety metrics, privacy thresholds and verified analytics governance remain.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-090",
+      "title": "MAD platform analytics",
+      "primary_workstream": "WS25 Analytics/MAD",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Privacy-thresholded aggregates, tenant cohort, usage, system health",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No cross-tenant aggregate analytics engine identified",
+      "source_path_mentions": [
+        "No cross-tenant aggregate analytics engine identified"
+      ],
+      "candidate_test_evidence": "No platform analytics tests",
+      "test_path_mentions": [
+        "No platform analytics tests"
+      ],
+      "assessment_and_gaps": "Planned: privacy-thresholded tenant cohorts, usage and platform health aggregates absent.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-091",
+      "title": "Audit search/export",
+      "primary_workstream": "WS26 Audit/observability",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Partial",
+      "acceptance_criteria": "Filters, permission, tenant, target, date, export, retention, tamper evidence",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "AuditLog.ts; server/index.ts:388; App.tsx",
+      "source_path_mentions": [
+        "AuditLog.ts",
+        "server/index.ts:388",
+        "App.tsx"
+      ],
+      "candidate_test_evidence": "holistic-audit-safety-tests.mjs",
+      "test_path_mentions": [
+        "holistic-audit-safety-tests.mjs"
+      ],
+      "assessment_and_gaps": "Partial: audit records and a latest-record list exist; filters, export, retention, tamper evidence and durable audit guarantees absent.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-092",
+      "title": "Support",
+      "primary_workstream": "WS24 Tenant operations",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Tickets, knowledge base, tenant-aware support, escalation and privacy controls",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No support ticket/knowledge-base model or route identified",
+      "source_path_mentions": [
+        "No support ticket/knowledge-base model or route identified"
+      ],
+      "candidate_test_evidence": "No support tests",
+      "test_path_mentions": [
+        "No support tests"
+      ],
+      "assessment_and_gaps": "Planned: tenant-aware tickets, knowledge base, escalation and privacy controls absent.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-093",
+      "title": "Monitoring",
+      "primary_workstream": "WS26 Audit/observability",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Metrics, tracing, correlation, alerting, dashboards, incident runbooks",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "server/index.ts:224-225 health/ready routes; compose.yml; nginx.conf",
+      "source_path_mentions": [
+        "server/index.ts:224-225 health/ready routes",
+        "compose.yml",
+        "nginx.conf"
+      ],
+      "candidate_test_evidence": "production-compose-safety-tests.mjs",
+      "test_path_mentions": [
+        "production-compose-safety-tests.mjs"
+      ],
+      "assessment_and_gaps": "Planned/foundation health endpoints only; metrics, traces, correlation, alerting, dashboards and incident runbooks absent.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-094",
+      "title": "Backup/restore",
+      "primary_workstream": "WS08 Deployment",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Scheduled backup, restore tests, tenant-specific restore, deletion propagation",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "backupPropagation.mjs and retentionLifecycle.mjs are read-only preview contracts",
+      "source_path_mentions": [
+        "backupPropagation.mjs and retentionLifecycle.mjs are read-only preview contracts"
+      ],
+      "candidate_test_evidence": "erasure-lifecycle-safety-tests.mjs; disposable-erasure-executor-tests.mjs",
+      "test_path_mentions": [
+        "erasure-lifecycle-safety-tests.mjs",
+        "disposable-erasure-executor-tests.mjs"
+      ],
+      "assessment_and_gaps": "Planned: no backup API/provider, scheduled backups, restore drills or tenant-specific restore. backupPropagation explicitly sets mutationAvailable=false.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-095",
+      "title": "Data rights",
+      "primary_workstream": "WS04 Privacy and consent",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Access, correction, export, deletion, consent withdrawal, legal hold",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "DataRightsRequest.ts; ConsentRecord.ts; ErasurePlan.ts; ErasureLegalHold.ts; ErasureReceipt.ts; server/index.ts:249-265; erasure helpers",
+      "source_path_mentions": [
+        "DataRightsRequest.ts",
+        "ConsentRecord.ts",
+        "ErasurePlan.ts",
+        "ErasureLegalHold.ts",
+        "ErasureReceipt.ts",
+        "server/index.ts:249-265",
+        "erasure helpers"
+      ],
+      "candidate_test_evidence": "privacy-export-contract-tests.mjs; erasure-governance-contract-tests.mjs; erasure-lifecycle-safety-tests.mjs; disposable-erasure-executor-tests.mjs",
+      "test_path_mentions": [
+        "privacy-export-contract-tests.mjs",
+        "erasure-governance-contract-tests.mjs",
+        "erasure-lifecycle-safety-tests.mjs",
+        "disposable-erasure-executor-tests.mjs"
+      ],
+      "assessment_and_gaps": "Foundation: JSON export, consent ledger, deletion request/review/legal hold and disposable executor scaffolding exist; correction, production erasure, retention automation, backup propagation and deletion proof remain.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-096",
+      "title": "Custom domains",
+      "primary_workstream": "WS24 Tenant operations",
+      "cross_cutting_workstreams": "WS07 Testing/release",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "DNS verification, TLS, tenant mapping, abuse controls",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "No domain verification, TLS binding or tenant-host mapping source identified",
+      "source_path_mentions": [
+        "No domain verification, TLS binding or tenant-host mapping source identified"
+      ],
+      "candidate_test_evidence": "No custom-domain tests",
+      "test_path_mentions": [
+        "No custom-domain tests"
+      ],
+      "assessment_and_gaps": "Planned: DNS verification, TLS, tenant mapping and abuse controls absent.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    },
+    {
+      "id": "AMMB-097",
+      "title": "Dedicated data region",
+      "primary_workstream": "WS24 Tenant operations",
+      "cross_cutting_workstreams": "WS07 Testing/release; WS08 Deployment",
+      "historical_backlog_status": "Planned",
+      "acceptance_criteria": "Routing, contract, storage/log/backup residency, transfer safeguards",
+      "current_evidence_state": "UNVERIFIED — NOT ACCEPTED",
+      "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+      "canonical_main_integrated": false,
+      "candidate_source_evidence": "Tenant.ts dataRegion metadata field; architecture/deployment docs",
+      "source_path_mentions": [
+        "Tenant.ts dataRegion metadata field",
+        "architecture/deployment docs"
+      ],
+      "candidate_test_evidence": "No data-region routing tests",
+      "test_path_mentions": [
+        "No data-region routing tests"
+      ],
+      "assessment_and_gaps": "Planned: metadata only; database/object/log/backup residency routing, transfer safeguards and regional restore absent.",
+      "mapping_report": "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+    }
+  ],
+  "candidate_file_hashes": [
+    {
+      "path": "compose.yml",
+      "bytes": 2470,
+      "sha256": "7b3a0130dff2ca11453e921908f51baf60499b00306df6c5bc0b7c6f1257e1b6",
+      "candidate": "Round23"
+    },
+    {
+      "path": "mongo-init/01-create-app-user.sh",
+      "bytes": 791,
+      "sha256": "7ac4e895cc635564a7396172a8d21ea3b7c924a34c75098ee283457b89f73989",
+      "candidate": "Round23"
+    },
+    {
+      "path": "nginx.conf",
+      "bytes": 1010,
+      "sha256": "4879447d1c7ed6fd388e7ba0c125f19608582a56d0aad19ed81bd5d3b581b760",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/account-access-change-session-revocation-tests.mjs",
+      "bytes": 1451,
+      "sha256": "5fa36d641d4282d61ec8b45708a2fcc57618b21888862a830ed6548d75e0e7c9",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/account-role-chapter-commit-tests.mjs",
+      "bytes": 4134,
+      "sha256": "1d4b1219c53e82fc540a267c55f977e1d848e84f70a1426548e60871ebe18f83",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/api-client-contract-tests.mjs",
+      "bytes": 1826,
+      "sha256": "8305f5c175d254bb44a3f0a64ff7f102717c777f2184dc02f42d098e371d6163",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/authorization-contract-tests.mjs",
+      "bytes": 5206,
+      "sha256": "8ebd5eb4a8712fedf35f0ceb60fc5020e025c545ac51c897e61b66ce23cecfe6",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/block-list-atomic-limit-tests.mjs",
+      "bytes": 3836,
+      "sha256": "a1d8d0f7c484473c63c6beb8693580f36586c5b3e22aa9ec0f0bc1ec0f832baf",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/discovery-pagination-boundary-tests.mjs",
+      "bytes": 1323,
+      "sha256": "33098a1b7331dde0894955bda40f87de1211dad89b278cf45c0e675de30b2c1f",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/disposable-erasure-executor-tests.mjs",
+      "bytes": 5501,
+      "sha256": "920f5abea99c778f4ebaaa8125f426089ba6889cb2186b311b9fcb8374857d90",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/entitlement-enforcement-contract-tests.mjs",
+      "bytes": 5304,
+      "sha256": "7af9638fd913043bbf0749e9a9584740c6de558f7620025ae8226d1008347e7a",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/erasure-governance-contract-tests.mjs",
+      "bytes": 3250,
+      "sha256": "f400b89f3313b9b634142d640dbdbe2670a64966e6c438564f62041ff1bd28d8",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/erasure-lifecycle-safety-tests.mjs",
+      "bytes": 6488,
+      "sha256": "a929ff939d36243271410f4645fda0206761499950f5e2620e50cae65e7af20c",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/evidence-storage-tests.mjs",
+      "bytes": 4575,
+      "sha256": "1e97c7252b877674e5fd5d3ba1dc8e87ddc0eaf07c2f36dead226a6818ffac75",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/holistic-audit-safety-tests.mjs",
+      "bytes": 8319,
+      "sha256": "8d1b0690a7318c53bd593c7e37f22dd03383df3fd3f66043cab8daa5721c2cbe",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/mfa-crypto-tests.mjs",
+      "bytes": 2885,
+      "sha256": "e0fcbb6ac17040b82e5417f98cccefa98cee7d28c2795f75bd7b8f7979fb67b3",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/mfa-enrollment-ui-tests.mjs",
+      "bytes": 1286,
+      "sha256": "bfca9f5ac3c80e98f66733892571955288c43e4b1901fcf525831ff16d842805",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/moderation-appeal-claim-tests.mjs",
+      "bytes": 2348,
+      "sha256": "b7a404e16383112406ea096fa99c5944df03c5cd8718081abfced454eae5a673",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/moderation-appeal-decision-tests.mjs",
+      "bytes": 2807,
+      "sha256": "ffd298db3cf3bcfa16f0dfe787d9bff3783d690a57f6a712dedce0fac57be056",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/moderation-appeal-submission-tests.mjs",
+      "bytes": 4488,
+      "sha256": "6de9b79f4c6221e633c11f52eac3e6a4aa6fb9b12e31da0629d62e703374da02",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/moderation-enforcement-compensation-tests.mjs",
+      "bytes": 2167,
+      "sha256": "d7e0b3e566b5f1e09f58f4a92d93aacac2d2b5156c0b440fdca7bca2c9f472f8",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/moderation-evidence-upload-compensation-tests.mjs",
+      "bytes": 2798,
+      "sha256": "9783976826c5b48d358ceafb8b71b1ab40642718663c82b5a0ae631de6a49b89",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/moderation-report-case-creation-tests.mjs",
+      "bytes": 2909,
+      "sha256": "5b0a626e4f7068a88b7b603be107e2906ead7bce494697b1c5fe370e65b5743f",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/moderation-suspension-expiry-tests.mjs",
+      "bytes": 4420,
+      "sha256": "14c17ed5df25fe0b11639791b390981e215f8fb95923de7e50b9963b6ce227cd",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/moderation-workflow-contract-tests.mjs",
+      "bytes": 5970,
+      "sha256": "ed6d5756c4d8f1b0b5c2db26368a6d8a47c524e029ce6d8f4cf78b5feaf71374",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/nginx-security-header-contract-tests.mjs",
+      "bytes": 759,
+      "sha256": "e1cd9f43494316f432360724f62f0509a9ec35ebfbcb7f042e0be7522e975c51",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/notification-dispatcher-contract-tests.mjs",
+      "bytes": 3494,
+      "sha256": "e5382c8f2eb2e56fcf4e68c963a10aca44ca9dc1e278ac41fe0ace7771903faf",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/notification-lease-tests.mjs",
+      "bytes": 1175,
+      "sha256": "a2efb9f9b370d625b0e4269c7a76da2e9a8852113a2403800261b130ca18b5df",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/notification-preferences-contract-tests.mjs",
+      "bytes": 2472,
+      "sha256": "6a7cb3200ac24e173bb7e95bbb5657d4bdefe22b91225b6eae95893193b14e64",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/privacy-consent-contract-tests.mjs",
+      "bytes": 2737,
+      "sha256": "5af2270d7982a82dbaaeeaf1ce58dcd8bb4744de41fe2c0d5e653ca563457a1d",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/privacy-export-contract-tests.mjs",
+      "bytes": 1278,
+      "sha256": "df6a84f476c3bcfb140e4031670f32fca2bb95736542e8e559260f1876d592fb",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/production-compose-safety-tests.mjs",
+      "bytes": 1798,
+      "sha256": "eeaccd5bfc834404e084d2670b53ccd79a32bcd9b488339c11f7c15739f8c07d",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/route-authorization-audit-tests.mjs",
+      "bytes": 5031,
+      "sha256": "501825b7e934e940cdd5edb79b388ab6e6360cea03884186d5de66d8d177ddcf",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/route-rate-limiter-tests.mjs",
+      "bytes": 2869,
+      "sha256": "3ca8bd056d11bf14515f85d4f30aabf0d8ed85238c86607b8535ff5e0ce91a35",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/security-tests.mjs",
+      "bytes": 2494,
+      "sha256": "ad2b71c5b8687a949881d8264fa92d4ef270a6a3fd8e6f69b8f0a0b31b98d7c1",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/tenant-boundary-contract-tests.mjs",
+      "bytes": 2685,
+      "sha256": "02531d1d39da0fa82374058109e972aec32c8a06ec4ed80ee7515131d5425eaf",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/tenant-entitlements-contract-tests.mjs",
+      "bytes": 2564,
+      "sha256": "8368a4ac9c9a4296a45efb3191d98ae4d52704936b9bc24d1e16c9ec8f865274",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/tenant-isolation-smoke.mjs",
+      "bytes": 7356,
+      "sha256": "2bc9ebc153ded4c2881d87bc47da31be2237d576cad7467c2d886bf00838387a",
+      "candidate": "Round23"
+    },
+    {
+      "path": "scripts/tenant-query-safety-tests.mjs",
+      "bytes": 2281,
+      "sha256": "21f21162bc95692e99d6a887087cf9ef2cfa737199fddeda46732e8235242ed3",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/authorization.ts",
+      "bytes": 4768,
+      "sha256": "fadab0457e1310f82bf71fa28fd9a518389fbc502102733f525153dfd9ff67ff",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/backupPropagation.mjs",
+      "bytes": 957,
+      "sha256": "91bad962b523cfe18436ac74eae3a2592d2c9a0ac85667cb3783250f7d15a3fa",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/disposableErasureExecutor.mjs",
+      "bytes": 6214,
+      "sha256": "970d28bfa7143d60d1f6cc3d2065c00187334ed6827f2ef75c9388bc95dfa391",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/email.ts",
+      "bytes": 1016,
+      "sha256": "b94d4313fa797b0090e40d569ddd10ec2ca617a6e9cd7afd66a5bb1106eb3bd6",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/entitlements.ts",
+      "bytes": 1738,
+      "sha256": "e96ecc52308baa4c87abfdf8d0e16c0052d7dbd7cef0bf2ee0747d078e4fd2ce",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/erasurePolicy.mjs",
+      "bytes": 7103,
+      "sha256": "89efee7f48fc7fc6840300e2020848ed2c8b3033f3a5b92abc4774e4934d3da8",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/erasureReceipt.mjs",
+      "bytes": 1292,
+      "sha256": "b51a8f7b9f1e8e1cf8529922bf439de9fdb644215278508ded8789a8fe3df3e3",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/evidenceStorage.mjs",
+      "bytes": 5577,
+      "sha256": "3c6cc1404928500640bc742874c47f004116ec6897242a695928b70122d33352",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/index.ts",
+      "bytes": 160340,
+      "sha256": "0e00d003725faf2ef461b97b289eb599cade47aba7988dfc9dd16d2eb32eeda0",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/Account.ts",
+      "bytes": 1856,
+      "sha256": "aeea62f615d3eafc38c0cce1a7633a1429aecb120870fc60e579cc0e362ef221",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/Appointment.ts",
+      "bytes": 669,
+      "sha256": "a636009e366224bd9b6aa02631e42f3e68cb78c75961c8f34e9f3e8e0edf0cfd",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/AuditLog.ts",
+      "bytes": 466,
+      "sha256": "1f2dd77ca308b3e9fb7da7509dc3cda2a182e71aaf545731704ec980d00c5988",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/AuthToken.ts",
+      "bytes": 731,
+      "sha256": "0b4f8bc0d2ee7fd9c71d52bdf95192b22ffd84253aa7ee1d78c7290d4b0a6a27",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/Block.ts",
+      "bytes": 539,
+      "sha256": "42acd9c931279f1b887a5f8f4a44fd983399307f3163e29d49527161c10aaa0e",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/Chapter.ts",
+      "bytes": 595,
+      "sha256": "4961b0c1cccd5a744347f18ac75dd8f12eea33c60b32961208204c0ba9c6a55d",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/ConsentRecord.ts",
+      "bytes": 955,
+      "sha256": "a4761dd16e362d77d72e26ef81d147cff0b25c2bc6de02a276092f91530cba09",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/DataRightsRequest.ts",
+      "bytes": 966,
+      "sha256": "856b0d5ffc8b6a2ce356446949f8622f29ddbc6168ad8da25be8b469a55c79db",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/ErasureLegalHold.ts",
+      "bytes": 1090,
+      "sha256": "c58166a28082d6358138d96f6e0267473ad50cac1628aa9fcf2851bc92e32072",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/ErasurePlan.ts",
+      "bytes": 2372,
+      "sha256": "61c9bd0ee54f535e072ecda3f20851b875b080f2f2b7bfa3658131f3a8369a4a",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/ErasureReceipt.ts",
+      "bytes": 1562,
+      "sha256": "4f768fd345abdbe3aeeda19871bcc42490c01879b68a7249349e5c797cda7703",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/Event.ts",
+      "bytes": 874,
+      "sha256": "66531eb5c6c5c9b6cba000212b4c0a0cd75d875f9e8c43ded50e89171446753d",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/Introduction.ts",
+      "bytes": 892,
+      "sha256": "024ce6ae4bacbf7477fffc5e93dec26111ff9dbc42f510c09a8c574c3b592292",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/MahrAgreement.ts",
+      "bytes": 569,
+      "sha256": "c400bca4c5941a9b6dd23b0b9761d597405d9d297bfedf6cf7782658076f5b63",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/Member.ts",
+      "bytes": 1842,
+      "sha256": "bf4b3a639fe7c2a20adaf122c75f296a5fa4366c841c40e6a68f019a51eb560d",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/ModerationAppeal.ts",
+      "bytes": 823,
+      "sha256": "1c73d83b2e5d5d074755119d95a2ab82ab8d285c80319da3d12a3184a49e05e4",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/ModerationCase.ts",
+      "bytes": 2678,
+      "sha256": "b3c0fc45a956966e8eca70f22b77fb11ab797272bf78941572a8eec046059ea3",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/ModerationEvidence.ts",
+      "bytes": 1156,
+      "sha256": "9926d06b30181e3449ad7ee889bb15160680e0a00c0aafabddceaa4e1dfad6e8",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/NikahChecklist.ts",
+      "bytes": 656,
+      "sha256": "61ab262aab5b946ce6348d70a56fe6b8a511957f8e5e1d317404acd07bff9d58",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/NotificationOutbox.ts",
+      "bytes": 1609,
+      "sha256": "fbe5179cacf0e25827027be15fd889f54c3121e980f59588cad879e89a1cf867",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/NotificationPreference.ts",
+      "bytes": 858,
+      "sha256": "8f866a8986415a8dfd54e9a2a3f27b9f63c7617c28e07f7d3985598fafb363c6",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/Report.ts",
+      "bytes": 810,
+      "sha256": "3b5f906273a06eb56132ed5ca2ee0af3fde9c15507036216776b9f4073b802bd",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/SavedSearch.ts",
+      "bytes": 826,
+      "sha256": "d886cccdf3fc901f595163c22949b9ae2cdcb3dea4da3c4a9e7ac9cd4f28f499",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/Tenant.ts",
+      "bytes": 1146,
+      "sha256": "c076643682ba5ba9a21d6a5e7df9cf957da1c5ff550e285137af10e2737f7782",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/VerificationCase.ts",
+      "bytes": 719,
+      "sha256": "c872f4e5efb359d3c6411c2f952d7e407393cdbb8cd22eff423de4493da080bf",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/models/WaliRelationship.ts",
+      "bytes": 677,
+      "sha256": "decb07b40bdbc7274b6f6cb1ac1f27608bfe96a2f92752e7b8aa892111c80458",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/moderationAppealClaim.mjs",
+      "bytes": 544,
+      "sha256": "461e96fc47f98be85984b25e7729d8980bf676a415a4885b3e36bb29786b13ec",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/moderationAppealDecision.mjs",
+      "bytes": 957,
+      "sha256": "a21bc692879cbda4df5fee4dfb5ed7a9a888bd1b7dc290dea99e657d40417f37",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/moderationAppealSubmission.mjs",
+      "bytes": 3264,
+      "sha256": "edeeacc9bd2b126ac5ee275d7191d6b8012113cc5bad2cc3d59a449b9d728b56",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/moderationEnforcementCompensation.mjs",
+      "bytes": 1240,
+      "sha256": "e00607eccfbf31e207583d574fc92db4bd82efc057c486b868542762ec7737d0",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/moderationEvidenceUploadCompensation.mjs",
+      "bytes": 2094,
+      "sha256": "24217c3e5d2b313cf88215aae31f8fb31bd493417482726548c5f25cc1f639a9",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/moderationReportCaseCreation.mjs",
+      "bytes": 1964,
+      "sha256": "a7f47fde8a0e15c9d3d724840a2df870c08595344285f349060d487fe669abe0",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/moderationSuspensionExpiry.mjs",
+      "bytes": 3480,
+      "sha256": "fdfed1db44d05af516b352bc10021422d210ee9f36096f744fa1d1234698869a",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/notificationLease.mjs",
+      "bytes": 522,
+      "sha256": "6d4cecbe0092040301c20f7285c54236db83d23836d2117c8fd2feff2c2f2fff",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/notificationService.ts",
+      "bytes": 5789,
+      "sha256": "5742c7ba2ea4a6eb074d1204ee72f95b42387dfeafe8be2ff97324c4a173c32d",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/retentionLifecycle.mjs",
+      "bytes": 2029,
+      "sha256": "8a321da25568857ac98bc8570b69f73c8650cfb261d8b5c9646975d7465fe9f2",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/routeRateLimiter.mjs",
+      "bytes": 1494,
+      "sha256": "b80241737803afa99c3a60e64369a38f9455fcf0c498d6f243ddf9e76680353a",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/security.mjs",
+      "bytes": 7354,
+      "sha256": "35b960fd9c1150567b577c96c2cebe7584c03f1db4a86e4fe389a01e2d521aef",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/tenantContext.ts",
+      "bytes": 5734,
+      "sha256": "4275596bf8cf7712251e19e2739daeeb8a82246934e4f5f76fe8761035ed552b",
+      "candidate": "Round23"
+    },
+    {
+      "path": "server/tenantQuerySafety.mjs",
+      "bytes": 1317,
+      "sha256": "708d11de82f91925bea25d5aa93b87bd950dfb8c62cd7db53ee87765e8d57acf",
+      "candidate": "Round23"
+    },
+    {
+      "path": "src/App.tsx",
+      "bytes": 101960,
+      "sha256": "e55c5dd16207d0d931abd635fd2d25c27200d5b0d79a2bb7a682205dafa82c3f",
+      "candidate": "Round23"
+    },
+    {
+      "path": "src/lib/tenant.ts",
+      "bytes": 555,
+      "sha256": "1a13b2a28ed7cf4745cd1fd02076e734fa48add73af0ef2d70b1e59729549e35",
+      "candidate": "Round23"
+    }
+  ],
+  "patches": [
+    {
+      "requirement_id": "AMMB-075",
+      "path": "recovery/patches/round23/nikah-checklist-schema-identifier.patch",
+      "sha256": "e0b2beb7dab7310881bc11c6c67edee165f6cfba2ac99cc42d62ae1e5f780b99",
+      "target": "server/models/NikahChecklist.ts",
+      "original_sha256": "61ab262aab5b946ce6348d70a56fe6b8a511957f8e5e1d317404acd07bff9d58",
+      "corrected_sha256": "8edb4a0d5fab6c15f792a8b17ca0437aa9d47d55a0d95f880146e8b191af5b34",
+      "report": "docs/ROUND114_ROUND23_NIKAH_CHECKLIST_SCHEMA_IDENTIFIER_FIX_2026-12-10.md",
+      "applied_to_canonical_main": false
+    }
+  ],
+  "source_reports": [
+    "docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md",
+    "docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md",
+    "docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md"
+  ]
+}
