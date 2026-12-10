@@ -44,3 +44,16 @@
 - Detailed report: [Round147 frontend sidebar componentization](docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND147.md).
 - Candidate archive SHA-256: `2b973f9b3689c815967af5d5444a3ef9834d257f014e346ba03f3624487cfa44`; 250 manifest records verified, 251 ZIP entries, ZIP CRC passed.
 - Round147 application source remains isolated in the candidate archive and is not integrated into `main`. This is a navigation visibility safeguard, not a substitute for server-side authorization. Production remains **NO-GO**.
+
+
+## Round148 — authenticated topbar componentization — 10 December 2026
+
+- Continued authenticated-shell extraction in the isolated Round147 recovery candidate.
+- Extracted `src/components/AppTopbar.tsx` and integrated it into `src/App.tsx`, with explicit props for page label, tenant slug, mobile navigation state, account identity, mobile toggle and reload callback.
+- Preserved tenant context, active-page breadcrumb, signed-in indicator, reload action and responsive menu behavior; added accessible labels and decorative-icon hiding.
+- Authenticated shell now composes shared `WorkspaceHeader`, `AppSidebar` and `AppTopbar` components; page data and feature content remain in `App.tsx`.
+- Frontend accessibility/navigation contract tests: **11 passed, 0 failed**. Complete offline suite: **277 passed, 0 failed, 0 skipped**. JavaScript syntax checks: **76 checked, 0 failed**.
+- TypeScript check remains blocked because `vite/client` definitions are unavailable. Vite build, component/browser E2E and live API remain unverified; dependencies and lockfile remain unavailable.
+- Detailed report: [Round148 authenticated shell componentization](docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND148.md).
+- Candidate archive SHA-256: `6955e33b91a201df2ad922db43e91df6752f1ae0b194b05c6837bc459f8f70fc`; 252 manifest records verified, 253 ZIP entries, ZIP CRC passed.
+- Round148 source remains isolated and is not integrated into `main`. Production remains **NO-GO**.
