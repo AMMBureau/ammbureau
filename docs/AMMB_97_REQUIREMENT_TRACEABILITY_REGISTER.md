@@ -191,6 +191,8 @@ The 26 workstreams are the exact Round22 tracked modules, reordered by priority 
 
 The following evidence is candidate-specific and must not be mistaken for canonical-main acceptance:
 
+- Round111 fresh reproduction: Round20 and Round23 archive SHA-256/ZIP CRC checks pass; all 233 Round20 source paths are present in Round23; 231 shared files are byte-identical and two modified shared files match the Round23 patch manifest; all three patch-manifest entries match exact size/hash. Round23 offline suite freshly passes 246/246 and 71/71 JS syntax checks. Clean dependency install times out; no lockfile is generated. Round24 verification archive has a 17-file patch manifest but no source payload. See [Round111](./ROUND111_ROUND20_ROUND23_ARCHIVE_REPLAY_AND_ROUND24_SOURCE_GAP_2026-12-10.md).
+
 - Round20 candidate: source manifest reported 234/234 files verified; historical offline suite 244/244 and 70 syntax checks. These results apply only to that exact archived candidate.
 - Round23 candidate: historical fresh replay 246/246 offline tests and 71 syntax checks; build remained blocked by missing `vite/client` type definitions; runtime preflight 0/15.
 - Candidate route/model inventory: 106 explicit API route declarations and 26 Mongoose model declarations were reported for the relevant candidate snapshot. These are not counts of the 97 requirements or 26 workstreams.
