@@ -3,6 +3,7 @@
 **Updated:** 6 December 2026
 
 ## Current recovery and audit records
+- [AMMB 97-Requirement Implementation Traceability Register](./AMMB_97_REQUIREMENT_TRACEABILITY_REGISTER.md) — individually numbers 97 requirements across 26 workstreams; separates legacy aggregate classifications from row-level acceptance evidence and defines source-lineage/release gates.
 - [Round110 Round29 Branch-Copy SHA-256 Verification](./ROUND110_ROUND29_BRANCH_COPY_SHA256_VERIFICATION_2026-12-06.md) — independently hashes both Round29 source files fetched back from PR #43; both exact byte sizes and manifest SHA-256 values match, while the six-file/parent recovery gap remains.
 - [Round109 Live Repository and Partial-Recovery Recheck](./ROUND109_LIVE_REPOSITORY_AND_PARTIAL_RECOVERY_RECHECK_2026-12-06.md) — rechecks 34 branches, both open draft PRs, the Round29 preservation branch and both 85-archive handoff bundles; confirms the missing Round24–Round30 chain and NO-GO gates.
 - [Round108 Round24–Round30 Partial Source-Recovery Audit](./ROUND108_ROUND24_TO_ROUND30_PARTIAL_SOURCE_RECOVERY_AUDIT_2026-12-06.md) — verifies six evidence archives, confirms two exact Round29 source files, and documents why the missing Round28 parent and incomplete patch payload prohibit sequential replay.
