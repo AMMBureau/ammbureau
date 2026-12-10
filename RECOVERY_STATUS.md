@@ -39,3 +39,10 @@
 - Runtime preflight remains **0/15 passed; 15 blocked**: dependencies and lockfile absent, Docker/Podman/MongoDB/ClamAV unavailable, npm registry DNS `ECONNREFUSED`. No TypeScript/Vite build, live API/DB, E2E, deployment or restore proof is claimed.
 - Created fresh 239-file source manifest and 240-entry ZIP candidate. Archive SHA-256: `ca109ab665ad6fab616eec27a6bd537024d6f717eca9c422455b0f6b11768a6e`; ZIP CRC validation passed. Detailed scope: [Round142 security regression audit and remediation](docs/recovery/ROUND142_ROUND20_ITERATION16_SECURITY_REGRESSION_AUDIT.md).
 - Candidate archive is a separate recovery artifact, not integrated into GitHub `main`; remaining full source lineage reconciliation is still outstanding. Production remains **NO-GO**.
+
+
+## Round142 path/hash reconciliation inventory addendum — 10 December 2026
+
+- Added full `ROUND20_ITERATION16_FILE_RECONCILIATION.csv` to the isolated candidate archive. It records path, snapshot status, byte sizes and SHA-256 across 396 unique paths: 233 Round20, 163 Iteration16, 114 shared (48 identical, 66 divergent), 119 Round20-only and 49 Iteration16-only.
+- Rebuilt the candidate manifest and archive after adding the CSV. Final archive has 241 ZIP entries; 240/240 manifest file records independently match bytes and SHA-256; ZIP CRC passes. Final archive SHA-256: `8f36b599bd87eebc378c0190af13c1e8c21c64ecfc8f6a66a4fc72466984b50b`.
+- The full path/hash inventory does not replace semantic review of the 66 divergent files. No candidate source has been integrated into `main`.
