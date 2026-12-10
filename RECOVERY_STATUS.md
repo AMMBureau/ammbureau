@@ -400,3 +400,13 @@ Never mark AMMB production-ready until all required gates have passed.
 - Patch SHA-256: `e2ff8bcacd1e19544d4aa29b2847a06fe78a69373eaaf8a00531f84a8fdad448`.
 - This is an isolated candidate follow-up only. No source integration into canonical `main`, live MongoDB index creation, replica-set concurrency test, API/browser E2E, dependency install, TypeScript/Vite build, or deployment is claimed.
 - CSRF Origin/Referer, tenant aggregation restrictions, proxy trust/forwarding, CSP and broader requirement acceptance remain outstanding. Production remains **NO-GO**.
+
+
+## Round127 — counseling appointment concurrency and authorization — 10 December 2026
+
+- Follow-up audit found a stale read-modify-save race in appointment status updates and administrator override without a dedicated permission.
+- Candidate changes make appointment transitions conditional/atomic using the observed status and actor ownership in the update filter; stale concurrent changes return HTTP 409. Admin/master-admin overrides now require the explicit `appointments.manage` permission. Request bodies are strict, and audit/notification work follows only a successful conditional update.
+- Focused contract suite: **12 passed, 0 failed**. Full offline suite: **258 passed, 0 failed, 0 skipped**. JavaScript/MJS syntax checks passed. Round127 patch replayed cleanly after Round125+126 and byte-compared against the candidate.
+- Patch SHA-256: `1ee20ab0c2cdd436fac95f9b432b4342a12c0ed0b408935f6b469200a65eb604`.
+- Report: [Round127 appointment concurrency and authorization remediation](docs/ROUND127_APPOINTMENT_CONCURRENCY_AUTHORIZATION_REMEDIATION_2026-12-10.md). Evidence manifest: [Round127 manifest](recovery/evidence/AMMB_Round127_Appointment_Concurrency_Authorization_Manifest_2026-12-10.json).
+- Candidate-only: no application source code has been integrated into canonical `main`; no live MongoDB/API concurrency, dependency install, TypeScript/Vite build, browser E2E, or deployment is claimed. Production remains **NO-GO**.
