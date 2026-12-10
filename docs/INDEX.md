@@ -94,3 +94,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - The Round76 audit recorded 24 branches including its audit branch; PRs #26 and #27 are merged and the post-merge API check found no open pull requests. Round71's 18-branch and Round70's 17-branch counts are historical.
 - Main branch protection remains open under issue #1; issues #3 and #4 track MAC demo-data lifecycle and cleanup integrity. Issue #6 tracks reproducible dependency installation and build.
 - Production remains NO-GO; see Round45–71 reports for dated evidence and limitations.
+
+## Latest recovery evidence
+
+- [Round127 — Appointment concurrency and authorization remediation (10 Dec 2026)](ROUND127_APPOINTMENT_CONCURRENCY_AUTHORIZATION_REMEDIATION_2026-12-10.md)
