@@ -59,3 +59,17 @@ Result: **1 passed, 13 failed**. Failures are source-contract regressions and no
 8. Only then create a reviewed canonical source candidate and propose it for integration.
 
 **No Round20 or Iteration16 source was imported into canonical `main`. Production remains NO-GO.**
+
+
+## Round142 isolated remediation experiment — 10 December 2026
+
+A separate working copy of Round20 was patched without touching canonical `main`. The patch preserves the later Round20 feature set and restores the following Iteration16 controls: password verification before existing-account bootstrap elevation; cookie-session CSRF Origin/Referer validation; opt-in one-hop proxy trust; Nginx forwarded-for overwrite; placeholder JWT-secret rejection; restrictive API and frontend CSP; private Compose API; explicit deployment docs; non-production opt-in safeguards for the tenant-isolation smoke script; and registration setup compensation/token invalidation. The related contract tests were restored to the candidate offline test command. Two existing contracts were reconciled to assert the stronger private API and explicit opt-in proxy design.
+
+Verification in the isolated candidate after remediation:
+- Focused security contracts: **16/16 passed**.
+- Combined offline suite: **260/260 passed**.
+- Node syntax checks: **74/74 passed**.
+- Runtime preflight remains **0/15 passed; 15 blocked** (no installed dependencies/lockfile; Docker/Podman/MongoDB/ClamAV unavailable; npm registry DNS `ECONNREFUSED`). No API/DB/build/E2E/deployment proof is claimed.
+- Created a fresh manifest for 239 files and packaged the candidate into `AMMB_Round142_Security_Reconciled_Source_Candidate.zip`; the archive has 240 entries, passes ZIP CRC validation, and has SHA-256 `ca109ab665ad6fab616eec27a6bd537024d6f717eca9c422455b0f6b11768a6e`.
+
+This remains an isolated candidate. The archive has not been imported into canonical `main`; full reconciliation of the remaining 66 divergent shared files and unique files is still required. See the candidate's `docs/ROUND142_SECURITY_RECONCILIATION.md` for scope and limits.
