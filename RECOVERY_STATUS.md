@@ -11,3 +11,10 @@
 - The preserved Iteration16 recovery archive has SHA-256 `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`; it remains a distinct snapshot and must be reconciled, not overlaid blindly. Prior archive reconciliation records 143 divergent normalized file paths across the 85 historical source archives.
 - Added detailed evidence at [docs/recovery/ROUND141_ROUND20_SOURCE_CANDIDATE_REPRODUCTION.md](docs/recovery/ROUND141_ROUND20_SOURCE_CANDIDATE_REPRODUCTION.md). No application source was imported into `main`; no PR was merged. The canonical main source-root absence recorded in Round139/140 remains unchanged. Production remains **NO-GO**.
 - Next safe sequence: compare Round20, Iteration16 and the preserved archive snapshots file-by-file with security-sensitive lineage review; recover exact missing patch parents/payloads or create a newly named candidate with new hashes; restore dependencies/build; then run disposable database/API/security/privacy/MAC/browser/deployment acceptance before source integration.
+
+
+## Round141 addendum — independently recomputed Round20/Iteration16 divergence — 10 December 2026
+
+- Re-extracted the preserved Iteration16 archive from the 85-archive handoff bundle; independently verified SHA-256 `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`, 176 ZIP entries and CRC pass.
+- Independently compared its 163 normalized files with the 233 original Round20 source files: 114 common paths, 48 byte-identical, 66 divergent, 49 Iteration16-only and 119 Round20-only. Divergent security/behavior-sensitive paths include `package.json`, `server/index.ts`, authorization, account/member models, notification services, security helpers, tenant context, validation, `src/App.tsx` and API client.
+- This independently confirms that neither candidate can be overlaid onto the other by timestamp or copy order. A file-by-file review and explicit security decision are required before creating a canonical successor. See [Round141 reproduction and comparison](docs/recovery/ROUND141_ROUND20_SOURCE_CANDIDATE_REPRODUCTION.md).
