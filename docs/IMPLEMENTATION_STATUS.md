@@ -1,3 +1,11 @@
+## Round118 — MAC demo-data lifecycle candidate (9 December 2026)
+
+- Candidate adds per-tenant persisted demo generation enable/disable and visibility hide/show controls through the MAC, protected by step-up authentication and strict intent/completion audit writes.
+- Hidden demo records are filtered from tenant Mongoose queries and aggregations; MAC inventory/seed/cleanup routes explicitly bypass visibility after authorization. Authentication/token recovery retains access to identity records.
+- Cleanup discovers tenant-owned demo models by schema, excludes audit/erasure governance records, removes encrypted evidence objects before metadata, deletes tagged/account-linked auth tokens and verifies no tagged records remain.
+- Candidate validation: 254 offline tests passed; 71 JS syntax checks passed; clean replay from Round23. Full build blocked by missing `vite/client`; runtime preflight 0/15; no MongoDB/API/browser runtime verification.
+- **PARTIALLY OPERATIONAL — CANDIDATE ONLY.** Not integrated into `main`; not production certified. See [Round118 report](./ROUND118_MAC_DEMO_DATA_LIFECYCLE_RECONSTRUCTION_2026-12-09.md).
+
 ## Latest operational status matrix — Round117 (9 December 2026)
 
 - [Round117 operational status matrix](docs/ROUND117_OPERATIONAL_STATUS_MATRIX_2026-12-09.md) classifies components as FULLY OPERATIONAL, PARTIALLY OPERATIONAL, NOT OPERATIONAL, or BLOCKED / NOT VERIFIED.
