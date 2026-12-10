@@ -1,3 +1,11 @@
+## Round118 — MAC demo-data lifecycle reconstruction
+
+- [Round118 implementation and operational status report](./ROUND118_MAC_DEMO_DATA_LIFECYCLE_RECONSTRUCTION_2026-12-09.md)
+- Patch replay instructions: `recovery/patches/round23/ROUND118_README.md`
+- Compressed patch parts: `recovery/patches/round23/round118-mac-demo-lifecycle.patch.gz.b64.part01` through `.part05`
+- Exact manifest and source-file hashes: `recovery/evidence/AMMB_Round118_MAC_Lifecycle_Manifest_2026-12-09.json`
+- Candidate-only; runtime acceptance and canonical-main integration remain outstanding.
+
 ## Latest operational status matrix — Round117 (9 December 2026)
 
 - [Round117 operational status matrix](docs/ROUND117_OPERATIONAL_STATUS_MATRIX_2026-12-09.md) classifies components as FULLY OPERATIONAL, PARTIALLY OPERATIONAL, NOT OPERATIONAL, or BLOCKED / NOT VERIFIED.
