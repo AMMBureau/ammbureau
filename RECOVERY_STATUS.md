@@ -1,3 +1,12 @@
+## Round115 — P1 requirements source mapping — 10 December 2026
+
+- Mapped AMMB-027–AMMB-082 to Round23 source/test paths and key file SHA-256 values.
+- Combined with Round113, **82/97** requirements now have an initial candidate crosswalk; the remaining **15 P2** requirements still need mapping.
+- Major missing product areas: compatibility/likes, chat/chaperone messaging, voice/video, member media lifecycle, partner directory and service catalog. Existing profile, Wali, verification, moderation, notifications, chapter/event, Nikah/Mahr and counseling flows are partial or candidate-only.
+- All 82 remain unaccepted pending build/runtime evidence. See [Round115](docs/ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md). Production remains **NO-GO**.
+
+---
+
 ## Round114 — Nikah checklist candidate defect fix — 10 December 2026
 
 - Found and corrected an undefined schema identifier in Round23 `server/models/NikahChecklist.ts` (`NikahChecklistSchema` → `ChecklistSchema`).
