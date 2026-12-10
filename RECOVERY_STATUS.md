@@ -82,3 +82,15 @@
 - Round136/137 governance workflows: #295 and #296 both completed successfully. Round137 remains current `main` head `84ed538a44fd0030708650e446a491d4a140f36f`.
 - Open PRs remain #60, #59, #43 and #37, all drafts. No open PR is eligible for merge based on the reviewed content.
 - Production remains **NO-GO**, **0/97** requirements certified. Branch protection, dependency installation, clean build, MongoDB/API runtime, browser E2E and live security verification remain unproven.
+
+
+## Round139 — master architecture saved and canonical source census reconfirmed — 10 December 2026
+
+- Added and independently re-fetched the complete AMMB architecture blueprint at [docs/architecture/AMMB_COMPLETE_SYSTEM_ARCHITECTURE.md](docs/architecture/AMMB_COMPLETE_SYSTEM_ARCHITECTURE.md). It includes the end-to-end ecosystem diagram, tenant/chapter hierarchy, member journey, MAC/moderation/demo-data lifecycle, platform/data/infrastructure diagram, architecture module register, cross-cutting security/privacy requirements, release gates and safe delivery sequence.
+- Architecture documentation commit: `b12f47527d3f78da740bff7877ec5d3f185ce0d6`. The file was re-fetched from `main`; GitHub returned blob SHA `0c3e5e48d60ddc3097b178150656d6b6cc7322d2`. The document explicitly distinguishes target architecture from implemented/verified functionality.
+- Re-fetched the full recursive tree at the new main commit: 155 entries, not truncated. The architecture document is present. No files exist under the expected application source roots `src/`, `server/`, `client/`, `api/`, `apps/`, or `packages/`. The absence of integrated application source is therefore reconfirmed at this commit.
+- Recovery-governance Actions run #298 (`48570248676`) for the architecture commit completed with conclusion **success**. This is a documentation-governance workflow result, not an application build, runtime, security, or E2E test.
+- Fresh open-PR census still returns four drafts: #60, #59, #43 and #37. They remain evidence/design PRs; none is established as eligible and mergeable. No PR was merged.
+- Main remains unprotected in the last verified branch response. No branch-protection write operation is available through the connected GitHub toolset in this session.
+- This architecture documentation commit does not restore application source and does not change release readiness. Production remains **NO-GO**; prior audit baseline remains 0/97 requirements certified pending a new evidence-based acceptance run.
+- Next safe work remains recovery of the exact missing source archives/patch payloads and parent commits, sequential hash-verified replay in isolation, candidate reconciliation, then dependency/build/runtime/security/privacy acceptance before application integration.
