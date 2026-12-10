@@ -1,6 +1,6 @@
 # AMMBureau Documentation Index
 
-**Updated:** 6 December 2026
+**Updated:** 10 December 2026
 
 ## Current recovery and audit records
 - [Round112 Round23 Runtime Preflight and Build Blocker Recheck](./ROUND112_ROUND23_RUNTIME_PREFLIGHT_AND_BUILD_BLOCKER_RECHECK_2026-12-10.md) — fresh 0/15 runtime preflight, TS2688 Vite type-definition build failure, npm registry ECONNREFUSED, and unavailable Docker/Podman/MongoDB/ClamAV.
