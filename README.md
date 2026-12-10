@@ -1,3 +1,11 @@
+## Latest live implementation and recovery update — Round112 (10 December 2026)
+
+- PR #46 merged: the [97-requirement traceability register](docs/AMMB_97_REQUIREMENT_TRACEABILITY_REGISTER.md) now preserves the original backlog's 97 exact requirement titles and acceptance criteria, mapped to 26 workstreams (8 P0, 11 P1, 7 P2) and seven roadmap phases.
+- [Round111](docs/ROUND111_ROUND20_ROUND23_ARCHIVE_REPLAY_AND_ROUND24_SOURCE_GAP_2026-12-10.md): independently verified Round20/Round23 archive lineage; Round23 freshly passes 246 offline tests and 71 syntax checks.
+- [Round112](docs/ROUND112_ROUND23_RUNTIME_PREFLIGHT_AND_BUILD_BLOCKER_RECHECK_2026-12-10.md): Round23 runtime preflight 0/15; build blocked by TS2688 missing `vite/client`; npm registry ECONNREFUSED; no lockfile; Docker/Podman/MongoDB/ClamAV tools unavailable.
+- The Round24 17-file patch manifest is available, but its source payload is missing. Do not replay later patches onto Round23 across this gap.
+- Canonical `main` remains documentation/recovery-only; no root app manifest, backend application tree, frontend `src/` tree or dependency lockfile. All 97 requirement rows remain unaccepted; production is **NO-GO**.
+
 ## Latest recovery verification — Round110 (6 December 2026)
 
 - Independently fetched both preserved Round29 source files from the PR #43 branch and recomputed SHA-256 over their UTF-8 bytes. Both exact sizes and hashes match the Round29 patch manifest.
