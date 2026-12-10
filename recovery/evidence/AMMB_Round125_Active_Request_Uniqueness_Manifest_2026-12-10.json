@@ -1,0 +1,78 @@
+{
+  "patch_id": "AMMB-ROUND125-ACTIVE-REQUEST-UNIQUENESS",
+  "date": "2026-12-10",
+  "base_candidate_archive": "AMMB_Round23_Recovery_Candidate_Patch_2026-12-02.zip",
+  "base_candidate_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+  "patch_file": "AMMB_Round125_Active_Request_Uniqueness_2026-12-10.patch",
+  "patch_bytes": 74130,
+  "patch_sha256": "22edc10121f87d4a874c99366d5813124df81bf33ea1ec686cf094539eb619e2",
+  "patch_delivery": "Downloadable session artifact; patch is not part of this documentation-only GitHub commit.",
+  "changed_files": [
+    {
+      "path": ".env.example",
+      "bytes": 2503,
+      "sha256": "2ca5c05e90d63b33520e67514a48db4357fcacdf38c8dc67e31e57bbb79ee317"
+    },
+    {
+      "path": "package.json",
+      "bytes": 5798,
+      "sha256": "40ec0c096206154275f5aeba6e8a6e44b52057f1f0d8683d6448f134dd7affa2"
+    },
+    {
+      "path": "scripts/active-request-uniqueness-contract-tests.mjs",
+      "bytes": 7054,
+      "sha256": "46adde6d99ba1a1147b1879f4a5895ef117b81d36764cc10e641f4a4700bb407"
+    },
+    {
+      "path": "scripts/route-authorization-audit-tests.mjs",
+      "bytes": 5040,
+      "sha256": "bc963368ac407d8a1c345646fa82595aff62c07d3d5323c714dec31c2279251f"
+    },
+    {
+      "path": "server/activeRequestIndexPreflight.d.mts",
+      "bytes": 424,
+      "sha256": "22b7ac9a0953c8fb283b7101f7e379735fa13bc207fecaecec58b93ce51b05f5"
+    },
+    {
+      "path": "server/activeRequestIndexPreflight.mjs",
+      "bytes": 4327,
+      "sha256": "32d8147c515f0dcf7f6edd17f2da3510fe3d68ee59229165e82bf23f1843a792"
+    },
+    {
+      "path": "server/index.ts",
+      "bytes": 162541,
+      "sha256": "53a645475e433a4abe546535cc93cd49fb66f7197210595942bc223ad760cbe3"
+    },
+    {
+      "path": "server/models/DataRightsRequest.ts",
+      "bytes": 1285,
+      "sha256": "1c6fa9ddbc2c155b3816846516bb01949d418cc482a0a4036d6251ebb9f36036"
+    },
+    {
+      "path": "server/models/VerificationCase.ts",
+      "bytes": 987,
+      "sha256": "2870f80c525f497b0cb0517a87a5497852d6467f1fa5da9630c7a60617854abd"
+    },
+    {
+      "path": "server/models/WaliRelationship.ts",
+      "bytes": 1051,
+      "sha256": "ff838ded981e67ca1b0a01d3c7b374b2e2177749da8b3838d87421de2f212500"
+    }
+  ],
+  "validation": {
+    "offline_test_command": "npm run test:offline",
+    "offline_tests_passed": 256,
+    "offline_tests_failed": 0,
+    "javascript_syntax_checks_passed": 72,
+    "javascript_syntax_checks_failed": 0,
+    "git_diff_check": "passed",
+    "clean_patch_replay": "passed against a fresh extraction of exact Round23 archive",
+    "clean_replay_offline_tests_passed": 256,
+    "clean_replay_offline_tests_failed": 0,
+    "production_build": "blocked: TS2688 missing vite/client; project dependencies unavailable",
+    "runtime_preflight": "0/15 passed; 15 blocked",
+    "mongodb_runtime": "not run; no disposable MongoDB available"
+  },
+  "safety": "All three legacy duplicate preflights run before any backfill. Account-deletion marker backfill requires ALLOW_ACTIVE_DELETION_REQUEST_BACKFILL=true. No records are deleted or merged.",
+  "scope": "Candidate-only; not integrated into canonical GitHub main."
+}
