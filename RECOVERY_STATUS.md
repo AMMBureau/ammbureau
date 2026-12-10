@@ -58,3 +58,16 @@
 - This is offline/source-level evidence only. Dependency install, lockfile, TypeScript/Vite build, Docker/MongoDB/API runtime, live tenant-isolation tests, malware scanning, browser E2E, backup/restore and deployment verification remain outstanding. The 66-file semantic review is not complete.
 - No application source has been integrated into `main`. **Production remains NO-GO.**
 - Detailed report: `docs/recovery/ROUND143_TENANT_DEMO_METADATA_INTEGRITY.md`.
+
+
+## Round144 — concurrency-safe uniqueness for active workflows — 10 December 2026
+
+- Continued semantic review found Round20 had dropped Iteration16 database uniqueness protections for active account-deletion requests, active verification requests and active Wali relationships. Read-before-create checks alone permit duplicate records under concurrent requests.
+- Isolated candidate remediation: partial unique indexes now enforce one active deletion request per tenant/account, one pending or in-review verification case per tenant/account/type, and one invited or connected Wali relationship per tenant/member. Closed/revoked records remain historical.
+- Duplicate-key races are mapped to HTTP 409 responses. Deletion-request active state is synchronized on creation, cancellation and administrative status transitions.
+- Startup now performs tenant-scoped duplicate preflight before index creation. It fails closed and requires manual reconciliation if legacy duplicates exist; it does not delete or merge records. After a clean preflight it backfills the derived active flag on open legacy deletion requests.
+- Focused tests: **4 passed**. Full offline suite: **266 passed, 0 failed, 0 skipped**. JavaScript syntax checks completed with no reported errors.
+- Packaged Round144 isolated candidate: `AMMB_Round144_Concurrency_Uniqueness_Candidate.zip`; 244 ZIP entries, 243 manifest file records, all 243/243 byte-count and SHA-256 checks passed, ZIP CRC passed. Archive SHA-256: `917a0d85bee0e84997988e05fdbe23cf1bdf248cd3c88f34845e8db29aa4ed34`.
+- MongoDB runtime is unavailable, so real index creation, duplicate migration behavior and concurrent HTTP race tests remain unverified. Dependency installation, full build, browser E2E and deployment gates remain outstanding. The 66-file semantic review is still incomplete.
+- No application source has been integrated into canonical `main`. **Production remains NO-GO.**
+- Detailed report: `docs/recovery/ROUND144_CONCURRENCY_UNIQUENESS.md`.
