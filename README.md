@@ -1,3 +1,9 @@
+## Latest candidate source correction — Round114 (10 December 2026)
+
+- Fixed an undefined schema identifier in the isolated Round23 Nikah checklist model.
+- Corrected candidate passes 246 offline tests, 71 JS syntax checks and zero undefined-symbol diagnostics. Full build and runtime remain blocked; this is not source integration into `main`.
+- [Round114 fix report](docs/ROUND114_ROUND23_NIKAH_CHECKLIST_SCHEMA_IDENTIFIER_FIX_2026-12-10.md).
+
 ## Latest P0 source-mapping update — Round113 (10 December 2026)
 
 - Mapped AMMB-001–AMMB-026 to exact Round23 candidate source/test paths and SHA-256 hashes in [Round113](docs/ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md).
