@@ -1,0 +1,48 @@
+{
+  "round": 129,
+  "date": "2026-12-10",
+  "project": "AMMB / Africa Muslim Marriage Bureau",
+  "repository": "AMMBureau/ammbureau",
+  "status": "isolated_candidate_not_merged_not_deployed",
+  "base_archive": {
+    "name": "AMMB_Round23_Recovery_Candidate_Patch_2026-12-02.zip",
+    "sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471"
+  },
+  "prior_patch_chain": {
+    "round125": "22edc10121f87d4a874c99366d5813124df81bf33ea1ec686cf094539eb619e2",
+    "round126": "e2ff8bcacd1e19544d4aa29b2847a06fe78a69373eaaf8a00531f84a8fdad448",
+    "round127": "1ee20ab0c2cdd436fac95f9b432b4342a12c0ed0b408935f6b469200a65eb604",
+    "round128": "0452305156a6faa9a9a5cac7425253d27d51e626b326a3431d47dba8943f4fe4"
+  },
+  "changed_files": [
+    "package.json",
+    "scripts/demo-data-lifecycle-tests.mjs",
+    "scripts/demo-data-safety-tests.mjs",
+    "scripts/offline-contract-tests.mjs",
+    "server/demoDataLifecycle.d.mts",
+    "server/demoDataLifecycle.mjs",
+    "server/index.ts"
+  ],
+  "patch": {
+    "artifact": "AMMB_Round129_Demo_Data_Cleanup_Audit_Hardening_2026-12-10.patch",
+    "sha256": "e2d735db1a7d55162078781b05fadbedbb639ad9c194f7f2744ec8cfe9fca7e0",
+    "bytes": 40812
+  },
+  "report_sha256": "501790756d1f80ef6cd313e9b854ca59a98bf4e0a1d48484c81abbe00fced0fd",
+  "offline_test_log_sha256": "24cac0ed76abf8a0246467d738f44b098ec00e1e9e7140ffb25d554a914825ff",
+  "replay_test_log_sha256": "d824c1fc202a278124d300dee0e9c798d6b6af1096eaaf56e73f07596280031f",
+  "runtime_preflight_log_sha256": "03dd54ce1efb4d63c6de1a7b763c8b08c050d64663036a4f3829b6faa7df1812",
+  "build_attempt_log_sha256": "27d33f0b35c83a2754f309a72598ff9e67cd66b030ac5f6d73f08c0f679d65b7",
+  "verification": {
+    "offline_tests": "276 passed, 0 failed, 0 skipped",
+    "focused_demo_lifecycle_tests": "6 passed",
+    "sequential_patch_replay": "Round125 through Round129 applied cleanly; seven changed files byte-identical",
+    "javascript_syntax": "77 .js/.mjs files passed",
+    "diff_whitespace_check": "passed",
+    "runtime_preflight": "0/15 passed; 15 blocked",
+    "build": "blocked at TS2688 missing vite/client",
+    "live_mongodb_object_storage_api_browser_e2e_crash_retry": "not verified"
+  },
+  "retained_compliance_records": ["AuditLog", "ErasureLegalHold"],
+  "release_gate": "Production NO-GO"
+}
