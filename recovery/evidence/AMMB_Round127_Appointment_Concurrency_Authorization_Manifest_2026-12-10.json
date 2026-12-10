@@ -1,0 +1,24 @@
+{
+  "round": 127,
+  "date": "2026-12-10",
+  "project": "AMMB / Africa Muslim Marriage Bureau",
+  "repository": "AMMBureau/ammbureau",
+  "status": "isolated_candidate_not_merged_not_deployed",
+  "lineage": ["Round23 baseline", "Round125 active-request uniqueness", "Round126 verification concurrency", "Round127 appointment concurrency and authorization"],
+  "files": ["server/index.ts", "server/authorization.ts", "scripts/active-request-uniqueness-contract-tests.mjs"],
+  "patch": {
+    "artifact": "AMMB_Round127_Appointment_Concurrency_Authorization_2026-12-10.patch",
+    "sha256": "1ee20ab0c2cdd436fac95f9b432b4342a12c0ed0b408935f6b469200a65eb604",
+    "bytes": 12536
+  },
+  "report_sha256": "6833f9ddfc46a04de566dfad6d85b488a4949700264dcec82fa63ef299504787",
+  "test_log_sha256": "f98b59369846ced03553724909ac42a242de65843ad9b8b50ae0119441e4ad1a",
+  "verification": {
+    "focused_contract_tests": "12 passed, 0 failed",
+    "full_offline_suite": "258 passed, 0 failed, 0 skipped",
+    "javascript_syntax": "passed for all .js and .mjs files",
+    "patch_replay": "clean application and byte comparison",
+    "live_mongodb_http_build_browser_e2e_deployment": "not verified"
+  },
+  "release_gate": "Production NO-GO"
+}
