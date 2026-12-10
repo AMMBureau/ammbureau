@@ -1,3 +1,13 @@
+## Round116 — complete initial 97-requirement candidate crosswalk — 10 December 2026
+
+- Completed initial source/test mapping for all 97 original backlog IDs: P0 AMMB-001–026 (Round113), P1 AMMB-027–082 (Round115), P2 AMMB-083–097 (Round116).
+- Mapping includes exact Round23 candidate paths, key file SHA-256 values, relevant tests, and explicit no-source/partial assessments.
+- This completes the initial crosswalk, **not implementation acceptance**. All 97 remain UNVERIFIED — NOT ACCEPTED; no row is production-certified.
+- Major absent capabilities include compatibility/likes, chat/chaperone messaging, member media lifecycle, payment/subscription lifecycle, usage quotas, support, custom domains and dedicated data-region routing. Build/runtime/tenant isolation/privacy/backup gates remain open.
+- See [Round116](docs/ROUND116_P2_REQUIREMENTS_083_097_ROUND23_SOURCE_MAPPING_2026-12-10.md). Production remains **NO-GO**.
+
+---
+
 ## Round115 — P1 requirements source mapping — 10 December 2026
 
 - Mapped AMMB-027–AMMB-082 to Round23 source/test paths and key file SHA-256 values.
