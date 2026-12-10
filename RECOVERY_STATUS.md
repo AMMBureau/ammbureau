@@ -423,3 +423,13 @@ Never mark AMMB production-ready until all required gates have passed.
 - Re-ran the candidate runtime preflight: **0/15 passed; 15 blocked**. Project-local dependencies and lockfile are absent; Docker/Podman/MongoDB/ClamAV are unavailable; npm registry DNS returned `ECONNREFUSED`.
 - Re-ran the build: blocked immediately at `TS2688: Cannot find type definition file for 'vite/client'`. No dependency install or application build succeeded.
 - These environment blockers are recorded in the Round127 report and evidence manifest. Offline contract/syntax results do not substitute for live runtime verification. Production remains **NO-GO**.
+
+
+## Round128 — cookie-session CSRF Origin/Referer guard — 10 December 2026
+
+- Found that the candidate's explicit mismatched-Origin check still allowed unsafe cookie-authenticated requests when Origin was absent; Referer was not checked.
+- Candidate adds a fail-closed middleware: cookie-authenticated POST/PUT/PATCH/DELETE require exact configured Origin or, only when Origin is absent, a valid same-origin HTTP(S) Referer. Explicit cross-origin Origin remains denied for bearer and cookie clients. Bearer-only requests and safe methods retain their intended behavior.
+- Full offline suite: **268 passed, 0 failed, 0 skipped**; JavaScript syntax: **75 files passed**; sequential Round125–Round128 replay applied cleanly and five changed files were byte-identical; diff whitespace check passed.
+- Round128 patch SHA-256: `0452305156a6faa9a9a5cac7425253d27d51e626b326a3431d47dba8943f4fe4`.
+- Report: [Round128 CSRF Origin/Referer remediation](docs/ROUND128_CSRF_ORIGIN_REFERER_REMEDIATION_2026-12-10.md). Manifest: [Round128 evidence manifest](recovery/evidence/AMMB_Round128_CSRF_Origin_Referer_Manifest_2026-12-10.json).
+- Candidate-only: no application source code integrated into canonical `main`; runtime preflight remains **0/15**; build remains blocked by missing `vite/client`; no live HTTP/CSRF, MongoDB, browser E2E, or deployment verification. Production remains **NO-GO**.
