@@ -1,3 +1,10 @@
+## Latest candidate implementation — Round118 (9 December 2026)
+
+- [Round118 MAC demo-data lifecycle reconstruction](docs/ROUND118_MAC_DEMO_DATA_LIFECYCLE_RECONSTRUCTION_2026-12-09.md) adds a newly named Round23-derived candidate patch for persisted MAC generation enable/disable, reversible hide/show, strict intent/completion audit, schema-driven cleanup discovery, evidence-object deletion and remaining-record verification.
+- Candidate verification: 254/254 offline tests, 71/71 JavaScript syntax checks, clean patch replay. Full build remains blocked by missing `vite/client`; runtime preflight remains 0/15.
+- Patch parts, exact manifest and replay instructions are preserved under `recovery/patches/round23/` and `recovery/evidence/`. This is not the missing historical Round72–Round76 patch chain.
+- **Candidate-only:** no application source was imported into canonical `main`; no MAC behavior is certified live. Production remains **NO-GO**.
+
 ## Latest operational status matrix — Round117 (9 December 2026)
 
 - [Round117 operational status matrix](docs/ROUND117_OPERATIONAL_STATUS_MATRIX_2026-12-09.md) classifies components as FULLY OPERATIONAL, PARTIALLY OPERATIONAL, NOT OPERATIONAL, or BLOCKED / NOT VERIFIED.
