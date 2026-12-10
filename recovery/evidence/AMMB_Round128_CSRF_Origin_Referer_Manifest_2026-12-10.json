@@ -1,0 +1,52 @@
+{
+  "round": 128,
+  "date": "2026-12-10",
+  "project": "AMMB / Africa Muslim Marriage Bureau",
+  "repository": "AMMBureau/ammbureau",
+  "status": "isolated_candidate_not_merged_not_deployed",
+  "candidate_lineage": [
+    {
+      "name": "Round23 recovery candidate archive",
+      "sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471"
+    },
+    {
+      "name": "Round125 active request uniqueness patch",
+      "sha256": "22edc10121f87d4a874c99366d5813124df81bf33ea1ec686cf094539eb619e2"
+    },
+    {
+      "name": "Round126 verification concurrency patch",
+      "sha256": "e2ff8bcacd1e19544d4aa29b2847a06fe78a69373eaaf8a00531f84a8fdad448"
+    },
+    {
+      "name": "Round127 appointment concurrency and authorization patch",
+      "sha256": "1ee20ab0c2cdd436fac95f9b432b4342a12c0ed0b408935f6b469200a65eb604"
+    }
+  ],
+  "changed_files": [
+    "package.json",
+    "scripts/csrf-origin-guard-tests.mjs",
+    "server/csrfOrigin.d.mts",
+    "server/csrfOrigin.mjs",
+    "server/index.ts"
+  ],
+  "patch": {
+    "artifact": "AMMB_Round128_CSRF_Origin_Referer_Guard_2026-12-10.patch",
+    "sha256": "0452305156a6faa9a9a5cac7425253d27d51e626b326a3431d47dba8943f4fe4",
+    "bytes": 15351
+  },
+  "report_sha256": "b4109f8331bb7d74104512c51a1bdc95f2d5012faa514ea01033ca7afc1ede9c",
+  "offline_test_log_sha256": "9e3caeece9f7390c1b2c34d40881bf48f983fd16c6eec174f33c56bb0ac8d41a",
+  "replay_test_log_sha256": "a3e2160a0ba651ea42bb9d25a8401c442132be6874586ec9af8ed479330405df",
+  "runtime_preflight_log_sha256": "03dd54ce1efb4d63c6de1a7b763c8b08c050d64663036a4f3829b6faa7df1812",
+  "build_attempt_log_sha256": "27d33f0b35c83a2754f309a72598ff9e67cd66b030ac5f6d73f08c0f679d65b7",
+  "verification": {
+    "offline_tests": "268 passed, 0 failed, 0 skipped",
+    "sequential_patch_replay": "Round125, Round126, Round127, Round128 applied cleanly; five changed files byte-identical",
+    "javascript_syntax": "75 .js/.mjs files passed",
+    "diff_whitespace_check": "passed",
+    "runtime_preflight": "0/15 passed; 15 blocked",
+    "build": "blocked at TS2688 missing vite/client",
+    "live_http_csrf_mongodb_api_browser_e2e_deployment": "not verified"
+  },
+  "release_gate": "Production NO-GO"
+}
