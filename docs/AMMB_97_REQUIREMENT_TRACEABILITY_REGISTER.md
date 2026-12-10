@@ -203,6 +203,8 @@ The following evidence is candidate-specific and must not be mistaken for canoni
 
 ### Per-requirement source evidence still required
 
+- Round114 source-level fix: AMMB-075's Round23 `NikahChecklist.ts` referenced undefined `NikahChecklistSchema` instead of declared `ChecklistSchema`. The one-line correction is preserved as a candidate patch and passes 246 offline tests, 71 syntax checks and a zero-undefined-symbol scan. Full build/runtime remain blocked; do not mark accepted. See [Round114](./ROUND114_ROUND23_NIKAH_CHECKLIST_SCHEMA_IDENTIFIER_FIX_2026-12-10.md).
+
 - Round113 P0 source mapping: AMMB-001–AMMB-026 now have candidate path/test mapping and SHA-256 evidence against the exact Round23 archive. It identifies absent federation/dedicated data-tier source, missing CSRF implementation, best-effort audit persistence, and incomplete tenant migration/erasure. These 26 remain unaccepted; the other 71 rows still require mapping. See [Round113](./ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md).
 
 For each AMMB ID, attach candidate archive/branch, exact source path(s), blob SHA-256, archive SHA-256, parent/patch lineage, implementation coverage, security/privacy implications, automated/manual acceptance tests, exact test command/result, environment, reviewer and canonical integration commit (if any). Where multiple files jointly implement one requirement, list every file. Where one file covers multiple requirements, name every affected ID in its evidence.
