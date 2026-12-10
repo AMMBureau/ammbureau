@@ -30,3 +30,12 @@
 - Copied Iteration16 CSRF, proxy-hardening and bootstrap security contract tests into an isolated Round20 workspace and ran them there: **1 passed, 13 failed**. These are static contract failures, not live exploit demonstrations. No dependencies/API/DB were started.
 - Round20's test command also omits several Iteration16 test files covering CSRF, source audit, proxy hardening, tenant aggregation and public/member discovery privacy. Preserve the later Round20 feature work while restoring these protections/tests; do not wholesale revert either snapshot.
 - Detailed findings and remediation order: [Round142 security regression audit](docs/recovery/ROUND142_ROUND20_ITERATION16_SECURITY_REGRESSION_AUDIT.md). No application source was imported into `main`; production remains **NO-GO**.
+
+
+## Round142 addendum — isolated candidate security remediation and tests — 10 December 2026
+
+- Patched a separate Round20 working copy, not canonical `main`: restored bootstrap password verification and inactive-account refusal before privilege elevation; cookie-session CSRF checks; opt-in one-hop proxy trust; Nginx XFF overwrite; placeholder-secret rejection; strict API/frontend CSP; private API service; safe tenant-isolation smoke preflight; registration setup compensation and verification-token invalidation on email delivery failure. Restored corresponding contract tests and reconciled older assertions to the stronger private API/explicit proxy model.
+- Focused security contract tests: **16 passed, 0 failed**. Combined offline suite: **260 passed, 0 failed, 0 skipped**. Node syntax checks: **74 passed, 0 failed**.
+- Runtime preflight remains **0/15 passed; 15 blocked**: dependencies and lockfile absent, Docker/Podman/MongoDB/ClamAV unavailable, npm registry DNS `ECONNREFUSED`. No TypeScript/Vite build, live API/DB, E2E, deployment or restore proof is claimed.
+- Created fresh 239-file source manifest and 240-entry ZIP candidate. Archive SHA-256: `ca109ab665ad6fab616eec27a6bd537024d6f717eca9c422455b0f6b11768a6e`; ZIP CRC validation passed. Detailed scope: [Round142 security regression audit and remediation](docs/recovery/ROUND142_ROUND20_ITERATION16_SECURITY_REGRESSION_AUDIT.md).
+- Candidate archive is a separate recovery artifact, not integrated into GitHub `main`; remaining full source lineage reconciliation is still outstanding. Production remains **NO-GO**.
