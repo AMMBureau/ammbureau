@@ -69,3 +69,16 @@
 - Current open PRs remain #60, #59, #43 and #37, all draft/evidence/design only. No PR was merged in this pass. Round125 PR #58's earlier merge is documentation/manifest only, not application integration.
 - No application source was imported, no branch-protection change was made, and no deployment was performed. Production remains **NO-GO**, **0/97** requirements production-certified.
 - Next safe recovery gate: obtain the exact Round23 archive plus Round125–130 patch files and their base candidate commit from an authorized backup or artifact store; verify each hash and byte count; replay sequentially in a clean isolated worktree; independently compare all changed files and the Round98 audit-helper lineage before integration.
+
+
+## Round138 — Round23 candidate archive integrity and overlay verification — 10 December 2026
+
+- Materialized the Library artifact `AMMB_Round23_Recovery_Candidate_Patch_2026-12-02.zip` (1,342,554 bytes) and independently inspected its ZIP structure.
+- ZIP integrity: **PASS** (`testzip` returned no corrupt entry); 250 archive entries.
+- Its preserved Round20 source manifest contains 234 file records. All 234 expected paths are present. Of these, 232 files match the original Round20 size and SHA-256 exactly; the only two differences are the expected Round23 edits to `.env.example` and `package.json`.
+- Its Round23 overlay manifest lists three files; all three match their declared byte counts and SHA-256 values exactly. The two modified source files match the overlay manifest hashes, and the third listed test file also matches its declared overlay hash.
+- Both manifests identify the same Round20 base archive SHA-256 `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`. This independently validates the Round23 candidate package against its own embedded provenance and overlay manifest.
+- This result does **not** validate missing later rounds, does not prove that Round24–130 were replayed, and does not make the Round23 candidate the current authoritative application tree. The later source-lineage gaps and divergent snapshots remain unresolved; no application source was imported into `main`.
+- Round136/137 governance workflows: #295 and #296 both completed successfully. Round137 remains current `main` head `84ed538a44fd0030708650e446a491d4a140f36f`.
+- Open PRs remain #60, #59, #43 and #37, all drafts. No open PR is eligible for merge based on the reviewed content.
+- Production remains **NO-GO**, **0/97** requirements certified. Branch protection, dependency installation, clean build, MongoDB/API runtime, browser E2E and live security verification remain unproven.
