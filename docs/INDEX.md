@@ -3,6 +3,7 @@
 **Updated:** 10 December 2026
 
 ## Current recovery and audit records
+- [Round115 P1 Requirements 027–082 Round23 Source Mapping](./ROUND115_P1_REQUIREMENTS_027_082_ROUND23_SOURCE_MAPPING_2026-12-10.md) — maps 56 P1 requirements to candidate source/test paths and SHA-256 hashes; identifies missing chat, media, compatibility, partner and service-catalog capabilities.
 - [Round114 Round23 Nikah Checklist Schema Identifier Fix](./ROUND114_ROUND23_NIKAH_CHECKLIST_SCHEMA_IDENTIFIER_FIX_2026-12-10.md) — fixes an undefined schema identifier in the isolated Round23 candidate; 246 offline tests, 71 syntax checks and zero remaining undefined-symbol diagnostics pass; build/runtime remain blocked.
 - [Round113 P0 Requirements 001–026 Round23 Source Mapping](./ROUND113_P0_REQUIREMENTS_001_026_ROUND23_SOURCE_MAPPING_2026-12-10.md) — maps the 26 P0 requirements to exact Round23 source/test paths and SHA-256 hashes; explicitly records partial, planned and release-gate gaps.
 - [Round89 Audit Invocation Transaction Inventory](./ROUND89_AUDIT_INVOCATION_TRANSACTION_INVENTORY_2026-12-07.md) — inventories 63 candidate audit invocations across 60 source lines and documents the need for route-level transactions or durable outbox/failure-injection verification; candidate-only, no runtime certification.
