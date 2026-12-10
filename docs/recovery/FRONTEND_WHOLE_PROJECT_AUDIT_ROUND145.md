@@ -36,7 +36,8 @@ The current recovered implementation has one large `src/App.tsx` containing auth
 2. Added explicit navigation landmark naming and `aria-current="page"` for the active route button.
 3. Added mobile navigation state exposure (`aria-expanded`, `aria-controls`) and a labelled backdrop that closes the drawer.
 4. Added visible keyboard focus styles, reduced-motion support, and additional narrow-screen overflow/layout protections.
-5. Added a frontend accessibility contract test suite and included it in `test:offline`.
+5. Centralized typed role/page definitions, role labels and role-aware navigation in `src/app/navigation.ts`; the platform-admin navigation entry remains explicitly gated by the platform role.
+6. Added a frontend accessibility/navigation contract test suite and included it in `test:offline`; updated the moderation UI contract to follow the centralized navigation registry.
 
 ## Frontend work still required
 
@@ -51,7 +52,7 @@ The current recovered implementation has one large `src/App.tsx` containing auth
 
 ### P1 — modularization and interaction quality
 - Split `App.tsx` into `app/`, `layouts/`, `pages/`, `features/`, `components/`, `hooks/`, `services/`, `types/`, and `styles/` with stable module boundaries.
-- Extract the authenticated shell, navigation registry, page headers, loading/error/empty states, dialogs, accessible form controls, data tables, tabs, cards and status primitives.
+- Extract the authenticated shell, page headers, loading/error/empty states, dialogs, accessible form controls, data tables, tabs, cards and status primitives.
 - Introduce typed query/mutation hooks with request cancellation, stale-response protection, consistent error handling and loading states.
 - Build complete profile tabs: Bio & Deen, Family & Background, Compatibility, Media & Privacy, with explicit visibility controls and consent-aware media handling.
 - Build discovery filters, saved-search management, match cards and profile comparison with privacy-safe defaults.
@@ -70,9 +71,9 @@ The current recovered implementation has one large `src/App.tsx` containing auth
 
 ## Verification performed in this round
 
-- Added frontend accessibility contract tests: 5/5 passed.
-- Combined offline suite: 271 passed, 0 failed, 0 skipped.
-- Node syntax checks: 76 checked, 0 failed.
+- Added frontend accessibility/navigation contract tests: **6/6 passed**.
+- Combined offline suite: **272 passed, 0 failed, 0 skipped**.
+- Node syntax checks: **76 checked, 0 failed**.
 - Dependency installation, TypeScript build, Vite build, browser E2E and live API tests were not run because project dependencies are absent and the lockfile is missing in this workspace.
 
 ## Release gate
