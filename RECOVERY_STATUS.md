@@ -1,3 +1,15 @@
+# AMMB Recovery Status — live update 10 December 2026
+
+- PR #46 merged successfully into `main` (merge commit `251f19e3aca524bef12d7df49cf51982fda889d0`). It adds the 97-original-requirement register, 26-workstream/7-phase reconciliation and Round111 archive replay evidence.
+- The register uses the exact 97 requirement names and acceptance criteria from the original implementation backlog. All 97 remain UNVERIFIED — NOT ACCEPTED until row-level candidate source/hash and runtime evidence is mapped. Issue [#47](https://github.com/AMMBureau/ammbureau/issues/47) tracks that mapping.
+- Round111 freshly verified Round20/Round23 archive lineage and reran Round23 offline tests (246 passed) and syntax checks (71 passed). Round24's 17-file manifest is present, but its source payload is absent; do not replay later patches across that gap. See [Round111](docs/ROUND111_ROUND20_ROUND23_ARCHIVE_REPLAY_AND_ROUND24_SOURCE_GAP_2026-12-10.md).
+- Round112 freshly confirms Round23 runtime preflight **0/15**, build failure TS2688 for missing `vite/client`, npm registry `ECONNREFUSED`, no lockfile, and unavailable Docker/Podman/MongoDB/ClamAV tools. See [Round112](docs/ROUND112_ROUND23_RUNTIME_PREFLIGHT_AND_BUILD_BLOCKER_RECHECK_2026-12-10.md).
+- GitHub main remains recovery/governance-only: no root application `package.json`, backend `server/` tree, frontend `src/` tree or lockfile. No application source was imported into main.
+- Documentation governance Actions run #201 and latest main run #204 succeeded; they validate recovery documentation only, not application build/runtime.
+- Source recovery issue [#30](https://github.com/AMMBureau/ammbureau/issues/30) and dependency/build issue [#6](https://github.com/AMMBureau/ammbureau/issues/6) remain open. Production remains **NO-GO**.
+
+---
+
 ## Round110 — Round29 branch-copy verification — 6 December 2026
 
 - Fetched both preserved Round29 source files back from PR #43 and independently re-hashed their UTF-8 bytes. Both exact byte sizes and SHA-256 hashes match the Round29 manifest.
