@@ -22,6 +22,7 @@ Added four regression contracts to `scripts/events-workspace-extraction-tests.mj
 
 - `npm run test:offline`: **271 passed, 0 failed, 0 skipped**.
 - `node --check` across all candidate `.mjs` files: passed.
+- Global TypeScript `transpileModule` syntax pass across 12 `.ts`/`.tsx` source files: **0 syntax diagnostics**. This is a syntax transpilation check, not a full typecheck.
 - Full TypeScript/Vite build: blocked at `TS2688`, missing `vite/client` type definitions.
 - Runtime preflight: **0/15 passed; 15 blocked**. Project-local dependencies and lockfile are absent; Docker/Podman/MongoDB/ClamAV tools are unavailable; npm registry DNS returns `ECONNREFUSED`.
 
