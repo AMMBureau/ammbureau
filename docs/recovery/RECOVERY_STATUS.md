@@ -14,7 +14,7 @@
 - Offline suite: **279 passed, 0 failed, 0 skipped**.
 - Focused demo-data/frontend checks: **30 passed, 0 failed**.
 - Candidate archive: `AMMB_Round150_Frontend_Demo_Data_Component_Candidate.zip`.
-- SHA-256: `3738feedf1e1460f6ba690da4c433f616c4bcf107306447df908cbb0f786570b`.
+- SHA-256: `57a3aff5684a20f7b315774f1f1b19ed6a4f502c122a6db3fe516608456a610d`.
 
 ## Outstanding blockers
 1. The application source lineage and candidate reconciliation must be completed before source integration.
