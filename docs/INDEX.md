@@ -1,3 +1,11 @@
+# Latest recovery and QA update — 11 December 2026
+
+- [Round153 whole-project frontend audit](./recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND153.md) — extracts the member notification inbox panel from the isolated Round152 candidate; reports 282 offline tests, 16 focused frontend contract tests and 76 syntax checks passing. Build, dependency install, lockfile, live API/MongoDB and browser E2E remain unverified. Candidate archive SHA-256: `60449dd7180455e5a26247c1ea6c8a0afa1d01cf6df540d5f462580be521c3bc`; application source is not integrated into canonical `main`.
+- Latest canonical-main documentation commits: README status synchronization `b6a17f553e253df9ff60e173171bf3e1bfbecb5d`; recovery status synchronization `1a3728b7698e04609ead4e123c26b0275165e454`. Actions run #340 passed recovery-governance checks only.
+- Live branch API still reports `main.protected=false`; issue #1 remains open for repository-owner ruleset/branch-protection configuration. Production remains **NO-GO; 0/97 requirements production-certified**.
+
+---
+
 # Latest recovery and QA updates — 10 December 2026
 
 - [Round125 Active-Request Uniqueness Remediation Candidate](./ROUND125_ACTIVE_REQUEST_UNIQUENESS_REMEDIATION_2026-12-10.md) — preserves the Round23-derived candidate patch manifest; 256 offline tests and clean replay pass; database/build runtime remains unverified.
