@@ -1,0 +1,27 @@
+# AMMB Recovery Status
+
+**Status:** Recovery candidate work is progressing; production remains **NO-GO**.
+
+## Canonical repository
+- https://github.com/AMMBureau/ammbureau
+- Application-source recovery candidates are isolated and are not represented as integrated application source on `main`.
+
+## Latest frontend candidate: Round150
+- Extracted the MAC demo-data panel into `src/components/DemoDataPanel.tsx`.
+- Preserved both tenant Master Admin Console and Platform Admin mounts.
+- Updated demo-data safety tests to inspect the extracted component.
+- Added a frontend extraction contract.
+- Offline suite: **279 passed, 0 failed, 0 skipped**.
+- Focused demo-data/frontend checks: **30 passed, 0 failed**.
+- Candidate archive: `AMMB_Round150_Frontend_Demo_Data_Component_Candidate.zip`.
+- SHA-256: `3738feedf1e1460f6ba690da4c433f616c4bcf107306447df908cbb0f786570b`.
+
+## Outstanding blockers
+1. The application source lineage and candidate reconciliation must be completed before source integration.
+2. Dependencies and a reproducible package lockfile remain unavailable; Vite/TypeScript production build is blocked by missing `vite/client` definitions.
+3. Browser E2E, live API, MongoDB runtime, secure evidence malware scanning, and role-by-role tenant runtime verification remain unverified.
+4. Feature-page decomposition, typed API models, complete role workflows, accessibility and responsive browser checks remain outstanding.
+5. Privacy erasure execution and backup propagation, deployment security, monitoring, backup restore and release controls require runtime evidence.
+
+## Release rule
+Offline contract tests do not certify production readiness. Do not merge or deploy the isolated application candidate as a release until authoritative source reconciliation, reproducible build, runtime, security, privacy, tenant-isolation, E2E and operational gates pass.
