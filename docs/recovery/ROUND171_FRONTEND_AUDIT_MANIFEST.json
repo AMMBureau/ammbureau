@@ -1,0 +1,12 @@
+{
+  "round":171,
+  "date":"2026-12-11",
+  "source_candidate":"AMMB_Round170_Candidate_Source_2026-12-11.zip",
+  "source_candidate_sha256":"9f15551cffe2e1561c5b86a5cdac9f1fd782d88d76bac3a69c578ae7defcfa50",
+  "audit_type":"static frontend inventory and reproducible offline verification",
+  "frontend_inventory":{"src_files":11,"app_tsx_bytes":103879,"app_tsx_physical_lines":102,"styles_css_bytes":17346,"page_render_branches":15,"declared_roles":8},
+  "verified_gaps":["private messaging and media not implemented","MFA QR rendering absent; manual secret/URI entry remains","monolithic App.tsx requires feature decomposition","accessibility acceptance absent","localization acceptance absent","browser E2E absent","main lacks package.json, src/App.tsx and server/index.ts"],
+  "verification":{"zip_entries":250,"zip_crc":"PASS","offline_tests":"260 passed, 0 failed, 0 skipped","runtime_preflight":"0/15 passed; 15 blocked","build":"blocked: TS2688 missing vite/client","npm_registry":"ECONNREFUSED"},
+  "disposition":"PARTIALLY IMPLEMENTED — NOT INTEGRATED — NOT ACCEPTED",
+  "production":"NO-GO"
+}
