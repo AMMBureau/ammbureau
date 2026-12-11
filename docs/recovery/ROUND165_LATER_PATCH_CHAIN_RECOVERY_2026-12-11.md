@@ -21,20 +21,23 @@ The Round31 archive's manifest describes the candidate-only evidence-storage roo
 
 ## Round30 parent gap
 
-The recovered Round30 item is a **verification-evidence archive**, not the required `AMMB_Round30_Recovery_Candidate_Patch_2026-12-02.zip`. Its manifest identifies Round29 as the base and lists ten changed paths, including `.env.example`, API/status docs, evidence storage implementation and tests. Round31 explicitly requires a Round30 recovery archive with SHA-256 `a9df069e7f199c67efbda1f13078e8df3a3127967a57e426e95c9030b5d71210`. The actual Round30 source patch archive was not found in the current Library inventory.
+The recovered Round30 item is a **verification-evidence archive**, not the required `AMMB_Round30_Recovery_Candidate_Patch_2026-12-02.zip`. Its checksum sidecar explicitly records the required source archive SHA-256 as `a9df069e7f199c67efbda1f13078e8df3a3127967a57e426e95c9030b5d71210`. Round31 explicitly requires this archive. The actual Round30 source patch archive was not found in the current Library inventory.
 
 Round29 evidence contains only two source files plus a manifest, not the complete Round29 source candidate. Round24–27 and Round30 evidence bundles are primarily logs/manifests/reports rather than complete source snapshots. Therefore, no complete Round24–30 base chain has been reconstructed.
 
-## Later rounds
+## Later rounds and Round68 finding
 
 The current Library inventory contains Round39–Round42 checksums/build/preflight records and a Round42 patch manifest, but no corresponding full-source patch archives were found in the scanned inventory. Round43 checksum sidecars are present, but no Round43 full-source archive was identified. Checksum sidecars alone are not source payloads.
+
+A separate `ROUND68_VERIFICATION_SUMMARY.md` (dated 4 December 2026) was recovered. It records an isolated Round68 patch based on an exact Round67 candidate ZIP with SHA-256 `ee47a3d6ebac30b5d79368cffa769ffeebcdb6fffa63d72dca1406cec1e527e2`. Round68 refreshed the authorization route inventory to exactly 106 routes and added source-line freshness/duplicate method-path regression checks. Its stated tests are 6 route-audit checks and 251 offline tests, with no build/runtime claim. **The Round67 source ZIP and Round68 source patch ZIP were not located**, so this later evidence cannot yet be replayed or independently reproduced from source payloads. It is a useful recovery lead, not proof of integration.
 
 ## Safety and integration decision
 
 - Do not cherry-pick or replay Round31–38 onto Round23: their documented parent chain starts from the missing Round30 candidate.
 - Do not use individual changed files as if they were independent patches; several overwrite shared files such as `server/index.ts`, tenant tests and implementation-status docs.
-- Preserve all recovered ZIPs and checksums. Continue searching for the exact Round30 archive and missing Round39–43 payloads.
-- Once the exact Round30 parent is recovered, verify each manifest and parent hash in sequence, reconstruct a complete candidate, rerun the full offline suite, then attempt dependency install/typecheck/build/runtime checks.
+- Do not treat Round68's verification summary as its source patch.
+- Preserve all recovered ZIPs and checksums. Continue searching for the exact Round30 archive, Round67/68 source payloads, and missing Round39–43 payloads.
+- Once a parent/source chain is recovered, verify each manifest and parent hash in sequence, reconstruct a complete candidate, rerun the full offline suite, then attempt dependency install/typecheck/build/runtime checks.
 - Do not merge application source to main until provenance, complete-tree tests, dependency lockfile, build, and runtime acceptance gates pass.
 
 ## Current repository/release state
@@ -44,7 +47,7 @@ Canonical `main` remains documentation/recovery-only, not a runnable integrated 
 ## Next actions
 
 1. Locate or recover the exact Round30 source patch matching the manifest's required SHA-256.
-2. Search alternate Library folders/duplicate artifacts for Round39–43 full patch archives.
+2. Search alternate Library folders/duplicate artifacts for Round67 and Round68 source archives, and Round39–43 full patch archives.
 3. Verify Round36–38 and Round39–43 sidecars against actual payloads as they are recovered.
-4. Reconstruct the candidate chain without overwriting the current documentation-only main.
+4. Reconstruct candidate chains without overwriting the current documentation-only main.
 5. Complete dependency, build, runtime, tenant-boundary, moderation-evidence, privacy-erasure, demo-data and browser acceptance checks.
