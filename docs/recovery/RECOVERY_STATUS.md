@@ -25,3 +25,14 @@
 
 ## Release rule
 Offline contract tests do not certify production readiness. Do not merge or deploy the isolated application candidate as a release until authoritative source reconciliation, reproducible build, runtime, security, privacy, tenant-isolation, E2E and operational gates pass.
+
+
+## Round151 frontend update
+
+- Extracted the moderation case desk into `src/components/ModerationWorkspace.tsx`, preserving case/appeal queues, evidence controls, step-up MFA, enforcement and independent appeal review.
+- Offline suite: **280 passed, 0 failed, 0 skipped**; focused moderation/frontend checks: **26 passed**; JavaScript syntax: **76 passed**.
+- TypeScript/Vite build remains blocked by missing `vite/client` definitions and unavailable dependencies/lockfile.
+- Candidate archive: `AMMB_Round151_Frontend_Moderation_Component_Candidate.zip`.
+- SHA-256: `5d39aad45deb93a5666c0cc0a6c1c5c5bc9204014314fdcd5b4d22a71a126a89`.
+- Full report: https://github.com/AMMBureau/ammbureau/blob/main/docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND151.md
+- Production remains **NO-GO**; candidate application source remains isolated and is not merged into `main`.
