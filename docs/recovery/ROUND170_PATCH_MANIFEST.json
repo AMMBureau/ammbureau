@@ -1,0 +1,32 @@
+{
+  "round": 170,
+  "date": "2026-12-11",
+  "base_candidate": "AMMB_Round168_Candidate_Source_2026-12-11.zip",
+  "base_sha256": "f7de5bdcd36b3096af435f471fd5b01f19936320637abb80cb1e24459eeb4a14",
+  "recovered_round67_patch": {
+    "commit": "19171ebcdcd5f46a57f5cd07678741439dd3b491",
+    "path": "recovery/patches/ROUND67_TENANT_DEMO_METADATA_HARDENING.diff",
+    "blob_sha": "8f8bef37c0f966e74d7422c1db7c3d571ba5e2eb",
+    "declared_base_round63_sha256": "9a97c675b00f3dcd8a0ef17623e3636a08251858579abb7db00621cff9717072"
+  },
+  "additional_round38_source_sha256": "604b4929c87d02ddd28ade5ce9ea2427ae439f41398ddf959e84a9e8595758ce",
+  "scope": "Independent path-level behavioral port of Round67 tenant/demo metadata ownership hardening onto Round168; not exact historical replay.",
+  "files": [
+    {"path":"server/tenantQuerySafety.mjs","size_bytes":2190,"sha256":"90786fac3f5a70427d27db52e9aac95b30a1f0fbb2de53546200d5cc8bd5fac9"},
+    {"path":"server/tenantContext.ts","size_bytes":6046,"sha256":"cab8746461132de03c64cba831cb6e0490f78157fcc1c43e13906de264c0bd54"},
+    {"path":"scripts/tenant-query-safety-tests.mjs","size_bytes":3773,"sha256":"123bd78422426bb890879226c89a458b75ef30e6fd31ac7e4dd5aef41bc39225"},
+    {"path":"scripts/tenant-boundary-contract-tests.mjs","size_bytes":3735,"sha256":"2e835ab2b2e4679f1b35a42b74914acca4818744c7527350f59cdf476e5f198b"},
+    {"path":"scripts/demo-data-safety-tests.mjs","size_bytes":3489,"sha256":"95362937d90d45534fae4f6b91311ccb0640e7f30da578f38c590d12b8996d39"},
+    {"path":"docs/recovery/ROUND170_TENANT_DEMO_METADATA_OWNERSHIP_PORT_2026-12-11.md","size_bytes":3777,"sha256":"4f69054e4fd7f5c36389a0f44a4742a0aaeadfe4301438e8e0d58f48c0a413ef"}
+  ],
+  "verification": {
+    "focused_tests": "18 passed, 0 failed",
+    "offline_contract_tests": "260 passed, 0 failed, 0 skipped",
+    "javascript_syntax": "73 files passed",
+    "runtime_preflight": "0/15 passed; 15 blocked",
+    "build": "blocked: TS2688 missing vite/client type definitions",
+    "live_runtime": "not verified",
+    "production": "NO-GO",
+    "canonical_main_source_merge": false
+  }
+}
