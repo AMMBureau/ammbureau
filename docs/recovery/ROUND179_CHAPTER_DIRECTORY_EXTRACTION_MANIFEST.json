@@ -1,0 +1,23 @@
+{
+  "round": 179,
+  "title": "Regional chapter directory extraction",
+  "date": "2026-12-11",
+  "parent_candidate": "Round170-derived isolated candidate",
+  "candidate_only": true,
+  "canonical_main_application_source_integrated": false,
+  "files_changed": [
+    "src/App.tsx",
+    "src/components/ChapterDirectory.tsx",
+    "scripts/chapter-directory-extraction-tests.mjs",
+    "package.json"
+  ],
+  "offline_tests": {"passed": 267, "failed": 0, "skipped": 0},
+  "focused_tests": 2,
+  "build": {"status": "not_verified", "known_blocker": "TS2688 missing vite/client definitions"},
+  "runtime_preflight": {"last_verified_passed": 0, "last_verified_blocked": 15},
+  "patch_archive": {
+    "filename": "AMMB_Round179_Chapter_Directory_Extraction_Patch_2026-12-11.zip",
+    "sha256": "6b04ebe63ac6adecafda74f68c3559dee2348a2f7c76314eb7a77e9ed20bc2b4"
+  },
+  "production": "NO-GO"
+}
