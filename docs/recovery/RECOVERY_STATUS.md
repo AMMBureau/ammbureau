@@ -48,3 +48,15 @@ Offline contract tests do not certify production readiness. Do not merge or depl
 - SHA-256: `77ccdf2fc1281848c3c12d86131316a32aeb416e141f653845ed81be7aedcce4`.
 - Full report: https://github.com/AMMBureau/ammbureau/blob/main/docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND152.md
 - Production remains **NO-GO**; recovered application source remains isolated and is not merged into `main`.
+
+
+## Round153 frontend update
+
+- Extracted the member notification inbox into `src/components/NotificationInboxPanel.tsx`, preserving unread count, refresh, individual read and mark-all-read actions.
+- Kept API requests and account/tenant context in the parent; the component receives data and explicit callbacks.
+- Offline suite: **282 passed, 0 failed, 0 skipped**; focused frontend contract checks: **16 passed**; JavaScript syntax: **76 passed**.
+- TypeScript/Vite build was attempted and remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`; dependencies and lockfile remain unavailable.
+- Candidate archive: `AMMB_Round153_Frontend_Notification_Inbox_Component_Candidate.zip`.
+- SHA-256: `60449dd7180455e5a26247c1ea6c8a0afa1d01cf6df540d5f462580be521c3bc`.
+- Full report: https://github.com/AMMBureau/ammbureau/blob/main/docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND153.md
+- Production remains **NO-GO**; recovered application source remains isolated and is not merged into `main`.
