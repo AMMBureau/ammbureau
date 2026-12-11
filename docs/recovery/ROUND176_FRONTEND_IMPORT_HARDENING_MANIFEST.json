@@ -1,0 +1,17 @@
+{
+  "round": 176,
+  "title": "Frontend import hardening",
+  "date": "2026-12-11",
+  "parent": "Round175 isolated candidate",
+  "candidate_only": true,
+  "canonical_main_source_integrated": false,
+  "offline_tests": {"passed": 263, "failed": 0, "skipped": 0},
+  "new_regression_test": "scripts/frontend-import-contract-tests.mjs",
+  "build": {"status": "blocked", "reason": "TS2688 missing vite/client definitions"},
+  "runtime_preflight": {"passed": 0, "blocked": 15},
+  "patch_archive": {
+    "filename": "AMMB_Round176_Frontend_Import_Hardening_Patch_2026-12-11.zip",
+    "sha256": "62f3ab4279af1352044ec990d8818b296b0be907c79824457df277f55a9b6bc5"
+  },
+  "production": "NO-GO"
+}
