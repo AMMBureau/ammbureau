@@ -1,0 +1,22 @@
+{
+  "round": 173,
+  "title": "Frontend authentication component extraction",
+  "date": "2026-12-11",
+  "parent_candidate": {
+    "round": 170,
+    "sha256": "9f15551cffe2e1561c5b86a5cdac9f1fd782d88d76bac3a69c578ae7defcfa50"
+  },
+  "patch_archive": {
+    "filename": "AMMB_Round173_Frontend_Auth_Modularization_Patch_2026-12-11.zip",
+    "sha256": "492b1e463c6a9a183987615bab77b1ef0ec25f270103aa9ab9b39615f1ef9a0d"
+  },
+  "candidate_only": true,
+  "canonical_main_source_integrated": false,
+  "offline_tests": {"passed": 261, "failed": 0, "skipped": 0},
+  "mjs_syntax_checks": "passed",
+  "build": {"status": "blocked", "reason": "TS2688: missing vite/client type definitions"},
+  "runtime_preflight": {"passed": 0, "blocked": 15},
+  "mfa_qr_rendering": "not implemented",
+  "browser_acceptance": "outstanding",
+  "production": "NO-GO"
+}
