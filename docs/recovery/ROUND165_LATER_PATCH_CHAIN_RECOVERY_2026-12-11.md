@@ -31,6 +31,10 @@ The current Library inventory contains Round39–Round42 checksums/build/preflig
 
 A separate `ROUND68_VERIFICATION_SUMMARY.md` (dated 4 December 2026) was recovered. It records an isolated Round68 patch based on an exact Round67 candidate ZIP with SHA-256 `ee47a3d6ebac30b5d79368cffa769ffeebcdb6fffa63d72dca1406cec1e527e2`. Round68 refreshed the authorization route inventory to exactly 106 routes and added source-line freshness/duplicate method-path regression checks. Its stated tests are 6 route-audit checks and 251 offline tests, with no build/runtime claim. **The Round67 source ZIP and Round68 source patch ZIP were not located**, so this later evidence cannot yet be replayed or independently reproduced from source payloads. It is a useful recovery lead, not proof of integration.
 
+## Later Round129–131 evidence lead
+
+The Library contains only a 35-byte `ROUND130_REVERSE_PATCH_CHECK_2026-12-10.txt` whose entire content is `Round130 reverse patch check: PASS`. Prior handoff records identify a Round129 patch (40,812 bytes; SHA-256 prefix `e2d735db…`) and Round130 patch (55,521 bytes; SHA-256 prefix `fee88248…`), plus an isolated 284-test result and sequential Round129–130 replay claim. However, the actual patch payload bytes and exact Round130 base commit were not found in the currently accessible Library or working container. The one-line reverse-check marker is not enough to reproduce or validate the patch. A Round131 lineage-evidence reference is noted in prior handoff, but its complete artifact was not recovered in this pass. These records remain leads only; they do not supersede the verified Round23 full-source candidate or establish canonical integration.
+
 ## Safety and integration decision
 
 - Do not cherry-pick or replay Round31–38 onto Round23: their documented parent chain starts from the missing Round30 candidate.
