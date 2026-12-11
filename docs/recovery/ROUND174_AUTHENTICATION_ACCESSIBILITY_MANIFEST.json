@@ -1,0 +1,17 @@
+{
+  "round": 174,
+  "title": "Authentication screen accessibility pass",
+  "date": "2026-12-11",
+  "parent_round": 170,
+  "includes_round": [172, 173],
+  "candidate_only": true,
+  "canonical_main_source_integrated": false,
+  "offline_tests": {"passed": 262, "failed": 0, "skipped": 0},
+  "mjs_syntax_checks": "passed",
+  "build": {"status": "blocked", "reason": "TS2688 missing vite/client type definitions"},
+  "runtime_preflight": {"passed": 0, "blocked": 15},
+  "browser_accessibility_acceptance": "outstanding",
+  "mfa_qr_rendering": "not implemented",
+  "production": "NO-GO",
+  "patch_archive_sha256": "093ba552a854c86b621f0d301aa883c7a347e6bcc7efae13d35fc6a646af65c5"
+}
