@@ -1,3 +1,20 @@
+# Current recovery status — 11 December 2026
+
+**Release decision: NO-GO.** The canonical `main` branch remains recovery/governance documentation, not an integrated runnable AMMB application. Do not treat isolated candidate archives or documentation CI as production verification.
+
+- Latest recorded frontend candidate: **Round153** — [whole-project frontend audit](docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND153.md).
+- Round153 extracted the member notification inbox component. Its isolated candidate reports **282 offline tests passed**, **16 focused frontend contract tests passed**, and **76 JavaScript syntax checks passed**.
+- The TypeScript/Vite build remains blocked by missing `vite/client` type definitions; dependencies and a lockfile remain unavailable. Live API/MongoDB, browser E2E, visual QA and deployment remain unverified.
+- Round153 source archive SHA-256: `60449dd7180455e5a26247c1ea6c8a0afa1d01cf6df540d5f462580be521c3bc`. The archive is a candidate artifact, not canonical source integration.
+- The 97-requirement crosswalk remains candidate evidence; **0/97 requirements are production-certified**.
+- Open PRs #59 and #60 are recovery-evidence/documentation PRs. PR #43 is incomplete source evidence; PR #37 is an architecture design. None is eligible for automatic application-source merge.
+- The active GitHub Actions workflow is documentation/recovery governance only. A passing run does not establish an application build or runtime.
+- Main-branch protection, complete source-lineage recovery, reproducible dependencies/build, disposable MongoDB/API tests, security/privacy acceptance, browser E2E and operational release gates remain outstanding.
+
+See [RECOVERY_STATUS.md](RECOVERY_STATUS.md), [recovery status history](docs/recovery/RECOVERY_STATUS.md), and the linked Round153 audit for scope and evidence boundaries.
+
+---
+
 ## Latest candidate implementation — Round118 (9 December 2026)
 
 - [Round118 MAC demo-data lifecycle reconstruction](docs/ROUND118_MAC_DEMO_DATA_LIFECYCLE_RECONSTRUCTION_2026-12-09.md) adds a newly named Round23-derived candidate patch for persisted MAC generation enable/disable, reversible hide/show, strict intent/completion audit, schema-driven cleanup discovery, evidence-object deletion and remaining-record verification.
