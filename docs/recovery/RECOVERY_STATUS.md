@@ -36,3 +36,15 @@ Offline contract tests do not certify production readiness. Do not merge or depl
 - SHA-256: `5d39aad45deb93a5666c0cc0a6c1c5c5bc9204014314fdcd5b4d22a71a126a89`.
 - Full report: https://github.com/AMMBureau/ammbureau/blob/main/docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND151.md
 - Production remains **NO-GO**; candidate application source remains isolated and is not merged into `main`.
+
+
+## Round152 frontend update
+
+- Extracted the authenticated member overview/dashboard landing into `src/components/OverviewWorkspace.tsx`.
+- Preserved profile/role/discovery/events summaries, onboarding checklist, community principles and profile navigation.
+- Offline suite: **281 passed, 0 failed, 0 skipped**; focused frontend checks: **15 passed**; JavaScript syntax: **76 passed**.
+- TypeScript/Vite build remains blocked by missing `vite/client` definitions and unavailable dependencies/lockfile.
+- Candidate archive: `AMMB_Round152_Frontend_Overview_Component_Candidate.zip`.
+- SHA-256: `77ccdf2fc1281848c3c12d86131316a32aeb416e141f653845ed81be7aedcce4`.
+- Full report: https://github.com/AMMBureau/ammbureau/blob/main/docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND152.md
+- Production remains **NO-GO**; recovered application source remains isolated and is not merged into `main`.
