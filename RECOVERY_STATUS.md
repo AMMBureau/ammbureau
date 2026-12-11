@@ -1,3 +1,14 @@
+## Round164 — verified source lineage and runtime recheck — 11 December 2026
+
+- Recovered the exact Round20 source archive from the preserved handoff bundle and verified its SHA-256 against the Round23 source manifest.
+- Verified all 233 original source files represented by the Round23 manifest against the exact Round20 archive; Round23 patch-manifest entries match their declared hashes.
+- Fresh Round23 candidate tests: 246 passed, 0 failed, 0 skipped; 71 `.mjs` syntax checks passed.
+- Runtime preflight: 0/15 passed; dependencies/lockfile, Docker/Podman, MongoDB tools and ClamAV unavailable; npm registry DNS returned ECONNREFUSED and the install attempt timed out.
+- Report: [Round164 source verification](docs/recovery/ROUND164_ROUND20_ROUND23_SOURCE_VERIFICATION_2026-12-11.md).
+- Evidence-only update; no application source imported into canonical `main`. Production remains NO-GO; 0/97 requirements production-certified.
+
+---
+
 ## Current frontend recovery update — Round153 — 11 December 2026
 
 - Latest isolated frontend candidate: [Round153 whole-project frontend audit](docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND153.md).
