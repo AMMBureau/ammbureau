@@ -1,0 +1,17 @@
+{
+  "round": 177,
+  "title": "Moderation workspace frontend extraction",
+  "date": "2026-12-11",
+  "parent": "Round176 isolated candidate",
+  "candidate_only": true,
+  "canonical_main_source_integrated": false,
+  "offline_tests": {"passed": 265, "failed": 0, "skipped": 0},
+  "mjs_syntax_checks": "passed",
+  "build": {"status": "blocked", "reason": "missing vite/client type definitions"},
+  "runtime_preflight": {"last_verified": {"passed": 0, "blocked": 15}},
+  "patch_archive": {
+    "filename": "AMMB_Round177_Moderation_Workspace_Modularization_Patch_2026-12-11.zip",
+    "sha256": "58813dd4dafa19a3b08fd4ce885347625c3f830bec131141d29c54cfbe5e37eb"
+  },
+  "production": "NO-GO"
+}
