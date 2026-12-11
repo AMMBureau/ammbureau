@@ -1,0 +1,17 @@
+{
+  "round": 175,
+  "title": "Frontend demo-data panel extraction",
+  "date": "2026-12-11",
+  "parent_round": 170,
+  "includes_round": [172, 173, 174],
+  "candidate_only": true,
+  "canonical_main_source_integrated": false,
+  "offline_tests": {"passed": 262, "failed": 0, "skipped": 0},
+  "mjs_syntax_checks": "passed",
+  "build": {"status": "blocked", "reason": "TS2688 missing vite/client type definitions"},
+  "runtime_preflight": {"passed": 0, "blocked": 15},
+  "live_mac_acceptance": "outstanding",
+  "browser_accessibility_acceptance": "outstanding",
+  "production": "NO-GO",
+  "patch_archive_sha256": "541860fc0f20381fcec8d738c3468e110e899b71b09114bf82596261caba2089"
+}
