@@ -1,3 +1,4 @@
+- [Round155 complete handoff integrity and incremental patch-chain gap audit](./recovery/ROUND155_HANDOFF_INTEGRITY_AND_PATCH_CHAIN_GAP_2026-12-11.md) — independently verifies all 85 embedded source archives against the handoff SHA-256 manifest and freshly reruns the isolated Round23 suite (246/246); confirms Round24/25 patch ZIP payloads are absent despite their verification evidence, so sequential replay cannot advance beyond Round23.
 - [Round154 Round20/Round23 source replay verification](./recovery/ROUND154_ROUND20_ROUND23_REPLAY_VERIFICATION_2026-12-11.md) — verifies all 234 Round20 manifest files, all three Round23 patch payloads, and freshly reproduces 246 offline tests; build is blocked at missing vite/client and runtime preflight is 0/15. Candidate-only; no application source integrated.
 # Latest recovery and QA update — 11 December 2026
 
