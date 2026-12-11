@@ -39,7 +39,7 @@ The evidence records the following expected hashes and parent chain:
 - Round25 verification log reports 257 offline tests passed; its build failed at missing `vite/client`; runtime preflight was 0/15.
 - Evidence logs and manifests prove what was declared and tested at the time; they do **not** reconstruct the missing source bytes or establish that those patches can be replayed now.
 
-The absence of Round24/25 patch bytes is a hard sequential replay boundary. Round26 onward must not be replayed against Round23 as if the missing parent changes were present. Do not synthesize source files from the reports or copy later files into application paths without the exact parent chain.
+The absence of Round24/25 patch bytes is a hard sequential replay boundary. A fresh Library ZIP inventory also found Round26, Round27, Round28, Round29 and Round30 verification/evidence records where available, but no corresponding complete Round26–Round30 candidate patch ZIPs. Round29's separately preserved two-file branch is explicitly incomplete (six of eight manifest changes are missing and its Round28 parent is absent). Later Round31–Round38 patch ZIPs are present, but they cannot be replayed safely without the exact missing parent sequence. Round26 onward must not be replayed against Round23 as if the missing parent changes were present. Do not synthesize source files from reports or copy later files into application paths without the exact parent chain.
 
 ## 4. Current safe execution plan
 
