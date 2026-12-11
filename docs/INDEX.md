@@ -1,3 +1,4 @@
+- [Round154 Round20/Round23 source replay verification](./recovery/ROUND154_ROUND20_ROUND23_REPLAY_VERIFICATION_2026-12-11.md) — verifies all 234 Round20 manifest files, all three Round23 patch payloads, and freshly reproduces 246 offline tests; build is blocked at missing vite/client and runtime preflight is 0/15. Candidate-only; no application source integrated.
 # Latest recovery and QA update — 11 December 2026
 
 - [Round153 whole-project frontend audit](./recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND153.md) — extracts the member notification inbox panel from the isolated Round152 candidate; reports 282 offline tests, 16 focused frontend contract tests and 76 syntax checks passing. Build, dependency install, lockfile, live API/MongoDB and browser E2E remain unverified. Candidate archive SHA-256: `60449dd7180455e5a26247c1ea6c8a0afa1d01cf6df540d5f462580be521c3bc`; application source is not integrated into canonical `main`.
