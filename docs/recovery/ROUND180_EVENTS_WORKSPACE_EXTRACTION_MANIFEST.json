@@ -1,0 +1,26 @@
+{
+  "round": 180,
+  "title": "Community Events workspace extraction",
+  "date": "2026-12-11",
+  "parent_candidate": "Round179-derived isolated candidate",
+  "candidate_only": true,
+  "canonical_main_application_source_integrated": false,
+  "changed_candidate_files": [
+    "src/App.tsx",
+    "src/components/EventsWorkspace.tsx",
+    "package.json",
+    "scripts/events-workspace-extraction-tests.mjs"
+  ],
+  "offline_tests": {"passed": 271, "failed": 0, "skipped": 0},
+  "mjs_syntax_checks": "passed",
+  "build": {"status": "blocked", "reason": "TS2688 missing vite/client type definitions"},
+  "runtime_preflight": {"passed": 0, "blocked": 15},
+  "patch_overlay": {
+    "filename": "AMMB_Round180_Events_Workspace_Extraction_Overlay_2026-12-11.zip",
+    "sha256": "ab13542c8e5cc504adf785077b9332121b5459e68b9aea8db1243c1f3c4241fe",
+    "zip_crc": "passed"
+  },
+  "browser_acceptance": "outstanding",
+  "live_tenant_acceptance": "outstanding",
+  "production": "NO-GO"
+}
