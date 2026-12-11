@@ -1,3 +1,16 @@
+## Current frontend recovery update — Round153 — 11 December 2026
+
+- Latest isolated frontend candidate: [Round153 whole-project frontend audit](docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND153.md).
+- Round150–153 continue authenticated frontend decomposition; Round153 extracts the member notification inbox into `src/components/NotificationInboxPanel.tsx`, preserving unread count, refresh, individual read and mark-all-read actions while keeping API/account/tenant context in the parent.
+- Round153 candidate verification: **282 offline tests passed, 0 failed, 0 skipped**; **16 focused frontend contract tests passed**; **76 JavaScript syntax checks passed**.
+- TypeScript/Vite build remains blocked by `TS2688: Cannot find type definition file for 'vite/client'`. Dependencies and lockfile remain unavailable; browser E2E, visual QA, live API and MongoDB runtime remain unverified.
+- Candidate archive SHA-256: `60449dd7180455e5a26247c1ea6c8a0afa1d01cf6df540d5f462580be521c3bc`. This candidate is not integrated into canonical `main`.
+- Canonical `main` remains documentation/recovery-only. The latest README status was synchronized on 11 December 2026; the active workflow validates documentation governance only.
+- Branch API confirms `main` is **not protected**. The connected integration cannot read the branch-protection details endpoint (HTTP 403); protection configuration remains a P0 administrative blocker.
+- Production remains **NO-GO**; **0/97 requirements are production-certified**.
+
+---
+
 
 
 ## Round145 — whole-project frontend workstream and accessibility baseline — 10 December 2026
