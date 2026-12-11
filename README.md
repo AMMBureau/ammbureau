@@ -1,5 +1,16 @@
 # Current recovery status — 11 December 2026
 
+**Release decision: NO-GO.** Canonical `main` remains recovery/governance documentation, not an integrated runnable AMMB application.
+
+- Latest recovery verification: [Round164 — verified Round20/Round23 source lineage and fresh runtime recheck](docs/recovery/ROUND164_ROUND20_ROUND23_SOURCE_VERIFICATION_2026-12-11.md).
+- Exact Round20 parent archive SHA-256 verified: `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`; Round23 candidate SHA-256 verified: `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`.
+- Fresh Round23 candidate checks: 246 offline tests passed; 71 JavaScript module syntax checks passed. These are candidate-only tests.
+- Runtime preflight remains 0/15; npm registry DNS returned ECONNREFUSED, dependencies and lockfile are unavailable, and the install attempt timed out.
+- Round24–Round30 source patch payloads and Round39–Round42 full-source ZIPs remain unrecovered. Do not blindly replay later deltas.
+- Canonical `main` still lacks integrated application source; live MongoDB/API, browser E2E and production acceptance remain unverified. **0/97 requirements production-certified.**
+
+# Current recovery status — 11 December 2026
+
 **Release decision: NO-GO.** The canonical `main` branch remains recovery/governance documentation, not an integrated runnable AMMB application. Do not treat isolated candidate archives or documentation CI as production verification.
 
 - Latest recorded frontend candidate: **Round153** — [whole-project frontend audit](docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND153.md).
