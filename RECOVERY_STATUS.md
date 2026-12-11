@@ -57,3 +57,15 @@
 - Detailed report: [Round148 authenticated shell componentization](docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND148.md).
 - Candidate archive SHA-256: `6955e33b91a201df2ad922db43e91df6752f1ae0b194b05c6837bc459f8f70fc`; 252 manifest records verified, 253 ZIP entries, ZIP CRC passed.
 - Round148 source remains isolated and is not integrated into `main`. Production remains **NO-GO**.
+
+
+## Round149 — reusable authentication screen extraction — 10 December 2026
+
+- Continued whole-project frontend implementation in the isolated Round148 candidate.
+- Extracted login, registration, tenant selection, 18+ age input, email verification/resend, password reset, privileged TOTP enrollment, recovery codes and unauthenticated moderation appeals into `src/components/AuthScreen.tsx`.
+- Integrated the component into `src/App.tsx` and updated MFA/moderation contract tests to inspect the extracted component without dropping route/flow coverage.
+- Frontend accessibility/navigation/auth contract tests: **12 passed, 0 failed**. Complete offline suite: **278 passed, 0 failed, 0 skipped**. JavaScript module syntax checks: **76 checked, 0 failed**.
+- TypeScript/Vite build attempted and blocked before project compilation by `TS2688: Cannot find type definition file for 'vite/client'`; dependencies and package lockfile are unavailable. Browser E2E, visual QA and live runtime remain unverified.
+- Whole-project frontend inventory, remaining feature backlog and release gates: [Round149 frontend audit](docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND149.md).
+- Candidate archive SHA-256: `5c9ddddf05f1670620f09660e0533f79733de367af9abc6bc2b7d81c96a1ab1a`; 254 manifest records verified, 268 ZIP entries, ZIP CRC passed.
+- Round149 application source remains isolated and is not integrated into `main`. Frontend remains incomplete; production remains **NO-GO**.
