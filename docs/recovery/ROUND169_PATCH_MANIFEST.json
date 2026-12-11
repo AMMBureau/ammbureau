@@ -1,0 +1,23 @@
+{
+  "round": 169,
+  "date": "2026-12-11",
+  "base_candidate": "AMMB_Round168_Candidate_Source_2026-12-11.zip",
+  "base_sha256": "f7de5bdcd36b3096af435f471fd5b01f19936320637abb80cb1e24459eeb4a14",
+  "source_reference": "AMMB_Round38_Recovery_Candidate_Patch_2026-12-02.zip",
+  "source_reference_sha256": "604b4929c87d02ddd28ade5ce9ea2427ae439f41398ddf959e84a9e8595758ce",
+  "scope": "Independent path-level port of Round38 tenant aggregation denylist and regression coverage; not a historical chain replay.",
+  "files": [
+    {"path":"server/tenantQuerySafety.mjs","size_bytes":1642,"sha256":"4eedc23c8a0305afb9b2b96d4b280520f28b9db0a725ea5d23e2d9d56affe90d"},
+    {"path":"scripts/tenant-query-safety-tests.mjs","size_bytes":2845,"sha256":"bd4ac2d4b0a862925906df2ac68e57e6503940ae4225c0d10a2b0c382b3f65a1"},
+    {"path":"docs/recovery/ROUND169_TENANT_AGGREGATION_STAGE_HARDENING_PORT_2026-12-11.md","size_bytes":1899,"sha256":"9e17dd043475114169b056fe9304052988c5db29e1375dcebbf2bd9e2c3a3d09"}
+  ],
+  "verification": {
+    "focused_tenant_query_tests": "6 passed, 0 failed",
+    "offline_contract_tests": "258 passed, 0 failed, 0 skipped",
+    "javascript_syntax": "73 files passed",
+    "runtime_preflight": "0/15 passed; 15 blocked",
+    "build": "blocked: TS2688 missing vite/client type definitions",
+    "production": "NO-GO",
+    "canonical_main_source_merge": false
+  }
+}
