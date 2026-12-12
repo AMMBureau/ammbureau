@@ -30,7 +30,7 @@ A fresh extraction of the exact Round20 recovery archive was used to replay the 
   - `server/auditWrite.mjs`: `b1d24f246872e16820a72809e86a521a2c63ee5d5a2d1d4fd27cb9860d41b02e`
   - `server/auditedTransaction.mjs`: `97ec685ceae834c3d719fe7852fbe2832fbe670a193f0cb07e4ed3a848bfa7cf`
   - `server/auditWrite.d.mts`: `68964fab482c25a13d5df38da8d7528b5f39fe66afa357012d938af53723f86d`
-  - `server/auditedTransaction.d.mts`: `5b99a24dd1e32e32becd56b4b5449fb459041eab15a643dd31757f896e9b9756`
+  - `server/auditedTransaction.d.mts`: `5b99a24dd1e12e32becd56b4b5449fb459041eab15a643dd31757f896e9b9756`
 
 ## Security interpretation and limitations
 - This establishes useful candidate behavior: the shared writer propagates persistence errors, and the helper can atomically couple a supplied MongoDB mutation with its audit insert when all writes use the supplied session.
