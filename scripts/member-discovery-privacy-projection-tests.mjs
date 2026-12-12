@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { projectDiscoverableMember, escapeDiscoveryFilter } from '../server/memberPrivacy.mjs';
+const profile = { _id:'profile', accountId:'account', displayName:'Member', age:30, gender:'female', country:'Uganda', region:'Kampala', language:'English', bio:'Bio', deenValues:'Values', familyBackground:'Private', marriageGoals:'Goals', preferences:{secret:true}, verificationStatus:'verified', waliStatus:'connected', chapterId:'chapter', discoveryFieldVisibility:{} };
+test('discovery defaults to allowlisted identity only', () => assert.deepEqual(Object.keys(projectDiscoverableMember(profile)).sort(), ['_id','accountId','displayName'].sort()));
+test('only individually opted-in fields are exposed', () => {
+ const result=projectDiscoverableMember({...profile,discoveryFieldVisibility:{age:true,country:true,bio:true}});
+ assert.equal(result.age,30); assert.equal(result.country,'Uganda'); assert.equal(result.bio,'Bio');
+ for(const field of ['gender','region','language','deenValues','marriageGoals','familyBackground','preferences','chapterId','verificationStatus','waliStatus']) assert.equal(result[field],undefined);
+});
+test('legacy consent applies only to bio, deen and marriage goals', () => {
+ const result=projectDiscoverableMember({...profile,discoveryBioVisible:true,discoveryDeenVisible:true,discoveryGoalsVisible:true});
+ assert.equal(result.bio,'Bio'); assert.equal(result.deenValues,'Values'); assert.equal(result.marriageGoals,'Goals'); assert.equal(result.age,undefined);
+});
+test('projection accepts Mongoose-like toObject documents', () => {
+ const result=projectDiscoverableMember({toObject:()=>({...profile,discoveryFieldVisibility:{gender:true}})});
+ assert.equal(result.gender,'female'); assert.equal(result.familyBackground,undefined);
+});
+test('filter text is escaped as literal regex input', () => {
+ const value='Kampala.*[test]\\'; const escaped=escapeDiscoveryFilter(value);
+ assert.ok(new RegExp(escaped).test(value)); assert.notEqual(escaped,value); assert.equal(escapeDiscoveryFilter('A.B'),'A\\.B');
+});
