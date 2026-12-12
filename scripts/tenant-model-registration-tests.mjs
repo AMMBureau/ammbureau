@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const modelsDir = path.join(root, 'server', 'models');
+const files = (await readdir(modelsDir)).filter((name) => name.endsWith('.ts') && name !== 'Tenant.ts').sort();
+test('every tenant-owned model imports and registers tenantIsolationPlugin', async () => {
+  assert.ok(files.length > 0, 'tenant model inventory must not be empty');
+  const missing = [];
+  for (const name of files) {
+    const source = await readFile(path.join(modelsDir, name), 'utf8');
+    if (!/import\s*\{\s*tenantIsolationPlugin\s*\}\s*from\s*['"]\.\.\/tenantContext\.js['"]/.test(source) ||
+        !/\w+Schema\.plugin\(tenantIsolationPlugin\)/.test(source)) missing.push(name);
+  }
+  assert.deepEqual(missing, [], `tenant-owned models missing plugin registration: ${missing.join(', ')}`);
+});
+test('global Tenant registry is intentionally excluded from tenant-owned model plugin registration', async () => {
+  const source = await readFile(path.join(modelsDir, 'Tenant.ts'), 'utf8');
+  assert.doesNotMatch(source, /tenantIsolationPlugin/);
+});
+
+test('new tenant document saves overwrite caller-supplied demo provenance with trusted scope', async () => {
+  const source = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
+  assert.match(source, /if \(this\.isNew\)\s*\{[\s\S]*?this\.set\('demoBatchId', scope\.demoBatchId \|\| undefined\);[\s\S]*?this\.set\('isDemoData', Boolean\(scope\.demoBatchId\)\);/);
+});
+test('existing tenant document saves reject attempts to alter demo provenance', async () => {
+  const source = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
+  assert.match(source, /else if \(this\.isModified\('demoBatchId'\) \|\| this\.isModified\('isDemoData'\)\)/);
+  assert.match(source, /Demo-data provenance is server-managed and cannot be changed through document saves/);
+});
+test('tenant insertMany overwrites caller-supplied demo provenance for every row', async () => {
+  const source = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
+  assert.match(source, /doc\.demoBatchId = scope\.demoBatchId \|\| undefined;/);
+  assert.match(source, /doc\.isDemoData = Boolean\(scope\.demoBatchId\);/);
+});
+
+test('tenant query updates reject caller attempts to forge demo provenance', async () => {
+  const source = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
+  assert.match(source, /Demo-data provenance is server-managed and cannot be changed through tenant-scoped updates/);
+  assert.match(source, /update\.demoBatchId = scope\.demoBatchId \|\| undefined;/);
+  assert.match(source, /update\.isDemoData = Boolean\(scope\.demoBatchId\);/);
+  assert.match(source, /if \(this\.getOptions\(\)\.upsert\)\s*\{[\s\S]*?demoBatchId: scope\.demoBatchId \|\| undefined,[\s\S]*?isDemoData: Boolean\(scope\.demoBatchId\)/);
+});
