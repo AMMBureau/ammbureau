@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'server/tenantContext.ts'
+      - 'server/models/**'
       - 'server/tenantQuerySafety.mjs'
       - 'server/tenantQuerySafety.d.mts'
       - 'scripts/tenant-query-safety-tests.mjs'
