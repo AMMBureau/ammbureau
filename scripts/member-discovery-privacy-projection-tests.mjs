@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import { projectDiscoverableMember, escapeDiscoveryFilter } from '../server/memberPrivacy.mjs';
 const profile = { _id:'profile', accountId:'account', displayName:'Member', age:30, gender:'female', country:'Uganda', region:'Kampala', language:'English', bio:'Bio', deenValues:'Values', familyBackground:'Private', marriageGoals:'Goals', preferences:{secret:true}, verificationStatus:'verified', waliStatus:'connected', chapterId:'chapter', discoveryFieldVisibility:{} };
 test('discovery defaults to allowlisted identity only', () => assert.deepEqual(Object.keys(projectDiscoverableMember(profile)).sort(), ['_id','accountId','displayName'].sort()));
+test('private profiles are excluded even when individual fields are opted in', () => {
+ const result=projectDiscoverableMember({...profile,profileVisibility:'private',discoveryFieldVisibility:{age:true,bio:true},discoveryBioVisible:true});
+ assert.equal(result,null);
+});
+test('member-visible profiles retain explicit field consent behavior', () => {
+ const result=projectDiscoverableMember({...profile,profileVisibility:'members',discoveryFieldVisibility:{age:true,bio:true}});
+ assert.equal(result.age,30); assert.equal(result.bio,'Bio');
+});
 test('only individually opted-in fields are exposed', () => {
  const result=projectDiscoverableMember({...profile,discoveryFieldVisibility:{age:true,country:true,bio:true}});
  assert.equal(result.age,30); assert.equal(result.country,'Uganda'); assert.equal(result.bio,'Bio');
