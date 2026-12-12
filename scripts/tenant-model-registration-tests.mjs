@@ -21,9 +21,14 @@ test('global Tenant registry is intentionally excluded from tenant-owned model p
   assert.doesNotMatch(source, /tenantIsolationPlugin/);
 });
 
-test('tenant document saves overwrite caller-supplied demo provenance with trusted scope', async () => {
+test('new tenant document saves overwrite caller-supplied demo provenance with trusted scope', async () => {
   const source = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
   assert.match(source, /if \(this\.isNew\)\s*\{[\s\S]*?this\.set\('demoBatchId', scope\.demoBatchId \|\| undefined\);[\s\S]*?this\.set\('isDemoData', Boolean\(scope\.demoBatchId\)\);/);
+});
+test('existing tenant document saves reject attempts to alter demo provenance', async () => {
+  const source = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
+  assert.match(source, /else if \(this\.isModified\('demoBatchId'\) \|\| this\.isModified\('isDemoData'\)\)/);
+  assert.match(source, /Demo-data provenance is server-managed and cannot be changed through document saves/);
 });
 test('tenant insertMany overwrites caller-supplied demo provenance for every row', async () => {
   const source = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
