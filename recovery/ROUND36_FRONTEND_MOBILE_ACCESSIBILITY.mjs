@@ -16,5 +16,6 @@ app=replaceOnce(app,'<button className="mobile-menu" onClick={()=>setMobile(!mob
 if(!css.includes('Mobile navigation: keep closed off-canvas links'))css+='\n/* Mobile navigation: keep closed off-canvas links out of keyboard and assistive-technology navigation. */\n@media(max-width:760px){.sidebar{visibility:hidden}.sidebar.open{visibility:visible}}\n';
 if(typeof pkg.scripts?.['test:offline']!=='string')throw new Error('Missing test:offline script.');
 if(!pkg.scripts['test:offline'].includes('frontend-mobile-navigation-accessibility-tests.mjs')){pkg.scripts['test:offline']=pkg.scripts['test:offline'].replace('scripts/frontend-role-navigation-tests.mjs','scripts/frontend-role-navigation-tests.mjs scripts/frontend-mobile-navigation-accessibility-tests.mjs');if(!pkg.scripts['test:offline'].includes('frontend-mobile-navigation-accessibility-tests.mjs'))throw new Error('Expected role-navigation test insertion point not found.');}
-await copyFile('recovery/ROUND36_FRONTEND_MOBILE_ACCESSIBILITY.test.mjs','scripts/frontend-mobile-navigation-accessibility-tests.mjs');\nawait writeFile(appPath,app);await writeFile(cssPath,css);await writeFile(packagePath,JSON.stringify(pkg,null,2)+'\n');
+await copyFile('recovery/ROUND36_FRONTEND_MOBILE_ACCESSIBILITY.test.mjs','scripts/frontend-mobile-navigation-accessibility-tests.mjs');
+await writeFile(appPath,app);await writeFile(cssPath,css);await writeFile(packagePath,JSON.stringify(pkg,null,2)+'\n');
 console.log('Round36 mobile navigation accessibility changes applied. Run npm run test:offline and npm run build.');
