@@ -1,0 +1,15 @@
+/** Explicit allowlist for member discovery responses. */
+const DISCOVERY_FIELDS = ['age', 'gender', 'country', 'region', 'language', 'bio', 'deenValues', 'marriageGoals'];
+export function projectDiscoverableMember(member) {
+  const source = typeof member?.toObject === 'function' ? member.toObject() : member ?? {};
+  const visibility = source.discoveryFieldVisibility ?? {};
+  const legacy = { bio: source.discoveryBioVisible === true, deenValues: source.discoveryDeenVisible === true, marriageGoals: source.discoveryGoalsVisible === true };
+  const result = { _id: source._id, accountId: source.accountId, displayName: source.displayName };
+  for (const field of DISCOVERY_FIELDS) {
+    if ((visibility[field] === true || (visibility[field] === undefined && legacy[field] === true)) && source[field] !== undefined) result[field] = source[field];
+  }
+  return Object.fromEntries(Object.entries(result).filter(([, value]) => value !== undefined));
+}
+export function escapeDiscoveryFilter(value) {
+  return String(value).replace(/[.*+?^{}()|[\]\\$]/g, '\\$&');
+}
