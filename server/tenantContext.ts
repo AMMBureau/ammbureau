@@ -15,7 +15,11 @@ export const tenantIsolationPlugin = (schema: Schema) => {
     if (!scope) return next(new Error('Tenant context is required for tenant-owned writes.'));
     if (!this.get('tenantId')) this.set('tenantId', scope.tenantId);
     if (String(this.get('tenantId')) !== scope.tenantId) return next(new Error('Cross-tenant write denied.'));
-    if (this.isNew && scope.demoBatchId) { this.set('demoBatchId', scope.demoBatchId); this.set('isDemoData', true); }
+    if (this.isNew) {
+      // Demo provenance is server-owned; never trust caller-supplied tags.
+      this.set('demoBatchId', scope.demoBatchId || undefined);
+      this.set('isDemoData', Boolean(scope.demoBatchId));
+    }
     next();
   });
   schema.pre('aggregate', function (next) {
@@ -32,7 +36,9 @@ export const tenantIsolationPlugin = (schema: Schema) => {
     for (const doc of docs || []) {
       if (doc.tenantId && String(doc.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant insert denied.'));
       doc.tenantId = scope.tenantId;
-      if (scope.demoBatchId) { doc.demoBatchId = scope.demoBatchId; doc.isDemoData = true; }
+      // Overwrite caller-supplied demo tags for every inserted document.
+      doc.demoBatchId = scope.demoBatchId || undefined;
+      doc.isDemoData = Boolean(scope.demoBatchId);
     }
     next();
   });
