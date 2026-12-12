@@ -59,9 +59,15 @@ export const tenantIsolationPlugin = (schema: Schema) => {
       if (isReplacement) {
         if (update.tenantId && String(update.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant replacement denied.'));
         update.tenantId = scope.tenantId;
-        if (scope.demoBatchId && this.getOptions().upsert) { update.demoBatchId = scope.demoBatchId; update.isDemoData = true; }
+        // Replacement writes cannot preserve caller-controlled synthetic-data labels.
+        update.demoBatchId = scope.demoBatchId || undefined;
+        update.isDemoData = Boolean(scope.demoBatchId);
       } else {
         for (const [operator, values] of Object.entries(update)) {
+          if (values && typeof values === 'object' && !Array.isArray(values) &&
+              Object.keys(values).some((field) => field === 'demoBatchId' || field.startsWith('demoBatchId.') || field === 'isDemoData' || field.startsWith('isDemoData.'))) {
+            return next(new Error('Demo-data provenance is server-managed and cannot be changed through tenant-scoped updates.'));
+          }
           if (operator === '$setOnInsert') {
             const setOnInsert = values as any;
             if (setOnInsert?.tenantId && String(setOnInsert.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant upsert denied.'));
@@ -71,7 +77,9 @@ export const tenantIsolationPlugin = (schema: Schema) => {
           if (values && typeof values === 'object' && Object.prototype.hasOwnProperty.call(values, 'tenantId')) return next(new Error('Tenant ownership cannot be changed through tenant-scoped updates.'));
         }
       }
-      if (scope.demoBatchId && this.getOptions().upsert && !update.$setOnInsert) update.$setOnInsert = { demoBatchId: scope.demoBatchId, isDemoData: true };
+      if (this.getOptions().upsert) {
+        update.$setOnInsert = { ...(update.$setOnInsert || {}), demoBatchId: scope.demoBatchId || undefined, isDemoData: Boolean(scope.demoBatchId) };
+      }
     }
     this.where({ tenantId: scope.tenantId });
     next();
