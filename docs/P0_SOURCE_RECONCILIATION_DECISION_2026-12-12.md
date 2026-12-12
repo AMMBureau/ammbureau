@@ -39,7 +39,7 @@ The local Round23 recovery workspace now includes:
 - per-field member discovery opt-in visibility, allowlist response projection, opt-in-gated discovery filters, audit logging and counselor-directory minimization;
 - stricter tenant aggregation rejection for unscoped/search/positional stages and malformed pipeline input.
 
-Latest local offline contract suite: **263 passed, 0 failed, 0 skipped**. This is offline contract evidence only. These local changes have **not** been transferred to this PR or merged into `main`.
+Latest local offline contract suite: **265 passed, 0 failed, 0 skipped**. The two latest tests cover direct/dotted tenant ownership mutation rejection, dotted `$setOnInsert`, mixed operator/replacement updates and safe caller-validated replacements. This is offline contract evidence only. These local changes have **not** been transferred to this PR or merged into `main`.
 
 ## Reconciliation rules
 
@@ -56,7 +56,7 @@ Latest local offline contract suite: **263 passed, 0 failed, 0 skipped**. This i
 | Gate | Status |
 |---|---|
 | Snapshot inventory and conflict identification | Reproduced; current count 69 divergent shared paths |
-| Round23 offline contract suite | **263/263 passing locally** |
+| Round23 offline contract suite | **265/265 passing locally** |
 | File-by-file semantic disposition of all divergent paths | Not complete |
 | Iteration16 security module integration | Partial; targeted local privacy/aggregation work only |
 | Complete Round23 frontend committed to canonical repo | Not complete |
