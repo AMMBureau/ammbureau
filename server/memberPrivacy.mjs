@@ -13,5 +13,5 @@ export function projectDiscoverableMember(member) {
   return Object.fromEntries(Object.entries(result).filter(([, value]) => value !== undefined));
 }
 export function escapeDiscoveryFilter(value) {
-  return String(value).replace(/[.*+?^{}()|[\\]\\\\$]/g, '\\\\$&');
+  return String(value).replace(/[.*+?^{}()|[\]\\$]/g, '\\$&');
 }
