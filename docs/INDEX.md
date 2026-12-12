@@ -123,3 +123,8 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - [Round127 — Appointment concurrency and authorization remediation (10 Dec 2026)](ROUND127_APPOINTMENT_CONCURRENCY_AUTHORIZATION_REMEDIATION_2026-12-10.md)
 - [Round128 — Cookie-session CSRF Origin/Referer guard (10 Dec 2026)](ROUND128_CSRF_ORIGIN_REFERER_REMEDIATION_2026-12-10.md)
 - [Round129 — Demo-data cleanup completeness and fail-closed audit hardening (10 Dec 2026)](ROUND129_DEMO_DATA_CLEANUP_AUDIT_HARDENING_2026-12-10.md)
+
+
+## Frontend remediation
+- [Round36 Mobile Navigation Accessibility Remediation](FRONTEND_ROUND36_MOBILE_ACCESSIBILITY_REMEDIATION.md) — role navigation, accessible mobile menu, Escape/focus behavior, 253-test offline verification and outstanding build/browser blockers.
+- `recovery/ROUND36_FRONTEND_MOBILE_ACCESSIBILITY.mjs` — fail-closed replay helper for the matching recovered frontend source baseline; not a substitute for canonical application-source integration.
