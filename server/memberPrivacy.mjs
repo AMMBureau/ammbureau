@@ -2,6 +2,8 @@
 const DISCOVERY_FIELDS = ['age', 'gender', 'country', 'region', 'language', 'bio', 'deenValues', 'marriageGoals'];
 export function projectDiscoverableMember(member) {
   const source = typeof member?.toObject === 'function' ? member.toObject() : member ?? {};
+  // A private profile is never discoverable, regardless of individual field consents.
+  if (source.profileVisibility === 'private') return null;
   const visibility = source.discoveryFieldVisibility ?? {};
   const legacy = { bio: source.discoveryBioVisible === true, deenValues: source.discoveryDeenVisible === true, marriageGoals: source.discoveryGoalsVisible === true };
   const result = { _id: source._id, accountId: source.accountId, displayName: source.displayName };
@@ -11,5 +13,5 @@ export function projectDiscoverableMember(member) {
   return Object.fromEntries(Object.entries(result).filter(([, value]) => value !== undefined));
 }
 export function escapeDiscoveryFilter(value) {
-  return String(value).replace(/[.*+?^{}()|[\]\\$]/g, '\\$&');
+  return String(value).replace(/[.*+?^{}()|[\\]\\\\$]/g, '\\\\$&');
 }
