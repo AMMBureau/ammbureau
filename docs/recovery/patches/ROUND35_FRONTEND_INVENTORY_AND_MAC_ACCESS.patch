@@ -1,0 +1,47 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -10,7 +10,7 @@
+ {id:'overview',label:'Dashboard',icon:LayoutDashboard}, {id:'profile',label:'My Profile',icon:UserRound,roles:['candidate','wali','matchmaker']},
+ {id:'discovery',label:'Match Discovery',icon:HeartHandshake,roles:['candidate']},{id:'introductions',label:'Introductions',icon:HeartHandshake,roles:['candidate','wali','matchmaker','admin','master_admin','chapter_admin']},
+ {id:'wali',label:'Wali & Family',icon:Users,roles:['candidate','wali','matchmaker','admin','master_admin','chapter_admin']},{id:'verification',label:'Verification',icon:ShieldCheck,roles:['candidate','master_admin','admin']},{id:'reports',label:'Safety Reports',icon:ClipboardList},{id:'moderation',label:'Moderation Workspace',icon:ShieldAlert,roles:['master_admin','admin']},{id:'services',label:'Nikah & Services',icon:HandHeart},{id:'chapters',label:'Regional Chapters',icon:Globe2},{id:'events',label:'Events',icon:CalendarDays,roles:['candidate','admin','master_admin','chapter_admin','event_organizer','matchmaker','wali']},
+-{id:'mac',label:'Master Admin Console',icon:Settings,roles:['master_admin','admin','chapter_admin','event_organizer']},{id:'platform',label:'Platform Admin',icon:Globe2,roles:['master_admin']},{id:'audit',label:'Audit Log',icon:ClipboardList,roles:['master_admin','admin']},{id:'mad',label:'Master Admin Dashboard',icon:ClipboardList,roles:['master_admin','admin','chapter_admin']}];
++{id:'mac',label:'Master Admin Console',icon:Settings,roles:['master_admin','admin']},{id:'platform',label:'Platform Admin',icon:Globe2,roles:['master_admin']},{id:'audit',label:'Audit Log',icon:ClipboardList,roles:['master_admin','admin']},{id:'mad',label:'Master Admin Dashboard',icon:ClipboardList,roles:['master_admin','admin','chapter_admin']}];
+ function AuthScreen({onAuth}:{onAuth:(account:any,profile?:any)=>void}){
+  const [mode,setMode]=useState<'login'|'register'|'verify'|'forgot'|'reset'|'appeal'|'mfaSetup'|'mfaRecovery'>('login');
+  const [busy,setBusy]=useState(false); const [error,setError]=useState(''); const [message,setMessage]=useState('');
+--- a/package.json
++++ b/package.json
+@@ -18,7 +18,7 @@
+     "test:security": "node --test scripts/security-tests.mjs",
+     "test:demo-data": "node --test scripts/demo-data-safety-tests.mjs",
+     "test:offline-contracts": "node --test scripts/offline-contract-tests.mjs",
+-    "test:offline": "node --test scripts/offline-contract-tests.mjs scripts/erasure-env-config-tests.mjs scripts/demo-data-safety-tests.mjs scripts/security-tests.mjs scripts/privacy-consent-contract-tests.mjs scripts/notification-preferences-contract-tests.mjs scripts/notification-dispatcher-contract-tests.mjs scripts/notification-lease-tests.mjs scripts/tenant-entitlements-contract-tests.mjs scripts/entitlement-enforcement-contract-tests.mjs scripts/authorization-contract-tests.mjs scripts/production-compose-safety-tests.mjs scripts/tenant-boundary-contract-tests.mjs scripts/tenant-query-safety-tests.mjs scripts/route-rate-limiter-tests.mjs scripts/mfa-crypto-tests.mjs scripts/route-authorization-audit-tests.mjs scripts/moderation-workflow-contract-tests.mjs scripts/evidence-storage-tests.mjs scripts/live-http-security-contract-tests.mjs scripts/holistic-audit-safety-tests.mjs scripts/runtime-preflight-contract-tests.m scripts/local-env-setup-contract-tests.mjs scripts/erasure-governance-contract-tests.mjs scripts/erasure-lifecycle-safety-tests.mjs scripts/disposable-erasure-executor-tests.mjs scripts/mfa-enrollment-ui-tests.mjs scripts/api-client-contract-tests.mjs scripts/privacy-export-contract-tests.mjs scripts/runtime-artifact-contract-tests.mjs scripts/nginx-security-header-contract-tests.mjs scripts/account-access-change-session-revocation-tests.mjs scripts/block-list-atomic-limit-tests.mjs scripts/discovery-pagination-boundary-tests.mjs scripts/moderation-appeal-claim-tests.mjs scripts/moderation-appeal-decision-tests.mjs scripts/moderation-appeal-submission-tests.mjs scripts/moderation-enforcement-compensation-tests.mjs scripts/moderation-appeal-decision-commit-tests.mjs scripts/account-role-chapter-commit-tests.mjs scripts/moderation-suspension-expiry-tests.mjs scripts/moderation-suspension-expiry-contract-tests.mjs scripts/moderation-evidence-upload-compensation-tests.mjs scripts/moderation-evidence-upload-compensation-contract-tests.mjs scripts/moderation-report-case-creation-tests.mjs scripts/moderation-report-case-creation-contract-tests.mjs",
++    "test:offline": "node --test scripts/offline-contract-tests.mjs scripts/erasure-env-config-tests.mjs scripts/demo-data-safety-tests.mjs scripts/security-tests.mjs scripts/privacy-consent-contract-tests.mjs scripts/notification-preferences-contract-tests.mjs scripts/notification-dispatcher-contract-tests.mjs scripts/notification-lease-tests.mjs scripts/tenant-entitlements-contract-tests.mjs scripts/entitlement-enforcement-contract-tests.mjs scripts/authorization-contract-tests.mjs scripts/production-compose-safety-tests.mjs scripts/tenant-boundary-contract-tests.mjs scripts/tenant-query-safety-tests.mjs scripts/route-rate-limiter-tests.mjs scripts/mfa-crypto-tests.mjs scripts/route-authorization-audit-tests.mjs scripts/moderation-workflow-contract-tests.mjs scripts/evidence-storage-tests.mjs scripts/live-http-security-contract-tests.mjs scripts/holistic-audit-safety-tests.mjs scripts/runtime-preflight-contract-tests.mjs scripts/local-env-setup-contract-tests.mjs scripts/erasure-governance-contract-tests.mjs scripts/erasure-lifecycle-safety-tests.mjs scripts/disposable-erasure-executor-tests.mjs scripts/mfa-enrollment-ui-tests.mjs scripts/frontend-role-navigation-tests.mjs scripts/api-client-contract-tests.mjs scripts/privacy-export-contract-tests.mjs scripts/runtime-artifact-contract-tests.mjs scripts/nginx-security-header-contract-tests.mjs scripts/account-access-change-session-revocation-tests.mjs scripts/block-list-atomic-limit-tests.mjs scripts/discovery-pagination-boundary-tests.mjs scripts/moderation-appeal-claim-tests.mjs scripts/moderation-appeal-decision-tests.mjs scripts/moderation-appeal-submission-tests.mjs scripts/moderation-enforcement-compensation-tests.mjs scripts/moderation-appeal-decision-commit-tests.mjs scripts/account-role-chapter-commit-tests.mjs scripts/moderation-suspension-expiry-tests.mjs scripts/moderation-suspension-expiry-contract-tests.mjs scripts/moderation-evidence-upload-compensation-tests.mjs scripts/moderation-evidence-upload-compensation-contract-tests.mjs scripts/moderation-report-case-creation-tests.mjs scripts/moderation-report-case-creation-contract-tests.mjs scripts/audit-write-fail-closed-tests.mjs scripts/audited-transaction-tests.mjs",
+     "test:privacy-consent": "node --test scripts/privacy-consent-contract-tests.mjs",
+     "test:notification-preferences": "node --test scripts/notification-preferences-contract-tests.mjs",
+     "test:notification-dispatcher": "node --test scripts/notification-dispatcher-contract-tests.mjs",
+--- a/docs/INDEX.md
++++ b/docs/INDEX.md
+@@ -21,6 +21,9 @@
+ - `ROLES.md` — role overview.
+ - `AUTHORIZATION_PERMISSIONS_IMPLEMENTATION.md` / `.docx` — central deny-by-default permission matrix, sensitive-route middleware integration, chapter scope helpers, tests and remaining route migration work.
+
++## Frontend inventory and delivery
++- [Complete Frontend Inventory and Status (11 December 2026)](FRONTEND_COMPLETE_INVENTORY_AND_STATUS_2026-12-11.md) / `FRONTEND_COMPLETE_INVENTORY_AND_STATUS_2026-12-11.docx` — complete page inventory, missing dedicated experiences, role/navigation correction, verification limitations, frontend architecture target and acceptance backlog.
++
+ ## Developer and operations
+ - `HOLISTIC_AUTONOMOUS_AUDIT_2026-11-27.md` — whole-project audit, verification status, findings, release gates and ten-step execution status.
+ - `README.md` — install, environment, run, tenant foundation and research docs.
+--- a/docs/IMPLEMENTATION_STATUS.md
++++ b/docs/IMPLEMENTATION_STATUS.md
+@@ -397,3 +397,8 @@
+ 
+ ## Round 20 additional finding — report/case creation partial failures
+ Member report creation previously inserted a report, inserted a moderation case, then saved the report association; failures between these writes could leave orphan reports or cases. The route now uses `moderationReportCaseCreation.mjs` to create the report, create its case with `sourceReportId`, and associate the report to the case. Failed sequences compensate by deleting created records in reverse dependency order; cleanup failures report reconciliation required. This remains best-effort compensation, not a transaction; crash recovery/live tests remain open.
++
++
++## Frontend inventory and status — 11 December 2026
++
++See [Complete Frontend Inventory and Status](FRONTEND_COMPLETE_INVENTORY_AND_STATUS_2026-12-11.md) for the full 16-entry functional inventory, missing dedicated experiences, current verification limitations, frontend architecture target, and acceptance backlog. The inspected source contains 15 `Page` identifiers plus a separate authentication screen. MAC navigation has been restricted to Master Admin and Admin; MAD remains available to Master Admin, Admin and Chapter Admin; Platform Administration requires the additional platform-admin designation. Three navigation contract tests were added and the offline suite now passes 258/258. Build, browser E2E, canonical GitHub integration and production deployment remain unverified.
++
++--- /mnt/data/AMMB_ROUND35_FRONTEND_INVENTORY_AND_MAC_ACCESS.patch

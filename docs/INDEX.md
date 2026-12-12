@@ -49,6 +49,10 @@
 - Candidate-only implementation evidence is explicitly separated from live application operation. Round74/76 MAC reports exist, but exact patch payloads remain unavailable for independent replay.
 - Application source remains absent from canonical main; clean dependency installation/build, MongoDB/API runtime, browser E2E, security/privacy and production release gates remain blocked or unverified. **Production remains NO-GO; 0/97 requirements are production-certified.**
 
+## Frontend inventory and delivery
+- [Complete Frontend Inventory and Status (11 December 2026)](FRONTEND_COMPLETE_INVENTORY_AND_STATUS_2026-12-11.md) — full 16-entry functional inventory, missing dedicated experiences, verification limitations, target architecture and acceptance backlog.
+- [Round35 frontend inventory and MAC access patch](recovery/patches/ROUND35_FRONTEND_INVENTORY_AND_MAC_ACCESS.patch) — candidate patch artifact; not applied to canonical application source.
+
 # AMMBureau Documentation Index
 
 **Updated:** 10 December 2026
