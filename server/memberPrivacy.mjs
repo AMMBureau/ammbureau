@@ -6,7 +6,8 @@ export function projectDiscoverableMember(member) {
   if (source.profileVisibility === 'private') return null;
   const visibility = source.discoveryFieldVisibility ?? {};
   const legacy = { bio: source.discoveryBioVisible === true, deenValues: source.discoveryDeenVisible === true, marriageGoals: source.discoveryGoalsVisible === true };
-  const result = { _id: source._id, accountId: source.accountId, displayName: source.displayName };
+  // Internal account identifiers are deliberately excluded from public discovery output.
+  const result = { _id: source._id, displayName: source.displayName };
   for (const field of DISCOVERY_FIELDS) {
     if ((visibility[field] === true || (visibility[field] === undefined && legacy[field] === true)) && source[field] !== undefined) result[field] = source[field];
   }
