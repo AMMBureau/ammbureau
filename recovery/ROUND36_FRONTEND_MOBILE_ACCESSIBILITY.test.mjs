@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-const app=readFileSync(new URL('../../src/App.tsx',import.meta.url),'utf8');
-const css=readFileSync(new URL('../../src/styles.css',import.meta.url),'utf8');
+const app=readFileSync(new URL('../src/App.tsx',import.meta.url),'utf8');
+const css=readFileSync(new URL('../src/styles.css',import.meta.url),'utf8');
 test('mobile navigation toggle exposes accessible name, expanded state and controlled landmark',()=>{
  assert.match(app,/aria-label=\{mobile\?'Close navigation menu':'Open navigation menu'\}/);
  assert.match(app,/aria-expanded=\{mobile\}/);
