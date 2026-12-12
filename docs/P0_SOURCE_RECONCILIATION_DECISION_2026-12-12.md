@@ -39,7 +39,7 @@ The local Round23 recovery workspace now includes:
 - per-field member discovery opt-in visibility, allowlist response projection, opt-in-gated discovery filters, audit logging and counselor-directory minimization;
 - stricter tenant aggregation rejection for unscoped/search/positional stages and malformed pipeline input.
 
-Latest local offline contract suite: **265 passed, 0 failed, 0 skipped**. The two latest tests cover direct/dotted tenant ownership mutation rejection, dotted `$setOnInsert`, mixed operator/replacement updates and safe caller-validated replacements. The tenant-query helper and Mongoose tenant middleware have since been transferred to separate draft PR #87, with nine dependency-free tests and a Node 22 GitHub Actions workflow (run 48960858109 passed). PR #87 does not yet include the model files that register the plugin, the complete backend bootstrap, or the discovery/privacy route changes. The discovery/privacy implementation remains local-only. No code from PR #87 is merged into `main`.
+Latest local offline contract suite: **267 passed, 0 failed, 0 skipped**. Two additional tests verify that all 25 tenant-owned Mongoose models register the tenant-isolation plugin and that the global Tenant registry remains intentionally outside tenant-scoped middleware. Integration review also found and corrected a schema-variable defect in NikahChecklist.ts. The two latest tests cover direct/dotted tenant ownership mutation rejection, dotted `$setOnInsert`, mixed operator/replacement updates and safe caller-validated replacements. The tenant-query helper, Mongoose tenant middleware, all 25 tenant-owned model files, global Tenant registry, and focused tests have since been transferred to separate draft PR #87. The PR includes a Node 22 GitHub Actions workflow; run 48961960213 passed the tenant query and model-registration tests, and run 48961960219 passed repository recovery governance checks. PR #87 remains draft and is 34 commits ahead of main. It does not yet include the complete backend bootstrap or discovery/privacy route changes. The discovery/privacy implementation remains local-only. No code from PR #87 is merged into `main`.
 
 ## Reconciliation rules
 
@@ -56,9 +56,9 @@ Latest local offline contract suite: **265 passed, 0 failed, 0 skipped**. The tw
 | Gate | Status |
 |---|---|
 | Snapshot inventory and conflict identification | Reproduced; current count 69 divergent shared paths |
-| Round23 offline contract suite | **265/265 passing locally** |
+| Round23 offline contract suite | **267/267 passing locally** |
 | File-by-file semantic disposition of all divergent paths | Not complete |
-| Tenant query guard source transfer | Draft PR #87; helper/middleware/tests/workflow transferred; model registration and full backend integration outstanding |
+| Tenant query guard and tenant model registration source transfer | Draft PR #87; helper/middleware, all 25 tenant-owned model registrations, global Tenant model, tests and workflow transferred; full backend bootstrap/runtime integration outstanding |
 | Discovery privacy source transfer | Local-only; not yet transferred |
 | Complete Round23 frontend committed to canonical repo | Not complete |
 | Dependency lockfile + clean install | Blocked / not verified |
