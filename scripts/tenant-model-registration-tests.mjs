@@ -30,3 +30,11 @@ test('tenant insertMany overwrites caller-supplied demo provenance for every row
   assert.match(source, /doc\.demoBatchId = scope\.demoBatchId \|\| undefined;/);
   assert.match(source, /doc\.isDemoData = Boolean\(scope\.demoBatchId\);/);
 });
+
+test('tenant query updates reject caller attempts to forge demo provenance', async () => {
+  const source = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
+  assert.match(source, /Demo-data provenance is server-managed and cannot be changed through tenant-scoped updates/);
+  assert.match(source, /update\.demoBatchId = scope\.demoBatchId \|\| undefined;/);
+  assert.match(source, /update\.isDemoData = Boolean\(scope\.demoBatchId\);/);
+  assert.match(source, /if \(this\.getOptions\(\)\.upsert\)\s*\{[\s\S]*?demoBatchId: scope\.demoBatchId \|\| undefined,[\s\S]*?isDemoData: Boolean\(scope\.demoBatchId\)/);
+});
