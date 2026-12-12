@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-11",
+  "candidate_archive": "AMMB_Round23_Recovery_Candidate_Patch_2026-12-02.zip",
+  "candidate_archive_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149ef3282ef471",
+  "base_source_manifest_archive_sha256": "2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed",
+  "status": "ISOLATED CANDIDATE PATCH DELTA — NOT CANONICAL MAIN INTEGRATION",
+  "patches": [
+    {
+      "patch": "Round24 member-discovery privacy remediation",
+      "path": "server/memberPrivacy.mjs",
+      "current_bytes": 1107,
+      "current_sha256": "fb4e6388679c31cd2e0b774ef768455c3449e230760f0b076543e56cd057ea3f",
+      "round23_manifest_bytes": null,
+      "round23_manifest_sha256": null,
+      "lineage_status": "added after Round23"
+    },
+    {
+      "patch": "Round24 member-discovery privacy remediation",
+      "path": "server/memberPrivacy.d.mts",
+      "current_bytes": 148,
+      "current_sha256": "8088d807aad48f6fa1bd7c154182f965bd495747e3fbbcd67ab8e935cd65cdb1",
+      "round23_manifest_bytes": null,
+      "round23_manifest_sha256": null,
+      "lineage_status": "added after Round23"
+    },
+    {
+      "patch": "Round24 member-discovery privacy remediation",
+      "path": "server/models/Member.ts",
+      "current_bytes": 2159,
+      "current_sha256": "b7f21ccb2e334675d6d9d5504c4722f65f0d0f8f4892c56bea6807205492c55e",
+      "round23_manifest_bytes": 1842,
+      "round23_manifest_sha256": "bf4b3a639fe7c2a20adaf122c75f296a5fa4366c841c40e6a68f019a51eb560d",
+      "lineage_status": "modified from Round23"
+    },
+    {
+      "patch": "Round24 member-discovery privacy remediation",
+      "path": "server/validation.ts",
+      "current_bytes": 1828,
+      "current_sha256": "e2282e398b5546b4da0fef824ef6af549b1cf4a764a8c0a5ec618653c102a7b5",
+      "round23_manifest_bytes": 1552,
+      "round23_manifest_sha256": "2843f92580bb32b5a1555bc13e717ff139f8ef99637d46380e355bc2aee6142b",
+      "lineage_status": "modified from Round23"
+    },
+    {
+      "patch": "Round24 member-discovery privacy remediation",
+      "path": "server/index.ts",
+      "current_bytes": 159922,
+      "current_sha256": "fcfa1fb38ceff7ee9061134e8202aad3b3c924d0852f67ed428f3b9396565289",
+      "round23_manifest_bytes": 160340,
+      "round23_manifest_sha256": "0e00d003725faf2ef461b97b289eb599cade47aba7988dfc9dd16d2eb32eeda0",
+      "lineage_status": "modified from Round23"
+    },
+    {
+      "patch": "Round24 member-discovery privacy remediation",
+      "path": "src/App.tsx",
+      "current_bytes": 103256,
+      "current_sha256": "46817b9675f507bc11771956cfa7fb1625187b13180b0f3e184f595517bcc22a",
+      "round23_manifest_bytes": 101960,
+      "round23_manifest_sha256": "e55c5dd16207d0d931abd635fd2d25c27200d5b0d79a2bb7a682205dafa82c3f",
+      "lineage_status": "modified from Round23"
+    },
+    {
+      "patch": "Round24 member-discovery privacy remediation",
+      "path": "package.json",
+      "current_bytes": 5697,
+      "current_sha256": "f7725e7dc883a36e7a0bdd9c51ea1496bf616b3ce213df951cc79bb913bb06b2",
+      "round23_manifest_bytes": 5602,
+      "round23_manifest_sha256": "c7e174233111d3342ee8dac83200e2b5976f4562146d9762c3f5136ee93e77f5",
+      "lineage_status": "modified from Round23"
+    },
+    {
+      "patch": "Round24 member-discovery privacy remediation",
+      "path": "scripts/member-discovery-privacy-tests.mjs",
+      "current_bytes": 3637,
+      "current_sha256": "2a4a23317549752c7a84e4b6932093e104f0991b5904c073c3a38fc5fb159daa",
+      "round23_manifest_bytes": null,
+      "round23_manifest_sha256": null,
+      "lineage_status": "added after Round23"
+    },
+    {
+      "patch": "Round24 member-discovery privacy remediation",
+      "path": "scripts/holistic-audit-safety-tests.mjs",
+      "current_bytes": 8250,
+      "current_sha256": "30f7130d405ba41e0bf486d52025982c23affd4ef6b844b35d498c00af7f328a",
+      "round23_manifest_bytes": 8319,
+      "round23_manifest_sha256": "8d1b0690a7318c53bd593c7e37f22dd03383df3fd3f66043cab8daa5721c2cbe",
+      "lineage_status": "modified from Round23"
+    },
+    {
+      "patch": "Round25 session-claims hardening",
+      "path": "server/security.mjs",
+      "current_bytes": 8167,
+      "current_sha256": "010bd8676d269f32cea9152453c6d1aad718fddeffa88f1909fed6e75ce9de07",
+      "round23_manifest_bytes": 7354,
+      "round23_manifest_sha256": "35b960fd9c1150567b577c96c2cebe7584c03f1db4a86e4fe389a01e2d521aef",
+      "lineage_status": "modified from Round23"
+    },
+    {
+      "patch": "Round25 session-claims hardening",
+      "path": "scripts/security-tests.mjs",
+      "current_bytes": 3866,
+      "current_sha256": "6a7b37a9d3b2c4c61d039c500c3a170fcaae270878c3e938cced3d996298d5cc",
+      "round23_manifest_bytes": 2494,
+      "round23_manifest_sha256": "ad2b71c5b8687a949881d8264fa92d4ef270a6a3fd8e6f69b8f0a0b31b98d7c1",
+      "lineage_status": "modified from Round23"
+    }
+  ],
+  "crosswalk_recheck": {
+    "requirement_rows": 97,
+    "unique_ids": 97,
+    "rows_with_source_references": 97,
+    "rows_with_test_references": 97,
+    "workstreams": 26,
+    "roadmap_phases": 7,
+    "deduplicated_file_hash_entries": 90,
+    "paths_missing": 0,
+    "exact_matches_to_round23_manifest": 84,
+    "expected_differences_due_to_later_patches": 6,
+    "explicit_placeholder_mentions": 46,
+    "accepted": 0,
+    "production_certified": 0
+  },
+  "verification": {
+    "round24_patch": "clean dry-run and application to untouched Round23 baseline",
+    "round25_patch": "clean dry-run and application to untouched Round23 baseline",
+    "combined_offline_tests": "248 passed, 0 failed",
+    "dedicated_privacy_tests": "7 passed, 0 failed",
+    "build": "blocked: dependencies and vite/client unavailable",
+    "runtime_preflight": "0/15 passed; 15 blocked"
+  }
+}
