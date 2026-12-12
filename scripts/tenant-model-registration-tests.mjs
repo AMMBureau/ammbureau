@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const modelsDir = path.join(root, 'server', 'models');
+const files = (await readdir(modelsDir)).filter((name) => name.endsWith('.ts') && name !== 'Tenant.ts').sort();
+test('every tenant-owned model imports and registers tenantIsolationPlugin', async () => {
+  assert.ok(files.length > 0, 'tenant model inventory must not be empty');
+  const missing = [];
+  for (const name of files) {
+    const source = await readFile(path.join(modelsDir, name), 'utf8');
+    if (!/import\s*\{\s*tenantIsolationPlugin\s*\}\s*from\s*['"]\.\.\/tenantContext\.js['"]/.test(source) ||
+        !/\w+Schema\.plugin\(tenantIsolationPlugin\)/.test(source)) missing.push(name);
+  }
+  assert.deepEqual(missing, [], `tenant-owned models missing plugin registration: ${missing.join(', ')}`);
+});
+test('global Tenant registry is intentionally excluded from tenant-owned model plugin registration', async () => {
+  const source = await readFile(path.join(modelsDir, 'Tenant.ts'), 'utf8');
+  assert.doesNotMatch(source, /tenantIsolationPlugin/);
+});
