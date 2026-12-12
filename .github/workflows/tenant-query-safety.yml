@@ -7,6 +7,7 @@ on:
       - 'server/tenantQuerySafety.mjs'
       - 'server/tenantQuerySafety.d.mts'
       - 'scripts/tenant-query-safety-tests.mjs'
+      - 'scripts/tenant-model-registration-tests.mjs'
       - '.github/workflows/tenant-query-safety.yml'
   push:
     branches:
