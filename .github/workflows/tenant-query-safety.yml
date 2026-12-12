@@ -5,6 +5,7 @@ on:
       - 'server/tenantContext.ts'
       - 'scripts/member-discovery-privacy-projection-tests.mjs'
       - 'scripts/profile-update-schema-contract-tests.mjs'
+      - 'scripts/member-discovery-model-contract-tests.mjs'
       - 'server/validation.ts'
       - 'server/memberPrivacy.mjs'
       - 'server/models/**'
@@ -36,4 +37,4 @@ jobs:
         with:
           node-version: 22
       - name: Run dependency-free tenant safety and model registration tests
-        run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-model-registration-tests.mjs scripts/member-discovery-privacy-projection-tests.mjs scripts/profile-update-schema-contract-tests.mjs
+        run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-model-registration-tests.mjs scripts/member-discovery-privacy-projection-tests.mjs scripts/profile-update-schema-contract-tests.mjs scripts/member-discovery-model-contract-tests.mjs
