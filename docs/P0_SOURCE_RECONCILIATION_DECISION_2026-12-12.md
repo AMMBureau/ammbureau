@@ -2,86 +2,81 @@
 
 ## Executive decision
 
-**Do not overlay either recovery snapshot onto the other. Do not merge the frontend bootstrap PR as if it were the recovered product.** Round23 is the current UI/product baseline; Iteration16 is a security/backend supplement. Their shared files have material divergence and require targeted, reviewed reconciliation.
+**Do not overlay either recovery snapshot onto the other. Do not merge the frontend bootstrap PR as if it were the recovered product.** Round23 remains the current UI/product baseline; Iteration16 is a security/backend supplement. Shared files require targeted, reviewed reconciliation.
 
-## Reproduced inventory
+## Reproduced inventory history
 
-A filesystem comparison of the two available recovery workspaces produced:
+The initial inventory recorded 238 Round23 files, 163 Iteration16 files, 114 shared paths, 66 divergent shared paths, 124 Round23-only paths and 49 Iteration16-only paths.
 
-| Measure | Result |
+After the local P0 discovery-privacy and tenant-aggregation changes, a fresh comparison on 2026-12-12 produced this current inventory (excluding the generated ledger itself):
+
+| Measure | Current result |
 |---|---:|
-| Round23 files | 238 |
+| Round23 files | 242 |
 | Iteration16 files | 163 |
-| Shared paths | 114 |
-| Shared paths with different contents | 66 |
-| Round23-only paths | 124 |
-| Iteration16-only paths | 49 |
+| Shared paths | 117 |
+| Shared paths with different contents | 69 |
+| Round23-only paths | 125 |
+| Iteration16-only paths | 46 |
 
-The two snapshots are not interchangeable. Key conflicting paths include `package.json`, `compose.yml`, `nginx.conf`, `server/index.ts`, `server/authorization.ts`, `server/tenantContext.ts`, `server/security.mjs`, `src/App.tsx`, `src/lib/api.ts`, and multiple security/tenant tests.
+The counts differ from the initial inventory because the Round23 recovery snapshot changed. The current local file-by-file ledger is `docs/P0_FILE_RECONCILIATION_LEDGER_2026-12-12.md` in the recovery workspace; it is not yet transferred into this PR. Counts are structural, not a semantic decision about which version is correct.
 
-Iteration16-only server modules include:
-- `server/memberPrivacy.mjs` and `server/memberPrivacy.d.mts`
-- `server/tenantAggregationGuard.mjs` and `server/tenantAggregationGuard.d.mts`
-
-These are candidate security/privacy additions, not proof that they are compatible with Round23. Their callers, exports, middleware ordering, model semantics, tests, and build/runtime packaging must be reconciled before integration.
+Key conflict areas include `package.json`, `compose.yml`, `nginx.conf`, `server/index.ts`, `server/authorization.ts`, `server/tenantContext.ts`, `server/security.mjs`, `server/models/Member.ts`, `server/validation.ts`, `src/App.tsx`, and `src/lib/api.ts`.
 
 ## Frontend baseline
 
 Round23 contains the existing application frontend:
-- `src/App.tsx` (105,165 bytes in this workspace)
-- `src/main.tsx`
+- `src/App.tsx`, `src/main.tsx`
 - `src/styles.css` and `src/styles/tokens.css`
 - `src/lib/api.ts`, `src/lib/tenant.ts`, and API path-safety helpers
 - shared UI components under `src/components/`
 
-The separate PR #85 workspace shell is not a replacement for this application. The actual Round23 frontend has not yet been transferred into the canonical repository. Do not describe the shell as the complete frontend.
+The separate PR #85 workspace shell is not a replacement for this application. The actual Round23 frontend has not yet been transferred into the canonical repository.
 
-## Offline verification reproduced
+## Local P0 remediations and tests
 
-Command: `npm run test:offline` in the Round23 workspace.
+The local Round23 recovery workspace now includes:
+- per-field member discovery opt-in visibility, allowlist response projection, opt-in-gated discovery filters, audit logging and counselor-directory minimization;
+- stricter tenant aggregation rejection for unscoped/search/positional stages and malformed pipeline input.
 
-Result on 2026-12-12:
-- **251 passed**
-- **0 failed**
-- **0 skipped**
-- duration approximately 3.4 seconds
-
-These are offline contract/unit tests. They do not prove dependency installation, TypeScript/Vite production build, API startup, database connectivity, browser E2E, or live HTTP/security behavior.
+Latest local offline contract suite: **263 passed, 0 failed, 0 skipped**. This is offline contract evidence only. These local changes have **not** been transferred to this PR or merged into `main`.
 
 ## Reconciliation rules
 
 1. Preserve Round23 member-facing UI and workflows as the baseline unless a concrete defect requires change.
-2. Review Iteration16-only security/privacy modules as targeted candidate imports; integrate only with explicit compatibility tests.
-3. For each of the 66 divergent shared files, classify the change as: retain Round23, port a specific Iteration16 security fix, or rewrite/reconcile. Record rationale and tests. Never resolve by blindly choosing the newer-looking snapshot.
+2. Review Iteration16-only security modules as targeted candidate imports; integrate only with compatibility tests.
+3. Classify every divergent shared path as: retain Round23, port a specific Iteration16 security fix, or reconcile by rewrite. Record rationale and tests.
 4. Keep tenant identity and authorization server-derived. UI role selectors remain previews only.
 5. Preserve fail-closed authorization, tenant isolation, session revocation, step-up checks, privacy controls, audit trails, and MAC-controlled synthetic-data cleanup.
 6. Do not introduce mock data, fake API success, simulated matching/chat, or client-side authorization as production functionality.
-7. Adopt shadcn/ui and TanStack incrementally after package/lockfile and style compatibility are established; do not add dependencies until registry/install access is available and a lockfile can be generated and reviewed.
+7. Do not add dependencies until registry/install access is available and a lockfile can be generated and reviewed.
 
 ## Delivery gates / status
 
 | Gate | Status |
 |---|---|
-| Snapshot inventory and conflict identification | **Reproduced** |
-| Round23 offline contract suite | **251/251 passing** |
-| File-by-file reconciliation of 66 divergent paths | **Not complete** |
-| Iteration16 security module integration | **Not complete** |
-| Complete Round23 frontend committed to canonical repo | **Not complete** |
-| Dependency lockfile + clean install | **Blocked / not verified** |
-| Frontend and backend production build | **Not verified** |
-| API + disposable MongoDB runtime | **Not verified** |
-| Live HTTP security + browser E2E | **Not verified** |
-| Privacy erasure + backup propagation runtime | **Not verified** |
+| Snapshot inventory and conflict identification | Reproduced; current count 69 divergent shared paths |
+| Round23 offline contract suite | **263/263 passing locally** |
+| File-by-file semantic disposition of all divergent paths | Not complete |
+| Iteration16 security module integration | Partial; targeted local privacy/aggregation work only |
+| Complete Round23 frontend committed to canonical repo | Not complete |
+| Dependency lockfile + clean install | Blocked / not verified |
+| Frontend and backend production build | Not verified |
+| API + disposable MongoDB runtime | Not verified |
+| Live HTTP security + browser E2E | Not verified |
+| Privacy erasure + backup propagation runtime | Not verified |
 | Production release | **NO-GO** |
+
+Latest runtime preflight: **0/15 passed, 15 blocked** (missing project-local dependencies and lockfile, unavailable Docker/Podman/MongoDB/ClamAV tools, and npm registry DNS ECONNREFUSED). TypeScript compilation therefore remains unverified.
 
 ## Immediate next execution sequence
 
-- P0: build a path-level reconciliation ledger for all 66 divergent files and all 49 Iteration16-only files; trace imports/callers for the privacy and aggregation guard modules.
+- P0: complete semantic disposition of the current 69 divergent paths and 46 Iteration16-only paths.
 - P0: transfer the recovered Round23 frontend and required build/config files into a dedicated recovery PR without dropping existing canonical repository content.
 - P0: reconcile backend/security modules and tests in small, isolated commits.
 - P1: establish a reproducible package manifest/lockfile and CI install/build before UI library adoption.
-- P1–P5: implement the member journey, safety/admin, ecosystem, then real-time workflows in the order defined by the acceleration plan.
+- P1–P5: implement the member journey, safety/admin, ecosystem, then real-time workflows in the approved order.
 
 ## Provenance and limits
 
-This record describes local recovery workspaces available to the engineering session on 2026-12-12. It does not claim those files are already present on GitHub. The environment could not resolve `github.com` from the local shell during this run; repository changes are therefore made only through the connected GitHub integration, and local bulk source transfer remains a separate delivery constraint. No production deployment or live service was performed.
+This record describes local recovery workspaces available on 2026-12-12 and PR #85. It does not claim local files are already present on GitHub. No production deployment or live service verification was performed.
