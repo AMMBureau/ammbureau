@@ -19,6 +19,9 @@ export const tenantIsolationPlugin = (schema: Schema) => {
       // Demo provenance is server-owned; never trust caller-supplied tags.
       this.set('demoBatchId', scope.demoBatchId || undefined);
       this.set('isDemoData', Boolean(scope.demoBatchId));
+    } else if (this.isModified('demoBatchId') || this.isModified('isDemoData')) {
+      // Existing records cannot have provenance changed through ordinary document saves.
+      return next(new Error('Demo-data provenance is server-managed and cannot be changed through document saves.'));
     }
     next();
   });
