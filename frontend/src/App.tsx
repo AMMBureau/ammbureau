@@ -71,15 +71,16 @@ function App(){
  const stats=[["Profile","Not connected","Live member data will appear after API integration"],["Introductions","Not connected","Introduction service integration pending"],["Verification","Not connected","Verification service integration pending"],["Chapter activity","Not connected","Live chapter service integration pending"]];
  const filtered=visible.filter(n=>n.label.toLowerCase().includes(query.toLowerCase()));
  return <div className={dark?"app dark":"app"}>
+  <a className="skip-link" href="#main-content">Skip to main content</a>
   <aside className={mobile?"sidebar open":"sidebar"}>
    <div className="brand"><div className="brand-mark">A</div><div><strong>AMMB</strong><small>Marriage Bureau</small></div><button className="icon-btn close-nav" onClick={()=>setMobile(false)} aria-label="Close menu"><X size={18}/></button></div>
    <div className="tenant"><span className="tenant-dot"/><div><b>Preview workspace</b><small>Tenant context is not connected</small></div><ChevronDown size={15}/></div>
    <div className="nav-search"><Search size={16}/><input aria-label="Find a page" placeholder="Find a page..." value={query} onChange={e=>setQuery(e.target.value)}/></div>
-   <nav>{groups.map(group=><section className="nav-group" key={group}><p>{group}</p>{filtered.filter(n=>n.group===group).map(n=><button key={n.label} className={area===n.label?"nav-link active":"nav-link"} onClick={()=>{setArea(n.label);setMobile(false)}}><n.icon size={17}/><span>{n.label}</span></button>)}</section>)}</nav>
+   <nav aria-label="Primary navigation">{groups.map(group=><section className="nav-group" key={group}><p>{group}</p>{filtered.filter(n=>n.group===group).map(n=><button key={n.label} type="button" aria-current={area===n.label?"page":undefined} className={area===n.label?"nav-link active":"nav-link"} onClick={()=>{setArea(n.label);setMobile(false)}}><n.icon size={17}/><span>{n.label}</span></button>)}</section>)}{filtered.length===0&&<p className="nav-empty" role="status">No pages match “{query}”.</p>}</nav>
    <div className="sidebar-bottom"><div className="secure-note"><ShieldCheck size={17}/><span><b>Security status</b><small>Live security services not connected.</small></span></div><button className="nav-link" onClick={()=>setArea("Help & support")}><CircleHelp size={17}/>Help centre preview</button></div>
   </aside>
   {mobile&&<button className="scrim" aria-label="Close navigation" onClick={()=>setMobile(false)}/>}
-  <main className="main">
+  <main className="main" id="main-content" tabIndex={-1}>
    <header className="topbar"><div className="top-left"><button className="icon-btn menu-btn" onClick={()=>setMobile(true)} aria-label="Open menu"><Menu/></button><span className="crumb">Workspace <b>/</b> {area}</span></div><div className="top-actions"><button className="icon-btn" aria-label="Toggle theme" onClick={()=>setDark(!dark)}><Moon size={18}/></button><button className="icon-btn notification-btn" aria-label="Notifications" onClick={()=>setArea("Notifications")}><Bell size={18}/></button><div className="user-chip"><div className="avatar">PV</div><div><b>Preview account</b><small>{role} preview</small></div><select aria-label="Preview role" value={role} onChange={e=>setRole(e.target.value)}><option>User</option><option>Admin</option><option>Super Admin</option></select></div></div></header>
    <div className="content">
     <div className="page-heading"><div><div className="eyebrow">AFRICA MUSLIM MARRIAGE BUREAU</div><h1>{area}</h1><p>{descriptions[area]}</p></div><button className="primary-btn" onClick={()=>setArea("My profile")}><Sparkles size={16}/> Open profile</button></div>
