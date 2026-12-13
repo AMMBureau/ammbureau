@@ -189,3 +189,14 @@ The latest issue #47 comments separately report a candidate snapshot reaching **
 7. Run browser journeys, accessibility/viewport tests, live API/MongoDB and cross-tenant negative tests; only then submit application source for canonical integration.
 
 **Correction to the earlier branch note:** the Round171/176 named branches are documentation-only snapshots. The canonical `main` tree contains the later Round161–181 audit and component-extraction records, but still no application source tree. Round181A is a static audit of the Round23 candidate, not an integrated Round181 frontend release.
+
+
+## 11. Independent local verification of the available Round23 baseline (13 December 2026)
+
+The only full application candidate archive currently present in the active working container is the historical Round23 extraction at `/mnt/data/ammb-recovery/round23/ammb-round21-next`. This is **not** the later Round170–180 or 371-test candidate and must not be represented as such.
+
+Fresh commands executed against this available Round23 tree:
+- `npm run test:offline`: **246 passed, 0 failed, 0 skipped**.
+- `npm run build`: **blocked** at TypeScript configuration before compilation with `TS2688: Cannot find type definition file for 'vite/client'`.
+
+This independently confirms the earlier Round23 offline baseline and reproduces its frontend build blocker. It does not validate the later candidate corrections, browser journeys, or canonical integration. No dependencies were installed and no lockfile was generated; package resolution remains unavailable in this environment.
