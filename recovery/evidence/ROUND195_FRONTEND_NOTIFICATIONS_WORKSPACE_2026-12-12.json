@@ -1,0 +1,14 @@
+{
+  "round": 195,
+  "date": "2026-12-12",
+  "base_archive": "AMMB_Round23_Recovery_Candidate_Patch_2026-12-02.zip",
+  "base_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+  "candidate_only": true,
+  "canonical_main_integrated": false,
+  "offline_tests": {"passed": 250, "failed": 0, "skipped": 0},
+  "focused_tests": {"passed": 4, "failed": 0},
+  "build": {"status": "blocked", "reason": "TS2688: Cannot find type definition file for 'vite/client'"},
+  "patch_archive": "AMMB_Round195_Frontend_Notifications_Workspace_Patch_2026-12-12.zip",
+  "patch_archive_sha256": "16910b1f7e83192b078cb7a4f32f8ab04afb2f75822618b3c7c3652ee1d57535",
+  "source_lineage_note": "Round195 was rebuilt from Round23 because the Round194 workspace/archive was unavailable in the active runtime. Does not contain reported Round185-Round194 source changes."
+}
