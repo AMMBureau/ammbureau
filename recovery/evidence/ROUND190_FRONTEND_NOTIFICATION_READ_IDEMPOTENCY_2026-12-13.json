@@ -1,0 +1,21 @@
+{
+  "round": 190,
+  "date": "2026-12-13",
+  "base_candidate": "Round23-derived local candidate",
+  "change": "Notification mark-read now decrements unread count only when the target notification was unread and preserves the original read timestamp on repeated requests.",
+  "tests": {
+    "focused": "3 passed, 0 failed",
+    "offline": "259 passed, 0 failed, 0 skipped"
+  },
+  "build": "blocked: TS2688 missing vite/client",
+  "runtime": "browser E2E, live API/database and assistive-technology runtime checks not run",
+  "sha256": {
+    "app": "250aec9be9b92c0fb5aaa365268f16421eb6e586ea6e050bd7c5105ba934075c",
+    "package": "28cc3618b006597cf8db07e791e3b30ba33ba1fa2c8f7e7eb5dbfaa86dbacdbb",
+    "test": "18cbc54b799e205a78bb238ede9dc732f2c4b70445951ad516add063a3584803",
+    "offline_log": "2df05ac409124deb0c6d6450afb034f0f05b18dc2b1229780dbad82c90330644",
+    "patch_zip": "c9da77e7eb656b27f7dd14d242fc28d06d44ee23306ecb8adc389d606374e8a6"
+  },
+  "integration": "candidate-only; canonical main unchanged",
+  "production": "NO-GO"
+}
