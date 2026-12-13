@@ -43,7 +43,7 @@ const descriptions:Record<Area,string>={
 };
 function App(){
  const [area,setAreaState]=useState<Area>(()=>{
-  const requested=decodeURIComponent(window.location.hash.replace(/^#\\/?/,""));
+  const requested=decodeURIComponent(window.location.hash.replace(/^#\/?/,""));
   return nav.some(item=>item.label===requested)?requested as Area:"Overview";
  }),[role,setRole]=useState("User"),[mobile,setMobile]=useState(false),[dark,setDark]=useState(false),[query,setQuery]=useState("");
  const setArea=(next:Area)=>{
@@ -53,7 +53,7 @@ function App(){
  };
  useEffect(()=>{
   const syncFromLocation=()=>{
-   const requested=decodeURIComponent(window.location.hash.replace(/^#\\/?/,""));
+   const requested=decodeURIComponent(window.location.hash.replace(/^#\/?/,""));
    setAreaState(nav.some(item=>item.label===requested)?requested as Area:"Overview");
   };
   window.addEventListener("popstate",syncFromLocation);
