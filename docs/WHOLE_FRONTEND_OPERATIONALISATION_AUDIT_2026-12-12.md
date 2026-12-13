@@ -94,3 +94,15 @@ These are candidate-lineage reports. The archive sequence and parent hashes from
 ## 6. Release rule
 
 A page is not operational merely because it renders or calls an endpoint. Each workflow needs UI, API, authorization, tenant isolation, failure handling, accessibility and browser evidence. No production deployment is authorized by this audit. **Production remains NO-GO until all required gates pass.**
+
+
+## 7. Current GitHub integration map (rechecked 12 December 2026)
+
+| PR | Branch/workstream | Current disposition | Frontend implication |
+|---|---|---|---|
+| [#85](https://github.com/AMMBureau/ammbureau/pull/85) | `frontend/recovery-integration-bootstrap` | Open, draft, mergeable; foundation only | Adds a separate React/Vite shell under `frontend/`; role selector is preview-only, module links are not the recovered operational app. Keep separate until source reconciliation and build gates pass. |
+| [#87](https://github.com/AMMBureau/ammbureau/pull/87) | `backend/p0-tenant-query-guard-main` | Open, draft, mergeable; tenant middleware/model registration | Backend security foundation only; no complete frontend or live MongoDB proof. |
+| [#88](https://github.com/AMMBureau/ammbureau/pull/88) | `backend/p0-member-discovery-privacy` | Open, draft, mergeable; based on #87 | Privacy projection/consent primitives and contract tests; route/bootstrap integration and member-facing consent controls remain outstanding. |
+| [#89](https://github.com/AMMBureau/ammbureau/pull/89) | `audit/whole-frontend-operationalisation-2026-12-12` | This documentation audit PR | Records the completion register and evidence boundary; it does not add application source. |
+
+Do not merge #85 as a complete frontend. Do not treat #87/#88 passing focused workflows as complete tenant-safe discovery. Each remains draft because its integration scope is incomplete. The canonical branch still lacks an integrated `frontend/`, `src/`, `server/` or `apps/` application tree.
