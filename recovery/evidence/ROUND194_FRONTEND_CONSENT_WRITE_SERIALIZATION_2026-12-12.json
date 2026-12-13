@@ -1,0 +1,32 @@
+{
+  "round": 194,
+  "date": "2026-12-12",
+  "scope": "isolated-recovery-candidate-only",
+  "change": "Serialize consent updates independently per purpose; expose pending/pressed state",
+  "focused_tests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "offline_suite": {
+    "passed": 270,
+    "failed": 0,
+    "skipped": 0
+  },
+  "build": {
+    "status": "blocked-before-compilation",
+    "error": "TS2688: Cannot find type definition file for vite/client"
+  },
+  "browser_e2e": "not-run",
+  "live_api_database": "not-run",
+  "assistive_technology_runtime": "not-run",
+  "canonical_main_integrated": false,
+  "deployed": false,
+  "production_release": "NO-GO",
+  "sha256": {
+    "src/App.tsx": "c903f304660ab36ff14ae4acb026277536356718e49eea98275c7e62d86b390a",
+    "package.json": "8bf5e29b6e98c2efaa82a247172973d2ed7e2631793cff19839f3bb3c739b22a",
+    "scripts/frontend-consent-write-serialization-tests.mjs": "0781faa5e9bf5c8d1050573e12d364cd2550ff08c8612fada63cedd138a2cdeb",
+    "offline_test_log": "58a2aa5c1a22a70a22cdd6e646b24a15f5061c5038c9dac28a5f808ab036c148",
+    "patch_zip": "18fc8b07a7fb20d247ced024cde1ffcc1b7ee54f0f1b559c22a7683e95aba61f"
+  }
+}
