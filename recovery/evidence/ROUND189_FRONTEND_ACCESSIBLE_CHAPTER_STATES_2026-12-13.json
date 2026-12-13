@@ -1,0 +1,23 @@
+{
+  "round": 189,
+  "date": "2026-12-13",
+  "base_candidate": "Round23-derived local candidate",
+  "changes": [
+    "chapter empty state guidance now matches integrated workflow and viewer role",
+    "frontend notices expose polite accessible status semantics"
+  ],
+  "tests": {
+    "focused": "4 passed, 0 failed",
+    "offline": "256 passed, 0 failed, 0 skipped"
+  },
+  "build": "blocked: TS2688 missing vite/client",
+  "runtime": "browser E2E, live API/database and assistive-technology runtime checks not run",
+  "sha256": {
+    "app": "a2a9169aa460f43c0c6fe5c0a6f423f9a29098b30c11311fbca296b80afd91fe",
+    "test": "f2baaf31572590b790b8cc08d0cb32bd1d11d2407b62d3c4ede299c04bdafc66",
+    "offline_log": "d4c8f5f427371f17930123b039fa4a0bc302491684252d8944db1a75158aba5c",
+    "patch_zip": "882f1aafaa223fdcee2d09e2a20b397d2ab8c048971e15e0f42b4dabecab29e7"
+  },
+  "integration": "candidate-only; canonical main unchanged",
+  "production": "NO-GO"
+}
