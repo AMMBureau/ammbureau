@@ -1,6 +1,14 @@
 name: AMMB frontend navigation tests
 
 on:
+  push:
+    branches:
+      - "frontend/p0-hash-routing-*"
+    paths:
+      - "frontend/src/**"
+      - "frontend/tests/**"
+      - "frontend/package.json"
+      - ".github/workflows/frontend-navigation-tests.yml"
   pull_request:
     paths:
       - "frontend/src/**"
