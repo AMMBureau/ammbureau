@@ -1,0 +1,12 @@
+{
+  "round": 197,
+  "date": "2026-12-12",
+  "scope": "MAC capability inventory and frontend navigation",
+  "candidate_lineage": "Round23 base + Round195 Notifications workspace + Round196 access guards + Round197 MAC inventory",
+  "canonical_main_integrated": false,
+  "tests": {"focused_passed": 5, "focused_failed": 0, "offline_passed": 257, "offline_failed": 0, "offline_skipped": 0, "tsx_syntax_diagnostics": 0},
+  "build": {"status": "blocked", "exit_code": 2, "reason": "TS2688: Cannot find type definition file for vite/client"},
+  "runtime_e2e": "not_run",
+  "production": "NO-GO",
+  "explicit_gaps": ["server-side environment secret management and Vercel synchronization not implemented", "privacy erasure execution and backup propagation not verified", "verification and audit runtime acceptance pending"]
+}
