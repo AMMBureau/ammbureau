@@ -136,3 +136,56 @@ A page is not operational merely because it renders or calls an endpoint. Each w
 ## 9. Latest branch discovery
 
 The repository currently exposes branches named `docs/round165-save-frontend-inventory`, `docs/round171-frontend-readiness-audit` and `docs/round176-frontend-import-hardening`. Their names alone do not prove that their commits contain application source. The checked Round176 branch README still states that canonical `main` is documentation/recovery-only and identifies Round153 as the latest recorded frontend candidate. Branch-level source content and PR lineage must be inspected before treating these branches as implementation.
+
+
+## 10. Reconciliation of later canonical recovery records (13 December 2026)
+
+A direct recursive Git tree inspection of canonical `main` returned 220 paths. It contains recovery/audit documentation, but **no application paths under `src/`, `frontend/`, `client/`, `apps/`, `packages/`, `server/` or `api/`**. This confirms that the candidate implementation has not been integrated into canonical `main`.
+
+The audit also found additional recovery records that were not represented in the earlier Round153 summary:
+
+- **Round161:** Round23-derived frontend candidate inventory and role-aware workspace improvements; 250 offline tests reported.
+- **Round162:** role-filtered page transitions and shortcuts, navigation landmark and live status announcements; 8 focused shell contracts reported.
+- **Round163:** abortable workspace requests and suppression of expected cancellation errors; 9 focused shell contracts reported.
+- **Round170:** candidate source baseline, SHA-256 `9f15551cffe2e1561c5b86a5cdac9f1fd782d88d76bac3a69c578ae7defcfa50`.
+- **Round171:** static audit of Round170 candidate: 11 source files, 15 page branches, 8 roles; 260 offline tests; no complete messaging/media experience, no MFA QR, no browser E2E, and no build/runtime acceptance.
+- **Round173–174:** extracted `AuthScreen.tsx` and added semantic form/live-region accessibility contracts. Round173 archive SHA-256 `492b1e463c6a9a183987615bab77b1ef0ec25f270103aa9ab9b39615f1ef9a0d`; Round174 archive SHA-256 `093ba552a854c86b621f0d301aa883c7a347e6bcc7efae13d35fc6a646af65c5`. MFA QR rendering remains unimplemented.
+- **Round175:** extracted `DemoDataPanel.tsx`; archive SHA-256 `541860fc0f20381fcec8d738c3468e110e899b71b09114bf82596261caba2089`. Live MAC lifecycle acceptance remains outstanding.
+- **Round176:** fixed missing `LockKeyhole` import; archive SHA-256 `62f3ab4279af1352044ec990d8818b296b0be907c79824457df277f55a9b6bc5`; 263 offline tests reported.
+- **Round177:** extracted `ModerationWorkspace.tsx`; archive SHA-256 `58813dd4dafa19a3b08fd4ce885347625c3f830bec131141d29c54cfbe5e37eb`; 265 offline tests reported.
+- **Round179:** extracted `ChapterDirectory.tsx`; archive SHA-256 `6b04ebe63ac6adecafda74f68c3559dee2348a2f7c76314eb7a77e9ed20bc2b4`; 267 offline tests reported.
+- **Round180:** extracted `EventsWorkspace.tsx` as an overlay on the Round179-derived candidate; archive SHA-256 `ab13542c8e5cc504adf785077b9332121b5459e68b9aea8db1243c1f3c4241fe`; 271 offline tests reported.
+
+These rounds document a more recent and useful componentization path than the earlier Round145–153 list. However, they remain candidate-only records. Their archive payloads and exact full replay were not available in the current accessible Library search; their manifest hashes and test reports have not been independently re-hashed or replayed here. Do not assume that the Round170 baseline is the same source as Round23, or that later overlay order is complete without verifying the actual ZIP payloads.
+
+### 10.1 Whole-frontend baseline from the Round171 inventory
+
+The candidate inventory lists 16 functional entries (15 page identifiers plus a separate authentication screen). Existing but partial areas include authentication, overview, member profile/privacy, discovery, introductions, Wali/family, verification, safety reports, moderation, Nikah/services, chapters, events, MAC, MAD, platform administration and audit.
+
+The inventory explicitly records the following as missing or incomplete dedicated experiences:
+- secure one-to-one and Wali/chaperone group messaging;
+- voice/video calling and voice notes;
+- private photo gallery permissions and secure document upload;
+- subscriptions, payments, invoices, refunds and reconciliation;
+- complete provider marketplace and counselor portal;
+- full notification centre, support tickets and incident dashboard;
+- language selection, translation catalogs and RTL;
+- complete low-bandwidth/offline and tenant custom-domain/branding experiences.
+
+The same inventory identifies a monolithic `src/App.tsx`, limited shared component primitives, manual MFA secret/URI entry rather than QR rendering, and the need for route-level authorization, robust loading/error/retry states, browser accessibility and responsive testing.
+
+### 10.2 Latest issue #47 incremental correction series
+
+The latest issue #47 comments separately report a candidate snapshot reaching **371 offline tests passed, 0 failed, 0 skipped** after fixes for discovery privacy, tenant-scoped member actions, moderation evidence download, MFA step-up dialogs, destructive-action dialogs, Wali/discovery safety dialogs and moderator-entered transition rationale. This 371 result belongs to that later recovered candidate snapshot; it is not additive to Round180's 271 and does not prove that the Round170→180 extraction chain and the 13 December correction ZIPs form one verified source tree.
+
+### 10.3 Immediate implementation sequence
+
+1. Recover the exact Round170 full-source archive and all Round172–180 patch/overlay payloads, then independently replay each manifest and checksum in order.
+2. Recover the issue #47 13 December incremental patch payloads; establish each patch's base hash and replay order rather than inferring order from comment timestamps.
+3. Produce one clean Git worktree with a provenance manifest, complete source tree and reproducible offline test log.
+4. Decompose the remaining monolithic pages into independently testable feature modules; complete authentication QR flow, member/discovery, introductions/Wali, verification/privacy, services, chapters/events, MAC/MAD/platform and audit.
+5. Implement the missing communication, private media, billing, provider, support, localization/RTL and operations experiences only alongside their server/provider contracts, authorization, consent, retention and failure handling.
+6. Restore dependencies from verified package metadata, install reproducibly, generate a genuine lockfile, and pass typecheck/build.
+7. Run browser journeys, accessibility/viewport tests, live API/MongoDB and cross-tenant negative tests; only then submit application source for canonical integration.
+
+**Correction to the earlier branch note:** the Round171/176 named branches are documentation-only snapshots. The canonical `main` tree contains the later Round161–181 audit and component-extraction records, but still no application source tree. Round181A is a static audit of the Round23 candidate, not an integrated Round181 frontend release.
