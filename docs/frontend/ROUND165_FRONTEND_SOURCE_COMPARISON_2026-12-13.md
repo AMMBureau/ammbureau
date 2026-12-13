@@ -55,6 +55,17 @@ Round20 archive contains:
 
 This is a focused file listing, not a claim that all UI assets or dependencies are present.
 
+## Round20 candidate verification performed in this turn
+
+The exact Round20 archive was extracted into an isolated temporary workspace using Node v22.16.0.
+
+- `npm run test:offline`: **244 passed, 0 failed, 0 skipped** (Node test runner; no npm dependencies required by this command).
+- `npm run build`: **blocked** at TypeScript with `TS2688: Cannot find type definition file for 'vite/client'`.
+- No project lockfile was present in the extracted candidate.
+- No dependency install was attempted; no lockfile was fabricated.
+
+These are candidate-local offline contract results. They do not establish a Vite production build, browser behavior, API/database runtime, or production acceptance.
+
 ## Integration decision
 
 1. Do not import either App.tsx directly into canonical `main`. The snapshots differ materially and have not been reconciled against every later patch, API contract or authorization rule.
@@ -67,7 +78,7 @@ This is a focused file listing, not a claim that all UI assets or dependencies a
 
 ## Known release blockers
 
-The latest repository recovery status records that canonical application source is not integrated, the dependency-backed build is blocked by missing dependencies/`vite/client`, a lockfile is unavailable, and live API/MongoDB/browser E2E verification has not passed. Local candidate offline-test counts are not canonical-repository or production acceptance evidence.
+The latest repository recovery status records that canonical application source is not integrated, the dependency-backed build is blocked by missing dependencies/ `vite/client`, a lockfile is unavailable, and live API/MongoDB/browser E2E verification has not passed. Local candidate offline-test counts are not canonical-repository or production acceptance evidence.
 
 **Release status: NO-GO.** This report is a source comparison and integration decision record only. It does not claim application code has been integrated, built, deployed or production-verified.
 
