@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { parseAreaHash } from "./navigation.mjs";
 import { Activity, Bell, BookOpen, CalendarDays, ChevronDown, CircleHelp, ClipboardCheck, Compass, FileText, HeartHandshake, Home, Layers, LayoutDashboard, LogOut, Menu, MessageCircle, Moon, Search, Settings, Shield, ShieldCheck, Sparkles, Users, Wallet, X } from "lucide-react";
 
 type Area = "Overview"|"My profile"|"Discover"|"Introductions"|"Wali & family"|"Verification"|"Reports"|"Services"|"Chapters"|"Events"|"Notifications"|"MAC"|"MAD"|"Audit trail"|"Platform settings"|"Moderation"|"Help & support";
@@ -42,10 +43,7 @@ const descriptions:Record<Area,string>={
  "Help & support":"Get help with your account and AMMB services."
 };
 function readAreaFromHash():Area{
- try{
-  const requested=decodeURIComponent(window.location.hash.replace(/^#\/?/,""));
-  return nav.some(item=>item.label===requested)?requested as Area:"Overview";
- }catch{return "Overview";}
+ return parseAreaHash(window.location.hash,nav.map(item=>item.label),"Overview");
 }
 function App(){
  const [area,setAreaState]=useState<Area>(readAreaFromHash),[role,setRole]=useState("User"),[mobile,setMobile]=useState(false),[dark,setDark]=useState(false),[query,setQuery]=useState("");
