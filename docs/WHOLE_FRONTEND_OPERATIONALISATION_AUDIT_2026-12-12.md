@@ -1,55 +1,82 @@
 # AMMB Whole-Frontend Operationalisation Audit
 
-**Updated:** 12 December 2026  
+**Updated:** 13 December 2026  
 **Repository:** `AMMBureau/ammbureau`  
 **Purpose:** Maintain an evidence-based, whole-product frontend completion register without confusing isolated candidate work with canonical integration.
 
 ## 1. Authoritative baseline and correction
 
-The first draft of this audit inspected a Round20 + Round23 candidate. That is now a historical baseline, **not the latest frontend candidate**.
+The first draft of this audit inspected a Round20 + Round23 candidate. That is a historical baseline, not the latest frontend candidate.
 
-The repository's current recovery record identifies:
-- **Round164** as the latest verified source-lineage/runtime evidence report.
-- **Round153** as the latest recorded frontend candidate.
-- Round153 extracted `src/components/NotificationInboxPanel.tsx` from the monolithic app and preserved inbox refresh, unread count, individual-read and mark-all-read callbacks.
-- Round153 archive SHA-256: `60449dd7180455e5a26247c1ea6c8a0afa1d01cf6df540d5f462580be521c3bc`.
-- Round153 offline suite: **282 passed, 0 failed, 0 skipped**; focused frontend contracts: **16 passed**; JavaScript syntax checks: **76 passed**.
-- Round164 independently verified the Round20 parent archive and Round23 patch lineage, with **246 offline tests** and **71 JavaScript syntax checks** on a fresh Round23 extraction. Round164 does not validate Round153's later source lineage.
+The repository's recovery record identifies:
+- Round164 as the latest verified Round20/Round23 source-lineage report.
+- Round153 as the latest named component-extraction candidate in the README history.
+- Round153 extracted `src/components/NotificationInboxPanel.tsx`; its isolated candidate reported 282 offline tests, 16 focused frontend contracts and 76 JavaScript syntax checks.
+- Round164 independently verified Round20/Round23 lineage, with 246 offline tests and 71 JavaScript syntax checks on a fresh Round23 extraction. Round164 does not validate later frontend archive lineage.
 
-**Canonical `main` still does not contain the integrated application source tree.** The Round153 frontend candidate remains isolated. The Round20/Round23 lineage verification is not proof of the later Round145–153 frontend archive lineage.
+**Newer incremental frontend corrections are now recorded in issue #47 comments dated 13 December.** These improve a recovered candidate but do not establish a single complete, replayable source archive or canonical integration.
 
-## 2. Build and runtime evidence
+## 2. Latest incremental frontend evidence (13 December 2026)
 
-- TypeScript/Vite production build: **blocked** by `TS2688: Cannot find type definition file for 'vite/client'`.
-- Project dependencies and a trusted package lockfile are unavailable in the recorded environment.
-- npm registry DNS previously returned `ECONNREFUSED`; a lockfile-generation/install attempt timed out. No lockfile has been fabricated.
-- Latest recorded runtime preflight: **0/15 passed; 15 blocked**.
-- Browser E2E, visual regression, live API/MongoDB, live tenant isolation, live privacy erasure, malware scanning, deployment and restore are **not verified**.
-- Production decision: **NO-GO**; **0/97 requirements production-certified** in the latest repository status.
+The following changes have been reported in successive candidate ZIPs. The latest reported aggregate is **371 offline tests passed, 0 failed, 0 skipped** for the candidate snapshot used in the final Round #47 update. Individual archive test counts are snapshot-specific and must not be added together.
 
-References:
-- [Round164 source verification](recovery/ROUND164_ROUND20_ROUND23_SOURCE_VERIFICATION_2026-12-11.md)
-- [Round153 frontend audit](recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND153.md)
-- [Canonical recovery status](../RECOVERY_STATUS.md)
+| Candidate correction | Reported change | Latest focused/full evidence | Remaining verification |
+|---|---|---|---|
+| Discovery family-background privacy | Removed family background from discovery cards while retaining it in private profile editor | 2 focused; full suite 347 | Backend response minimization and browser test |
+| Moderation evidence download | Delayed object-URL revocation; safe bounded filenames | 2 focused; full suite 349 | Real browser download behavior |
+| Discovery member actions | Use discoverable member document ID; tenant-scoped introduction/block/report resolution | 4 focused; full suite 353 | Authenticated HTTP/database tests |
+| Discovery tenant isolation | Explicit tenant filter on both account pagination and member profile queries | 5 focused; full suite 354 | Live multi-tenant DB/browser negative tests |
+| Moderation MFA step-up dialog | Replaced OTP prompt with accessible in-app dialog | 3 focused; full suite 357 | Focus trap, screen reader, live MFA |
+| Password-change feedback | Replaced browser alert with in-app status feedback | 1 focused; full suite 358 | Browser UX and live session revocation |
+| Demo-data deletion confirmation | Replaced native confirm with accessible destructive-action dialog | 2 focused; full suite 360 | Focus management, screen reader, live deletion |
+| Legal-hold release dialog | Replaced native prompt; validates reason and prevents duplicate submission | 2 focused; full suite 362 | Browser accessibility and live authorization |
+| Saved-discovery-search dialog | Replaced native prompt; bounded name, retains filters | 2 focused; full suite 364 | Browser accessibility and live API |
+| Account-deletion request dialogs | Replaced native confirmations; clearly distinguishes request/cancel from actual erasure | 2 focused; full suite 366 | Browser accessibility and live privacy API |
+| Discovery/Wali safety dialogs | Replaced remaining discovery/Wali confirm/prompt interactions; member block/report and Wali revoke flows | 3 focused; full suite 369; report says no confirm/prompt/alert remains in `src/App.tsx` | Browser focus/screen-reader and live API |
+| Moderation transition rationale | Requires actual moderator reason for priority/status changes; resets stale drafts | 2 focused; full suite 371 | Browser accessibility and live API |
 
-## 3. Frontend scope register
+Archive checksums recorded in issue #47 for these successive patches:
+- Family-background privacy: `4febf47580f9fa58203e8212832eeb162a7d893f30514c1d1cf3228b283ffb06`
+- Evidence download lifecycle: `b064e43dbc759492355d48abbca4f044a199e47707fafebff3250bbc00454140`
+- Discovery member actions: `fd262c9b3ab532aabbc105a4a087d42bfd40605834a2c4dce44a1d4369095337`
+- Discovery tenant isolation: `bd61b48a81126cc98bcabecadd0a51bc2222f19dda39690d965d4a4917542822`
+- Moderation step-up dialog: `3c6f672067f38482f79f13cb98ce66d728dd090094cf76a0cc9aaef9bdf87f5d`
+- Password-change feedback: `b84b2f7d38eb12a94879a5f535a0665269ac0ab70290c1a67bc5a8ccb317780c`
+- Demo deletion dialog: `29bcd29ac49b0c7f9cdebab8417122ea631593820c31a681330203aca4e295fc`
+- Legal-hold release dialog: `d86c009e2f1decb49d905c7fe7256e942d8185a71b4d709cf15f97d31b2f5244`
+- Saved-search dialog: `a7372522b7378587877de895e20bf2959d2c906ca5b72300e18ce62fbded8235`
+- Account-deletion dialogs: `2c00211e4f022e26a831a5b2a975d1ee55bfdb5999678eb8c036a400c813d5b2`
+- Discovery/Wali safety dialogs: `d845cea7859b92685cd873cd3e2d587c841f30a783186d27a1928144efc18a2f`
+- Moderation rationale: `3b310e6e006fc8f9731bfeed1fdc18366b9ade692a9bb515e0fef7cc07791d39`
 
-The complete product frontend must cover all of the following. "Present in candidate" means a source/UI surface has been reported; it does not mean the workflow is integrated or runtime-verified.
+**Evidence limitation:** issue #47 describes these as separate recovered-candidate ZIPs; the candidate folder is not a Git worktree. The accessible Library search did not surface these ZIP payloads. Their hashes and test reports are recorded claims, not independently re-hashed/replayed in this audit. Do not concatenate patches or infer parent order from comment chronology.
+
+## 3. Canonical build, runtime and release status
+
+- Canonical `main` remains recovery/governance documentation, not an integrated runnable AMMB application. The application source tree is not present in the canonical branch.
+- Production build remains blocked before compilation by missing `vite/client` types / unavailable frontend dependencies; no trusted lockfile has been produced. Do not fabricate one.
+- Latest incremental offline source-contract result reported: **371 passed, 0 failed, 0 skipped** on the latest recovered candidate snapshot. This is not a browser test or canonical-main test.
+- Live authenticated API, MongoDB, multi-tenant negative tests, browser E2E, focus-trap/screen-reader tests, visual regression, deployment and restore remain unverified.
+- Production decision: **NO-GO**; 0/97 requirements production-certified.
+
+## 4. Whole-project frontend completion register
+
+The complete product frontend must cover all areas below. A reported source/UI surface does not mean the workflow is integrated or runtime-verified.
 
 | Product area | Latest known candidate evidence | Operational acceptance still required |
 |---|---|---|
 | Authentication and onboarding | Auth screen extraction reported in Round149 | Browser-tested registration, tenant selection, 18+ gate, verification, reset, MFA/recovery and session lifecycle |
 | Member dashboard | Overview extracted in Round152 | Live data, role-aware states, onboarding completion and resilient empty/error/loading states |
-| Member profile and privacy | Existing profile/privacy flows | Full lifecycle, visibility preview, consent, export/deletion request tracking and accessibility |
-| Discovery and matching | Existing discovery surface | Search/filter/sort/pagination, saved searches, consent, block/report and tenant-safe results |
-| Introductions | Existing introduction surface | Request/withdraw/accept/decline lifecycle and notifications |
-| Wali/family | Existing invitations/relationship surface | Consent-scoped invitations, verification, revocation and audit history |
+| Member profile and privacy | Profile/privacy flows; discovery family-background minimization correction | Full lifecycle, visibility preview, consent, export/deletion tracking and accessibility |
+| Discovery and matching | Discovery action target-ID and tenant query corrections; safe dialogs; saved-search dialog | Browser workflows, backend projection, pagination/filter edge cases, live tenant-negative tests |
+| Introductions | Discovery action correction resolves member document ID | Full request/withdraw/accept/decline lifecycle, idempotency and notifications |
+| Wali/family | Wali safety dialogs and relationship revocation confirmations | Consent-scoped invitations, verification, revocation, notification and audit history |
 | Private messaging | No complete integrated conversation workflow certified | Inbox, secure conversation lifecycle, moderation/report/block, delivery/read states and privacy controls |
 | Voice/video | No complete integrated workflow certified | Provider integration, consent, device permissions, safety and failure/retry UX |
 | Private media/gallery | Not fully evidenced | Secure upload/review, scoped visibility, consent-based reveal/revoke and malware controls |
 | Verification | Existing verification surface | Safe evidence upload, review/resubmission, status and audit trail |
-| Safety/reporting | Existing safety report surface | Member reporting, blocking, triage, escalation and status tracking |
-| Moderation/appeals | Moderation workspace extracted in Round151 | End-to-end queue, assignment, evidence review, step-up, enforcement, independent appeal and tenant isolation |
+| Safety/reporting | Discovery member report/block and Wali safety dialogs | End-to-end triage, escalation, status tracking and live tenant isolation |
+| Moderation/appeals | Moderation workspace, MFA step-up dialog, evidence-download lifecycle and required transition rationale | Browser focus/accessibility, live MFA, secure storage, enforcement and independent appeal |
 | Nikah/services | Existing checklist/Mahr/appointment surface | Service discovery, booking, cancellation and provider-side lifecycle |
 | Provider/counselor portal | No complete portal certified | Provider profile, availability, scoped client records, appointments and safeguarding |
 | Chapters | Existing chapter surface | Tenant/chapter lifecycle, scoped membership and delegated administration |
@@ -57,15 +84,15 @@ The complete product frontend must cover all of the following. "Present in candi
 | Billing/subscriptions | No complete billing workflow certified | Plans, checkout, receipts, renewal, failure, refund and entitlement UX |
 | Notifications | Inbox component extracted in Round153 | Delivery-provider reliability, preferences, retry, real-time/polling, unread state and accessibility |
 | Support/incidents | No complete support workspace certified | Case intake, ownership, escalation, member updates and audit |
-| MAC | Demo-data panel extracted in Round150; MAC controls remain candidate-only | Safe lifecycle controls, confirmation, audit, environment-variable governance and Vercel sync |
+| MAC | Demo-data panel extracted in Round150; deletion confirmation dialog added in candidate | Safe lifecycle controls, environment governance, Vercel sync and live tenant-safe audit |
 | MAD | Analytics surface reported in earlier candidate | Live/scoped metrics, freshness, export, error states and authorization |
 | Platform/tenant administration | Tenant administration surface reported | Tenant provisioning/suspension, branding, domains, region, entitlements and lifecycle |
-| Audit/compliance | Audit surface reported | Searchable, tamper-evident, scoped event history and export controls |
+| Audit/compliance | Legal-hold release dialog and moderation rationale correction | Searchable, tamper-evident, scoped event history and export controls |
 | Localization/RTL | Full acceptance not evidenced | Translation catalogs, locale-aware formatting and RTL visual tests |
-| Accessibility/responsive | Navigation/accessibility contracts reported in Rounds145–153 | Browser keyboard/screen-reader/contrast/reduced-motion/mobile acceptance |
-| Security/tenant boundaries | Source-level contracts exist | Negative role/tenant tests across APIs, files, exports, queues, billing and analytics |
+| Accessibility/responsive | In-app dialogs improve semantics; no remaining native prompt/confirm/alert reported in App.tsx | Focus trap/return, keyboard, screen-reader, contrast, reduced-motion and mobile browser acceptance |
+| Security/tenant boundaries | Discovery action resolution and explicit tenant filters reported | Negative role/tenant tests across APIs, files, exports, queues, billing and analytics |
 
-## 4. Componentisation already reported in the frontend candidate lineage
+## 5. Componentisation reported in the frontend candidate lineage
 
 - Round145: navigation registry and accessibility baseline.
 - Round146: shared workspace header.
@@ -77,32 +104,35 @@ The complete product frontend must cover all of the following. "Present in candi
 - Round152: member overview workspace.
 - Round153: notification inbox panel.
 
-These are candidate-lineage reports. The archive sequence and parent hashes from Round145–153 still need independent recovery and verification before source integration. Do not reconstruct missing rounds by copying snippets or blindly overlaying snapshots.
+The exact Round145–153 archive sequence and parent hashes still require independent recovery and verification. Later incremental patch ZIPs reported in issue #47 also require payload recovery and ordered replay.
 
-## 5. P0 work order to minimize rework
+## 6. Priority work order
 
-1. **Recover and verify the exact Round145–153 archive chain**, manifests and parent hashes; identify any later frontend candidate beyond Round153. Compare against the Round20/23 source and every relevant patch; preserve provenance.
-2. Build a clean, reproducible integration workspace from the newest fully verified candidate. Resolve security-sensitive auth, tenant, privacy, moderation and environment conflicts explicitly.
-3. Restore registry/cache access and dependency availability. Generate a lockfile only from a successful, reproducible package resolution; do not invent versions or lock data.
-4. Run TypeScript checks and frontend production build; fix all real compile/type/lint failures.
-5. Continue componentisation into feature modules and typed API contracts while preserving role/tenant authorization and existing test coverage.
-6. Implement missing communication, media, provider, billing, support, localization and accessibility workflows.
-7. Add browser E2E and role/tenant-negative tests for every workflow, including loading, empty, validation, success, failure, retry and permission-denied states.
-8. Integrate through a reviewed application-source PR only after provenance and build gates pass. Verify the exact merged commit/tree.
-9. Stage against disposable services, complete security/privacy/backup/restore tests, and only then reconsider release.
+1. Recover the exact full frontend candidate archive and every incremental ZIP/manifest; verify SHA-256, parent lineage, file paths and clean replay. Do not merge individual patches based on comment chronology.
+2. Recover the latest source working tree as a real Git worktree, or create a new explicitly named candidate from a verified base and replay only verified deltas.
+3. Reconcile all frontend/backend contracts, especially discovery member IDs, tenant filters, private profile fields, moderation step-up, legal hold and privacy deletion.
+4. Restore trusted registry/cache access and install dependencies reproducibly. Generate lockfile only after successful package resolution.
+5. Run TypeScript checks, Vite production build, lint and all offline tests on the exact integrated candidate.
+6. Add browser E2E and accessibility tests for dialogs, focus management, screen readers, downloads, discovery, Wali, moderation and privacy.
+7. Implement missing communication, media, provider, billing, support, localization and accessibility workflows.
+8. Integrate through a reviewed application-source PR only after provenance and build gates pass; verify the exact merged tree.
+9. Run disposable MongoDB/API multi-tenant security and privacy tests; then staging, monitoring, backup/restore and release gates.
 
-## 6. Release rule
+## 7. GitHub integration map
 
-A page is not operational merely because it renders or calls an endpoint. Each workflow needs UI, API, authorization, tenant isolation, failure handling, accessibility and browser evidence. No production deployment is authorized by this audit. **Production remains NO-GO until all required gates pass.**
+| PR | Workstream | Disposition |
+|---|---|---|
+| #85 | Frontend recovery integration bootstrap | Draft preview shell only; not the recovered operational app |
+| #87 | Tenant query guard | Draft backend security foundation; runtime integration outstanding |
+| #88 | Member discovery privacy | Draft backend privacy primitives; route/bootstrap and UI integration outstanding |
+| #89 | This frontend audit | Documentation only; not application source |
 
+Do not merge #85 as a complete frontend. Do not treat #87/#88 focused contracts as complete tenant-safe discovery.
 
-## 7. Current GitHub integration map (rechecked 12 December 2026)
+## 8. Release rule
 
-| PR | Branch/workstream | Current disposition | Frontend implication |
-|---|---|---|---|
-| [#85](https://github.com/AMMBureau/ammbureau/pull/85) | `frontend/recovery-integration-bootstrap` | Open, draft, mergeable; foundation only | Adds a separate React/Vite shell under `frontend/`; role selector is preview-only, module links are not the recovered operational app. Keep separate until source reconciliation and build gates pass. |
-| [#87](https://github.com/AMMBureau/ammbureau/pull/87) | `backend/p0-tenant-query-guard-main` | Open, draft, mergeable; tenant middleware/model registration | Backend security foundation only; no complete frontend or live MongoDB proof. |
-| [#88](https://github.com/AMMBureau/ammbureau/pull/88) | `backend/p0-member-discovery-privacy` | Open, draft, mergeable; based on #87 | Privacy projection/consent primitives and contract tests; route/bootstrap integration and member-facing consent controls remain outstanding. |
-| [#89](https://github.com/AMMBureau/ammbureau/pull/89) | `audit/whole-frontend-operationalisation-2026-12-12` | This documentation audit PR | Records the completion register and evidence boundary; it does not add application source. |
+A page is not operational merely because it renders or calls an endpoint. Each workflow needs UI, API, authorization, tenant isolation, privacy, failure handling, accessibility and browser evidence. No production deployment is authorized by this audit. **Production remains NO-GO until all required gates pass.**
 
-Do not merge #85 as a complete frontend. Do not treat #87/#88 passing focused workflows as complete tenant-safe discovery. Each remains draft because its integration scope is incomplete. The canonical branch still lacks an integrated `frontend/`, `src/`, `server/` or `apps/` application tree.
+## 9. Latest branch discovery
+
+The repository currently exposes branches named `docs/round165-save-frontend-inventory`, `docs/round171-frontend-readiness-audit` and `docs/round176-frontend-import-hardening`. Their names alone do not prove that their commits contain application source. The checked Round176 branch README still states that canonical `main` is documentation/recovery-only and identifies Round153 as the latest recorded frontend candidate. Branch-level source content and PR lineage must be inspected before treating these branches as implementation.
