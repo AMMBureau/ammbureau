@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Activity, Bell, BookOpen, CalendarDays, ChevronDown, CircleHelp, ClipboardCheck, Compass, FileText, HeartHandshake, Home, Layers, LayoutDashboard, LogOut, Menu, MessageCircle, Moon, Search, Settings, Shield, ShieldCheck, Sparkles, Users, Wallet, X } from "lucide-react";
 
 type Area = "Overview"|"My profile"|"Discover"|"Introductions"|"Wali & family"|"Verification"|"Reports"|"Services"|"Chapters"|"Events"|"Notifications"|"MAC"|"MAD"|"Audit trail"|"Platform settings"|"Moderation"|"Help & support";
@@ -42,7 +42,27 @@ const descriptions:Record<Area,string>={
  "Help & support":"Get help with your account and AMMB services."
 };
 function App(){
- const [area,setArea]=useState<Area>("Overview"),[role,setRole]=useState("User"),[mobile,setMobile]=useState(false),[dark,setDark]=useState(false),[query,setQuery]=useState("");
+ const [area,setAreaState]=useState<Area>(()=>{
+  const requested=decodeURIComponent(window.location.hash.replace(/^#\\/?/,""));
+  return nav.some(item=>item.label===requested)?requested as Area:"Overview";
+ }),[role,setRole]=useState("User"),[mobile,setMobile]=useState(false),[dark,setDark]=useState(false),[query,setQuery]=useState("");
+ const setArea=(next:Area)=>{
+  setAreaState(next);
+  const nextHash="#/"+encodeURIComponent(next);
+  if(window.location.hash!==nextHash) window.history.pushState({area:next},"",nextHash);
+ };
+ useEffect(()=>{
+  const syncFromLocation=()=>{
+   const requested=decodeURIComponent(window.location.hash.replace(/^#\\/?/,""));
+   setAreaState(nav.some(item=>item.label===requested)?requested as Area:"Overview");
+  };
+  window.addEventListener("popstate",syncFromLocation);
+  window.addEventListener("hashchange",syncFromLocation);
+  return ()=>{
+   window.removeEventListener("popstate",syncFromLocation);
+   window.removeEventListener("hashchange",syncFromLocation);
+  };
+ },[]);
  const visible=useMemo(()=>nav.filter(n=>!n.roles||n.roles.includes(role)),[role]);
  const groups=[...new Set(visible.map(n=>n.group))];
  const [notice,setNotice]=useState("Preview mode only — live member and chapter services are not connected.");
