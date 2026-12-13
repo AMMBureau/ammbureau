@@ -18,7 +18,7 @@ Scope: isolated AMMB Round23 recovery candidate; not canonical main.
 ## SHA-256
 - src/App.tsx: 3602f46f1d53635ea0263d9d3300796ba0e1b669212345077bdeda3869365af6
 - package.json: fc3f31ee8a2e80c2877ee69c7cda6613e822783f9fd97259402b7f83bf17a7e2
-- scripts/frontend-notification-inbox-serialization-tests.mjs: fe9200b49199abca3a00ee69c7cda6613e822783f9fd97259402b7f83bf17a7e2
+- scripts/frontend-notification-inbox-serialization-tests.mjs: fe9200b49199abca3a00ee69c7cda6613e822783f9fd97259402b7f83bf17e54120
 
 ## Release status
 Candidate-only. No canonical main integration or deployment. Production remains NO-GO pending source recovery/integration, dependency restoration, reproducible build, runtime/security/acceptance verification.
