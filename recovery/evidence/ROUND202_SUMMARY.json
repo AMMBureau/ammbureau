@@ -1,0 +1,15 @@
+{
+  "round": 202,
+  "date": "2026-12-13",
+  "change": "frontend keyboard navigation accessibility",
+  "focused_tests": 3,
+  "available_workspace_tests": 8,
+  "failed": 0,
+  "skipped": 0,
+  "tsx_transpile_diagnostics": 0,
+  "full_build": "not_run_in_patch_workspace_missing_complete_package_and_dependency_tree",
+  "browser_accessibility_verification": "not_run",
+  "canonical_main_integrated": false,
+  "production_release": "NO-GO",
+  "patch_sha256": "178afd7c8a4ffd7f2be23f34726c9ef9f17442fca1eff18e8e3b5eb2ab4ced26"
+}
