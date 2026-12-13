@@ -207,3 +207,21 @@ This independently confirms the earlier Round23 offline baseline and reproduces 
 Inspected the actual `frontend/src/App.tsx` in PR #85 branch `frontend/recovery-integration-bootstrap` (not merely its PR title). It defines 17 navigation areas and a role selector, but its own UI labels the tenant, security, profile, introductions, verification, chapter activity and all module routes as preview/not connected. Non-overview routes render a generic placeholder panel; the role selector is client-side preview state, not authenticated authorization. The shell does not connect to the application API or implement the represented workflows.
 
 Decision: retain PR #85 as a visual/navigation prototype only. Do not merge it as an operational frontend or treat its navigation count as completed modules. Its visual shell may be reused after it is connected to real authentication, tenant context, route authorization, API-backed modules, loading/error/empty states and browser-tested journeys.
+
+
+## 13. Notification-centre frontend increment on recovered Round23 candidate (13 December 2026)
+
+A new local candidate increment adds a dedicated Notifications navigation route/workspace. It reuses the existing tenant-aware API client and authenticated `/notifications/inbox/me` and `/notifications/preferences/me` endpoints; existing per-item and bulk read handlers; unread count; refresh; empty state; preference toggles; and an accessible polite live region. The inbox was previously reachable only inside the member-profile screen, making it difficult to discover and use as a first-class workspace.
+
+Files in the increment:
+- `src/App.tsx` SHA-256 `a7befe42846a39f0dd4ebf95e1c88b7009de2f37af03eff9febcb009f0f95506`
+- `package.json` SHA-256 `17880b2eb8012f2d010959aae346b74a52537d8186ed33f79398ad857b149b68`
+- `scripts/notification-centre-ui-contract-tests.mjs` SHA-256 `6019afaf4ab89627116f0a990470eb93d2d63786b8b07508755147b018ce041b`
+- Snapshot ZIP SHA-256 `21d81f51c800eb4708da7dcf8640bb318bfa076791491ec2231f9c17bcf1090c`
+
+Verification on the recovered local Round23 candidate:
+- Focused notification-centre UI contracts: **3 passed, 0 failed**.
+- Full offline suite after increment: **249 passed, 0 failed, 0 skipped**.
+- Production build remains blocked before compilation by `TS2688: Cannot find type definition file for 'vite/client'`.
+
+Evidence boundary: this increment is saved as a reproducible candidate snapshot, but is **not committed to GitHub**, not integrated into canonical `main`, and not browser/runtime verified. It does not establish email-provider delivery or production readiness.
