@@ -1,0 +1,30 @@
+{
+  "round": 192,
+  "date": "2026-12-12",
+  "scope": "isolated-recovery-candidate-only",
+  "change": "Serialize individual and bulk notification inbox read operations with shared busy guard",
+  "focused_tests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "offline_suite": {
+    "passed": 264,
+    "failed": 0,
+    "skipped": 0
+  },
+  "build": {
+    "status": "blocked-before-compilation",
+    "error": "TS2688: Cannot find type definition file for vite/client"
+  },
+  "runtime_e2e": "not-run",
+  "canonical_main_integrated": false,
+  "deployed": false,
+  "production_release": "NO-GO",
+  "sha256": {
+    "src/App.tsx": "3602f46f1d53635ea0263d9d3300796ba0e1b669212345077bdeda3869365af6",
+    "package.json": "fc3f31ee8a2e80c2877ee69c7cda6613e822783f9fd97259402b7f83bf17a7e2",
+    "scripts/frontend-notification-inbox-serialization-tests.mjs": "fe9200b49199abca3a00ee69c7cda6613e822783f9fd97259402b7f83bf17e54120",
+    "offline_test_log": "53995c799cd1382cdb4146b5453e8da0cc34d389408fef46225c8c9a73800ff2",
+    "patch_zip": "256b8ccbabd6a03aa45d9bf070035d41031a9eb090432d921cadf140f72b36a1"
+  }
+}
