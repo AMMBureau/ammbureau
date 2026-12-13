@@ -200,3 +200,10 @@ Fresh commands executed against this available Round23 tree:
 - `npm run build`: **blocked** at TypeScript configuration before compilation with `TS2688: Cannot find type definition file for 'vite/client'`.
 
 This independently confirms the earlier Round23 offline baseline and reproduces its frontend build blocker. It does not validate the later candidate corrections, browser journeys, or canonical integration. No dependencies were installed and no lockfile was generated; package resolution remains unavailable in this environment.
+
+
+## 12. Preview-shell source inspection (13 December 2026)
+
+Inspected the actual `frontend/src/App.tsx` in PR #85 branch `frontend/recovery-integration-bootstrap` (not merely its PR title). It defines 17 navigation areas and a role selector, but its own UI labels the tenant, security, profile, introductions, verification, chapter activity and all module routes as preview/not connected. Non-overview routes render a generic placeholder panel; the role selector is client-side preview state, not authenticated authorization. The shell does not connect to the application API or implement the represented workflows.
+
+Decision: retain PR #85 as a visual/navigation prototype only. Do not merge it as an operational frontend or treat its navigation count as completed modules. Its visual shell may be reused after it is connected to real authentication, tenant context, route authorization, API-backed modules, loading/error/empty states and browser-tested journeys.
