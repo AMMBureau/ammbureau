@@ -1,0 +1,11 @@
+{
+  "round": 204,
+  "date": "2026-12-13",
+  "title": "Frontend mobile navigation Escape handling",
+  "changes": ["Escape closes mobile navigation", "focus restored to navigation toggle", "stable toggle id added"],
+  "focused_tests": {"passed": 12, "failed": 0, "skipped": 0},
+  "tsx_transpilation_diagnostics": 0,
+  "browser_runtime_tests": "not run: full application package/dependency tree absent",
+  "canonical_main_integrated": false,
+  "production_ready": false
+}
