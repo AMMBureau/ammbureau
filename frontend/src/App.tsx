@@ -41,11 +41,14 @@ const descriptions:Record<Area,string>={
  "Moderation":"Review reports, appeals and community safety cases.",
  "Help & support":"Get help with your account and AMMB services."
 };
-function App(){
- const [area,setAreaState]=useState<Area>(()=>{
+function readAreaFromHash():Area{
+ try{
   const requested=decodeURIComponent(window.location.hash.replace(/^#\/?/,""));
   return nav.some(item=>item.label===requested)?requested as Area:"Overview";
- }),[role,setRole]=useState("User"),[mobile,setMobile]=useState(false),[dark,setDark]=useState(false),[query,setQuery]=useState("");
+ }catch{return "Overview";}
+}
+function App(){
+ const [area,setAreaState]=useState<Area>(readAreaFromHash),[role,setRole]=useState("User"),[mobile,setMobile]=useState(false),[dark,setDark]=useState(false),[query,setQuery]=useState("");
  const setArea=(next:Area)=>{
   setAreaState(next);
   const nextHash="#/"+encodeURIComponent(next);
@@ -53,8 +56,7 @@ function App(){
  };
  useEffect(()=>{
   const syncFromLocation=()=>{
-   const requested=decodeURIComponent(window.location.hash.replace(/^#\/?/,""));
-   setAreaState(nav.some(item=>item.label===requested)?requested as Area:"Overview");
+   setAreaState(readAreaFromHash());
   };
   window.addEventListener("popstate",syncFromLocation);
   window.addEventListener("hashchange",syncFromLocation);
