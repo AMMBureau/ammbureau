@@ -1,0 +1,12 @@
+{
+  "round": 205,
+  "date": "2026-12-13",
+  "title": "Frontend mobile navigation Escape scope correction",
+  "finding": "Escape was handled only when focus was within the sidebar",
+  "change": "Moved Escape handling to authenticated application shell; closes mobile drawer and restores focus to toggle",
+  "focused_tests": {"passed": 14, "failed": 0, "skipped": 0},
+  "tsx_transpilation_diagnostics": 0,
+  "browser_runtime_tests": "not run: complete application package/dependency tree unavailable in extracted workspace",
+  "canonical_main_integrated": false,
+  "production_ready": false
+}
