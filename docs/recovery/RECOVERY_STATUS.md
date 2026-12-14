@@ -60,3 +60,14 @@ Offline contract tests do not certify production readiness. Do not merge or depl
 - SHA-256: `60449dd7180455e5a26247c1ea6c8a0afa1d01cf6df540d5f462580be521c3bc`.
 - Full report: https://github.com/AMMBureau/ammbureau/blob/main/docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND153.md
 - Production remains **NO-GO**; recovered application source remains isolated and is not merged into `main`.
+
+
+## Round37 frontend candidate update — 13 December 2026
+
+- Recovered and independently revalidated the 250-entry Round23 candidate archive; SHA-256 `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`.
+- Restricted MAC navigation to Master Admin/Admin; added accessible mobile navigation semantics, Escape-to-close focus restoration and off-canvas keyboard hiding.
+- Extracted the member notification inbox into `src/components/NotificationInboxPanel.tsx` with typed props and preserved refresh/read/mark-all actions.
+- Full offline suite: **256 passed, 0 failed, 0 skipped**; focused role/accessibility tests 7/7; focused notification inbox and dispatcher tests 12/12.
+- TypeScript/Vite build remains blocked by `TS2688` (missing `vite/client` definitions and unavailable dependencies). Browser E2E, live API/MongoDB and tenant-isolation runtime tests remain unverified.
+- These changes are isolated recovery-candidate work only; no application source is integrated into canonical `main`. Production remains **NO-GO**.
+- Full report: [Round37 frontend candidate audit](./FRONTEND_WHOLE_PROJECT_AUDIT_ROUND37.md).
