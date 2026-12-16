@@ -21,6 +21,10 @@
 - `npm run build`: blocked with `TS2688: Cannot find type definition file for 'vite/client'`.
 - These are candidate-specific offline tests only, not a clean dependency install, production build, live MongoDB/API, authenticated browser E2E or deployment acceptance.
 
+Additional integrity checks:
+- Original Round23 source manifest: 234 entries checked; 0 missing. Two hash differences are the intentional `.env.example` and `package.json` changes recorded by the Round23 patch manifest; they are not silent source corruption.
+- Node syntax checks: 71 JavaScript/MJS files checked; 0 syntax failures.
+
 ## Security boundary
 
 Round23's documented defaults remain `ERASURE_EXECUTION_ENABLED=false` and `ERASURE_POLICY_APPROVED=false`; erasure stays preview-only. Do not enable destructive erasure until legal/policy approval, processor and backup propagation, retention and independent executor review are complete.
