@@ -1,0 +1,70 @@
+# Telegram secret provisioning through AMMB MAC
+
+**Status (2026-12-18): BLOCKED — design/requirements recorded; no secret has been provisioned and Telegram is not enabled.**
+
+This document records the required implementation and the verified repository boundary. It does not claim that a working MAC endpoint or vault integration exists.
+
+## Verified repository boundary
+
+The current canonical `main` tree contains governance/recovery documentation and supporting folders, but no integrated runnable application source. The root contains no application `package.json`, and the repository README records that application source is not integrated into `main`. Historical MAC environment-variable and demo-data work is documented as isolated candidate work only; it is not evidence of a live MAC service or a live secret vault.
+
+The ChatGPT-connected toolset available during this task exposes GitHub repository operations but no MAC administration interface, MAC secret-vault API, deployment registry API, or secret-write capability. Therefore this session cannot create a MAC field, write a vault secret, or verify a vault write.
+
+## Required outcome
+
+Provide an owner-accessible, authenticated provisioning flow that does not require the owner to use the current MAC UI. It must provision the following names into the designated MAC secret vault:
+
+- `TELEGRAM_BOT_TOKEN` — existing BotFather token for `@AMMBureauBot`.
+- `TELEGRAM_WEBHOOK_SECRET` — independent high-entropy secret used to validate Telegram webhook requests.
+
+The secret values must be entered by the owner through a secure first-party channel or injected by an authorized secret-management integration. They must never be requested in ChatGPT, stored in GitHub, committed to source, written to ordinary application configuration, included in logs, or returned by read APIs.
+
+## Architecture and security requirements
+
+1. **Vault remains the source of truth.** MAC must use the designated encrypted secret vault; do not silently substitute GitHub repository secrets, plaintext environment files, database fields, or deployment-provider variables as the system of record.
+2. **Secure provisioning channel.** Implement an authenticated, TLS-only, short-lived, single-use provisioning session available through an authorized AMMB admin surface or a controlled out-of-band bootstrap flow. Require platform-owner identity, MFA step-up, CSRF/origin protection for browser flows, rate limits, replay protection, and explicit intent confirmation.
+3. **No secret echo.** Accept secret values only in write-only inputs or a secure machine-to-machine secret injection path. Never return values, include them in exceptions, telemetry, audit payloads, traces, analytics, or request-body logging. Disable body capture for these endpoints at every proxy and application layer.
+4. **Audited ordering.** Persist a durable `secret.provision.started` audit event before mutation. If that write fails, do not mutate. Write to the vault, verify metadata/version only (not the value), then persist `secret.provision.completed`. If completion auditing fails, retain the start event and mark the operation for reconciliation; never report success.
+5. **Metadata-only read API.** MAC may display secret name, configured/missing state, last-rotated timestamp, version identifier, and synchronization status. It must never provide a reveal, copy, export, or read-back operation.
+6. **Least privilege.** Only a platform owner/admin with MFA step-up may provision or rotate these keys. Runtime Telegram worker receives read access to only the two required keys; ordinary application services and tenant admins receive no access.
+7. **Rotation and revocation.** Support atomic replacement, versioning, rollback only to an approved still-valid version, revocation, and documented BotFather token rotation. Never log old or new values.
+8. **Fail closed.** Telegram webhook registration and message processing remain disabled unless both secrets exist, vault health is good, and webhook validation is enabled. Missing/invalid secrets must prevent startup/readiness for the Telegram adapter without exposing values.
+9. **Webhook validation.** Configure Telegram's webhook with the independent webhook secret and validate the exact `X-Telegram-Bot-Api-Secret-Token` header using constant-time comparison. Reject absent, malformed, or mismatched values before parsing/processing updates.
+10. **Operational safeguards.** Use HTTPS, request-size limits, update deduplication/idempotency, rate limits, bounded retries, replay protection, health checks, alerts, and privacy-minimizing retention. High-impact moderation and bulk announcements require human approval until separately accepted.
+11. **Deployment synchronization.** If the vault integrates with deployment providers, synchronization must be explicit, target-scoped, audited, and report status without exposing values. A successful vault write is not proof of deployment synchronization or a running bot.
+12. **Staging acceptance.** Use a test bot and test group first. Verify valid/invalid webhook requests, retries, duplicate updates, secret rotation, revocation, audit failure behavior, unauthorized access, logs/telemetry redaction, worker least privilege, and disable/re-enable operations.
+
+## Acceptance checklist
+
+- [ ] MAC source and runtime are available in the canonical application source lineage.
+- [ ] Vault adapter is implemented and points to the designated MAC vault.
+- [ ] Secure owner provisioning route works without requiring the inaccessible MAC UI.
+- [ ] `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET` can be provisioned write-only.
+- [ ] Audit-before-mutation and failure reconciliation tests pass.
+- [ ] No secret values appear in API responses, logs, traces, metrics, errors, audit records, Git history, or build artifacts.
+- [ ] Telegram adapter reads only the two required secrets using least privilege.
+- [ ] Webhook header validation, idempotency, rate limiting, and fail-closed behavior pass tests.
+- [ ] Staging bot and group acceptance passes, including rotation and revocation.
+- [ ] Deployment synchronization and live authenticated end-to-end operation are independently verified.
+- [ ] Production release is explicitly approved after all checks pass.
+
+## Current operational state
+
+| Item | State |
+|---|---|
+| Bot identity | Known: Africa Muslim Marriage Bureau / `@AMMBureauBot` |
+| Bot token value | Held by owner; not received by ChatGPT or stored in repository |
+| Secret field names | Specified |
+| MAC secret fields created | **Not verified / not done** |
+| Vault write | **Not done** |
+| Webhook secret generated and stored | **Not done** |
+| Webhook registered and validated | **Not done** |
+| Telegram adapter deployed | **Not done** |
+| Live authenticated lifecycle | **Not verified** |
+| Release gate | **NO-GO for Telegram production activation** |
+
+## Immediate implementation dependency
+
+The repository's current `main` branch does not contain the integrated application/MAC source needed to implement this route. The historical MAC environment-variable design is documented as an isolated candidate, not a deployable service. Recover and reconcile the exact MAC application source lineage first; then implement the vault adapter and provisioning flow in that source. Do not invent a parallel MAC endpoint in this documentation-only repository or claim that a field was created.
+
+Related implementation tracking: [GitHub Issue #103](https://github.com/AMMBureau/ammbureau/issues/103).
