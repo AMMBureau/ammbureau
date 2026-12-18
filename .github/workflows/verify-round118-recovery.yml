@@ -26,3 +26,10 @@ jobs:
           echo "Decompressed patch SHA-256: $actual"
           test "$actual" = "$expected"
           echo "Round118 compressed artifact integrity: PASS"
+      - name: Preserve verified decompressed patch as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: round118-verified-patch
+          path: ${{ runner.temp }}/round118.patch
+          if-no-files-found: error
+          retention-days: 7
