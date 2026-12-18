@@ -1,0 +1,126 @@
+--- a/server/tenantContext.ts
++++ b/server/tenantContext.ts
+@@ -19,7 +19,7 @@
+     if (!this.get('tenantId')) this.set('tenantId', scope.tenantId);
+     if (String(this.get('tenantId')) !== scope.tenantId) return next(new Error('Cross-tenant write denied.'));
+     // Auto-tag newly created documents written by demo accounts so MAC batch cleanup also removes test-created data.
+-    if (this.isNew && scope.demoBatchId) { this.set('demoBatchId', scope.demoBatchId); this.set('isDemoData', true); }
++    if (this.isNew) { this.set('demoBatchId', scope.demoBatchId || undefined); this.set('isDemoData', Boolean(scope.demoBatchId)); }
+     next();
+   });
+ 
+@@ -41,7 +41,7 @@
+     for (const doc of docs || []) {
+       if (doc.tenantId && String(doc.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant insert denied.'));
+       doc.tenantId = scope.tenantId;
+-      if (scope.demoBatchId) { doc.demoBatchId = scope.demoBatchId; doc.isDemoData = true; }
++      doc.demoBatchId = scope.demoBatchId || undefined; doc.isDemoData = Boolean(scope.demoBatchId);
+     }
+     next();
+   });
+@@ -62,26 +62,30 @@
+     const current = this.getFilter() || {};
+     if (current.tenantId && String(current.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant query denied.'));
+     const update: any = this.getUpdate();
+-    if (hasUnsafeTenantUpdate(update)) return next(new Error('Unsafe tenant ownership mutation or update pipeline is disabled for tenant-owned collections.'));
++    if (hasUnsafeTenantUpdate(update)) return next(new Error('Tenant ownership cannot be changed through tenant-scoped updates. Unsafe tenant/demo metadata mutation is disabled.'));
+     if (update && typeof update === 'object') {
+-      // Replacement documents are scoped/stamped; operator updates cannot alter tenant ownership.
++      // Replacement writes can erase or overwrite server-owned tenant/demo metadata.
+       const isReplacement = !Object.keys(update).some((key) => key.startsWith('$'));
+-      if (isReplacement) {
+-        if (update.tenantId && String(update.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant replacement denied.'));
+-        update.tenantId = scope.tenantId;
+-        if (scope.demoBatchId && this.getOptions().upsert) { update.demoBatchId = scope.demoBatchId; update.isDemoData = true; }
+-      } else {
+-        for (const [operator, values] of Object.entries(update)) {
+-          if (operator === '$setOnInsert') {
+-            const setOnInsert = values as any;
+-            if (setOnInsert?.tenantId && String(setOnInsert.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant upsert denied.'));
+-            if (setOnInsert) { setOnInsert.tenantId = scope.tenantId; if (scope.demoBatchId) { setOnInsert.demoBatchId = scope.demoBatchId; setOnInsert.isDemoData = true; } }
+-            continue;
+-          }
+-          if (values && typeof values === 'object' && Object.prototype.hasOwnProperty.call(values, 'tenantId')) return next(new Error('Tenant ownership cannot be changed through tenant-scoped updates.'));
+-        }
++      if (isReplacement) return next(new Error('Cross-tenant replacement denied. Replacement updates are disabled for tenant-owned collections.'));
++      const protectedPaths = new Set(['tenantId', 'demoBatchId', 'isDemoData']);
++      const touchesProtectedPath = (path: string) => String(path).split('.').some((part) => protectedPaths.has(part));
++      if (update.$setOnInsert && typeof update.$setOnInsert === 'object') {
++        const entries = Object.entries(update.$setOnInsert as Record<string, any>);
++        if (entries.some(([field]) => String(field).split('.').includes('tenantId'))) return next(new Error('Cross-tenant upsert denied.'));
++        if (entries.some(([field]) => touchesProtectedPath(field))) return next(new Error('Tenant/demo metadata cannot be supplied through upsert fields.'));
++        Object.assign(update.$setOnInsert, {
++          tenantId: scope.tenantId,
++          demoBatchId: scope.demoBatchId || undefined,
++          isDemoData: Boolean(scope.demoBatchId)
++        });
+       }
+-      if (scope.demoBatchId && this.getOptions().upsert && !update.$setOnInsert) update.$setOnInsert = { demoBatchId: scope.demoBatchId, isDemoData: true };
++      if (this.getOptions().upsert && !update.$setOnInsert) {
++        update.$setOnInsert = {
++          tenantId: scope.tenantId,
++          demoBatchId: scope.demoBatchId || undefined,
++          isDemoData: Boolean(scope.demoBatchId)
++        };
++      }
+     }
+     this.where({ tenantId: scope.tenantId });
+     if (scope.demoDataVisible === false && scope.includeHiddenDemoData !== true) this.where({ isDemoData: { $ne: true } });
+--- a/server/tenantQuerySafety.mjs
++++ b/server/tenantQuerySafety.mjs
+@@ -19,14 +19,19 @@
+   return inspect(pipeline);
+ }
+ 
+-/** Reject query updates that can rename fields into or out of tenant ownership. */
++/** Reject query updates that can rename or mutate tenant-owned metadata. */
+ export function hasUnsafeTenantUpdate(update) {
+   if (Array.isArray(update)) return true; // Update pipelines are unsupported.
+   if (!update || typeof update !== 'object') return false;
++  const protectedPaths = new Set(['tenantId', 'demoBatchId', 'isDemoData']);
++  const touchesProtectedPath = (path) => String(path).split('.').some((part) => protectedPaths.has(part));
+   for (const [operator, values] of Object.entries(update)) {
+-    if (operator === '$rename') return true;
+-    if (operator === '$setOnInsert') continue; // Caller validates and stamps this operator.
+-    if (values && typeof values === 'object' && Object.prototype.hasOwnProperty.call(values, 'tenantId')) return true;
++    if (operator === '$setOnInsert') continue; // Caller validates and server-stamps this operator.
++    if (!values || typeof values !== 'object') continue;
++    for (const [field, value] of Object.entries(values)) {
++      if (touchesProtectedPath(field)) return true;
++      if (operator === '$rename' && typeof value === 'string' && touchesProtectedPath(value)) return true;
++    }
+   }
+   return false;
+ }
+--- a/scripts/tenant-query-safety-tests.mjs
++++ b/scripts/tenant-query-safety-tests.mjs
+@@ -32,6 +32,16 @@
+   assert.equal(hasUnsafeTenantUpdate({ $set: { name: 'member' } }), false);
+ });
+ 
++test('tenant and demo metadata cannot be mutated through dotted paths or rename targets', () => {
++  for (const field of ['profile.tenantId', 'meta.demoBatchId', 'flags.isDemoData']) {
++    assert.equal(hasUnsafeTenantUpdate({ $set: { [field]: 'attacker' } }), true, `${field} is protected`);
++    assert.equal(hasUnsafeTenantUpdate({ $unset: { [field]: 1 } }), true, `${field} is protected`);
++  }
++  assert.equal(hasUnsafeTenantUpdate({ $rename: { ordinary: 'nested.demoBatchId' } }), true);
++  assert.equal(hasUnsafeTenantUpdate({ $rename: { 'nested.isDemoData': 'ordinary' } }), true);
++  assert.equal(hasUnsafeTenantUpdate({ $set: { displayName: 'member' } }), false);
++});
++
+ test('tenant update pipeline remains rejected; $setOnInsert is handled by scoped middleware', () => {
+   assert.equal(hasUnsafeTenantUpdate([{ $set: { tenantId: 'other' } }]), true);
+   assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { tenantId: 'expected' } }), false);
+--- a/scripts/demo-data-safety-tests.mjs
++++ b/scripts/demo-data-safety-tests.mjs
+@@ -29,8 +29,8 @@
+  const route=server.slice(server.indexOf("app.delete('/api/platform/demo-data/"),server.indexOf("app.get('/api/platform/tenants"));
+  assert.match(route,/deleteMany\(\{demoBatchId:batchId\}\)/);
+  assert.match(route,/demo_data\.cleanup/);
+- assert.match(tenant,/if \(this\.isNew && scope\.demoBatchId\)/);
+- assert.match(tenant,/if \(scope\.demoBatchId && this\.getOptions\(\)\.upsert/);
++ assert.match(tenant,/if \(this\.isNew\)/);
++ assert.match(tenant,/if \(this\.getOptions\(\)\.upsert && !update\.\$setOnInsert\)/);
+  assert.match(server,/runWithTenant\(\{\.\.\.scope,demoBatchId:current\.demoBatchId/);
+  assert.match(route,/AuthToken\.deleteMany\(\{accountId:\{\$in:accountIds\}\}\)/);
+ });
