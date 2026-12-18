@@ -54,3 +54,23 @@ Continue provenance-based recovery beyond the inspected archive set: correlate a
 The recovered application candidates do contain **partial MAC-related application code**, so “no MAC application” would be too broad. Historical implementation records describe a prototype/partial Master Admin Console with chapter and account-role controls, platform tenant lifecycle controls, entitlement settings, audit views, and demo-data seed/visibility/cleanup controls. Round24 describes a candidate MAC demo-data visibility panel and privileged route; Round74/76 records describe candidate demo-data lifecycle and audit-ordering changes. These are partial platform-admin capabilities, not a complete standalone MAC application or a secret vault.
 
 The same records explicitly retain runtime/build limitations and candidate-only boundaries. The missing dependency for this Telegram work is narrower and precise: **the actual integrated MAC source lineage and a real vault implementation/API that can securely accept and manage secrets have not been identified or verified**. Therefore the original six-step sequence remains gated at step 1.
+
+
+## Additional source-level verification — Round23 candidate and Git branches
+
+A direct source scan of the independently materialized Round23 archive confirms that a **partial MAC application module is present** in the candidate application:
+
+- `src/App.tsx` contains a `DemoDataPanel` used for MAC synthetic-data generation, inventory, and batch deletion.
+- `server/index.ts` contains platform/tenant administration routes and demo-data inventory, seed and cleanup endpoints.
+- The candidate README explicitly classifies MAC as partial and lists platform-wide configuration, full role/permission matrix, audit-log UI, moderation tooling and operational CRUD as pending.
+- The Round118 recovery branch preserves a MAC demo lifecycle patch and manifest. Its declared parent is the exact Round23 archive. The patch changes 11 files, including `src/App.tsx`, `server/index.ts`, tenant models/context and offline contract tests. Its own manifest records 254 offline tests and 71 syntax checks, but build blocked and runtime preflight 0/15. It expressly says it is candidate-only and not integrated into canonical `main`.
+
+A separate Git branch, `frontend/recovery-integration-bootstrap`, contains a different 9.5 KB preview-shell `frontend/src/App.tsx`. Its source hardcodes “Preview workspace”, a role selector, and “Live API integration pending”; its MAC navigation is a generic placeholder. The branch's own P0 decision says this shell is not the recovered Round23 product frontend. It must not be mistaken for the actual MAC application.
+
+### Precise Step 1 disposition
+
+The Round23 candidate provides a recoverable **partial MAC source baseline**, including demo-data management and platform-admin route foundations. Round118 provides a replayable candidate patch for the demo-data lifecycle. These are useful source artifacts and must be retained.
+
+However, this does **not** satisfy Step 1 for Telegram provisioning: the MAC secret vault, vault adapter/API, secure secret lifecycle, environment/provider synchronization and UI-independent provisioning surface are still absent from the inspected source. No `TELEGRAM_BOT_TOKEN` or `TELEGRAM_WEBHOOK_SECRET` provisioning implementation was found. The full Round20/Iteration16/security patch reconciliation is also outstanding; Round118 is Round20-derived through Round23, not a merge of Iteration16 and not a replay of the missing historical Round72–Round76 chain.
+
+No source was promoted to `main` in this pass because the source lineage and security reconciliation are not complete. This avoids treating a preview shell or one candidate patch as the full operational MAC.
