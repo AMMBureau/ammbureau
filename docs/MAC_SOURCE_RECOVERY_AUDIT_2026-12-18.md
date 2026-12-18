@@ -74,3 +74,17 @@ The Round23 candidate provides a recoverable **partial MAC source baseline**, in
 However, this does **not** satisfy Step 1 for Telegram provisioning: the MAC secret vault, vault adapter/API, secure secret lifecycle, environment/provider synchronization and UI-independent provisioning surface are still absent from the inspected source. No `TELEGRAM_BOT_TOKEN` or `TELEGRAM_WEBHOOK_SECRET` provisioning implementation was found. The full Round20/Iteration16/security patch reconciliation is also outstanding; Round118 is Round20-derived through Round23, not a merge of Iteration16 and not a replay of the missing historical Round72–Round76 chain.
 
 No source was promoted to `main` in this pass because the source lineage and security reconciliation are not complete. This avoids treating a preview shell or one candidate patch as the full operational MAC.
+
+
+## Independent Round23 candidate test and symbol scan
+
+The exact Round23 archive was materialized, extracted to an isolated workspace, and tested without installing project dependencies:
+
+- `npm run test:offline`: **246 passed, 0 failed, 0 skipped**.
+- This is offline contract/static testing only. It is not a full build, MongoDB/API runtime, browser test, vault test, or deployment acceptance.
+- The extracted candidate contained 239 files.
+- Source scan found zero references to `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, or Telegram webhook integration.
+- Source scan found zero secret-vault implementation signatures in `server/` or `src/`.
+- MAC-related source was found in three source files, consistent with the partial demo-data/platform-admin foundation described above.
+
+This independently confirms that the Round23 archive is a useful partial MAC source baseline but does not contain the Telegram vault or provisioning implementation. The 246 passing tests must not be conflated with Round118's separate 254-test candidate report or live acceptance.
