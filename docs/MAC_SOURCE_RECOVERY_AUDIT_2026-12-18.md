@@ -35,7 +35,7 @@ The required order remains:
 
 | Step | Status |
 |---|---|
-| 1. Recover/reconcile actual MAC source | In progress; no MAC application/vault source identified in the inspected 85-archive set |
+| 1. Recover/reconcile actual MAC source | Partial MAC source recovered in Round23; full source lineage and real vault remain unverified |
 | 2. Secure route backed by real vault | Blocked by step 1 |
 | 3. UI-independent secure provisioning access | Not implemented; blocked by steps 1–2 |
 | 4. Provision both Telegram secrets | Not done; no vault write capability/source confirmed |
@@ -46,7 +46,7 @@ The required order remains:
 
 ## Next recovery action
 
-Continue provenance-based recovery beyond the inspected archive set: correlate archive manifests, Git commit/branch history, Round23/Iteration16 lineage, and any separately stored MAC/MAD deliverables. Do not invent a replacement MAC, write secrets to GitHub Actions/repository variables/database/plaintext files, or register/activate the Telegram webhook before the actual MAC vault is recovered and tested.
+Continue provenance-based reconciliation: correlate the Round23 partial MAC implementation, Round118 and later patch lineage, Iteration16 security changes, and any separately stored MAC/MAD vault deliverables. The remaining Step 1 target is the complete, integrated MAC source plus its actual vault—not a generic MAC placeholder. Do not invent a replacement MAC, write secrets to GitHub Actions/repository variables/database/plaintext files, or register/activate the Telegram webhook before the actual MAC vault is recovered and tested.
 
 
 ## Clarification from cross-checking the Library documentation
