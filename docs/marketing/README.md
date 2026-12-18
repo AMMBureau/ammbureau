@@ -30,3 +30,5 @@ These links were supplied by the project owner; account ownership, public visibi
 
 ## Change control
 Update this directory whenever approved public positioning, social handles, product readiness or launch status changes. Never store account passwords, access tokens, private member data or production secrets here.
+
+- [Metricool connection status](METRICOOL_CONNECTION_STATUS.md)
