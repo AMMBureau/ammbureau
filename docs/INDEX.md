@@ -124,6 +124,8 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Latest recovery evidence
 
+- [Round123 — Iteration16 tenant hardening reconciled with Round118 MAC lifecycle (18 Dec 2026)](recovery/ROUND123_ITERATION16_TENANT_HARDENING_2026-12-18.md) — records the tenant/demo metadata hardening delta, replayable patch, 255 offline tests and 71 syntax checks; candidate-only, not production certification.
+
 - [Round127 — Appointment concurrency and authorization remediation (10 Dec 2026)](ROUND127_APPOINTMENT_CONCURRENCY_AUTHORIZATION_REMEDIATION_2026-12-10.md)
 - [Round128 — Cookie-session CSRF Origin/Referer guard (10 Dec 2026)](ROUND128_CSRF_ORIGIN_REFERER_REMEDIATION_2026-12-10.md)
 - [Round129 — Demo-data cleanup completeness and fail-closed audit hardening (10 Dec 2026)](ROUND129_DEMO_DATA_CLEANUP_AUDIT_HARDENING_2026-12-10.md)
