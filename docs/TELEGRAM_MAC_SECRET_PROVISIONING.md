@@ -68,3 +68,14 @@ The secret values must be entered by the owner through a secure first-party chan
 The repository's current `main` branch does not contain the integrated application/MAC source needed to implement this route. The historical MAC environment-variable design is documented as an isolated candidate, not a deployable service. Recover and reconcile the exact MAC application source lineage first; then implement the vault adapter and provisioning flow in that source. Do not invent a parallel MAC endpoint in this documentation-only repository or claim that a field was created.
 
 Related implementation tracking: [GitHub Issue #103](https://github.com/AMMBureau/ammbureau/issues/103).
+
+
+## Recovery recheck — Round120 (18 December 2026)
+
+A repository-branch recheck located the preserved `recovery/round118-mac-demo-lifecycle` branch. Its Round118 report and replay guide confirm that the candidate is a Round23-derived reconstruction, not the missing historical Round72–Round76 patch chain. The branch preserves five compressed patch parts, a declared patch SHA-256 of `75231d450d2f0e3b20fbdaf6c25662369e29cdd68e22b0ee4e067295bcd98163`, and the exact Round23 parent archive SHA-256 of `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`.
+
+The report describes candidate-only MAC demo generation enable/disable, reversible hide/show, cleanup inventory, evidence-object deletion and audit ordering. It explicitly records that audit completion is not transactionally coupled to every mutation, that build is blocked by missing `vite/client`, and that runtime preflight is 0/15. The reported offline result is 254 tests and 71 syntax checks; this is preserved historical evidence and was not independently rerun during this recheck.
+
+The branch was located and its documentation and patch-part presence were verified, but the patch bytes were not independently reconstructed and replayed in this turn. Therefore no source promotion is authorized by this recheck. The Round20/Round23 MFA, moderation and step-up flows and the Iteration16 tenant-context protections still require an explicit merged-source reconciliation and negative security tests.
+
+**Updated decision:** Step 1 remains in progress. The Round118 candidate improves MAC demo-data lifecycle coverage but is not a secret vault, not a Telegram provisioning API, and not a production MAC service. Steps 2–6 remain blocked/not done as shown above. No token values were accessed, generated, stored, or exposed; no webhook was registered. Production remains **NO-GO**.
