@@ -47,3 +47,10 @@ The required order remains:
 ## Next recovery action
 
 Continue provenance-based recovery beyond the inspected archive set: correlate archive manifests, Git commit/branch history, Round23/Iteration16 lineage, and any separately stored MAC/MAD deliverables. Do not invent a replacement MAC, write secrets to GitHub Actions/repository variables/database/plaintext files, or register/activate the Telegram webhook before the actual MAC vault is recovered and tested.
+
+
+## Clarification from cross-checking the Library documentation
+
+The recovered application candidates do contain **partial MAC-related application code**, so “no MAC application” would be too broad. Historical implementation records describe a prototype/partial Master Admin Console with chapter and account-role controls, platform tenant lifecycle controls, entitlement settings, audit views, and demo-data seed/visibility/cleanup controls. Round24 describes a candidate MAC demo-data visibility panel and privileged route; Round74/76 records describe candidate demo-data lifecycle and audit-ordering changes. These are partial platform-admin capabilities, not a complete standalone MAC application or a secret vault.
+
+The same records explicitly retain runtime/build limitations and candidate-only boundaries. The missing dependency for this Telegram work is narrower and precise: **the actual integrated MAC source lineage and a real vault implementation/API that can securely accept and manage secrets have not been identified or verified**. Therefore the original six-step sequence remains gated at step 1.
