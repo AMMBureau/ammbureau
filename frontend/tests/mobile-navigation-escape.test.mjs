@@ -7,8 +7,8 @@ const cssForTest = await readFile(new URL("../src/styles.css", import.meta.url),
 
 test("mobile navigation closes on Escape and cleans up its listener", () => {
   assert.match(app, /if\(!mobile\) return;/);
-  assert.match(app, /if\(event\.key===\\?"Escape\\?"\) setMobile\(false\);/);
-  assert.match(app, /window\.removeEventListener\("keydown",closeOnEscape\)/);
+  assert.match(app, /if\\(event\\.key==="Escape"\\)\\{[\\s\\S]*?event\\.preventDefault\\(\\);[\\s\\S]*?setMobile\\(false\\);/);
+  assert.match(app, /window\\.removeEventListener\\("keydown",containDrawerFocus\\)/);
 });
 
 test("mobile menu trigger exposes its disclosure state and controlled navigation", () => {
