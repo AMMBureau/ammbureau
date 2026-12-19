@@ -342,3 +342,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - Do not fabricate a lockfile or reuse the React 19 preview workspace lockfile for the React 18 recovered app.
 - Report: [Round211 npm registry and cache preflight](./recovery/ROUND211_NPM_REGISTRY_AND_CACHE_PREFLIGHT_2026-12-19.md).
 - Full recovered source remains unintegrated; production remains **NO-GO**.
+
+
+## Round212 — recovered application source-surface inventory (19 Dec 2026)
+
+- Enumerated the preserved Round23 candidate directly: 15 declared frontend navigation destinations, 106 static Express route registrations in `server/index.ts`, 26 Mongoose model files, 20 server `.mjs` modules and 3 separately extracted reusable frontend components.
+- The inventory records all observed model/module names, source provenance and the limitations of static counts. Navigation presence and route registration do not prove complete workflow behavior, correct authorization, tenant isolation, durable audit, runtime availability or live API connectivity.
+- Reconfirmed the critical audit helper behavior in Round23 and Iteration16: `AuditLog.create` errors are caught and reduced to a warning. Issue #32 remains open; a correct fix must couple critical mutations and durable audit/outbox state rather than merely throwing after a mutation.
+- Report: [Round212 recovered application source-surface inventory](./recovery/ROUND212_RECOVERED_APPLICATION_SOURCE_SURFACE_INVENTORY_2026-12-19.md).
+- The authoritative 97-requirement source/acceptance mapping remains outstanding under issue #47. Full source reconciliation/integration, dependency installation/build, authenticated API/browser E2E and live deployment remain unverified. Production remains **NO-GO**.
