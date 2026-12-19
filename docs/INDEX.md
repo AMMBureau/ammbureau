@@ -134,3 +134,9 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 ## Frontend remediation
 - [Round36 Mobile Navigation Accessibility Remediation](FRONTEND_ROUND36_MOBILE_ACCESSIBILITY_REMEDIATION.md) — role navigation, accessible mobile menu, Escape/focus behavior, 253-test offline verification and outstanding build/browser blockers.
 - `recovery/ROUND36_FRONTEND_MOBILE_ACCESSIBILITY.mjs` — fail-closed replay helper for the matching recovered frontend source baseline; not a substitute for canonical application-source integration.
+
+
+## 2026-12-19 engineering continuity
+- [AMMB engineering continuity and repository record](./AMMB_ENGINEERING_CONTINUITY_AND_REPOSITORY_RECORD_2026-12-19.md) — canonical status of frontend/source integration, security candidate evidence, MAC requirements, remaining blockers and production release gates.
+- [Round182 GitHub frontend branch content audit](./ROUND182_GITHUB_FRONTEND_BRANCH_CONTENT_AUDIT_2026-12-19.md) — confirms the three preview-shell branches are identical and are not the complete recovered application.
+- [Round183 uploaded candidate artifact verification](./ROUND183_UPLOADED_CANDIDATE_ARTIFACT_VERIFICATION_2026-12-19.md) — fresh SHA-256, archive-integrity and 263-test verification, plus the outstanding production-build blocker.
