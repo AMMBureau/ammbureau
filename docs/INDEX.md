@@ -1,4 +1,5 @@
 ## Member discovery privacy primitives — 19 December 2026
+- [Round189 — member discovery privacy primitives integrated on canonical main](./ROUND189_MEMBER_DISCOVERY_PRIVACY_PRIMITIVES_INTEGRATION_2026-12-19.md) — records PR #114 merge, default-deny privacy projection, partial profile-update schema, 25/25 tenant-query workflow, and the remaining route/audit/frontend/runtime integration gates.
 
 - [Member discovery privacy projection](../server/memberPrivacy.mjs) — default-deny field allowlist, private-profile exclusion, and literal-safe discovery filter escaping.
 - [Member discovery privacy types](../server/memberPrivacy.d.mts) — TypeScript declarations for the projection and filter helpers.
