@@ -53,6 +53,7 @@ export const tenantIsolationPlugin = (schema: Schema) => {
   for (const operation of queryOps) schema.pre(operation, function (next) {
     const scope = currentTenant();
     if (!scope) return next(new Error('Tenant context is required for tenant-owned queries.'));
+    if (this.getOptions().overwrite === true) return next(new Error('Overwrite updates are disabled for tenant-owned collections.'));
     const current = this.getFilter() || {};
     if (current.tenantId && String(current.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant query denied.'));
     const update: any = this.getUpdate();

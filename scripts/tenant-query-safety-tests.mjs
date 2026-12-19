@@ -141,6 +141,12 @@ test('unknown or missing profile visibility fails closed', () => {
   assert.equal(projectDiscoverableMember({...discoveryProfile, profileVisibility: 'unknown'}), null);
 });
 
+test('tenant middleware explicitly rejects overwrite query options', () => {
+  const source = fs.readFileSync(new URL('../server/tenantContext.ts', import.meta.url), 'utf8');
+  assert.match(source, /getOptions\(\)\.overwrite === true/);
+  assert.match(source, /Overwrite updates are disabled for tenant-owned collections/);
+});
+
 test('tenant middleware disables replacement writes and scopes legacy count operations', () => {
   const source = fs.readFileSync(new URL('../server/tenantContext.ts', import.meta.url), 'utf8');
   assert.match(source, /'findOneAndRemove'/);
