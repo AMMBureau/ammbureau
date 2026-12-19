@@ -57,6 +57,10 @@ Round20 retains materially broader product/security workflow coverage, including
 
 These observations are not a blanket claim that one snapshot is safer. They show that a safe integration must preserve Round20 product capabilities while selectively reconciling and validating Iteration16 security hardening. Importing Iteration16 wholesale would discard important route/model/workflow surface; importing Round20 wholesale would omit later security changes.
 
+## Supplemental high-risk semantic review
+
+A companion Round244 report, [Round20 / Iteration16 security and product-scope semantic triage](./ROUND244_ROUND20_ITERATION16_SECURITY_SEMANTIC_TRIAGE_2026-12-19.md), records the detailed file-level findings for session/MFA cryptography and claims, authorization permissions, API-client path/timeout/error safeguards, notification lease/idempotency behavior, Compose database least privilege and evidence scanning, and tenant middleware. Those findings reinforce the no-wholesale-overlay decision. In particular, retain the stronger verified controls and feature surface rather than adopting the smaller Iteration16 snapshot as a replacement.
+
 ## Reconciliation decision
 
 1. Preserve Round20 as the broad feature baseline and apply the manifest-verified Round23 overlay only to its exact declared parent.
