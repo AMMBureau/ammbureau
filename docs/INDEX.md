@@ -1,3 +1,7 @@
+## Latest live repository audit — Round232 (19 December 2026)
+
+- [Round232 static security and feature drift review](./ROUND231_INDEPENDENT_ROUND20_ITERATION16_ROUND23_ARCHIVE_COMPARISON_2026-12-19.md#static-security-and-feature-drift-observations) — adds a source-level comparison of proxy trust, cookie CSRF, rate limiting, MFA, discovery privacy, moderation/erasure, fail-open audit logging and demo-data tagging; no live-runtime claims.
+
 ## Latest live repository audit — Round231 (19 December 2026)
 
 - [Round231 independent Round20 / Iteration16 / Round23 archive comparison](./ROUND231_INDEPENDENT_ROUND20_ITERATION16_ROUND23_ARCHIVE_COMPARISON_2026-12-19.md) — independently CRC-checked and SHA-256 verified all three preserved candidates; records 66 divergent shared paths, 119 Round20-only paths, 49 Iteration16-only paths, priority source hashes and exact Round23 overlay delta. No source was integrated; production remains NO-GO.
