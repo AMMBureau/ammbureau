@@ -1,3 +1,6 @@
+## Round246 — isolated recovery-candidate offline re-verification (19 December 2026)
+- [Round246 isolated recovery-candidate offline re-verification](./ROUND246_ISOLATED_RECOVERY_CANDIDATE_OFFLINE_REVERIFICATION_2026-12-19.md) — freshly CRC/SHA-verified the three archives, reapplied only the manifest-declared Round23 three-file overlay and reran isolated suites: Round20 244/244, Iteration16 126/126, Round20+Round23 246/246. Candidate-only; no integrated build or production readiness claim.
+
 ## Round245 — live source boundary and integration checkpoint (19 December 2026)
 - [Round245 live source boundary and integration checkpoint](./ROUND245_LIVE_SOURCE_BOUNDARY_AND_INTEGRATION_CHECKPOINT_2026-12-19.md) — corrects the backend-source inventory: tenant models, tenant isolation, member privacy and validation helpers exist, but the canonical branch still lacks a root package manifest, HTTP server entry point, authorization/security modules and integrated runtime. Records current CI scope, safe archive reconciliation and production NO-GO.
 
