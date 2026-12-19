@@ -1,0 +1,132 @@
+diff --git a/scripts/csrf-contract-tests.mjs b/scripts/csrf-contract-tests.mjs
+index 7134613..3fff638 100644
+--- a/scripts/csrf-contract-tests.mjs
++++ b/scripts/csrf-contract-tests.mjs
+@@ -1,7 +1,7 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import fs from 'node:fs';
+-import { isCsrfOriginAllowed } from '../server/csrfOrigin.mjs';
++import { isCsrfOriginAllowed, createCsrfOriginMiddleware } from '../server/csrfOrigin.mjs';
+ 
+ const clientOrigin = 'https://members.example.org';
+ const cookie = 'theme=dark; ammb_session=opaque-session-token';
+@@ -37,8 +37,41 @@ test('requests without the ambient session cookie are not treated as cookie-auth
+ 
+ test('API middleware invokes the tested guard before JSON body parsing', () => {
+   const source = fs.readFileSync(new URL('../server/index.ts', import.meta.url), 'utf8');
+-  const guard = source.indexOf('isCsrfOriginAllowed({method:req.method');
++  const guard = source.indexOf('app.use(createCsrfOriginMiddleware(clientOrigin));');
+   const bodyParser = source.indexOf("express.json({limit:");
+   assert.ok(guard >= 0 && bodyParser > guard);
+-  assert.match(source, /import \{ isCsrfOriginAllowed \} from '\.\/csrfOrigin\.mjs';/);
++  assert.match(source, /import \{ createCsrfOriginMiddleware \} from '\.\/csrfOrigin\.mjs';/);
++});
++
++
++test('Express CSRF middleware returns 403 and stops the request for a missing browser Origin', () => {
++  let nextCalls = 0;
++  let statusCode;
++  let body;
++  const middleware = createCsrfOriginMiddleware(clientOrigin);
++  const response = {
++    status(code) { statusCode = code; return this; },
++    json(value) { body = value; return this; },
++  };
++  middleware({ method: 'POST', headers: { cookie } }, response, () => { nextCalls += 1; });
++  assert.equal(statusCode, 403);
++  assert.deepEqual(body, { error: 'CSRF origin validation failed.' });
++  assert.equal(nextCalls, 0);
++});
++
++test('Express CSRF middleware continues for a valid cookie-session Origin', () => {
++  let nextCalls = 0;
++  const middleware = createCsrfOriginMiddleware(clientOrigin);
++  const response = { status() { throw new Error('unexpected deny'); }, json() { throw new Error('unexpected deny'); } };
++  middleware({ method: 'PATCH', headers: { cookie, origin: clientOrigin } }, response, () => { nextCalls += 1; });
++  assert.equal(nextCalls, 1);
++});
++
++test('Express CSRF middleware continues for safe and bearer-only requests', () => {
++  const middleware = createCsrfOriginMiddleware(clientOrigin);
++  const response = { status() { throw new Error('unexpected deny'); }, json() { throw new Error('unexpected deny'); } };
++  let nextCalls = 0;
++  middleware({ method: 'GET', headers: { cookie } }, response, () => { nextCalls += 1; });
++  middleware({ method: 'POST', headers: { cookie: 'api_key=abc' } }, response, () => { nextCalls += 1; });
++  assert.equal(nextCalls, 2);
++});
+diff --git a/server/csrfOrigin.d.mts b/server/csrfOrigin.d.mts
+index 699e86d..70204a9 100644
+--- a/server/csrfOrigin.d.mts
++++ b/server/csrfOrigin.d.mts
+@@ -7,3 +7,16 @@ export interface CsrfOriginInput {
+   sessionCookieName?: string;
+ }
+ export function isCsrfOriginAllowed(input: CsrfOriginInput): boolean;
++
++export interface CsrfOriginRequest {
++  method: string;
++  headers: { cookie?: string; origin?: string; referer?: string };
++}
++export interface CsrfOriginResponse {
++  status(code: number): CsrfOriginResponse;
++  json(body: { error: string }): unknown;
++}
++export function createCsrfOriginMiddleware(
++  clientOrigin: string,
++  sessionCookieName?: string,
++): (req: CsrfOriginRequest, res: CsrfOriginResponse, next: (error?: unknown) => void) => void;
+diff --git a/server/csrfOrigin.mjs b/server/csrfOrigin.mjs
+index 320fc05..4d50480 100644
+--- a/server/csrfOrigin.mjs
+c++ b/server/csrfOrigin.mjs
+@@ -21,3 +21,22 @@ export function isCsrfOriginAllowed({ method, cookie, origin, referer, clientOri
+ 
+   return typeof effectiveOrigin === 'string' && effectiveOrigin === clientOrigin;
+ }
++
++
++/** Express middleware factory for the CSRF origin decision. */
++export function createCsrfOriginMiddleware(clientOrigin, sessionCookieName = 'ammb_session') {
++  return (req, res, next) => {
++    if (!isCsrfOriginAllowed({
++      method: req.method,
++      cookie: req.headers.cookie,
++      origin: req.headers.origin,
++      referer: req.headers.referer,
++      clientOrigin,
++      sessionCookieName,
++    })) {
++      res.status(403).json({ error: 'CSRF origin validation failed.' });
++      return;
++    }
++    next();
++  };
++}
+diff --git a/server/index.ts b/server/index.ts
+index 84f42bd..473c125 100644
+--- a/server/index.ts
++++ b/server/index.ts
+@@ -41,7 +41,7 @@ import { sendEmail } from './email.js';
+ import { registerSchema, loginSchema, profileSchema } from './validation.js';
+ import { requirePermission, requirePlatformAdmin, requireTenantOrPlatformAdmin } from './authorization.js';
+ import { createFixedWindowLimiter } from './routeRateLimiter.mjs';
+-import { isCsrfOriginAllowed } from './csrfOrigin.mjs';
++import { createCsrfOriginMiddleware } from './csrfOrigin.mjs';
+ import { reserveBlockSlot, releaseBlockSlot } from './blockLimit.mjs';
+ import { claimModerationAppeal } from './moderationAppealClaim.mjs';
+ import { saveModerationEnforcementCase } from './moderationEnforcementCompensation.mjs';
+@@ -65,12 +65,7 @@ app.use(cors({ origin: clientOrigin, credentials: true }));
+ app.use((req,res,next)=>{const origin=req.headers.origin;if(origin&&origin!==clientOrigin){res.status(403).json({error:'Cross-origin request denied.'});return;}next();});
+ // CSRF defense for browser-cookie authenticated mutations. Bearer-token clients are
+ // not ambient-cookie authenticated and may use non-browser clients without Origin.
+-app.use((req,res,next)=>{
+-  if(!isCsrfOriginAllowed({method:req.method,cookie:req.headers.cookie,origin:req.headers.origin,referer:req.headers.referer,clientOrigin})){
+-    res.status(403).json({error:'CSRF origin validation failed.'});return;
+-  }
+-  next();
+-});
++app.use(createCsrfOriginMiddleware(clientOrigin));
+ app.use((req,res,next)=>express.json({limit:req.path.endsWith('/evidence/upload')?'14mb':'300kb'})(req,res,next));
+ app.use((req, res, next) => { res.setHeader('X-Content-Type-Options','nosniff'); res.setHeader('X-Frame-Options','DENY'); res.setHeader('Referrer-Policy','strict-origin-when-cross-origin'); res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()'); res.setHeader('Cache-Control','no-store'); if (isProd) res.setHeader('Strict-Transport-Security','max-age=31536000; includeSubDomains'); next(); });
+ 
