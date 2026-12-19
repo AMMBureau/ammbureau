@@ -242,3 +242,11 @@ This record distinguishes repository-committed documentation from locally verifi
 - Added a dated status note distinguishing the Round68 archive from Round186 and 19 December merged foundations. The candidate itself remains unintegrated; no blind overlay or runtime acceptance was performed.
 - Indexed the report and closed stale PR #99 as superseded. Recovery governance passed on exact PR head `741877f3b6efa8d48ab389c1c902c6e94472421a`.
 - Full Round20/Round23/Round68 source reconciliation, dependency graph, live runtime and production acceptance remain open. Production remains **NO-GO**.
+
+
+## Round191 — fail-closed member profile visibility (19 Dec 2026)
+
+- PR [#126](https://github.com/AMMBureau/ammbureau/pull/126) merged at `89b6c7452bba890005a480311386a38b68ae6bc4`.
+- Hardened `projectDiscoverableMember()` so a profile is discoverable only when `profileVisibility === 'members'`. Missing, malformed or unknown visibility now returns `null`; it no longer exposes even the base identity projection.
+- Added regression tests for missing and unknown visibility and made the standard test fixture explicit about `members` visibility. Exact-head tenant-query safety passed **26/26**; recovery documentation governance passed.
+- This closes a source-level default-deny gap in the Round189 privacy helper. It does not wire the helper into authenticated discovery routes or implement frontend consent controls. Route-level tenant/chapter enforcement, audit/outbox, MongoDB/API integration and browser E2E remain open. Production remains **NO-GO**.
