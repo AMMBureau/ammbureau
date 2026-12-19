@@ -263,10 +263,11 @@ function normalizeSearchText(value) {
 
 export function searchCountries(query) {
   const normalized = normalizeSearchText(query);
-  if (!normalized) return COUNTRIES;
+  const alphabetical = (entries) => entries.sort((a, b) =>
+    normalizeSearchText(a.name).localeCompare(normalizeSearchText(b.name))
+  );
+  if (!normalized) return alphabetical([...COUNTRIES]);
   const exactCodeMatch = COUNTRIES.find(({ code }) => code.toLocaleLowerCase() === normalized);
   if (exactCodeMatch) return [exactCodeMatch];
-  return COUNTRIES
-    .filter(({ name }) => normalizeSearchText(name).includes(normalized))
-    .sort((a, b) => normalizeSearchText(a.name).localeCompare(normalizeSearchText(b.name)));
+  return alphabetical(COUNTRIES.filter(({ name }) => normalizeSearchText(name).includes(normalized)));
 }
