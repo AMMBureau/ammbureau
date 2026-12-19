@@ -253,3 +253,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round220 — independent Round20 / Round23 / Iteration16 offline revalidation (18 Dec 2026)
 - [Round220 revalidation report](./recovery/ROUND220_ROUND20_ROUND23_ITERATION16_OFFLINE_REVALIDATION_2026-12-18.md) — records three exact archive hashes, ZIP integrity checks and 622 passing offline candidate tests across the three source lineages. Candidate-only; no integrated application build or live runtime acceptance.
+
+## Round221 — Express CSRF middleware behavior tests (18 Dec 2026)
+- [Round221 middleware test report](./recovery/ROUND221_ROUND219_EXPRESS_CSRF_MIDDLEWARE_TESTS_2026-12-18.md) — records direct middleware behavior coverage and sequential replay after Round219; 255/255 candidate offline tests passed. Candidate-only.
+- [Round221 patch](../recovery/patches/ROUND221_ROUND219_EXPRESS_CSRF_MIDDLEWARE_TESTS.patch) — sequential patch-on-patch; requires exact Round23 + Round219 parent lineage.

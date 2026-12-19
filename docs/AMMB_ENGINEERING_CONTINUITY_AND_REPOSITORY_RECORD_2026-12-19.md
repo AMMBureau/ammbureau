@@ -408,3 +408,13 @@ This record distinguishes repository-committed documentation from locally verifi
 - Round219's exact Round23 patch replay and five-file byte comparison passed on a second clean extraction; its full offline suite again passed 252/252.
 - Report: `docs/recovery/ROUND220_ROUND20_ROUND23_ITERATION16_OFFLINE_REVALIDATION_2026-12-18.md`.
 - This is offline candidate evidence only. No dependency install, full TS/Vite build, live API/database, authenticated browser E2E, deployment or restore drill was performed. The source lineages remain divergent and must not be overlaid wholesale. Production remains **NO-GO**.
+
+
+## Round221 — Express CSRF middleware behavior tests (18 Dec 2026)
+
+- Strengthened Round219 CSRF candidate by extracting `createCsrfOriginMiddleware` and directly testing the Express-compatible middleware function, rather than relying only on pure helper assertions and source-order checks.
+- Direct tests cover missing Origin denial (403 + error body + no `next`), valid Origin acceptance, and safe/bearer-only pass-through. Focused suite: 9/9 passed.
+- Full Round23 candidate suite after Round219 + Round221: 255/255, 0 failures, 0 skips. Replayed both patches sequentially on a second fresh exact Round23 archive extraction, byte-compared all four Round221 changed paths and reran 255/255.
+- Round221 patch SHA-256 `bba469f09705625ea4a5928d3cea3b44a601ff0b2ac6700aa9ef98eed51d54df`, 6,593 bytes; patch applies only after exact Round219 patch on the exact Round23 archive.
+- Report: `docs/recovery/ROUND221_ROUND219_EXPRESS_CSRF_MIDDLEWARE_TESTS_2026-12-18.md`.
+- Direct middleware unit tests are not live Express/network integration. Full build, MongoDB, authenticated browser E2E and deployment remain unverified. Production remains **NO-GO**.
