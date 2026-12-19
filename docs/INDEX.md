@@ -152,3 +152,8 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - [Round186 — tenant demo-ownership write-path hardening](./ROUND186_TENANT_DEMO_OWNERSHIP_WRITE_PATH_HARDENING_2026-12-19.md) — closes ordinary-tenant metadata spoofing through Mongoose document saves and insertMany.
 - [Round186 patch manifest](./ROUND186_PATCH_MANIFEST.json) and [exact source patch](../recovery/patches/ROUND186_TENANT_DEMO_OWNERSHIP_WRITE_PATH_HARDENING.patch) — records source hashes and replayable change.
 - Candidate archive checksum: [Round186 ZIP SHA-256](../recovery/artifacts/AMMB_round20_security_reconciliation_candidate_2026-12-19-round186.zip.sha256).
+
+
+## Current canonical source integration status — 19 Dec 2026
+- PR [#87](https://github.com/AMMBureau/ammbureau/pull/87) tenant-isolation source foundation merged to `main` at `c30d32d6ea84f1228d2a516a493324ee7bea7947`; latest tenant/model workflow passed 19/19 and main recovery governance passed.
+- The merged source foundation is not the complete application. Root dependency manifests, server bootstrap/routes/services, complete frontend and live runtime acceptance remain open. See the latest Round186 addendum in the [engineering continuity record](./AMMB_ENGINEERING_CONTINUITY_AND_REPOSITORY_RECORD_2026-12-19.md).
