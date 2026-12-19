@@ -1,0 +1,17 @@
+{
+  "round": 29,
+  "base_archive": "AMMB_Round28_Recovery_Candidate_Patch_2026-12-02.zip",
+  "base_sha256": "c60f3fa2132c971dc6dfbb8e8159fbaeba0ea243257e68c303fb0fd30e5a83f0",
+  "changed_file_count": 8,
+  "manifest_file_excluded_from_changed_files": true,
+  "changed_files": [
+    {"path":"ROUND29_INFECTED_EVIDENCE_RECONCILIATION_2026-12-02.md","size_bytes":2240,"sha256":"6335cb220bc713cff022d36695ef649e48265734b71e9f45e31e77ef29694b2d"},
+    {"path":"docs/API.md","size_bytes":16996,"sha256":"a1b9adb1033011a6d61226562ace49aa001da970ee89ea1fbf80c56b8a209613"},
+    {"path":"docs/DEMO_DATA_AND_AUTONOMOUS_TESTING.md","size_bytes":9204,"sha256":"aef6b89090b62d3109489ccba8b6c4e5ea9cd77aa07f2d513d3955211b28c23b"},
+    {"path":"docs/IMPLEMENTATION_STATUS.md","size_bytes":40221,"sha256":"81aef76d0eb231692a5050ffebc04248c1bbd3ac8a2a07c861906ad226197316"},
+    {"path":"docs/INDEX.md","size_bytes":15522,"sha256":"5c0ac8db229b6be5dc8d22a61b25245b77e06d9224fbe95b0fc18266102d2e19"},
+    {"path":"docs/ROUND29_INFECTED_EVIDENCE_RECONCILIATION_2026-12-02.md","size_bytes":2240,"sha256":"6335cb220bc713cff022d36695ef649e48265734b71e9f45e31e77ef29694b2d"},
+    {"path":"scripts/evidence-storage-reconciliation-tests.mjs","size_bytes":3416,"sha256":"624059f76de1b548374e076e954f7a939803c84de01b9d8a7a520804a5bc436e"},
+    {"path":"server/evidenceStorageAudit.mjs","size_bytes":2100,"sha256":"b3fb272cc9006e3680119fba155825b19858bebfdfd653afbf7083d961de0aac"}
+  ]
+}
