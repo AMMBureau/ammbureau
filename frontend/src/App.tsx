@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { parseAreaHash } from "./navigation.mjs";
+import { COUNTRIES } from "./countries.mjs";
 import { Activity, Bell, BookOpen, CalendarDays, ChevronDown, CircleHelp, ClipboardCheck, Compass, FileText, HeartHandshake, Home, Layers, LayoutDashboard, LogOut, Menu, MessageCircle, Moon, Search, Settings, Shield, ShieldCheck, Sparkles, Users, Wallet, X } from "lucide-react";
 
 type Area = "Overview"|"My profile"|"Discover"|"Introductions"|"Wali & family"|"Verification"|"Reports"|"Services"|"Chapters"|"Events"|"Notifications"|"MAC"|"MAD"|"Audit trail"|"Platform settings"|"Moderation"|"Help & support";
@@ -44,6 +45,31 @@ const descriptions:Record<Area,string>={
 };
 function readAreaFromHash():Area{
  return parseAreaHash(window.location.hash,nav.map(item=>item.label),"Overview");
+}
+function DiscoverCountryFilters(){
+ const [countryQuery,setCountryQuery]=useState("");
+ const [selectedCountries,setSelectedCountries]=useState<string[]>([]);
+ const visibleCountries=useMemo(()=>{
+  const normalized=countryQuery.trim().toLocaleLowerCase();
+  if(!normalized) return COUNTRIES;
+  return COUNTRIES.filter(country=>country.name.toLocaleLowerCase().includes(normalized)||country.code.toLocaleLowerCase()===normalized);
+ },[countryQuery]);
+ const toggleCountry=(code:string)=>{
+  setSelectedCountries(current=>current.includes(code)?current.filter(item=>item!==code):[...current,code].sort());
+ };
+ return <section className="panel discover-panel" aria-labelledby="discover-country-heading">
+  <div className="panel-title"><div><h3 id="discover-country-heading">Country preferences</h3><p>Choose one or more countries to include in your discovery search.</p></div><span className="soft-tag">{COUNTRIES.length} countries</span></div>
+  <div className="country-toolbar">
+   <label className="country-search"><Search size={16}/><input type="search" value={countryQuery} onChange={event=>setCountryQuery(event.target.value)} placeholder="Search countries or ISO code…" aria-label="Search countries"/></label>
+   <button type="button" className="secondary-btn" onClick={()=>setSelectedCountries([])} disabled={selectedCountries.length===0}>Any country / Clear</button>
+  </div>
+  <p className="country-selection" aria-live="polite">{selectedCountries.length===0?"Any country selected — no country restriction.":selectedCountries.length+" selected: "+selectedCountries.map(code=>COUNTRIES.find(country=>country.code===code)?.name??code).join(", ")}</p>
+  <div className="country-list" role="group" aria-label="Select countries">
+   {visibleCountries.map(country=><label className="country-option" key={country.code}><input type="checkbox" checked={selectedCountries.includes(country.code)} onChange={()=>toggleCountry(country.code)}/><span>{country.name}</span><small>{country.code}</small></label>)}
+   {visibleCountries.length===0&&<p className="country-empty" role="status">No countries match that search.</p>}
+  </div>
+  <p className="country-footnote">Country values use ISO 3166-1 alpha-2 codes. Territories and dependencies are not included in this 195-country baseline.</p>
+ </section>;
 }
 function App(){
  const [area,setAreaState]=useState<Area>(readAreaFromHash),[role,setRole]=useState("User"),[mobile,setMobile]=useState(false),[dark,setDark]=useState(false),[query,setQuery]=useState("");
@@ -97,7 +123,7 @@ function App(){
      <div className="welcome"><div><span className="welcome-tag">AS-SALAMU ALAIKUM</span><h2>Your journey, guided with care.</h2><p>Take the next step towards a meaningful, family-supported introduction.</p><button className="light-btn" onClick={()=>setArea("My profile")}>Continue your profile <span>→</span></button></div><div className="welcome-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="heart">♡</div></div></div>
      <div className="stat-grid">{stats.map(([label,value,sub])=><article className="stat-card" key={label}><span>{label}</span><strong>{value}</strong><small>{sub}</small></article>)}</div>
      <div className="section-grid"><section className="panel"><div className="panel-title"><div><h3>Your next steps</h3><p>A few actions to keep things moving.</p></div><span className="soft-tag">Suggested setup</span></div>{[["Complete your profile","Add your preferences and family details.","My profile"],["Review your verification","Check the status of your submitted information.","Verification"],["Explore introductions","See profiles shared with your chapter.","Introductions"]].map(([title,sub,target],i)=><button className="task" key={title} onClick={()=>setArea(target as Area)}><span className="task-number">{i+1}</span><span><b>{title}</b><small>{sub}</small></span><span className="arrow">→</span></button>)}</section><section className="panel"><div className="panel-title"><div><h3>Chapter updates</h3><p>Stay connected to your community.</p></div><CalendarDays size={19}/></div><div className="update"><span className="update-icon"><CalendarDays/></span><div><b>Live chapter updates are not connected</b><small>Events and announcements will appear after the chapter API is integrated.</small></div></div><button className="text-btn" onClick={()=>setArea("Events")}>Open events preview →</button></section></div>
-    </>:<section className="panel module-panel"><div className="module-icon"><Sparkles size={22}/></div><div><span className="eyebrow">AMMB WORKSPACE MODULE</span><h2>{area}</h2><p>{descriptions[area]}</p><div className="module-state"><span className="state-dot"/> Preview only · Live API integration pending</div><div className="module-actions"><button className="primary-btn" onClick={()=>setNotice(area+" is a navigation preview. No live member data is loaded.")}>Open preview</button><button className="secondary-btn" onClick={()=>setNotice("Support is not connected. No help request was submitted.")}>Support status</button></div></div></section>}
+    </>:area==="Discover"?<DiscoverCountryFilters/>:<section className="panel module-panel"><div className="module-icon"><Sparkles size={22}/></div><div><span className="eyebrow">AMMB WORKSPACE MODULE</span><h2>{area}</h2><p>{descriptions[area]}</p><div className="module-state"><span className="state-dot"/> Preview only · Live API integration pending</div><div className="module-actions"><button className="primary-btn" onClick={()=>setNotice(area+" is a navigation preview. No live member data is loaded.")}>Open preview</button><button className="secondary-btn" onClick={()=>setNotice("Support is not connected. No help request was submitted.")}>Support status</button></div></div></section>}
     <footer><span>© {new Date().getFullYear()} Africa Muslim Marriage Bureau</span><span>Privacy · Safeguarding · Terms</span></footer>
    </div>
   </main>
