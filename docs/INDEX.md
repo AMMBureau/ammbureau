@@ -1,3 +1,14 @@
+## Whole-project operationalisation and recovery evidence — 16–18 December 2026
+
+- [Whole-project operationalisation plan](./WHOLE_PROJECT_OPERATIONALISATION_PLAN.md) — dated P0/P1/P2 execution priorities and production acceptance gates.
+- [Whole-frontend module completion and acceptance matrix](./WHOLE_FRONTEND_MODULE_COMPLETION_AND_ACCEPTANCE_MATRIX_2026-12-18.md) — separates candidate-present, integrated, built, runtime-tested and operational states for each module.
+- [Whole-project frontend/live lifecycle recheck](./WHOLE_PROJECT_FRONTEND_AND_LIVE_LIFECYCLE_RECHECK_2026-12-18.md) — historical repository and live-lifecycle baseline, with later 19 December changes explicitly annotated.
+- [Whole-project frontend branch inventory](./WHOLE_PROJECT_FRONTEND_BRANCH_INVENTORY_2026-12-18.md) — historical branch comparison and recovery status.
+- [Recovery candidate comparison](./RECOVERY_CANDIDATE_COMPARISON_2026-12-18.md) — Round20/Round23/Iteration16 archive hashes and source divergence.
+- [Recovery lineage checkpoint](./RECOVERY_LINEAGE_CHECKPOINT_2026-12-16.md) — handoff archive provenance and path-level comparison.
+- [Iteration16 candidate validation](./ITERATION16_CANDIDATE_VALIDATION_2026-12-17.md) — candidate-only offline validation; not canonical integration.
+- These are historical evidence and planning documents. The latest status is in the engineering continuity record; production remains NO-GO.
+
 - [Frontend dependency lockfile and build verification (19 Dec 2026)](./FRONTEND_DEPENDENCY_LOCKFILE_AND_BUILD_2026-12-19.md) — authentic frontend npm lockfile, clean npm ci, TypeScript/Vite build and contract tests passed; scope is limited to the preview frontend package.
 - [PR #120 merge record (19 Dec 2026)](./FRONTEND_DEPENDENCY_LOCKFILE_AND_BUILD_2026-12-19.md) — PR #120 merged to `main` at `385edf4f937583450a0b2d16ad58f2ec8525da6d`; final-head frontend build, navigation and recovery-governance checks passed. Preview-package scope only.
 ## Frontend workspace scaffold merged — 19 December 2026
