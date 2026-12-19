@@ -113,3 +113,14 @@ This record distinguishes repository-committed documentation from locally verifi
 - No secret-named files (`.env`, `.env.local`, `.env.production`, `.pem`, `.key`, `.p12`) were found in the candidate. No dependency lockfile was fabricated.
 - Corrected `docs/ROUND186_PATCH_MANIFEST.json`, added `docs/ROUND187_ROUND186_ARCHIVE_INTEGRITY_CORRECTION_2026-12-19.md`, updated the Round186 report and replaced the stale checksum sidecar with a sidecar for the verified rebuilt archive. The binary remains a downloadable local artifact; the GitHub repository stores the source patch, manifest, report and checksum, not the ZIP binary.
 - This is still a recovery candidate. The complete application is not integrated; live API/database/browser, MAC vault/provider adapters, authenticated deployment and backup/restore remain unverified. Production NO-GO.
+
+
+## Round187 update — corrected archive integrity and current execution boundary (19 Dec 2026)
+
+- The earlier Round186 ZIP export that was found to be truncated is rejected; it must not be used as a recovery input.
+- The rebuilt Round186 candidate archive was independently checked: 250 files, 1,367,617 bytes, ZIP CRC/integrity passed, SHA-256 `f8b76324127c5335fde9975d7928fe36f0f3b868ad635d21391616f7f30ed137`. Its checksum sidecar is committed under `recovery/artifacts/AMMB_round20_security_reconciliation_candidate_2026-12-19-round186-rebuilt.zip.sha256`.
+- Fresh candidate verification: `npm run test:offline` passed **266/266**; `npm run build` remains blocked by `TS2688` because `vite/client` type definitions are unavailable. This test result belongs to the isolated recovery candidate, not canonical `main`.
+- PR #87's tenant-isolation source foundation remains merged and its current-head tenant/model workflow passed 19/19. This does not integrate the complete application.
+- The next integration gate remains a provenance-reconciled full application source transfer into a dedicated branch, followed by clean dependency installation, typecheck/build, API/database/browser tests and review. The available GitHub file-writing connector cannot transfer the local multi-file candidate archive as a binary; no empty or documentation-only integration branch is to be represented as the application import.
+- Open work remains tracked in issues #1, #6, #30, #47, #54, #90, #91, #103 and #110, with related MAC lifecycle issues #3 and #4 and audit integrity issue #32. Preserve the existing source-lineage and security controls; do not merge PR #88 from its stale base.
+- No live authenticated staging, complete MAC vault/provider adapters, full AI-agent lifecycle, database/object-storage acceptance, backup/restore drill or production release is verified. Production remains **NO-GO**.
