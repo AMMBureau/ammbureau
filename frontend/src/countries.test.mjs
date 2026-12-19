@@ -21,8 +21,15 @@ test("country search ignores accents and diacritic differences", () => {
   assert.ok(searchCountries("aland").some(({ code }) => code === "AX"));
 });
 
-test("empty country search returns the full ISO dataset", () => {
-  assert.equal(searchCountries("").length, 249);
+test("empty country search returns all 249 entries alphabetically without mutating the source dataset", () => {
+  const results = searchCountries("");
+  assert.equal(results.length, 249);
+  assert.equal(new Set(results.map(({ code }) => code)).size, 249);
+  assert.deepEqual(
+    results.map(({ name }) => name),
+    [...results].map(({ name }) => name).sort((a, b) => a.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().localeCompare(b.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()))
+  );
+  assert.equal(COUNTRIES[0].code, "AF");
 });
 
 test("Discover uses the shared exact-code-first country search helper", () => {
