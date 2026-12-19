@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { COUNTRIES, searchCountries } from "./countries.mjs";
 
 test("country baseline contains 195 unique ISO alpha-2 entries", () => {
@@ -16,4 +17,10 @@ test("country search matches names case-insensitively and exact codes", () => {
 
 test("empty country search returns the full baseline", () => {
   assert.equal(searchCountries("").length, 195);
+});
+
+test("Discover uses the shared exact-code-first country search helper", () => {
+  const appSource = readFileSync(new URL("./App.tsx", import.meta.url), "utf8");
+  assert.match(appSource, /import \{ COUNTRIES, searchCountries \} from "\.\/countries\.mjs";/);
+  assert.match(appSource, /useMemo\(\(\)=>searchCountries\(countryQuery\),\[countryQuery\]\)/);
 });
