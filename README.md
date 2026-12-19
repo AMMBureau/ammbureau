@@ -1,3 +1,7 @@
+## Latest canonical update — Round233 (19 December 2026)
+
+The live repository audit is recorded in [Round233](docs/ROUND233_LIVE_REPOSITORY_AUDIT_AND_CONTINUATION_2026-12-19.md). It verifies the current preview frontend, selected server foundations, latest merged work (#151, #153, #162–#167), current CI scope, outstanding source-reconciliation holds and whole-project implementation sequence. Production remains **NO-GO**; no complete authenticated application or live ecosystem is certified.
+
 # Current canonical engineering record — 19 December 2026
 
 **Release decision: NO-GO.** This repository now contains selected tenant-isolation and member-privacy source foundations plus a buildable frontend preview workspace. It does **not** contain the complete recovered AMMB application or a live authenticated deployment.
