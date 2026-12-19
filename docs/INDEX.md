@@ -1,3 +1,6 @@
+## Round245 — live source boundary and integration checkpoint (19 December 2026)
+- [Round245 live source boundary and integration checkpoint](./ROUND245_LIVE_SOURCE_BOUNDARY_AND_INTEGRATION_CHECKPOINT_2026-12-19.md) — corrects the backend-source inventory: tenant models, tenant isolation, member privacy and validation helpers exist, but the canonical branch still lacks a root package manifest, HTTP server entry point, authorization/security modules and integrated runtime. Records current CI scope, safe archive reconciliation and production NO-GO.
+
 ## Round244 — Round20 / Iteration16 semantic source reconciliation (19 December 2026)
 - [Round244 semantic source reconciliation](./ROUND244_ROUND20_ITERATION16_SEMANTIC_SOURCE_RECONCILIATION_2026-12-19.md) — independently verifies all three archive hashes and ZIP CRCs; reproduces the 114 shared-path / 66 divergent-path matrix; compares 106 versus 79 HTTP routes and 26 versus 20 model files; links the companion high-risk security triage. No source was merged; production remains NO-GO.
 
