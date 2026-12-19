@@ -1,0 +1,31 @@
+{
+  "round": 193,
+  "date": "2026-12-12",
+  "scope": "isolated-recovery-candidate-only",
+  "change": "Serialize manual inbox refresh with individual and bulk read operations",
+  "focused_tests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "offline_suite": {
+    "passed": 267,
+    "failed": 0,
+    "skipped": 0
+  },
+  "build": {
+    "status": "blocked-before-compilation",
+    "error": "TS2688: Cannot find type definition file for vite/client"
+  },
+  "runtime_e2e": "not-run",
+  "canonical_main_integrated": false,
+  "deployed": false,
+  "production_release": "NO-GO",
+  "sha256": {
+    "src/App.tsx": "286f5535a2de399500752a86d0c007f1ed2f76be32a9a95e28884570bc27dbd7",
+    "package.json": "95285b544e3ffd6995f0886ed3e52c4ba0caf7608d5a4f47dca75fdba4c42d35",
+    "scripts/frontend-notification-inbox-serialization-tests.mjs": "1c6ce358c5836d249906319a058fe3fcb1901690165cb13437e97580d39ea154",
+    "scripts/frontend-notification-refresh-serialization-tests.mjs": "82f84a4ad27d871a352c1240027f60911c9f48557a4901e6c89f3675cc25eadb",
+    "offline_test_log": "79282dc532521c1024b9ecd4cba1de89d479388ddce2aaa27e28b293b1e661c6",
+    "patch_zip": "c79af4d1784d50f1e13b427fb79410f40595704e8b82c13025d2bf3d61416828"
+  }
+}

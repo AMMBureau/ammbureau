@@ -1,0 +1,30 @@
+{
+  "round": 185,
+  "date": "2026-12-13",
+  "parent_archive": "AMMB_Round23_Recovery_Candidate_Patch_2026-12-02.zip",
+  "parent_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+  "scope": "independently tested port against recovered Round23 parent; canonical main unchanged",
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "sha256": "94451645bc8cfb59c283637b9026547f243a164365c036ed934125f1e384cb9b"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a7f4e01ce25bd00698d36b41be6341c3debb29a6416fbc9a18f892116056d034"
+    },
+    {
+      "path": "scripts/frontend-mac-role-boundary-tests.mjs",
+      "sha256": "5b80a1d1883880c6256cda5e5e05583b4cf98d273b9157fcb1037ea9fad34703"
+    }
+  ],
+  "verification": {
+    "focused_tests": "1 passed",
+    "offline_tests": "247 passed, 0 failed, 0 skipped",
+    "build": "blocked: TS2688 missing vite/client",
+    "runtime_preflight": "0/15 passed; 15 blocked",
+    "browser_api_database_deployment": "not run"
+  },
+  "source_lineage": "Round24-Round30 source patch payloads unavailable; Round31 requires missing Round30 parent; later frontend source ZIPs unavailable",
+  "production_status": "NO-GO"
+}

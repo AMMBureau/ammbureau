@@ -1,0 +1,341 @@
+{
+  "round": "185-205",
+  "date": "2026-12-19",
+  "source_repository": "AMMBureau/ammbureau",
+  "source_pr": 89,
+  "source_branch": "audit/whole-frontend-operationalisation-2026-12-12",
+  "source_head": "177a8f30625d174b67710649a3578236456dff53",
+  "imported_file_count": 47,
+  "scope": "historical candidate-only reports and evidence; no full application source snapshot",
+  "files": [
+    {
+      "path": "docs/ROUND185_MAC_ROLE_BOUNDARY_PATCH_REPLAY_2026-12-13.md",
+      "blob_sha": "fb4a496d90db7a88bec3750a23bad855d3ea2144",
+      "mode": "100644",
+      "type": "blob",
+      "size": 2949
+    },
+    {
+      "path": "docs/ROUND187_FRONTEND_ROUTE_ACCESS_GUARD_2026-12-13.md",
+      "blob_sha": "ebea73bb63ba1d149e3f7dd012acc3e5dda46579",
+      "mode": "100644",
+      "type": "blob",
+      "size": 2180
+    },
+    {
+      "path": "docs/ROUND188_FRONTEND_CHAPTER_WORKSPACE_2026-12-13.md",
+      "blob_sha": "05425a2af61515b406d33e2fe14bd7aefe05a446",
+      "mode": "100644",
+      "type": "blob",
+      "size": 2058
+    },
+    {
+      "path": "docs/ROUND189_FRONTEND_ACCESSIBLE_CHAPTER_STATES_2026-12-13.md",
+      "blob_sha": "297cfbd831f6e345d01a7675aa69ff35b6becebf",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1465
+    },
+    {
+      "path": "docs/ROUND190_FRONTEND_NOTIFICATION_READ_IDEMPOTENCY_2026-12-13.md",
+      "blob_sha": "bbeba7b93fcb6a0553e5108158a1c4d8c4c7e1c2",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1460
+    },
+    {
+      "path": "docs/ROUND191_FRONTEND_NOTIFICATION_PREFERENCE_SERIALIZATION_2026-12-12.md",
+      "blob_sha": "1a0a59fd7c56ba5714782b563aa140ca001cf8ce",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1487
+    },
+    {
+      "path": "docs/ROUND192_FRONTEND_NOTIFICATION_INBOX_SERIALIZATION_2026-12-12.md",
+      "blob_sha": "6267d5a91ebf7a9945d4b2241ec3797e659292b6",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1337
+    },
+    {
+      "path": "docs/ROUND193_FRONTEND_NOTIFICATION_REFRESH_SERIALIZATION_2026-12-12.md",
+      "blob_sha": "1dc1aea6138d105022d4f064582c73fa0ef1e71c",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1696
+    },
+    {
+      "path": "docs/ROUND194_FRONTEND_CONSENT_WRITE_SERIALIZATION_2026-12-12.md",
+      "blob_sha": "73c6d5c2eb7f64536fa9df832af16abe6ce76d9c",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1643
+    },
+    {
+      "path": "docs/ROUND195_FRONTEND_NOTIFICATIONS_WORKSPACE_2026-12-12.md",
+      "blob_sha": "d5ffe11b568d51a4eb14c552d801e04ae32cbad8",
+      "mode": "100644",
+      "type": "blob",
+      "size": 2056
+    },
+    {
+      "path": "docs/ROUND196_FRONTEND_WORKSPACE_ACCESS_GUARDS_2026-12-12.md",
+      "blob_sha": "2a5b196014235b21085b614f5ce81c707acaa19b",
+      "mode": "100644",
+      "type": "blob",
+      "size": 2250
+    },
+    {
+      "path": "docs/ROUND197_MAC_CAPABILITY_INVENTORY_AND_FRONTEND_NAVIGATION_2026-12-12.md",
+      "blob_sha": "7a8d315e367dad1b9c1451ac662d1a86ec279fec",
+      "mode": "100644",
+      "type": "blob",
+      "size": 2477
+    },
+    {
+      "path": "docs/ROUND198_MAC_CAPABILITY_NAVIGATION_OPERATIONALISATION_2026-12-13.md",
+      "blob_sha": "6917991c7bce554c7dfe89a135d4e1cf1fd399b4",
+      "mode": "100644",
+      "type": "blob",
+      "size": 2036
+    },
+    {
+      "path": "docs/ROUND199_NOTIFICATION_AND_CONSENT_WRITE_SERIALIZATION_2026-12-13.md",
+      "blob_sha": "40aaf2a4d99a522a99ab98c0464bef9b662e984c",
+      "mode": "100644",
+      "type": "blob",
+      "size": 2032
+    },
+    {
+      "path": "docs/ROUND200_FRONTEND_ACCESSIBLE_CHAPTER_STATES_2026-12-13.md",
+      "blob_sha": "72f0bbeb5e3e4e7a4f5507dc974cf3939d9a49c9",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1882
+    },
+    {
+      "path": "docs/ROUND201_FRONTEND_ROLE_CHANGE_NAV_RESET_2026-12-13.md",
+      "blob_sha": "3148b8e86a8c62c571734e78744100ed020000bb",
+      "mode": "100644",
+      "type": "blob",
+      "size": 999
+    },
+    {
+      "path": "docs/ROUND202_FRONTEND_KEYBOARD_NAVIGATION_ACCESSIBILITY_2026-12-13.md",
+      "blob_sha": "9881f57fb2afc0b9f5f4b45b962a82a025331f57",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1226
+    },
+    {
+      "path": "docs/ROUND203_FRONTEND_BUTTON_SUBMISSION_SAFETY_2026-12-13.md",
+      "blob_sha": "57f00b288bde094393b169af1810595584ef4768",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1318
+    },
+    {
+      "path": "docs/ROUND204_FRONTEND_MOBILE_NAVIGATION_ESCAPE_2026-12-13.md",
+      "blob_sha": "c1139a0aa9445165dfc8b83812234a4b71111536",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1095
+    },
+    {
+      "path": "docs/ROUND205_FRONTEND_MOBILE_ESCAPE_SCOPE_2026-12-13.md",
+      "blob_sha": "6b27a2aec4f6c62467e5caea1431db9be0f77065",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1202
+    },
+    {
+      "path": "docs/ROUND205_FRONTEND_RECOVERY_RECONCILIATION_2026-12-13.md",
+      "blob_sha": "52a1a960e522eef5b70ac1b1b1bb1feafadc3ba5",
+      "mode": "100644",
+      "type": "blob",
+      "size": 2441
+    },
+    {
+      "path": "docs/WHOLE_FRONTEND_OPERATIONALISATION_AUDIT_2026-12-12.md",
+      "blob_sha": "32d7a670dce5f0a564c81836bcb5a869dfc59c14",
+      "mode": "100644",
+      "type": "blob",
+      "size": 24388
+    },
+    {
+      "path": "recovery/evidence/ROUND185_MAC_ROLE_BOUNDARY_PATCH_REPLAY_2026-12-13.json",
+      "blob_sha": "70f5068c1a2bdf6412bbdae4f5f0c3d074333bde",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1184
+    },
+    {
+      "path": "recovery/evidence/ROUND187_FRONTEND_ROUTE_ACCESS_GUARD_2026-12-13.json",
+      "blob_sha": "68ae8ed99c32df2fddb87c59562aa33efeeaf869",
+      "mode": "100644",
+      "type": "blob",
+      "size": 861
+    },
+    {
+      "path": "recovery/evidence/ROUND188_FRONTEND_CHAPTER_WORKSPACE_2026-12-13.json",
+      "blob_sha": "2ea8766cef54c32d55e7e9474d22d4ed63eefb8a",
+      "mode": "100644",
+      "type": "blob",
+      "size": 760
+    },
+    {
+      "path": "recovery/evidence/ROUND189_FRONTEND_ACCESSIBLE_CHAPTER_STATES_2026-12-13.json",
+      "blob_sha": "d4cf6b2202677ab6333c4c0aca400aa4f3d6327c",
+      "mode": "100644",
+      "type": "blob",
+      "size": 951
+    },
+    {
+      "path": "recovery/evidence/ROUND190_FRONTEND_NOTIFICATION_READ_IDEMPOTENCY_2026-12-13.json",
+      "blob_sha": "59ac0ad71e7372937ec4625e3187e044279e1cc2",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1040
+    },
+    {
+      "path": "recovery/evidence/ROUND191_FRONTEND_NOTIFICATION_PREFERENCE_SERIALIZATION_2026-12-12.json",
+      "blob_sha": "515b788b0d8fd0c85494f8f2fdb3d2e1cefa5ee6",
+      "mode": "100644",
+      "type": "blob",
+      "size": 924
+    },
+    {
+      "path": "recovery/evidence/ROUND192_FRONTEND_NOTIFICATION_INBOX_SERIALIZATION_2026-12-12.json",
+      "blob_sha": "dd2f921cda992e09a7adc54ded5edb57913b77e3",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1092
+    },
+    {
+      "path": "recovery/evidence/ROUND193_FRONTEND_NOTIFICATION_REFRESH_SERIALIZATION_2026-12-12.json",
+      "blob_sha": "7bb2d443b199aec4615289c3cf880c649c8cb05b",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1210
+    },
+    {
+      "path": "recovery/evidence/ROUND194_FRONTEND_CONSENT_WRITE_SERIALIZATION_2026-12-12.json",
+      "blob_sha": "9112dbbd0bedd1268ceebd176e8983cce4e9fc73",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1157
+    },
+    {
+      "path": "recovery/evidence/ROUND195_FRONTEND_NOTIFICATIONS_WORKSPACE_2026-12-12.json",
+      "blob_sha": "d03305dfc01ad2f225c5ab3ca6582da57c70ca49",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1063
+    },
+    {
+      "path": "recovery/evidence/ROUND196_FRONTEND_WORKSPACE_ACCESS_GUARDS_2026-12-12.json",
+      "blob_sha": "5eac7313b087ef5ffaab60d828d91056426a6abe",
+      "mode": "100644",
+      "type": "blob",
+      "size": 766
+    },
+    {
+      "path": "recovery/evidence/ROUND197_CHECKSUMS.sha256",
+      "blob_sha": "03f31d85026a9196ec7d75750db81f23ecb7ac5d",
+      "mode": "100644",
+      "type": "blob",
+      "size": 793
+    },
+    {
+      "path": "recovery/evidence/ROUND197_MAC_CAPABILITY_INVENTORY_2026-12-12.json",
+      "blob_sha": "0dc40494b52922faba61be440bf8cee1ff9ce1ac",
+      "mode": "100644",
+      "type": "blob",
+      "size": 817
+    },
+    {
+      "path": "recovery/evidence/ROUND197_VERIFICATION_SUMMARY_2026-12-12.md",
+      "blob_sha": "230e345f3d64cf80ffb2d2d763d388be4d37f50e",
+      "mode": "100644",
+      "type": "blob",
+      "size": 564
+    },
+    {
+      "path": "recovery/evidence/ROUND198_CHECKSUMS.sha256",
+      "blob_sha": "9cb0393d550c0cc72a4d0847d9d306d19ec795c3",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1035
+    },
+    {
+      "path": "recovery/evidence/ROUND198_SUMMARY.json",
+      "blob_sha": "9a4bee4bdf16ebd53455adc327336a94c66177ef",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1105
+    },
+    {
+      "path": "recovery/evidence/ROUND199_CHECKSUMS.sha256",
+      "blob_sha": "e35f9023d78c9ba6c8a3f56f071c05a0642e0b85",
+      "mode": "100644",
+      "type": "blob",
+      "size": 267
+    },
+    {
+      "path": "recovery/evidence/ROUND199_SUMMARY.json",
+      "blob_sha": "58c76c59a90aea909a491b4a27ba5473d561aca8",
+      "mode": "100644",
+      "type": "blob",
+      "size": 882
+    },
+    {
+      "path": "recovery/evidence/ROUND200_SUMMARY.json",
+      "blob_sha": "2acd3352c1c713610c4bb4bbf08d3f99c9dc4baf",
+      "mode": "100644",
+      "type": "blob",
+      "size": 657
+    },
+    {
+      "path": "recovery/evidence/ROUND201_SUMMARY.json",
+      "blob_sha": "6d3460583e8164ce073d72186132cb3fac9ed3b4",
+      "mode": "100644",
+      "type": "blob",
+      "size": 461
+    },
+    {
+      "path": "recovery/evidence/ROUND202_SUMMARY.json",
+      "blob_sha": "0bd28b125a85faee3cf60b9d9c94b24346afa322",
+      "mode": "100644",
+      "type": "blob",
+      "size": 520
+    },
+    {
+      "path": "recovery/evidence/ROUND203_SUMMARY.json",
+      "blob_sha": "74f5a6dfa368a9a6c76b515e1873d3b2d8f98531",
+      "mode": "100644",
+      "type": "blob",
+      "size": 494
+    },
+    {
+      "path": "recovery/evidence/ROUND204_SUMMARY.json",
+      "blob_sha": "35577766b4ecbe8582d7b17add93ec26c8b65373",
+      "mode": "100644",
+      "type": "blob",
+      "size": 468
+    },
+    {
+      "path": "recovery/evidence/ROUND205_SUMMARY.json",
+      "blob_sha": "e3ee57fd9f387686cb08c4d2825e7971609cf617",
+      "mode": "100644",
+      "type": "blob",
+      "size": 967
+    },
+    {
+      "path": "scripts/frontend-accessible-chapter-state-tests.mjs",
+      "blob_sha": "07ba86121710b3835ace8f5a5fce13bbdea0e893",
+      "mode": "100644",
+      "type": "blob",
+      "size": 1050
+    }
+  ]
+}

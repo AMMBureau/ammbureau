@@ -250,3 +250,19 @@ This record distinguishes repository-committed documentation from locally verifi
 - Hardened `projectDiscoverableMember()` so a profile is discoverable only when `profileVisibility === 'members'`. Missing, malformed or unknown visibility now returns `null`; it no longer exposes even the base identity projection.
 - Added regression tests for missing and unknown visibility and made the standard test fixture explicit about `members` visibility. Exact-head tenant-query safety passed **26/26**; recovery documentation governance passed.
 - This closes a source-level default-deny gap in the Round189 privacy helper. It does not wire the helper into authenticated discovery routes or implement frontend consent controls. Route-level tenant/chapter enforcement, audit/outbox, MongoDB/API integration and browser E2E remain open. Production remains **NO-GO**.
+
+
+## Round185–205 frontend/MAC candidate evidence imported (19 Dec 2026)
+
+- Preserved the 47 historical report/evidence/test files from PR #89 on a clean current-main branch; the machine-readable manifest records each path and source blob SHA.
+- The imported content is candidate-only evidence (Round185–205) and does not include the full product source snapshot or historical source patch payloads. Its offline test counts/build blockers remain historical candidate evidence, not canonical-main build/runtime proof.
+- This follows the PR #117 preview-shell merge and PR #120 isolated frontend lockfile/build merge; neither is the recovered complete product frontend.
+- Exact Round185–205 source payload replay, Round20/Round23/Iteration16 reconciliation, full frontend/backend integration, authenticated API/database/browser tests, MAC vault/provider lifecycle and autonomous-agent lifecycle remain outstanding. Production remains **NO-GO**.
+
+
+## Round39/Round23 historical frontend checkpoints imported (19 Dec 2026)
+
+- Preserved five historical candidate-evidence documents from PRs #93, #95 and #98, plus an exact path/blob/size manifest.
+- The 13–14 December records describe distinct source snapshots: the original Round23 patch (231/233 shared files identical to Round20) and a later Round23/Round38 working candidate (249 files, 14 candidate-only paths and five differing shared paths). Their offline test counts (246 and 260) apply to their respective isolated candidates only.
+- Round192's 19 December exact-archive revalidation remains authoritative for the original Round20/Round23/Iteration16 ZIP comparison. Historical reports are retained as evidence, not a claim that later candidate source is integrated.
+- Complete frontend/backend source integration, root dependency graph, authenticated routes, live API/database/browser E2E, MAC vault/provider lifecycle and autonomous-agent lifecycle remain outstanding. Production remains NO-GO.

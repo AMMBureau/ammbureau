@@ -1,0 +1,20 @@
+{
+  "round": 187,
+  "date": "2026-12-13",
+  "base_candidate": "Round23",
+  "base_sha256": "84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471",
+  "files": {
+    "src/App.tsx": "cda16b3490561f033f41917b0bb7eed4c3d8d8629b2cf79df29e04c8fc7d13cb",
+    "package.json": "699848bf2e5d2ba86ed5fbee27833bc869654ea071759d6a68181528f9c45a67",
+    "scripts/frontend-route-access-guard-tests.mjs": "e5bb3e30d368d9c2d7569d5a4deca1a573b0aa62e1105dd26b9404d54ab5c172"
+  },
+  "verification": {
+    "focused": "3 passed, 0 failed",
+    "offline": "252 passed, 0 failed, 0 skipped",
+    "build": "blocked: TS2688 missing vite/client",
+    "browser_api_database_deployment": "not run"
+  },
+  "patch_zip_sha256": "1f7906e38fee3c9b35a6e5bfc8012c4ea9c96ccdd831951e51561cfec523bad8",
+  "integration": "candidate-only; canonical main unchanged",
+  "production": "NO-GO"
+}
