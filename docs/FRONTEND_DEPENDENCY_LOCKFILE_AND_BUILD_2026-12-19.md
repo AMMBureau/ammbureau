@@ -1,7 +1,7 @@
 # Frontend dependency lockfile and build verification — 19 December 2026
 
 **Branch:** frontend/lockfile-bootstrap-clean-main-2026-12-19  
-**Validated commit:** 03385e4d41a90f628609cd57b4276d3edb8f0cc8  
+**Validated final PR head:** 520588e9973335165fb6f67143b6b079d0142251  
 **Lockfile blob:** 33fa41995eaa6d07182cb509160c5d13fbfec0e4  
 **Status:** isolated frontend package install/build verified; complete AMMB application remains incomplete.
 
@@ -14,7 +14,7 @@
 
 ## Exact workflow evidence
 
-GitHub Actions run [#50429031299](https://github.com/AMMBureau/ammbureau/actions/runs/50429031299) on commit 03385e4d41a90f628609cd57b4276d3edb8f0cc8 completed successfully.
+GitHub Actions run [#50429206338](https://github.com/AMMBureau/ammbureau/actions/runs/50429206338) on final PR head 520588e9973335165fb6f67143b6b079d0142251 completed successfully with **10 passed, 0 failed**.
 
 All relevant steps passed:
 1. Node.js 22 setup.
@@ -22,7 +22,7 @@ All relevant steps passed:
 3. Type-check and Vite production build (npm run build).
 4. Frontend contract tests (npm test).
 
-The prior bootstrap run [#50428927392](https://github.com/AMMBureau/ammbureau/actions/runs/50428927392) also completed successfully after generating the authentic lockfile.
+The final navigation/accessibility workflow [#50429206375](https://github.com/AMMBureau/ammbureau/actions/runs/50429206375) and recovery-governance workflow [#50429206487](https://github.com/AMMBureau/ammbureau/actions/runs/50429206487) also passed. The earlier bootstrap run [#50428927392](https://github.com/AMMBureau/ammbureau/actions/runs/50428927392) generated the authentic lockfile successfully.
 
 ## Scope boundary
 
