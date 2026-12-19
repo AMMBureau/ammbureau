@@ -1,3 +1,12 @@
+## Frontend workspace scaffold merged — 19 December 2026
+
+- [PR #117](https://github.com/AMMBureau/ammbureau/pull/117) merged to `main` at `3974cc0b5461a73ad491ad35039f6d854cda54f2`.
+- Adds `frontend/` React/Vite preview workspace, responsive navigation across the AMMB member/community/administration areas, hash navigation, visible keyboard focus, skip link, and dependency-free navigation/accessibility tests.
+- PR-head checks passed; the post-merge recovery-governance workflow [#50428777104](https://github.com/AMMBureau/ammbureau/actions/runs/50428777104) passed.
+- This is a clearly labelled preview scaffold only: role/tenant selection is not authentication or authorization; no live member data or APIs are connected. No full product journey or production build is certified.
+- Superseded stale-base PR #96 was closed; PR #85 remains a separate draft/research branch and is not the recovered full application.
+- Full Round23 source integration, dependency lockfile/install, production build, authenticated backend/API, browser E2E and staging acceptance remain outstanding. Production remains NO-GO.
+
 ## Frontend workspace scaffold — 19 December 2026
 
 - [Frontend workspace README](../frontend/README.md) — documents the React/Vite navigation and accessibility preview scaffold and its explicit non-operational boundaries.
