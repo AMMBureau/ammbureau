@@ -116,7 +116,7 @@ index 84f42bd..473c125 100644
  import { reserveBlockSlot, releaseBlockSlot } from './blockLimit.mjs';
  import { claimModerationAppeal } from './moderationAppealClaim.mjs';
  import { saveModerationEnforcementCase } from './moderationEnforcementCompensation.mjs';
-@@ -65,12 +65,7 @@ app.use(cors({ origin: clientOrigin, credentials: true }));
+@@ -65,11 +65,6 @@ app.use(cors({ origin: clientOrigin, credentials: true }));
  app.use((req,res,next)=>{const origin=req.headers.origin;if(origin&&origin!==clientOrigin){res.status(403).json({error:'Cross-origin request denied.'});return;}next();});
  // CSRF defense for browser-cookie authenticated mutations. Bearer-token clients are
  // not ambient-cookie authenticated and may use non-browser clients without Origin.
@@ -129,4 +129,3 @@ index 84f42bd..473c125 100644
 +app.use(createCsrfOriginMiddleware(clientOrigin));
  app.use((req,res,next)=>express.json({limit:req.path.endsWith('/evidence/upload')?'14mb':'300kb'})(req,res,next));
  app.use((req, res, next) => { res.setHeader('X-Content-Type-Options','nosniff'); res.setHeader('X-Frame-Options','DENY'); res.setHeader('Referrer-Policy','strict-origin-when-cross-origin'); res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()'); res.setHeader('Cache-Control','no-store'); if (isProd) res.setHeader('Strict-Transport-Security','max-age=31536000; includeSubDomains'); next(); });
- 
