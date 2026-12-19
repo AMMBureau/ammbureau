@@ -19,9 +19,11 @@ test('tenant aggregation recursively blocks cross-tenant stages nested in $facet
   assert.equal(hasUnsafeTenantAggregation([{ $facet: { branches: [{ $unionWith: { coll: 'accounts' } }] } }]), true);
   assert.equal(hasUnsafeTenantAggregation([{ $facet: { branches: [{ $facet: { deep: [{ $graphLookup: {} }] } }] } }]), true);
 });
-test('tenant aggregation scanner handles nested arrays and objects without cycles', () => {
+test('tenant aggregation scanner rejects cyclic input but permits shared acyclic references', () => {
   const cyclic = { $match: { active: true } }; cyclic.self = cyclic;
-  assert.equal(hasUnsafeTenantAggregation([cyclic]), false);
+  assert.equal(hasUnsafeTenantAggregation([cyclic]), true);
+  const shared = { $match: { active: true } };
+  assert.equal(hasUnsafeTenantAggregation([{ $facet: { first: [shared], second: [shared] } }]), false);
   assert.equal(hasUnsafeTenantAggregation([{ $facet: { nested: [{ $merge: 'unsafe' }] } }]), true);
 });
 test('tenant query updates reject $rename and direct tenant ownership mutations', () => {

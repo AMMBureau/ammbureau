@@ -5,17 +5,26 @@ const PROHIBITED_AGGREGATION_STAGES = new Set([
 ]);
 
 export function hasUnsafeTenantAggregation(pipeline) {
-  const seen = new Set();
+  // Track only the active recursion path: shared acyclic references are valid,
+  // but a cycle is malformed input and must fail closed.
+  const active = new Set();
   const inspect = (value) => {
     if (!value || typeof value !== 'object') return false;
-    if (seen.has(value)) return false;
-    seen.add(value);
-    if (Array.isArray(value)) return value.some(inspect);
-    for (const [key, nested] of Object.entries(value)) {
-      if (PROHIBITED_AGGREGATION_STAGES.has(key)) return true;
-      if (inspect(nested)) return true;
+    if (active.has(value)) return true;
+    active.add(value);
+    let unsafe = false;
+    if (Array.isArray(value)) {
+      unsafe = value.some(inspect);
+    } else {
+      for (const [key, nested] of Object.entries(value)) {
+        if (PROHIBITED_AGGREGATION_STAGES.has(key) || inspect(nested)) {
+          unsafe = true;
+          break;
+        }
+      }
     }
-    return false;
+    active.delete(value);
+    return unsafe;
   };
   return !Array.isArray(pipeline) ||
     pipeline.some((stage) => !stage || typeof stage !== 'object' || Array.isArray(stage)) ||
