@@ -11,7 +11,7 @@ npm run dev
 npm run build
 ```
 
-A committed frontend/package-lock.json is now present. The frontend build workflow runs npm ci from that lockfile, TypeScript project checks, Vite production build and frontend contract tests. The exact bootstrap branch build passed. This validates only the isolated frontend workspace; it does not certify the missing full application/backend dependency graph or live runtime.
+A committed `frontend/package-lock.json` is now present. The frontend build workflow runs `npm ci` from that lockfile, TypeScript project checks, the Vite production build and frontend contract tests. The final merged PR head passed all build steps and **10/10 frontend tests**. This validates only the isolated frontend workspace; it does not certify the missing full application/backend dependency graph or live runtime.
 
 ## Workspace areas
 
