@@ -194,3 +194,10 @@ This record distinguishes repository-committed documentation from locally verifi
 - Final-head checks on PR head `520588e9973335165fb6f67143b6b079d0142251` all completed successfully: frontend build/tests, navigation unit tests, and recovery documentation invariants (four check runs, including the push and PR build runs).
 - This resolves reproducible install and production build for the isolated preview package only. It does **not** resolve the missing root/backend dependency graph, integrate the recovered full Round20/Round23 app, or establish authenticated API/MongoDB/browser runtime, tenant authorization, MAC vault/provider operations, autonomous-agent lifecycle, staging or production readiness.
 - The full-project source integration and Round20/Iteration16 semantic reconciliation remain P0. Production remains **NO-GO**.
+
+
+## Round191 — fail-closed member profile visibility (19 Dec 2026)
+
+- Hardened `projectDiscoverableMember()` so a profile is discoverable only when `profileVisibility === 'members'`. Missing, malformed or unknown visibility now returns `null`; it no longer exposes even the base identity projection.
+- Added regression tests for missing and unknown visibility and made the standard test fixture explicit about `members` visibility.
+- This closes a source-level default-deny gap in the Round189 privacy helper. It does not wire the helper into authenticated discovery routes or implement frontend consent controls. Route-level tenant/chapter enforcement, audit/outbox, MongoDB/API integration and browser E2E remain open. Production remains **NO-GO**.
