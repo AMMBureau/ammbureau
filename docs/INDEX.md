@@ -250,3 +250,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 ## Round219 — Round23 cookie-session CSRF origin guard (18 Dec 2026)
 - [Round219 CSRF candidate report](./recovery/ROUND219_ROUND23_COOKIE_SESSION_CSRF_GUARD_2026-12-18.md) — records a focused cookie-session CSRF guard, exact archive-parent patch replay, 6 focused tests and 252/252 candidate offline tests. Candidate only; not canonical application integration.
 - [Round219 CSRF patch](../recovery/patches/ROUND219_ROUND23_COOKIE_SESSION_CSRF_GUARD.patch) — 12,139-byte patch with SHA-256 recorded in the report; apply only to the exact Round23 parent after independent verification.
+
+## Round220 — independent Round20 / Round23 / Iteration16 offline revalidation (18 Dec 2026)
+- [Round220 revalidation report](./recovery/ROUND220_ROUND20_ROUND23_ITERATION16_OFFLINE_REVALIDATION_2026-12-18.md) — records three exact archive hashes, ZIP integrity checks and 622 passing offline candidate tests across the three source lineages. Candidate-only; no integrated application build or live runtime acceptance.
