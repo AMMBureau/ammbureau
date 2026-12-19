@@ -243,3 +243,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round215 — frontend navigation search cleanup (18 Dec 2026)
 - [Frontend navigation search cleanup](./FRONTEND_NAVIGATION_SEARCH_CLEANUP_2026-12-18.md) — records PR #144, the filtered-group rendering fix, regression coverage, passing PR-head checks and the preview-only scope boundary.
+
+## Round218 — fresh Round23 archive and Round214 artifact revalidation (18 Dec 2026)
+- [Round218 revalidation report](./recovery/ROUND218_ROUND23_ARCHIVE_AND_ROUND214_ARTIFACT_REVALIDATION_2026-12-18.md) — records the exact parent archive checksum/ZIP integrity, fresh 246/246 offline candidate test rerun, committed patch Git-blob integrity check, and explicit distinction between artifact identity and patch replay.
