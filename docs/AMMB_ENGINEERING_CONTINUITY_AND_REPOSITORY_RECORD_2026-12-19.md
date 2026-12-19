@@ -102,3 +102,14 @@ This record distinguishes repository-committed documentation from locally verifi
 - Exact Round186 candidate patch, manifest, report and ZIP checksum are indexed under `docs/ROUND186_*` and `recovery/patches/ROUND186_*`. The candidate ZIP binary remains a local artifact; do not claim it is stored in GitHub.
 - **Current canonical-main limitation:** the tenant middleware/model source foundation is now integrated, but root `package.json`, `tsconfig.json`, full `server/index.ts` application bootstrap/routes/services, complete product frontend, and a reproducible dependency lockfile remain absent from `main`. PR #88 (member discovery/privacy) remains open on the prior tenant branch; PRs #85 and #109 remain drafts. These are separate integration tasks, not complete application delivery.
 - The candidate build still fails at `TS2688` (`vite/client` definitions unavailable). No dependency lockfile or shim was fabricated. No live MongoDB/API/browser deployment, MAC vault/provider adapter, or backup/restore acceptance is claimed. Production remains **NO-GO**.
+
+
+## Round187 — archive integrity correction and fresh verification (19 Dec 2026)
+
+- A subsequently supplied Round186 archive file was 48,392 bytes and failed ZIP integrity; its SHA-256 did not match the previously recorded candidate digest. It is rejected and is not a valid recovery archive.
+- Rebuilt the complete Round186 candidate from the preserved workspace. Verified ZIP: 250 files, 1,367,617 bytes, SHA-256 `f8b76324127c5335fde9975d7928fe36f0f3b868ad635d21391616f7f30ed137`; ZIP CRC/integrity passed.
+- Rehashed Round186's three modified source/test files; all match the committed manifest.
+- Fresh `npm run test:offline`: 266 passed, 0 failed, 0 skipped. Fresh `npm run build`: blocked at `TS2688` (`vite/client` type definitions unavailable).
+- No secret-named files (`.env`, `.env.local`, `.env.production`, `.pem`, `.key`, `.p12`) were found in the candidate. No dependency lockfile was fabricated.
+- Corrected `docs/ROUND186_PATCH_MANIFEST.json`, added `docs/ROUND187_ROUND186_ARCHIVE_INTEGRITY_CORRECTION_2026-12-19.md`, updated the Round186 report and replaced the stale checksum sidecar with a sidecar for the verified rebuilt archive. The binary remains a downloadable local artifact; the GitHub repository stores the source patch, manifest, report and checksum, not the ZIP binary.
+- This is still a recovery candidate. The complete application is not integrated; live API/database/browser, MAC vault/provider adapters, authenticated deployment and backup/restore remain unverified. Production NO-GO.
