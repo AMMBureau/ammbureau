@@ -1,3 +1,7 @@
+## Latest live continuation checkpoint — Round234 (19 December 2026)
+
+- [Round234 live continuation checkpoint](./ROUND234_LIVE_CONTINUATION_CHECKPOINT_2026-12-19.md) — records the verified GitHub identity, Issue #91 continuation comment, latest workflow evidence, unresolved source/patch holds and next integration gates. No application source integration or production acceptance is claimed.
+
 ## Latest live repository audit — Round233 (19 December 2026)
 
 - [Round233 live repository audit and continuation checkpoint](./ROUND233_LIVE_REPOSITORY_AUDIT_AND_CONTINUATION_2026-12-19.md) — verifies current canonical tree, recent PRs #151/#153/#162–#167, configured CI scope, outstanding recovery/merge holds and whole-project implementation gates. Production remains NO-GO.
