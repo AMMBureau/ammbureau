@@ -1,5 +1,5 @@
 ## Round244 — Round20 / Iteration16 semantic source reconciliation (19 December 2026)
-- [Round244 semantic source reconciliation](./ROUND244_ROUND20_ITERATION16_SEMANTIC_SOURCE_RECONCILIATION_2026-12-19.md) — independently verifies all three archive hashes and ZIP CRCs; reproduces the 114 shared-path / 66 divergent-path matrix; compares 106 versus 79 HTTP routes and 26 versus 20 model files; identifies complementary security hardening and product-surface loss. No source was merged; production remains NO-GO.
+- [Round244 semantic source reconciliation](./ROUND244_ROUND20_ITERATION16_SEMANTIC_SOURCE_RECONCILIATION_2026-12-19.md) — independently verifies all three archive hashes and ZIP CRCs; reproduces the 114 shared-path / 66 divergent-path matrix; compares 106 versus 79 HTTP routes and 26 versus 20 model files; links the companion high-risk security triage. No source was merged; production remains NO-GO.
 
 - [Round244 security and product-scope semantic triage](./ROUND244_ROUND20_ITERATION16_SECURITY_SEMANTIC_TRIAGE_2026-12-19.md) — records high-risk diffs in MFA/session crypto, permissions, API-client safeguards, notification lease/idempotency, Compose least privilege/evidence scanning, and tenant middleware; defines safe selective-porting decisions.
 
