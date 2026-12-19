@@ -187,3 +187,51 @@ index 4c9b4df0604da5f8856b5acd183978f50329e4e7..c1930611cca003476b8d595311810646
      if (String((this as any).tenantId) !== scope.tenantId) return next(new Error('Cross-tenant document delete denied.'));
    });
  };
+diff --git a/server/tenantQuerySafety.mjs b/server/tenantQuerySafety.mjs
+index 47234253c01e9653c7293969ce1a3ca7ec720d4b..01bb55276666a637afbf22793d8e12d50596298e 100644
+--- a/server/tenantQuerySafety.mjs
++++ b/server/tenantQuerySafety.mjs
+@@ -1,9 +1,18 @@
+ const PROHIBITED_AGGREGATION_STAGES = new Set([
+-  '$lookup', '$unionWith', '$graphLookup', '$out', '$merge'
++  '$lookup', '$unionWith', '$graphLookup', '$out', '$merge',
++  // These stages can execute before or outside the injected tenant $match,
++  // or expose collection/server-wide metadata without tenant scoping.
++  '$search', '$searchMeta', '$geoNear', '$vectorSearch', '$changeStream',
++  '$collStats', '$indexStats', '$documents'
+ ]);
+ 
++const PROTECTED_TENANT_PATHS = new Set(['tenantId', 'demoBatchId', 'isDemoData']);
++const touchesProtectedTenantPath = (path) =>
++  String(path).split('.').some((part) => PROTECTED_TENANT_PATHS.has(part));
++
+ /** Recursively inspect aggregation pipelines, including nested $facet pipelines. */
+ export function hasUnsafeTenantAggregation(pipeline) {
++  if (!Array.isArray(pipeline)) return true;
+   const seen = new Set();
+   const inspect = (value) => {
+     if (!value || typeof value !== 'object') return false;
+@@ -19,14 +28,19 @@ export function hasUnsafeTenantAggregation(pipeline) {
+   return inspect(pipeline);
+ }
+ 
+-/** Reject query updates that can rename fields into or out of tenant ownership. */
++/** Reject query updates that can mutate, hide, or rename server-owned tenant metadata. */
+ export function hasUnsafeTenantUpdate(update) {
+   if (Array.isArray(update)) return true; // Update pipelines are unsupported.
+   if (!update || typeof update !== 'object') return false;
++  const isReplacement = !Object.keys(update).some((key) => key.startsWith('$'));
++  if (isReplacement) return true; // Replacement writes can erase protected metadata.
+   for (const [operator, values] of Object.entries(update)) {
+-    if (operator === '$rename') return true;
+-    if (operator === '$setOnInsert') continue; // Caller validates and stamps this operator.
+-    if (values && typeof values === 'object' && Object.prototype.hasOwnProperty.call(values, 'tenantId')) return true;
++    if (!values || typeof values !== 'object') continue;
++    for (const [field, value] of Object.entries(values)) {
++      if (operator === '$setOnInsert' && ['tenantId', 'demoBatchId', 'isDemoData'].includes(field)) continue;
++      if (touchesProtectedTenantPath(field)) return true;
++      if (operator === '$rename' && typeof value === 'string' && touchesProtectedTenantPath(value)) return true;
++    }
+   }
+   return false;
+}
