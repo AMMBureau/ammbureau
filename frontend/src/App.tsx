@@ -72,12 +72,12 @@ function App(){
   };
  },[]);
  const visible=useMemo(()=>nav.filter(n=>!n.roles||n.roles.includes(role)),[role]);
- const groups=[...new Set(visible.map(n=>n.group))];
  const [notice,setNotice]=useState("Preview mode only — live member and chapter services are not connected.");
  const [showNotice,setShowNotice]=useState(true);
 
  const stats=[["Profile","Not connected","Live member data will appear after API integration"],["Introductions","Not connected","Introduction service integration pending"],["Verification","Not connected","Verification service integration pending"],["Chapter activity","Not connected","Live chapter service integration pending"]];
  const filtered=visible.filter(n=>n.label.toLowerCase().includes(query.toLowerCase()));
+ const groups=[...new Set(filtered.map(n=>n.group))];
  return <div className={dark?"app dark":"app"}>
   <a className="skip-link" href="#main-content">Skip to main content</a>
   <aside className={mobile?"sidebar open":"sidebar"}>
