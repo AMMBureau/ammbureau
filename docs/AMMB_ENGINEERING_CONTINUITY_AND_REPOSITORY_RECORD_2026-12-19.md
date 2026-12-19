@@ -194,3 +194,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - Final-head checks on PR head `520588e9973335165fb6f67143b6b079d0142251` all completed successfully: frontend build/tests, navigation unit tests, and recovery documentation invariants (four check runs, including the push and PR build runs).
 - This resolves reproducible install and production build for the isolated preview package only. It does **not** resolve the missing root/backend dependency graph, integrate the recovered full Round20/Round23 app, or establish authenticated API/MongoDB/browser runtime, tenant authorization, MAC vault/provider operations, autonomous-agent lifecycle, staging or production readiness.
 - The full-project source integration and Round20/Iteration16 semantic reconciliation remain P0. Production remains **NO-GO**.
+
+
+## Round192 — whole-project operationalisation and recovery evidence indexed (19 Dec 2026)
+
+- Rebuilt the historical documentation-only content from stale PR #100 on clean branch `docs/whole-project-operationalisation-clean-main-2026-12-19`, based on current `main`.
+- Preserved seven dated records: the 16 December whole-project operationalisation plan and recovery lineage checkpoint; the 17 December Iteration16 candidate validation; and the 18 December recovery candidate comparison, whole-project frontend/live-lifecycle recheck, frontend branch inventory and module completion/acceptance matrix.
+- Added historical-status notices to the three 18 December frontend/recheck records so their PR inventory and source-tree statements are not mistaken for current status. The latest 19 December merges and current acceptance state remain in this continuity record.
+- Indexed all seven documents in `docs/INDEX.md`. These records preserve source hashes, candidate-only test evidence, module acceptance vocabulary and the distinction between candidate-present, integrated, built, runtime-tested and operational.
+- Documentation only. No application source, deployment behavior or runtime capability is added. Production remains **NO-GO**.
