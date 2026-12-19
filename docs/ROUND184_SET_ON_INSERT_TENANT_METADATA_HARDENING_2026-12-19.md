@@ -6,7 +6,7 @@
 
 ## Finding
 
-The prior `hasUnsafeTenantUpdate` helper exempted `$setOnInsert` because tenant middleware validated and stamped its root ownership fields. However, that exemption also admitted dotted paths such as `profile.tenantId` and nested object payloads such as `profile: { tenantId: ... }`. A regular tenant upsert could also supply `demoBatchId` or `isDemoData` in `$setOnInsert`; the previous middleware stamped those fields only for demo scope and otherwise left caller-supplied values intact.
+The prior `hasUnsafeTenantUpdate` helper deliberately exempted `$setOnInsert` because tenant middleware validated and stamped its root ownership fields. However, that exemption also admitted dotted paths such as `profile.tenantId` and nested object payloads such as `profile: { tenantId: ... }`. A regular tenant upsert could also supply `demoBatchId` or `isDemoData` in `$setOnInsert`; the previous middleware stamped those fields only for demo scope and otherwise left caller-supplied values intact.
 
 ## Remediation
 
@@ -20,7 +20,12 @@ The prior `hasUnsafeTenantUpdate` helper exempted `$setOnInsert` because tenant 
 
 ## Regression coverage
 
-Added cases for direct root ownership keys, dotted and nested `tenantId`, nested `isDemoData`, and middleware removal of caller-supplied demo fields outside demo scope.
+Added cases for:
+- direct root ownership keys accepted for middleware stamping;
+- dotted `profile.tenantId` rejected;
+- nested `profile.tenantId` rejected;
+- nested `flags.isDemoData` rejected;
+- middleware source contract confirms caller-supplied demo fields are removed outside demo scope.
 
 Focused tenant test run: **12 passed, 0 failed**.  
 Full `npm run test:offline`: **264 passed, 0 failed, 0 skipped** (exit 0).
