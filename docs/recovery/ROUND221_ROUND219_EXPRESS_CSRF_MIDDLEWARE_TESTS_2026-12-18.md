@@ -32,3 +32,8 @@ Coverage now verifies:
 ## Promotion boundary
 
 Round221 is a patch-on-patch candidate. Apply only after the exact Round219 patch to the exact Round23 archive. It must not be applied to a different source snapshot or canonical preview workspace. Full dependency install, TypeScript/Vite/server build, live Express/MongoDB, authenticated browser E2E and deployment remain outstanding. Production remains **NO-GO**.
+
+
+## Repository artifact integrity caveat
+
+The locally generated Round221 patch passed sequential `git apply --check`, application, four-path byte comparison and the 255-test rerun. However, the GitHub-preserved patch blob currently has Git blob SHA `6f572ed7e8ead8611b92653598f7fcc52ce48d07`, while the local patch file's Git blob SHA is `20503a1fe43d5bc21d1e44107c5fdabc2c68431e`. These do not match. Therefore the exact repository-stored patch bytes have **not** passed replay verification and must not be promoted. The SHA-256 above identifies the local generated patch, not the current repository blob. PR #149 remains open pending replacement with a byte-identical artifact and independent replay.

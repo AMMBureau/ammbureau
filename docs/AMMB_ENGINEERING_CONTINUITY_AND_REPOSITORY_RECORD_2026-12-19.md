@@ -418,3 +418,8 @@ This record distinguishes repository-committed documentation from locally verifi
 - Round221 patch SHA-256 `bba469f09705625ea4a5928d3cea3b44a601ff0b2ac6700aa9ef98eed51d54df`, 6,593 bytes; patch applies only after exact Round219 patch on the exact Round23 archive.
 - Report: `docs/recovery/ROUND221_ROUND219_EXPRESS_CSRF_MIDDLEWARE_TESTS_2026-12-18.md`.
 - Direct middleware unit tests are not live Express/network integration. Full build, MongoDB, authenticated browser E2E and deployment remain unverified. Production remains **NO-GO**.
+
+
+## Round221 repository artifact integrity correction
+
+- The local Round221 patch passed sequential replay after Round219, four-path byte comparison and 255/255 tests on a second clean extraction. However, its repository-preserved Git blob SHA `6f572ed7e8ead8611b92653598f7fcc52ce48d07` differs from the local patch Git blob SHA `20503a1fe43d5bc21d1e44107c5fdabc2c68431e`. The report's SHA-256 identifies the local generated patch only. Exact repository-stored bytes have not passed replay; PR #149 remains open and must not be merged/promoted until the artifact is replaced byte-identically and replayed.
