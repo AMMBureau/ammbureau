@@ -3,3 +3,26 @@
 .skip-link{position:fixed;left:12px;top:12px;z-index:20;transform:translateY(-160%);padding:10px 14px;border-radius:8px;background:#173c5b;color:#fff;font-weight:700;text-decoration:none}.skip-link:focus{transform:translateY(0)}
 :where(button,a,input,select):focus-visible{outline:3px solid #f08a4c;outline-offset:3px}
 .nav-empty{margin:14px 10px;color:#718397;font-size:12px;line-height:1.5}
+
+/* Discover country multi-select */
+.discover-panel{padding:22px}
+.country-toolbar{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
+.country-search{display:flex;align-items:center;gap:9px;flex:1;min-width:180px;padding:10px 12px;border:1px solid #e3eaf0;border-radius:9px;color:#8292a2}
+.country-search input{width:100%;border:0;outline:0;background:transparent;color:inherit;font:inherit;font-size:12px}
+.country-selection{font-size:11px;color:#60768a;line-height:1.6;margin:10px 0}
+.country-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:360px;overflow:auto;padding:2px 4px 2px 2px}
+.country-option{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 10px;border:1px solid #edf1f4;border-radius:8px;font-size:11px;color:#40566d;cursor:pointer}
+.country-option:hover{border-color:#f0b18c;background:#fff9f5}
+.country-option input{accent-color:#e96829;flex:0 0 auto}
+.country-option span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.country-option small{font-size:9px;color:#94a1ad}
+.country-empty{grid-column:1/-1;color:#8190a0;font-size:12px;padding:12px}
+.country-footnote{font-size:10px;color:#94a1ad;line-height:1.5;margin:14px 0 0}
+.country-toolbar .secondary-btn:disabled{opacity:.5;cursor:not-allowed}
+.dark .country-option{background:#20364b;border-color:#3a5064;color:#dce6ef}
+.dark .country-option:hover{background:#294258}
+.dark .country-search{border-color:#3a5064}
+.dark .country-search input{color:#dce6ef}
+.dark .country-selection{color:#c4d1dd}
+@media(max-width:900px){.country-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.country-toolbar{align-items:stretch;flex-direction:column}.country-list{grid-template-columns:1fr}}
