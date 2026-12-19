@@ -128,8 +128,8 @@ test('member visibility schema is default-deny and profile updates remain partia
   const model = fs.readFileSync(new URL('../server/models/Member.ts', import.meta.url), 'utf8');
   const validation = fs.readFileSync(new URL('../server/validation.ts', import.meta.url), 'utf8');
   for (const field of ['age','gender','country','region','language','bio','deenValues','marriageGoals']) {
-    assert.match(model, new RegExp('\\\\b' + field + ':\\\\s*\\\\{\\\\s*type:\\\\s*Boolean,\\\\s*default:\\\\s*false'));
-    assert.match(validation, new RegExp('\\\\b' + field + ':z\\\\.boolean\\\\(\\\\)\\\\.optional\\\\(\\\\)'));
+    assert.ok(model.includes(field + ': { type: Boolean, default: false }'), 'default-deny model field missing: ' + field);
+    assert.ok(validation.includes(field + ':z.boolean().optional()'), 'validation field missing: ' + field);
   }
-  assert.match(validation, /export const profileUpdateSchema\\s*=\\s*profileSchema\\.partial\\(\\)/);
+  assert.ok(validation.includes('export const profileUpdateSchema = profileSchema.partial()'));
 });
