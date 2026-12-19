@@ -146,3 +146,9 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - [Round184 — nested `$setOnInsert` tenant metadata hardening](./ROUND184_SET_ON_INSERT_TENANT_METADATA_HARDENING_2026-12-19.md) — closes dotted/nested ownership metadata bypasses and removes caller-supplied demo ownership on ordinary tenant upserts.
 - [Round184 patch manifest](./ROUND184_PATCH_MANIFEST.json) and [exact source patch](../recovery/patches/ROUND184_SET_ON_INSERT_TENANT_METADATA_HARDENING.patch) — provenance, changed-file hashes and replayable source diff.
 - [Round185 — Round184 candidate archive verification](./ROUND185_ROUND184_ARCHIVE_VERIFICATION_2026-12-19.md) — records the new archive SHA-256, 261-file integrity check, fresh 264-test run and outstanding build blocker.
+
+
+## Round186 tenant demo-ownership write-path hardening (19 Dec 2026)
+- [Round186 — tenant demo-ownership write-path hardening](./ROUND186_TENANT_DEMO_OWNERSHIP_WRITE_PATH_HARDENING_2026-12-19.md) — closes ordinary-tenant metadata spoofing through Mongoose document saves and insertMany.
+- [Round186 patch manifest](./ROUND186_PATCH_MANIFEST.json) and [exact source patch](../recovery/patches/ROUND186_TENANT_DEMO_OWNERSHIP_WRITE_PATH_HARDENING.patch) — records source hashes and replayable change.
+- Candidate archive checksum: [Round186 ZIP SHA-256](../recovery/artifacts/AMMB_round20_security_reconciliation_candidate_2026-12-19-round186.zip.sha256).
