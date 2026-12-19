@@ -296,3 +296,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - PR [#133](https://github.com/AMMBureau/ammbureau/pull/133) merged at `72dd69a4b91fe5c2f2f4a3ad2b33704a7cccb825`. It rejects replacement updates, disables `replaceOne`/`findOneAndReplace`, and adds tenant scoping for `count` and `findOneAndRemove`. Tenant query safety CI run #60 and recovery governance run #648 both passed on exact PR head `a60e48c393b9e72ea73d761d0a98b00dec2eabc5`. The first run exposed a stale assertion about older direct upsert stamping; it was corrected to match current `$setOnInsert` stamping and the rerun passed.
 - Full source import, remaining divergence reconciliation, bootstrap CSRF/proxy/CSP review, reproducible build, MongoDB/API/browser E2E, MAC vault/provider lifecycle, Telegram webhook and autonomous-agent lifecycle remain outstanding. Production remains **NO-GO**.
 - Full details: [Round196 source reconciliation report](./recovery/ROUND196_ROUND20_ITERATION16_SEMANTIC_RECONCILIATION_2026-12-19.md).
+
+
+## Round207 — semantic reconciliation decision register (19 Dec 2026)
+
+- Added `docs/recovery/ROUND207_SEMANTIC_RECONCILIATION_DECISION_REGISTER_2026-12-19.md` and indexed it in `docs/INDEX.md`.
+- Fresh archive comparison: Round20/Round23 share 233 paths with 2 byte differences and 6 Round23-only files; Round20/Iteration16 and Round23/Iteration16 each share 114 paths with 66 byte-divergent files. Iteration16 has 49 unique paths; Round20 has 119 unique paths relative to Iteration16.
+- The report records why a wholesale Iteration16 overlay is unsafe: it removes Round20 moderation/privacy permission grants and MFA helper behavior, changes tenant aggregation/update middleware, adds an active data-rights unique index requiring migration preflight, removes a moderation case reference, and replaces the package test/build scripts.
+- Decision: use Round20/Round23 as the broader product baseline; port Iteration16 controls by behavior with focused tests; preserve product capabilities; reconcile each divergent path with provenance and acceptance evidence. No source payload is represented as integrated by this documentation change.
+- Current canonical frontend remains the preview workspace, not the recovered full application. Prior isolated archive test results are not canonical-main tests. Production remains **NO-GO**.
