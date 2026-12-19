@@ -359,3 +359,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - The inventory spans tenant/platform administration, auth/MFA, privacy/data rights, moderation/enforcement, member safety, Wali, introductions, verification, reports, events, notifications and workers. A textual scan does not prove mutation ordering or transaction safety; each handler still needs semantic review.
 - Report: [Round213 audit-helper call-site inventory](./recovery/ROUND213_AUDIT_HELPER_CALLSITE_INVENTORY_2026-12-19.md).
 - Remediation rule: do not globally make the current helper throw after a mutation. Reconcile source lineage first, then transactionally couple critical state changes with audit rows or persist a durable outbox intent before external effects; failure-injection and MongoDB replica-set tests are mandatory. Issue #32 remains open; production remains **NO-GO**.
+
+
+## Round214 — Iteration16 tenant/demo guard reconciliation (19 Dec 2026)
+
+- Prepared a focused Round20/Round23 + Iteration16 semantic reconciliation for tenant/demo ownership controls. Parent archive: `AMMB_Round23_Recovery_Candidate_Patch_2026-12-02.zip`, SHA-256 `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`.
+- Candidate changes cover recursive aggregation-stage restrictions (including unscoped/search/vector/geo stages), dotted protected metadata paths, replacement-operation denial, document-save metadata immutability, server-owned demo marker stamping on create/insert/upsert, and missing query middleware hooks.
+- The local patch generated from the source changes passed `git apply --check` against a fresh exact archive extraction. The full offline candidate suite passed **246/246**. The repository patch artifact is preserved at `recovery/patches/ROUND214_ITERATION16_TENANT_DEMO_GUARD_RECONCILIATION.patch`; its exact bytes still require independent byte-for-byte replay before promotion.
+- Report: `docs/recovery/ROUND214_ITERATION16_TENANT_DEMO_GUARD_RECONCILIATION_2026-12-19.md`.
+- This is not canonical application integration or runtime verification. Live MongoDB replica-set, authenticated API/browser E2E, full build and registry access remain blockers. Issue #54 remains open; `main` remains unprotected under issue #1; production remains **NO-GO**.
