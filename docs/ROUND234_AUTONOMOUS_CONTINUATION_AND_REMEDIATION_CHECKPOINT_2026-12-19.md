@@ -6,7 +6,7 @@ Base observed: main at e1bc43ca7e9fdd65a292f2c98f3f7565a1fcdfde
 
 ## Execution result
 
-A fresh live audit confirmed that the latest canonical checkpoint is Round233. The repository is writable by the connected AMMBureau identity, but the available GitHub write connector rejected the prior issue-comment mutation with an account-eligibility error. No source mutation, merge, deployment, or runtime action is claimed by this checkpoint.
+A fresh live audit confirmed that the latest canonical checkpoint is Round233. The connected AMMBureau identity has repository write permission. This checkpoint was committed directly to `main`; no application source integration, merge, deployment, or runtime action is claimed.
 
 ## Verified current state
 
