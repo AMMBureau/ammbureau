@@ -18,7 +18,7 @@ export function hasUnsafeTenantAggregation(pipeline) {
     return false;
   };
   return !Array.isArray(pipeline) ||
-    pipeline.some((stage) => !stage || typeof stage !== 'object' || Array.isArray(stage) || Object.keys(stage).length !== 1 || !Object.keys(stage)[0].startsWith('$')) ||
+    pipeline.some((stage) => !stage || typeof stage !== 'object' || Array.isArray(stage)) ||
     inspect(pipeline);
 }
 
