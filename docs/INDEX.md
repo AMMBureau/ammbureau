@@ -1,6 +1,8 @@
 ## Round244 — Round20 / Iteration16 semantic source reconciliation (19 December 2026)
 - [Round244 semantic source reconciliation](./ROUND244_ROUND20_ITERATION16_SEMANTIC_SOURCE_RECONCILIATION_2026-12-19.md) — independently verifies all three archive hashes and ZIP CRCs; reproduces the 114 shared-path / 66 divergent-path matrix; compares 106 versus 79 HTTP routes and 26 versus 20 model files; identifies complementary security hardening and product-surface loss. No source was merged; production remains NO-GO.
 
+- [Round244 security and product-scope semantic triage](./ROUND244_ROUND20_ITERATION16_SECURITY_SEMANTIC_TRIAGE_2026-12-19.md) — records high-risk diffs in MFA/session crypto, permissions, API-client safeguards, notification lease/idempotency, Compose least privilege/evidence scanning, and tenant middleware; defines safe selective-porting decisions.
+
 ## Latest live repository continuation — Round241 (19 December 2026)
 
 - [Round241 live repository continuation and status correction](./ROUND241_LIVE_REPOSITORY_CONTINUATION_AND_STATUS_CORRECTION_2026-12-19.md) — verifies the post-PR #172 main HEAD, corrects the stale 195-country statement to the merged 249-entry ISO dataset, records the six open draft PR dispositions, separates preview-package CI from full application readiness, and restates source-lineage/runtime/production gates. Production remains NO-GO.
