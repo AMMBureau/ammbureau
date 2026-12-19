@@ -1,3 +1,7 @@
+## Latest live repository audit — Round233 (19 December 2026)
+
+- [Round233 live repository audit and continuation checkpoint](./ROUND233_LIVE_REPOSITORY_AUDIT_AND_CONTINUATION_2026-12-19.md) — verifies current canonical tree, recent PRs #151/#153/#162–#167, configured CI scope, outstanding recovery/merge holds and whole-project implementation gates. Production remains NO-GO.
+
 ## Latest live repository audit — Round232 (19 December 2026)
 
 - [Round232 static security and feature drift review](./ROUND231_INDEPENDENT_ROUND20_ITERATION16_ROUND23_ARCHIVE_COMPARISON_2026-12-19.md#static-security-and-feature-drift-observations) — adds a source-level comparison of proxy trust, cookie CSRF, rate limiting, MFA, discovery privacy, moderation/erasure, fail-open audit logging and demo-data tagging; no live-runtime claims.
