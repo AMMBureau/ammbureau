@@ -67,14 +67,14 @@ export const tenantIsolationPlugin = (schema: Schema) => {
         update.isDemoData = Boolean(scope.demoBatchId);
       } else {
         for (const [operator, values] of Object.entries(update)) {
-          if (values && typeof values === 'object' && !Array.isArray(values) &&
-              Object.keys(values).some((field) => field === 'demoBatchId' || field.startsWith('demoBatchId.') || field === 'isDemoData' || field.startsWith('isDemoData.'))) {
-            return next(new Error('Demo-data provenance is server-managed and cannot be changed through tenant-scoped updates.'));
-          }
           if (operator === '$setOnInsert') {
             const setOnInsert = values as any;
             if (setOnInsert?.tenantId && String(setOnInsert.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant upsert denied.'));
-            if (setOnInsert) { setOnInsert.tenantId = scope.tenantId; if (scope.demoBatchId) { setOnInsert.demoBatchId = scope.demoBatchId; setOnInsert.isDemoData = true; } }
+            if (setOnInsert) {
+              setOnInsert.tenantId = scope.tenantId;
+              setOnInsert.demoBatchId = scope.demoBatchId || undefined;
+              setOnInsert.isDemoData = Boolean(scope.demoBatchId);
+            }
             continue;
           }
           if (values && typeof values === 'object' && Object.prototype.hasOwnProperty.call(values, 'tenantId')) return next(new Error('Tenant ownership cannot be changed through tenant-scoped updates.'));
