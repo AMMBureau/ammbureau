@@ -215,3 +215,13 @@ This record distinguishes repository-committed documentation from locally verifi
 - The 18 December reports are historical snapshots; their PR inventories and source-tree statements are not current status. The latest 19 December integrations are recorded separately in this continuity record.
 - Indexed all seven documents in `docs/INDEX.md`. These records preserve source hashes, candidate-only test evidence, module acceptance vocabulary and the distinction between candidate-present, integrated, built, runtime-tested and operational.
 - Documentation only. No application source or runtime behavior is changed. Production remains **NO-GO**.
+
+
+## Round193 — historical whole-project records merged on clean current main (19 Dec 2026)
+
+- Merged [PR #124](https://github.com/AMMBureau/ammbureau/pull/124) by squash; merge commit `b5e9c6888ca1bcfa9b6363253bb5c26175e3fafa`.
+- Added seven dated records covering the whole-project operationalisation plan, Iteration16 validation, Round20/Round23/Iteration16 comparison, recovery lineage, frontend/live lifecycle recheck, frontend branch inventory and module completion/acceptance matrix.
+- The 18 December inventory/recheck files explicitly state that their branch/source snapshots are historical; later 19 December merges are recorded separately and must not be retroactively attributed to those reports.
+- Indexed all records in `docs/INDEX.md`; recovery governance passed on exact PR head `408bac7bdad57ff9a3db97564d82733e04e9c74a`.
+- Closed stale-base duplicate PRs #100 and #122 after recording PR #124 as the clean-base replacement. No application source or runtime capability was added by this documentation merge.
+- The full Round20/Round23 application source, backend dependency graph, authenticated routes, live MAC vault/provider lifecycle, AI-agent lifecycle, database/browser E2E and staging acceptance remain open. Production remains **NO-GO**.
