@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { hasUnsafeTenantAggregation, hasUnsafeTenantUpdate } from '../server/tenantQuerySafety.mjs';
 test('tenant aggregation blocks direct cross-collection and write stages', () => {
   for (const stage of ['$lookup', '$unionWith', '$graphLookup', '$out', '$merge']) assert.equal(hasUnsafeTenantAggregation([{ [stage]: {} }]), true, `${stage} blocked`);
@@ -72,4 +73,11 @@ test('tenant update validation fails closed on malformed operator payloads and c
   assert.equal(hasUnsafeTenantUpdate({ $set: [] }), true);
   const cyclic = {}; cyclic.nested = cyclic;
   assert.equal(hasUnsafeTenantUpdate({ $set: cyclic }), true);
+});
+
+test('tenant middleware overwrites all root upsert provenance fields from authenticated scope', () => {
+  const source = fs.readFileSync(new URL('../server/tenantContext.ts', import.meta.url), 'utf8');
+  assert.match(source, /setOnInsert\.tenantId = scope\.tenantId/);
+  assert.match(source, /setOnInsert\.demoBatchId = scope\.demoBatchId \|\| undefined/);
+  assert.match(source, /setOnInsert\.isDemoData = Boolean\(scope\.demoBatchId\)/);
 });
