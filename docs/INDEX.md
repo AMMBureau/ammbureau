@@ -1,3 +1,7 @@
+## Latest live repository audit — Round231 (19 December 2026)
+
+- [Round231 independent Round20 / Iteration16 / Round23 archive comparison](./ROUND231_INDEPENDENT_ROUND20_ITERATION16_ROUND23_ARCHIVE_COMPARISON_2026-12-19.md) — independently CRC-checked and SHA-256 verified all three preserved candidates; records 66 divergent shared paths, 119 Round20-only paths, 49 Iteration16-only paths, priority source hashes and exact Round23 overlay delta. No source was integrated; production remains NO-GO.
+
 ## Latest live repository audit — Round230 (19 December 2026)
 
 - [Round229 mobile navigation keyboard-accessibility remediation](./ROUND229_MOBILE_NAVIGATION_KEYBOARD_ACCESSIBILITY_REMEDIATION_2026-12-19.md) — records PR #164 merge, hidden closed-sidebar behavior, focus restoration, final PR-head CI results and remaining full-application release gates. Production remains NO-GO.
