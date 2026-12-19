@@ -23,7 +23,7 @@ test("navigation search renders only groups containing matching links", () => {
 });
 
 test("closed mobile navigation is removed from keyboard navigation", () => {
-  assert.match(cssForTest, /\.sidebar\{[^}]*visibility:hidden/);
+  assert.match(cssForTest, /@media\(max-width:760px\)\{\.sidebar\{[^}]*visibility:hidden/);
   assert.match(cssForTest, /\.sidebar\.open\{[^}]*visibility:visible/);
 });
 
