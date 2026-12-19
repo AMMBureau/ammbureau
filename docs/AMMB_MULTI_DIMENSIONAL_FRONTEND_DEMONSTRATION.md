@@ -1,16 +1,16 @@
-# AMMB — Multi-dimensional frontend demonstration
+# AMMB — Multi-dimensional frontend demonstration and Discover country coverage
 
 **Recorded:** 2026-12-19  
 **Repository:** `AMMBureau/ammbureau`  
-**Inspected branch:** `main`
+**Canonical branch:** `main`
 
 ## Purpose
 
-Record the current frontend capabilities shown in the ChatGPT conversation, distinguish the interactive chat demonstration from the actual React application, and track the country-coverage gap identified in Discover.
+Record the current frontend implementation accurately, distinguish the chat-native demonstration from the actual React application, and track the Discover country-filter milestone without overstating live functionality.
 
-## Actual repository implementation inspected
+## Actual repository implementation
 
-The current `frontend/src/App.tsx` on `main` is a React dashboard/navigation shell. It defines these areas:
+The canonical `frontend/src/App.tsx` contains a React dashboard/navigation shell with these areas:
 
 - Overview
 - My profile
@@ -30,52 +30,59 @@ The current `frontend/src/App.tsx` on `main` is a React dashboard/navigation she
 - Moderation
 - Help & support
 
-The current file provides navigation, role-preview selection (User/Admin/Super Admin), a theme toggle, and preview notices. The Overview metrics explicitly say live profile, introduction, verification, and chapter services are not connected. Non-Overview modules render a generic preview placeholder. The role selector is a UI preview, not authenticated authorization.
+The shell includes navigation, role-preview selection (User/Admin/Super Admin), a theme toggle and preview notices. The role selector is a local preview control, not authentication or authorization. The non-Discover product modules still render preview placeholders and do not load live member records or call the complete product API.
 
-## Chat-native demonstration
+## Discover country-filter implementation — completed frontend milestone
 
-An interactive demonstration was shown in the conversation to make the multidimensional workspace visible. It included navigation across product areas and simulated states for profile, introductions, verification, Wali connection, discovery, reports, and administrative workspaces.
+PR [#162](https://github.com/AMMBureau/ammbureau/pull/162) was merged into `main` on 19 December 2026.
 
-**Important limitation:** the chat-native demonstration is not the deployed React/Vite application. Its state is local demonstration state only. It does not connect to live member records, APIs, authentication, tenant services, or external providers. Do not report those simulated interactions as production functionality.
+The canonical frontend now includes:
 
-## Confirmed Discover country coverage gap
+- A baseline of **195 countries**: 193 UN member states, the Holy See and the State of Palestine.
+- A unique ISO 3166-1 alpha-2 code for each record.
+- Search by country name and exact two-letter code.
+- Multi-select country preferences, selected-country display and per-country deselection.
+- Clear/Any country behavior, represented by an empty selection.
+- A separately documented boundary excluding territories and dependencies from the 195-country baseline.
+- Automated checks for count, unique codes, name/code search and empty-search behavior.
 
-Inspection of `frontend/src/App.tsx` confirms that Discover currently has no implemented country selector or live discovery workflow; it is a placeholder module.
+The merged canonical source includes `frontend/src/countries.mjs`, `frontend/src/countries.d.mts`, `frontend/src/countries.test.mjs` and the Discover selector in `frontend/src/App.tsx`.
 
-### Required implementation
+GitHub Actions for the merged `main` head `614b7ba663203bb9fce43bf4ce2da7e3ac21b78a` completed successfully:
+- Frontend build and tests: run [50463521925](https://github.com/AMMBureau/ammbureau/actions/runs/50463521925).
+- Recovery governance: run [50463521908](https://github.com/AMMBureau/ammbureau/actions/runs/50463521908).
 
-1. Add a complete searchable country selector covering the 195 commonly recognised countries (193 UN member states plus the Holy See and the State of Palestine).
-2. Use ISO 3166-1 alpha-2 codes as stable stored values, with human-readable country names.
-3. Support multi-select, removal of selected countries, and an explicit unrestricted/any-country state.
-4. Keep territories and dependencies as a separately defined optional extension; do not silently mix them into the 195-country baseline.
-5. Add tests asserting the expected country count, unique codes, searchable labels, and selection/clearing behavior.
-6. Integrate the selector into the actual Discover filter UI and API contract; do not treat a static demo list as completed integration.
-7. Ensure country filters combine correctly with other discovery criteria and are tenant-/authorization-safe.
+This closes the **frontend country-list and local selector** gap. It does not close the live discovery workflow.
 
-## Status at time of recording
+## Remaining Discover integration
+
+The country selector currently keeps selection in local React component state. The preview shell does not connect it to an authenticated discovery API. Still required:
+
+1. Persist selected country codes in the member's saved discovery preferences/search.
+2. Add server-side country filtering to the real discovery query and combine it with region, age, gender and other approved criteria.
+3. Enforce authenticated tenant/chapter scope and field-level member visibility/consent on the server; never trust the UI role selector.
+4. Add API validation, pagination, sorting, empty-state and error handling.
+5. Add route/API tests, cross-tenant denial tests and authenticated browser E2E for the complete Discover flow.
+
+## Chat-native demonstration boundary
+
+The interactive demonstration shown in ChatGPT is local simulation state. It is not the deployed React/Vite application and does not connect to live member records, APIs, authentication, tenant services or external providers. Never report simulated interactions as production functionality.
+
+## Current status
 
 | Area | Status |
 |---|---|
-| Dashboard/navigation shell | Present in repository |
-| 17 workspace areas | Navigation entries present |
+| Dashboard/navigation shell | Present; preview workspace |
+| 17 workspace navigation areas | Present |
 | Role preview | Present; not authentication/authorization |
-| Live API/member data | Not connected in inspected frontend shell |
-| Core product workflows | Not implemented in the inspected App.tsx; placeholders |
-| Chat-native demonstration | Shown; simulation only |
-| Discover country selector | Missing; implementation required |
-| 195-country coverage | Required acceptance target; not yet implemented |
-| Production readiness | Not established by this demonstration |
+| Discover 195-country dataset | Integrated on canonical main |
+| Country search and local multi-select | Integrated and covered by frontend tests |
+| Country preference persistence | Not integrated |
+| Authenticated discovery API | Not integrated |
+| Tenant/chapter and consent enforcement end-to-end | Not runtime-verified |
+| Other product modules | Preview placeholders; live API integration pending |
+| Full application production readiness | Not established; production remains NO-GO |
 
-## Acceptance criteria for closing the country gap
+## Acceptance boundary
 
-- Exactly 195 baseline country records, each with a unique ISO alpha-2 code.
-- No missing entries in the agreed baseline.
-- Search works by country name and code.
-- Multi-select, deselect, clear-all, and any-country behavior work.
-- Selected values serialize as stable country codes.
-- Unit/component tests pass.
-- Discover integration is verified against the actual application build and API contract.
-
-## Next engineering action
-
-Implement the canonical country dataset and reusable country multi-select component in the real frontend, wire it into Discover, add automated tests, and record build/test evidence. Keep this work on a dedicated branch and submit it for review; do not claim completion until the real frontend build and tests pass.
+The 195-country frontend dataset/selector milestone is accepted based on the merged source and successful main-branch frontend workflow. The end-to-end Discover feature remains open until country preferences are persisted, server filtering and authorization are wired, and authenticated API/browser tests pass.
