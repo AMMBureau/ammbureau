@@ -227,3 +227,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round196 — Round20/Iteration16 semantic reconciliation and tenant query hardening (19 Dec 2026)
 - [Round196 — source-lineage comparison and security reconciliation](./recovery/ROUND196_ROUND20_ITERATION16_SEMANTIC_RECONCILIATION_2026-12-19.md) — records the 66 shared-path divergences, material product/security regressions in the smaller Iteration16 snapshot, safe porting decisions, PR #133 merge and remaining source/bootstrap work.
+
+
+## Round212 recovered application source-surface inventory (19 Dec 2026)
+- [Round212 — recovered application source-surface inventory](./recovery/ROUND212_RECOVERED_APPLICATION_SOURCE_SURFACE_INVENTORY_2026-12-19.md) — enumerates the Round23 candidate's 15 frontend navigation destinations, 106 static Express route registrations, 26 model files, 20 server modules and the current frontend component surface. This is candidate inventory only; it does not prove complete module behavior, integration, build, runtime or production readiness.
