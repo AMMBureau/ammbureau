@@ -256,4 +256,4 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round221 — Express CSRF middleware behavior tests (18 Dec 2026)
 - [Round221 middleware test report](./recovery/ROUND221_ROUND219_EXPRESS_CSRF_MIDDLEWARE_TESTS_2026-12-18.md) — records direct middleware behavior coverage and sequential replay after Round219; 255/255 candidate offline tests passed. Candidate-only.
-- [Round221 patch](../recovery/patches/ROUND221_ROUND219_EXPRESS_CSRF_MIDDLEWARE_TESTS.patch) — sequential patch-on-patch; requires exact Round23 + Round219 parent lineage. Repository blob identity remains under correction; do not promote until byte-identical replay is verified.
+- [Round221 patch](../recovery/patches/ROUND221_ROUND219_EXPRESS_CSRF_MIDDLEWARE_TESTS.patch) — sequential patch-on-patch after exact Round219 and exact Round23. Repository patch bytes now match the independently replay-tested local artifact (SHA-256 1e009aebd912951dc7b33048cc20581803b3cf85fc76c876add241780d999c73; Git blob a6ff6640abca6a70a9264959730df199e24f6b6a); clean replay, 9 focused tests and 255 full offline tests passed. Candidate-only.

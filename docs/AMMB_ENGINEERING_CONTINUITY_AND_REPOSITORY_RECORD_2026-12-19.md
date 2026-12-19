@@ -430,3 +430,11 @@ This record distinguishes repository-committed documentation from locally verifi
 - The locally replay-tested Round221 patch was normalized to remove the trailing whitespace context line and adjust the final hunk counts; it remains valid and passed sequential `git apply --check`, application, four-path byte comparison and the 255/255 offline rerun on a second exact extraction.
 - Local patch SHA-256: `a0424725523c5e3695b40f277ec765c8c19b7100d465cb1172eab4127705c823`; local Git blob SHA `71b629fb60e8865fc06ea11b45b5f8a6fcd76503`.
 - Current GitHub patch blob SHA: `60038d8bee315ab3f3b73c087a6693c643a183df`; mismatch remains. The repository-stored artifact has not passed exact replay. PR #149 remains draft; do not merge/promote until byte-identical replacement and replay.
+
+
+## Round221 artifact integrity resolution (19 Dec 2026)
+
+- Regenerated the Round221 patch from the exact Round23 parent after replaying the exact Round219 patch. The Round219 patch SHA-256 matched the recorded value `859491ceecd5153d78b7e5449d6621f1fbc0bded63024b3befdc7b4db75933de`.
+- Corrected Round221 patch SHA-256: `1e009aebd912951dc7b33048cc20581803b3cf85fc76c876add241780d999c73`; 6,726 bytes; Git blob SHA `a6ff6640abca6a70a9264959730df199e24f6b6a`.
+- Sequential replay on a second clean Round23 extraction passed `git apply --check` and `git apply` for Round219 then Round221; all four changed files byte-compared equal. Focused CSRF tests 9/9 and full Round23 offline suite 255/255 passed.
+- PR #149 remains candidate-only patch evidence, not canonical application integration or live Express/MongoDB/browser acceptance. Do not mark the application CSRF lifecycle operational until the reconciled product server is integrated and runtime tests pass.
