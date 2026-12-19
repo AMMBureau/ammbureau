@@ -138,3 +138,13 @@ test('unknown or missing profile visibility fails closed', () => {
   assert.equal(projectDiscoverableMember({...discoveryProfile, profileVisibility: undefined}), null);
   assert.equal(projectDiscoverableMember({...discoveryProfile, profileVisibility: 'unknown'}), null);
 });
+
+test('tenant middleware disables replacement writes and scopes legacy count operations', () => {
+  const source = fs.readFileSync(new URL('../server/tenantContext.ts', import.meta.url), 'utf8');
+  assert.match(source, /'findOneAndRemove'/);
+  assert.match(source, /'count', 'countDocuments'/);
+  assert.match(source, /Replacement updates are disabled for tenant-owned collections/);
+  assert.match(source, /pre\('replaceOne',[\s\S]*?replaceOne is disabled for tenant-owned collections/);
+  assert.match(source, /pre\('findOneAndReplace',[\s\S]*?findOneAndReplace is disabled for tenant-owned collections/);
+  assert.doesNotMatch(source, /'findOneAndReplace'.*'replaceOne'/);
+});

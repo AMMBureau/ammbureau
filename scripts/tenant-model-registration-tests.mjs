@@ -39,7 +39,7 @@ test('tenant insertMany overwrites caller-supplied demo provenance for every row
 test('tenant query updates reject caller attempts to forge demo provenance', async () => {
   const source = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
   assert.match(source, /hasUnsafeTenantUpdate\(update\)/);
-  assert.match(source, /update\.demoBatchId = scope\.demoBatchId \|\| undefined;/);
-  assert.match(source, /update\.isDemoData = Boolean\(scope\.demoBatchId\);/);
+  assert.match(source, /setOnInsert\.demoBatchId = scope\.demoBatchId \|\| undefined;/);
+  assert.match(source, /setOnInsert\.isDemoData = Boolean\(scope\.demoBatchId\);/);
   assert.match(source, /if \(this\.getOptions\(\)\.upsert\)\s*\{[\s\S]*?demoBatchId: scope\.demoBatchId \|\| undefined,[\s\S]*?isDemoData: Boolean\(scope\.demoBatchId\)/);
 });
