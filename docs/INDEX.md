@@ -1,3 +1,4 @@
+- [Round191 — fail-closed member profile visibility](./ROUND191_MEMBER_DISCOVERY_VISIBILITY_FAIL_CLOSED_2026-12-19.md) — requires an explicit members visibility value and rejects missing/unknown profile visibility.
 - [Frontend dependency lockfile and build verification (19 Dec 2026)](./FRONTEND_DEPENDENCY_LOCKFILE_AND_BUILD_2026-12-19.md) — authentic frontend npm lockfile, clean npm ci, TypeScript/Vite build and contract tests passed; scope is limited to the preview frontend package.
 - [PR #120 merge record (19 Dec 2026)](./FRONTEND_DEPENDENCY_LOCKFILE_AND_BUILD_2026-12-19.md) — PR #120 merged to `main` at `385edf4f937583450a0b2d16ad58f2ec8525da6d`; final-head frontend build, navigation and recovery-governance checks passed. Preview-package scope only.
 ## Frontend workspace scaffold merged — 19 December 2026
