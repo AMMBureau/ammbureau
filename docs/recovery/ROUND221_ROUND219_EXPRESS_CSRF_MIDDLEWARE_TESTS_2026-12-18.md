@@ -6,11 +6,12 @@ Status: sequential recovered-candidate patch; **not canonical application integr
 ## Exact lineage
 
 - Base candidate: exact Round23 archive SHA-256 `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471` plus Round219 patch SHA-256 `859491ceecd5153d78b7e5449d6621f1fbc0bded63024b3befdc7b4db75933de`.
-- Round221 patch: `recovery/patches/ROUND221_ROUND219_EXPRESS_CSRF_MIDDLEWARE_TESTS.patch`
-- Patch SHA-256: `bba469f09705625ea4a5928d3cea3b44a601ff0b2ac6700aa9ef98eed51d54df`
-- Size: 6,593 bytes; 132 lines.
-- Incremental application after Round219 passed `git apply --check` and `git apply` on a second fresh exact Round23 extraction.
-- Four changed paths were byte-compared against the prepared candidate after sequential replay.
+- Round221 patch: `recovery/patches/ROUND221_ROUND219_EXPRESS_CSRF_MIDDLEWARE_TESTS.patch`.
+- Locally replay-tested patch SHA-256: `a0424725523c5e3695b40f277ec765c8c19b7100d465cb1172eab4127705c823`; 6,591 bytes.
+- Locally replay-tested patch Git blob SHA: `71b629fb60e8865fc06ea11b45b5f8a6fcd76503`.
+- Current repository-stored patch blob SHA: `60038d8bee315ab3f3b73c087a6693c643a183df`. It differs from the local replay-tested blob. Exact stored-artifact replay is therefore **not verified**.
+- The locally generated patch passed incremental `git apply --check` and `git apply` after Round219 on a second fresh exact Round23 extraction; four changed paths were byte-compared against the prepared candidate.
+- PR #149 remains a draft integrity hold. Do not merge or promote until the repository blob is byte-identical to the local patch and independently replayed.
 
 ## Implementation and test improvement
 
@@ -36,4 +37,4 @@ Round221 is a patch-on-patch candidate. Apply only after the exact Round219 patc
 
 ## Repository artifact integrity caveat
 
-The locally generated Round221 patch passed sequential `git apply --check`, application, four-path byte comparison and the 255-test rerun. However, the GitHub-preserved patch blob currently has Git blob SHA `6f572ed7e8ead8611b92653598f7fcc52ce48d07`, while the local patch file's Git blob SHA is `20503a1fe43d5bc21d1e44107c5fdabc2c68431e`. These do not match. Therefore the exact repository-stored patch bytes have **not** passed replay verification and must not be promoted. The SHA-256 above identifies the local generated patch, not the current repository blob. PR #149 remains open pending replacement with a byte-identical artifact and independent replay.
+The local patch SHA-256 and Git blob SHA above identify the locally generated, sequentially replay-tested patch. The GitHub-stored patch blob currently has a different Git blob SHA. The repository artifact must be replaced with byte-identical bytes and independently replayed before promotion. PR #149 remains a draft and must not be merged in its current state.

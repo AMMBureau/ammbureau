@@ -423,3 +423,10 @@ This record distinguishes repository-committed documentation from locally verifi
 ## Round221 repository artifact integrity correction
 
 - The local Round221 patch passed sequential replay after Round219, four-path byte comparison and 255/255 tests on a second clean extraction. However, its repository-preserved Git blob SHA `6f572ed7e8ead8611b92653598f7fcc52ce48d07` differs from the local patch Git blob SHA `20503a1fe43d5bc21d1e44107c5fdabc2c68431e`. The report's SHA-256 identifies the local generated patch only. Exact repository-stored bytes have not passed replay; PR #149 remains open and must not be merged/promoted until the artifact is replaced byte-identically and replayed.
+
+
+## Round221 repository artifact integrity correction — latest
+
+- The locally replay-tested Round221 patch was normalized to remove the trailing whitespace context line and adjust the final hunk counts; it remains valid and passed sequential `git apply --check`, application, four-path byte comparison and the 255/255 offline rerun on a second exact extraction.
+- Local patch SHA-256: `a0424725523c5e3695b40f277ec765c8c19b7100d465cb1172eab4127705c823`; local Git blob SHA `71b629fb60e8865fc06ea11b45b5f8a6fcd76503`.
+- Current GitHub patch blob SHA: `60038d8bee315ab3f3b73c087a6693c643a183df`; mismatch remains. The repository-stored artifact has not passed exact replay. PR #149 remains draft; do not merge/promote until byte-identical replacement and replay.
