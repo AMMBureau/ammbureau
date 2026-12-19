@@ -1,3 +1,11 @@
+## Member discovery privacy primitives — 19 December 2026
+
+- [Member discovery privacy projection](../server/memberPrivacy.mjs) — default-deny field allowlist, private-profile exclusion, and literal-safe discovery filter escaping.
+- [Member discovery privacy types](../server/memberPrivacy.d.mts) — TypeScript declarations for the projection and filter helpers.
+- [Member profile validation](../server/validation.ts) — registration/login/profile validation with a distinct partial-update schema.
+- [Contract coverage](../scripts/tenant-query-safety-tests.mjs) — dependency-free tests run by the tenant query safety workflow (25/25 passed on PR #114 final head).
+- **Integration boundary:** no discovery/profile route or frontend consent controls are wired yet; do not treat the feature as operational. The schema's Zod dependency still awaits the complete application dependency manifest. Production remains NO-GO.
+
 # MAC source recovery and provider-independent control plane — 19 December 2026
 
 - [MAC provider-independent deployment control plane](./architecture/MAC_PROVIDER_INDEPENDENT_DEPLOYMENT_CONTROL_PLANE.md) — defines provider-neutral deployment targets, capability negotiation, disconnected dry-run, vault-backed configuration, release orchestration, DNS/registrar separation, backup/recovery and acceptance gates. Architecture only; not implemented.
