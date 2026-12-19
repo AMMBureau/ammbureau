@@ -220,3 +220,5 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 ## Independent Round20 / Round23 / Iteration16 recheck
 - [Round194 — independent source archive and build recheck](./recovery/ROUND194_INDEPENDENT_SOURCE_ARCHIVE_AND_BUILD_RECHECK.md) — freshly hashes and validates the three preserved archives, reproduces 246 Round23 and 117 Iteration16 offline tests, checks JavaScript syntax, and records the exact remaining build/runtime blockers. Candidate-only evidence; no full source integration is claimed.
 
+## Round196 — Round20/Iteration16 semantic reconciliation and tenant query hardening (19 Dec 2026)
+- [Round196 — source-lineage comparison and security reconciliation](./recovery/ROUND196_ROUND20_ITERATION16_SEMANTIC_RECONCILIATION_2026-12-19.md) — records the 66 shared-path divergences, material product/security regressions in the smaller Iteration16 snapshot, safe porting decisions, PR #133 merge and remaining source/bootstrap work.
