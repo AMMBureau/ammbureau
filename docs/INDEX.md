@@ -258,3 +258,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round222 — tenant aggregation cycle rejection (19 Dec 2026)
 - [Round222 security hardening report](./recovery/ROUND222_TENANT_AGGREGATION_CYCLE_GUARD_2026-12-19.md) — records PR #151, fail-closed rejection of cyclic tenant aggregation input, shared-reference regression coverage and passing PR-head tenant-query-safety/governance checks. Focused source-level verification only; live MongoDB and full application acceptance remain outstanding.
+
+
+- [Round223 tenant overwrite-option guard](./recovery/ROUND223_TENANT_QUERY_OVERWRITE_OPTION_GUARD_2026-12-19.md) — records PR #153, explicit rejection of overwrite-style query options, regression contract and passing tenant-query/governance checks. Static model inventory found 25 tenant-owned models register the isolation plugin; live database/runtime acceptance remains outstanding.
