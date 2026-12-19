@@ -124,3 +124,17 @@ This record distinguishes repository-committed documentation from locally verifi
 - The next integration gate remains a provenance-reconciled full application source transfer into a dedicated branch, followed by clean dependency installation, typecheck/build, API/database/browser tests and review. The available GitHub file-writing connector cannot transfer the local multi-file candidate archive as a binary; no empty or documentation-only integration branch is to be represented as the application import.
 - Open work remains tracked in issues #1, #6, #30, #47, #54, #90, #91, #103 and #110, with related MAC lifecycle issues #3 and #4 and audit integrity issue #32. Preserve the existing source-lineage and security controls; do not merge PR #88 from its stale base.
 - No live authenticated staging, complete MAC vault/provider adapters, full AI-agent lifecycle, database/object-storage acceptance, backup/restore drill or production release is verified. Production remains **NO-GO**.
+
+
+
+## Round188 — MAC control-plane records integrated and PR queue cleanup (19 Dec 2026)
+
+- Rebuilt the older MAC architecture PR #109 on a clean branch from current `main` to avoid its 31-commit stale-base divergence. The three original architecture/recovery source records were fetched back and their Git blob SHAs matched the original source blobs; the stale Round20 candidate test count was corrected from 261 to **266/266** and the complete-app/build boundary was made explicit.
+- Added and indexed:
+  - `docs/architecture/MAC_PROVIDER_INDEPENDENT_DEPLOYMENT_CONTROL_PLANE.md`
+  - `docs/recovery/EXACT_PATCH_PAYLOAD_AVAILABILITY_AND_MAC_VAULT_GATES_2026-12-19.md`
+  - `docs/recovery/MAC_SOURCE_LINEAGE_AND_RECONCILIATION_REGISTER_2026-12-19.md`
+- The updated documentation-only PR #113 passed recovery-governance workflow run [#50428037560](https://github.com/AMMBureau/ammbureau/actions/runs/50428037560) on head `98e15ea6661c4edc08d0f2b39616025d11c8bb3a` and was squash-merged. Merge commit: `b586e5efd5cc61341effe3a4b3a607549b010ebd`.
+- PR #109 was closed as superseded by clean-base PR #113. PR #111 was closed because its Round183 test count/archive details were stale relative to the Round186/Round187 corrections already committed to `main`. No application implementation was removed or represented as merged by those closures.
+- Issue #110 was updated with the clean-base PR and the verification boundary. MAC architecture and source-lineage documentation is now indexed on `main`; the actual MAC routes/UI, encrypted vault, provider adapters, environment synchronization, UI-independent secure provisioning, release orchestration and authenticated staging remain implementation work.
+- This merge is documentation-only. It does not resolve the full frontend/application source transfer, missing dependency/build setup, live API/database/browser tests, autonomous-agent runtime lifecycle, provider connections or backup/restore. Production remains **NO-GO**.
