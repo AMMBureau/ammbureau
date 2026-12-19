@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const app=fs.readFileSync(path.join(root,'src/App.tsx'),'utf8');
+const css=fs.readFileSync(path.join(root,'src/styles.css'),'utf8');
+test('workspace provides a skip link and a focusable main landmark',()=>{
+ assert.match(app,/className="skip-link" href="#main-content"/);
+ assert.match(app,/id="main-content" tabIndex=\{-1\}/);
+});
+test('primary navigation exposes its landmark and current page',()=>{
+ assert.match(app,/aria-label="Primary navigation"/);
+ assert.match(app,/aria-current=\{area===n\.label\?"page":undefined\}/);
+});
+test('navigation search announces when no pages match',()=>{
+ assert.match(app,/filtered\.length===0&&<p className="nav-empty" role="status">No pages match/);
+});
+test('keyboard focus is visibly indicated',()=>{
+ assert.match(css,/:where\(button,a,input,select\):focus-visible/);
+});
+
+test('preview shell does not load third-party web fonts',()=>{
+ assert.doesNotMatch(css,/@import\\s+url\\(/i);
+ assert.doesNotMatch(css,/fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/i);
+});
