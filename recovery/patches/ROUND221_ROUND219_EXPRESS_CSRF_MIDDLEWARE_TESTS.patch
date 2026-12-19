@@ -79,7 +79,7 @@ index 699e86d..70204a9 100644
 diff --git a/server/csrfOrigin.mjs b/server/csrfOrigin.mjs
 index 320fc05..4d50480 100644
 --- a/server/csrfOrigin.mjs
-c++ b/server/csrfOrigin.mjs
++++ b/server/csrfOrigin.mjs
 @@ -21,3 +21,22 @@ export function isCsrfOriginAllowed({ method, cookie, origin, referer, clientOri
  
    return typeof effectiveOrigin === 'string' && effectiveOrigin === clientOrigin;
