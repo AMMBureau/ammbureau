@@ -90,3 +90,15 @@ Required gates: exact source provenance; complete frontend and matching backend/
 ## Evidence integrity
 
 This record distinguishes repository-committed documentation from locally verified candidate artifacts. It does not claim that the local candidate ZIP is already stored in GitHub, that application source has been integrated, or that a live deployment has been completed.
+
+## Round186 update — tenant source foundation merged (19 Dec 2026)
+
+- PR [#87](https://github.com/AMMBureau/ammbureau/pull/87) was updated with Round186 tenant/demo ownership protections, marked ready after review of the diff and successful current-head checks, and squash-merged to `main`.
+- Merge commit: `c30d32d6ea84f1228d2a516a493324ee7bea7947`.
+- The merged source now includes `server/tenantContext.ts`, `server/tenantQuerySafety.mjs`, the tenant-owned Mongoose model plugin registrations, and focused regression tests. The `NikahChecklist.ts` plugin registration defect was corrected.
+- Round186 helper protection rejects direct, dotted and recursively nested writes to `tenantId`, `demoBatchId` and `isDemoData`; root `$setOnInsert` protected keys are allowed only for middleware stamping from authenticated tenant scope. Ordinary tenant upserts clear demo provenance.
+- GitHub Actions on the merged PR head passed: tenant query/model registration workflow **19/19**, push workflow success, and recovery documentation governance success. The earlier failed CI attempts were corrected before merge; they are retained as history and are not represented as current passing checks.
+- The local Round20-derived candidate was independently extended with matching `save` and `insertMany` hardening: new normal-tenant documents cannot carry caller-supplied demo tags, and existing document saves cannot modify demo ownership fields. Its fresh full offline suite passed **266/266**. Candidate archive SHA-256: `130e52599e5e8023e7033a24b5f8ae5276aae8be846a3f0774e88e42d6853d94`.
+- Exact Round186 candidate patch, manifest, report and ZIP checksum are indexed under `docs/ROUND186_*` and `recovery/patches/ROUND186_*`. The candidate ZIP binary remains a local artifact; do not claim it is stored in GitHub.
+- **Current canonical-main limitation:** the tenant middleware/model source foundation is now integrated, but root `package.json`, `tsconfig.json`, full `server/index.ts` application bootstrap/routes/services, complete product frontend, and a reproducible dependency lockfile remain absent from `main`. PR #88 (member discovery/privacy) remains open on the prior tenant branch; PRs #85 and #109 remain drafts. These are separate integration tasks, not complete application delivery.
+- The candidate build still fails at `TS2688` (`vite/client` definitions unavailable). No dependency lockfile or shim was fabricated. No live MongoDB/API/browser deployment, MAC vault/provider adapter, or backup/restore acceptance is claimed. Production remains **NO-GO**.
