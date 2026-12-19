@@ -408,3 +408,13 @@ This record distinguishes repository-committed documentation from locally verifi
 - Round219's exact Round23 patch replay and five-file byte comparison passed on a second clean extraction; its full offline suite again passed 252/252.
 - Report: `docs/recovery/ROUND220_ROUND20_ROUND23_ITERATION16_OFFLINE_REVALIDATION_2026-12-18.md`.
 - This is offline candidate evidence only. No dependency install, full TS/Vite build, live API/database, authenticated browser E2E, deployment or restore drill was performed. The source lineages remain divergent and must not be overlaid wholesale. Production remains **NO-GO**.
+
+
+## Round221 — independent candidate revalidation (18 Dec 2026)
+
+- Freshly reran the preserved Round20, Round23 and Iteration16 offline suites in the extracted workspaces: **244/244**, **246/246** and **126/126** respectively; **616 passed, 0 failed, 0 skipped** in total.
+- Recomputed the three archive SHA-256 values and confirmed they match the preserved lineage: Round20 `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`; Round23 `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`; Iteration16 `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`.
+- Fresh `npm run build` attempts in all three workspaces still stop at TS2688 because `vite/client` is unavailable without installed dependencies. No lockfile or shim was fabricated.
+- This is candidate-only offline evidence. No application source was integrated into canonical `main`; no dependency-backed build, live API/database, authenticated browser E2E or production runtime is certified.
+- Detailed report: [Round221 independent offline candidate revalidation](./recovery/ROUND221_INDEPENDENT_OFFLINE_CANDIDATE_REVALIDATION_2026-12-18.md).
+- Production remains **NO-GO**.
