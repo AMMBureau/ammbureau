@@ -22,6 +22,6 @@ test('keyboard focus is visibly indicated',()=>{
 });
 
 test('preview shell does not load third-party web fonts',()=>{
- assert.doesNotMatch(css,/@import\\s+url\\(/i);
- assert.doesNotMatch(css,/fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/i);
+ assert.doesNotMatch(css,/@import\s+url\(/i);
+ assert.doesNotMatch(css,/fonts\.googleapis\.com|fonts\.gstatic\.com/i);
 });
