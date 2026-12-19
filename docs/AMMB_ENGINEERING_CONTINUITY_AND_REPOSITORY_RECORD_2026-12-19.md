@@ -150,3 +150,15 @@ This record distinguishes repository-committed documentation from locally verifi
 - Closed old PR #88 as superseded and recorded the clean-base merge on issue #91. The old PR's stale tenant-source divergence was not merged.
 - **Still not operational:** no API route/bootstrap calls the projection helper yet; discovery query integration, durable audit/outbox, counselor-directory minimization, frontend consent controls, profile PATCH route wiring and live API/database/browser tests remain outstanding. `server/validation.ts` depends on Zod, while the complete application dependency manifest/build remains unresolved.
 - This is a source foundation only. It does not complete the whole frontend or establish live authenticated deployment. Production remains **NO-GO**.
+
+
+## Round190 — frontend workspace scaffold integrated; full product frontend remains open (19 Dec 2026)
+
+- Rebuilt the frontend shell from stale PRs #85/#96 on clean branch `frontend/workspace-shell-clean-main-2026-12-19` from canonical `main`; no stale recovery/source branch history was merged.
+- Merged [PR #117](https://github.com/AMMBureau/ammbureau/pull/117) by squash. Merge commit: `3974cc0b5461a73ad491ad35039f6d854cda54f2`.
+- Canonical `main` now contains an isolated React/Vite workspace scaffold, responsive navigation shell, hash/deep-link parser, browser back/forward synchronization, skip link, focusable main landmark, accessible navigation labels/current-page state, and dependency-free navigation/accessibility contract tests.
+- Final-head frontend navigation workflow [#50428708757](https://github.com/AMMBureau/ammbureau/actions/runs/50428708757) passed **9/9**; duplicate exact-head run [#50428724716](https://github.com/AMMBureau/ammbureau/actions/runs/50428724716) also passed. These checks do not install dependencies or run the Vite production build.
+- Updated `frontend/README.md` and `docs/INDEX.md` to make the scope explicit. The account, tenant and role controls are preview-only; module pages are placeholders; no live member/chapter data is fetched or mutated.
+- Closed stale PRs #85 and #96 as superseded and recorded the clean-base merge on issue #91.
+- **Still outstanding:** transfer and reconcile the complete Round20/Round23 frontend source; implement real authenticated session and tenant context; wire all member/Wali/verification/moderation/community/MAC/MAD/AI-agent modules to verified APIs; implement frontend consent controls, secure messaging/media, localization/RTL, accessibility/browser E2E; restore a genuine dependency lockfile and pass the Vite build. This scaffold does not make the frontend complete or live.
+- Production remains **NO-GO**.
