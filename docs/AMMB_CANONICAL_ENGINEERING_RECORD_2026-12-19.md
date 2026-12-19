@@ -125,3 +125,14 @@ Do not promote until all applicable gates pass on one exact integrated commit:
 ## 10. Repository-of-record rule
 
 All project requirements, decisions, architecture, source provenance, implementation status, test results, security findings, deployment procedures and release evidence must be recorded in this repository. Update the relevant issue/PR and durable document whenever a material project state changes. Never store secrets or private personal data here. If an artifact cannot yet be uploaded, explicitly record its identity, checksum, current location/status and the exact transfer gate—never imply that a local file is already a repository artifact.
+
+
+## 11. Round186/187 update — tenant source merge and archive correction
+
+- PR #87 merged the tenant-isolation source foundation into canonical `main` at `c30d32d6ea84f1228d2a516a493324ee7bea7947`. The merge includes tenant middleware, tenant-owned Mongoose model plugin registrations and the Round186 tenant/demo ownership protections. Current-head tenant query/model registration CI passed **19/19**.
+- Round186 isolated candidate also hardens Mongoose `save` and `insertMany` paths: demo ownership is derived from tenant scope, normal-tenant caller-supplied demo tags are removed, and existing records cannot mutate demo ownership metadata.
+- A later supplied archive file was truncated (48,392 bytes) and failed ZIP integrity; it is rejected. The complete candidate was rebuilt from the preserved workspace and verified as a 250-file ZIP, 1,367,617 bytes, SHA-256 `f8b76324127c5335fde9975d7928fe36f0f3b868ad635d21391616f7f30ed137`.
+- Fresh offline suite: **266 passed, 0 failed, 0 skipped**. Fresh build attempt remains blocked at `TS2688` because `vite/client` definitions are unavailable. No fake shim or lockfile was created.
+- Round187 archive correction report, corrected Round186 manifest, checksum sidecar, README, index and continuity records are committed on `main`. The binary ZIP is not in GitHub; only the source patch, manifest, reports and checksum are.
+- The merged tenant source foundation is not the complete AMMB application. Root dependency manifests, full application bootstrap/routes/services, complete frontend and matching API integration remain absent. PR #88 is divergent and must not be merged as-is; PRs #85/#109 remain drafts.
+- MAC secret vault/provider adapters, live environment sync, release orchestration, autonomous-agent lifecycle, authenticated staging, browser E2E and backup/restore remain unverified. Production remains **NO-GO**.
