@@ -48,3 +48,28 @@ test('tenant updates fail closed for mixed operator and replacement documents bu
   assert.equal(hasUnsafeTenantUpdate({ displayName: 'Updated' }), false);
   assert.equal(hasUnsafeTenantUpdate({ tenantId: 'same-tenant', displayName: 'Updated' }), false);
 });
+
+test('tenant updates protect tenant and demo metadata through direct, dotted and nested paths', () => {
+  for (const field of ['tenantId', 'demoBatchId', 'isDemoData']) {
+    assert.equal(hasUnsafeTenantUpdate({ $set: { [field]: 'caller-value' } }), true, field);
+    assert.equal(hasUnsafeTenantUpdate({ $unset: { [`profile.${field}`]: 1 } }), true, field);
+    assert.equal(hasUnsafeTenantUpdate({ $inc: { [`metadata.${field}`]: 1 } }), true, field);
+    assert.equal(hasUnsafeTenantUpdate({ $set: { profile: { [field]: 'caller-value' } } }), true, field);
+  }
+  assert.equal(hasUnsafeTenantUpdate({ $set: { displayName: 'Safe update' } }), false);
+});
+
+test('$setOnInsert allows only root protected keys for server middleware stamping', () => {
+  assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { tenantId: 'caller', demoBatchId: 'caller', isDemoData: true } }), false);
+  assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { 'profile.tenantId': 'other' } }), true);
+  assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { profile: { tenantId: 'other' } } }), true);
+  assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { flags: { isDemoData: true } } }), true);
+  assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { profile: { nested: { demoBatchId: 'caller' } } } }), true);
+});
+
+test('tenant update validation fails closed on malformed operator payloads and cycles', () => {
+  assert.equal(hasUnsafeTenantUpdate({ $set: null }), true);
+  assert.equal(hasUnsafeTenantUpdate({ $set: [] }), true);
+  const cyclic = {}; cyclic.nested = cyclic;
+  assert.equal(hasUnsafeTenantUpdate({ $set: cyclic }), true);
+});
