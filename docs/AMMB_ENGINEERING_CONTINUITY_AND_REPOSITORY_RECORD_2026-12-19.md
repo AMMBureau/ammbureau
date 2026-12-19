@@ -194,3 +194,15 @@ This record distinguishes repository-committed documentation from locally verifi
 - Final-head checks on PR head `520588e9973335165fb6f67143b6b079d0142251` all completed successfully: frontend build/tests, navigation unit tests, and recovery documentation invariants (four check runs, including the push and PR build runs).
 - This resolves reproducible install and production build for the isolated preview package only. It does **not** resolve the missing root/backend dependency graph, integrate the recovered full Round20/Round23 app, or establish authenticated API/MongoDB/browser runtime, tenant authorization, MAC vault/provider operations, autonomous-agent lifecycle, staging or production readiness.
 - The full-project source integration and Round20/Iteration16 semantic reconciliation remain P0. Production remains **NO-GO**.
+
+
+## Round192 — recovered Library source archive revalidation (19 Dec 2026)
+
+- Materialized and independently revalidated the exact preserved Round20, Iteration16 and Round23 ZIP files. All SHA-256 values match the recorded archive identities and all ZIP CRC checks passed.
+- Fresh candidate-only offline runs: Round20 244/244; Iteration16 126/126 across its four chained groups; Round23 246/246. No project dependency install, production build, browser runtime, MongoDB/API or authenticated staging is implied by these results.
+- Fresh normalized inventory: Round20 233 files; Iteration16 163; Round23 239. Round20/Iteration16 share 114 paths (48 identical, 66 divergent), with 119 Round20-only and 49 Iteration16-only. Round20/Round23 share 233 paths (231 identical, two divergent: `.env.example` and `package.json`), plus six Round23-only paths.
+- Round23 preserves Round20's 101,960-byte `src/App.tsx` and 160,340-byte `server/index.ts` byte-for-byte. Iteration16's frontend and security-sensitive server files diverge and require semantic review. No wholesale Iteration16 overlay is approved.
+- The exact 322-file Round68 ZIP remains absent from the complete Library listing; no similarly named artifact was substituted.
+- The detailed hashes, paths, commands and next integration gates are recorded in [Round192](./ROUND192_LIBRARY_SOURCE_ARCHIVE_REVALIDATION_2026-12-19.md).
+- **Next P0:** complete semantic review of the 66 divergent shared paths and 49 Iteration16-only paths; then transfer the reconciled full source to a dedicated integration branch, verify every file hash, restore the complete dependency graph and run full application builds/runtime acceptance.
+- The isolated preview frontend build is now verified via PR #120, but the complete app remains unintegrated. Production remains **NO-GO**.
