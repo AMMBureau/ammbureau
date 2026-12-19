@@ -351,3 +351,11 @@ This record distinguishes repository-committed documentation from locally verifi
 - Reconfirmed the critical audit helper behavior in Round23 and Iteration16: `AuditLog.create` errors are caught and reduced to a warning. Issue #32 remains open; a correct fix must couple critical mutations and durable audit/outbox state rather than merely throwing after a mutation.
 - Report: [Round212 recovered application source-surface inventory](./recovery/ROUND212_RECOVERED_APPLICATION_SOURCE_SURFACE_INVENTORY_2026-12-19.md).
 - The authoritative 97-requirement source/acceptance mapping remains outstanding under issue #47. Full source reconciliation/integration, dependency installation/build, authenticated API/browser E2E and live deployment remain unverified. Production remains **NO-GO**.
+
+
+## Round213 — recovered audit-helper call-site inventory (19 Dec 2026)
+
+- Independently scanned the preserved Round23 `server/index.ts`, SHA-256 `0e00d003725faf2ef461b97b289eb599cade47aba7988dfc9dd16d2eb32eeda0` (160,340 bytes). Found 63 `await audit(...)` invocations on 60 physical lines, including 51 route declarations and 9 internal/worker call-site lines; 3 direct `AuditLog.create(...)` occurrences were separately observed.
+- The inventory spans tenant/platform administration, auth/MFA, privacy/data rights, moderation/enforcement, member safety, Wali, introductions, verification, reports, events, notifications and workers. A textual scan does not prove mutation ordering or transaction safety; each handler still needs semantic review.
+- Report: [Round213 audit-helper call-site inventory](./recovery/ROUND213_AUDIT_HELPER_CALLSITE_INVENTORY_2026-12-19.md).
+- Remediation rule: do not globally make the current helper throw after a mutation. Reconcile source lineage first, then transactionally couple critical state changes with audit rows or persist a durable outbox intent before external effects; failure-injection and MongoDB replica-set tests are mandatory. Issue #32 remains open; production remains **NO-GO**.
