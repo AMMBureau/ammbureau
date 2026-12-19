@@ -16,7 +16,7 @@ The containment logic filters controls by rendered client rectangles so controls
 
 ## Verification
 
-The change is submitted as a focused PR and must pass the repository's frontend build, navigation tests and recovery-governance checks before merge. Results are recorded from the final PR head and post-merge main commit when available.
+PR #165 merged into `main` as `f2083963f9c53931aef2a3cea0fe85470464f67d`. On final PR head `e1c1c4ecfdbbbe3850e6a6977e3b34f34ded30bc`, all three required checks passed: frontend navigation tests, recovery documentation invariants, and frontend build/typecheck/contract tests. The navigation workflow reports all tests passed; the build workflow completed install, TypeScript/Vite build and frontend contract tests successfully.
 
 ## Scope and limitations
 
