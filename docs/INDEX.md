@@ -261,3 +261,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 
 - [Round223 tenant overwrite-option guard](./recovery/ROUND223_TENANT_QUERY_OVERWRITE_OPTION_GUARD_2026-12-19.md) — records PR #153, explicit rejection of overwrite-style query options, regression contract and passing tenant-query/governance checks. Static model inventory found 25 tenant-owned models register the isolation plugin; live database/runtime acceptance remains outstanding.
+
+
+## Round224 — fresh recovery-candidate revalidation (19 Dec 2026)
+- [Round224 fresh offline revalidation](./recovery/ROUND224_FRESH_RECOVERY_CANDIDATE_REVALIDATION_2026-12-19.md) — freshly extracted Round20, Round23 and Iteration16 archives; 616/616 offline tests and 170/170 JavaScript syntax checks passed. npm registry DNS still returns EAI_AGAIN; no dependency install, full build or live runtime acceptance. Candidate-only; production NO-GO.
