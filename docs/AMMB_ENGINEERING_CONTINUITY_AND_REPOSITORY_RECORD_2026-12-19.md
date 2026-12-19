@@ -266,3 +266,13 @@ This record distinguishes repository-committed documentation from locally verifi
 - The 13–14 December records describe distinct source snapshots: the original Round23 patch (231/233 shared files identical to Round20) and a later Round23/Round38 working candidate (249 files, 14 candidate-only paths and five differing shared paths). Their offline test counts (246 and 260) apply to their respective isolated candidates only.
 - Round192's 19 December exact-archive revalidation remains authoritative for the original Round20/Round23/Iteration16 ZIP comparison. Historical reports are retained as evidence, not a claim that later candidate source is integrated.
 - Complete frontend/backend source integration, root dependency graph, authenticated routes, live API/database/browser E2E, MAC vault/provider lifecycle and autonomous-agent lifecycle remain outstanding. Production remains NO-GO.
+
+
+## Round193 — live repository and branch-governance recheck (19 December 2026)
+
+- Re-audited current `main` at `3db1f87143bbddb981ba8ea3aa5c28d07c651578`; its latest recovery-governance push run `50430810082` succeeded.
+- Current 386-entry tree still lacks root `package.json`, root `tsconfig.json`, full product `src/App.tsx`, and the full `server/index.ts` bootstrap. The preview package and partial backend primitives are not the complete application.
+- `recovery/round20-source-candidate` at `d60ee2a0ea5d5058231419995c8c418e0f26f759` is a 157-entry documentation/evidence tree, not the recovered full application. `frontend/round23-product-source-candidate` points to the same SHA as main and is not a separate source import.
+- The four open PRs (#60, #59, #43, #37) remain draft evidence/design-only. None is a complete application integration candidate; no unsafe merge/ready transition was made.
+- The branches API reports `main.protected=false`; direct branch-protection API read returns 403 to the connected GitHub integration. Issue #1 therefore remains an administrator-permission gate, not a resolved configuration.
+- Full details and exact evidence are recorded in [Round193](./ROUND193_LIVE_REPOSITORY_AND_BRANCH_GOVERNANCE_RECHECK_2026-12-19.md). The complete app transfer, root dependency graph, authenticated runtime, MAC and autonomous-agent lifecycle remain outstanding. Production remains **NO-GO**.
