@@ -1,0 +1,32 @@
+{
+  "round": "186",
+  "date": "2026-12-19",
+  "base_candidate_sha256": "f40a9561a2ca30f7f57cc82a894db60a6f168fa30a819beb21286a561f91c8b3",
+  "updated_files": [
+    {
+      "path": "server/tenantContext.ts",
+      "sha256": "90cb30d07fe7f19d34752149016e6d3c1d802b83b3c9ae282901844276790102"
+    },
+    {
+      "path": "scripts/tenant-boundary-contract-tests.mjs",
+      "sha256": "eaaa2a6e5c28e39fff5b3673e2eecc7c40cc64c2655bcd0cafd1fe7780dfec41"
+    },
+    {
+      "path": "scripts/demo-data-safety-tests.mjs",
+      "sha256": "ebc9b606d959be87bc34010090ec22227da00c43e0ee3090c84653f9e6962c74"
+    }
+  ],
+  "patch_sha256": "c126193a50ebde74d31eac9b8db4816f5f67fddd190ab52d66c7fac3f6686a55",
+  "candidate_archive_sha256": "130e52599e5e8023e7033a24b5f8ae5276aae8be846a3f0774e88e42d6853d94",
+  "tests": {
+    "focused_tenant_and_demo": 20,
+    "offline_passed": 266,
+    "offline_failed": 0,
+    "offline_skipped": 0
+  },
+  "build": {
+    "exit_code": 2,
+    "blocker": "TS2688: Cannot find type definition file for 'vite/client'"
+  },
+  "integration": "isolated candidate only"
+}
