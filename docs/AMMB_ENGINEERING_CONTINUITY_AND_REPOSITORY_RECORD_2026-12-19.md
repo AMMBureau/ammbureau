@@ -233,3 +233,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - Preserves candidate archive identity `AMMB_Round68_Tenant_Lifecycle_Confirmation_2026-12-15.zip`, SHA-256 `6c8f5c590530de712af8a65976239d2bee12c3a19946a701eb2e8a0961774ad4`, 322-file inventory, 306/306 candidate-only offline tests and 0/15 runtime preflight evidence.
 - Added a historical status notice distinguishing the Round68 candidate from the Round186 266-test Round20-derived security candidate and the 19 December merged preview/tenant/privacy foundations.
 - Indexed the report. The Round68 archive itself remains candidate-only; no candidate source was blindly overlaid or imported into `main`. Production remains **NO-GO**.
+
+
+## Round195 — Round68 candidate intake report merged (19 Dec 2026)
+
+- Merged [PR #127](https://github.com/AMMBureau/ammbureau/pull/127) by squash; merge commit `c68e330e3d627673359170c3839bb76970888fd9`.
+- Canonical `docs/ROUND68_FRONTEND_CANDIDATE_INTAKE_AND_INTEGRATION_GATE_2026-12-15.md` records the exact candidate archive SHA-256 `6c8f5c590530de712af8a65976239d2bee12c3a19946a701eb2e8a0961774ad4`, 322-file inventory, 306/306 offline candidate tests and 0/15 runtime preflight.
+- Added a dated status note distinguishing the Round68 archive from Round186 and 19 December merged foundations. The candidate itself remains unintegrated; no blind overlay or runtime acceptance was performed.
+- Indexed the report and closed stale PR #99 as superseded. Recovery governance passed on exact PR head `741877f3b6efa8d48ab389c1c902c6e94472421a`.
+- Full Round20/Round23/Round68 source reconciliation, dependency graph, live runtime and production acceptance remain open. Production remains **NO-GO**.
