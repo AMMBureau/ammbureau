@@ -183,3 +183,14 @@ This record distinguishes repository-committed documentation from locally verifi
 - The workflow uses Node.js 22, `npm ci --prefix frontend`, `npm run build --prefix frontend` (TypeScript project check plus Vite production build), and `npm test --prefix frontend`.
 - Exact run [#50429031299](https://github.com/AMMBureau/ammbureau/actions/runs/50429031299) on commit `03385e4d41a90f628609cd57b4276d3edb8f0cc8` passed every step. Bootstrap run [#50428927392](https://github.com/AMMBureau/ammbureau/actions/runs/50428927392) also passed after generating the authentic lockfile.
 - This closes the frontend preview package's lockfile/install/build gate only. It does not close the missing root/backend dependency graph, recovered full-app source integration, live API/MongoDB, authenticated browser E2E, MAC vault/provider adapters, autonomous-agent lifecycle or staging acceptance. The preview shell remains non-operational for member workflows. Production remains **NO-GO**.
+
+
+## Round191 — frontend lockfile and CI build merged (19 Dec 2026)
+
+- PR [#120](https://github.com/AMMBureau/ammbureau/pull/120) was marked ready after its final head was reviewed and all four checks passed, then squash-merged to `main`.
+- Final PR head: `520588e9973335165fb6f67143b6b079d0142251`; merge commit: `385edf4f937583450a0b2d16ad58f2ec8525da6d`.
+- Added the authentic npm v3 lockfile for the isolated `frontend/` preview workspace and `.github/workflows/frontend-build.yml`, which performs Node.js 22 setup, `npm ci --prefix frontend`, TypeScript/Vite production build, and frontend contract tests.
+- Removed the Google Fonts network import; added a regression assertion that third-party font imports do not return.
+- Final-head checks on PR head `520588e9973335165fb6f67143b6b079d0142251` all completed successfully: frontend build/tests, navigation unit tests, and recovery documentation invariants (four check runs, including the push and PR build runs).
+- This resolves reproducible install and production build for the isolated preview package only. It does **not** resolve the missing root/backend dependency graph, integrate the recovered full Round20/Round23 app, or establish authenticated API/MongoDB/browser runtime, tenant authorization, MAC vault/provider operations, autonomous-agent lifecycle, staging or production readiness.
+- The full-project source integration and Round20/Iteration16 semantic reconciliation remain P0. Production remains **NO-GO**.
