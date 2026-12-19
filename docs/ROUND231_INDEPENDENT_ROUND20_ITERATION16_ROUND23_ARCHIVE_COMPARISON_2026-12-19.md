@@ -77,6 +77,30 @@ Fresh file-by-file comparison of the extracted Round23 candidate against the Rou
 
 The Round23 patch manifest records the intended three-file patch (`.env.example`, `package.json`, and `scripts/erasure-env-config-tests.mjs`) while preserving the original Round20 source manifest. The additional Round22/23 documentation files are also present in the extracted candidate archive.
 
+## Static security and feature drift observations
+
+A targeted source read of the shared divergent files and Iteration16-only modules shows why neither candidate can safely replace the other wholesale. These are static source observations, not live security verification.
+
+| Area | Round20 candidate | Iteration16 candidate | Reconciliation implication |
+|---|---|---|---|
+| Reverse-proxy trust | `server/index.ts` sets Express trust proxy to one hop unconditionally. | Trust proxy is enabled only when `TRUST_PROXY === '1'`. | Prefer explicit deployment opt-in only after confirming the actual proxy topology and trusted-hop count. |
+| Browser-cookie CSRF | Cross-origin Origin rejection exists, but no CSRF middleware was found in the inspected `server/index.ts`. | Adds a CSRF check for cookie-authenticated POST/PUT/PATCH/DELETE requests, validating request Origin. | Preserve and test the Iteration16 CSRF behavior; verify origin, missing-Origin and bearer-token cases with browser/API integration tests. |
+| Request throttling | Imports and configures a fixed-window limiter for authentication, appeal, report and Wali invitation routes. | No corresponding route limiter import was found in the inspected entrypoint. | Preserve the Round20 limiter coverage while reconciling proxy-aware client-IP trust and per-tenant keys. |
+| MFA | Imports TOTP generation/verification and exposes MFA setup route(s). | Those TOTP imports/routes were not present in the inspected entrypoint. | Do not lose Round20 MFA flows while restoring Iteration16 hardening. |
+| Member discovery privacy | The inspected Round20 entrypoint did not import the Iteration16 projection helpers. | Imports `projectDiscoverableMember` and `escapeDiscoveryFilter` for member discovery. | Carry the privacy projection and filter escaping into the integrated discovery route and test field-level disclosure. |
+| Moderation and erasure lifecycle | Includes later moderation appeal workflows and erasure policy/preview foundations. | The inspected Iteration16 entrypoint predates those imports/routes. | Preserve later workflow capabilities while reapplying Iteration16 security controls. |
+| Audit persistence | Both inspected entrypoints use an audit helper that catches `AuditLog.create` failures. | Same fail-open pattern is visible. | Neither candidate alone resolves the fail-closed audit / transactional outbox issue; keep that separate P1 remediation. |
+| Tenant demo metadata | Round20 stamps demo metadata on newly saved docs only when a demo batch is present; its insertMany hook stamps when a demo batch exists. | Iteration16 explicitly overwrites demo metadata from trusted context for new saves and insertMany rows, preventing caller-supplied synthetic tags. | Reconcile server-owned demo metadata semantics without weakening tenant aggregation/update guards. |
+
+### Focused reconciliation order
+
+1. Start from the later Round20-derived functional baseline only as a candidate, not as an approved canonical tree.
+2. Port Iteration16's opt-in proxy trust, cookie-CSRF middleware, member privacy projection/filter escaping, tenant aggregation guard and related tests with dependency-aware review.
+3. Retain Round20's rate limiting, MFA, moderation/appeal and erasure lifecycle capabilities; adapt them to the hardened request and tenant context.
+4. Replace fail-open audit persistence with an independently reviewed fail-closed/outbox design; do not assume either historical version is safe.
+5. Resolve demo-data tagging semantics and add tests for caller-supplied metadata, save, insertMany, bulk operations and cleanup completeness.
+6. Run focused candidate tests plus disposable API/MongoDB security tests before any import to canonical source.
+
 ## Required next integration sequence
 
 1. Freeze these three input archives by their recorded SHA-256 values; do not mutate originals.
