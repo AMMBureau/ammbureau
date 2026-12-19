@@ -446,3 +446,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - Archive SHA-256 values and commands are recorded in `docs/recovery/ROUND224_FRESH_RECOVERY_CANDIDATE_REVALIDATION_2026-12-19.md`.
 - Fresh npm registry metadata request failed with DNS `EAI_AGAIN` for `registry.npmjs.org`; no dependency install or lockfile generation occurred. Full build remains unverified/blocked.
 - These are isolated candidate results, not canonical-main tests and not source reconciliation, live MongoDB/API, authenticated browser E2E, deployment or restore acceptance. Complete application integration remains outstanding; production NO-GO.
+
+
+## Round225 update — recovered-source lineage and build comparison (19 Dec 2026)
+
+- Fresh byte-level file comparison: Round20/Round23 share 233 paths (231 identical, 2 expected patch changes, 6 Round23-only); Round20/Iteration16 share 114 (48 identical, 66 divergent; 119 Round20-only, 49 Iteration16-only); Round23/Iteration16 share 114 (48 identical, 66 divergent; 125 Round23-only, 49 Iteration16-only).
+- Round23's embedded source manifest intentionally preserves Round20 parent provenance; its separate patch manifest records the parent archive hash and exact overlay changes. The two differing shared files are .env.example and package.json; the third patch-modified path is the added erasure environment test.
+- Fresh builds in all three candidate roots fail at TS2688 for missing vite/client; npm registry metadata request returns EAI_AGAIN. No dependencies or lockfile were generated.
+- 616 offline tests and 170 .mjs syntax checks passed across the three isolated candidates (Round224). This is not integrated-main or runtime acceptance.
+- The 66 divergent shared files and Iteration16-only/Round20-only sets require semantic reconciliation; no wholesale overlay. Active-request unique indexes must be reconciled with route handling and duplicate preflights. Full product source integration remains outstanding; production NO-GO.
