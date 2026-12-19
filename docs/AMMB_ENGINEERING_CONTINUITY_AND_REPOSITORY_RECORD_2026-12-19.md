@@ -418,3 +418,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - This is candidate-only offline evidence. No application source was integrated into canonical `main`; no dependency-backed build, live API/database, authenticated browser E2E or production runtime is certified.
 - Detailed report: [Round221 independent offline candidate revalidation](./recovery/ROUND221_INDEPENDENT_OFFLINE_CANDIDATE_REVALIDATION_2026-12-18.md).
 - Production remains **NO-GO**.
+
+
+## Round222 update — tenant aggregation cycle rejection (19 Dec 2026)
+
+- PR [#151](https://github.com/AMMBureau/ammbureau/pull/151) merged to `main` at `810a4a5f7780a0777bb9b3d7d8ff27f2907e4278`.
+- `server/tenantQuerySafety.mjs` now rejects cyclic object graphs during recursive aggregation inspection. The validator tracks the active recursion path rather than all previously visited objects, preserving support for shared acyclic references.
+- `scripts/tenant-query-safety-tests.mjs` now tests both cyclic rejection and shared-reference acceptance.
+- PR-head Tenant query safety and Recovery documentation invariants checks passed. This remains dependency-free source-level verification, not live Mongoose/MongoDB or full application runtime acceptance.
+- Complete recovered application integration, reproducible dependency installation/build, authenticated E2E, MAC lifecycle and autonomous-agent lifecycle remain outstanding. Production remains **NO-GO**.
