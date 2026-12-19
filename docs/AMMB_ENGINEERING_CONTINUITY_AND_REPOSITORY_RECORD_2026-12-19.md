@@ -242,3 +242,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - Added a dated status note distinguishing the Round68 archive from Round186 and 19 December merged foundations. The candidate itself remains unintegrated; no blind overlay or runtime acceptance was performed.
 - Indexed the report and closed stale PR #99 as superseded. Recovery governance passed on exact PR head `741877f3b6efa8d48ab389c1c902c6e94472421a`.
 - Full Round20/Round23/Round68 source reconciliation, dependency graph, live runtime and production acceptance remain open. Production remains **NO-GO**.
+
+
+## Round196 — member discovery visibility fails closed (19 Dec 2026)
+
+- Rebuilt the privacy hardening from stale PR #126 on clean branch `fix/privacy-discovery-visibility-default-deny-clean-main-2026-12-19`, based on current `main`.
+- Verified the Mongoose model enum is `['members','private']` with default `members`. Updated `projectDiscoverableMember()` to return `null` unless `profileVisibility === 'members'`; missing, malformed and unknown values now fail closed.
+- Updated the shared discovery fixture to declare `members` visibility and added regression tests for missing and unknown values.
+- Added the dated Round191 finding report and indexed it. This hardens the source-level privacy projection only; it does not wire the helper into routes or frontend consent controls.
+- Exact-head tenant/privacy workflow and recovery governance must pass before merge. Production remains **NO-GO**.
