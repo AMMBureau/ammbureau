@@ -1,3 +1,4 @@
+- [Frontend foundation shell import (19 Dec 2026)](./FRONTEND_FOUNDATION_SHELL_IMPORT_2026-12-19.md) — clean-base preview shell with hash navigation and accessible mobile navigation; third-party web fonts removed; explicitly not the complete application.
 ## Member discovery privacy primitives — 19 December 2026
 - [Round189 — member discovery privacy primitives integrated on canonical main](./ROUND189_MEMBER_DISCOVERY_PRIVACY_PRIMITIVES_INTEGRATION_2026-12-19.md) — records PR #114 merge, default-deny privacy projection, partial profile-update schema, 25/25 tenant-query workflow, and the remaining route/audit/frontend/runtime integration gates.
 
