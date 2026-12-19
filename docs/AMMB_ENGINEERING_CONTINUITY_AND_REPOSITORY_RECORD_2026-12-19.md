@@ -225,3 +225,11 @@ This record distinguishes repository-committed documentation from locally verifi
 - Indexed all records in `docs/INDEX.md`; recovery governance passed on exact PR head `408bac7bdad57ff9a3db97564d82733e04e9c74a`.
 - Closed stale-base duplicate PRs #100 and #122 after recording PR #124 as the clean-base replacement. No application source or runtime capability was added by this documentation merge.
 - The full Round20/Round23 application source, backend dependency graph, authenticated routes, live MAC vault/provider lifecycle, AI-agent lifecycle, database/browser E2E and staging acceptance remain open. Production remains **NO-GO**.
+
+
+## Round194 — Round68 candidate intake evidence preserved on current main (19 Dec 2026)
+
+- Rebuilt the historical Round68 intake report from stale PR #99 on clean branch `docs/round68-candidate-intake-clean-main-2026-12-19`.
+- Preserves candidate archive identity `AMMB_Round68_Tenant_Lifecycle_Confirmation_2026-12-15.zip`, SHA-256 `6c8f5c590530de712af8a65976239d2bee12c3a19946a701eb2e8a0961774ad4`, 322-file inventory, 306/306 candidate-only offline tests and 0/15 runtime preflight evidence.
+- Added a historical status notice distinguishing the Round68 candidate from the Round186 266-test Round20-derived security candidate and the 19 December merged preview/tenant/privacy foundations.
+- Indexed the report. The Round68 archive itself remains candidate-only; no candidate source was blindly overlaid or imported into `main`. Production remains **NO-GO**.

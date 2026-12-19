@@ -1,3 +1,4 @@
+- [Round68 frontend candidate intake and integration gate (15 Dec 2026)](./ROUND68_FRONTEND_CANDIDATE_INTAKE_AND_INTEGRATION_GATE_2026-12-15.md) — preserves the exact 322-file candidate archive SHA-256, 306/306 offline candidate tests and 0/15 runtime preflight evidence; candidate source remains unintegrated.
 ## Whole-project operationalisation and recovery evidence — 16–18 December 2026
 
 - [Whole-project operationalisation plan](./WHOLE_PROJECT_OPERATIONALISATION_PLAN.md) — dated P0/P1/P2 execution priorities and production acceptance gates.
