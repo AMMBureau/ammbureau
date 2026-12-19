@@ -1,0 +1,80 @@
+--- a/server/tenantQuerySafety.mjs
++++ b/server/tenantQuerySafety.mjs
+@@ -37,9 +37,27 @@
+   if (!update || typeof update !== 'object') return false;
+   const protectedPaths = new Set(['tenantId', 'demoBatchId', 'isDemoData']);
+   const touchesProtectedPath = (path) => String(path).split('.').some((part) => protectedPaths.has(part));
++  const hasNestedProtectedField = (value, allowRootOwnedFields = false, seen = new Set()) => {
++    if (!value || typeof value !== 'object') return false;
++    if (seen.has(value)) return true;
++    seen.add(value);
++    for (const [field, nested] of Object.entries(value)) {
++      const isRootOwnedField = allowRootOwnedFields && protectedPaths.has(field);
++      if (touchesProtectedPath(field) && !isRootOwnedField) return true;
++      if (nested && typeof nested === 'object' && hasNestedProtectedField(nested, false, seen)) return true;
++    }
++    seen.delete(value);
++    return false;
++  };
+   for (const [operator, values] of Object.entries(update)) {
+     if (operator === '$rename') return true; // Keep rename disabled until a safe field-level contract exists.
+-    if (operator === '$setOnInsert') continue; // Caller validates and server-stamps this operator.
++    if (operator === '$setOnInsert') {
++      // Direct ownership keys are accepted only because tenant middleware overwrites them.
++      // Dotted or nested ownership keys must never bypass server stamping.
++      if (!values || typeof values !== 'object' || Array.isArray(values)) return true;
++      if (hasNestedProtectedField(values, true)) return true;
++      continue;
++    }
+     if (!values || typeof values !== 'object') continue;
+     for (const field of Object.keys(values)) {
+       if (touchesProtectedPath(field)) return true;
+--- a/server/tenantContext.ts
++++ b/server/tenantContext.ts
+@@ -72,7 +72,17 @@
+           if (operator === '$setOnInsert') {
+             const setOnInsert = values as any;
+             if (setOnInsert?.tenantId && String(setOnInsert.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant upsert denied.'));
+-            if (setOnInsert) { setOnInsert.tenantId = scope.tenantId; if (scope.demoBatchId) { setOnInsert.demoBatchId = scope.demoBatchId; setOnInsert.isDemoData = true; } }
++            if (setOnInsert) {
++              setOnInsert.tenantId = scope.tenantId;
++              if (scope.demoBatchId) {
++                setOnInsert.demoBatchId = scope.demoBatchId;
++                setOnInsert.isDemoData = true;
++              } else {
++                // A regular tenant upsert must not let callers manufacture demo ownership metadata.
++                delete setOnInsert.demoBatchId;
++                delete setOnInsert.isDemoData;
++              }
++            }
+             continue;
+           }
+           if (values && typeof values === 'object' && Object.prototype.hasOwnProperty.call(values, 'tenantId')) return next(new Error('Tenant ownership cannot be changed through tenant-scoped updates.'));
+--- a/scripts/tenant-query-safety-tests.mjs
++++ b/scripts/tenant-query-safety-tests.mjs
+@@ -45,7 +45,11 @@
+   assert.equal(hasUnsafeTenantUpdate({ $set: { displayName: 'member' } }), false);
+ });
+ 
+-test('tenant update pipeline remains rejected; $setOnInsert is handled by scoped middleware', () => {
++test('tenant update pipeline remains rejected; $setOnInsert only permits middleware-stamped root ownership keys', () => {
+   assert.equal(hasUnsafeTenantUpdate([{ $set: { tenantId: 'other' } }]), true);
+   assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { tenantId: 'expected' } }), false);
++  assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { demoBatchId: 'untrusted', isDemoData: true } }), false);
++  assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { 'profile.tenantId': 'other' } }), true);
++  assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { profile: { tenantId: 'other' } } }), true);
++  assert.equal(hasUnsafeTenantUpdate({ $setOnInsert: { flags: { isDemoData: true } } }), true);
+ });
+--- a/scripts/tenant-boundary-contract-tests.mjs
++++ b/scripts/tenant-boundary-contract-tests.mjs
+@@ -54,3 +54,10 @@
+   assert.match(source,/Replacement updates are disabled for tenant-owned collections/);
+   assert.match(source,/if \(isReplacement\) return next\(/);
+ });
++
++test('Tenant upsert middleware removes caller-supplied demo ownership outside demo scope',()=>{
++  const source=read('server/tenantContext.ts');
++  assert.match(source,/delete setOnInsert\.demoBatchId/);
++  assert.match(source,/delete setOnInsert\.isDemoData/);
++  assert.match(source,/setOnInsert\.tenantId = scope\.tenantId/);
++});
