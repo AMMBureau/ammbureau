@@ -1,3 +1,9 @@
+## Frontend workspace scaffold — 19 December 2026
+
+- [Frontend workspace README](../frontend/README.md) — documents the React/Vite navigation and accessibility preview scaffold and its explicit non-operational boundaries.
+- The shell is a foundation only: role selection is a preview, modules do not authenticate or call live APIs, and member/chapter data is not connected.
+- Dependency lockfile, reproducible install, Vite build, complete Round23 source reconciliation, backend route integration and authenticated browser E2E remain outstanding. Production remains NO-GO.
+
 ## Member discovery privacy primitives — 19 December 2026
 - [Round189 — member discovery privacy primitives integrated on canonical main](./ROUND189_MEMBER_DISCOVERY_PRIVACY_PRIMITIVES_INTEGRATION_2026-12-19.md) — records PR #114 merge, default-deny privacy projection, partial profile-update schema, 25/25 tenant-query workflow, and the remaining route/audit/frontend/runtime integration gates.
 
