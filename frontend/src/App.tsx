@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { parseAreaHash } from "./navigation.mjs";
 import { COUNTRIES, searchCountries } from "./countries.mjs";
 import { Activity, Bell, BookOpen, CalendarDays, ChevronDown, CircleHelp, ClipboardCheck, Compass, FileText, HeartHandshake, Home, Layers, LayoutDashboard, LogOut, Menu, MessageCircle, Moon, Search, Settings, Shield, ShieldCheck, Sparkles, Users, Wallet, X } from "lucide-react";
@@ -69,11 +69,17 @@ function DiscoverCountryFilters(){
 }
 function App(){
  const [area,setAreaState]=useState<Area>(readAreaFromHash),[role,setRole]=useState("User"),[mobile,setMobile]=useState(false),[dark,setDark]=useState(false),[query,setQuery]=useState("");
+ const menuButtonRef=useRef<HTMLButtonElement>(null);
+ const wasMobileOpen=useRef(false);
  const setArea=(next:Area)=>{
   setAreaState(next);
   const nextHash="#/"+encodeURIComponent(next);
   if(window.location.hash!==nextHash) window.history.pushState({area:next},"",nextHash);
  };
+ useEffect(()=>{
+  if(wasMobileOpen.current&&!mobile) menuButtonRef.current?.focus();
+  wasMobileOpen.current=mobile;
+ },[mobile]);
  useEffect(()=>{
   if(!mobile) return;
   const closeOnEscape=(event:KeyboardEvent)=>{
@@ -111,7 +117,7 @@ function App(){
   </aside>
   {mobile&&<button className="scrim" type="button" aria-label="Close navigation" onClick={()=>setMobile(false)}/>}
   <main className="main" id="main-content" tabIndex={-1}>
-   <header className="topbar"><div className="top-left"><button className="icon-btn menu-btn" type="button" onClick={()=>setMobile(true)} aria-label="Open menu" aria-controls="primary-navigation" aria-expanded={mobile}><Menu/></button><span className="crumb">Workspace <b>/</b> {area}</span></div><div className="top-actions"><button className="icon-btn" aria-label="Toggle theme" onClick={()=>setDark(!dark)}><Moon size={18}/></button><button className="icon-btn notification-btn" aria-label="Notifications" onClick={()=>setArea("Notifications")}><Bell size={18}/></button><div className="user-chip"><div className="avatar">PV</div><div><b>Preview account</b><small>{role} preview</small></div><select aria-label="Preview role" value={role} onChange={e=>setRole(e.target.value)}><option>User</option><option>Admin</option><option>Super Admin</option></select></div></div></header>
+   <header className="topbar"><div className="top-left"><button ref={menuButtonRef} className="icon-btn menu-btn" type="button" onClick={()=>setMobile(true)} aria-label="Open menu" aria-controls="primary-navigation" aria-expanded={mobile}><Menu/></button><span className="crumb">Workspace <b>/</b> {area}</span></div><div className="top-actions"><button className="icon-btn" aria-label="Toggle theme" onClick={()=>setDark(!dark)}><Moon size={18}/></button><button className="icon-btn notification-btn" aria-label="Notifications" onClick={()=>setArea("Notifications")}><Bell size={18}/></button><div className="user-chip"><div className="avatar">PV</div><div><b>Preview account</b><small>{role} preview</small></div><select aria-label="Preview role" value={role} onChange={e=>setRole(e.target.value)}><option>User</option><option>Admin</option><option>Super Admin</option></select></div></div></header>
    <div className="content">
     <div className="page-heading"><div><div className="eyebrow">AFRICA MUSLIM MARRIAGE BUREAU</div><h1>{area}</h1><p>{descriptions[area]}</p></div><button className="primary-btn" onClick={()=>setArea("My profile")}><Sparkles size={16}/> Open profile</button></div>
     {showNotice&&<div className="notice"><Sparkles size={17}/><span>{notice}</span><button onClick={()=>setShowNotice(false)} aria-label="Dismiss"><X size={16}/></button></div>}
