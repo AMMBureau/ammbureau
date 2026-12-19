@@ -138,3 +138,14 @@ This record distinguishes repository-committed documentation from locally verifi
 - PR #109 was closed as superseded by clean-base PR #113. PR #111 was closed because its Round183 test count/archive details were stale relative to the Round186/Round187 corrections already committed to `main`. No application implementation was removed or represented as merged by those closures.
 - Issue #110 was updated with the clean-base PR and the verification boundary. MAC architecture and source-lineage documentation is now indexed on `main`; the actual MAC routes/UI, encrypted vault, provider adapters, environment synchronization, UI-independent secure provisioning, release orchestration and authenticated staging remain implementation work.
 - This merge is documentation-only. It does not resolve the full frontend/application source transfer, missing dependency/build setup, live API/database/browser tests, autonomous-agent runtime lifecycle, provider connections or backup/restore. Production remains **NO-GO**.
+
+
+## Round189 — member discovery privacy primitives integrated (19 Dec 2026)
+
+- PR [#114](https://github.com/AMMBureau/ammbureau/pull/114) was rebuilt from current `main` and squash-merged at `a0bb17ae3ce8e1d4a86555b9233af54e9f753a21`. It selectively carries the privacy-only source changes from stale PR #88 without importing its obsolete tenant/model branch.
+- Merged source: `server/memberPrivacy.mjs`, `server/memberPrivacy.d.mts`, `server/validation.ts`, and regression additions to `scripts/tenant-query-safety-tests.mjs`.
+- The discovery projection uses an explicit allowlist, excludes private profiles and internal account identifiers, defaults field visibility to false, preserves only the narrowly defined legacy consent fields, and escapes filter text as literal input. Profile PATCH validation is separate from creation validation.
+- Exact final-head tenant query safety workflow passed **25/25** (run [#50428430552](https://github.com/AMMBureau/ammbureau/actions/runs/50428430552)); recovery governance passed (run [#50428430556](https://github.com/AMMBureau/ammbureau/actions/runs/50428430556)); current-main recovery governance passed (run [#50428492888](https://github.com/AMMBureau/ammbureau/actions/runs/50428492888)).
+- This is a source foundation only. Discovery/profile route wiring, authenticated tenant/chapter query integration, durable audit/outbox, frontend consent controls, full dependency manifest/lockfile, runtime MongoDB/API tests and browser E2E remain open. `server/validation.ts` imports Zod; the full dependency-backed runtime is not yet available on `main`.
+- The old PR #88 was closed unmerged because it used a stale tenant base; its privacy-only changes are now represented by PR #114. No old tenant source was reintroduced.
+- Complete application/frontend, MAC vault/provider adapters, autonomous-agent lifecycle and authenticated staging remain unverified. Production remains **NO-GO**.
