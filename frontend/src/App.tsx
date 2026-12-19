@@ -53,6 +53,14 @@ function App(){
   if(window.location.hash!==nextHash) window.history.pushState({area:next},"",nextHash);
  };
  useEffect(()=>{
+  if(!mobile) return;
+  const closeOnEscape=(event:KeyboardEvent)=>{
+   if(event.key==="Escape") setMobile(false);
+  };
+  window.addEventListener("keydown",closeOnEscape);
+  return ()=>window.removeEventListener("keydown",closeOnEscape);
+ },[mobile]);
+ useEffect(()=>{
   const syncFromLocation=()=>{
    setAreaState(readAreaFromHash());
   };
