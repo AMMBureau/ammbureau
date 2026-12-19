@@ -1,0 +1,144 @@
+diff --git a/package.json b/package.json
+index 89cc75b..d9f3636 100644
+--- a/package.json
++++ b/package.json
+@@ -18,7 +18,7 @@
+     "test:security": "node --test scripts/security-tests.mjs",
+     "test:demo-data": "node --test scripts/demo-data-safety-tests.mjs",
+     "test:offline-contracts": "node --test scripts/offline-contract-tests.mjs",
+-    "test:offline": "node --test scripts/offline-contract-tests.mjs scripts/erasure-env-config-tests.mjs scripts/demo-data-safety-tests.mjs scripts/security-tests.mjs scripts/privacy-consent-contract-tests.mjs scripts/notification-preferences-contract-tests.mjs scripts/notification-dispatcher-contract-tests.mjs scripts/notification-lease-tests.mjs scripts/tenant-entitlements-contract-tests.mjs scripts/entitlement-enforcement-contract-tests.mjs scripts/authorization-contract-tests.mjs scripts/production-compose-safety-tests.mjs scripts/tenant-boundary-contract-tests.mjs scripts/tenant-query-safety-tests.mjs scripts/route-rate-limiter-tests.mjs scripts/mfa-crypto-tests.mjs scripts/route-authorization-audit-tests.mjs scripts/moderation-workflow-contract-tests.mjs scripts/evidence-storage-tests.mjs scripts/live-http-security-contract-tests.mjs scripts/holistic-audit-safety-tests.mjs scripts/runtime-preflight-contract-tests.m scripts/local-env-setup-contract-tests.mjs scripts/erasure-governance-contract-tests.mjs scripts/erasure-lifecycle-safety-tests.mjs scripts/disposable-erasure-executor-tests.mjs scripts/mfa-enrollment-ui-tests.mjs scripts/api-client-contract-tests.mjs scripts/privacy-export-contract-tests.mjs scripts/runtime-artifact-contract-tests.mjs scripts/nginx-security-header-contract-tests.mjs scripts/account-access-change-session-revocation-tests.mjs scripts/block-list-atomic-limit-tests.mjs scripts/discovery-pagination-boundary-tests.mjs scripts/moderation-appeal-claim-tests.mjs scripts/moderation-appeal-decision-tests.mjs scripts/moderation-appeal-submission-tests.mjs scripts/moderation-enforcement-compensation-tests.mjs scripts/moderation-appeal-decision-commit-tests.mjs scripts/account-role-chapter-commit-tests.mjs scripts/moderation-suspension-expiry-tests.mjs scripts/moderation-suspension-expiry-contract-tests.mjs scripts/moderation-evidence-upload-compensation-tests.mjs scripts/moderation-evidence-upload-compensation-contract-tests.mjs scripts/moderation-report-case-creation-tests.mjs scripts/moderation-report-case-creation-contract-tests.mjs",
++    "test:offline": "node --test scripts/offline-contract-tests.mjs scripts/erasure-env-config-tests.mjs scripts/demo-data-safety-tests.mjs scripts/security-tests.mjs scripts/privacy-consent-contract-tests.mjs scripts/notification-preferences-contract-tests.mjs scripts/notification-dispatcher-contract-tests.mjs scripts/notification-lease-tests.mjs scripts/tenant-entitlements-contract-tests.mjs scripts/entitlement-enforcement-contract-tests.mjs scripts/authorization-contract-tests.mjs scripts/production-compose-safety-tests.mjs scripts/tenant-boundary-contract-tests.mjs scripts/tenant-query-safety-tests.mjs scripts/route-rate-limiter-tests.mjs scripts/mfa-crypto-tests.mjs scripts/route-authorization-audit-tests.mjs scripts/moderation-workflow-contract-tests.mjs scripts/evidence-storage-tests.mjs scripts/live-http-security-contract-tests.mjs scripts/holistic-audit-safety-tests.mjs scripts/runtime-preflight-contract-tests.m scripts/local-env-setup-contract-tests.mjs scripts/erasure-governance-contract-tests.mjs scripts/erasure-lifecycle-safety-tests.mjs scripts/disposable-erasure-executor-tests.mjs scripts/mfa-enrollment-ui-tests.mjs scripts/api-client-contract-tests.mjs scripts/privacy-export-contract-tests.mjs scripts/runtime-artifact-contract-tests.mjs scripts/nginx-security-header-contract-tests.mjs scripts/account-access-change-session-revocation-tests.mjs scripts/block-list-atomic-limit-tests.mjs scripts/discovery-pagination-boundary-tests.mjs scripts/moderation-appeal-claim-tests.mjs scripts/moderation-appeal-decision-tests.mjs scripts/moderation-appeal-submission-tests.mjs scripts/moderation-enforcement-compensation-tests.mjs scripts/moderation-appeal-decision-commit-tests.mjs scripts/account-role-chapter-commit-tests.mjs scripts/moderation-suspension-expiry-tests.mjs scripts/moderation-suspension-expiry-contract-tests.mjs scripts/moderation-evidence-upload-compensation-tests.mjs scripts/moderation-evidence-upload-compensation-contract-tests.mjs scripts/moderation-report-case-creation-tests.mjs scripts/moderation-report-case-creation-contract-tests.mjs scripts/csrf-contract-tests.mjs",
+     "test:privacy-consent": "node --test scripts/privacy-consent-contract-tests.mjs",
+     "test:notification-preferences": "node --test scripts/notification-preferences-contract-tests.mjs",
+     "test:notification-dispatcher": "node --test scripts/notification-dispatcher-contract-tests.mjs",
+@@ -38,7 +38,8 @@
+     "test:moderation-suspension-expiry": "node --test scripts/moderation-suspension-expiry-tests.mjs scripts/moderation-suspension-expiry-contract-tests.mjs",
+     "test:notification-lease": "node --test scripts/notification-lease-tests.mjs scripts/notification-dispatcher-contract-tests.mjs",
+     "test:moderation-evidence-upload-compensation": "node --test scripts/moderation-evidence-upload-compensation-tests.mjs scripts/moderation-evidence-upload-compensation-contract-tests.mjs",
+-    "test:moderation-report-case-creation": "node --test scripts/moderation-report-case-creation-tests.mjs scripts/moderation-report-case-creation-contract-tests.mjs"
++    "test:moderation-report-case-creation": "node --test scripts/moderation-report-case-creation-tests.mjs scripts/moderation-report-case-creation-contract-tests.mjs",
++    "test:csrf": "node --test scripts/csrf-contract-tests.mjs"
+   },
+   "dependencies": {
+     "@vitejs/plugin-react": "^4.3.4",
+diff --git a/scripts/csrf-contract-tests.mjs b/scripts/csrf-contract-tests.mjs
+new file mode 100644
+index 0000000..7134613
+--- /dev/null
++++ b/scripts/csrf-contract-tests.mjs
+@@ -0,0 +1,44 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import { isCsrfOriginAllowed } from '../server/csrfOrigin.mjs';
++
++const clientOrigin = 'https://members.example.org';
++const cookie = 'theme=dark; ammb_session=opaque-session-token';
++
++test('safe methods are not blocked by the CSRF origin guard', () => {
++  for (const method of ['GET', 'HEAD', 'OPTIONS']) {
++    assert.equal(isCsrfOriginAllowed({ method, cookie, clientOrigin }), true);
++  }
++});
++
++test('cookie-authenticated mutations accept only the exact configured Origin', () => {
++  for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
++    assert.equal(isCsrfOriginAllowed({ method, cookie, origin: clientOrigin, clientOrigin }), true);
++    assert.equal(isCsrfOriginAllowed({ method, cookie, origin: 'https://evil.example', clientOrigin }), false);
++    assert.equal(isCsrfOriginAllowed({ method, cookie, origin: 'null', clientOrigin }), false);
++  }
++});
++
++test('cookie-authenticated mutations may use the Referer origin when Origin is absent', () => {
++  assert.equal(isCsrfOriginAllowed({ method: 'POST', cookie, referer: `${clientOrigin}/profile/edit`, clientOrigin }), true);
++  assert.equal(isCsrfOriginAllowed({ method: 'POST', cookie, referer: 'https://evil.example/attack', clientOrigin }), false);
++});
++
++test('missing or malformed Origin and Referer fail closed for session-cookie mutations', () => {
++  assert.equal(isCsrfOriginAllowed({ method: 'POST', cookie, clientOrigin }), false);
++  assert.equal(isCsrfOriginAllowed({ method: 'POST', cookie, referer: '/relative/path', clientOrigin }), false);
++  assert.equal(isCsrfOriginAllowed({ method: 'POST', cookie, referer: 'not a URL', clientOrigin }), false);
++});
++
++test('requests without the ambient session cookie are not treated as cookie-authenticated', () => {
++  assert.equal(isCsrfOriginAllowed({ method: 'POST', cookie: 'api_key=abc', clientOrigin }), true);
++});
++
++test('API middleware invokes the tested guard before JSON body parsing', () => {
++  const source = fs.readFileSync(new URL('../server/index.ts', import.meta.url), 'utf8');
++  const guard = source.indexOf('isCsrfOriginAllowed({method:req.method');
++  const bodyParser = source.indexOf("express.json({limit:");
++  assert.ok(guard >= 0 && bodyParser > guard);
++  assert.match(source, /import \{ isCsrfOriginAllowed \} from '\.\/csrfOrigin\.mjs';/);
++});
+diff --git a/server/csrfOrigin.d.mts b/server/csrfOrigin.d.mts
+new file mode 100644
+index 0000000..699e86d
+--- /dev/null
++++ b/server/csrfOrigin.d.mts
+@@ -0,0 +1,9 @@
++export interface CsrfOriginInput {
++  method: string;
++  cookie?: string;
++  origin?: string;
++  referer?: string;
++  clientOrigin: string;
++  sessionCookieName?: string;
++}
++export function isCsrfOriginAllowed(input: CsrfOriginInput): boolean;
+diff --git a/server/csrfOrigin.mjs b/server/csrfOrigin.mjs
+new file mode 100644
+index 0000000..320fc05
+--- /dev/null
++++ b/server/csrfOrigin.mjs
+@@ -0,0 +1,23 @@
++const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
++
++/**
++ * Validate browser-cookie authenticated mutations against the configured client origin.
++ * Requests authenticated only by an explicit bearer token are not ambient-cookie CSRF
++ * candidates. Missing or malformed Origin/Referer on a cookie-authenticated mutation
++ * fails closed.
++ */
++export function isCsrfOriginAllowed({ method, cookie, origin, referer, clientOrigin, sessionCookieName = 'ammb_session' }) {
++  if (!MUTATING_METHODS.has(String(method || '').toUpperCase())) return true;
++
++  const cookiePrefix = `${sessionCookieName}=`;
++  const hasSessionCookie = String(cookie || '').split(';').some(part => part.trim().startsWith(cookiePrefix));
++  if (!hasSessionCookie) return true;
++
++  let effectiveOrigin = origin;
++  if (!effectiveOrigin && referer) {
++    try { effectiveOrigin = new URL(referer).origin; }
++    catch { effectiveOrigin = undefined; }
++  }
++
++  return typeof effectiveOrigin === 'string' && effectiveOrigin === clientOrigin;
++}
+diff --git a/server/index.ts b/server/index.ts
+index 57d9514..84f42bd 100644
+--- a/server/index.ts
++++ b/server/index.ts
+@@ -41,6 +41,7 @@ import { sendEmail } from './email.js';
+ import { registerSchema, loginSchema, profileSchema } from './validation.js';
+ import { requirePermission, requirePlatformAdmin, requireTenantOrPlatformAdmin } from './authorization.js';
+ import { createFixedWindowLimiter } from './routeRateLimiter.mjs';
++import { isCsrfOriginAllowed } from './csrfOrigin.mjs';
+ import { reserveBlockSlot, releaseBlockSlot } from './blockLimit.mjs';
+ import { claimModerationAppeal } from './moderationAppealClaim.mjs';
+ import { saveModerationEnforcementCase } from './moderationEnforcementCompensation.mjs';
+@@ -62,6 +63,14 @@ const isProd = process.env.NODE_ENV === 'production';
+ const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+ app.use(cors({ origin: clientOrigin, credentials: true }));
+ app.use((req,res,next)=>{const origin=req.headers.origin;if(origin&&origin!==clientOrigin){res.status(403).json({error:'Cross-origin request denied.'});return;}next();});
++// CSRF defense for browser-cookie authenticated mutations. Bearer-token clients are
++// not ambient-cookie authenticated and may use non-browser clients without Origin.
++app.use((req,res,next)=>{
++  if(!isCsrfOriginAllowed({method:req.method,cookie:req.headers.cookie,origin:req.headers.origin,referer:req.headers.referer,clientOrigin})){
++    res.status(403).json({error:'CSRF origin validation failed.'});return;
++  }
++  next();
++});
+ app.use((req,res,next)=>express.json({limit:req.path.endsWith('/evidence/upload')?'14mb':'300kb'})(req,res,next));
+ app.use((req, res, next) => { res.setHeader('X-Content-Type-Options','nosniff'); res.setHeader('X-Frame-Options','DENY'); res.setHeader('Referrer-Policy','strict-origin-when-cross-origin'); res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()'); res.setHeader('Cache-Control','no-store'); if (isProd) res.setHeader('Strict-Transport-Security','max-age=31536000; includeSubDomains'); next(); });
+ 

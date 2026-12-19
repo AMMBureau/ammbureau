@@ -388,3 +388,14 @@ This record distinguishes repository-committed documentation from locally verifi
 - Added fresh evidence and limitations to issues #54 and #91. No product application source was integrated or merged in this round.
 - Report: `docs/recovery/ROUND218_ROUND23_ARCHIVE_AND_ROUND214_ARTIFACT_REVALIDATION_2026-12-18.md`.
 - Remaining Iteration16 CSRF/index/proxy/CSP/audit requirements, full app source integration, dependency build, MongoDB replica-set and authenticated browser E2E remain open. Production remains **NO-GO**.
+
+
+## Round219 — Round23 cookie-session CSRF origin guard (18 Dec 2026)
+
+- Prepared a focused CSRF guard candidate against the exact Round23 archive, SHA-256 `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`.
+- Cookie-authenticated POST/PUT/PATCH/DELETE mutations now require exact configured Origin, or Referer origin fallback when Origin is absent; missing/malformed origin fails closed. Safe methods and requests without the ambient session cookie are not blocked.
+- Extracted pure helper `server/csrfOrigin.mjs`, TypeScript declaration, Express middleware integration, focused runtime-helper tests, and package scripts.
+- Focused tests: 6/6 passed. Full offline suite: 252/252 passed. Replayed preserved patch on a second fresh exact archive extraction, byte-compared all five changed paths and reran the full suite: 252/252 passed.
+- Patch `recovery/patches/ROUND219_ROUND23_COOKIE_SESSION_CSRF_GUARD.patch`, 12,139 bytes, SHA-256 `859491ceecd5153d78b7e5449d6621f1fbc0bded63024b3befdc7b4db75933de`.
+- Report: `docs/recovery/ROUND219_ROUND23_COOKIE_SESSION_CSRF_GUARD_2026-12-18.md`.
+- This is a recovered-candidate artifact only. It is not integrated into canonical product source; clean dependency installation, full TS/Vite build, live Express/MongoDB runtime, authenticated browser E2E and deployment remain outstanding. Production remains **NO-GO**.

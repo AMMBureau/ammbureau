@@ -246,3 +246,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round218 — fresh Round23 archive and Round214 artifact revalidation (18 Dec 2026)
 - [Round218 revalidation report](./recovery/ROUND218_ROUND23_ARCHIVE_AND_ROUND214_ARTIFACT_REVALIDATION_2026-12-18.md) — records the exact parent archive checksum/ZIP integrity, fresh 246/246 offline candidate test rerun, committed patch Git-blob integrity check, and explicit distinction between artifact identity and patch replay.
+
+## Round219 — Round23 cookie-session CSRF origin guard (18 Dec 2026)
+- [Round219 CSRF candidate report](./recovery/ROUND219_ROUND23_COOKIE_SESSION_CSRF_GUARD_2026-12-18.md) — records a focused cookie-session CSRF guard, exact archive-parent patch replay, 6 focused tests and 252/252 candidate offline tests. Candidate only; not canonical application integration.
+- [Round219 CSRF patch](../recovery/patches/ROUND219_ROUND23_COOKIE_SESSION_CSRF_GUARD.patch) — 12,139-byte patch with SHA-256 recorded in the report; apply only to the exact Round23 parent after independent verification.
