@@ -313,3 +313,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 ## Round228 — historical source archive payload recovery and verification (18 December 2026)
 - [Round228 recovery and checksum verification](./recovery/ROUND228_HISTORICAL_SOURCE_ARCHIVE_RECOVERY_AND_VERIFICATION_2026-12-18.md) — locates the COMPLETE handoff in the Library, verifies all 85 embedded archive hashes/sizes and ZIP CRCs, and verifies the separate Round20, Round23 patch/evidence and Iteration16 artifacts. This corrects Round227's bounded-search availability finding; semantic reconciliation and application integration remain outstanding.
 - P0 tracking: [recover and reconcile the complete AMMB source archive payloads](https://github.com/AMMBureau/ammbureau/issues/160).
+
+
+## Round235 — global Discover geography and live continuation (19 December 2026)
+- [Round235 live continuation and global geography merge](./ROUND235_LIVE_CONTINUATION_AND_GLOBAL_GEOGRAPHY_MERGE_2026-12-19.md) — records PR #170's successful merge, 249-entry ISO 3166-1 dataset, passing PR-head and post-merge CI, the fresh PR #149 patch-identity mismatch, and remaining full-application integration/release blockers.
