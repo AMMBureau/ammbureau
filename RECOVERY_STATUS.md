@@ -1,3 +1,7 @@
+## Latest canonical update — Round238 (19 December 2026)
+
+The live repository reconciliation is recorded in [Round238](docs/ROUND238_LIVE_REPOSITORY_STATE_RECONCILIATION_2026-12-19.md). The latest audited main commit at that checkpoint was `09b41f4fbc593ddea70012aa91202014649faf28`; the recursive tree contained 430 entries. The canonical frontend remains a React/Vite preview workspace, while the root application manifest and complete application bootstrap/routes/services/workers remain absent. The six open PRs were all drafts; none met merge-readiness gates. Recovery governance CI passed but does not constitute application build/runtime acceptance. Production remains **NO-GO**.
+
 ## Latest canonical update — Round233 (19 December 2026)
 
 The live repository audit is recorded in [Round233](docs/ROUND233_LIVE_REPOSITORY_AUDIT_AND_CONTINUATION_2026-12-19.md). It verifies the current preview frontend, selected server foundations, latest merged work (#151, #153, #162–#167), current CI scope, outstanding source-reconciliation holds and whole-project implementation sequence. Production remains **NO-GO**; no complete authenticated application or live ecosystem is certified.
