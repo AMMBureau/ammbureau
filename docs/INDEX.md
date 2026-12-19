@@ -1,3 +1,7 @@
+## Latest live repository audit — Round229 (19 December 2026)
+
+- [Round229 mobile navigation keyboard-accessibility remediation](./ROUND229_MOBILE_NAVIGATION_KEYBOARD_ACCESSIBILITY_REMEDIATION_2026-12-19.md) — records PR #164 merge, hidden closed-sidebar behavior, focus restoration, final PR-head CI results and remaining full-application release gates. Production remains NO-GO.
+
 ## Latest live repository audit — Round228 (19 December 2026)
 
 - [Round228 live repository audit and Discover country-search fix](./ROUND228_LIVE_REPOSITORY_AUDIT_AND_DISCOVER_COUNTRY_FIX_2026-12-19.md) — records PR #163 merge, 195-country exact-ISO search correction, current frontend preview/backend foundation boundaries, CI evidence, open recovery holds and whole-project operationalisation gates. Production remains NO-GO.
