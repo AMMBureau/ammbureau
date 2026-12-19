@@ -162,3 +162,16 @@ This record distinguishes repository-committed documentation from locally verifi
 - Closed stale PRs #85 and #96 as superseded and recorded the clean-base merge on issue #91.
 - **Still outstanding:** transfer and reconcile the complete Round20/Round23 frontend source; implement real authenticated session and tenant context; wire all member/Wali/verification/moderation/community/MAC/MAD/AI-agent modules to verified APIs; implement frontend consent controls, secure messaging/media, localization/RTL, accessibility/browser E2E; restore a genuine dependency lockfile and pass the Vite build. This scaffold does not make the frontend complete or live.
 - Production remains **NO-GO**.
+
+
+## Round190 — responsive frontend workspace scaffold merged (19 Dec 2026)
+
+- PR [#117](https://github.com/AMMBureau/ammbureau/pull/117) was reviewed against its exact head `9d7916b929980bda99223a64388261d18981c02c` and squash-merged to `main`.
+- Merge commit: `3974cc0b5461a73ad491ad35039f6d854cda54f2`.
+- Added a React/Vite frontend workspace under `frontend/`: responsive application shell, Overview and navigation previews for profile, discovery, introductions, Wali/family, verification, reports, services, chapters, events, notifications, MAC, MAD, audit trail, platform settings, moderation and support; hash navigation; keyboard skip link and visible focus treatment; dependency-free navigation/accessibility tests.
+- The PR-head check suite completed successfully (three check runs, including frontend navigation tests); post-merge recovery-governance run [#50428777104](https://github.com/AMMBureau/ammbureau/actions/runs/50428777104) completed successfully.
+- The UI labels itself preview-only. Its account/tenant/role controls are not authentication, tenant resolution or authorization. The module screens do not call live APIs, load member records, submit forms or create operational success. This is not the recovered full Round23 product frontend.
+- Closed stale-base duplicate PR #96 after documenting that its navigation/hash-routing work is superseded by the clean-main PR #117. PR #85 remains draft research/foundation material and is not the complete application.
+- Issue #91 and issue #110 received explicit merge and scope updates.
+- **Still outstanding:** transfer and semantically reconcile the full Round23 frontend/backend source; complete the divergent Round20/Iteration16 review; restore a genuine dependency lockfile and clean install; pass TypeScript/Vite production build; wire authenticated APIs, server-side authorization and tenant scope; implement all feature workflows; run browser E2E, disposable MongoDB integration, accessibility/localization and live authenticated staging. MAC vault, provider adapters, environment sync, release orchestration, autonomous-agent lifecycle, backup/restore and production deployment are not certified.
+- This is an incremental preview foundation, not a production release. Production remains **NO-GO**.
