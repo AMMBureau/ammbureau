@@ -1,3 +1,7 @@
+## Latest live repository audit — Round239 (19 December 2026)
+
+- [Round239 live repository audit and autonomous remediation checkpoint](./ROUND239_LIVE_REPOSITORY_AUDIT_AND_AUTONOMOUS_REMEDIATION_2026-12-19.md) — rechecks the exact main HEAD and 431-entry tree, canonical frontend/server boundaries, merged PR #170 geography coverage, current governance CI, all six open draft PRs, Issue #160 and ordered source-integration/runtime gates. Production remains NO-GO.
+
 ## Latest live repository reconciliation — Round238 (19 December 2026)
 
 - [Round238 live repository state reconciliation](./ROUND238_LIVE_REPOSITORY_STATE_RECONCILIATION_2026-12-19.md) — corrects the Round237 observation boundary with the live main SHA, 430-entry recursive tree, current governance CI scope, six open draft PR dispositions, and explicit source-recovery/product-runtime holds. Production remains NO-GO.
