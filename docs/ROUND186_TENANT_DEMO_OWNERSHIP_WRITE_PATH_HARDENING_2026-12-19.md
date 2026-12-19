@@ -32,3 +32,8 @@ Round184 protected tenant/demo ownership metadata in query updates and `$setOnIn
 ### Integration and release boundary
 
 This patch applies only to the isolated Round20-derived candidate. It has not been applied to canonical application source or a GitHub integration branch. Live MongoDB, authenticated browser E2E, production deployment, MAC vault/provider operations and backup/restore acceptance are not verified. Production remains **NO-GO**.
+
+
+## Round187 archive correction
+
+The first Round186 archive export later supplied to the session was truncated (48,392 bytes) and failed ZIP integrity. It is rejected and must not be used. The complete candidate was rebuilt from the preserved workspace and verified as a 250-file ZIP (1,367,617 bytes), SHA-256 `f8b76324127c5335fde9975d7928fe36f0f3b868ad635d21391616f7f30ed137`. See `docs/ROUND187_ROUND186_ARCHIVE_INTEGRITY_CORRECTION_2026-12-19.md` and the replacement checksum sidecar under `recovery/artifacts/`. The rebuilt workspace rerun passed 266/266 offline tests; the build remains blocked by missing `vite/client` definitions.
