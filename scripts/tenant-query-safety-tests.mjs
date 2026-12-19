@@ -157,3 +157,12 @@ test('tenant middleware disables replacement writes and scopes legacy count oper
   assert.match(source, /pre\('findOneAndReplace',[\s\S]*?findOneAndReplace is disabled for tenant-owned collections/);
   assert.doesNotMatch(source, /'findOneAndReplace'.*'replaceOne'/);
 });
+
+test('member visibility and consent schema defaults preserve fail-closed discovery', () => {
+  const model = fs.readFileSync(new URL('../server/models/Member.ts', import.meta.url), 'utf8');
+  assert.match(model, /profileVisibility:\s*\{\s*type:\s*String,\s*enum:\s*\['members',\s*'private'\],\s*default:\s*'members'\s*\}/);
+  for (const field of ['discoveryBioVisible', 'discoveryDeenVisible', 'discoveryFamilyVisible', 'discoveryGoalsVisible', 'photoConsent']) {
+    assert.match(model, new RegExp(field + ':\\s*\\{\\s*type:\\s*Boolean,\\s*default:\\s*false\\s*\\}'), field + ' must default to no consent');
+  }
+  assert.match(model, /discoveryFieldVisibility:\s*\{\s*type:\s*DiscoveryFieldVisibilitySchema,\s*default:\s*\(\)\s*=>\s*\(\{\}\)\s*\}/);
+});
