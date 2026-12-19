@@ -274,3 +274,9 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 ## Live repository operationalisation checkpoint — 19 December 2026
 
 - [Round226 live repository operationalisation checkpoint](./ROUND226_LIVE_REPOSITORY_OPERATIONALISATION_CHECKPOINT_2026-12-19.md) — fresh 410-entry main-tree audit, frontend preview/build scope, partial backend primitives, open draft PR review, branch-protection gap, and explicit full-application/live-deployment acceptance blockers.
+
+
+## Historical source payload recovery audit — 18 December 2026
+
+- [Round227 historical source payload recovery audit](./ROUND227_HISTORICAL_SOURCE_PAYLOAD_RECOVERY_AUDIT_2026-12-18.md) — verifies the historical 85-archive inventory evidence, records which checksum sidecars/reports are present versus ZIP payloads not found in targeted Library searches, and defines safe recovery and integration gates.
+- GitHub blocker: [P0 recover and SHA-256 verify historical source archive payloads](https://github.com/AMMBureau/ammbureau/issues/undefined).
