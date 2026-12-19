@@ -20,7 +20,7 @@ diff --git a/scripts/offline-contract-tests.mjs b/scripts/offline-contract-tests
 index ea3b356338f389a4ba71c7876fe556763d1db830..c5d2e13bad01b7b319fa466e2aba321c32113adf 100644
 --- a/scripts/offline-contract-tests.mjs
 +++ b/scripts/offline-contract-tests.mjs
-@@ -26,9 +26,9 @@ test('Every tenant-owned model applies isolation middleware; tenant registry is
+@@ -26,7 +26,7 @@ test('Every tenant-owned model applies isolation middleware; tenant registry is
  });
  test('Tenant middleware enforces context on query, aggregation, write and bulk operations',()=>{
   const source=read('server/tenantContext.ts');
@@ -120,7 +120,7 @@ index 4c9b4df0604da5f8856b5acd183978f50329e4e7..c1930611cca003476b8d595311810646
      }
      next();
    });
-@@ -54,38 +63,44 @@ export const tenantIsolationPlugin = (schema: Schema) => {
+@@ -54,42 +63,47 @@ export const tenantIsolationPlugin = (schema: Schema) => {
      return next(new Error('estimatedDocumentCount is not allowed for tenant-owned collections; use countDocuments with tenant context.'));
    });
  
@@ -211,7 +211,7 @@ index 47234253c01e9653c7293969ce1a3ca7ec720d4b..01bb55276666a637afbf22793d8e12d5
    const seen = new Set();
    const inspect = (value) => {
      if (!value || typeof value !== 'object') return false;
-@@ -19,14 +28,19 @@ export function hasUnsafeTenantAggregation(pipeline) {
+@@ -19,13 +28,18 @@ export function hasUnsafeTenantAggregation(pipeline) {
    return inspect(pipeline);
  }
  
