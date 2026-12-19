@@ -427,3 +427,13 @@ This record distinguishes repository-committed documentation from locally verifi
 - `scripts/tenant-query-safety-tests.mjs` now tests both cyclic rejection and shared-reference acceptance.
 - PR-head Tenant query safety and Recovery documentation invariants checks passed. This remains dependency-free source-level verification, not live Mongoose/MongoDB or full application runtime acceptance.
 - Complete recovered application integration, reproducible dependency installation/build, authenticated E2E, MAC lifecycle and autonomous-agent lifecycle remain outstanding. Production remains **NO-GO**.
+
+
+## Round223 update — tenant query overwrite-option guard (19 Dec 2026)
+
+- PR [#153](https://github.com/AMMBureau/ammbureau/pull/153) merged to `main` at `b703ee2840397cb6d008595381522d025d6b6496`.
+- `server/tenantContext.ts` now explicitly rejects tenant query operations configured with `overwrite: true`, in addition to the existing replacement-document and replacement-method denials.
+- `scripts/tenant-query-safety-tests.mjs` asserts the overwrite-option guard.
+- PR-head Tenant query safety and Recovery documentation invariants checks passed.
+- Static inspection found 25 tenant-owned model files register `tenantIsolationPlugin`; global `Tenant.ts` is excluded intentionally. This is not a live Mongoose/MongoDB verification.
+- Full recovered application integration, clean dependency installation/build, replica-set runtime, authenticated E2E, audit/outbox, MAC and autonomous-agent lifecycles remain outstanding. Production remains **NO-GO**.
