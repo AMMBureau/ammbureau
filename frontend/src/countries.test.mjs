@@ -43,3 +43,7 @@ test("global territory coverage includes commonly omitted ISO areas", () => {
   assert.equal(searchCountries("Puerto Rico")[0]?.code, "PR");
   assert.equal(searchCountries("TW")[0]?.name, "Taiwan");
 });
+test("dynamic preview notices are announced politely to assistive technology", () => {
+  const appSource = readFileSync(new URL("./App.tsx", import.meta.url), "utf8");
+  assert.match(appSource, /className="notice" role="status" aria-live="polite"/);
+});
