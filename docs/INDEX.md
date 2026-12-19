@@ -1,3 +1,7 @@
+## Latest fresh recovery-candidate revalidation — Round240 (19 December 2026)
+
+- [Round240 fresh recovery-candidate revalidation](./ROUND240_FRESH_RECOVERY_CANDIDATE_REVALIDATION_2026-12-19.md) — independently re-hashes and CRC-checks the exact Round20, Iteration16 and Round23 artifacts; reruns Round20 offline contracts (244/244) and Iteration16 security/concurrency contracts (126/126) in isolated extractions. Candidate-only evidence; source reconciliation, full build and runtime gates remain open. Production remains NO-GO.
+
 ## Latest live repository audit — Round239 (19 December 2026)
 
 - [Round239 live repository audit and autonomous remediation checkpoint](./ROUND239_LIVE_REPOSITORY_AUDIT_AND_AUTONOMOUS_REMEDIATION_2026-12-19.md) — rechecks the exact main HEAD and 431-entry tree, canonical frontend/server boundaries, merged PR #170 geography coverage, current governance CI, all six open draft PRs, Issue #160 and ordered source-integration/runtime gates. Production remains NO-GO.
