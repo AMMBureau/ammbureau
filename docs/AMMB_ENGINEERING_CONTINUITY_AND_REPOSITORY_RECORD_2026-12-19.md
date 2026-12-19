@@ -368,3 +368,13 @@ This record distinguishes repository-committed documentation from locally verifi
 - The local patch generated from the source changes passed `git apply --check` against a fresh exact archive extraction. The full offline candidate suite passed **246/246**. The repository patch artifact is preserved at `recovery/patches/ROUND214_ITERATION16_TENANT_DEMO_GUARD_RECONCILIATION.patch`; its exact bytes still require independent byte-for-byte replay before promotion.
 - Report: `docs/recovery/ROUND214_ITERATION16_TENANT_DEMO_GUARD_RECONCILIATION_2026-12-19.md`.
 - This is not canonical application integration or runtime verification. Live MongoDB replica-set, authenticated API/browser E2E, full build and registry access remain blockers. Issue #54 remains open; `main` remains unprotected under issue #1; production remains **NO-GO**.
+
+
+## Round215 — frontend navigation search cleanup (18 Dec 2026)
+
+- Fixed a sidebar search inconsistency: section headings are now derived from the role-visible, search-filtered navigation items, so sections with no matching links are not rendered.
+- Added a dependency-free regression assertion to `frontend/tests/mobile-navigation-escape.test.mjs`.
+- PR [#144](https://github.com/AMMBureau/ammbureau/pull/144) squash-merged to `main` at `40b92570c0def11746aac65ec47b30bb3d1205b1`.
+- All three PR-head GitHub Actions checks passed: frontend build, frontend navigation unit tests and recovery documentation invariants. A supplementary local fixture test passed 3/3; it is not represented as a full canonical-source test run.
+- Report: `docs/FRONTEND_NAVIGATION_SEARCH_CLEANUP_2026-12-18.md`.
+- Scope is limited to the preview shell. Recovered product source integration, live authentication/API/data, complete application build, browser E2E and production deployment remain unverified. Production remains **NO-GO**.
