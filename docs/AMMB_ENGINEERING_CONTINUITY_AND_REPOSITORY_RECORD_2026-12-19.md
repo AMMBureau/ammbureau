@@ -399,3 +399,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - Patch `recovery/patches/ROUND219_ROUND23_COOKIE_SESSION_CSRF_GUARD.patch`, 12,139 bytes, SHA-256 `859491ceecd5153d78b7e5449d6621f1fbc0bded63024b3befdc7b4db75933de`.
 - Report: `docs/recovery/ROUND219_ROUND23_COOKIE_SESSION_CSRF_GUARD_2026-12-18.md`.
 - This is a recovered-candidate artifact only. It is not integrated into canonical product source; clean dependency installation, full TS/Vite build, live Express/MongoDB runtime, authenticated browser E2E and deployment remain outstanding. Production remains **NO-GO**.
+
+
+## Round220 — independent Round20 / Round23 / Iteration16 offline revalidation (18 Dec 2026)
+
+- Rehashed and checked ZIP integrity for Round20 (`2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`), Round23 (`84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`) and Iteration16 (`86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`); all three ZIP integrity checks passed.
+- Fresh `npm run test:offline`: Round20 244/244; Round23 + Round219 CSRF candidate 252/252; Iteration16 four chained groups 102 + 9 + 6 + 9 = 126/126. Total 622 passed, 0 failed, 0 skipped.
+- Round219's exact Round23 patch replay and five-file byte comparison passed on a second clean extraction; its full offline suite again passed 252/252.
+- Report: `docs/recovery/ROUND220_ROUND20_ROUND23_ITERATION16_OFFLINE_REVALIDATION_2026-12-18.md`.
+- This is offline candidate evidence only. No dependency install, full TS/Vite build, live API/database, authenticated browser E2E, deployment or restore drill was performed. The source lineages remain divergent and must not be overlaid wholesale. Production remains **NO-GO**.
