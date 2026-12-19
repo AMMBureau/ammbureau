@@ -1,3 +1,10 @@
+# MAC source recovery and provider-independent control plane — 19 December 2026
+
+- [MAC provider-independent deployment control plane](./architecture/MAC_PROVIDER_INDEPENDENT_DEPLOYMENT_CONTROL_PLANE.md) — defines provider-neutral deployment targets, capability negotiation, disconnected dry-run, vault-backed configuration, release orchestration, DNS/registrar separation, backup/recovery and acceptance gates. Architecture only; not implemented.
+- [Exact patch payload availability and MAC vault gates](./recovery/EXACT_PATCH_PAYLOAD_AVAILABILITY_AND_MAC_VAULT_GATES_2026-12-19.md) — distinguishes exact replayable payloads from missing historical artifacts and documents the MAC vault/bootstrap boundary.
+- [MAC source lineage and reconciliation register](./recovery/MAC_SOURCE_LINEAGE_AND_RECONCILIATION_REGISTER_2026-12-19.md) — records verified recovery branches, preserved MAC behaviors, semantic conflicts and remaining implementation gates.
+- **Status:** documentation/recovery evidence only. No live MAC vault, provider adapter, environment sync or release orchestration is certified. Production remains NO-GO.
+
 - [Round119 direct MAC source recovery verification](./recovery/MAC_SOURCE_RECOVERY_ROUND119_2026-12-18.md) — hashes and scans Round20, Round23, Iteration16 and the 85-archive handoff; confirms partial MAC foundations but no vault, Telegram secrets or webhook implementation.
 - [MAC application source recovery audit (18 December 2026)](./MAC_SOURCE_RECOVERY_AUDIT_2026-12-18.md) — records the scan of all 85 preserved archives; no identifiable MAC application module, real secret-vault implementation, or Telegram provisioning route was found in that recovery set. Steps 2–6 remain gated; production NO-GO.
 - [Telegram MAC secret provisioning requirements](./TELEGRAM_MAC_SECRET_PROVISIONING.md) — records the secure, UI-independent provisioning requirements for `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET`, current repository/tooling boundary, fail-closed controls, and acceptance checklist. No secret values are stored; implementation and vault provisioning remain blocked until the MAC source/runtime and vault interface are available.
