@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { COUNTRIES, searchCountries } from "./countries.mjs";
 
-test("country baseline contains 195 unique ISO alpha-2 entries", () => {
-  assert.equal(COUNTRIES.length, 195);
-  assert.equal(new Set(COUNTRIES.map(({ code }) => code)).size, 195);
+test("country and territory dataset contains 249 unique ISO alpha-2 entries", () => {
+  assert.equal(COUNTRIES.length, 249);
+  assert.equal(new Set(COUNTRIES.map(({ code }) => code)).size, 249);
   assert.ok(COUNTRIES.every(({ code, name }) => /^[A-Z]{2}$/.test(code) && name.length > 0));
 });
 
@@ -15,12 +15,19 @@ test("country search matches names case-insensitively and exact codes", () => {
   assert.ok(searchCountries("united").some(({ code }) => code === "GB"));
 });
 
-test("empty country search returns the full baseline", () => {
-  assert.equal(searchCountries("").length, 195);
+test("empty country search returns the full ISO dataset", () => {
+  assert.equal(searchCountries("").length, 249);
 });
 
 test("Discover uses the shared exact-code-first country search helper", () => {
   const appSource = readFileSync(new URL("./App.tsx", import.meta.url), "utf8");
   assert.match(appSource, /import \{ COUNTRIES, searchCountries \} from "\.\/countries\.mjs";/);
   assert.match(appSource, /useMemo\(\(\)=>searchCountries\(countryQuery\),\[countryQuery\]\)/);
+});
+
+test("global territory coverage includes commonly omitted ISO areas", () => {
+  const expected = ["AX", "BQ", "CW", "EH", "FO", "GF", "HK", "MO", "PR", "RE", "TW", "VI"];
+  for (const code of expected) assert.ok(COUNTRIES.some((entry) => entry.code === code), `missing ISO area ${code}`);
+  assert.equal(searchCountries("Puerto Rico")[0]?.code, "PR");
+  assert.equal(searchCountries("TW")[0]?.name, "Taiwan");
 });

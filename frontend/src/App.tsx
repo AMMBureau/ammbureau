@@ -54,17 +54,17 @@ function DiscoverCountryFilters(){
   setSelectedCountries(current=>current.includes(code)?current.filter(item=>item!==code):[...current,code].sort());
  };
  return <section className="panel discover-panel" aria-labelledby="discover-country-heading">
-  <div className="panel-title"><div><h3 id="discover-country-heading">Country preferences</h3><p>Choose one or more countries to include in your discovery search.</p></div><span className="soft-tag">{COUNTRIES.length} countries</span></div>
+  <div className="panel-title"><div><h3 id="discover-country-heading">Country preferences</h3><p>Choose one or more countries or territories to include in your discovery search.</p></div><span className="soft-tag">{COUNTRIES.length} countries & territories</span></div>
   <div className="country-toolbar">
    <label className="country-search"><Search size={16}/><input type="search" value={countryQuery} onChange={event=>setCountryQuery(event.target.value)} placeholder="Search countries or ISO code…" aria-label="Search countries"/></label>
    <button type="button" className="secondary-btn" onClick={()=>setSelectedCountries([])} disabled={selectedCountries.length===0}>Any country / Clear</button>
   </div>
   <p className="country-selection" aria-live="polite">{selectedCountries.length===0?"Any country selected — no country restriction.":selectedCountries.length+" selected: "+selectedCountries.map(code=>COUNTRIES.find(country=>country.code===code)?.name??code).join(", ")}</p>
-  <div className="country-list" role="group" aria-label="Select countries">
+  <div className="country-list" role="group" aria-label="Select countries and territories">
    {visibleCountries.map(country=><label className="country-option" key={country.code}><input type="checkbox" checked={selectedCountries.includes(country.code)} onChange={()=>toggleCountry(country.code)}/><span>{country.name}</span><small>{country.code}</small></label>)}
-   {visibleCountries.length===0&&<p className="country-empty" role="status">No countries match that search.</p>}
+   {visibleCountries.length===0&&<p className="country-empty" role="status">No countries or territories match that search.</p>}
   </div>
-  <p className="country-footnote">Country values use ISO 3166-1 alpha-2 codes. Territories and dependencies are not included in this 195-country baseline.</p>
+  <p className="country-footnote">Country and territory values use assigned ISO 3166-1 alpha-2 codes. The list includes 195 sovereign-state baseline entries and additional territories, dependencies and special areas; politically sensitive designations follow the ISO code labels.</p>
  </section>;
 }
 function App(){
