@@ -157,3 +157,8 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 ## Current canonical source integration status — 19 Dec 2026
 - PR [#87](https://github.com/AMMBureau/ammbureau/pull/87) tenant-isolation source foundation merged to `main` at `c30d32d6ea84f1228d2a516a493324ee7bea7947`; latest tenant/model workflow passed 19/19 and main recovery governance passed.
 - The merged source foundation is not the complete application. Root dependency manifests, server bootstrap/routes/services, complete frontend and live runtime acceptance remain open. See the latest Round186 addendum in the [engineering continuity record](./AMMB_ENGINEERING_CONTINUITY_AND_REPOSITORY_RECORD_2026-12-19.md).
+
+
+## Round187 artifact integrity correction (19 Dec 2026)
+- [Round187 — Round186 candidate archive integrity correction](./ROUND187_ROUND186_ARCHIVE_INTEGRITY_CORRECTION_2026-12-19.md) — rejects the truncated export, records the rebuilt 250-file archive digest and fresh 266-test run, and documents the remaining Vite build blocker.
+- [Verified rebuilt Round186 archive checksum](../recovery/artifacts/AMMB_round20_security_reconciliation_candidate_2026-12-19-round186-rebuilt.zip.sha256).
