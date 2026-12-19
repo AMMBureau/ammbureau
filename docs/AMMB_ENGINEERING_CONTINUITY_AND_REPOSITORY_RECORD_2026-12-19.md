@@ -276,3 +276,14 @@ This record distinguishes repository-committed documentation from locally verifi
 - The four open PRs (#60, #59, #43, #37) remain draft evidence/design-only. None is a complete application integration candidate; no unsafe merge/ready transition was made.
 - The branches API reports `main.protected=false`; direct branch-protection API read returns 403 to the connected GitHub integration. Issue #1 therefore remains an administrator-permission gate, not a resolved configuration.
 - Full details and exact evidence are recorded in [Round193](./ROUND193_LIVE_REPOSITORY_AND_BRANCH_GOVERNANCE_RECHECK_2026-12-19.md). The complete app transfer, root dependency graph, authenticated runtime, MAC and autonomous-agent lifecycle remain outstanding. Production remains **NO-GO**.
+
+
+## Independent Round20 / Round23 / Iteration16 archive and build recheck
+
+- Materialized the exact preserved archives from the project Library and independently verified SHA-256, ZIP integrity and normalized file inventories: Round20 (233 files; SHA-256 `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`), Round23 (239 files; SHA-256 `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`), and Iteration16 (163 files; SHA-256 `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`).
+- Round20/Round23 comparison: 233 shared paths, 231 byte-identical, two different, six Round23-only. Round20/Iteration16 comparison: 114 shared paths, 48 byte-identical, 66 different, 119 Round20-only and 49 Iteration16-only.
+- Independently reran Round23 offline tests: 246 passed; Iteration16 offline tests: 117 passed across three chained groups. JavaScript syntax sweeps passed for both candidates.
+- Round23 production build remains blocked by missing `vite/client` definitions. Runtime preflight remains 0/15: dependencies and lockfile absent, Docker/Podman/MongoDB/ClamAV tools unavailable, and npm registry DNS returns `ECONNREFUSED`. No lockfile was fabricated.
+- Round20/Round23 retain the inspected shared product frontend and backend core; Iteration16 contains materially different security-sensitive bootstrap, authorization, tenant-context and security files plus privacy/aggregation guard modules. All 66 shared-path divergences require semantic review. Preserve both stronger Iteration16 security controls and product flows absent from Iteration16; do not overlay archives.
+- Full report: [Round194 independent source archive and build recheck](./recovery/ROUND194_INDEPENDENT_SOURCE_ARCHIVE_AND_BUILD_RECHECK.md).
+- Evidence-only change. No application source was imported, no runtime/live deployment was claimed, and production remains **NO-GO**.
