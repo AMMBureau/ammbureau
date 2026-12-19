@@ -70,6 +70,8 @@ function DiscoverCountryFilters(){
 function App(){
  const [area,setAreaState]=useState<Area>(readAreaFromHash),[role,setRole]=useState("User"),[mobile,setMobile]=useState(false),[dark,setDark]=useState(false),[query,setQuery]=useState("");
  const menuButtonRef=useRef<HTMLButtonElement>(null);
+ const sidebarRef=useRef<HTMLElement>(null);
+ const closeMenuButtonRef=useRef<HTMLButtonElement>(null);
  const wasMobileOpen=useRef(false);
  const setArea=(next:Area)=>{
   setAreaState(next);
@@ -77,16 +79,30 @@ function App(){
   if(window.location.hash!==nextHash) window.history.pushState({area:next},"",nextHash);
  };
  useEffect(()=>{
+  if(mobile&&!wasMobileOpen.current) closeMenuButtonRef.current?.focus();
   if(wasMobileOpen.current&&!mobile) menuButtonRef.current?.focus();
   wasMobileOpen.current=mobile;
  },[mobile]);
  useEffect(()=>{
   if(!mobile) return;
-  const closeOnEscape=(event:KeyboardEvent)=>{
-   if(event.key==="Escape") setMobile(false);
+  const containDrawerFocus=(event:KeyboardEvent)=>{
+   if(event.key==="Escape"){
+    event.preventDefault();
+    setMobile(false);
+    return;
+   }
+   if(event.key!=="Tab") return;
+   const focusable=sidebarRef.current?.querySelectorAll<HTMLElement>(
+    'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+   );
+   const items=Array.from(focusable??[]).filter(item=>item.getClientRects().length>0);
+   if(items.length===0){event.preventDefault();return;}
+   const first=items[0],last=items[items.length-1],active=document.activeElement;
+   if(event.shiftKey&&(active===first||!sidebarRef.current?.contains(active))){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&(active===last||!sidebarRef.current?.contains(active))){event.preventDefault();first.focus();}
   };
-  window.addEventListener("keydown",closeOnEscape);
-  return ()=>window.removeEventListener("keydown",closeOnEscape);
+  window.addEventListener("keydown",containDrawerFocus);
+  return ()=>window.removeEventListener("keydown",containDrawerFocus);
  },[mobile]);
  useEffect(()=>{
   const syncFromLocation=()=>{
@@ -108,8 +124,8 @@ function App(){
  const groups=[...new Set(filtered.map(n=>n.group))];
  return <div className={dark?"app dark":"app"}>
   <a className="skip-link" href="#main-content">Skip to main content</a>
-  <aside className={mobile?"sidebar open":"sidebar"}>
-   <div className="brand"><div className="brand-mark">A</div><div><strong>AMMB</strong><small>Marriage Bureau</small></div><button className="icon-btn close-nav" type="button" onClick={()=>setMobile(false)} aria-label="Close menu"><X size={18}/></button></div>
+  <aside ref={sidebarRef} className={mobile?"sidebar open":"sidebar"}>
+   <div className="brand"><div className="brand-mark">A</div><div><strong>AMMB</strong><small>Marriage Bureau</small></div><button ref={closeMenuButtonRef} className="icon-btn close-nav" type="button" onClick={()=>setMobile(false)} aria-label="Close menu"><X size={18}/></button></div>
    <div className="tenant"><span className="tenant-dot"/><div><b>Preview workspace</b><small>Tenant context is not connected</small></div><ChevronDown size={15}/></div>
    <div className="nav-search"><Search size={16}/><input aria-label="Find a page" placeholder="Find a page..." value={query} onChange={e=>setQuery(e.target.value)}/></div>
    <nav id="primary-navigation" aria-label="Primary navigation">{groups.map(group=><section className="nav-group" key={group}><p>{group}</p>{filtered.filter(n=>n.group===group).map(n=><button key={n.label} type="button" aria-current={area===n.label?"page":undefined} className={area===n.label?"nav-link active":"nav-link"} onClick={()=>{setArea(n.label);setMobile(false)}}><n.icon size={17}/><span>{n.label}</span></button>)}</section>)}{filtered.length===0&&<p className="nav-empty" role="status">No pages match “{query}”.</p>}</nav>
