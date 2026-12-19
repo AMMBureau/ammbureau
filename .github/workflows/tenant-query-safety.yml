@@ -1,0 +1,37 @@
+name: Tenant query safety
+on:
+  pull_request:
+    paths:
+      - 'server/tenantContext.ts'
+      - 'server/models/**'
+      - 'server/tenantQuerySafety.mjs'
+      - 'server/tenantQuerySafety.d.mts'
+      - 'scripts/tenant-query-safety-tests.mjs'
+      - 'scripts/tenant-model-registration-tests.mjs'
+      - '.github/workflows/tenant-query-safety.yml'
+  push:
+    branches:
+      - 'backend/p0-tenant-query-guard-main'
+    paths:
+      - 'server/tenantContext.ts'
+      - 'server/models/**'
+      - 'server/tenantQuerySafety.mjs'
+      - 'server/tenantQuerySafety.d.mts'
+      - 'scripts/tenant-query-safety-tests.mjs'
+      - 'scripts/tenant-model-registration-tests.mjs'
+      - '.github/workflows/tenant-query-safety.yml'
+permissions:
+  contents: read
+jobs:
+  tenant-query-safety:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run dependency-free tenant safety and model registration tests
+        run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-model-registration-tests.mjs

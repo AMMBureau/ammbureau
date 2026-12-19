@@ -1,0 +1,16 @@
+import mongoose, { Schema } from 'mongoose';
+import { tenantIsolationPlugin } from '../tenantContext.js';
+const ErasureLegalHoldSchema = new Schema({
+  targetType: { type: String, enum: ['account', 'moderation_case', 'tenant'], required: true },
+  targetId: { type: String, required: true, maxlength: 80 },
+  reason: { type: String, required: true, trim: true, minlength: 10, maxlength: 2000 },
+  authorityReference: { type: String, trim: true, maxlength: 300 },
+  createdBy: { type: Schema.Types.ObjectId, ref: 'Account', required: true },
+  createdAt: { type: Date, default: Date.now }, expiresAt: Date,
+  active: { type: Boolean, default: true, index: true },
+  releasedBy: { type: Schema.Types.ObjectId, ref: 'Account' }, releasedAt: Date,
+  releaseReason: { type: String, trim: true, maxlength: 1000 },
+}, { timestamps: true });
+ErasureLegalHoldSchema.plugin(tenantIsolationPlugin);
+ErasureLegalHoldSchema.index({ tenantId: 1, targetType: 1, targetId: 1, active: 1 });
+export default mongoose.models.ErasureLegalHold || mongoose.model('ErasureLegalHold', ErasureLegalHoldSchema);
