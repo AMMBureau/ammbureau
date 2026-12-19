@@ -1,3 +1,15 @@
+# Current canonical engineering record — 19 December 2026
+
+**Release decision: NO-GO.** Latest engineering, security-reconciliation, source-lineage, frontend-branch, MAC, artifact and verification facts are recorded in the [canonical engineering record](docs/AMMB_CANONICAL_ENGINEERING_RECORD_2026-12-19.md).
+
+- Latest isolated Round20-derived candidate: selective Round123 tenant hardening; 263/263 offline tests pass on fresh extraction.
+- Candidate archive SHA-256: `cbd3715b7c634defd555a64e4427c8a150aeb7b7bfe84c609ca9cf3be3d95be1`. The binary ZIP is **not yet uploaded to this repository**; the canonical record documents the verified transfer requirement.
+- Three frontend integration/recovery branches share the same 9,483-byte preview shell; none is the complete recovered application.
+- Dependency-backed production build remains blocked by missing `vite/client` types and unavailable dependency installation.
+- Complete application source transfer, live authenticated runtime acceptance, MAC vault/provider integrations and deployment lifecycle remain outstanding.
+
+---
+
 # Current recovery status — 11 December 2026
 
 **Release decision: NO-GO.** Canonical `main` remains recovery/governance documentation, not an integrated runnable AMMB application.
