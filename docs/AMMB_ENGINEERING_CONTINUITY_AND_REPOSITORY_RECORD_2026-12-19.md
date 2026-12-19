@@ -323,3 +323,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - Report: [Round209 independent offline candidate test rerun](./recovery/ROUND209_INDEPENDENT_OFFLINE_CANDIDATE_TEST_RERUN_2026-12-19.md).
 - These are preserved-candidate tests only, not canonical-main tests. No recovered application source was integrated, no lockfile was fabricated, and no live runtime or production readiness is claimed.
 - Full source reconciliation, complete frontend/backend integration, reproducible full-app build, authenticated API/browser E2E, MongoDB replica-set verification, MAC vault/provider lifecycle, Telegram integration and autonomous-agent lifecycle remain outstanding. Production remains **NO-GO**.
+
+
+## Round210 — recovered application build blocker recheck (19 Dec 2026)
+
+- Re-ran `npm run build` in the preserved Round20, Round23 and Iteration16 workspaces with Node.js 22.16.0/npm 10.9.2.
+- All three exited 2 at TypeScript startup with TS2688: cannot find type definition file for `vite/client`. No `node_modules` directory was present in any extracted workspace, and later server/Vite build stages were not reached.
+- This confirms the build blocker remains; it does not prove current registry availability. No lockfile was fabricated.
+- Report: [Round210 recovered application build blocker recheck](./recovery/ROUND210_RECOVERED_APPLICATION_BUILD_BLOCKER_RECHECK_2026-12-19.md).
+- Offline candidate tests remain distinct from production builds. Full app source remains unintegrated into canonical `main`; live authenticated runtime remains unverified. Production remains **NO-GO**.
