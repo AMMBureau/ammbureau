@@ -206,3 +206,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - The detailed hashes, paths, commands and next integration gates are recorded in [Round192](./ROUND192_LIBRARY_SOURCE_ARCHIVE_REVALIDATION_2026-12-19.md).
 - **Next P0:** complete semantic review of the 66 divergent shared paths and 49 Iteration16-only paths; then transfer the reconciled full source to a dedicated integration branch, verify every file hash, restore the complete dependency graph and run full application builds/runtime acceptance.
 - The isolated preview frontend build is now verified via PR #120, but the complete app remains unintegrated. Production remains **NO-GO**.
+
+
+## Round192 — whole-project operationalisation and recovery evidence indexed (19 Dec 2026)
+
+- Rebuilt the historical documentation-only content from stale PR #100 on clean branch `docs/whole-project-operationalisation-current-main-2026-12-19`, based on current `main`.
+- Preserved seven dated records: the 16 December whole-project operationalisation plan and recovery lineage checkpoint; the 17 December Iteration16 candidate validation; and the 18 December recovery candidate comparison, whole-project frontend/live-lifecycle recheck, frontend branch inventory and module completion/acceptance matrix.
+- The 18 December reports are historical snapshots; their PR inventories and source-tree statements are not current status. The latest 19 December integrations are recorded separately in this continuity record.
+- Indexed all seven documents in `docs/INDEX.md`. These records preserve source hashes, candidate-only test evidence, module acceptance vocabulary and the distinction between candidate-present, integrated, built, runtime-tested and operational.
+- Documentation only. No application source or runtime behavior is changed. Production remains **NO-GO**.
