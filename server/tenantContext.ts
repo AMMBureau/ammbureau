@@ -58,20 +58,20 @@ export const tenantIsolationPlugin = (schema: Schema) => {
     const update: any = this.getUpdate();
     if (hasUnsafeTenantUpdate(update)) return next(new Error('Unsafe tenant ownership mutation or update pipeline is disabled for tenant-owned collections.'));
     if (update && typeof update === 'object') {
-      const isReplacement = !Object.keys(update).some((key) => key.startsWith('
-        for (const [operator, values] of Object.entries(update)) {
-          if (operator === '$setOnInsert') {
-            const setOnInsert = values as any;
-            if (setOnInsert?.tenantId && String(setOnInsert.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant upsert denied.'));
-            if (setOnInsert) {
-              setOnInsert.tenantId = scope.tenantId;
-              setOnInsert.demoBatchId = scope.demoBatchId || undefined;
-              setOnInsert.isDemoData = Boolean(scope.demoBatchId);
-            }
-            continue;
+      const isReplacement = !Object.keys(update).some((key) => key.startsWith('$'));
+      if (isReplacement) return next(new Error('Replacement updates are disabled for tenant-owned collections. Use validated operator updates.'));
+      for (const [operator, values] of Object.entries(update)) {
+        if (operator === '$setOnInsert') {
+          const setOnInsert = values as any;
+          if (setOnInsert?.tenantId && String(setOnInsert.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant upsert denied.'));
+          if (setOnInsert) {
+            setOnInsert.tenantId = scope.tenantId;
+            setOnInsert.demoBatchId = scope.demoBatchId || undefined;
+            setOnInsert.isDemoData = Boolean(scope.demoBatchId);
           }
-          if (values && typeof values === 'object' && Object.prototype.hasOwnProperty.call(values, 'tenantId')) return next(new Error('Tenant ownership cannot be changed through tenant-scoped updates.'));
+          continue;
         }
+        if (values && typeof values === 'object' && Object.prototype.hasOwnProperty.call(values, 'tenantId')) return next(new Error('Tenant ownership cannot be changed through tenant-scoped updates.'));
       }
       if (this.getOptions().upsert) {
         update.$setOnInsert = { ...(update.$setOnInsert || {}), demoBatchId: scope.demoBatchId || undefined, isDemoData: Boolean(scope.demoBatchId) };
@@ -85,37 +85,6 @@ export const tenantIsolationPlugin = (schema: Schema) => {
   schema.pre('replaceOne', async function () { throw new Error('replaceOne is disabled for tenant-owned collections.'); });
   schema.pre('findOneAndReplace', async function () { throw new Error('findOneAndReplace is disabled for tenant-owned collections.'); });
 
-  schema.pre('deleteOne', { document: true, query: false }, function (next) {
-    const scope = currentTenant();
-    if (!scope) return next(new Error('Tenant context is required for tenant-owned deletes.'));
-    if (String((this as any).tenantId) !== scope.tenantId) return next(new Error('Cross-tenant document delete denied.'));
-    next();
-  });
-};
-));
-      if (isReplacement) return next(new Error('Replacement updates are disabled for tenant-owned collections. Use validated operator updates.'));
-      else {
-        for (const [operator, values] of Object.entries(update)) {
-          if (operator === '$setOnInsert') {
-            const setOnInsert = values as any;
-            if (setOnInsert?.tenantId && String(setOnInsert.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant upsert denied.'));
-            if (setOnInsert) {
-              setOnInsert.tenantId = scope.tenantId;
-              setOnInsert.demoBatchId = scope.demoBatchId || undefined;
-              setOnInsert.isDemoData = Boolean(scope.demoBatchId);
-            }
-            continue;
-          }
-          if (values && typeof values === 'object' && Object.prototype.hasOwnProperty.call(values, 'tenantId')) return next(new Error('Tenant ownership cannot be changed through tenant-scoped updates.'));
-        }
-      }
-      if (this.getOptions().upsert) {
-        update.$setOnInsert = { ...(update.$setOnInsert || {}), demoBatchId: scope.demoBatchId || undefined, isDemoData: Boolean(scope.demoBatchId) };
-      }
-    }
-    this.where({ tenantId: scope.tenantId });
-    next();
-  });
   schema.pre('deleteOne', { document: true, query: false }, function (next) {
     const scope = currentTenant();
     if (!scope) return next(new Error('Tenant context is required for tenant-owned deletes.'));
