@@ -235,3 +235,8 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round213 — recovered audit-helper call-site inventory (19 Dec 2026)
 - [Round213 — audit-helper call-site inventory](./recovery/ROUND213_AUDIT_HELPER_CALLSITE_INVENTORY_2026-12-19.md) — pins the Round23 `server/index.ts` SHA-256 and enumerates 63 shared audit-helper invocations across 60 source lines, including 51 route declarations and 9 internal call-site lines. Static inventory only; transactional behavior and failure-injection acceptance remain open under issue #32.
+
+
+## Round214 — Iteration16 tenant/demo guard reconciliation (19 Dec 2026)
+- [Round214 reconciliation report](./recovery/ROUND214_ITERATION16_TENANT_DEMO_GUARD_RECONCILIATION_2026-12-19.md) — records the focused Round23/Iteration16 tenant isolation and demo metadata hardening candidate, its six changed paths, offline test result and explicit replay/runtime limitations.
+- [Round214 patch artifact](../recovery/patches/ROUND214_ITERATION16_TENANT_DEMO_GUARD_RECONCILIATION.patch) — preserved candidate patch; independently verify its exact bytes and parent applicability before sequential replay.
