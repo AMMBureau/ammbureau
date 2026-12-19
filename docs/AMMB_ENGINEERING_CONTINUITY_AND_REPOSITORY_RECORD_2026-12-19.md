@@ -314,3 +314,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - All three PR checks passed, including frontend npm ci, TypeScript/Vite production build and frontend tests.
 - Detailed record: `docs/ROUND208_FRONTEND_MOBILE_NAVIGATION_ACCESSIBILITY_2026-12-19.md`.
 - Scope is limited to the navigation preview. The full recovered application frontend/backend, live authentication, tenant authorization and connected module APIs remain unintegrated/unverified. Production remains **NO-GO**.
+
+
+## Round209 — independent offline candidate test rerun (19 Dec 2026)
+
+- Freshly reran `npm run test:offline` in the preserved Round20, Round23 and Iteration16 extracted workspaces with Node.js 22.16.0 and npm 10.9.2.
+- Results: Round20 **244/244**, Round23 **246/246**, Iteration16 **126/126** passed; zero failures or skips. Iteration16's result is the sum of its four chained test groups (102 + 9 + 6 + 9). This supersedes the older 117-test continuity count.
+- Report: [Round209 independent offline candidate test rerun](./recovery/ROUND209_INDEPENDENT_OFFLINE_CANDIDATE_TEST_RERUN_2026-12-19.md).
+- These are preserved-candidate tests only, not canonical-main tests. No recovered application source was integrated, no lockfile was fabricated, and no live runtime or production readiness is claimed.
+- Full source reconciliation, complete frontend/backend integration, reproducible full-app build, authenticated API/browser E2E, MongoDB replica-set verification, MAC vault/provider lifecycle, Telegram integration and autonomous-agent lifecycle remain outstanding. Production remains **NO-GO**.
