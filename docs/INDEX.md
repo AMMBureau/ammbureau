@@ -216,3 +216,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round193 live repository and branch-governance recheck (19 Dec 2026)
 - [Round193 — current main tree, source-branch audit, open PRs and branch-protection boundary](./ROUND193_LIVE_REPOSITORY_AND_BRANCH_GOVERNANCE_RECHECK_2026-12-19.md) — confirms the full app is not uploaded; open PRs are evidence/design drafts; main protection is disabled and the connected integration lacks permission to configure it.
+
+## Independent Round20 / Round23 / Iteration16 recheck
+- [Round194 — independent source archive and build recheck](./recovery/ROUND194_INDEPENDENT_SOURCE_ARCHIVE_AND_BUILD_RECHECK.md) — freshly hashes and validates the three preserved archives, reproduces 246 Round23 and 117 Iteration16 offline tests, checks JavaScript syntax, and records the exact remaining build/runtime blockers. Candidate-only evidence; no full source integration is claimed.
+
