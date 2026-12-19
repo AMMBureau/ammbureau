@@ -455,3 +455,14 @@ This record distinguishes repository-committed documentation from locally verifi
 - Fresh builds in all three candidate roots fail at TS2688 for missing vite/client; npm registry metadata request returns EAI_AGAIN. No dependencies or lockfile were generated.
 - 616 offline tests and 170 .mjs syntax checks passed across the three isolated candidates (Round224). This is not integrated-main or runtime acceptance.
 - The 66 divergent shared files and Iteration16-only/Round20-only sets require semantic reconciliation; no wholesale overlay. Active-request unique indexes must be reconciled with route handling and duplicate preflights. Full product source integration remains outstanding; production NO-GO.
+
+
+## Round233 update — live repository audit and whole-project continuation (19 Dec 2026)
+
+- Added [Round233 live repository audit](../docs/ROUND233_LIVE_REPOSITORY_AUDIT_AND_CONTINUATION_2026-12-19.md) after a fresh recursive inspection of canonical `main`, frontend/server tree, package manifests, CI workflows, recent PRs and open recovery PRs.
+- Corrected the active continuity snapshot: current `main` contains a buildable frontend preview workspace and selected tenant/privacy server foundations, but not the complete recovered application, root dependency graph, application bootstrap/routes/workers or authenticated live runtime.
+- Verified recent merged work #151, #153 and #162–#167, including 195-country Discover search and mobile navigation accessibility fixes. Latest inspected main-branch frontend build/test and recovery-governance workflows passed within their configured scopes.
+- Preserved open-PR holds: #149 has a repository-vs-local patch blob SHA mismatch; #59/#60/#43/#37 remain evidence/design/partial-source candidates, not eligible complete-source merges.
+- Reaffirmed the 66-path Round20/Iteration16 semantic divergence, 119 Round20-only paths and 49 Iteration16-only paths; no wholesale overlay is safe.
+- Next sequence: semantic source reconciliation, exact payload recovery, dedicated integration branch, authentic root dependencies/build, authenticated API/database and full frontend wiring, MAC/Telegram lifecycle, autonomous-agent lifecycle, then authenticated staging and restore acceptance.
+- Production remains **NO-GO**. No secrets were added; no deployment or live authenticated lifecycle is claimed.
