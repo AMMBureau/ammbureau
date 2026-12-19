@@ -25,6 +25,8 @@ Overview, member profile, discovery, introductions, Wali/family, verification, r
 - Preview buttons do not submit member data, create records, send help requests or report fake success.
 - No live member data is loaded by this shell.
 
+The preview shell uses system fonts and does not load third-party font assets, avoiding unnecessary external requests from member/admin browsers.
+
 ## Required integration before live use
 
 Wire each area to its verified backend route and enforce tenant, chapter, role, consent, ownership and step-up authorization server-side. Add loading, empty, error and retry states; validate response schemas; clear tenant-scoped client caches on logout and tenant switch; and add browser E2E coverage for member and administrative flows.
