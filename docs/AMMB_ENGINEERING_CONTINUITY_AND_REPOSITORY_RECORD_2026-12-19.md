@@ -206,3 +206,10 @@ This record distinguishes repository-committed documentation from locally verifi
 - The detailed hashes, paths, commands and next integration gates are recorded in [Round192](./ROUND192_LIBRARY_SOURCE_ARCHIVE_REVALIDATION_2026-12-19.md).
 - **Next P0:** complete semantic review of the 66 divergent shared paths and 49 Iteration16-only paths; then transfer the reconciled full source to a dedicated integration branch, verify every file hash, restore the complete dependency graph and run full application builds/runtime acceptance.
 - The isolated preview frontend build is now verified via PR #120, but the complete app remains unintegrated. Production remains **NO-GO**.
+
+
+## Round191 — fail-closed member profile visibility (19 Dec 2026)
+
+- Hardened `projectDiscoverableMember()` so a profile is discoverable only when `profileVisibility === 'members'`. Missing, malformed or unknown visibility now returns `null`; it no longer exposes even the base identity projection.
+- Added regression tests for missing and unknown visibility and made the standard test fixture explicit about `members` visibility.
+- This closes a source-level default-deny gap in the Round189 privacy helper. It does not wire the helper into authenticated discovery routes or implement frontend consent controls. Route-level tenant/chapter enforcement, audit/outbox, MongoDB/API integration and browser E2E remain open. Production remains **NO-GO**.
