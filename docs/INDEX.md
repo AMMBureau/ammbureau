@@ -317,3 +317,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round235 — global Discover geography and live continuation (19 December 2026)
 - [Round235 live continuation and global geography merge](./ROUND235_LIVE_CONTINUATION_AND_GLOBAL_GEOGRAPHY_MERGE_2026-12-19.md) — records PR #170's successful merge, 249-entry ISO 3166-1 dataset, passing PR-head and post-merge CI, the fresh PR #149 patch-identity mismatch, and remaining full-application integration/release blockers.
+
+
+## Round236 — independent archive, offline-test and build recheck (19 December 2026)
+- [Round236 independent archive/test/build recheck](./ROUND236_INDEPENDENT_ARCHIVE_TEST_AND_BUILD_RECHECK_2026-12-19.md) — independently verifies Round20, Round23 and Iteration16 ZIP hashes/CRC; reproduces 244/246/126 offline candidate tests; records all three TS2688 build blockers and the 66-path semantic reconciliation hold.
