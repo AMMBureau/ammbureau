@@ -1,0 +1,50 @@
+name: AMMB frontend dependency lockfile and build
+
+on:
+  push:
+    branches:
+      - "frontend/lockfile-bootstrap-clean-main-2026-12-19"
+    paths:
+      - "frontend/package.json"
+      - "frontend/src/**"
+      - ".github/workflows/frontend-dependency-lockfile.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-dependency-lockfile.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  frontend-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate authentic npm lockfile
+        run: npm install --package-lock-only --no-audit --no-fund --prefix frontend
+      - name: Install exactly from generated lockfile
+        run: npm ci --no-audit --no-fund --prefix frontend
+      - name: Type-check and build frontend
+        run: npm run build --prefix frontend
+      - name: Run frontend contract tests
+        run: npm test --prefix frontend
+      - name: Commit generated lockfile on the dedicated bootstrap branch
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "build(frontend): add registry-generated dependency lockfile"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
