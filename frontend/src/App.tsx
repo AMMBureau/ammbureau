@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { parseAreaHash } from "./navigation.mjs";
-import { COUNTRIES } from "./countries.mjs";
+import { COUNTRIES, searchCountries } from "./countries.mjs";
 import { Activity, Bell, BookOpen, CalendarDays, ChevronDown, CircleHelp, ClipboardCheck, Compass, FileText, HeartHandshake, Home, Layers, LayoutDashboard, LogOut, Menu, MessageCircle, Moon, Search, Settings, Shield, ShieldCheck, Sparkles, Users, Wallet, X } from "lucide-react";
 
 type Area = "Overview"|"My profile"|"Discover"|"Introductions"|"Wali & family"|"Verification"|"Reports"|"Services"|"Chapters"|"Events"|"Notifications"|"MAC"|"MAD"|"Audit trail"|"Platform settings"|"Moderation"|"Help & support";
@@ -49,11 +49,7 @@ function readAreaFromHash():Area{
 function DiscoverCountryFilters(){
  const [countryQuery,setCountryQuery]=useState("");
  const [selectedCountries,setSelectedCountries]=useState<string[]>([]);
- const visibleCountries=useMemo(()=>{
-  const normalized=countryQuery.trim().toLocaleLowerCase();
-  if(!normalized) return COUNTRIES;
-  return COUNTRIES.filter(country=>country.name.toLocaleLowerCase().includes(normalized)||country.code.toLocaleLowerCase()===normalized);
- },[countryQuery]);
+ const visibleCountries=useMemo(()=>searchCountries(countryQuery),[countryQuery]);
  const toggleCountry=(code:string)=>{
   setSelectedCountries(current=>current.includes(code)?current.filter(item=>item!==code):[...current,code].sort());
  };
