@@ -344,3 +344,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round243 — frontend accessibility and source-archive revalidation (19 December 2026)
 - [Round243 frontend accessibility and source-archive revalidation](./ROUND243_FRONTEND_ACCESSIBILITY_AND_SOURCE_ARCHIVE_REVALIDATION_2026-12-19.md) — records the passing 23-test frontend build, accessible live-region status notices, independent Round20/Iteration16/Round23 archive SHA-256 and ZIP CRC checks, the 66-path divergence matrix, and the continued full-application integration and production NO-GO gates.
+
+## Round244 — Round20 / Iteration16 semantic security triage (19 December 2026)
+- [Round244 source security triage](./ROUND244_ROUND20_ITERATION16_SECURITY_SEMANTIC_TRIAGE_2026-12-19.md) — records independently verified archive hashes/ZIP integrity, exact 66-path divergence counts, and concrete security/product-scope regressions and improvements that prohibit a wholesale Iteration16 overlay.
