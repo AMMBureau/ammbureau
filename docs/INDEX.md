@@ -279,4 +279,9 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 ## Historical source payload recovery audit — 18 December 2026
 
 - [Round227 historical source payload recovery audit](./ROUND227_HISTORICAL_SOURCE_PAYLOAD_RECOVERY_AUDIT_2026-12-18.md) — verifies the historical 85-archive inventory evidence, records which checksum sidecars/reports are present versus ZIP payloads not found in targeted Library searches, and defines safe recovery and integration gates.
-- GitHub blocker: [P0 recover and SHA-256 verify historical source archive payloads](https://github.com/AMMBureau/ammbureau/issues/undefined).
+- GitHub blocker: [P0 recover and SHA-256 verify historical source archive payloads](https://github.com/AMMBureau/ammbureau/issues/160).
+
+
+## Round228 — historical source archive payload recovery and verification (18 December 2026)
+- [Round228 recovery and checksum verification](./recovery/ROUND228_HISTORICAL_SOURCE_ARCHIVE_RECOVERY_AND_VERIFICATION_2026-12-18.md) — locates the COMPLETE handoff in the Library, verifies all 85 embedded archive hashes/sizes and ZIP CRCs, and verifies the separate Round20, Round23 patch/evidence and Iteration16 artifacts. This corrects Round227's bounded-search availability finding; semantic reconciliation and application integration remain outstanding.
+- P0 tracking: [recover and reconcile the complete AMMB source archive payloads](https://github.com/AMMBureau/ammbureau/issues/160).
