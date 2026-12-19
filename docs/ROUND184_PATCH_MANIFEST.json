@@ -1,0 +1,41 @@
+{
+  "patch_id": "AMMB-ROUND184-SET-ON-INSERT-TENANT-METADATA-HARDENING",
+  "date": "2026-12-19",
+  "base_candidate_sha256": "cbd3715b7c634defd555a64e4427c8a150aeb7b7bfe84c609ca9cf3be3d95be1",
+  "changes": [
+    {
+      "path": "server/tenantQuerySafety.mjs",
+      "size_bytes": 3164,
+      "sha256": "a6c777e0d3cd713935f6587f5b3b0157a4feea33204a1184f72904804b4226b8"
+    },
+    {
+      "path": "server/tenantContext.ts",
+      "size_bytes": 5927,
+      "sha256": "c74be336cb68220b6efba002d4ea3a0c68d3d8a1c063f8825b368605fcbdce2a"
+    },
+    {
+      "path": "scripts/tenant-query-safety-tests.mjs",
+      "size_bytes": 3741,
+      "sha256": "1c7715b7fc482f230b27657ffe8617963432a8400b7609c17b025f91b9dcab87"
+    },
+    {
+      "path": "scripts/tenant-boundary-contract-tests.mjs",
+      "size_bytes": 3321,
+      "sha256": "9d3c1671b0f44b03255bdac0bc37cbd652b32626975bc2513758407b99736751"
+    },
+    {
+      "path": "docs/ROUND184_SET_ON_INSERT_TENANT_METADATA_HARDENING_2026-12-19.md",
+      "size_bytes": 2247,
+      "sha256": "324d4982693c126a7fed5ee067cee03059ef50107afe3c0cb2d3c4217457ec7d"
+    }
+  ],
+  "verification": {
+    "focused_tenant_tests": 12,
+    "offline_tests_passed": 264,
+    "offline_tests_failed": 0,
+    "offline_tests_skipped": 0,
+    "build_exit_code": 2,
+    "build_blocker": "TS2688: Cannot find type definition file for 'vite/client'"
+  },
+  "integration_status": "isolated candidate only; not committed as application source"
+}
