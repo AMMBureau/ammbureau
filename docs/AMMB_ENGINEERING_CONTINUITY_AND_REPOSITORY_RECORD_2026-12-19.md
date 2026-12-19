@@ -258,3 +258,11 @@ This record distinguishes repository-committed documentation from locally verifi
 - The imported content is candidate-only evidence (Round185–205) and does not include the full product source snapshot or historical source patch payloads. Its offline test counts/build blockers remain historical candidate evidence, not canonical-main build/runtime proof.
 - This follows the PR #117 preview-shell merge and PR #120 isolated frontend lockfile/build merge; neither is the recovered complete product frontend.
 - Exact Round185–205 source payload replay, Round20/Round23/Iteration16 reconciliation, full frontend/backend integration, authenticated API/database/browser tests, MAC vault/provider lifecycle and autonomous-agent lifecycle remain outstanding. Production remains **NO-GO**.
+
+
+## Round39/Round23 historical frontend checkpoints imported (19 Dec 2026)
+
+- Preserved five historical candidate-evidence documents from PRs #93, #95 and #98, plus an exact path/blob/size manifest.
+- The 13–14 December records describe distinct source snapshots: the original Round23 patch (231/233 shared files identical to Round20) and a later Round23/Round38 working candidate (249 files, 14 candidate-only paths and five differing shared paths). Their offline test counts (246 and 260) apply to their respective isolated candidates only.
+- Round192's 19 December exact-archive revalidation remains authoritative for the original Round20/Round23/Iteration16 ZIP comparison. Historical reports are retained as evidence, not a claim that later candidate source is integrated.
+- Complete frontend/backend source integration, root dependency graph, authenticated routes, live API/database/browser E2E, MAC vault/provider lifecycle and autonomous-agent lifecycle remain outstanding. Production remains NO-GO.

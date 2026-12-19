@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-19",
+  "source_prs": [
+    93,
+    95,
+    98
+  ],
+  "scope": "historical candidate-only documentation; no application source imported",
+  "files": [
+    {
+      "path": "docs/FRONTEND_ARCHIVE_INVENTORY_2026-12-13.md",
+      "blob_sha": "0a71e4e3608ece0f41bd15cab51bb689ab0a9383",
+      "size_bytes": 5742,
+      "source_pr": 93
+    },
+    {
+      "path": "docs/FRONTEND_ROUND23_PATCH_RECONCILIATION_2026-12-13.md",
+      "blob_sha": "172aa6768dd4d158aef14a745ed4a17a70eda75b",
+      "size_bytes": 2611,
+      "source_pr": 93
+    },
+    {
+      "path": "docs/frontend/ROUND165_FRONTEND_SOURCE_COMPARISON_2026-12-13.md",
+      "blob_sha": "dde1038291ef64d71d6459652165856068c347e3",
+      "size_bytes": 5088,
+      "source_pr": 93
+    },
+    {
+      "path": "docs/FRONTEND_VERIFICATION_CHECKPOINT_2026-12-13.md",
+      "blob_sha": "5c73bc200479c90b8d2c930eca60b7fe4c247813",
+      "size_bytes": 3980,
+      "source_pr": 95
+    },
+    {
+      "path": "docs/recovery/ROUND39_WHOLE_FRONTEND_SOURCE_RECONCILIATION_2026-12-14.md",
+      "blob_sha": "6fce30aea744542865b186d55808f804f8ac8a49",
+      "size_bytes": 6528,
+      "source_pr": 98
+    }
+  ]
+}
