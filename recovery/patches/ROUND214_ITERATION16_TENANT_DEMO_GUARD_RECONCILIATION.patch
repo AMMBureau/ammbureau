@@ -24,9 +24,9 @@ index ea3b356338f389a4ba71c7876fe556763d1db830..c5d2e13bad01b7b319fa466e2aba321c
  });
  test('Tenant middleware enforces context on query, aggregation, write and bulk operations',()=>{
   const source=read('server/tenantContext.ts');
-- for(const operation of ['find','findOne','findOneAndUpdate','findOneAndDelete','findOneAndReplace','updateOne','updateMany','deleteOne','deleteMany','countDocuments','distinct','replaceOne'])assert.ok(source.includes(\`'\${operation}'\`),\`missing query hook \${operation}\`);
-+ for(const operation of ['find','findOne','findOneAndUpdate','findOneAndDelete','findOneAndRemove','updateOne','updateMany','deleteOne','deleteMany','count','countDocuments','distinct','replaceOne','findOneAndReplace'])assert.ok(source.includes(\`'\${operation}'\`),\`missing query hook \${operation}\`);
-  for(const marker of ['pre(\'aggregate\'','pre(\'insertMany\'','pre(\'bulkWrite\'','pre(\'estimatedDocumentCount\''])assert.ok(source.includes(marker),\`missing hook \${marker}\`);
+- for(const operation of ['find','findOne','findOneAndUpdate','findOneAndDelete','findOneAndReplace','updateOne','updateMany','deleteOne','deleteMany','countDocuments','distinct','replaceOne'])assert.ok(source.includes(`'${operation}'`),`missing query hook ${operation}`);
++ for(const operation of ['find','findOne','findOneAndUpdate','findOneAndDelete','findOneAndRemove','updateOne','updateMany','deleteOne','deleteMany','count','countDocuments','distinct','replaceOne','findOneAndReplace'])assert.ok(source.includes(`'${operation}'`),`missing query hook ${operation}`);
+  for(const marker of ['pre(\'aggregate\'','pre(\'insertMany\'','pre(\'bulkWrite\'','pre(\'estimatedDocumentCount\''])assert.ok(source.includes(marker),`missing hook ${marker}`);
 - assert.match(source,/Cross-tenant query denied/);assert.match(source,/Tenant ownership cannot be changed/);assert.match(source,/Cross-collection aggregation and aggregation writes are disabled/);
 + assert.match(source,/Cross-tenant query denied/);assert.match(source,/Unsafe tenant\/demo metadata mutation/);assert.match(source,/replaceOne is disabled for tenant-owned collections/);assert.match(source,/Cross-collection aggregation and aggregation writes are disabled/);
  });
@@ -44,7 +44,7 @@ index 8cca770b6c24a1eebe51293851555a15fbccd3f1..156aa4bef396a01988203fbeb76eeb31
 +    'Unsafe tenant/demo metadata mutation, replacement, or update pipeline is disabled for tenant-owned collections.',
      'bulkWrite is disabled for tenant-owned collections.',
      'estimatedDocumentCount is not allowed'
-   ]) assert.ok(source.includes(phrase),\`Missing guard: \${phrase}\`);
+   ]) assert.ok(source.includes(phrase),`Missing guard: ${phrase}`);
 @@ -32,7 +31,10 @@ test('Tenant query middleware scopes all supported query operations and aggregation',()=>{
    const source=read('server/tenantContext.ts');
 -  assert.match(source,/const queryOps = \['find', 'findOne', 'findOneAndUpdate', 'findOneAndDelete', 'findOneAndReplace', 'updateOne', 'updateMany', 'deleteOne', 'deleteMany', 'countDocuments', 'distinct', 'replaceOne'\]/);
@@ -62,22 +62,22 @@ index 5fa8ebcb0c00547559823b360c2aee8054477c06..1c49cf7d2924fa36c03f024b4c27b40e
 --- a/scripts/tenant-query-safety-tests.mjs
 +++ b/scripts/tenant-query-safety-tests.mjs
 @@ -7,6 +7,10 @@ test('tenant aggregation blocks direct cross-collection and write stages', () =>
-     assert.equal(hasUnsafeTenantAggregation([{ [stage]: {} }]), true, \`\${stage} blocked\`);
+     assert.equal(hasUnsafeTenantAggregation([{ [stage]: {} }]), true, `${stage} blocked`);
    }
    assert.equal(hasUnsafeTenantAggregation([{ $match: { active: true } }, { $sort: { createdAt: -1 } }]), false);
 +  for (const stage of ['$search', '$searchMeta', '$geoNear', '$vectorSearch', '$changeStream', '$collStats', '$indexStats', '$documents']) {
-+    assert.equal(hasUnsafeTenantAggregation([{ [stage]: {} }]), true, \`\${stage} blocked\`);
++    assert.equal(hasUnsafeTenantAggregation([{ [stage]: {} }]), true, `${stage} blocked`);
 +  }
 +  assert.equal(hasUnsafeTenantAggregation(null), true, 'malformed pipelines fail closed');
  });
  
  test('tenant aggregation recursively blocks cross-tenant stages nested in $facet', () => {
 @@ -30,9 +34,14 @@ test('tenant query updates reject $rename and direct tenant ownership mutations',()=>{
-     assert.equal(hasUnsafeTenantUpdate({ [operator]: { tenantId: 'other' } }), true, \`\${operator} cannot modify tenantId\`);
+     assert.equal(hasUnsafeTenantUpdate({ [operator]: { tenantId: 'other' } }), true, `${operator} cannot modify tenantId`);
    }
    assert.equal(hasUnsafeTenantUpdate({ $set: { name: 'member' } }), false);
 +  for (const field of ['profile.tenantId', 'metadata.demoBatchId', 'flags.isDemoData']) {
-+    assert.equal(hasUnsafeTenantUpdate({ $set: { [field]: 'attacker-controlled' } }), true, \`\${field} protected\`);
++    assert.equal(hasUnsafeTenantUpdate({ $set: { [field]: 'attacker-controlled' } }), true, `${field} protected`);
 +  }
 +  assert.equal(hasUnsafeTenantUpdate({ $rename: { 'profile.name': 'profile.tenantId' } }), true);
  });
