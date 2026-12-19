@@ -240,3 +240,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 ## Round214 — Iteration16 tenant/demo guard reconciliation (19 Dec 2026)
 - [Round214 reconciliation report](./recovery/ROUND214_ITERATION16_TENANT_DEMO_GUARD_RECONCILIATION_2026-12-19.md) — records the focused Round23/Iteration16 tenant isolation and demo metadata hardening candidate, its six changed paths, offline test result and explicit replay/runtime limitations.
 - [Round214 patch artifact](../recovery/patches/ROUND214_ITERATION16_TENANT_DEMO_GUARD_RECONCILIATION.patch) — preserved candidate patch; independently verify its exact bytes and parent applicability before sequential replay.
+
+## Round215 — frontend navigation search cleanup (18 Dec 2026)
+- [Frontend navigation search cleanup](./FRONTEND_NAVIGATION_SEARCH_CLEANUP_2026-12-18.md) — records PR #144, the filtered-group rendering fix, regression coverage, passing PR-head checks and the preview-only scope boundary.
