@@ -341,3 +341,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round237 — live repository re-audit and safe continuation (19 December 2026)
 - [Round237 live repository re-audit and safe continuation](./ROUND237_LIVE_REPOSITORY_REAUDIT_AND_SAFE_CONTINUATION_2026-12-19.md) — verifies the current 429-entry main tree, preview-only frontend package boundary, latest governance run, six open draft PRs, stale PR #169 baseline, PR #149 artifact hold, source-lineage reconciliation and production NO-GO gates.
+
+## Round243 — frontend accessibility and source-archive revalidation (19 December 2026)
+- [Round243 frontend accessibility and source-archive revalidation](./ROUND243_FRONTEND_ACCESSIBILITY_AND_SOURCE_ARCHIVE_REVALIDATION_2026-12-19.md) — records the passing 23-test frontend build, accessible live-region status notices, independent Round20/Iteration16/Round23 archive SHA-256 and ZIP CRC checks, the 66-path divergence matrix, and the continued full-application integration and production NO-GO gates.
