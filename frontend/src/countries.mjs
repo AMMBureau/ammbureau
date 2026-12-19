@@ -200,7 +200,7 @@ export const COUNTRIES = Object.freeze([
 export function searchCountries(query) {
   const normalized = String(query ?? "").trim().toLocaleLowerCase();
   if (!normalized) return COUNTRIES;
-  return COUNTRIES.filter(({ code, name }) =>
-    name.toLocaleLowerCase().includes(normalized) || code.toLocaleLowerCase() === normalized
-  );
+  const exactCodeMatch = COUNTRIES.find(({ code }) => code.toLocaleLowerCase() === normalized);
+  if (exactCodeMatch) return [exactCodeMatch];
+  return COUNTRIES.filter(({ name }) => name.toLocaleLowerCase().includes(normalized));
 }
