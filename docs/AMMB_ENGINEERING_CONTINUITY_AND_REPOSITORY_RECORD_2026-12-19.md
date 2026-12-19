@@ -138,3 +138,15 @@ This record distinguishes repository-committed documentation from locally verifi
 - PR #109 was closed as superseded by clean-base PR #113. PR #111 was closed because its Round183 test count/archive details were stale relative to the Round186/Round187 corrections already committed to `main`. No application implementation was removed or represented as merged by those closures.
 - Issue #110 was updated with the clean-base PR and the verification boundary. MAC architecture and source-lineage documentation is now indexed on `main`; the actual MAC routes/UI, encrypted vault, provider adapters, environment synchronization, UI-independent secure provisioning, release orchestration and authenticated staging remain implementation work.
 - This merge is documentation-only. It does not resolve the full frontend/application source transfer, missing dependency/build setup, live API/database/browser tests, autonomous-agent runtime lifecycle, provider connections or backup/restore. Production remains **NO-GO**.
+
+
+## Round189 — member discovery privacy primitives transferred on a clean base (19 Dec 2026)
+
+- Rebuilt the privacy-only changes from stale PR #88 onto branch `backend/member-discovery-privacy-clean-main-2026-12-19` from canonical `main`; no stale tenant context, model plugin or source files were overlaid.
+- Merged [PR #114](https://github.com/AMMBureau/ammbureau/pull/114) by squash. Merge commit: `a0bb17ae3ce8e1d4a86555b9233af54e9f753a21`.
+- Canonical source now includes `server/memberPrivacy.mjs`, its declaration, `server/validation.ts`, and privacy contract coverage within `scripts/tenant-query-safety-tests.mjs`.
+- The helper provides explicit allowlist projection, default-deny per-field visibility, private-profile exclusion, omission of internal account identifiers and escaped literal discovery filters. The validation source defines a partial profile-update schema separate from profile creation.
+- Final-head tenant/privacy workflow [#50428430552](https://github.com/AMMBureau/ammbureau/actions/runs/50428430552) passed **25/25**; recovery governance workflow [#50428430556](https://github.com/AMMBureau/ammbureau/actions/runs/50428430556) passed. An intermediate schema assertion failure was corrected before the final passing run.
+- Closed old PR #88 as superseded and recorded the clean-base merge on issue #91. The old PR's stale tenant-source divergence was not merged.
+- **Still not operational:** no API route/bootstrap calls the projection helper yet; discovery query integration, durable audit/outbox, counselor-directory minimization, frontend consent controls, profile PATCH route wiring and live API/database/browser tests remain outstanding. `server/validation.ts` depends on Zod, while the complete application dependency manifest/build remains unresolved.
+- This is a source foundation only. It does not complete the whole frontend or establish live authenticated deployment. Production remains **NO-GO**.
