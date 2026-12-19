@@ -265,3 +265,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round224 — fresh recovery-candidate revalidation (19 Dec 2026)
 - [Round224 fresh offline revalidation](./recovery/ROUND224_FRESH_RECOVERY_CANDIDATE_REVALIDATION_2026-12-19.md) — freshly extracted Round20, Round23 and Iteration16 archives; 616/616 offline tests and 170/170 JavaScript syntax checks passed. npm registry DNS still returns EAI_AGAIN; no dependency install, full build or live runtime acceptance. Candidate-only; production NO-GO.
+
+
+## Round225 — recovered-source lineage and build comparison (19 Dec 2026)
+- [Round225 source lineage/build comparison](./recovery/ROUND225_RECOVERED_SOURCE_LINEAGE_AND_BUILD_COMPARISON_2026-12-19.md) — fresh byte-level comparison of Round20, Round23 and Iteration16; records 66 divergent shared paths between Iteration16 and Round20/Round23, explains Round23 parent-manifest provenance, and confirms TS2688/npm DNS build blockers. Candidate-only; no canonical application integration.
