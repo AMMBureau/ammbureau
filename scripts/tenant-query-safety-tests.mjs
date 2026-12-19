@@ -81,3 +81,55 @@ test('tenant middleware overwrites all root upsert provenance fields from authen
   assert.match(source, /setOnInsert\.demoBatchId = scope\.demoBatchId \|\| undefined/);
   assert.match(source, /setOnInsert\.isDemoData = Boolean\(scope\.demoBatchId\)/);
 });
+
+
+import { projectDiscoverableMember, escapeDiscoveryFilter } from '../server/memberPrivacy.mjs';
+
+const discoveryProfile = { _id:'profile', accountId:'internal-account-id', displayName:'Member', age:30, gender:'female', country:'Uganda', region:'Kampala', language:'English', bio:'Bio', deenValues:'Values', familyBackground:'Private', marriageGoals:'Goals', preferences:{secret:true}, verificationStatus:'verified', waliStatus:'connected', chapterId:'chapter', discoveryFieldVisibility:{} };
+
+test('discovery defaults to identity only and excludes internal account identifiers', () => {
+  const result = projectDiscoverableMember(discoveryProfile);
+  assert.deepEqual(Object.keys(result).sort(), ['_id','displayName'].sort());
+  assert.equal(result.accountId, undefined);
+});
+
+test('private profiles are excluded regardless of individual field consent', () => {
+  const result = projectDiscoverableMember({...discoveryProfile,profileVisibility:'private',discoveryFieldVisibility:{age:true,bio:true},discoveryBioVisible:true});
+  assert.equal(result, null);
+});
+
+test('only individually opted-in fields are exposed', () => {
+  const result = projectDiscoverableMember({...discoveryProfile,profileVisibility:'members',discoveryFieldVisibility:{age:true,country:true,bio:true}});
+  assert.equal(result.age, 30);
+  assert.equal(result.country, 'Uganda');
+  assert.equal(result.bio, 'Bio');
+  for (const field of ['accountId','gender','region','language','deenValues','marriageGoals','familyBackground','preferences','chapterId','verificationStatus','waliStatus']) assert.equal(result[field], undefined);
+});
+
+test('legacy consent is limited to bio, deen and marriage goals', () => {
+  const result = projectDiscoverableMember({...discoveryProfile,discoveryBioVisible:true,discoveryDeenVisible:true,discoveryGoalsVisible:true});
+  assert.equal(result.bio, 'Bio');
+  assert.equal(result.deenValues, 'Values');
+  assert.equal(result.marriageGoals, 'Goals');
+  assert.equal(result.age, undefined);
+});
+
+test('discovery projection accepts Mongoose-like documents and escapes filter text', () => {
+  const result = projectDiscoverableMember({toObject:()=>({...discoveryProfile,discoveryFieldVisibility:{gender:true}})});
+  assert.equal(result.gender, 'female');
+  assert.equal(result.familyBackground, undefined);
+  const value = 'Kampala.*[test]\\\\';
+  const escaped = escapeDiscoveryFilter(value);
+  assert.ok(new RegExp(escaped).test(value));
+  assert.notEqual(escaped, value);
+});
+
+test('member visibility schema is default-deny and profile updates remain partial', () => {
+  const model = fs.readFileSync(new URL('../server/models/Member.ts', import.meta.url), 'utf8');
+  const validation = fs.readFileSync(new URL('../server/validation.ts', import.meta.url), 'utf8');
+  for (const field of ['age','gender','country','region','language','bio','deenValues','marriageGoals']) {
+    assert.match(model, new RegExp('\\\\b' + field + ':\\\\s*\\\\{\\\\s*type:\\\\s*Boolean,\\\\s*default:\\\\s*false'));
+    assert.match(validation, new RegExp('\\\\b' + field + ':z\\\\.boolean\\\\(\\\\)\\\\.optional\\\\(\\\\)'));
+  }
+  assert.match(validation, /export const profileUpdateSchema\\s*=\\s*profileSchema\\.partial\\(\\)/);
+});
