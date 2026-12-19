@@ -1,3 +1,37 @@
+## Current canonical status — 19 December 2026
+
+**Release decision: NO-GO.** The repository contains selected tenant/privacy source foundations and a buildable frontend preview workspace, but not the complete recovered AMMB application or live authenticated ecosystem.
+
+### Verified main-branch integrations
+
+- PR #87 tenant-isolation source foundation; tenant/model workflow 19/19.
+- PR #114 member-discovery privacy primitives; tenant-query workflow 25/25.
+- PR #126 fail-closed member profile visibility; exact-head tenant-query workflow 26/26.
+- PR #117 responsive preview frontend shell, hash navigation, mobile navigation and accessibility contract tests.
+- PR #120 authentic frontend npm lockfile and durable npm-ci/TypeScript/Vite/test workflow; exact-head build and main-branch build passed.
+- PR #130 historical candidate evidence import: 52 reports/evidence/checksum/test files from PRs #89/#93/#95/#98, with exact blob-SHA manifests.
+
+### Current source and build boundary
+
+- Present: frontend preview workspace, its own package.json/package-lock.json, Vite/TypeScript build workflow, selected server tenant/privacy helpers and contract tests.
+- Absent: root package.json/lockfile, root tsconfig.json, root product src/ frontend, complete server/index.ts application bootstrap/routes/services/workers and complete recovered application source.
+- The frontend workspace clean install/build does not certify the complete application dependency graph.
+- Round20-derived isolated candidate: 266/266 offline tests; build still blocked by missing vite/client. Original Round23 archive: 246/246 offline tests. Both are candidate-only, not canonical-main application tests.
+- No live MongoDB/API, authenticated browser E2E, full tenant isolation runtime, MAC vault/provider execution, autonomous-agent lifecycle, backup/restore or production deployment is verified.
+
+### Outstanding P0/P1 work
+
+1. Recover and provenance-reconcile Round20/Round23/Iteration16 and later security/MAC source patches; integrate the complete application frontend/backend on a dedicated branch.
+2. Restore the authentic root dependency graph and lockfile, then run full typecheck/build and disposable API/database/browser tests.
+3. Wire privacy helpers into authenticated member discovery/profile routes, tenant/chapter authorization, consent UI and durable audit/outbox.
+4. Complete authentication, introductions, Wali/family, verification, safety/moderation, chapters/events, notifications, billing, MAC/MAD and the autonomous AI agent.
+5. Recover/implement MAC secret vault, provider adapters, environment synchronization, release orchestration and UI-independent secure Telegram provisioning. Telegram remains disabled; no bot credentials have been provisioned.
+6. Verify branch protection, release approvals, backup/restore, accessibility/localization and authenticated staging.
+
+Historical source archive tests and documentation CI are not live runtime acceptance. **0/97 requirements are production-certified. Production remains NO-GO.**
+
+---
+
 ## Round164 — verified source lineage and runtime recheck — 11 December 2026
 
 - Recovered the exact Round20 source archive from the preserved handoff bundle and verified its SHA-256 against the Round23 source manifest.
