@@ -332,3 +332,13 @@ This record distinguishes repository-committed documentation from locally verifi
 - This confirms the build blocker remains; it does not prove current registry availability. No lockfile was fabricated.
 - Report: [Round210 recovered application build blocker recheck](./recovery/ROUND210_RECOVERED_APPLICATION_BUILD_BLOCKER_RECHECK_2026-12-19.md).
 - Offline candidate tests remain distinct from production builds. Full app source remains unintegrated into canonical `main`; live authenticated runtime remains unverified. Production remains **NO-GO**.
+
+
+## Round211 — npm registry and cache preflight (19 Dec 2026)
+
+- Confirmed Round20, Round23 and Iteration16 all declare Vite 6, the React Vite plugin and TypeScript; none has a root lockfile or installed `node_modules` in the extracted workspace.
+- `npm view vite version` fails with DNS `EAI_AGAIN` for `registry.npmjs.org`; npm cache verification reports 0 bytes and 0 index entries.
+- The TS2688 error is therefore a downstream missing-installed-dependency symptom, not a missing Vite manifest declaration. A fresh, integrity-verified install requires registry or mirror/cache access.
+- Do not fabricate a lockfile or reuse the React 19 preview workspace lockfile for the React 18 recovered app.
+- Report: [Round211 npm registry and cache preflight](./recovery/ROUND211_NPM_REGISTRY_AND_CACHE_PREFLIGHT_2026-12-19.md).
+- Full recovered source remains unintegrated; production remains **NO-GO**.
