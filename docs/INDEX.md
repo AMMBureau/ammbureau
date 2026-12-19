@@ -1,3 +1,7 @@
+## Latest autonomous remediation checkpoint — Round234 (19 December 2026)
+
+- [Round234 autonomous continuation and remediation checkpoint](./ROUND234_AUTONOMOUS_CONTINUATION_AND_REMEDIATION_CHECKPOINT_2026-12-19.md) — records the live main-branch state, source-recovery and patch-integrity holds, ordered remediation gates, and explicit production NO-GO boundary. The checkpoint is documentation only; it does not claim complete application integration or runtime acceptance.
+
 ## Latest live continuation checkpoint — Round234 (19 December 2026)
 
 - [Round234 live continuation checkpoint](./ROUND234_LIVE_CONTINUATION_CHECKPOINT_2026-12-19.md) — records the verified GitHub identity, Issue #91 continuation comment, latest workflow evidence, unresolved source/patch holds and next integration gates. No application source integration or production acceptance is claimed.
