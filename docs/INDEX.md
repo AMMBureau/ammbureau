@@ -1,3 +1,4 @@
+- [Frontend dependency lockfile and build verification (19 Dec 2026)](./FRONTEND_DEPENDENCY_LOCKFILE_AND_BUILD_2026-12-19.md) — authentic frontend npm lockfile, clean npm ci, TypeScript/Vite build and contract tests passed; scope is limited to the preview frontend package.
 ## Frontend workspace scaffold merged — 19 December 2026
 
 - [PR #117](https://github.com/AMMBureau/ammbureau/pull/117) merged to `main` at `3974cc0b5461a73ad491ad35039f6d854cda54f2`.

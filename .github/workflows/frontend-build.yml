@@ -1,0 +1,39 @@
+name: AMMB frontend build and tests
+
+on:
+  push:
+    branches:
+      - main
+      - "frontend/*"
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-build.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install from committed lockfile
+        run: npm ci --no-audit --no-fund --prefix frontend
+      - name: Type-check and build frontend
+        run: npm run build --prefix frontend
+      - name: Run frontend contract tests
+        run: npm test --prefix frontend

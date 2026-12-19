@@ -175,3 +175,11 @@ This record distinguishes repository-committed documentation from locally verifi
 - Issue #91 and issue #110 received explicit merge and scope updates.
 - **Still outstanding:** transfer and semantically reconcile the full Round23 frontend/backend source; complete the divergent Round20/Iteration16 review; restore a genuine dependency lockfile and clean install; pass TypeScript/Vite production build; wire authenticated APIs, server-side authorization and tenant scope; implement all feature workflows; run browser E2E, disposable MongoDB integration, accessibility/localization and live authenticated staging. MAC vault, provider adapters, environment sync, release orchestration, autonomous-agent lifecycle, backup/restore and production deployment are not certified.
 - This is an incremental preview foundation, not a production release. Production remains **NO-GO**.
+
+
+## Frontend dependency lockfile and build verification — 19 Dec 2026
+
+- The dedicated frontend bootstrap branch now contains `frontend/package-lock.json` (npm lockfile v3, 61,712 bytes; blob `33fa41995eaa6d07182cb509160c5d13fbfec0e4`) and `.github/workflows/frontend-build.yml`.
+- The workflow uses Node.js 22, `npm ci --prefix frontend`, `npm run build --prefix frontend` (TypeScript project check plus Vite production build), and `npm test --prefix frontend`.
+- Exact run [#50429031299](https://github.com/AMMBureau/ammbureau/actions/runs/50429031299) on commit `03385e4d41a90f628609cd57b4276d3edb8f0cc8` passed every step. Bootstrap run [#50428927392](https://github.com/AMMBureau/ammbureau/actions/runs/50428927392) also passed after generating the authentic lockfile.
+- This closes the frontend preview package's lockfile/install/build gate only. It does not close the missing root/backend dependency graph, recovered full-app source integration, live API/MongoDB, authenticated browser E2E, MAC vault/provider adapters, autonomous-agent lifecycle or staging acceptance. The preview shell remains non-operational for member workflows. Production remains **NO-GO**.

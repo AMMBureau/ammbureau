@@ -11,7 +11,7 @@ npm run dev
 npm run build
 ```
 
-A committed dependency lockfile and verified clean build are still outstanding. The current CI workflow runs dependency-free navigation/accessibility contract tests only; it does not install dependencies or certify the Vite production build.
+A committed frontend/package-lock.json is now present. The frontend build workflow runs npm ci from that lockfile, TypeScript project checks, Vite production build and frontend contract tests. The exact bootstrap branch build passed. This validates only the isolated frontend workspace; it does not certify the missing full application/backend dependency graph or live runtime.
 
 ## Workspace areas
 
@@ -24,6 +24,8 @@ Overview, member profile, discovery, introductions, Wali/family, verification, r
 - Member metrics, notification counts and chapter announcements are not fabricated. Live areas display an explicit not-connected state until their API is integrated.
 - Preview buttons do not submit member data, create records, send help requests or report fake success.
 - No live member data is loaded by this shell.
+
+The preview shell uses system fonts and does not load third-party font assets, avoiding unnecessary external requests from member/admin browsers.
 
 ## Required integration before live use
 
