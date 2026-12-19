@@ -305,3 +305,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - The report records why a wholesale Iteration16 overlay is unsafe: it removes Round20 moderation/privacy permission grants and MFA helper behavior, changes tenant aggregation/update middleware, adds an active data-rights unique index requiring migration preflight, removes a moderation case reference, and replaces the package test/build scripts.
 - Decision: use Round20/Round23 as the broader product baseline; port Iteration16 controls by behavior with focused tests; preserve product capabilities; reconcile each divergent path with provenance and acceptance evidence. No source payload is represented as integrated by this documentation change.
 - Current canonical frontend remains the preview workspace, not the recovered full application. Prior isolated archive test results are not canonical-main tests. Production remains **NO-GO**.
+
+
+## Round208 — frontend mobile-navigation accessibility (19 Dec 2026)
+
+- PR #136 merged as `28029ce65396da5089d3756ee7769528db5a91ae`.
+- Mobile navigation now exposes `aria-controls` and `aria-expanded` and has a stable navigation target; Escape dismissal and listener cleanup remain covered by regression tests.
+- All three PR checks passed, including frontend npm ci, TypeScript/Vite production build and frontend tests.
+- Detailed record: `docs/ROUND208_FRONTEND_MOBILE_NAVIGATION_ACCESSIBILITY_2026-12-19.md`.
+- Scope is limited to the navigation preview. The full recovered application frontend/backend, live authentication, tenant authorization and connected module APIs remain unintegrated/unverified. Production remains **NO-GO**.
