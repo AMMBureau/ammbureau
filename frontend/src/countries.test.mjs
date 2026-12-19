@@ -25,10 +25,9 @@ test("empty country search returns all 249 entries alphabetically without mutati
   const results = searchCountries("");
   assert.equal(results.length, 249);
   assert.equal(new Set(results.map(({ code }) => code)).size, 249);
-  assert.deepEqual(
-    results.map(({ name }) => name),
-    [...results].map(({ name }) => name).sort((a, b) => a.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().localeCompare(b.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase()))
-  );
+  const normalize = (value) => value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  const expected = [...results].sort((a, b) => normalize(a.name).localeCompare(normalize(b.name)));
+  assert.deepEqual(results, expected);
   assert.equal(COUNTRIES[0].code, "AF");
 });
 
