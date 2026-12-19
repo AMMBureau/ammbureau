@@ -1,0 +1,28 @@
+{
+  "round": 191,
+  "date": "2026-12-12",
+  "scope": "isolated-recovery-candidate-only",
+  "change": "Serialize notification preference writes and disable preference controls during in-flight save",
+  "focused_tests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "offline_suite": {
+    "passed": 261,
+    "failed": 0,
+    "skipped": 0
+  },
+  "build": {
+    "status": "blocked-before-compilation",
+    "error": "TS2688: Cannot find type definition file for vite/client"
+  },
+  "runtime_e2e": "not-run",
+  "canonical_main_integrated": false,
+  "deployed": false,
+  "production_release": "NO-GO",
+  "sha256": {
+    "src/App.tsx": "f26d5974d2a7be4ba22ec20b64e4cc1c9965eab20b258cd9cb85a8418ee806a2",
+    "package.json": "b36745ef74dc926b3983b02948d1d627a983cb4be71ad979c1001032eac912df",
+    "scripts/frontend-notification-preference-serialization-tests.mjs": "4a86f79e61e08c9b757cc7da6a8f67b09a2b80ac2a92d0f66d2f326e235de7f9"
+  }
+}

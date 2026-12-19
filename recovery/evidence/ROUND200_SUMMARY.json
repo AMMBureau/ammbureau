@@ -1,0 +1,21 @@
+{
+  "round": 200,
+  "date": "2026-12-13",
+  "title": "Frontend accessible feedback and chapter empty states",
+  "status": "implemented_in_recovery_candidate",
+  "tests": {
+    "focused_passed": 3,
+    "offline_passed": 267,
+    "failed": 0,
+    "skipped": 0
+  },
+  "tsx_transpile_diagnostics": 0,
+  "build": {
+    "status": "blocked",
+    "error": "TS2688: Cannot find type definition file for 'vite/client'"
+  },
+  "runtime_e2e": "not_run",
+  "deployment": "not_run",
+  "production": "NO_GO",
+  "lineage_note": "Targeted port from Round189 behavior; historical Round185-189 App.tsx files were not overlaid because their linear parentage is not verified."
+}

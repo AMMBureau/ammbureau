@@ -1,0 +1,19 @@
+{
+  "round": 205,
+  "date": "2026-12-13",
+  "title": "Whole-frontend recovery reconciliation",
+  "recovery_base": "Round196 full workspace with Round204 frontend candidate overlay",
+  "changes": [
+    "Moved mobile drawer Escape handling to authenticated application shell; restore focus to toggle",
+    "Restored MAC capability keyboard focus and enabled/disabled cursor styles",
+    "Reconciled Round199 notification serialization assertions and included Round198/199 focused tests in full offline suite"
+  ],
+  "focused_frontend_tests": {"passed": 14, "failed": 0, "skipped": 0},
+  "full_offline_suite": {"passed": 265, "failed": 0, "skipped": 0},
+  "tsx_transpilation_diagnostics": 0,
+  "build": "blocked before application compilation: TS2688 missing vite/client type definitions",
+  "browser_runtime_tests": "not run: dependencies unavailable",
+  "canonical_main_integrated": false,
+  "full_round185_194_lineage_reconciled": false,
+  "production_ready": false
+}

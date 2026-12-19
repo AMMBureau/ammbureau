@@ -1,0 +1,18 @@
+{
+  "round":196,
+  "date":"2026-12-12",
+  "base_archive":"AMMB_Round23_Recovery_Candidate_Patch_2026-12-02.zip",
+  "candidate_only":true,
+  "canonical_main_integrated":false,
+  "includes_round195_notifications_workspace":true,
+  "includes_reported_round185_to_194_source_chain":false,
+  "offline_tests":{"passed":254,"failed":0,"skipped":0},
+  "focused_access_tests":{"passed":4,"failed":0},
+  "focused_notifications_tests":{"passed":4,"failed":0},
+  "tsx_transpilation_diagnostics":0,
+  "build":{"status":"blocked","reason":"TS2688: Cannot find type definition file for 'vite/client'"},
+  "browser_e2e":"not_run",
+  "live_api_database":"not_run",
+  "patch_archive_sha256":"2aa565077d9e9c3ab021332c680ed8feda03fede95a48a1bc8bbfa5d1b99a7ff",
+  "production":"NO-GO"
+}

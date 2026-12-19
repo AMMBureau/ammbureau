@@ -1,0 +1,13 @@
+{
+  "round": 203,
+  "date": "2026-12-13",
+  "title": "Frontend button submission safety",
+  "changed_interactive_buttons_to_type_button": 54,
+  "made_form_submit_buttons_explicit": 14,
+  "focused_tests": {"passed": 10, "failed": 0, "skipped": 0},
+  "tsx_transpilation_diagnostics": 0,
+  "full_application_build": "not run: complete package/dependency tree absent from recovery workspace",
+  "browser_runtime_tests": "not run",
+  "canonical_main_integrated": false,
+  "production_ready": false
+}

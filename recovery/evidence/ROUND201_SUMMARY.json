@@ -1,0 +1,17 @@
+{
+  "round": 201,
+  "date": "2026-12-13",
+  "status": "implemented_in_recovery_candidate",
+  "change": "Close mobile navigation when current workspace access is invalidated by account permission changes; preserve redirect to Overview and status announcement.",
+  "focused_tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "offline_tests": {
+    "passed": 268,
+    "failed": 0,
+    "skipped": 0
+  },
+  "runtime_browser_test": "not_run",
+  "production": "NO_GO"
+}
