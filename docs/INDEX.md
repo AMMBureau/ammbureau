@@ -1,3 +1,6 @@
+# Round189 member discovery privacy integration — 19 December 2026
+- [Round189 — member discovery privacy primitives integrated on canonical main](./ROUND189_MEMBER_DISCOVERY_PRIVACY_PRIMITIVES_INTEGRATION_2026-12-19.md) — records PR #114 merge, the default-deny privacy projection, partial profile-update schema, 25/25 tenant-query workflow, and the still-missing route/audit/frontend/runtime integration.
+
 # MAC source recovery and provider-independent control plane — 19 December 2026
 
 - [MAC provider-independent deployment control plane](./architecture/MAC_PROVIDER_INDEPENDENT_DEPLOYMENT_CONTROL_PLANE.md) — defines provider-neutral deployment targets, capability negotiation, disconnected dry-run, vault-backed configuration, release orchestration, DNS/registrar separation, backup/recovery and acceptance gates. Architecture only; not implemented.
