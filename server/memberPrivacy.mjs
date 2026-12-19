@@ -3,7 +3,7 @@ const DISCOVERY_FIELDS = ['age', 'gender', 'country', 'region', 'language', 'bio
 export function projectDiscoverableMember(member) {
   const source = typeof member?.toObject === 'function' ? member.toObject() : member ?? {};
   // A private profile is never discoverable, regardless of individual field consents.
-  if (source.profileVisibility === 'private') return null;
+  if (source.profileVisibility !== 'members') return null;
   const visibility = source.discoveryFieldVisibility ?? {};
   const legacy = { bio: source.discoveryBioVisible === true, deenValues: source.discoveryDeenVisible === true, marriageGoals: source.discoveryGoalsVisible === true };
   // Internal account identifiers are deliberately excluded from public discovery output.
