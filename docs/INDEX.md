@@ -1,3 +1,7 @@
+## Latest live repository continuation — Round241 (19 December 2026)
+
+- [Round241 live repository continuation and status correction](./ROUND241_LIVE_REPOSITORY_CONTINUATION_AND_STATUS_CORRECTION_2026-12-19.md) — verifies the post-PR #172 main HEAD, corrects the stale 195-country statement to the merged 249-entry ISO dataset, records the six open draft PR dispositions, separates preview-package CI from full application readiness, and restates source-lineage/runtime/production gates. Production remains NO-GO.
+
 ## Latest fresh recovery-candidate revalidation — Round240 (19 December 2026)
 
 - [Round240 fresh recovery-candidate revalidation](./ROUND240_FRESH_RECOVERY_CANDIDATE_REVALIDATION_2026-12-19.md) — independently re-hashes and CRC-checks the exact Round20, Iteration16 and Round23 artifacts; reruns Round20 offline contracts (244/244) and Iteration16 security/concurrency contracts (126/126) in isolated extractions. Candidate-only evidence; source reconciliation, full build and runtime gates remain open. Production remains NO-GO.
