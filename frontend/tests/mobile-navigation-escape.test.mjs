@@ -9,3 +9,9 @@ test("mobile navigation closes on Escape and cleans up its listener", () => {
   assert.match(app, /if\(event\.key===\\?"Escape\\?"\) setMobile\(false\);/);
   assert.match(app, /window\.removeEventListener\("keydown",closeOnEscape\)/);
 });
+
+test("mobile menu trigger exposes its disclosure state and controlled navigation", () => {
+  assert.match(app, /id="primary-navigation" aria-label="Primary navigation"/);
+  assert.match(app, /aria-controls="primary-navigation" aria-expanded=\{mobile\}/);
+  assert.match(app, /aria-label="Open menu"/);
+});
