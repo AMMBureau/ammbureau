@@ -1,17 +1,38 @@
 # Current canonical engineering record — 19 December 2026
 
-**Release decision: NO-GO.** Latest implementation, security, source-lineage, frontend, MAC, artifact and verification facts are recorded in the [canonical engineering record](docs/AMMB_CANONICAL_ENGINEERING_RECORD_2026-12-19.md) and [engineering continuity record](docs/AMMB_ENGINEERING_CONTINUITY_AND_REPOSITORY_RECORD_2026-12-19.md).
+**Release decision: NO-GO.** This repository now contains selected tenant-isolation and member-privacy source foundations plus a buildable frontend preview workspace. It does **not** contain the complete recovered AMMB application or a live authenticated deployment.
 
-- PR [#87](https://github.com/AMMBureau/ammbureau/pull/87) merged the tenant-isolation source foundation to `main` (merge commit `c30d32d6ea84f1228d2a516a493324ee7bea7947)); current tenant/model checks passed 19/19.
-- The complete application is **not** integrated: root dependency manifests, complete server bootstrap/routes/services, full product frontend, reproducible dependency lockfile and live runtime acceptance remain outstanding.
-- Latest isolated Round20-derived candidate: **266/266 offline tests pass**; rebuilt archive SHA-256 `f8b76324127c5335fde9975d7928fe36f0f3b868ad635d21391616f7f30ed137`. See [Round187 archive integrity correction](docs/ROUND187_ROUND186_ARCHIVE_INTEGRITY_CORRECTION_2026-12-19.md). The ZIP binary is a local artifact; GitHub stores its checksum, patch and evidence, not the binary.
-- Candidate production build remains blocked by missing `vite/client` definitions; no fabricated lockfile or shim was introduced.
-- PR #88 remains on a divergent pre-Round186 base and must not be merged as-is. PRs #85 and #109 remain drafts.
-- MAC vault/provider adapters, live environment synchronization, autonomous-agent lifecycle, authenticated deployment and backup/restore remain unverified.
+## Verified integrations on canonical main
 
-**Production remains NO-GO; no application requirement is production-certified.**
+- PR [#87](https://github.com/AMMBureau/ammbureau/pull/87): tenant-isolation source foundation; tenant/model workflow passed 19/19.
+- PR [#114](https://github.com/AMMBureau/ammbureau/pull/114): member-discovery privacy projection, safe filter escaping and partial profile-update validation; tenant-query workflow passed 25/25.
+- PR [#126](https://github.com/AMMBureau/ammbureau/pull/126): fail-closed profile visibility; missing/unknown visibility is excluded; exact-head tenant-query suite passed 26/26.
+- PR [#117](https://github.com/AMMBureau/ammbureau/pull/117): responsive React/Vite preview shell, hash navigation, mobile navigation and accessibility contract tests.
+- PR [#120](https://github.com/AMMBureau/ammbureau/pull/120): authentic frontend npm lockfile, clean npm ci, TypeScript/Vite production build and frontend contract-test workflow. The exact PR head passed; main build workflow passed after merge.
+- PR [#130](https://github.com/AMMBureau/ammbureau/pull/130): preserves 52 historical Round185–205 and Round39/Round23 candidate reports/evidence files with exact blob-SHA manifests. Documentation/evidence only; no full source snapshot imported.
 
----
+## Exact current source/build boundary
+
+- Present: frontend/src/App.tsx, frontend/package.json, frontend/package-lock.json, .github/workflows/frontend-build.yml, selected server/ tenant/privacy helper files and contract tests.
+- Absent: root package.json, root package-lock.json, root tsconfig.json, root src/ product frontend, complete server/index.ts application bootstrap/routes/services/workers, and the complete recovered Round20/Round23 product frontend/backend source tree.
+- The frontend lockfile/build workflow validates only the preview workspace. It does not resolve the full application's dependency graph.
+- The isolated Round20-derived recovery candidate passes 266/266 offline tests, but its production build remains blocked by missing vite/client definitions. Those tests are candidate-only, not canonical-main tests.
+- The original Round23 archive was independently re-extracted and passes 246/246 offline tests. This is also candidate-only; its later Round39/Round38 working snapshot is a separate lineage and is preserved as historical evidence.
+
+## Open implementation and release gates
+
+1. Recover and provenance-reconcile the complete application source, including Round20/Round23/Iteration16 and later security/MAC patches. Do not blindly overlay archives.
+2. Integrate the complete product frontend/backend on a dedicated branch and restore the authentic root dependency manifest/lockfile.
+3. Wire member discovery and profile privacy into authenticated routes, server-derived tenant/chapter authorization, durable audit/outbox and frontend consent controls.
+4. Implement and verify authentication, introductions, Wali/family, verification, safety/moderation, chapters/events, notifications, billing, MAC/MAD and the autonomous AI agent.
+5. Recover/implement MAC secret vault, provider adapters, environment synchronization, deployment/release lifecycle and UI-independent secure Telegram provisioning. No Telegram token or webhook secret has been written; bot remains disabled.
+6. Run clean full-project build, disposable MongoDB/API/security tests, browser E2E, accessibility/localization, backup/restore and live authenticated staging.
+7. Verify main branch protection and required checks; current repository protection settings are not confirmed.
+
+Superseded PRs were closed only after their source/evidence was selectively rebuilt or preserved: #85/#96 by #117; #88 privacy slice by #114; #100 by #124; #89/#93/#95/#98 historical evidence by #130. Closed branches remain available for provenance.
+
+**Production-certified requirements: 0/97. Production remains NO-GO.**
+
 
 # Current recovery status — 11 December 2026
 
