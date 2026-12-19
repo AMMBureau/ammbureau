@@ -231,3 +231,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round212 recovered application source-surface inventory (19 Dec 2026)
 - [Round212 — recovered application source-surface inventory](./recovery/ROUND212_RECOVERED_APPLICATION_SOURCE_SURFACE_INVENTORY_2026-12-19.md) — enumerates the Round23 candidate's 15 frontend navigation destinations, 106 static Express route registrations, 26 model files, 20 server modules and the current frontend component surface. This is candidate inventory only; it does not prove complete module behavior, integration, build, runtime or production readiness.
+
+
+## Round213 — recovered audit-helper call-site inventory (19 Dec 2026)
+- [Round213 — audit-helper call-site inventory](./recovery/ROUND213_AUDIT_HELPER_CALLSITE_INVENTORY_2026-12-19.md) — pins the Round23 `server/index.ts` SHA-256 and enumerates 63 shared audit-helper invocations across 60 source lines, including 51 route declarations and 9 internal call-site lines. Static inventory only; transactional behavior and failure-injection acceptance remain open under issue #32.
