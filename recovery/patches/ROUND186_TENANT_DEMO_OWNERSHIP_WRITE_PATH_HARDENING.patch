@@ -1,0 +1,74 @@
+--- a/server/tenantContext.ts
++++ b/server/tenantContext.ts
+@@ -18,8 +18,18 @@
+     if (!scope) return next(new Error('Tenant context is required for tenant-owned writes.'));
+     if (!this.get('tenantId')) this.set('tenantId', scope.tenantId);
+     if (String(this.get('tenantId')) !== scope.tenantId) return next(new Error('Cross-tenant write denied.'));
+-    // Auto-tag newly created documents written by demo accounts so MAC batch cleanup also removes test-created data.
+-    if (this.isNew && scope.demoBatchId) { this.set('demoBatchId', scope.demoBatchId); this.set('isDemoData', true); }
++    // Demo ownership is server-controlled on every document creation path.
++    if (this.isNew) {
++      if (scope.demoBatchId) {
++        this.set('demoBatchId', scope.demoBatchId);
++        this.set('isDemoData', true);
++      } else {
++        this.set('demoBatchId', undefined);
++        this.set('isDemoData', false);
++      }
++    } else if (this.isModified('demoBatchId') || this.isModified('isDemoData')) {
++      return next(new Error('Demo ownership metadata cannot be changed through document saves.'));
++    }
+     next();
+   });
+ 
+@@ -40,7 +50,13 @@
+     for (const doc of docs || []) {
+       if (doc.tenantId && String(doc.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant insert denied.'));
+       doc.tenantId = scope.tenantId;
+-      if (scope.demoBatchId) { doc.demoBatchId = scope.demoBatchId; doc.isDemoData = true; }
++      if (scope.demoBatchId) {
++        doc.demoBatchId = scope.demoBatchId;
++        doc.isDemoData = true;
++      } else {
++        delete doc.demoBatchId;
++        doc.isDemoData = false;
++      }
+     }
+     next();
+   });
+--- a/scripts/tenant-boundary-contract-tests.mjs
++++ b/scripts/tenant-boundary-contract-tests.mjs
+@@ -61,3 +61,20 @@
+   assert.match(source,/delete setOnInsert\.isDemoData/);
+   assert.match(source,/setOnInsert\.tenantId = scope\.tenantId/);
+ });
++
++
++test('Tenant document saves stamp new demo metadata and reject existing demo metadata edits',()=>{
++  const source=read('server/tenantContext.ts');
++  assert.match(source,/if \(this\.isNew\) \{/);
++  assert.match(source,/this\.set\('demoBatchId', undefined\)/);
++  assert.match(source,/this\.set\('isDemoData', false\)/);
++  assert.match(source,/this\.isModified\('demoBatchId'\) \|\| this\.isModified\('isDemoData'\)/);
++  assert.match(source,/Demo ownership metadata cannot be changed through document saves\./);
++});
++
++test('Tenant insertMany stamps demo metadata only for demo scope',()=>{
++  const source=read('server/tenantContext.ts');
++  assert.match(source,/doc\.demoBatchId = scope\.demoBatchId/);
++  assert.match(source,/delete doc\.demoBatchId/);
++  assert.match(source,/doc\.isDemoData = false/);
++});
+--- a/scripts/demo-data-safety-tests.mjs
++++ b/scripts/demo-data-safety-tests.mjs
+@@ -29,7 +29,9 @@
+  const route=server.slice(server.indexOf("app.delete('/api/platform/demo-data/"),server.indexOf("app.get('/api/platform/tenants"));
+  assert.match(route,/deleteMany\(\{demoBatchId:batchId\}\)/);
+  assert.match(route,/demo_data\.cleanup/);
+- assert.match(tenant,/if \(this\.isNew && scope\.demoBatchId\)/);
++ assert.match(tenant,/if \(this\.isNew\)/);
++ assert.match(tenant,/this\.set\('demoBatchId', scope\.demoBatchId\)/);
++ assert.match(tenant,/this\.isModified\('demoBatchId'\) \|\| this\.isModified\('isDemoData'\)/);
+  assert.match(tenant,/if \(scope\.demoBatchId && this\.getOptions\(\)\.upsert/);
+  assert.match(server,/runWithTenant\(\{\.\.\.scope,demoBatchId:current\.demoBatchId/);
+  assert.match(route,/AuthToken\.deleteMany\(\{accountId:\{\$in:accountIds\}\}\)/);
