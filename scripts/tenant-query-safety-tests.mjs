@@ -85,7 +85,7 @@ test('tenant middleware overwrites all root upsert provenance fields from authen
 
 import { projectDiscoverableMember, escapeDiscoveryFilter } from '../server/memberPrivacy.mjs';
 
-const discoveryProfile = { _id:'profile', accountId:'internal-account-id', displayName:'Member', age:30, gender:'female', country:'Uganda', region:'Kampala', language:'English', bio:'Bio', deenValues:'Values', familyBackground:'Private', marriageGoals:'Goals', preferences:{secret:true}, verificationStatus:'verified', waliStatus:'connected', chapterId:'chapter', discoveryFieldVisibility:{} };
+const discoveryProfile = { _id:'profile', accountId:'internal-account-id', displayName:'Member', profileVisibility:'members', age:30, gender:'female', country:'Uganda', region:'Kampala', language:'English', bio:'Bio', deenValues:'Values', familyBackground:'Private', marriageGoals:'Goals', preferences:{secret:true}, verificationStatus:'verified', waliStatus:'connected', chapterId:'chapter', discoveryFieldVisibility:{} };
 
 test('discovery defaults to identity only and excludes internal account identifiers', () => {
   const result = projectDiscoverableMember(discoveryProfile);
@@ -132,4 +132,9 @@ test('member visibility schema is default-deny and profile updates remain partia
     assert.ok(validation.includes(field + ':z.boolean().optional()'), 'validation field missing: ' + field);
   }
   assert.ok(validation.includes('export const profileUpdateSchema = profileSchema.partial()'));
+});
+
+test('unknown or missing profile visibility fails closed', () => {
+  assert.equal(projectDiscoverableMember({...discoveryProfile, profileVisibility: undefined}), null);
+  assert.equal(projectDiscoverableMember({...discoveryProfile, profileVisibility: 'unknown'}), null);
 });
