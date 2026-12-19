@@ -437,3 +437,12 @@ This record distinguishes repository-committed documentation from locally verifi
 - PR-head Tenant query safety and Recovery documentation invariants checks passed.
 - Static inspection found 25 tenant-owned model files register `tenantIsolationPlugin`; global `Tenant.ts` is excluded intentionally. This is not a live Mongoose/MongoDB verification.
 - Full recovered application integration, clean dependency installation/build, replica-set runtime, authenticated E2E, audit/outbox, MAC and autonomous-agent lifecycles remain outstanding. Production remains **NO-GO**.
+
+
+## Round224 update — fresh recovery-candidate revalidation (19 Dec 2026)
+
+- Freshly extracted the three exact preserved archives and reran their offline suites: Round20 244/244, Round23 246/246, Iteration16 126/126; total 616 passed, 0 failed, 0 skipped.
+- Fresh `node --check` across candidate `.mjs` files: Round20 70/70, Round23 71/71, Iteration16 29/29; total 170/170.
+- Archive SHA-256 values and commands are recorded in `docs/recovery/ROUND224_FRESH_RECOVERY_CANDIDATE_REVALIDATION_2026-12-19.md`.
+- Fresh npm registry metadata request failed with DNS `EAI_AGAIN` for `registry.npmjs.org`; no dependency install or lockfile generation occurred. Full build remains unverified/blocked.
+- These are isolated candidate results, not canonical-main tests and not source reconciliation, live MongoDB/API, authenticated browser E2E, deployment or restore acceptance. Complete application integration remains outstanding; production NO-GO.
