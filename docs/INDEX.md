@@ -321,3 +321,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round236 — independent archive, offline-test and build recheck (19 December 2026)
 - [Round236 independent archive/test/build recheck](./ROUND236_INDEPENDENT_ARCHIVE_TEST_AND_BUILD_RECHECK_2026-12-19.md) — independently verifies Round20, Round23 and Iteration16 ZIP hashes/CRC; reproduces 244/246/126 offline candidate tests; records all three TS2688 build blockers and the 66-path semantic reconciliation hold.
+
+
+## Round237 — live repository re-audit and safe continuation (19 December 2026)
+- [Round237 live repository re-audit and safe continuation](./ROUND237_LIVE_REPOSITORY_REAUDIT_AND_SAFE_CONTINUATION_2026-12-19.md) — verifies the current 429-entry main tree, preview-only frontend package boundary, latest governance run, six open draft PRs, stale PR #169 baseline, PR #149 artifact hold, source-lineage reconciliation and production NO-GO gates.
