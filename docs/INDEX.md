@@ -1,3 +1,7 @@
+## Latest live repository reconciliation — Round238 (19 December 2026)
+
+- [Round238 live repository state reconciliation](./ROUND238_LIVE_REPOSITORY_STATE_RECONCILIATION_2026-12-19.md) — corrects the Round237 observation boundary with the live main SHA, 430-entry recursive tree, current governance CI scope, six open draft PR dispositions, and explicit source-recovery/product-runtime holds. Production remains NO-GO.
+
 ## Latest autonomous remediation checkpoint — Round234 (19 December 2026)
 
 - [Round234 autonomous continuation and remediation checkpoint](./ROUND234_AUTONOMOUS_CONTINUATION_AND_REMEDIATION_CHECKPOINT_2026-12-19.md) — records the live main-branch state, source-recovery and patch-integrity holds, ordered remediation gates, and explicit production NO-GO boundary. The checkpoint is documentation only; it does not claim complete application integration or runtime acceptance.
