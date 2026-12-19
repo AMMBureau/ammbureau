@@ -122,7 +122,8 @@ test('discovery projection accepts Mongoose-like documents and escapes filter te
   assert.equal(result.familyBackground, undefined);
   const value = 'Kampala.*[test]\\\\';
   const escaped = escapeDiscoveryFilter(value);
-  assert.ok(new RegExp(escaped).test(value));
+  assert.ok(new RegExp(`^${escaped}$`).test(value));
+  assert.equal(new RegExp(`^${escaped}$`).test('KampalaXYZt'), false, 'regex metacharacters must remain literal rather than broaden discovery filters');
   assert.notEqual(escaped, value);
 });
 
