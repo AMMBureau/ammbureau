@@ -35,8 +35,8 @@ A focused, isolated reconciliation patch was prepared against the preserved Roun
 
 ## Verification
 
-- `git apply --check` passed against a fresh extraction of the exact Round23 archive.
-- Full candidate offline suite: **246 passed, 0 failed, 0 skipped**.
+- A locally generated patch from the same source changes passed `git apply --check` against a fresh extraction of the exact Round23 archive; the repository-stored patch artifact is preserved separately by its Git blob ID and still needs an independent byte-for-byte replay check before sequential promotion.
+- Full candidate offline suite on the locally patched fresh extraction: **246 passed, 0 failed, 0 skipped**.
 - The suite includes TypeScript/TSX parser checks using the locally available TypeScript parser and source-level tenant, security, privacy, moderation, demo lifecycle and API contract checks.
 - No dependencies were installed and no lockfile was fabricated.
 
