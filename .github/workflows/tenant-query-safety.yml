@@ -3,20 +3,25 @@ on:
   pull_request:
     paths:
       - 'server/tenantContext.ts'
-      - 'server/models/**'
       - 'server/tenantQuerySafety.mjs'
       - 'server/tenantQuerySafety.d.mts'
+      - 'server/memberPrivacy.mjs'
+      - 'server/memberPrivacy.d.mts'
+      - 'server/models/**'
       - 'scripts/tenant-query-safety-tests.mjs'
       - 'scripts/tenant-model-registration-tests.mjs'
       - '.github/workflows/tenant-query-safety.yml'
   push:
     branches:
-      - 'backend/p0-tenant-query-guard-main'
+      - main
+      - 'backend/**'
     paths:
       - 'server/tenantContext.ts'
-      - 'server/models/**'
       - 'server/tenantQuerySafety.mjs'
       - 'server/tenantQuerySafety.d.mts'
+      - 'server/memberPrivacy.mjs'
+      - 'server/memberPrivacy.d.mts'
+      - 'server/models/**'
       - 'scripts/tenant-query-safety-tests.mjs'
       - 'scripts/tenant-model-registration-tests.mjs'
       - '.github/workflows/tenant-query-safety.yml'
