@@ -252,10 +252,18 @@ export const COUNTRIES = Object.freeze([
   Object.freeze({ code: "EH", name: "Western Sahara" })
 ]);
 
+function normalizeSearchText(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .toLocaleLowerCase()
+    .trim();
+}
+
 export function searchCountries(query) {
-  const normalized = String(query ?? "").trim().toLocaleLowerCase();
+  const normalized = normalizeSearchText(query);
   if (!normalized) return COUNTRIES;
   const exactCodeMatch = COUNTRIES.find(({ code }) => code.toLocaleLowerCase() === normalized);
   if (exactCodeMatch) return [exactCodeMatch];
-  return COUNTRIES.filter(({ name }) => name.toLocaleLowerCase().includes(normalized));
+  return COUNTRIES.filter(({ name }) => normalizeSearchText(name).includes(normalized));
 }
