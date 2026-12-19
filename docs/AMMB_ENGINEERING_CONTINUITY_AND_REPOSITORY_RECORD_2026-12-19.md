@@ -183,3 +183,10 @@ This record distinguishes repository-committed documentation from locally verifi
 - The workflow uses Node.js 22, `npm ci --prefix frontend`, `npm run build --prefix frontend` (TypeScript project check plus Vite production build), and `npm test --prefix frontend`.
 - Exact run [#50429031299](https://github.com/AMMBureau/ammbureau/actions/runs/50429031299) on commit `03385e4d41a90f628609cd57b4276d3edb8f0cc8` passed every step. Bootstrap run [#50428927392](https://github.com/AMMBureau/ammbureau/actions/runs/50428927392) also passed after generating the authentic lockfile.
 - This closes the frontend preview package's lockfile/install/build gate only. It does not close the missing root/backend dependency graph, recovered full-app source integration, live API/MongoDB, authenticated browser E2E, MAC vault/provider adapters, autonomous-agent lifecycle or staging acceptance. The preview shell remains non-operational for member workflows. Production remains **NO-GO**.
+
+
+## Round191 — fail-closed member profile visibility (19 Dec 2026)
+
+- Hardened `projectDiscoverableMember()` so a profile is discoverable only when `profileVisibility === 'members'`. Missing, malformed or unknown visibility now returns `null`; it no longer exposes even the base identity projection.
+- Added regression tests for missing and unknown visibility and made the standard test fixture explicit about `members` visibility.
+- This closes a source-level default-deny gap in the Round189 privacy helper. It does not wire the helper into authenticated discovery routes or implement frontend consent controls. Route-level tenant/chapter enforcement, audit/outbox, MongoDB/API integration and browser E2E remain open. Production remains **NO-GO**.
