@@ -20,3 +20,8 @@ test('navigation search announces when no pages match',()=>{
 test('keyboard focus is visibly indicated',()=>{
  assert.match(css,/:where\(button,a,input,select\):focus-visible/);
 });
+
+test('preview shell does not load third-party web fonts',()=>{
+ assert.doesNotMatch(css,/@import\s+url\(/i);
+ assert.doesNotMatch(css,/fonts\.googleapis\.com|fonts\.gstatic\.com/i);
+});
