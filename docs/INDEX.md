@@ -140,3 +140,9 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - [AMMB engineering continuity and repository record](./AMMB_ENGINEERING_CONTINUITY_AND_REPOSITORY_RECORD_2026-12-19.md) — canonical status of frontend/source integration, security candidate evidence, MAC requirements, remaining blockers and production release gates.
 - [Round182 GitHub frontend branch content audit](./ROUND182_GITHUB_FRONTEND_BRANCH_CONTENT_AUDIT_2026-12-19.md) — confirms the three preview-shell branches are identical and are not the complete recovered application.
 - [Round183 uploaded candidate artifact verification](./ROUND183_UPLOADED_CANDIDATE_ARTIFACT_VERIFICATION_2026-12-19.md) — fresh SHA-256, archive-integrity and 263-test verification, plus the outstanding production-build blocker.
+
+
+## Round184 tenant upsert hardening (19 Dec 2026)
+- [Round184 — nested `$setOnInsert` tenant metadata hardening](./ROUND184_SET_ON_INSERT_TENANT_METADATA_HARDENING_2026-12-19.md) — closes dotted/nested ownership metadata bypasses and removes caller-supplied demo ownership on ordinary tenant upserts.
+- [Round184 patch manifest](./ROUND184_PATCH_MANIFEST.json) and [exact source patch](../recovery/patches/ROUND184_SET_ON_INSERT_TENANT_METADATA_HARDENING.patch) — provenance, changed-file hashes and replayable source diff.
+- [Round185 — Round184 candidate archive verification](./ROUND185_ROUND184_ARCHIVE_VERIFICATION_2026-12-19.md) — records the new archive SHA-256, 261-file integrity check, fresh 264-test run and outstanding build blocker.
