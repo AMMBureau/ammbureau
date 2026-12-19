@@ -15,6 +15,12 @@ test("country search matches names case-insensitively and exact codes", () => {
   assert.ok(searchCountries("united").some(({ code }) => code === "GB"));
 });
 
+test("country search ignores accents and diacritic differences", () => {
+  assert.deepEqual(searchCountries("Curacao").map(({ code }) => code), ["CW"]);
+  assert.deepEqual(searchCountries("cote d'ivoire").map(({ code }) => code), ["CI"]);
+  assert.deepEqual(searchCountries("aland").map(({ code }) => code), ["AX"]);
+});
+
 test("empty country search returns the full ISO dataset", () => {
   assert.equal(searchCountries("").length, 249);
 });
