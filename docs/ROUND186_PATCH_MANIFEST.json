@@ -17,7 +17,7 @@
     }
   ],
   "patch_sha256": "c126193a50ebde74d31eac9b8db4816f5f67fddd190ab52d66c7fac3f6686a55",
-  "candidate_archive_sha256": "130e52599e5e8023e7033a24b5f8ae5276aae8be846a3f0774e88e42d6853d94",
+  "candidate_archive_sha256": "f8b76324127c5335fde9975d7928fe36f0f3b868ad635d21391616f7f30ed137",
   "tests": {
     "focused_tenant_and_demo": 20,
     "offline_passed": 266,
@@ -28,5 +28,13 @@
     "exit_code": 2,
     "blocker": "TS2688: Cannot find type definition file for 'vite/client'"
   },
-  "integration": "isolated candidate only"
+  "integration": "isolated candidate only",
+  "candidate_archive_file": "AMMB_round20_security_reconciliation_candidate_2026-12-19-round186-rebuilt.zip",
+  "archive_verification": {
+    "file_count": 250,
+    "archive_bytes": 1367617,
+    "zip_integrity": "passed",
+    "rebuilt_from_preserved_workspace": true
+  },
+  "artifact_note": "The later supplied file at the previous archive path was 48,392 bytes and failed ZIP integrity; it did not match the previously recorded digest. The complete candidate was rebuilt from the preserved Round186 workspace and verified with the replacement digest above."
 }
