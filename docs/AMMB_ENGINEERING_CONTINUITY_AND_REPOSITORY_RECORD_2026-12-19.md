@@ -378,3 +378,13 @@ This record distinguishes repository-committed documentation from locally verifi
 - All three PR-head GitHub Actions checks passed: frontend build, frontend navigation unit tests and recovery documentation invariants. A supplementary local fixture test passed 3/3; it is not represented as a full canonical-source test run.
 - Report: `docs/FRONTEND_NAVIGATION_SEARCH_CLEANUP_2026-12-18.md`.
 - Scope is limited to the preview shell. Recovered product source integration, live authentication/API/data, complete application build, browser E2E and production deployment remain unverified. Production remains **NO-GO**.
+
+
+## Round218 — fresh Round23 archive and Round214 artifact revalidation (18 Dec 2026)
+
+- Retrieved the Round23 candidate archive again from the project Library. SHA-256 verified as `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`; ZIP integrity passed (250 entries; 2,124,596 uncompressed bytes).
+- Fresh `npm run test:offline` candidate rerun: **246 passed, 0 failed, 0 skipped**.
+- Fetched the committed Round214 patch and recreated a Git blob from its exact UTF-8 content; the returned blob SHA matched the committed blob `5b4542df8afc5ba6dc173878d404b2bfad76680d`. This is artifact-content integrity, **not** `git apply --check` or replay against the archive. Keep the replay gate open.
+- Added fresh evidence and limitations to issues #54 and #91. No product application source was integrated or merged in this round.
+- Report: `docs/recovery/ROUND218_ROUND23_ARCHIVE_AND_ROUND214_ARTIFACT_REVALIDATION_2026-12-18.md`.
+- Remaining Iteration16 CSRF/index/proxy/CSP/audit requirements, full app source integration, dependency build, MongoDB replica-set and authenticated browser E2E remain open. Production remains **NO-GO**.
