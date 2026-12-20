@@ -109,9 +109,10 @@ test('only individually opted-in fields are exposed', () => {
 });
 
 test('legacy consent is limited to bio, deen and marriage goals', () => {
-  const result = projectDiscoverableMember({...discoveryProfile,discoveryBioVisible:true,discoveryDeenVisible:true,discoveryGoalsVisible:true});
+  const result = projectDiscoverableMember({...discoveryProfile,discoveryBioVisible:true,discoveryDeenVisible:true,discoveryFamilyVisible:true,discoveryGoalsVisible:true});
   assert.equal(result.bio, 'Bio');
   assert.equal(result.deenValues, 'Values');
+  assert.equal(result.familyBackground, 'Private');
   assert.equal(result.marriageGoals, 'Goals');
   assert.equal(result.age, undefined);
 });
@@ -130,7 +131,7 @@ test('discovery projection accepts Mongoose-like documents and escapes filter te
 test('member visibility schema is default-deny and profile updates remain partial', () => {
   const model = fs.readFileSync(new URL('../server/models/Member.ts', import.meta.url), 'utf8');
   const validation = fs.readFileSync(new URL('../server/validation.ts', import.meta.url), 'utf8');
-  for (const field of ['age','gender','country','region','language','bio','deenValues','marriageGoals']) {
+  for (const field of ['age','gender','country','region','language','bio','deenValues','familyBackground','marriageGoals']) {
     assert.ok(model.includes(field + ': { type: Boolean, default: false }'), 'default-deny model field missing: ' + field);
     assert.ok(validation.includes(field + ':z.boolean().optional()'), 'validation field missing: ' + field);
   }
@@ -165,4 +166,16 @@ test('member visibility and consent schema defaults preserve fail-closed discove
     assert.match(model, new RegExp(field + ':\\s*\\{\\s*type:\\s*Boolean,\\s*default:\\s*false\\s*\\}'), field + ' must default to no consent');
   }
   assert.match(model, /discoveryFieldVisibility:\s*\{\s*type:\s*DiscoveryFieldVisibilitySchema,\s*default:\s*\(\)\s*=>\s*\(\{\}\)\s*\}/);
+});
+
+
+test('family background is discoverable only with explicit field-level or legacy consent', () => {
+  const denied = projectDiscoverableMember({...discoveryProfile, discoveryFieldVisibility: { familyBackground: false }, discoveryFamilyVisible: true });
+  assert.equal(denied.familyBackground, undefined, 'explicit field-level denial overrides legacy consent');
+  const fieldConsent = projectDiscoverableMember({...discoveryProfile, discoveryFieldVisibility: { familyBackground: true }});
+  assert.equal(fieldConsent.familyBackground, 'Private');
+  const legacyConsent = projectDiscoverableMember({...discoveryProfile, discoveryFamilyVisible: true});
+  assert.equal(legacyConsent.familyBackground, 'Private');
+  const noConsent = projectDiscoverableMember({...discoveryProfile});
+  assert.equal(noConsent.familyBackground, undefined);
 });
