@@ -1,6 +1,6 @@
 ## Round326 — whole ecosystem global research and live audit — 20 December 2026
 
-[Round326 report](docs/ROUND326_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-20.md) refreshes global product, EU/African privacy, security, accessibility and AI governance research and the live implementation/recovery inventory. PR #291's PR-head governance check passed; post-merge check was queued at audit time. Production remains **NO-GO**.
+[Round326 report](docs/ROUND326_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-20.md) refreshes global product, EU/African privacy, security, accessibility and AI governance research and the live implementation/recovery inventory. PR #291's PR-head governance check and post-merge recovery-governance run #50681632528 both passed. Production remains **NO-GO**.
 
 ## Round325 — account security, MFA and session lifecycle — 20 December 2026
 
