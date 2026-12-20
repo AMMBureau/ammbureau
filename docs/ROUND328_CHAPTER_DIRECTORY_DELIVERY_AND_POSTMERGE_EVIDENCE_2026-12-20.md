@@ -34,7 +34,9 @@ Final PR #294 head: `1186b0bee7d51caeee8a39fb50f1eae592786880`.
 - Frontend build/tests #50682262823 — **success**.
 - Recovery governance #50682262812 — **success**.
 
-Merged by squash as `ca7054b0d07f64f56dc2092c2b490ae2a9313855`. Immediate post-merge workflow lookup returned no run; verify again before claiming post-merge checks.
+Merged by squash as `ca7054b0d07f64f56dc2092c2b490ae2a9313855`. Post-merge:
+- Frontend build/tests #50682332173 — **success**.
+- Recovery governance #50682332231 — **success**.
 
 ### Remaining service-directory runtime
 
