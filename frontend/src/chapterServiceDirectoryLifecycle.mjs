@@ -42,6 +42,9 @@ export function transitionServiceListing(record, command, actor, context = {}) {
   for (const key of ["id", "tenantId", "chapterId", "ownerId", "category", "status", "expiresAt"]) text(record[key], key);
   scope(record, actor); audit(context);
   const timestamp = now(context);
+  const expiryAt = Date.parse(record.expiresAt);
+  if (!Number.isFinite(expiryAt)) throw new Error("INVALID_SERVICE_EXPIRY");
+  if (!CATEGORIES.has(record.category)) throw new Error("SERVICE_CATEGORY_NOT_ALLOWED");
   const next = { ...record, updatedAt: timestamp, lastAuditEventId: context.auditEventId };
   switch(command?.type) {
     case "update":
@@ -59,7 +62,7 @@ export function transitionServiceListing(record, command, actor, context = {}) {
       reviewer(record, actor);
       if (record.status !== "submitted") throw new Error("SERVICE_LISTING_NOT_REVIEWABLE");
       if (context.ownerVerified !== true || context.contentModerationPassed !== true || context.contactReferenceValidated !== true) throw new Error("SERVICE_PUBLICATION_GATES_FAILED");
-      if (Date.parse(record.expiresAt) <= Date.parse(timestamp)) throw new Error("SERVICE_LISTING_EXPIRED");
+      if (expiryAt <= Date.parse(timestamp)) throw new Error("SERVICE_LISTING_EXPIRED");
       next.status = "published"; next.visibility = "public"; next.publishedAt = timestamp; next.reviewedBy = actor.id; break;
     case "request-changes":
       reviewer(record, actor);
@@ -87,6 +90,8 @@ export function transitionServiceListing(record, command, actor, context = {}) {
   }
   return next;
 }
-export function isServiceListingPublic(record) {
-  return record?.status === "published" && record?.visibility === "public" && Number.isFinite(Date.parse(record.expiresAt)) && Date.parse(record.expiresAt) > Date.now();
+export function isServiceListingPublic(record, context = {}) {
+  const nowValue = context.now ?? new Date().toISOString();
+  const expiryAt = Date.parse(record?.expiresAt);
+  return Number.isFinite(Date.parse(nowValue)) && record?.status === "published" && record?.visibility === "public" && Number.isFinite(expiryAt) && expiryAt > Date.parse(nowValue);
 }
