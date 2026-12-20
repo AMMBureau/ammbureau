@@ -54,11 +54,12 @@ function DiscoverCountryFilters(){
   setSelectedCountries(current=>current.includes(code)?current.filter(item=>item!==code):[...current,code].sort());
  };
  return <section className="panel discover-panel" aria-labelledby="discover-country-heading">
-  <div className="panel-title"><div><h3 id="discover-country-heading">Country preferences</h3><p>Choose one or more countries or territories to include in your discovery search.</p></div><span className="soft-tag">{COUNTRIES.length} countries & territories</span></div>
+  <div className="panel-title"><div><h3 id="discover-country-heading">Country preferences</h3><p>Choose countries or territories to preview as discovery preferences.</p></div><span className="soft-tag">{COUNTRIES.length} countries & territories</span></div>
   <div className="country-toolbar">
    <label className="country-search"><Search size={16}/><input type="search" value={countryQuery} onChange={event=>setCountryQuery(event.target.value)} placeholder="Search countries or ISO code…" aria-label="Search countries"/></label>
    <button type="button" className="secondary-btn" onClick={()=>setSelectedCountries([])} disabled={selectedCountries.length===0}>Any country / Clear</button>
   </div>
+  <p className="country-preview-note" role="note">Preview only: selections stay in this browser session and are not saved or applied to live member discovery.</p>
   <p className="country-selection" aria-live="polite">{selectedCountries.length===0?"Any country selected — no country restriction.":selectedCountries.length+" selected: "+selectedCountries.map(code=>COUNTRIES.find(country=>country.code===code)?.name??code).join(", ")}</p>
   <div className="country-list" role="group" aria-label="Select countries and territories">
    {visibleCountries.map(country=><label className="country-option" key={country.code}><input type="checkbox" checked={selectedCountries.includes(country.code)} onChange={()=>toggleCountry(country.code)}/><span>{country.name}</span><small>{country.code}</small></label>)}

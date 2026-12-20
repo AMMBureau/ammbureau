@@ -1,3 +1,8 @@
+
+## 20 December 2026 — Frontend country-preference preview clarity
+
+The country preference control now explicitly labels its selections as an in-browser preview and states that choices are neither persisted nor applied to live member discovery. This prevents the disconnected preview workspace from implying that a real member search or saved preference has occurred. A frontend contract test guards the disclosure. This is a UI-truthfulness correction, not authenticated search integration.
+
 ## Round258 — post-merge verification and held-PR triage (20 December 2026)
 - [Round258 post-merge verification and held-PR triage](./ROUND258_POSTMERGE_VERIFICATION_AND_PR_TRIAGE_2026-12-20.md) — records PR #185's verified merge and successful pre/post-merge checks, confirms the exact main commit, and revalidates why stale recovery drafts #178/#169 and partial artifact candidates remain unmerged. Production remains NO-GO.
 

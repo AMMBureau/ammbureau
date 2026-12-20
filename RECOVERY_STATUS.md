@@ -159,3 +159,10 @@ Historical source archive tests and documentation CI are not live runtime accept
 - Whole-project frontend inventory, remaining feature backlog and release gates: [Round149 frontend audit](docs/recovery/FRONTEND_WHOLE_PROJECT_AUDIT_ROUND149.md).
 - Candidate archive SHA-256: `5c9ddddf05f1670620f09660e0533f79733de367af9abc6bc2b7d81c96a1ab1a`; 254 manifest records verified, 268 ZIP entries, ZIP CRC passed.
 - Round149 application source remains isolated and is not integrated into `main`. Frontend remains incomplete; production remains **NO-GO**.
+
+
+## Round259 — country preference preview disclosure — 20 December 2026
+
+- Clarified the Discover country preference control: its selections are preview-only, remain in browser session state, and are not persisted or applied to live member discovery.
+- Added a frontend contract test requiring the explicit disclosure.
+- This fixes misleading preview copy only. Authenticated discovery filters, server-side query integration, saved searches and persistence remain outstanding; production remains NO-GO.
