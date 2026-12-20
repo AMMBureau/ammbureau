@@ -34,7 +34,9 @@ All PR-head workflows passed:
 
 Merged into main as `22aaba573f32da99c91ed31f776c54ec663966e3`.
 
-Post-merge workflow discovery returned no run at the immediate first check after merge. Post-merge CI must be checked separately before claiming post-merge verification.
+Post-merge CI on `22aaba573f32da99c91ed31f776c54ec663966e3`:
+- Frontend build/tests #50682071075 — **success**.
+- Recovery governance #50682071074 — **success**.
 
 ## 5. Runtime requirements remain
 
