@@ -43,7 +43,24 @@ test('active records with missing tenant or owner keys block index creation', as
   const { db, calls } = fakeDb({}, { verificationcases: [{ invalidCount: 1 }] });
   const result = await applyActiveRequestIndexes(db, { confirmation: ACTIVE_REQUEST_INDEX_CONFIRMATION, writesQuiesced: true });
   assert.equal(result.applied, false);
+  assert.equal(result.reason, 'invalid_identity_active_requests');
+  assert.deepEqual(result.blockers, { hasDuplicates: false, hasInvalidIdentity: true });
   assert.equal(result.preflight.results.find((item) => item.collection === 'verificationcases').invalidIdentityCount, 1);
+  assert.equal(calls.createIndex.length, 0);
+});
+
+test('mixed duplicate and invalid-identity blockers are classified separately', async () => {
+  const { db, calls } = fakeDb(
+    { datarightsrequests: [{ duplicateCount: 2 }] },
+    { walirelationships: [{ invalidCount: 1 }] },
+  );
+  const result = await applyActiveRequestIndexes(db, {
+    confirmation: ACTIVE_REQUEST_INDEX_CONFIRMATION,
+    writesQuiesced: true,
+  });
+  assert.equal(result.applied, false);
+  assert.equal(result.reason, 'duplicate_and_invalid_identity_active_requests');
+  assert.deepEqual(result.blockers, { hasDuplicates: true, hasInvalidIdentity: true });
   assert.equal(calls.createIndex.length, 0);
 });
 
