@@ -1,0 +1,64 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { evaluateAgentAction, isAgentActionAllowed } from "./agentPolicyContract.mjs";
+
+const now = "2026-12-20T12:00:00.000Z";
+const policy = () => ({
+  killSwitchEnabled: true,
+  allowedTools: ["member.lookup", "introduction.create"],
+  maxRisk: "privileged",
+  approvalRequiredFor: ["privileged", "destructive", "deployment"],
+  maxCostPerAction: 5,
+});
+const action = (overrides = {}) => ({
+  tenantId: "tenant-a",
+  actorId: "agent-a",
+  toolName: "member.lookup",
+  requestId: "request-1",
+  risk: "read",
+  estimatedCost: 1,
+  ...overrides,
+});
+const context = { auditEventId: "audit-1", remainingBudget: 10, now };
+
+test("allows a tenant-scoped allowlisted read and dry-run does not authorize execution", () => {
+  const result = evaluateAgentAction(action(), policy(), context);
+  assert.equal(result.decision, "allow");
+  assert.equal(isAgentActionAllowed(result), true);
+  const dryRun = evaluateAgentAction(action(), policy(), { ...context, dryRun: true });
+  assert.equal(dryRun.decision, "dry-run");
+  assert.equal(isAgentActionAllowed(dryRun), false);
+});
+
+test("kill switch, allowlist and tenant boundaries fail closed", () => {
+  assert.equal(evaluateAgentAction(action(), { ...policy(), killSwitchEnabled: false }, context).reason, "AGENT_KILL_SWITCH_ACTIVE");
+  assert.equal(evaluateAgentAction(action({ toolName: "shell.exec" }), policy(), context).reason, "TOOL_NOT_ALLOWLISTED");
+  assert.equal(evaluateAgentAction(action({ targetTenantId: "tenant-b" }), policy(), context).reason, "CROSS_TENANT_ACTION");
+});
+
+test("writes require idempotency and remain bounded by risk and budget", () => {
+  assert.equal(evaluateAgentAction(action({ risk: "write", toolName: "introduction.create" }), policy(), context).reason, "IDEMPOTENCY_KEY_REQUIRED");
+  assert.equal(evaluateAgentAction(action({ risk: "deployment", idempotencyKey: "once" }), policy(), context).reason, "RISK_EXCEEDS_POLICY");
+  assert.equal(evaluateAgentAction(action({ estimatedCost: 6 }), policy(), context).reason, "ACTION_BUDGET_EXCEEDED");
+  assert.equal(evaluateAgentAction(action({ estimatedCost: 2 }), policy(), { ...context, remainingBudget: 1 }).reason, "TENANT_BUDGET_EXCEEDED");
+});
+
+test("privileged actions require matching, unexpired, independent human approval", () => {
+  const proposed = action({ toolName: "introduction.create", risk: "privileged", idempotencyKey: "once" });
+  assert.equal(evaluateAgentAction(proposed, policy(), context).decision, "approval_required");
+  const approval = {
+    status: "approved", requestId: "request-1", tenantId: "tenant-a", actorId: "agent-a",
+    toolName: "introduction.create", approvedBy: "human-reviewer", expiresAt: "2026-12-20T13:00:00.000Z",
+  };
+  assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval }).decision, "allow");
+  assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval: { ...approval, tenantId: "tenant-b" } }).reason, "APPROVAL_SCOPE_MISMATCH");
+  assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval: { ...approval, approvedBy: "agent-a" } }).reason, "INDEPENDENT_APPROVER_REQUIRED");
+  assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval: { ...approval, expiresAt: "2026-12-20T11:00:00.000Z" } }).reason, "APPROVAL_EXPIRED_OR_INVALID");
+});
+
+test("missing audit evidence, malformed policy and invalid cost are denied", () => {
+  assert.equal(evaluateAgentAction(action(), policy(), { remainingBudget: 10 }).reason, "AUDIT_EVENT_REQUIRED");
+  assert.equal(evaluateAgentAction(action(), { ...policy(), maxCostPerAction: Infinity }, context).reason, "ACTION_BUDGET_EXCEEDED");
+  assert.equal(evaluateAgentAction(action({ estimatedCost: -1 }), policy(), context).reason, "INVALID_COST");
+  assert.equal(evaluateAgentAction(null, policy(), context).reason, "INVALID_ACTION");
+});
