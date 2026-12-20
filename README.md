@@ -1,3 +1,7 @@
+## Latest implementation update — Round283 (20 December 2026)
+
+PR #219 merged at `bc43531c34128e83b76d005ab99f37b15f46f4ad`. Discover country preferences now persist in tab-scoped browser session storage with validation and safe fallback. Post-merge frontend type-check/build, contract tests and recovery governance passed. This remains preview-only: no authenticated member persistence or live discovery filtering. See [Round283](docs/ROUND283_DISCOVER_SESSION_PREFERENCES_ACCEPTANCE_2026-12-20.md). Production remains **NO-GO**.
+
 ## Latest canonical update — Round283 (20 December 2026)
 
 PR #219 merged at `bc43531c34128e83b76d005ab99f37b15f46f4ad`, adding safe tab-session persistence for Discover country selections. PR-head frontend navigation, TypeScript/Vite build and contract tests, and recovery governance all passed. This remains preview-only: no authenticated profile persistence or live server discovery filtering. Round283 records exact verification and outstanding integration/recovery gates; production remains **NO-GO**.
