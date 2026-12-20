@@ -1,5 +1,9 @@
 ## Round322–323 — saved search and autonomous-agent lease hardening — 20 December 2026
 
+[Round322–323 delivery record](docs/ROUND322_323_SAVED_SEARCH_AND_AGENT_LEASE_HARDENING_2026-12-20.md) records PR #273 saved-search lifecycle, PR #281 expired-lease failure rejection and PR #283 malformed-lease fail-closed validation. PR-head and post-merge frontend/recovery CI passed. Authenticated query persistence and durable agent orchestration remain outstanding.
+
+## Round322–323 — saved search and autonomous-agent lease hardening — 20 December 2026
+
 [Round322–323 delivery record](docs/ROUND322_323_SAVED_SEARCH_AND_AGENT_LEASE_HARDENING_2026-12-20.md) records PR #273 saved-search lifecycle and PR #281 expired worker-lease failure rejection, with PR-head and post-merge CI evidence. Authenticated query persistence and durable agent orchestration remain outstanding.
 
 ## Round321 — global research and live implementation audit — 20 December 2026
