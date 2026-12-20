@@ -11,7 +11,7 @@ function staff(actor) { if (!STAFF.has(actor.role)) throw new Error("EVENT_STAFF
  */
 export function createEventRegistration(event, command, actor, context = {}) {
   if (!event || typeof event !== "object" || Array.isArray(event)) throw new TypeError("INVALID_EVENT");
-  for (const key of ["id", "tenantId", "chapterId", "status", "startsAt", "endsAt", "capacity"]) text(event[key], key);
+  for (const key of ["id", "tenantId", "chapterId", "status", "startsAt", "endsAt"]) text(event[key], key);
   scope(event, actor); audit(context);
   if (event.status !== "published" || event.registrationClosedAt || context.registrationOpen !== true) throw new Error("EVENT_REGISTRATION_CLOSED");
   if (actor.role !== "member" || actor.id !== command?.memberId) throw new Error("SELF_REGISTRATION_ONLY");
