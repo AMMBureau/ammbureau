@@ -38,7 +38,8 @@ export function transitionWaliInvitation(record, command, actor, context = {}) {
       break;
     case "accept":
       if (record.status !== "pending" || actor.id !== record.inviteeId) throw new Error("INVITATION_ACCEPT_NOT_ALLOWED");
-      if (Date.parse(record.expiresAt) <= Date.parse(now)) throw new Error("INVITATION_EXPIRED");
+      const acceptExpiresAt = Date.parse(record.expiresAt);
+      if (!Number.isFinite(acceptExpiresAt) || acceptExpiresAt <= Date.parse(now)) throw new Error("INVITATION_EXPIRED");
       const granted = normalizeScopes(command.scopes);
       if (granted.some((scope) => !record.requestedScopes?.includes(scope))) throw new Error("SCOPE_NOT_REQUESTED");
       next.grantedScopes = granted;
@@ -59,7 +60,9 @@ export function transitionWaliInvitation(record, command, actor, context = {}) {
       break;
     case "expire":
       if (record.status !== "pending" || actor.role !== "system") throw new Error("INVITATION_EXPIRY_NOT_ALLOWED");
-      if (Date.parse(record.expiresAt) > Date.parse(now)) throw new Error("INVITATION_NOT_EXPIRED");
+      const expireAtMs = Date.parse(record.expiresAt);
+      if (!Number.isFinite(expireAtMs)) throw new Error("INVITATION_EXPIRY_INVALID");
+      if (expireAtMs > Date.parse(now)) throw new Error("INVITATION_NOT_EXPIRED");
       next.status = "expired";
       next.grantedScopes = [];
       break;
@@ -70,5 +73,5 @@ export function transitionWaliInvitation(record, command, actor, context = {}) {
 }
 
 export function hasWaliConsent(record, scope) {
-  return Boolean(record && record.status === "accepted" && Array.isArray(record.grantedScopes) && record.grantedScopes.includes(scope));
+  return Boolean(record && record.status === "accepted" && ALLOWED_SCOPES.has(scope) && Array.isArray(record.grantedScopes) && record.grantedScopes.includes(scope));
 }

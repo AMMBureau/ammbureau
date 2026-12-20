@@ -45,4 +45,7 @@ test("invalid scopes, self-invitations and expired invitations fail closed", () 
   assert.throws(() => step(base(), "send", member, { scopes: ["all-member-data"] }), /INVALID_CONSENT_SCOPE/);
   assert.throws(() => step({ ...base(), memberId: "same", inviteeId: "same" }, "send", { id: "same", role: "member" }, { scopes: ["review-introductions"] }), /SELF_INVITATION_NOT_ALLOWED/);
   assert.throws(() => step(base(), "send", member, { scopes: ["review-introductions"] }, "2026-12-26T00:00:00.000Z"), /INVITATION_EXPIRY_INVALID/);
+  const malformed = { ...base(), status: "pending", requestedScopes: ["review-introductions"], expiresAt: "not-a-date" };
+  assert.throws(() => step(malformed, "accept", wali, { scopes: ["review-introductions"] }), /INVITATION_EXPIRED/);
+  assert.equal(hasWaliConsent({ status: "accepted", grantedScopes: ["unknown"] }, "unknown"), false);
 });
