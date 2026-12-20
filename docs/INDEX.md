@@ -437,3 +437,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round277 — fresh archive reconciliation and offline test correction (20 December 2026)
 - [Round277 archive reconciliation and test correction](./ROUND277_FRESH_ARCHIVE_RECONCILIATION_AND_TEST_CORRECTION_2026-12-20.md) — re-materializes and verifies Round20, Round23 and Iteration16; reproduces the 66-path divergence; reruns 244/246/126 offline candidate suites (616 total); corrects the Round276 truncated Iteration16 count; confirms all three candidate builds still stop at missing `vite/client` and canonical main lacks the full root application.
+
+
+## Round278 — Round68 archive identity and Library inventory check (20 December 2026)
+- [Round278 Round68 archive identity and Library inventory](./ROUND278_ROUND68_ARCHIVE_IDENTITY_AND_LIBRARY_INVENTORY_2026-12-20.md) — enumerates 348 Library entries; independently verifies the preserved 133-entry Round68-named ZIP as SHA-256 `afefadc...`; distinguishes it from the separately specified 322-file target (`6c8f...`), which remains not located.
