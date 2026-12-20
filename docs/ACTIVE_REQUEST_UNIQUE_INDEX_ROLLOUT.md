@@ -19,8 +19,8 @@ The canonical model snapshots lack database-enforced active-request uniqueness f
 - `server/activeRequestIndexPreflight.mjs` exposes a read-only duplicate preflight and an explicitly gated index application function.
 - `scripts/active-request-index-preflight-tests.mjs` uses Node's built-in test runner and a mock MongoDB Db-like adapter; no external dependency or database is required.
 - Preflight output contains collection/index names, duplicate-group sample counts and counts of active records with missing tenant/owner keys only. It never returns tenant IDs, account/member IDs or request contents.
-- Active records with missing/null tenant or owner keys block index creation; they must be reconciled before rollout.
-- If any duplicate active group exists, no index creation is attempted. If active records have missing/null tenant or owner keys, the result classifies that separately as `invalid_identity_active_requests`; simultaneous duplicate and invalid-identity findings are reported as `duplicate_and_invalid_identity_active_requests`. The redacted `blockers` flags let an operator distinguish the remediation path without exposing record identifiers.
+- Active records with missing/null or non-ObjectId BSON tenant or owner keys block index creation; they must be reconciled before rollout.
+- If any duplicate active group exists, no index creation is attempted. If active records have missing/null or non-ObjectId BSON tenant or owner keys, the result classifies that separately as `invalid_identity_active_requests`; simultaneous duplicate and invalid-identity findings are reported as `duplicate_and_invalid_identity_active_requests`. The redacted `blockers` flags let an operator distinguish the remediation path without exposing record identifiers.
 - Applying indexes requires both the exact confirmation token `AMMB_ACTIVE_REQUEST_UNIQUE_INDEXES_V1` and an explicit `writesQuiesced: true` declaration. Index creation errors propagate and are never reported as success.
 
 ## Safe rollout procedure when the full server is integrated

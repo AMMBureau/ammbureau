@@ -30,6 +30,19 @@ test('preflight groups active states and never projects identifying values', asy
     }
   }
 });
+test('invalid-identity aggregation rejects missing, null and non-ObjectId tenant/owner values', async () => {
+  const { db, calls } = fakeDb();
+  await preflightActiveRequestIndexes(db);
+  const identityPipelines = calls.aggregate.filter(({ pipeline }) => pipeline.some((stage) => stage.$count === 'invalidCount'));
+  assert.equal(identityPipelines.length, 3);
+  for (let i = 0; i < identityPipelines.length; i += 1) {
+    const spec = ACTIVE_REQUEST_INDEX_SPECS[i];
+    const expression = identityPipelines[i].pipeline.find((stage) => stage.$match?.$expr)?.$match.$expr;
+    assert.deepEqual(expression, {
+      $or: spec.identityFields.map((field) => ({ $ne: [{ $type: `$${field}` }, 'objectId'] })),
+    });
+  }
+});
 
 test('duplicate active groups block every index creation without exposing identifiers', async () => {
   const { db, calls } = fakeDb({ datarightsrequests: [{ duplicateCount: 2 }] });
@@ -39,6 +52,18 @@ test('duplicate active groups block every index creation without exposing identi
   assert.equal(JSON.stringify(result).includes('tenantId'), false); assert.equal(JSON.stringify(result).includes('accountId'), false);
 });
 
+test('active records with malformed BSON identity types block index creation', async () => {
+  const { db, calls } = fakeDb({}, { datarightsrequests: [{ invalidCount: 2 }] });
+  const result = await applyActiveRequestIndexes(db, {
+    confirmation: ACTIVE_REQUEST_INDEX_CONFIRMATION,
+    writesQuiesced: true,
+  });
+  assert.equal(result.applied, false);
+  assert.equal(result.reason, 'invalid_identity_active_requests');
+  assert.equal(result.blockers.hasInvalidIdentity, true);
+  assert.equal(result.preflight.results[0].invalidIdentityCount, 2);
+  assert.equal(calls.createIndex.length, 0);
+});
 test('active records with missing tenant or owner keys block index creation', async () => {
   const { db, calls } = fakeDb({}, { verificationcases: [{ invalidCount: 1 }] });
   const result = await applyActiveRequestIndexes(db, { confirmation: ACTIVE_REQUEST_INDEX_CONFIRMATION, writesQuiesced: true });

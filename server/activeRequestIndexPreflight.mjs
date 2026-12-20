@@ -51,7 +51,10 @@ function duplicatePipeline(spec) {
 function invalidIdentityPipeline(spec) {
   return [
     { $match: spec.duplicateMatch },
-    { $match: { $or: spec.identityFields.map((field) => ({ [field]: null })) } },
+    // Required tenant/owner identifiers must be BSON ObjectIds, not merely non-null.
+    // MongoDB unique indexes distinguish strings from ObjectIds, so malformed legacy
+    // values must block rollout just like missing/null values.
+    { $match: { $expr: { $or: spec.identityFields.map((field) => ({ $ne: [{ $type: `$${field}` }, 'objectId'] })) } } },
     { $count: 'invalidCount' },
   ];
 }
