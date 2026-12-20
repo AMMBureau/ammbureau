@@ -1,5 +1,9 @@
 ## Round322–323 — saved search and agent lease hardening — 20 December 2026
 
+PR #273 adds private saved-search lifecycle with consent, quota, version and filter validation. PR #281 rejects expired worker-lease failure transitions. PR #283 further rejects malformed/non-finite lease expiries for both completion and failure. PR-head and post-merge frontend/recovery checks passed. Authenticated query execution, durable quotas, distributed lease management and production agent runtime remain outstanding.
+
+## Round322–323 — saved search and agent lease hardening — 20 December 2026
+
 PR #273 adds private saved-search lifecycle with consent, quota, version and filter validation. PR #281 rejects agent failure transitions after worker-lease expiry, matching completion. PR-head and post-merge frontend/recovery checks passed. Authenticated query execution, durable quotas, distributed lease management and production agent runtime remain outstanding.
 
 ## Round321 — whole ecosystem research and implementation audit — 20 December 2026
