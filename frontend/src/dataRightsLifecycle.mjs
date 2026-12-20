@@ -1,5 +1,5 @@
 const TERMINAL = new Set(["completed", "denied", "cancelled"]);
-const STAFF_ROLES = new Set(["privacy-officer", "tenant-admin", "system"]);
+const STAFF_ROLES = new Set(["privacy-officer"]);
 
 function requireText(value, field) {
   if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
