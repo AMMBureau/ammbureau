@@ -1,3 +1,7 @@
+## Round326 — whole ecosystem global research and live audit — 20 December 2026
+
+See [Round326 report](./ROUND326_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-20.md). Current inventory includes Round324 worker lease renewal and Round325 account-security/MFA contracts. These remain domain contracts, not live distributed agent/authentication services. PR #291 documentation refresh merged at `a54304ea8d4f319616f350896e2710d386b35051` after PR-head recovery-governance passed; post-merge check was queued at audit time. Production remains **NO-GO**.
+
 ## Round325 — account security, MFA and session lifecycle — 20 December 2026
 
 PR #289 merged at `4ef856f8c21cf170af70b6cffce2ca71bd24967a`. The contract covers sessionVersion revocation, ten-minute step-up freshness, privileged revocation, MFA enrollment with unexpired encrypted pending secret, one-time hashed recovery codes, unique recovery-code rotation, alternate-factor MFA disable and password-change invalidation. PR-head frontend/navigation/recovery checks and post-merge frontend/recovery checks passed. TOTP/passkey cryptography, KMS, JWT/session middleware, token rotation and authenticated APIs remain outstanding. Production remains **NO-GO**.
