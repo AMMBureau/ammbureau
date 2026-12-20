@@ -1,3 +1,7 @@
+# Round263 — recovery search and PR revalidation (20 December 2026)
+
+- [Round263 recovery search and PR revalidation](./ROUND263_RECOVERY_SEARCH_AND_PR_REVALIDATION_2026-12-20.md) — records the newly found Round68 summary and Round130 one-line status note, clearly distinguishes evidence from missing source payloads, and revalidates the seven remaining open PRs and repository branch-protection state.
+
 # Round262 — verified historical archive handoff inventory (20 December 2026)
 
 - [Round262 verified historical archive handoff](./ROUND262_VERIFIED_HISTORICAL_ARCHIVE_HANDOFF_2026-12-20.md) — independently verifies all 85 nested ZIP payloads in the preserved complete handoff against manifest sizes, SHA-256 hashes and ZIP CRCs. Explicitly records that Round68, Round72–76, Round129–131 and Round161–163 payloads are not present in this handoff and remain recovery targets.
