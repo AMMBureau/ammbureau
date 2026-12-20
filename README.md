@@ -1,3 +1,7 @@
+## Latest canonical update — Round287 (20 December 2026)
+
+PR #225 merged at `ee742a8adb8e8b5ef49e114e4b09481a838bcdf3`. Recovery-governance push run `50603511155` passed all three jobs, including the new Round118/Round123 artifact-integrity verifier. The Round118 compressed patch and Round123 patch identity are now verified; sequential replay against the exact Round23 source archive is still outstanding. Production remains **NO-GO**.
+
 ## Latest canonical update — Round285 (20 December 2026)
 
 Round285 rechecks the exact later source-payload lineage: the Round68 322-file archive and Round72–76/Round129–131/Round161–163 patches remain unavailable as exact bytes; manifests and documentation branches are not source payloads. It identifies preserved Round118/123 patch artifacts for independent replay, records the unresolved Round98/Round130 audit-helper conflict, and confirms the 85-archive handoff integrity. Production remains **NO-GO**.
