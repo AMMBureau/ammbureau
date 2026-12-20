@@ -13,7 +13,7 @@ export function parseAreaHash(hash, allowedAreas, fallback) {
 /** Filter visible navigation items by a trimmed, case-insensitive label query. */
 export function filterNavigationItems(items, query) {
   if (!Array.isArray(items)) return [];
-  const normalized = String(query ?? "").trim().toLocaleLowerCase();
+  const normalized = String(query ?? "").trim().toLowerCase();
   if (!normalized) return [...items];
-  return items.filter((item) => typeof item?.label === "string" && item.label.toLocaleLowerCase().includes(normalized));
+  return items.filter((item) => typeof item?.label === "string" && item.label.toLowerCase().includes(normalized));
 }
