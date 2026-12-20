@@ -1,3 +1,7 @@
+## Round315 — whole ecosystem research and implementation checkpoint — 20 December 2026
+
+See [Round315 global research and implementation checkpoint](docs/ROUND315_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_IMPLEMENTATION_CHECKPOINT_2026-12-20.md). PRs #244–#258 have merged and cover support, subscription entitlements, chapter/event lifecycles, private messaging, verification appeals, tenant-scoped agent execution, chapter membership, event attendance/waitlists, media scanning/retention, provider webhook inbox and versioned consent. PR #259 invoice reconciliation remains unmerged pending test correction. Recent main frontend build/test and recovery-governance checks passed. These contracts do not establish live authenticated services. Root app/API integration, MongoDB/browser acceptance, source recovery, MAC/MAD, provider deployment and production readiness remain outstanding. Production is **NO-GO**.
+
 ## Round309 — verification case lifecycle — 20 December 2026
 
 [Round309 delivery record](docs/ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) records merged PR #251 and its CI evidence. Verification now has a pure lifecycle contract for review, evidence references, information requests, appeals and expiry. Authenticated API, encrypted evidence storage, reviewer queues, vendor integrations and retention remain outstanding. Production is **NO-GO**.
