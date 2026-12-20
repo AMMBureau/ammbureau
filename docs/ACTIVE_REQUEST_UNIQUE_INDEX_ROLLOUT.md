@@ -18,7 +18,8 @@ The canonical model snapshots lack database-enforced active-request uniqueness f
 
 - `server/activeRequestIndexPreflight.mjs` exposes a read-only duplicate preflight and an explicitly gated index application function.
 - `scripts/active-request-index-preflight-tests.mjs` uses Node's built-in test runner and a mock MongoDB Db-like adapter; no external dependency or database is required.
-- Preflight output contains collection/index names and duplicate-group sample counts only. It never returns tenant IDs, account/member IDs or request contents.
+- Preflight output contains collection/index names, duplicate-group sample counts and counts of active records with missing tenant/owner keys only. It never returns tenant IDs, account/member IDs or request contents.
+- Active records with missing/null tenant or owner keys block index creation; they must be reconciled before rollout.
 - If any duplicate active group exists, no index creation is attempted.
 - Applying indexes requires both the exact confirmation token `AMMB_ACTIVE_REQUEST_UNIQUE_INDEXES_V1` and an explicit `writesQuiesced: true` declaration. Index creation errors propagate and are never reported as success.
 
@@ -41,6 +42,6 @@ Run:
 node --test scripts/active-request-index-preflight-tests.mjs
 ```
 
-Six tests cover read-only behavior, redacted output, duplicate blocking, explicit migration gates, all three unique partial index definitions, and propagation of index-build errors. These tests use a mock adapter; they do not prove compatibility with a deployed MongoDB version, collection naming, live index creation, route-level duplicate-key handling, or concurrent runtime behavior.
+Seven tests cover read-only behavior, redacted output, duplicate blocking, missing-identity blocking, explicit migration gates, all three unique partial index definitions, and propagation of index-build errors. These tests use a mock adapter; they do not prove compatibility with a deployed MongoDB version, collection naming, live index creation, route-level duplicate-key handling, or concurrent runtime behavior.
 
 This helper is intentionally not wired to the current branch's absent full HTTP server/bootstrap. Do not claim uniqueness controls are operational until the integrated application includes the migration runner and route conflict handling, and a backed-up disposable MongoDB integration test verifies the exact index catalogue and concurrent request behavior.
