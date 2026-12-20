@@ -1,3 +1,7 @@
+# Round265 — preserve Discover selections across navigation (20 December 2026)
+
+- [Round265 Discover selection lifecycle correction](./ROUND265_DISCOVER_SELECTION_LIFECYCLE_2026-12-20.md) — lifts selected-country state to the app session so navigation away from Discover no longer silently clears preview selections; still memory-only and non-persistent.
+
 # Round264 — Discover selected-country controls (20 December 2026)
 
 - [Round264 Discover selected-country preference controls](./ROUND264_DISCOVER_SELECTED_COUNTRY_CONTROLS_2026-12-20.md) — adds individually removable, keyboard-accessible country/territory chips to the session-only frontend preview; no live discovery or persistence is claimed.
