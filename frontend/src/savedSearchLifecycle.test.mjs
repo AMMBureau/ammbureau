@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createSavedSearch, transitionSavedSearch, isSavedSearchRunnable } from "./savedSearchLifecycle.mjs";
+const context = { now: "2026-12-20T12:00:00.000Z", auditEventId: "audit-1", memberStatus: "active", discoveryConsentActive: true, currentSearchCount: 0, maxSearches: 5 };
+const member = { id: "member-1", tenantId: "tenant-1", role: "member" };
+const criteria = () => ({ countryCodes: ["UG", "KE"], ageRange: { min: 25, max: 40 }, languages: ["en", "ar"] });
+const create = (extra = {}) => createSavedSearch({ id: "search-1", name: "East Africa", criteria: criteria(), idempotencyKey: "idem-1" }, member, { ...context, ...extra });
+const step = (record, type, fields = {}, extra = {}) => transitionSavedSearch(record, { type, ...fields }, member, { ...context, ...extra });
+test("saved searches are private, versioned and consent-gated", () => {
+  const saved = create();
+  assert.equal(saved.visibility, "private");
+  assert.equal(saved.version, 1);
+  assert.equal(isSavedSearchRunnable(saved, context), true);
+  const updated = step(saved, "update", { name: "East Africa updated", criteria: { countryCodes: ["UG"], ageRange: { min: 28, max: 42 } } });
+  assert.equal(updated.version, 2);
+  assert.equal(updated.criteria.ageRange.min, 28);
+});
+test("sensitive or unapproved search filters and invalid ranges fail closed", () => {
+  assert.throws(() => createSavedSearch({ id: "s", name: "x", idempotencyKey: "i", criteria: { religion: ["x"] } }, member, context), /SEARCH_FILTER_NOT_ALLOWED/);
+  assert.throws(() => createSavedSearch({ id: "s", name: "x", idempotencyKey: "i", criteria: { ageRange: { min: 16, max: 30 } } }, member, context), /INVALID_AGE_RANGE/);
+  assert.throws(() => createSavedSearch({ id: "s", name: "x", idempotencyKey: "i", criteria: { countryCodes: ["USA"] } }, member, context), /INVALID_COUNTRY_CODE/);
+  assert.throws(() => create({ discoveryConsentActive: false }), /DISCOVERY_CONSENT_REQUIRED/);
+});
+test("quota, pause, resume and deletion lifecycle are enforced", () => {
+  assert.throws(() => create({ currentSearchCount: 5 }), /SAVED_SEARCH_QUOTA_EXCEEDED/);
+  const saved = create();
+  const paused = step(saved, "pause");
+  assert.equal(isSavedSearchRunnable(paused, context), false);
+  assert.throws(() => step(paused, "resume", {}, { discoveryConsentActive: false }), /DISCOVERY_CONSENT_REQUIRED/);
+  const resumed = step(paused, "resume");
+  assert.equal(resumed.status, "active");
+  const deleted = step(resumed, "delete");
+  assert.equal(deleted.criteria, null);
+  assert.equal(deleted.status, "deleted");
+});
+test("tenant, ownership and audit boundaries are mandatory", () => {
+  const saved = create();
+  assert.throws(() => transitionSavedSearch(saved, { type: "pause" }, { ...member, tenantId: "tenant-2" }, context), /TENANT_SCOPE_MISMATCH/);
+  assert.throws(() => transitionSavedSearch(saved, { type: "pause" }, { ...member, id: "other" }, context), /SAVED_SEARCH_OWNER_REQUIRED/);
+  assert.throws(() => transitionSavedSearch(saved, { type: "pause" }, member, { now: context.now }), /INVALID_AUDIT_EVENT_ID/);
+});
