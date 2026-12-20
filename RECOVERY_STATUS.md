@@ -1,3 +1,7 @@
+## Round327 — autonomous-agent kill-switch security correction — 20 December 2026
+
+[Round327 report](docs/ROUND327_AUTONOMOUS_AGENT_KILL_SWITCH_SECURITY_FIX_2026-12-20.md) records PR #296 merged at `22aaba573f32da99c91ed31f776c54ec663966e3`. The emergency kill-switch condition now fails closed unless explicitly inactive; malformed persisted approval expiry is rejected. All three PR-head workflows passed. Immediate post-merge run discovery returned no workflow; post-merge status remains to be verified. Production remains **NO-GO**.
+
 ## Round326 — whole ecosystem global research and live audit — 20 December 2026
 
 [Round326 report](docs/ROUND326_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-20.md) refreshes global product, EU/African privacy, security, accessibility and AI governance research and the live implementation/recovery inventory. PR #291's PR-head governance check and post-merge recovery-governance run #50681632528 both passed. Production remains **NO-GO**.
