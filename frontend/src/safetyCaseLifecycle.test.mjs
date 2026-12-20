@@ -30,6 +30,7 @@ test("enforcement requires valid action and evidence references", () => {
 test("appeals are limited to case parties and resolved by an independent reviewer", () => {
   const actioned = { ...base(), status: "actioned", enforcement: { action: "warning", evidenceIds: ["e1"] } };
   assert.throws(() => step(actioned, "appeal", { id: "stranger", role: "member" }, { reasonCode: "DISPUTED_FACTS" }), /CASE_PARTY_REQUIRED/);
+  assert.throws(() => step(base(), "triage", independent), /STAFF_ROLE_REQUIRED/);
   const appealed = step(actioned, "appeal", subject, { reasonCode: "DISPUTED_FACTS" });
   assert.equal(appealed.status, "appealed");
   assert.throws(() => step(appealed, "resolve-appeal", officer, { outcome: "reverse", reasonCode: "NEW_EVIDENCE" }), /INDEPENDENT_REVIEWER_REQUIRED/);
