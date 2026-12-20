@@ -75,7 +75,7 @@ Unlike the missing payloads above, the Round68 intake branch contains:
 - `recovery/evidence/AMMB_Round118_MAC_Lifecycle_Manifest_2026-12-09.json`.
 - `recovery/round118/ROUND123_ITERATION16_TENANT_HARDENING.patch` (8,051 bytes; Git blob `65dd39c0e7a0cb53684dcebfe0845155a4bd283a`).
 
-The Round130/131 branches also preserve five chunked base64 parts for the Round118 MAC patch. Round118's recovery status records expected decoded patch SHA-256 `75231d450d2f0e3b20fbdaf6c25662369e29cdd68e22b0ee4e067295bcd98163`; Round123 is described as incremental to Round118. These are useful exact-byte recovery leads, but the decoded Round118 patch has not been independently reassembled and re-hashed in this pass, nor has the Round118→Round123 chain been freshly replayed against a clean Round23 extraction. Do not promote until that verification is completed. They do not substitute for Round72–76 or Round129–131.
+The Round130/131 branches also preserve five chunked base64 parts for the Round118 MAC patch. Round118's recovery status records expected decoded patch SHA-256 `75231d450d2f0e3b20fbdaf6c25662369e29cdd68e22b0ee4e067295bcd98163`; Round123 is described as incremental to Round118. Round286 CI independently reassembled the five Round118 chunks, matched the full representation SHA-256, decompressed the patch and matched its declared size/SHA-256 and changed-path manifest, and verified the Round123 patch's exact Git blob identity. The Round118→Round123 chain has still not been replayed against a clean Round23 extraction. Do not promote until sequential source replay and offline tests pass. These artifacts do not substitute for Round72–76 or Round129–131.
 
 ## 7. Round161–Round163
 

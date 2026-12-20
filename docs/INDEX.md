@@ -460,3 +460,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round285 — later patch lineage and exact payload audit (20 December 2026)
 - [Round285 later patch lineage and payload audit](./ROUND285_LATER_PATCH_LINEAGE_AND_PAYLOAD_AUDIT_2026-12-20.md) — distinguishes documentation/manifests from missing exact Round68, Round72–76, Round129–131 and Round161–163 payloads; records Round118/123 recovery leads, Round98/Round130 audit conflict and the 85-archive handoff integrity result.
+
+
+## Round286 — Round118/Round123 artifact integrity gate (20 December 2026)
+- [Round286 artifact integrity gate](./ROUND286_ROUND118_ROUND123_ARTIFACT_INTEGRITY_GATE_2026-12-20.md) — adds a dependency-free CI verifier for the Round118 full/chunked compressed patch representation, decoded patch manifest hash/path set and Round123 Git blob identity; explicitly does not claim source replay.

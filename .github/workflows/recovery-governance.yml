@@ -40,3 +40,33 @@ jobs:
         run: node --test scripts/tenant-model-registration-tests.mjs
       - name: Verify active-request index migration preflight
         run: node --test scripts/active-request-index-preflight-tests.mjs
+
+  recovery-artifact-integrity:
+    name: Round118 and Round123 recovery artifact integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out verification scripts
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out Round68 intake artifacts
+        uses: actions/checkout@v4
+        with:
+          ref: docs/round68-candidate-intake-clean-main-2026-12-19
+          path: round68
+          persist-credentials: false
+      - name: Check out Round130 chunked artifact representation
+        uses: actions/checkout@v4
+        with:
+          ref: recovery/round130-durable-audit-intents-evidence
+          path: round130
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify compressed patch bytes and manifest
+        run: node scripts/verify-round118-recovery-artifacts.mjs
+        env:
+          ROUND68_DIR: ${{ github.workspace }}/round68
+          ROUND130_DIR: ${{ github.workspace }}/round130
