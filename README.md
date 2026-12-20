@@ -1,3 +1,7 @@
+## Latest ecosystem update — Round307–308 (20 December 2026)
+
+[Round307–308 parallel delivery and hardening](docs/ROUND307_308_PARALLEL_DELIVERY_AND_HARDENING_2026-12-20.md) records merged support (#244), membership entitlements (#245), chapter events (#246), private messaging (#248) and chapter registration closure hardening (#249). All PR-head checks passed; #249 post-merge frontend build/test was queued at report time. These are domain contracts, not live services. Production remains **NO-GO**.
+
 ## Latest ecosystem update — Round306 (20 December 2026)
 
 [Round306 parallel workstream delivery](docs/ROUND306_PARALLEL_WORKSTREAM_DELIVERY_2026-12-20.md) records the newly merged tenant-scoped support case (#244), provider-verified membership entitlement (#245) and chapter event/registration (#246) lifecycle contracts. Their PR-head checks passed; #244 post-merge checks were pending at the time of this record. These are domain contracts, not live services. Production remains **NO-GO**.
