@@ -1,3 +1,7 @@
+# Round306 — parallel workstream delivery (20 December 2026)
+
+- [Round306 parallel workstream delivery](./ROUND306_PARALLEL_WORKSTREAM_DELIVERY_2026-12-20.md) — support case lifecycle, membership entitlements, chapter events, CI evidence, integration boundaries and remaining runtime work.
+
 # Round301 — additional ecosystem workstream delivery (20 December 2026)
 
 - [Round301 additional workstream delivery](./ROUND301_ADDITIONAL_WORKSTREAM_DELIVERY_2026-12-20.md) — merged Wali/family consent, notification outbox lifecycle and tenant lifecycle/offboarding contracts; verification evidence, integration boundaries and remaining runtime work.
