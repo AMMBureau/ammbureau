@@ -362,3 +362,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round247 — live repository audit and autonomous continuation (19 December 2026)
 - [Round247 live repository audit and continuation](./ROUND247_LIVE_REPOSITORY_AUDIT_AND_AUTONOMOUS_CONTINUATION_2026-12-19.md) — records the 439-entry live main tree, exact passing current-main tenant-safety and recovery-governance runs, frontend-preview/backend-scaffolding boundary, six open draft PRs, active blockers, archive reconciliation rules and production NO-GO gates.
+
+
+## Round248 — family-background discovery consent correction (19–20 December 2026)
+- [Round248 privacy correction](./ROUND248_FAMILY_BACKGROUND_DISCOVERY_CONSENT_FIX_2026-12-19.md) — records PR #177, the default-deny structured/legacy family-background consent correction, regression coverage, and successful PR-head tenant-safety and governance checks.
