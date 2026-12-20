@@ -12,6 +12,7 @@ This report is the current evidence snapshot after inspecting the live GitHub re
 - PR #258 (versioned member-consent ledger) was reviewed against its head commit `c03119c41571233f32226baa76c7eade25df688c`; all three PR workflows passed, it was non-draft and GitHub reported mergeable. It was squash-merged successfully as `2474418d1e0ba619aebb70d4af616750d5ec4a67`.
 - PR #259 (invoice/payment/refund reconciliation) was corrected in final head `223db18d745ddccf92377deeee9a3fb2e81586a0`; all three PR-head workflows passed, and it merged as `8274b0e7f6c215d58988ecbca69c4e5feb827341`. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. The helper remains a pure contract, not a payment provider or authenticated finance service. See [Round316](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md).
 - PR #259 is merged. Duplicate/stale documentation PRs #260–#262 were closed without merging because the canonical Round315 research/status report superseded them and their branches were stale/conflicting. Five historical recovery/design drafts remain open: #149, #37, #43, #59 and #60. They retain documented provenance or byte-integrity holds and must not be merged as application source.
+- Subsequent mainline PRs #265–#266 add member profile and discovery eligibility contracts; PRs #271–#273 add member blocking, notification channel preferences and private saved-search lifecycle. Their PR-head and post-merge frontend/recovery checks passed. See [Round317–318](./ROUND317_318_MEMBER_PROFILE_AND_DISCOVERY_DELIVERY_2026-12-20.md), [Round319–320](./ROUND319_320_SAFETY_BLOCKING_AND_NOTIFICATION_PREFERENCES_2026-12-20.md) and [Round322](./ROUND322_SAVED_SEARCH_AND_CURRENT_MEMBER_JOURNEY_STATUS_2026-12-20.md) for exact evidence and runtime boundaries.
 - Canonical root-level application integration, authenticated server/runtime verification and production release remain incomplete. Production remains **NO-GO**.
 
 ## 1. Global product and competitor research
@@ -135,6 +136,11 @@ These examples are not an exhaustive Africa compliance register. Before onboardi
 | #257 | Integrations | Verified provider webhook inbox lifecycle | Production secrets, provider adapters and durable processing |
 | #258 | Privacy | Versioned consent ledger; merged in this checkpoint | Legal basis validation, persistence and downstream purpose enforcement |
 | #259 | Billing | Invoice issue, verified payment capture, partial/full refunds, disputes, overdue and void transitions | Payment provider execution, finance API authorization, tax/accounting and durable settlement |
+| #265 | Member profiles | Review, publication, visibility, pause/resume, safety hide and archive | Authenticated profile APIs, field-level validation, consent persistence and atomic audit |
+| #266 | Discovery eligibility | Tenant, consent, age verification, country availability, block, safety hold, visibility and active-introduction gates | Trusted server-side facts, searchable query integration, ranking, pagination and runtime negative tests |
+| #271 | Member safety | Member-controlled block creation/revocation and bilateral block lookup | Durable block enforcement across discovery, introductions, messaging, media and notifications |
+| #272 | Notifications | Per-category/per-channel member preferences and essential notice channel safeguards | Provider delivery, quiet hours, suppression and transactional outbox integration |
+| #273 | Saved searches | Private saved-search create/update/pause/resume/delete, consent, quota and filter validation | Authenticated persistence, query execution, concurrent quota enforcement and alerts |
 
 ### Existing repository foundations
 
