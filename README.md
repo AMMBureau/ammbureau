@@ -1,3 +1,7 @@
+## Latest autonomous-agent security fix — Round327 (20 December 2026)
+
+[Round327 emergency kill-switch correction](docs/ROUND327_AUTONOMOUS_AGENT_KILL_SWITCH_SECURITY_FIX_2026-12-20.md) records merged PR #296 (`22aaba573f32da99c91ed31f776c54ec663966e3`): worker start now fails closed unless trusted kill-switch state is explicitly inactive; malformed persisted approval expiry also fails closed. All three PR-head workflows passed. Immediate post-merge workflow discovery returned no run; post-merge verification remains to be checked. This is a domain contract, not a live distributed worker. Production remains **NO-GO**.
+
 ## Latest whole-ecosystem research — Round326 (20 December 2026)
 
 [Round326 global research and live implementation audit](docs/ROUND326_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-20.md) refreshes the full AMMB product architecture, global marriage-platform benchmark, EU/African privacy baseline, OWASP/WCAG/NIST standards, verified implementation inventory after PR #288/#289/#291, recovery blockers and parallel delivery plan. PR #291 merged at `a54304ea8d4f319616f350896e2710d386b35051`; PR-head and post-merge recovery-governance checks passed (post-merge run #50681632528). Production remains **NO-GO**.
