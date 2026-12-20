@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { transitionInvoice, invoiceBalance } from "./invoiceReconciliationLifecycle.mjs";
-const context = { provider: "test-provider", providerVerified: true, idempotencyKey: "idem-1", auditEventId: "audit-1", now: "2026-12-20T12:00:00.000Z" };
+const context = { provider: "test-provider", providerVerified: true, idempotencyKey: "idem-1", auditEventId: "audit-1", actorRole: "billing-admin", now: "2026-12-20T12:00:00.000Z" };
 const base = () => ({ id: "invoice-1", tenantId: "tenant-1", memberId: "member-1", currency: "EUR", status: "draft", totalMinor: 10000, paidMinor: 0, refundedMinor: 0 });
 const step = (invoice, type, fields = {}, extra = {}) => transitionInvoice(invoice, { id: "event-1", type, ...fields }, { ...context, actorRole: "billing-admin", ...extra });
 test("issue, capture, partial refund and full refund reconcile integer minor units", () => {
