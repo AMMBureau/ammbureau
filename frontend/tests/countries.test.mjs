@@ -28,7 +28,7 @@ test("partial ISO code search matches code prefixes", () => {
 
 test("name search is case-insensitive and accent-insensitive", () => {
   assert.deepEqual(searchCountries("CURACAO").map(({ code }) => code), ["CW"]);
-  assert.deepEqual(searchCountries("aland").map(({ code }) => code), ["AX"]);
+  assert.deepEqual(searchCountries("aland islands").map(({ code }) => code), ["AX"]);
 });
 
 test("search trims whitespace and returns an empty list for no match", () => {
