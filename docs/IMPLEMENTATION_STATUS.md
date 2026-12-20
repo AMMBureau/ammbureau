@@ -1,3 +1,7 @@
+## Round315 — current whole-ecosystem implementation status — 20 December 2026
+
+See [Round315 checkpoint](./ROUND315_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_IMPLEMENTATION_CHECKPOINT_2026-12-20.md). Canonical main includes PR #244–#258 domain contracts covering support, membership entitlements, chapters/events, messaging, verification appeals, agent execution policy, media retention, provider webhook inbox and member consent. PR #259 invoice reconciliation is still unmerged and its first CI run failed; a corrected test/command-state patch is being verified. The frontend workspace and recovery-governance checks pass on recent merged commits, but root app/API integration, live MongoDB/browser workflows, authenticated tenant runtime, provider integrations, backup/restore and production acceptance remain outstanding. Production remains **NO-GO**.
+
 ## Round309 — verification lifecycle — 20 December 2026
 
 See [Round309 verification delivery record](./ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md). PR #251 is merged and its PR-head navigation, frontend build/test and recovery-governance checks passed. The contract covers reviewer assignment, information requests/resubmission, evidence-referenced approval/rejection, independent appeals and expiry. It is not a live identity-verification service. Authenticated API integration, encrypted evidence storage, vendor processing, reviewer operations and retention remain outstanding. Production remains **NO-GO**.
