@@ -1,6 +1,6 @@
 ## Round310–313 — agent, chapter, media and provider integrations — 20 December 2026
 
-[Round310–313 delivery record](docs/ROUND310_313_PARALLEL_ECOSYSTEM_DELIVERY_2026-12-20.md) records merged PRs #253–#257, with successful PR-head and post-merge CI. The new contracts cover agent execution policy, chapter membership, event waitlists/attendance, member media safety and provider webhook inbox. Authenticated API integration, durable transactions, external side effects and operational acceptance remain outstanding. Production is **NO-GO**.
+[Round310–313 delivery record](docs/ROUND310_313_PARALLEL_ECOSYSTEM_DELIVERY_2026-12-20.md) records merged PRs #253–#258, with successful PR-head and post-merge frontend checks. The new contracts cover agent execution policy, chapter membership, event waitlists/attendance, member media safety, provider webhook inbox and versioned member consent ledger. Authenticated API integration, durable transactions, external side effects and operational acceptance remain outstanding. Production is **NO-GO**.
 
 ## Round309 — verification case lifecycle — 20 December 2026
 
