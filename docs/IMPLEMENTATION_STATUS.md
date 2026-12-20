@@ -1,3 +1,7 @@
+## Round317–318 — profile and discovery lifecycle — 20 December 2026
+
+See [Round317–318 member profile and discovery delivery](./ROUND317_318_MEMBER_PROFILE_AND_DISCOVERY_DELIVERY_2026-12-20.md). PR #265 member-profile lifecycle and PR #266 tenant/consent-aware discovery eligibility are merged; their PR-head and post-merge frontend/recovery checks passed. These remain domain contracts, not live authenticated profile/discovery services. Complete source recovery, root build, API integration, durable transactions, privacy/security runtime and production acceptance remain outstanding. Production remains **NO-GO**.
+
 ## Round316 — billing lifecycle and ecosystem status — 20 December 2026
 
 See [Round316 report](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md). PR #259 is merged at `8274b0e7f6c215d58988ecbca69c4e5feb827341` after all three PR-head workflows passed. Invoice lifecycle is a pure contract, not a payment service. Provider webhook verification, charge/refund execution, financial persistence, accounting and authenticated finance APIs remain outstanding. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. Production remains **NO-GO**.
