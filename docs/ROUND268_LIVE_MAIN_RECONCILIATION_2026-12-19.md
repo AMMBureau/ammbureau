@@ -26,7 +26,7 @@ Verified files include:
 
 The workspace README explicitly classifies this as a navigation/accessibility preview foundation, not the recovered complete Round23 application or production-ready frontend. Account, tenant and role selectors are preview labels; they do not authenticate, resolve tenants or authorize operations. Live areas remain disconnected and preview actions must not claim to submit or persist member data.
 
-The country module declares the assigned ISO 3166-1 alpha-2 set. The user-facing scope must still be verified against the intended country **and territory/dependency** coverage and accepted dataset; do not infer completeness from a label or entry count alone.
+The country module contains 249 assigned ISO 3166-1 alpha-2 entries (195-state baseline plus the remaining assigned areas). This is broader than a sovereign-state-only list. Confirm the user's required country, territory and dependency policy against the dataset; do not silently equate ISO-assigned entries with every geographic territory or dependency.
 
 ### Server foundations
 
