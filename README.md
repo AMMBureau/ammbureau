@@ -6,6 +6,14 @@
 
 [Round315 global ecosystem research and parallel remediation](docs/ROUND315_GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_REMEDIATION_2026-12-20.md) covers the global marriage-platform landscape, EU/African privacy baselines, OWASP security, WCAG accessibility, NIST/OWASP AI governance, the full ecosystem implementation matrix, recovery blockers and parallel delivery priorities.
 
+## Latest ecosystem update — Round318 (20 December 2026)
+
+[Round315 global ecosystem research](docs/ROUND315_GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_REMEDIATION_2026-12-20.md) now includes merged PR #266: tenant- and consent-aware discovery eligibility with age verification, country availability, block, safety-hold and visibility gates. PR-head and post-merge frontend/recovery checks passed. This is a policy contract, not live search integration.
+
+## Latest ecosystem update — Round317 (20 December 2026)
+
+Member profile lifecycle PR #265 merged at `8f09c828f98bb111cce94577b12e8e59d84aca99`, adding profile draft/review/publication, visibility, pause/resume, safety hide and archive contracts. It is not a live authenticated profile API.
+
 ## Latest ecosystem update — Round309 (20 December 2026)
 
 [Round309 verification lifecycle delivery](docs/ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) records merged PR #251: reviewer assignment, information requests/resubmission, evidence-referenced approval/rejection, independent appeals and expiry. PR-head checks passed; post-merge checks are being monitored. This is a domain contract, not a live identity-verification service. Production remains **NO-GO**.
