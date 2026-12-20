@@ -9,7 +9,7 @@ const request = () => ({ id: "run-1", tenantId: "tenant-1", actorId: "member-1",
 const step = (run, type, actor, fields = {}, extra = {}) => transitionAgentRun(run, { type, ...fields }, actor, { ...ctx, ...extra });
 test("read-only agent run queues, starts with reserved budget and completes under a valid lease", () => {
   const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
-  const running = step(queued, "start", worker, { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true });
+  const running = step(queued, "start", worker, { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true });
   const completed = step(running, "complete", worker, { resultRef: "opaque-result-1" }, { leaseId: "lease-1" });
   assert.equal(completed.status, "completed");
   assert.equal(isAgentRunTerminal(completed.status), true);
@@ -20,17 +20,36 @@ test("high-risk run requires independent approval and verified unexpired approva
   assert.equal(pending.status, "awaiting_approval");
   assert.throws(() => step(pending, "approve", { ...requester, role: "agent-approver" }, { approvalId: "approval-1", expiresAt: "2026-12-20T12:20:00.000Z" }), /INDEPENDENT_APPROVER_REQUIRED/);
   const approved = step(pending, "approve", approver, { approvalId: "approval-1", expiresAt: "2026-12-20T12:20:00.000Z" });
-  assert.throws(() => step(approved, "start", worker, { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true, approvalVerified: false, approvalId: "approval-1" }), /AGENT_APPROVAL_NOT_VALID/);
-  const running = step(approved, "start", worker, { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true, approvalVerified: true, approvalId: "approval-1" });
+  assert.throws(() => step(approved, "start", worker, { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true, approvalVerified: false, approvalId: "approval-1" }), /AGENT_APPROVAL_NOT_VALID/);
+  const running = step(approved, "start", worker, { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true, approvalVerified: true, approvalId: "approval-1" });
   assert.equal(running.status, "running");
 });
 test("agent run fails closed on tenant, kill switch, budget, lease and audit violations", () => {
   const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
-  assert.throws(() => step(queued, "start", { ...worker, tenantId: "tenant-2" }, { leaseId: "l", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true }), /TENANT_SCOPE_MISMATCH/);
-  assert.throws(() => step(queued, "start", worker, { leaseId: "l", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true }), /KILL_SWITCH/);
-  assert.throws(() => step(queued, "start", worker, { leaseId: "l", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: false }), /BUDGET_NOT_RESERVED/);
+  assert.throws(() => step(queued, "start", { ...worker, tenantId: "tenant-2" }, { leaseId: "l", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true }), /TENANT_SCOPE_MISMATCH/);
+  assert.throws(() => step(queued, "start", worker, { leaseId: "l", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true }), /KILL_SWITCH_ACTIVE/);
+  assert.throws(() => step(queued, "start", worker, { leaseId: "l", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: false }), /BUDGET_NOT_RESERVED/);
   assert.throws(() => transitionAgentRun(queued, { type: "cancel", reasonCode: "STOP" }, requester, { now: ctx.now }), /INVALID_AUDIT_EVENT_ID/);
 });
+test("agent start fails closed unless the trusted kill switch is explicitly inactive", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const start = { type: "start", leaseId: "lease-kill", leaseExpiresAt: "2026-12-20T12:10:00.000Z" };
+  const authorized = { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true };
+  assert.equal(step(queued, "start", worker, start, authorized).status, "running");
+  assert.throws(() => step(queued, "start", worker, start, { ...authorized, killSwitchEnabled: true }), /AGENT_KILL_SWITCH_ACTIVE/);
+  assert.throws(() => step(queued, "start", worker, start, { policyDecision: "allow", budgetReserved: true }), /AGENT_KILL_SWITCH_ACTIVE/);
+});
+
+test("malformed persisted approval expiry fails closed at worker start", () => {
+  const pending = createAgentRun({ ...request(), risk: "deployment" }, requester, { ...ctx, policyDecision: "approval_required" });
+  const approved = step(pending, "approve", approver, { approvalId: "approval-malformed", expiresAt: "2026-12-20T12:20:00.000Z" });
+  const corrupted = { ...approved, approval: { ...approved.approval, expiresAt: "not-a-date" } };
+  assert.throws(() => step(corrupted, "start", worker, { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+    approvalVerified: true, approvalId: "approval-malformed",
+  }), /AGENT_APPROVAL_NOT_VALID/);
+});
+
 test("requester can cancel a nonterminal run but cannot cancel a completed run", () => {
   const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
   const canceled = step(queued, "cancel", requester, { reasonCode: "MEMBER_REQUEST" });
@@ -40,7 +59,7 @@ test("requester can cancel a nonterminal run but cannot cancel a completed run",
 
 test("expired worker lease cannot complete or fail an agent run", () => {
   const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
-  const running = step(queued, "start", worker, { leaseId: "lease-expired", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true });
+  const running = step(queued, "start", worker, { leaseId: "lease-expired", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true });
   const expiredContext = { now: "2026-12-20T12:06:00.000Z", leaseId: "lease-expired" };
   assert.throws(() => transitionAgentRun(running, { type: "complete", resultRef: "result-1" }, worker, { ...ctx, ...expiredContext }), /AGENT_LEASE_INVALID/);
   assert.throws(() => transitionAgentRun(running, { type: "fail", failureCode: "WORKER_ERROR" }, worker, { ...ctx, ...expiredContext }), /AGENT_LEASE_INVALID/);
@@ -48,7 +67,7 @@ test("expired worker lease cannot complete or fail an agent run", () => {
 
 test("malformed worker lease expiry cannot complete or fail an agent run", () => {
   const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
-  const running = step(queued, "start", worker, { leaseId: "lease-malformed", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true });
+  const running = step(queued, "start", worker, { leaseId: "lease-malformed", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true });
   const malformed = { ...running, lease: { ...running.lease, expiresAt: "not-a-valid-date" } };
   const leaseContext = { ...ctx, leaseId: "lease-malformed" };
   assert.throws(() => transitionAgentRun(malformed, { type: "complete", resultRef: "result-1" }, worker, leaseContext), /AGENT_LEASE_INVALID/);
@@ -57,7 +76,7 @@ test("malformed worker lease expiry cannot complete or fail an agent run", () =>
 
 test("worker can renew only its own live lease to a strictly later expiry", () => {
   const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
-  const running = step(queued, "start", worker, { leaseId: "lease-renew", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true });
+  const running = step(queued, "start", worker, { leaseId: "lease-renew", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true });
   const renewed = step(running, "renew", worker, { leaseExpiresAt: "2026-12-20T12:20:00.000Z" }, { leaseId: "lease-renew" });
   assert.equal(renewed.lease.id, "lease-renew");
   assert.equal(renewed.lease.workerId, worker.id);
@@ -68,7 +87,7 @@ test("worker can renew only its own live lease to a strictly later expiry", () =
 });
 test("worker cannot renew an expired or malformed current lease", () => {
   const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
-  const running = step(queued, "start", worker, { leaseId: "lease-renew-expired", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true });
+  const running = step(queued, "start", worker, { leaseId: "lease-renew-expired", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true });
   const expired = { ...ctx, now: "2026-12-20T12:06:00.000Z", leaseId: "lease-renew-expired" };
   assert.throws(() => transitionAgentRun(running, { type: "renew", leaseExpiresAt: "2026-12-20T12:30:00.000Z" }, worker, expired), /AGENT_LEASE_INVALID/);
   const malformed = { ...running, lease: { ...running.lease, expiresAt: "not-a-date" } };
