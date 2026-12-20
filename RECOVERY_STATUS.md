@@ -1,3 +1,7 @@
+## Round326 — whole ecosystem global research and live audit — 20 December 2026
+
+[Round326 report](docs/ROUND326_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-20.md) refreshes global product, EU/African privacy, security, accessibility and AI governance research and the live implementation/recovery inventory. PR #291's PR-head governance check passed; post-merge check was queued at audit time. Production remains **NO-GO**.
+
 ## Round325 — account security, MFA and session lifecycle — 20 December 2026
 
 [Round325 report](docs/ROUND325_ACCOUNT_SECURITY_MFA_SESSION_LIFECYCLE_2026-12-20.md) records PR #289 merged at `4ef856f8c21cf170af70b6cffce2ca71bd24967a`. Session revocation increments sessionVersion; MFA enrollment/recovery, step-up, recovery-code rotation and password-change invalidation are covered by pure contracts. PR-head and post-merge frontend/recovery checks passed. Cryptography, KMS, JWT/session middleware, live revocation and authenticated routes remain outstanding. Production **NO-GO**.
