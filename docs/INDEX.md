@@ -1,3 +1,7 @@
+# Round322–323 — saved search and agent lease hardening (20 December 2026)
+
+- [Round322–323 saved-search and agent lease hardening](./ROUND322_323_SAVED_SEARCH_AND_AGENT_LEASE_HARDENING_2026-12-20.md) — PR #273 and #281, exact CI evidence, integration boundaries and remaining runtime work.
+
 # Round321 — global ecosystem research and live implementation audit (20 December 2026)
 
 - [Round321 global ecosystem research and live implementation audit](./ROUND321_GLOBAL_ECOSYSTEM_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-20.md) — global market, EU/African privacy, security, accessibility and AI governance; verified current merged modules; exact runtime boundaries; recovery blockers; parallel plan and production gates.
