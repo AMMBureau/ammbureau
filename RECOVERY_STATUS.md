@@ -1,3 +1,7 @@
+## Round316 — whole ecosystem research and implementation status — 20 December 2026
+
+See [Round316 whole ecosystem checkpoint](docs/ROUND316_WHOLE_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_STATUS_2026-12-20.md). PRs #244–#259 now include support, membership, chapters/events, messaging, verification, agent execution, media safety, provider webhook inbox, consent ledger and invoice reconciliation contracts. PR #259 merged at `8274b0e7f6c215d58988ecbca69c4e5feb827341` after the corrected test suite passed. These remain domain contracts and preview foundations, not live authenticated services. Root app/API integration, recovery reconciliation, MongoDB/browser acceptance, provider deployment and production readiness remain outstanding. Production is **NO-GO**.
+
 ## Round309 — verification case lifecycle — 20 December 2026
 
 [Round309 delivery record](docs/ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) records merged PR #251 and its CI evidence. Verification now has a pure lifecycle contract for review, evidence references, information requests, appeals and expiry. Authenticated API, encrypted evidence storage, reviewer queues, vendor integrations and retention remain outstanding. Production is **NO-GO**.
