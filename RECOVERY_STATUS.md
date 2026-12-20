@@ -1,3 +1,7 @@
+## Round266 — current main and frontend CI reconciliation — 20 December 2026
+
+PRs #192 and #193 added accessible removable Discover selections and preserved them across navigation; PR-head and post-merge frontend build/contracts, navigation and governance checks passed. PRs #178 and #169 were subsequently merged as documentation/evidence only, with their post-merge governance checks passing. Remaining open recovery PRs are #149, #60, #59, #43 and #37, each still held for provenance/completeness or implementation gaps. Main remains unprotected and needs administrator action. The frontend remains a preview, not the complete authenticated product. Root app build, backend runtime, autonomous agent, MAC deployment lifecycle and live MongoDB acceptance remain outstanding. Production remains **NO-GO**.
+
 ## Round265 — Discover selection lifecycle correction — 20 December 2026
 
 A lifecycle review found that Round264's selected-country state was owned by the Discover component and therefore reset when navigating away. The fix lifts the state to the root App component and passes it back as props, preserving selections across workspace navigation while keeping them memory-only. Reloading the app still clears them; no persistence or live discovery integration is implied. PR/CI evidence will be recorded after verification. Production remains **NO-GO**.
