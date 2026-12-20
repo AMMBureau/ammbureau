@@ -111,3 +111,19 @@ The 15 December Round68 archive remains a separate recovery hold. The older `ROU
 No claim is made that the complete product frontend is integrated, that all 97 requirements are operational, or that a live authenticated deployment has passed. Focused frontend CI and candidate offline tests are useful evidence but are not full-stack acceptance.
 
 **Production remains NO-GO** until a coherent full application builds, all critical authenticated journeys pass in staging, tenant/privacy/security controls are proven at runtime, and deployment recovery/rollback evidence is complete.
+
+
+---
+
+## Round264 current-state addendum — 20 December 2026
+
+This document is a historical Round249 snapshot, not the current release status. Revalidated after PRs #190–#192:
+
+- Canonical main now includes the verified Round262 handoff inventory (85/85 nested archives independently hash/size/CRC checked), Round263 source-recovery search findings, and the Round264 Discover selected-country chip enhancement.
+- PR #192 merged at `830084265530b751b74b7c3b1397bff4f3b26104`. The 249-entry ISO alpha-2 country/territory selector now supports individually removable accessible selections. This is still a session-only preview and does not connect to live discovery.
+- Round263 located a Round68 verification summary with Round67 candidate base hash `ee47a3d6ebac30b5d79368cffa769ffeebcdb6fffa63d72dca1406cec1e527e2`, but not the Round67 ZIP or Round68 patch bytes. Round129–131 and Round161–163 exact payloads also remain unrecovered for replay/integration.
+- Round20 + exact Round23 overlay remains candidate-only; the 66 divergent Round20/Iteration16 shared paths still require selective semantic reconciliation. No complete product source integration or authenticated runtime is certified.
+- Frontend preview CI passed on PR #192, including clean lockfile install, TypeScript/Vite build and frontend contracts. This does not establish a full root application build.
+- Main remains unprotected. Repository administrator action is required.
+
+**Current release decision remains PRODUCTION NO-GO.** This addendum supersedes any older status wording in this historical checkpoint where the repository has since advanced. No secrets or member-private data are included.
