@@ -1,3 +1,7 @@
+# Round326 — whole ecosystem global research and live implementation audit (20 December 2026)
+
+- [Round326 global research and live audit](./ROUND326_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-20.md) — global product benchmark, EU/African privacy, OWASP/WCAG/NIST baselines, verified implementation matrix, recovery blockers and parallel delivery priorities.
+
 # Round325 — account security, MFA and session lifecycle (20 December 2026)
 
 - [Round325 account security, MFA and session lifecycle](./ROUND325_ACCOUNT_SECURITY_MFA_SESSION_LIFECYCLE_2026-12-20.md) — PR #289, sessionVersion revocation, step-up, MFA/recovery controls, CI evidence and server integration boundary.
