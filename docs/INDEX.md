@@ -1,3 +1,7 @@
+# Round322 — autonomous-agent lease hardening (20 December 2026)
+
+- [Round322 agent lease hardening and post-merge verification](./ROUND322_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md) — PR #281 expired worker-lease failure guard, regression coverage, exact PR-head/post-merge CI evidence and remaining autonomous-agent runtime work.
+
 # Round321 — global ecosystem research and live implementation audit (20 December 2026)
 
 - [Round321 global ecosystem research and live implementation audit](./ROUND321_GLOBAL_ECOSYSTEM_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-20.md) — global market, EU/African privacy, security, accessibility and AI governance; verified current merged modules; exact runtime boundaries; recovery blockers; parallel plan and production gates.
