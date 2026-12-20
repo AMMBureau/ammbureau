@@ -1,0 +1,50 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { isTenantOperational, transitionTenant } from "./tenantLifecycle.mjs";
+
+const now = "2026-12-20T12:00:00.000Z";
+const admin = { id: "platform-admin-1", role: "platform-admin" };
+const system = { id: "system-1", role: "system" };
+const readiness = { ownerAssigned: true, policyConfigured: true, domainVerified: true, backupConfigured: true, tenantIsolationVerified: true };
+const context = { now, auditEventId: "audit-1" };
+const base = () => ({ id: "tenant-1", status: "provisioning" });
+const step = (record, type, actor, command = {}, extra = {}) => transitionTenant(record, { type, ...command }, actor, { ...context, ...extra, auditEventId: extra.auditEventId ?? context.auditEventId });
+
+test("tenant activates only after all provisioning and isolation gates pass", () => {
+  assert.throws(() => step(base(), "activate", admin), /TENANT_READINESS_MISSING:ownerAssigned/);
+  const active = step(base(), "activate", admin, {}, { readiness });
+  assert.equal(active.status, "active");
+  assert.equal(isTenantOperational(active.status), true);
+});
+
+test("only platform roles can suspend and reinstatement requires remediation evidence", () => {
+  const active = { ...base(), status: "active" };
+  assert.throws(() => step(active, "suspend", { id: "member-1", role: "member" }, { reasonCode: "RISK" }), /PLATFORM_ROLE_REQUIRED/);
+  const suspended = step(active, "suspend", admin, { reasonCode: "SECURITY_REVIEW" });
+  assert.equal(suspended.status, "suspended");
+  assert.throws(() => step(suspended, "reinstate", admin), /INVALID_REMEDIATION_EVIDENCE_ID/);
+  assert.equal(step(suspended, "reinstate", admin, { remediationEvidenceId: "evidence-1" }).status, "active");
+});
+
+test("offboarding requires approval, member export and retention resolution", () => {
+  const active = { ...base(), status: "active" };
+  assert.throws(() => step(active, "begin-offboarding", admin, { approvalId: "approval-1" }), /TENANT_OFFBOARDING_GATES_INCOMPLETE/);
+  const offboarding = step(active, "begin-offboarding", admin, { approvalId: "approval-1" }, { memberExportVerified: true, retentionPolicyResolved: true });
+  assert.equal(offboarding.status, "offboarding");
+});
+
+test("tenant deletion requires system actor, verified backup purge and no legal hold", () => {
+  const offboarding = { ...base(), status: "offboarding" };
+  assert.throws(() => step(offboarding, "complete-deletion", admin, { deletionReceiptId: "receipt-1" }, { backupsPurged: true }), /TENANT_DELETION_NOT_ALLOWED/);
+  assert.throws(() => step(offboarding, "complete-deletion", system, { deletionReceiptId: "receipt-1" }, { backupsPurged: true }), /TENANT_DELETION_GATES_INCOMPLETE/);
+  assert.throws(() => step(offboarding, "complete-deletion", system, { deletionReceiptId: "receipt-1" }, { backupsPurged: true, legalHoldActive: true }), /TENANT_DELETION_GATES_INCOMPLETE/);
+  const deleted = step(offboarding, "complete-deletion", system, { deletionReceiptId: "receipt-1" }, { backupsPurged: true, legalHoldActive: false });
+  assert.equal(deleted.status, "deleted");
+  assert.equal(isTenantOperational(deleted.status), false);
+});
+
+test("all tenant transitions require an audit event and unknown states fail closed", () => {
+  assert.throws(() => transitionTenant(base(), { type: "activate" }, admin, { readiness }), /INVALID_AUDIT_EVENT_ID/);
+  assert.throws(() => step({ ...base(), status: "deleted" }, "suspend", admin, { reasonCode: "RISK" }), /TENANT_SUSPENSION_NOT_ALLOWED/);
+  assert.throws(() => step(base(), "unknown", admin), /UNKNOWN_TENANT_COMMAND/);
+});
