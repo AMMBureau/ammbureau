@@ -257,7 +257,7 @@ function normalizeSearchText(value) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[’‘]/g, "'")
-    .toLocaleLowerCase()
+    .toLowerCase()
     .trim();
 }
 
@@ -267,9 +267,9 @@ export function searchCountries(query) {
     normalizeSearchText(a.name).localeCompare(normalizeSearchText(b.name))
   );
   if (!normalized) return alphabetical([...COUNTRIES]);
-  const exactCodeMatch = COUNTRIES.find(({ code }) => code.toLocaleLowerCase() === normalized);
+  const exactCodeMatch = COUNTRIES.find(({ code }) => code.toLowerCase() === normalized);
   if (exactCodeMatch) return [exactCodeMatch];
   return alphabetical(COUNTRIES.filter(({ code, name }) =>
-    normalizeSearchText(name).includes(normalized) || code.toLocaleLowerCase().startsWith(normalized)
+    normalizeSearchText(name).includes(normalized) || code.toLowerCase().startsWith(normalized)
   ));
 }
