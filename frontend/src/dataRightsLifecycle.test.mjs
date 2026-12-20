@@ -1,0 +1,61 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { isDataRightsRequestTerminal, transitionDataRightsRequest } from "./dataRightsLifecycle.mjs";
+
+const now = "2026-12-20T12:00:00.000Z";
+const member = { id: "member-1", role: "member" };
+const officer = { id: "privacy-1", role: "privacy-officer" };
+const system = { id: "worker-1", role: "system" };
+const request = (type = "erasure") => ({ id: "dr-1", tenantId: "tenant-1", subjectId: "member-1", type, status: "requested", attempts: 0 });
+const step = (record, type, actor, command = {}, context = {}) => transitionDataRightsRequest(record, { type, ...command }, actor, { now, ...context });
+
+test("access request follows request, review, approval, processing and completion", () => {
+  const reviewed = step(request("access"), "start-review", officer);
+  const approved = step(reviewed, "approve", officer, { evidenceId: "evidence-1" });
+  const processing = step(approved, "begin-processing", officer);
+  const completed = step(processing, "complete", system, { completionEvidenceId: "receipt-1" });
+  assert.equal(completed.status, "completed");
+  assert.equal(completed.completionEvidenceId, "receipt-1");
+  assert.equal(isDataRightsRequestTerminal(completed.status), true);
+});
+
+test("erasure is blocked by legal hold and requires verified backup propagation", () => {
+  const approved = step(step(request(), "start-review", officer), "approve", officer);
+  assert.throws(() => step(approved, "begin-processing", officer, {}, { legalHoldActive: true }), /LEGAL_HOLD_ACTIVE/);
+  const processing = step(approved, "begin-processing", officer);
+  assert.throws(() => step(processing, "complete", system, { completionEvidenceId: "receipt-1" }), /BACKUP_PROPAGATION_UNVERIFIED/);
+  const completed = step(processing, "complete", system, { completionEvidenceId: "receipt-1" }, { backupPropagationVerified: true });
+  assert.equal(completed.status, "completed");
+});
+
+test("only privacy staff can review, approve or deny", () => {
+  assert.throws(() => step(request("export"), "start-review", member), /REVIEW_NOT_ALLOWED/);
+  const reviewed = step(request("export"), "start-review", officer);
+  assert.throws(() => step(reviewed, "approve", member), /APPROVAL_NOT_ALLOWED/);
+  assert.equal(step(reviewed, "deny", officer, { reasonCode: "INSUFFICIENT_PROOF" }).status, "denied");
+});
+
+test("failed requests can retry within a bounded attempt count", () => {
+  const approved = step(step(request("export"), "start-review", officer), "approve", officer);
+  const processing = step(approved, "begin-processing", officer);
+  const failed = step(processing, "fail", officer, { reasonCode: "PROVIDER_UNAVAILABLE" });
+  const retried = step(failed, "retry", officer, {}, { maxAttempts: 3 });
+  assert.equal(retried.status, "processing");
+  assert.equal(retried.attempts, 2);
+  const failedAgain = step(retried, "fail", officer, { reasonCode: "TIMEOUT" });
+  const retriedAgain = step(failedAgain, "retry", officer, {}, { maxAttempts: 2 });
+  assert.equal(retriedAgain.attempts, 3);
+  assert.throws(() => step(step(retriedAgain, "fail", officer, { reasonCode: "TIMEOUT" }), "retry", officer, {}, { maxAttempts: 3 }), /RETRY_LIMIT_REACHED/);
+});
+
+test("subjects can cancel before processing; terminal requests cannot transition", () => {
+  const cancelled = step(request("rectification"), "cancel", member);
+  assert.equal(cancelled.status, "cancelled");
+  assert.throws(() => step(cancelled, "start-review", officer), /REQUEST_TERMINAL/);
+  assert.throws(() => step(request("erasure"), "cancel", { id: "other-member", role: "member" }), /CANCELLATION_NOT_ALLOWED/);
+});
+
+test("unknown and unsupported operations fail closed", () => {
+  assert.throws(() => step(request("unknown"), "start-review", officer), /UNSUPPORTED_REQUEST_TYPE/);
+  assert.throws(() => step(request("access"), "do-anything", officer), /UNKNOWN_DATA_RIGHTS_COMMAND/);
+});
