@@ -1,3 +1,7 @@
+## Round314 — global ecosystem implementation update — 20 December 2026
+
+[Round314 report](docs/ROUND314_GLOBAL_ECOSYSTEM_IMPLEMENTATION_UPDATE_2026-12-20.md) records merged PRs #251–#257: verification/appeals, autonomous-agent execution state, chapter membership, event attendance/waitlist, member media quarantine/retention and provider webhook inbox. PR-head checks passed after corrections; PR #257 post-merge frontend build/test and recovery-governance checks passed. Integrated authenticated runtime and production acceptance remain outstanding. Production is **NO-GO**.
+
 ## Round309 — verification case lifecycle — 20 December 2026
 
 [Round309 delivery record](docs/ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) records merged PR #251 and its CI evidence. Verification now has a pure lifecycle contract for review, evidence references, information requests, appeals and expiry. Authenticated API, encrypted evidence storage, reviewer queues, vendor integrations and retention remain outstanding. Production is **NO-GO**.
