@@ -1,3 +1,7 @@
+# Round314 — global ecosystem implementation update (20 December 2026)
+
+- [Round314 global ecosystem implementation update](./ROUND314_GLOBAL_ECOSYSTEM_IMPLEMENTATION_UPDATE_2026-12-20.md) — global research domains, merged modules #251–#257, CI evidence, runtime boundaries and remaining roadmap.
+
 # Round309 — verification case lifecycle (20 December 2026)
 
 - [Round309 verification case lifecycle delivery](./ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) — reviewer workflow, evidence references, independent appeals, expiry, CI evidence and runtime boundaries.
