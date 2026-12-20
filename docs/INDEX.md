@@ -441,3 +441,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round278 — Round68 archive identity and Library inventory check (20 December 2026)
 - [Round278 Round68 archive identity and Library inventory](./ROUND278_ROUND68_ARCHIVE_IDENTITY_AND_LIBRARY_INVENTORY_2026-12-20.md) — enumerates 348 Library entries; independently verifies the preserved 133-entry Round68-named ZIP as SHA-256 `afefadc...`; distinguishes it from the separately specified 322-file target (`6c8f...`), which remains not located.
+
+
+## Round279 — open candidate PR integrity and promotion audit (20 December 2026)
+- [Round279 candidate PR integrity audit](./ROUND279_OPEN_CANDIDATE_PR_INTEGRITY_AND_PROMOTION_AUDIT_2026-12-20.md) — reviews open recovery candidates #37, #43, #59, #60 and #149; records incomplete lineage, partial audit coverage and a fresh Round221 repository patch blob mismatch. No candidate is promoted to application source.
