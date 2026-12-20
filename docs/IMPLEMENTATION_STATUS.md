@@ -1,3 +1,7 @@
+## Round310–313 — parallel ecosystem delivery — 20 December 2026
+
+See [Round310–313 delivery record](./ROUND310_313_PARALLEL_ECOSYSTEM_DELIVERY_2026-12-20.md). Canonical main includes PRs #253–#257 for agent execution, chapter membership, event waitlists/attendance, media scanning/retention and provider webhook inbox. All PR-head and post-merge frontend/recovery checks passed. These are domain contracts, not live services; authenticated APIs, durable transactions, providers, storage/scanning and operational acceptance remain outstanding. Production remains **NO-GO**.
+
 ## Round309 — verification lifecycle — 20 December 2026
 
 See [Round309 verification delivery record](./ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md). PR #251 is merged and its PR-head navigation, frontend build/test and recovery-governance checks passed. The contract covers reviewer assignment, information requests/resubmission, evidence-referenced approval/rejection, independent appeals and expiry. It is not a live identity-verification service. Authenticated API integration, encrypted evidence storage, vendor processing, reviewer operations and retention remain outstanding. Production remains **NO-GO**.
