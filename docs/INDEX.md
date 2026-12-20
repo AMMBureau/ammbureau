@@ -1,3 +1,6 @@
+## Round255 — live repository audit and autonomous remediation checkpoint (20 December 2026)
+- [Round255 live repository audit and autonomous remediation checkpoint](./ROUND255_LIVE_REPOSITORY_AUDIT_AND_AUTONOMOUS_REMEDIATION_2026-12-20.md) — verifies main at `d9813f5132e4d81e4f61eed9ceba0d398884d085`, 445-entry recursive tree, current-main security/governance CI, seven open draft PRs, Round250 archive evidence, corrected frontend-preview boundary and ordered production gates. No database indexes or complete authenticated ecosystem are certified; production remains NO-GO.
+
 ## Round251 — active-request concurrency preflight and guarded index rollout (20 December 2026)
 - [Active-request unique-index rollout](./ACTIVE_REQUEST_UNIQUE_INDEX_ROLLOUT.md) — adds a dependency-free read-only duplicate preflight and explicitly gated unique partial-index rollout helper for deletion, verification and Wali active requests, with mock-backed tests. Not connected to the absent full server/bootstrap and not applied to any database; runtime integration remains required.
 
