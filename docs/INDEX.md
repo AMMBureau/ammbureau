@@ -1,3 +1,7 @@
+## Round315 — whole ecosystem research and implementation checkpoint (20 December 2026)
+
+- [Round315 whole ecosystem global research and implementation checkpoint](./ROUND315_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_IMPLEMENTATION_CHECKPOINT_2026-12-20.md) — global product, privacy, safety, security, accessibility and AI research; current module inventory; PR #244–#258 implementation evidence; outstanding integration and release blockers.
+
 # Round309 — verification case lifecycle (20 December 2026)
 
 - [Round309 verification case lifecycle delivery](./ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) — reviewer workflow, evidence references, independent appeals, expiry, CI evidence and runtime boundaries.
