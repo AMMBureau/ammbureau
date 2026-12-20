@@ -1,6 +1,6 @@
 ## Round328 — chapter service directory and post-merge CI evidence — 20 December 2026
 
-[Round328 report](docs/ROUND328_CHAPTER_DIRECTORY_DELIVERY_AND_POSTMERGE_EVIDENCE_2026-12-20.md) records PR #294 merged at `ca7054b0d07f64f56dc2092c2b490ae2a9313855`; PR-head frontend navigation, build/tests and recovery governance passed. The directory lifecycle is not a live API/service. Round327/326 documentation and PR #296 agent kill-switch post-merge checks are recorded as passed. Production remains **NO-GO**.
+[Round328 report](docs/ROUND328_CHAPTER_DIRECTORY_DELIVERY_AND_POSTMERGE_EVIDENCE_2026-12-20.md) records PR #294 merged at `ca7054b0d07f64f56dc2092c2b490ae2a9313855`; PR-head frontend navigation, build/tests and recovery governance passed; post-merge frontend build/test #50682332173 and recovery governance #50682332231 also passed. The directory lifecycle is not a live API/service. Round327/326 documentation and PR #296 agent kill-switch post-merge checks are recorded as passed. Production remains **NO-GO**.
 
 ## Round327 — autonomous-agent kill-switch security correction — 20 December 2026
 
