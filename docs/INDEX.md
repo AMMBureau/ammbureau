@@ -1,3 +1,7 @@
+# Round319 — profile, discovery and ecosystem status (20 December 2026)
+
+- [Round319 profile, discovery and ecosystem status](./ROUND319_PROFILE_DISCOVERY_AND_ECOSYSTEM_STATUS_2026-12-20.md) — merged profile and discovery contracts, global research links, CI evidence, remaining source recovery and runtime blockers.
+
 # Round316 — post-merge billing lifecycle and ecosystem status (20 December 2026)
 
 - [Round316 post-merge billing and ecosystem status](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md) — PR #259 merge, exact PR-head CI evidence, financial integration boundary, global standards baseline and parallel completion priorities.
