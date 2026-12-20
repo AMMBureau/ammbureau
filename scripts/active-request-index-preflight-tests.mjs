@@ -39,7 +39,7 @@ test('invalid-identity aggregation rejects missing, null and non-ObjectId tenant
     const spec = ACTIVE_REQUEST_INDEX_SPECS[i];
     const expression = identityPipelines[i].pipeline.find((stage) => stage.$match?.$expr)?.$match.$expr;
     assert.deepEqual(expression, {
-      $or: spec.identityFields.map((field) => ({ $ne: [{ $type: `${field}` }, 'objectId'] })),
+      $or: spec.identityFields.map((field) => ({ $ne: [{ $type: `$${field}` }, 'objectId'] })),
     });
   }
 });
