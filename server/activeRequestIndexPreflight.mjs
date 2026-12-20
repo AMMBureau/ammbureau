@@ -81,7 +81,22 @@ export async function applyActiveRequestIndexes(db, options = {}) {
   if (options.confirmation !== ACTIVE_REQUEST_INDEX_CONFIRMATION) throw new Error('Explicit migration confirmation is required.');
   if (options.writesQuiesced !== true) throw new Error('Writes to the three active-request collections must be quiesced during index creation.');
   const preflight = await preflightActiveRequestIndexes(db);
-  if (!preflight.ready) return Object.freeze({ applied: false, reason: 'duplicate_active_requests', preflight, created: Object.freeze([]) });
+  if (!preflight.ready) {
+    const hasDuplicates = preflight.results.some((result) => result.duplicateGroupsSampled > 0);
+    const hasInvalidIdentity = preflight.results.some((result) => result.invalidIdentityCount > 0);
+    const reason = hasDuplicates && hasInvalidIdentity
+      ? 'duplicate_and_invalid_identity_active_requests'
+      : hasDuplicates
+        ? 'duplicate_active_requests'
+        : 'invalid_identity_active_requests';
+    return Object.freeze({
+      applied: false,
+      reason,
+      blockers: Object.freeze({ hasDuplicates, hasInvalidIdentity }),
+      preflight,
+      created: Object.freeze([]),
+    });
+  }
   const created = [];
   for (const spec of ACTIVE_REQUEST_INDEX_SPECS) {
     const name = await db.collection(spec.collection).createIndex(spec.key, {
