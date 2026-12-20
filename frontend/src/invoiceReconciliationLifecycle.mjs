@@ -18,11 +18,18 @@ export function transitionInvoice(invoice, event, context = {}) {
   money(invoice.paidMinor ?? 0, "paid_minor");
   money(invoice.refundedMinor ?? 0, "refunded_minor");
   if ((invoice.paidMinor ?? 0) > invoice.totalMinor || (invoice.refundedMinor ?? 0) > (invoice.paidMinor ?? 0)) throw new Error("INVALID_INVOICE_BALANCE");
-  text(event?.id, "provider_event_id"); text(event?.type, "provider_event_type");
-  text(context.provider, "payment_provider"); text(context.idempotencyKey, "idempotency_key");
+  text(event?.id, "event_id"); text(event?.type, "event_type");
   audit(context);
-  if (context.providerVerified !== true) throw new Error("UNVERIFIED_PROVIDER_EVENT");
-  if (context.eventPreviouslyProcessed === true) throw new Error("DUPLICATE_PROVIDER_EVENT");
+  const providerEvents = new Set(["payment-captured", "refund-issued", "dispute-opened", "dispute-resolved"]);
+  if (providerEvents.has(event.type)) {
+    text(context.provider, "payment_provider"); text(context.idempotencyKey, "idempotency_key");
+    if (context.providerVerified !== true) throw new Error("UNVERIFIED_PROVIDER_EVENT");
+    if (context.eventPreviouslyProcessed === true) throw new Error("DUPLICATE_PROVIDER_EVENT");
+  } else if (event.type === "issue" || event.type === "void") {
+    if (!["billing-admin", "finance-admin"].includes(context.actorRole)) throw new Error("BILLING_STAFF_REQUIRED");
+  } else if (event.type === "mark-overdue") {
+    if (context.actorRole !== "system") throw new Error("SYSTEM_ACTOR_REQUIRED");
+  }
   const now = context.now ?? new Date().toISOString();
   if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
   const next = { ...invoice, updatedAt: now, lastProviderEventId: event.id, lastAuditEventId: context.auditEventId };
