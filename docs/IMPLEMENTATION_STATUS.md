@@ -1,3 +1,7 @@
+## Round328 — chapter service directory and post-merge evidence — 20 December 2026
+
+See [Round328 report](./ROUND328_CHAPTER_DIRECTORY_DELIVERY_AND_POSTMERGE_EVIDENCE_2026-12-20.md). PR #294 merged at `ca7054b0d07f64f56dc2092c2b490ae2a9313855`; chapter service-directory listing lifecycle now has draft/edit/submit/review/publish/change/suspend/reinstate/withdraw/expire contracts with consent, tenant/chapter scope, actor identity, opaque refs and expiry guards. PR-head frontend navigation/build/test/recovery checks passed. Authenticated APIs, secure content/contact storage, real moderation/scanning, transactional audit, public indexing and notification delivery remain outstanding. Production remains **NO-GO**.
+
 ## Round327 — autonomous-agent emergency kill-switch correction — 20 December 2026
 
 See [Round327 report](./ROUND327_AUTONOMOUS_AGENT_KILL_SWITCH_SECURITY_FIX_2026-12-20.md). PR #296 merged at `22aaba573f32da99c91ed31f776c54ec663966e3`; start now requires explicitly inactive kill-switch state and malformed persisted approval expiry fails closed. All three PR-head workflows passed. Distributed atomic enforcement, fencing, durable worker runtime and post-merge verification remain outstanding. Production remains **NO-GO**.
