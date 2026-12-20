@@ -50,3 +50,9 @@ test('selected country preferences expose individually labelled removal controls
  assert.match(app,/onClick=\{\(\)=>toggleCountry\(code\)\}/);
  assert.match(css,/\.selected-country-chip:focus-visible|:where\(button,a,input,select\):focus-visible/);
 });
+
+test('country selections survive navigating away from and back to Discover during the app session',()=>{
+ assert.match(app,/function DiscoverCountryFilters\(\{selectedCountries,setSelectedCountries\}/);
+ assert.match(app,/const \[selectedCountries,setSelectedCountries\]=useState<string\[]>\(\[\]\)/);
+ assert.match(app,/DiscoverCountryFilters selectedCountries=\{selectedCountries\} setSelectedCountries=\{setSelectedCountries\}/);
+});
