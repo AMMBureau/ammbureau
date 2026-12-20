@@ -50,7 +50,23 @@ Post-merge recovery governance passed on main commit #1cc2549. Post-merge fronte
 
 This closes a stale-worker state mutation gap in the pure lifecycle helper. It does not provide durable distributed locks, lease compare-and-swap, renewal, queue orchestration, sandboxed tool execution or production agent runtime.
 
-## 4. Current whole-ecosystem context
+
+## 4. Malformed worker lease expiry hardening — PR #283
+
+PR #281 closed the expired-lease failure gap. A follow-up review found that malformed expiry values parse to `NaN`; a comparison of `NaN <= now` is false and therefore does not fail closed.
+
+PR #283 updates both worker `complete` and `fail` transitions to require a finite, parseable expiry strictly later than the current transition time, in addition to matching worker and lease IDs. Regression tests cover malformed expiry for both terminal transitions.
+
+PR-head checks passed:
+- Frontend build/tests #50680418254.
+- Frontend navigation #50680418258.
+- Recovery governance #50680418276.
+
+PR #283 merged at `5191742f33dac44b569b0675e3c991521629c048`. Post-merge frontend build/test #50680501467 and recovery governance #50680501306 passed.
+
+This remains a pure state-machine guard. Durable distributed leases, fencing tokens, atomic renewal, sandboxed execution and production worker orchestration remain outstanding.
+
+## 5. Current whole-ecosystem context
 
 The latest global architecture, competitor research, privacy/jurisdiction baselines, OWASP security, WCAG accessibility, NIST AI governance, current module inventory and release blockers are recorded in [Round321 — Global Ecosystem Research and Live Implementation Audit](./ROUND321_GLOBAL_ECOSYSTEM_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-20.md).
 
