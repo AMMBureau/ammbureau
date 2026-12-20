@@ -1,3 +1,7 @@
+# Round315 — global ecosystem research and parallel remediation (20 December 2026)
+
+- [Round315 global ecosystem research and parallel remediation](./ROUND315_GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_REMEDIATION_2026-12-20.md) — current live repository snapshot; competitor research; EU/African privacy, security, accessibility and AI baselines; verified merged modules; open-PR/CI triage; recovery and release blockers; parallel delivery plan.
+
 # Round309 — verification case lifecycle (20 December 2026)
 
 - [Round309 verification case lifecycle delivery](./ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) — reviewer workflow, evidence references, independent appeals, expiry, CI evidence and runtime boundaries.
