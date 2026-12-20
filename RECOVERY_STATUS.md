@@ -1,3 +1,7 @@
+## Round264 — Discover selected-country controls — 20 December 2026
+
+The preview Discover selector now provides individually removable, accessible selected-country/territory chips while preserving the explicit session-only, non-persistent disclosure. Regression coverage was added. This is preview-only frontend UX; no API, persistence or live member discovery integration was added. PR/CI evidence is recorded after workflow completion. Production remains **NO-GO**.
+
 ## Round263 — recovery search and PR revalidation — 20 December 2026
 
 The Library search found `ROUND68_VERIFICATION_SUMMARY.md` (Round67 base hash `ee47a3d6ebac30b5d79368cffa769ffeebcdb6fffa63d72dca1406cec1e527e2`) and a one-line Round130 reverse-patch status note. Neither supplies the missing ZIP/patch bytes; these rounds remain unrecovered for integration. All seven remaining open PRs report `mergeable=false`; their provenance/completeness/design-only holds were refreshed in PR comments. Main remains unprotected and needs repository-administrator action. No archive overlay, database connection, or migration was performed. Production remains **NO-GO**.
