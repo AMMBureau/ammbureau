@@ -1,3 +1,7 @@
+## Round319 — profile, discovery and ecosystem status — 20 December 2026
+
+[Round319 delivery record](docs/ROUND319_PROFILE_DISCOVERY_AND_ECOSYSTEM_STATUS_2026-12-20.md) records merged PR #265 profile lifecycle and #266 discovery eligibility, with successful PR-head and post-merge frontend/recovery checks. It also reconciles the current global research baseline, current implementation inventory, source recovery holds and production blockers. Runtime API integration remains outstanding; production is **NO-GO**.
+
 ## Round316 — billing lifecycle and current ecosystem status — 20 December 2026
 
 [Round316 report](docs/ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md) records PR #259 merged at `8274b0e7f6c215d58988ecbca69c4e5feb827341` after all three PR-head workflows passed. Invoice issue/capture/refund/dispute/overdue/void transitions are pure contracts; provider verification, payment execution, durable financial transactions and accounting remain server work. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. Production remains **NO-GO**.
