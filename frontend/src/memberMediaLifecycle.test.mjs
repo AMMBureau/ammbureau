@@ -12,7 +12,7 @@ test("upload requires member identity, active conversation, consent and bounded 
   assert.throws(() => upload({ signedUploadVerified: false }), /SIGNED_UPLOAD_NOT_VERIFIED/);
   assert.throws(() => upload({ consentActive: false }), /MEDIA_SHARING_NOT_ALLOWED/);
   assert.throws(() => upload({ maxBytes: 100 }), /MEDIA_SIZE_LIMIT_EXCEEDED/);
-  assert.throws(() => upload({}), /MEDIA/);
+  assert.throws(() => upload({ conversationActive: false }), /ACTIVE_CONVERSATION_REQUIRED/);
 });
 test("media is quarantined unless malware, MIME and checksum scans all pass", () => {
   const pending = upload();
