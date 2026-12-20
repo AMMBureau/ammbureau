@@ -1,3 +1,7 @@
+## Latest canonical update — Round280 (20 December 2026)
+
+The current-main source boundary and CI recheck are recorded in [Round280](docs/ROUND280_CURRENT_MAIN_BUILD_AND_SOURCE_BOUNDARY_2026-12-20.md). Canonical `main` contains a buildable frontend preview workspace and selected tenant/privacy server foundations, but still lacks the complete root application dependency graph and full server bootstrap/routes/services/workers. The 249-entry assigned ISO alpha-2 country catalogue and its post-merge frontend build/tests are verified. Round279 (#215) is merged and its governance/tenant-contract CI passed. Recovery candidates #37, #43, #59, #60 and #149 remain unmerged; PR #149 has an unresolved patch-blob mismatch. Production remains **NO-GO**.
+
 ## Latest canonical update — Round247 (19 December 2026)
 
 The live repository audit is recorded in [Round247](docs/ROUND247_LIVE_REPOSITORY_AUDIT_AND_AUTONOMOUS_CONTINUATION_2026-12-19.md). Canonical `main` was verified at `0b6efa0b39771ffb652d2e344ace01437df88a1b` before the Round247 documentation commits; the recursive tree contained 439 entries. Current-main tenant-safety and recovery-governance workflows passed. The frontend remains a preview workspace and the backend remains selected models/security primitives, not a complete authenticated application. Six open PRs remain drafts; no draft was merged. Production remains **NO-GO**.
