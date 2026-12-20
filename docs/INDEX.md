@@ -1,3 +1,7 @@
+# Round316 — post-merge billing lifecycle and ecosystem status (20 December 2026)
+
+- [Round316 post-merge billing and ecosystem status](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md) — PR #259 merge, exact PR-head CI evidence, financial integration boundary, global standards baseline and parallel completion priorities.
+
 # Round315 — global ecosystem research and parallel remediation (20 December 2026)
 
 - [Round315 global ecosystem research and parallel remediation](./ROUND315_GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_REMEDIATION_2026-12-20.md) — current live repository snapshot; competitor research; EU/African privacy, security, accessibility and AI baselines; verified merged modules; open-PR/CI triage; recovery and release blockers; parallel delivery plan.
