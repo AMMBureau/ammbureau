@@ -1,0 +1,50 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { claimNotification, completeNotification, failNotification } from "./notificationOutboxLifecycle.mjs";
+
+const now = "2026-12-20T12:00:00.000Z";
+const queued = () => ({ id: "notification-1", tenantId: "tenant-1", status: "queued", attempts: 0 });
+const claim = (record, workerId = "worker-a", time = now, options = {}) => claimNotification(record, workerId, { now: time, ...options });
+
+test("worker claims queued notification with a bounded lease", () => {
+  const leased = claim(queued());
+  assert.equal(leased.status, "leased");
+  assert.equal(leased.leaseOwner, "worker-a");
+  assert.equal(leased.attempts, 1);
+  assert.equal(leased.leaseUntil, "2026-12-20T12:00:30.000Z");
+});
+
+test("active leases prevent double claims; expired leases may be reclaimed", () => {
+  const leased = claim(queued());
+  assert.throws(() => claim(leased, "worker-b", "2026-12-20T12:00:10.000Z"), /NOTIFICATION_ALREADY_LEASED/);
+  const reclaimed = claim(leased, "worker-b", "2026-12-20T12:00:31.000Z");
+  assert.equal(reclaimed.leaseOwner, "worker-b");
+  assert.equal(reclaimed.attempts, 2);
+});
+
+test("only the current unexpired lease owner can complete delivery", () => {
+  const leased = claim(queued());
+  assert.throws(() => completeNotification(leased, "worker-b", "provider-1", { now }), /LEASE_OWNER_MISMATCH/);
+  assert.throws(() => completeNotification(leased, "worker-a", "provider-1", { now: "2026-12-20T12:00:31.000Z" }), /LEASE_EXPIRED/);
+  const delivered = completeNotification(leased, "worker-a", "provider-1", { now: "2026-12-20T12:00:05.000Z" });
+  assert.equal(delivered.status, "delivered");
+  assert.equal(delivered.providerMessageId, "provider-1");
+});
+
+test("failures schedule exponential retry and eventually dead-letter", () => {
+  const firstLease = claim(queued());
+  const failed = failNotification(firstLease, "worker-a", "PROVIDER_TIMEOUT", { now, baseDelayMs: 1000, maxDelayMs: 10000 });
+  assert.equal(failed.status, "failed");
+  assert.equal(failed.nextAttemptAt, "2026-12-20T12:00:01.000Z");
+  assert.throws(() => claim(failed, "worker-b", now), /RETRY_NOT_DUE/);
+  const secondLease = claim(failed, "worker-b", "2026-12-20T12:00:02.000Z");
+  const dead = failNotification(secondLease, "worker-b", "PROVIDER_REJECTED", { now: "2026-12-20T12:00:03.000Z", maxAttempts: 2 });
+  assert.equal(dead.status, "dead");
+  assert.equal(dead.nextAttemptAt, null);
+  assert.throws(() => claim(dead, "worker-c", "2026-12-20T13:00:00.000Z"), /NOTIFICATION_TERMINAL/);
+});
+
+test("invalid lease policy and unknown states fail closed", () => {
+  assert.throws(() => claim(queued(), "worker-a", now, { leaseMs: 10 }), /INVALID_WORKER_POLICY/);
+  assert.throws(() => claim({ ...queued(), status: "sent" }), /INVALID_NOTIFICATION_STATE/);
+});
