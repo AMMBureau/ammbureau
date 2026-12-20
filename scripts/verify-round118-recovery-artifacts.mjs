@@ -22,7 +22,7 @@ assert.equal(encoded.length, manifest.patch.repository_representation.bytes, "fu
 assert.equal(sha256(encoded), manifest.patch.repository_representation.sha256, "full base64 representation SHA-256");
 
 const chunkRoot = join(round130, "recovery/patches/round23");
-const chunks = ["part01", "part02", "part03", "part04", "part05"].map((suffix) => readFileSync(join(chunkRoot, `round118-mac-demo-lifecycle.patch.gz.b64.${suffix}`));
+const chunks = ["part01", "part02", "part03", "part04", "part05"].map((suffix) => readFileSync(join(chunkRoot, `round118-mac-demo-lifecycle.patch.gz.b64.${suffix}`)));
 const joined = Buffer.concat(chunks);
 assert.deepEqual(joined, encoded, "five chunk files must reproduce the full base64 representation byte-for-byte");
 
