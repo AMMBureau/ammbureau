@@ -1,3 +1,7 @@
+## Round262 — verified historical archive handoff inventory — 20 December 2026
+
+The preserved complete handoff was independently checked: 85/85 nested ZIPs match manifest size and SHA-256 and pass ZIP integrity checks. The outer handoff SHA-256 is `86a89c83fd876396d5eadb708fc816469b84731081b740684976225f20d29171`. The README's 78 count conflicts with the 85 manifest/payload count; the verified count is 85. Later Round68, Round72–76, Round129–131 and Round161–163 payloads are absent from this handoff and remain issue #160 recovery targets. No snapshot was integrated into application source. Production remains **NO-GO**.
+
 ## Round261 — frontend preview-role authorization disclosure — 20 December 2026
 
 The preview role selector now explicitly states in its accessible name that it changes navigation preview only and does not grant permissions. A focused frontend contract test guards the disclosure. This is not authentication or authorization integration; production remains **NO-GO**.

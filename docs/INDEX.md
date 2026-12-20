@@ -1,3 +1,7 @@
+# Round262 — verified historical archive handoff inventory (20 December 2026)
+
+- [Round262 verified historical archive handoff](./ROUND262_VERIFIED_HISTORICAL_ARCHIVE_HANDOFF_2026-12-20.md) — independently verifies all 85 nested ZIP payloads in the preserved complete handoff against manifest sizes, SHA-256 hashes and ZIP CRCs. Explicitly records that Round68, Round72–76, Round129–131 and Round161–163 payloads are not present in this handoff and remain recovery targets.
+
 # Round261 — frontend preview-role authorization disclosure (20 December 2026)
 
 - [Round261 preview-role authorization disclosure](./ROUND261_FRONTEND_PREVIEW_ROLE_AUTHORIZATION_DISCLOSURE_2026-12-20.md) — clarifies that the local role selector changes preview navigation only and does not grant permissions; a frontend contract test guards the accessible name. No authentication or authorization integration is claimed.
