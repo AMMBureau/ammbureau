@@ -12,7 +12,8 @@
 | #254 | `0ed91fc79edcc9cf32ca3771940006ecacdc79da` | Chapter membership | Invitation, explicit member acceptance, decline, suspension, reinstatement, departure and revocation |
 | #255 | `8c9467491e2eb8f794d1c60b316e7146ddeca142` | Event registration and attendance | Confirmed/waitlisted registration, cancellation, waitlist promotion, check-in and no-show |
 | #256 | `fefa77516fe43c3e406052a602df27652a55bc95` | Member media safety | Consent/conversation-gated upload, quarantine-first scanning, attachment authorization and retention/legal-hold-gated tombstoning |
-| #257 | `a98ba625d29a229a7484467871f7d310a29ad12c` | Provider webhook inbox | Verified provider intake contract, tenant binding, idempotency, worker leases, retries, receipts and dead-letter handling |\n| #258 | `2474418d1e0ba619aebb70d4af616750d5ec4a67` | Versioned member consent ledger | Grant, withdrawal, expiry and supersession with purpose, notice/policy version, declared basis, opaque evidence reference and audit lineage |
+| #257 | `a98ba625d29a229a7484467871f7d310a29ad12c` | Provider webhook inbox | Verified provider intake contract, tenant binding, idempotency, worker leases, retries, receipts and dead-letter handling |
+| #258 | `2474418d1e0ba619aebb70d4af616750d5ec4a67` | Versioned member consent ledger | Grant, withdrawal, expiry and supersession with purpose, notice/policy version, declared basis, opaque evidence reference and audit lineage |
 
 ## 2. Verification evidence
 
