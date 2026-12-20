@@ -225,3 +225,14 @@ Historical source archive tests and documentation CI are not live runtime accept
 - Rechecked seven held PRs (#178, #169, #149, #60, #59, #43, #37); none was merged because each is stale, partial, design-only or has a provenance mismatch.
 - `main.protected=false`; administrator action remains required. Full root app/build, authenticated API/runtime, MongoDB migration, autonomous agent, MAC provisioning and deployment acceptance remain outstanding.
 - Production remains **NO-GO**.
+
+
+## Round276 — global navigation search locale independence — 20 December 2026
+
+- Merged PR #210: [locale-independent navigation search](https://github.com/AMMBureau/ammbureau/pull/210), merge commit `f95baa89a0fc8a8b8a61b4701bebbe127df2f81d`.
+- Replaced locale-sensitive `toLocaleLowerCase()` with deterministic `toLowerCase()` in the shared navigation-label search helper. This prevents default-locale behavior (notably Turkish dotted/dotless-I rules) from breaking ordinary ASCII navigation queries.
+- Added regression coverage for mixed-case `Introductions` searches and a source guard against reintroducing locale-sensitive lowercasing.
+- During CI review, corrected the new test's missing `node:fs` `readFileSync` import before merge.
+- PR-head checks passed: frontend production build/type-check, frontend contract tests, navigation unit tests, tenant isolation/privacy contracts and recovery documentation invariants.
+- Post-merge checks on the merge commit were queued at the time of this record; do not treat them as complete until verified.
+- Scope is limited to the isolated frontend preview navigation helper. It does not integrate the recovered full application, enable live authenticated navigation, or establish production readiness. Full source recovery/reconciliation, root application/API integration, authenticated runtime, MAC/MAD, autonomous agent lifecycle and main branch protection remain outstanding. Production remains **NO-GO**.
