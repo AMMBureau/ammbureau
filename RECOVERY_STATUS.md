@@ -1,3 +1,7 @@
+## Latest canonical update — Round257 (20 December 2026)
+
+[Round257 active-request BSON identity hardening](docs/ROUND257_ACTIVE_REQUEST_BSON_IDENTITY_HARDENING_2026-12-20.md) extends the explicit active-request unique-index preflight: legacy active records with missing/null **or non-ObjectId BSON** tenant/owner keys now block rollout. Regression tests assert the aggregation type checks and prove malformed identity rows prevent every index build. This is helper/CI-level coverage only; no MongoDB was connected, no index was applied, and live migration/route conflict/concurrency behavior remains unverified. Production remains **NO-GO**.
+
 ## Latest canonical update — Round256 (20 December 2026)
 
 [Round256 live repository continuation and status corrections](docs/ROUND256_LIVE_REPOSITORY_CONTINUATION_2026-12-20.md) verifies PR #183 merged at `44c6ed894f6df4cde1e427e2fb65ed8d1641be74`, with successful recovery-governance PR and post-merge runs #50582652920 and #50582853401. The seven open PRs remain drafts and are individually held by stale bases, partial evidence, or artifact provenance. Issues #6, #54, #90 and #91 were corrected to reflect current preview/server foundations and remaining full-product gaps. `main` remains unprotected. No MongoDB indexes or live authenticated agent/API lifecycle are verified. Production remains **NO-GO**.
