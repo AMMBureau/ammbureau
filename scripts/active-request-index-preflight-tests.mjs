@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ACTIVE_REQUEST_INDEX_CONFIRMATION, ACTIVE_REQUEST_INDEX_SPECS, preflightActiveRequestIndexes, applyActiveRequestIndexes } from '../server/activeRequestIndexPreflight.mjs';
 
-function fakeDb(duplicates = {}) {
+function fakeDb(duplicates = {}, invalidIdentities = {}) {
   const calls = { aggregate: [], createIndex: [] };
   return {
     calls,
     db: { collection(name) { return {
-      aggregate(pipeline) { calls.aggregate.push({ name, pipeline }); return { async toArray() { return duplicates[name] ?? []; } }; },
+      aggregate(pipeline) { calls.aggregate.push({ name, pipeline }); return { async toArray() { return pipeline.some((stage) => stage.$count) ? (invalidIdentities[name] ?? []) : (duplicates[name] ?? []); } }; },
       async createIndex(key, options) { calls.createIndex.push({ name, key, options }); return options.name; },
     }; } },
   };
@@ -17,14 +17,17 @@ test('preflight checks exactly the three active-request collections and is read-
   const { db, calls } = fakeDb(); const result = await preflightActiveRequestIndexes(db);
   assert.equal(result.ready, true); assert.equal(result.readOnly, true);
   assert.deepEqual(result.results.map((item) => item.collection), ACTIVE_REQUEST_INDEX_SPECS.map((item) => item.collection));
-  assert.equal(calls.aggregate.length, 3); assert.equal(calls.createIndex.length, 0);
+  assert.equal(calls.aggregate.length, 6); assert.equal(calls.createIndex.length, 0);
 });
 
 test('preflight groups active states and never projects identifying values', async () => {
   const { db, calls } = fakeDb(); await preflightActiveRequestIndexes(db);
   for (const { pipeline } of calls.aggregate) {
-    assert.ok(pipeline.some((stage) => stage.$group));
-    assert.deepEqual(pipeline.at(-2), { $project: { _id: 0, duplicateCount: '$count' } });
+    if (pipeline.some((stage) => stage.$group)) {
+      assert.deepEqual(pipeline.at(-2), { $project: { _id: 0, duplicateCount: '$count' } });
+    } else {
+      assert.ok(pipeline.some((stage) => stage.$count === 'invalidCount'));
+    }
   }
 });
 
@@ -34,6 +37,14 @@ test('duplicate active groups block every index creation without exposing identi
   assert.equal(result.applied, false); assert.equal(result.reason, 'duplicate_active_requests');
   assert.equal(result.preflight.ready, false); assert.equal(calls.createIndex.length, 0);
   assert.equal(JSON.stringify(result).includes('tenantId'), false); assert.equal(JSON.stringify(result).includes('accountId'), false);
+});
+
+test('active records with missing tenant or owner keys block index creation', async () => {
+  const { db, calls } = fakeDb({}, { verificationcases: [{ invalidCount: 1 }] });
+  const result = await applyActiveRequestIndexes(db, { confirmation: ACTIVE_REQUEST_INDEX_CONFIRMATION, writesQuiesced: true });
+  assert.equal(result.applied, false);
+  assert.equal(result.preflight.results.find((item) => item.collection === 'verificationcases').invalidIdentityCount, 1);
+  assert.equal(calls.createIndex.length, 0);
 });
 
 test('index application requires explicit confirmation and a write-quiescence declaration', async () => {
