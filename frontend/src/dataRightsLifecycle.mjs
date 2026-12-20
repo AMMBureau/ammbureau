@@ -1,0 +1,78 @@
+const TERMINAL = new Set(["completed", "denied", "cancelled"]);
+const STAFF_ROLES = new Set(["privacy-officer", "tenant-admin", "system"]);
+
+function requireText(value, field) {
+  if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
+}
+
+/**
+ * Apply a data-rights request state transition.
+ * This helper deliberately stores evidence identifiers, never personal data.
+ * Tenant authorization, identity proofing and legal decisions remain server duties.
+ */
+export function transitionDataRightsRequest(request, command, actor, context = {}) {
+  if (!request || typeof request !== "object" || Array.isArray(request)) throw new TypeError("INVALID_REQUEST");
+  for (const field of ["id", "tenantId", "subjectId", "type", "status"]) requireText(request[field], field);
+  if (!["access", "export", "rectification", "erasure"].includes(request.type)) throw new Error("UNSUPPORTED_REQUEST_TYPE");
+  requireText(actor?.id, "actor_id");
+  const now = context.now ?? new Date().toISOString();
+  requireText(now, "now");
+  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  if (TERMINAL.has(request.status)) throw new Error("REQUEST_TERMINAL");
+  const next = { ...request, updatedAt: now, attempts: Number.isInteger(request.attempts) && request.attempts >= 0 ? request.attempts : 0 };
+  const staff = STAFF_ROLES.has(actor.role);
+
+  switch (command?.type) {
+    case "start-review":
+      if (request.status !== "requested" || !staff) throw new Error("REVIEW_NOT_ALLOWED");
+      next.status = "identity-review";
+      next.reviewedBy = actor.id;
+      break;
+    case "approve":
+      if (request.status !== "identity-review" || !staff) throw new Error("APPROVAL_NOT_ALLOWED");
+      next.status = "approved";
+      next.decisionEvidenceId = command.evidenceId ?? null;
+      break;
+    case "deny":
+      if (request.status !== "identity-review" || !staff) throw new Error("DENIAL_NOT_ALLOWED");
+      requireText(command.reasonCode, "reason_code");
+      next.status = "denied";
+      next.reasonCode = command.reasonCode;
+      break;
+    case "begin-processing":
+    case "retry":
+      if (!staff || !["approved", "failed"].includes(request.status)) throw new Error("PROCESSING_NOT_ALLOWED");
+      if (command.type === "retry" && next.attempts >= (context.maxAttempts ?? 3)) throw new Error("RETRY_LIMIT_REACHED");
+      if (request.type === "erasure" && context.legalHoldActive === true) throw new Error("LEGAL_HOLD_ACTIVE");
+      next.status = "processing";
+      next.attempts += 1;
+      next.processingStartedAt = now;
+      break;
+    case "complete":
+      if (request.status !== "processing" || actor.role !== "system") throw new Error("COMPLETION_NOT_ALLOWED");
+      requireText(command.completionEvidenceId, "completion_evidence_id");
+      if (request.type === "erasure" && context.backupPropagationVerified !== true) throw new Error("BACKUP_PROPAGATION_UNVERIFIED");
+      next.status = "completed";
+      next.completionEvidenceId = command.completionEvidenceId;
+      next.completedAt = now;
+      break;
+    case "fail":
+      if (request.status !== "processing" || !staff) throw new Error("FAILURE_NOT_ALLOWED");
+      requireText(command.reasonCode, "reason_code");
+      next.status = "failed";
+      next.failureReasonCode = command.reasonCode;
+      break;
+    case "cancel":
+      if (!["requested", "identity-review", "approved", "failed"].includes(request.status)) throw new Error("CANCELLATION_NOT_ALLOWED");
+      if (!staff && actor.id !== request.subjectId) throw new Error("CANCELLATION_NOT_ALLOWED");
+      next.status = "cancelled";
+      break;
+    default:
+      throw new Error("UNKNOWN_DATA_RIGHTS_COMMAND");
+  }
+  return next;
+}
+
+export function isDataRightsRequestTerminal(status) {
+  return TERMINAL.has(status);
+}
