@@ -1,3 +1,7 @@
+# Round307–308 — parallel ecosystem delivery (20 December 2026)
+
+- [Round307–308 parallel delivery and hardening](./ROUND307_308_PARALLEL_DELIVERY_AND_HARDENING_2026-12-20.md) — support cases, membership entitlements, chapter events, private messaging, registration closure hardening, CI evidence and remaining runtime work.
+
 # Round306 — parallel workstream delivery (20 December 2026)
 
 - [Round306 parallel workstream delivery](./ROUND306_PARALLEL_WORKSTREAM_DELIVERY_2026-12-20.md) — support case lifecycle, membership entitlements, chapter events, CI evidence, integration boundaries and remaining runtime work.
