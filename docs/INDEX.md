@@ -1,3 +1,7 @@
+# Round327 — autonomous-agent emergency kill-switch security correction (20 December 2026)
+
+- [Round327 agent kill-switch correction](./ROUND327_AUTONOMOUS_AGENT_KILL_SWITCH_SECURITY_FIX_2026-12-20.md) — PR #296, inverted guard correction, malformed approval expiry hardening, regression coverage, exact PR-head CI evidence and live-runtime boundary.
+
 # Round326 — whole ecosystem global research and live implementation audit (20 December 2026)
 
 - [Round326 global research and live audit](./ROUND326_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-20.md) — global product benchmark, EU/African privacy, OWASP/WCAG/NIST baselines, verified implementation matrix, recovery blockers and parallel delivery priorities.
