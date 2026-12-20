@@ -1,3 +1,7 @@
+## Latest canonical update — Round248 (19–20 December 2026)
+
+PR [#177](https://github.com/AMMBureau/ammbureau/pull/177) merged as `49a570dd83ccc6946662275fec53eaed1053999f`. The member-discovery privacy projector now honors family-background visibility only with explicit structured or legacy consent; structured false overrides legacy true and default remains denied. Four files changed; PR-head tenant-query-safety and recovery-governance CI passed. Details: [Round248](docs/ROUND248_FAMILY_BACKGROUND_DISCOVERY_CONSENT_FIX_2026-12-19.md). This focused fix does not change the overall production NO-GO decision.
+
 ## Latest canonical update — Round247 (19 December 2026)
 
 The live repository audit is recorded in [Round247](docs/ROUND247_LIVE_REPOSITORY_AUDIT_AND_AUTONOMOUS_CONTINUATION_2026-12-19.md). Canonical `main` was verified at `0b6efa0b39771ffb652d2e344ace01437df88a1b` before the Round247 documentation commits; the recursive tree contained 439 entries. Current-main tenant-safety and recovery-governance workflows passed. The frontend remains a preview workspace and the backend remains selected models/security primitives, not a complete authenticated application. Six open PRs remain drafts; no draft was merged. Production remains **NO-GO**.
