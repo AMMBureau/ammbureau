@@ -1,5 +1,9 @@
 # Round322–323 — saved search and agent lease hardening (20 December 2026)
 
+- [Round322–323 saved-search and agent lease hardening](./ROUND322_323_SAVED_SEARCH_AND_AGENT_LEASE_HARDENING_2026-12-20.md) — PR #273, #281 and #283, exact CI evidence, integration boundaries and remaining runtime work.
+
+# Round322–323 — saved search and agent lease hardening (20 December 2026)
+
 - [Round322–323 saved-search and agent lease hardening](./ROUND322_323_SAVED_SEARCH_AND_AGENT_LEASE_HARDENING_2026-12-20.md) — PR #273 and #281, exact CI evidence, integration boundaries and remaining runtime work.
 
 # Round321 — global ecosystem research and live implementation audit (20 December 2026)
