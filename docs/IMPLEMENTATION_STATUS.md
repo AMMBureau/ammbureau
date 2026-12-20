@@ -1,3 +1,7 @@
+## Round290 — whole ecosystem implementation status — 20 December 2026
+
+See [Round290 global ecosystem research and implementation audit](./ROUND290_GLOBAL_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_AUDIT_2026-12-20.md) for the live 484-entry tree inventory and complete domain matrix. Current canonical main contains an isolated 17-area React/Vite preview, 249-entry ISO alpha-2 country/territory dataset, selected tenant/privacy/query-safety helpers, 26 data models and focused contract/governance tests. These are repository foundations, not end-to-end live workflows. Root integrated package/build graph, API bootstrap/routes/workers, live authenticated MongoDB/browser acceptance, complete agent lifecycle and operational MAC/MAD deployment control plane remain missing or unverified. No complete end-to-end feature is certified operational in production. Production remains **NO-GO**.
+
 ## Round118 — MAC demo-data lifecycle candidate (9 December 2026)
 
 - Candidate adds per-tenant persisted demo generation enable/disable and visibility hide/show controls through the MAC, protected by step-up authentication and strict intent/completion audit writes.

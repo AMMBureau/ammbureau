@@ -1,3 +1,7 @@
+## Round290 — global ecosystem research and implementation audit — 20 December 2026
+
+[Full research and implementation audit](docs/ROUND290_GLOBAL_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_AUDIT_2026-12-20.md) records global product, safety, privacy/regulatory, OWASP, WCAG and NIST AI-governance research; inventories the 484-entry canonical tree; distinguishes the 17-area disconnected frontend preview and selected server/data foundations from complete workflows; and sets P0–P4 remediation and acceptance gates. No application source or runtime was changed in this round. Main remains unprotected; production remains **NO-GO**.
+
 ## Round275 — post-merge CI and current open-work inventory — 20 December 2026
 
 PR #207's post-merge recovery-governance run #50590043627 completed successfully on `main` at `07f5759ce42fbeccbdc6a6411c7f070ecbf86ad4`. Both jobs passed: tenant isolation/privacy contract tests and recovery documentation invariants. The prior PR #206 security hardening remains merged; its tenant aggregation guard rejects the non-tenant-scoped MongoDB introspection stages `$currentOp`, `$planCacheStats`, `$listLocalSessions` and `$listSessions`, with nested pipeline regression coverage.
