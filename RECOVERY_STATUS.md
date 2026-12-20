@@ -1,3 +1,7 @@
+## Round322 — autonomous-agent lease hardening — 20 December 2026
+
+[Round322 report](docs/ROUND322_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md) records PR #281 merged at `1cc2549be5aeb50c0f847a8fc38d9c41fe2bd447`. Failure transitions now reject expired worker leases, matching completion checks. All three PR-head checks passed; post-merge frontend build/test #50680341997 and recovery governance #50680342095 passed. Durable orchestrator, atomic leases/budgets, signed approvals, sandboxed tools, integrations, monitoring and live authenticated agent remain outstanding. Production **NO-GO**.
+
 ## Round321 — global research and live implementation audit — 20 December 2026
 
 [Round321 report](docs/ROUND321_GLOBAL_ECOSYSTEM_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-20.md) refreshes the global product/jurisdiction/standards research and records current canonical implementation. Verified contracts include profile (#265), discovery (#266), saved searches (#273), blocking (#271), notification preferences (#272), billing (#259), verification (#251), support (#244), membership (#245), chapters/events (#246/#249), messaging/media (#248), Wali/family (#239/#241), outbox (#240), tenant lifecycle (#242), introductions (#233), MAC planning (#234), safety/appeals (#235) and agent policy/run lifecycle (#236/#237). These remain contracts/foundations, not a complete authenticated production ecosystem. Source recovery, integrated root build/API runtime, MAC/MAD, agent runtime and staging acceptance remain open. Production **NO-GO**.
