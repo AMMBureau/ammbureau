@@ -1,3 +1,6 @@
+## Round250 — direct source archive reconciliation revalidation (20 December 2026)
+- [Round250 direct source archive reconciliation](./ROUND250_DIRECT_SOURCE_ARCHIVE_RECONCILIATION_2026-12-20.md) — re-materialises and hash/CRC-verifies Round20, Round23 and Iteration16; validates all 233 Round20 base files plus the three Round23 patch hashes; reproduces the 114 shared-path comparison (48 identical, 66 divergent; 119 Round20-only, 49 Iteration16-only); reruns isolated suites (244/246/126). Documentation/evidence only; no source integration; production remains NO-GO.
+
 ## Round246 — isolated recovery-candidate offline re-verification (19 December 2026)
 - [Round246 isolated recovery-candidate offline re-verification](./ROUND246_ISOLATED_RECOVERY_CANDIDATE_OFFLINE_REVERIFICATION_2026-12-19.md) — freshly CRC/SHA-verified the three archives, reapplied only the manifest-declared Round23 three-file overlay and reran isolated suites: Round20 244/244, Iteration16 126/126, Round20+Round23 246/246. Candidate-only; no integrated build or production readiness claim.
 
