@@ -1,3 +1,7 @@
+## Round261 — frontend preview-role authorization disclosure — 20 December 2026
+
+The preview role selector now explicitly states in its accessible name that it changes navigation preview only and does not grant permissions. A focused frontend contract test guards the disclosure. This is not authentication or authorization integration; production remains **NO-GO**.
+
 ## Latest canonical update — Round257 (20 December 2026)
 
 [Round257 active-request BSON identity hardening](docs/ROUND257_ACTIVE_REQUEST_BSON_IDENTITY_HARDENING_2026-12-20.md) was merged through PR [#185](https://github.com/AMMBureau/ammbureau/pull/185) as `6fcb90d241ae0df6e8ce90fac1cc77cf4550d56c`. The pre-merge and post-merge tenant-query-safety and recovery documentation workflows all passed (runs `50583735110`, `50583735102`, `50583770790`, `50583770822`). Legacy active records with missing/null or non-ObjectId BSON tenant/owner keys now block rollout. This is helper/CI-level coverage only; no MongoDB was connected, no index was applied, and live migration/route conflict/concurrency behavior remains unverified. Production remains **NO-GO**.
