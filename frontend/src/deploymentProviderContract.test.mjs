@@ -1,0 +1,58 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createDeploymentPlan, isSecretReference, validateProviderAdapter } from "./deploymentProviderContract.mjs";
+
+const adapter = { id: "vercel-adapter", apiVersion: 1, capabilities: ["deploy", "environment-sync", "custom-domain", "rollback"] };
+const input = (overrides = {}) => ({
+  id: "plan-1",
+  tenantId: "tenant-1",
+  environment: "staging",
+  releaseVersion: "release-2026.12.20.1",
+  idempotencyKey: "deploy-tenant-1-staging-001",
+  requiredCapabilities: ["deploy", "environment-sync"],
+  configurationReferences: { DATABASE_URL: "secret://tenant-1/staging/database-url", APP_ORIGIN: "config://tenant-1/staging/app-origin" },
+  ...overrides,
+});
+const production = {
+  approvals: { security: true, privacy: true, operations: true, release: true },
+  backupRestoreVerified: true,
+  changeWindowId: "change-window-001",
+  now: "2026-12-20T12:00:00.000Z",
+};
+
+test("validates a provider adapter by declared contract, not vendor assumptions", () => {
+  assert.deepEqual(validateProviderAdapter(adapter), {
+    id: "vercel-adapter", apiVersion: 1, capabilities: ["custom-domain", "deploy", "environment-sync", "rollback"],
+  });
+  assert.throws(() => validateProviderAdapter({ ...adapter, apiVersion: 2 }), /UNSUPPORTED_ADAPTER_API_VERSION/);
+  assert.throws(() => validateProviderAdapter({ ...adapter, capabilities: ["deploy", "unknown"] }), /INVALID_ADAPTER_CAPABILITIES/);
+});
+
+test("creates staging plan with references only and no credential values", () => {
+  const plan = createDeploymentPlan(input(), adapter, { now: "2026-12-20T12:00:00.000Z" });
+  assert.equal(plan.executionState, "planned");
+  assert.equal(plan.providerId, "vercel-adapter");
+  assert.equal(plan.configurationReferences.DATABASE_URL, "secret://tenant-1/staging/database-url");
+  assert.equal(Object.isFrozen(plan), true);
+  assert.equal(isSecretReference(plan.configurationReferences.DATABASE_URL), true);
+});
+
+test("rejects raw secret values, path traversal and missing provider capabilities", () => {
+  assert.throws(() => createDeploymentPlan(input({ configurationReferences: { DATABASE_URL: "mongodb+srv://user:password@host" } }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
+  assert.throws(() => createDeploymentPlan(input({ configurationReferences: { DATABASE_URL: "secret://tenant/../production/key" } }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
+  assert.throws(() => createDeploymentPlan(input({ requiredCapabilities: ["deploy", "restore"] }), adapter), /PROVIDER_CAPABILITY_MISSING/);
+});
+
+test("production plans require all release approvals, backup restore evidence and a change window", () => {
+  assert.throws(() => createDeploymentPlan(input({ environment: "production" }), adapter, {}), /PRODUCTION_APPROVAL_MISSING:security/);
+  assert.throws(() => createDeploymentPlan(input({ environment: "production" }), adapter, { ...production, backupRestoreVerified: false }), /BACKUP_RESTORE_NOT_VERIFIED/);
+  assert.throws(() => createDeploymentPlan(input({ environment: "production" }), adapter, { ...production, changeWindowId: "" }), /INVALID_CHANGE_WINDOW_ID/);
+  const plan = createDeploymentPlan(input({ environment: "production" }), adapter, production);
+  assert.equal(plan.environment, "production");
+  assert.equal(plan.changeWindowId, production.changeWindowId);
+});
+
+test("rejects invalid environments and unsupported adapter capability declarations", () => {
+  assert.throws(() => createDeploymentPlan(input({ environment: "live" }), adapter), /INVALID_ENVIRONMENT/);
+  assert.throws(() => createDeploymentPlan(input(), { id: "adapter", apiVersion: 1, capabilities: ["rollback"] }), /DEPLOY_CAPABILITY_REQUIRED/);
+});
