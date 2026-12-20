@@ -1,3 +1,7 @@
+## Latest canonical update — Round288 (20 December 2026)
+
+Round288's product-source branch comparison is recorded in [the Round288 audit](docs/ROUND288_PRODUCT_SOURCE_BRANCH_VS_MAIN_AUDIT_2026-12-20.md). The `frontend/round23-product-source-candidate-2026-12-19` branch is an incomplete preview/source-foundation snapshot, not the full Round23 application. It contains older versions of files now hardened on `main`; wholesale promotion would regress country discovery, tenant/privacy and active-request safeguards. Preserve main's later foundations and recover/reconcile exact source lineage before porting. Production remains **NO-GO**.
+
 ## Latest canonical update — Round287 (20 December 2026)
 
 Round286's Round118/Round123 artifact-integrity verifier is merged to `main` at `ee742a8adb8e8b5ef49e114e4b09481a838bcdf3`. PR-head run #917 and post-merge push run #918 passed all three recovery-governance jobs: recovery documentation invariants, tenant isolation/privacy contracts, and Round118/Round123 artifact integrity. This proves artifact identity only; sequential patch replay, full application integration and production acceptance remain outstanding. Production remains **NO-GO**.
