@@ -25,3 +25,13 @@ Added direct Node tests covering:
 ## Boundary
 
 The dataset is the assigned ISO 3166-1 alpha-2 country/territory set represented in this preview. Search remains local preview behavior: it does not persist preferences or query live member profiles. Full authenticated discovery integration remains outstanding. Production remains **NO-GO**.
+
+## CI verification
+
+- PR-head frontend clean install, TypeScript/Vite build and contract tests: `50587168937` — passed.
+- PR-head frontend navigation tests: `50587168958` — passed.
+- PR-head recovery documentation invariants: `50587168912` — passed.
+- Post-merge frontend build and contract tests: `50587210312` — passed.
+- Post-merge recovery documentation invariants: `50587210322` — passed.
+
+All required checks passed after tightening the ambiguous `aland` test fixture to `aland islands`. The first CI attempt is retained in the branch history and was not counted as a pass.
