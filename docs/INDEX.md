@@ -1,3 +1,7 @@
+# Round261 — frontend preview-role authorization disclosure (20 December 2026)
+
+- [Round261 preview-role authorization disclosure](./ROUND261_FRONTEND_PREVIEW_ROLE_AUTHORIZATION_DISCLOSURE_2026-12-20.md) — clarifies that the local role selector changes preview navigation only and does not grant permissions; a frontend contract test guards the accessible name. No authentication or authorization integration is claimed.
+
 
 ## 20 December 2026 — Frontend country-preference preview clarity
 
