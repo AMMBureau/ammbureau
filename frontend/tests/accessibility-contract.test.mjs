@@ -39,3 +39,7 @@ test('country preferences clearly disclose that they are preview-only and not ap
  assert.match(app,/preview as discovery preferences/);
  assert.match(app,/Preview only: selections stay in this browser session and are not saved or applied to live member discovery/);
 });
+
+test('preview role selector explicitly cannot grant permissions',()=>{
+ assert.match(app,/Preview role; changes navigation preview only and does not grant permissions/);
+});
