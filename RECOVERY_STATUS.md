@@ -166,3 +166,12 @@ Historical source archive tests and documentation CI are not live runtime accept
 - Clarified the Discover country preference control: its selections are preview-only, remain in browser session state, and are not persisted or applied to live member discovery.
 - Added a frontend contract test requiring the explicit disclosure.
 - This fixes misleading preview copy only. Authenticated discovery filters, server-side query integration, saved searches and persistence remain outstanding; production remains NO-GO.
+
+
+## Round260 — live repository audit and release-gate checkpoint — 20 December 2026
+
+- Merged PR #187: country preferences are now explicitly preview-only and are not represented as persisted or live discovery filters.
+- PR-head and post-merge frontend preview build/TypeScript/contract tests passed; navigation tests and recovery governance passed. Exact workflow IDs and scope boundaries are recorded in [Round260](docs/ROUND260_LIVE_REPOSITORY_AUDIT_AND_RELEASE_GATE_2026-12-20.md).
+- Rechecked seven held PRs (#178, #169, #149, #60, #59, #43, #37); none was merged because each is stale, partial, design-only or has a provenance mismatch.
+- `main.protected=false`; administrator action remains required. Full root app/build, authenticated API/runtime, MongoDB migration, autonomous agent, MAC provisioning and deployment acceptance remain outstanding.
+- Production remains **NO-GO**.
