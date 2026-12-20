@@ -1,3 +1,7 @@
+## Latest ecosystem update — Round322 (20 December 2026)
+
+[Round322 saved-search lifecycle](docs/ROUND322_SAVED_SEARCH_AND_CURRENT_MEMBER_JOURNEY_STATUS_2026-12-20.md) records merged PR #273: private saved-search create/update/pause/resume/delete with active-member, discovery-consent, quota, versioning and filter allowlist controls. PR-head and post-merge frontend/recovery checks passed. Search execution, persistence and alerts remain server integration work.
+
 ## Latest ecosystem update — Round317–320 (20 December 2026)
 
 [Round317–318 member profile and discovery delivery](docs/ROUND317_318_MEMBER_PROFILE_AND_DISCOVERY_DELIVERY_2026-12-20.md) records PR #265 (reviewed profile lifecycle) and #266 (tenant/consent/age/country/block/safety-aware discovery eligibility). [Round319–320 safety and notification delivery](docs/ROUND319_320_SAFETY_BLOCKING_AND_NOTIFICATION_PREFERENCES_2026-12-20.md) records PR #271 (member blocking) and #272 (notification channel preferences). All four PR-head frontend/navigation/recovery checks passed; #265/#266 post-merge frontend/recovery checks also passed. These are domain contracts, not complete live services. Production remains **NO-GO**.
