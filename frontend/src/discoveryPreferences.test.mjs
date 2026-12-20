@@ -1,0 +1,49 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  DISCOVERY_COUNTRY_PREFERENCES_KEY,
+  readCountryPreferences,
+  writeCountryPreferences,
+} from "./discoveryPreferences.mjs";
+
+function memoryStorage(initial = {}) {
+  const values = new Map(Object.entries(initial));
+  return {
+    getItem(key) { return values.has(key) ? values.get(key) : null; },
+    setItem(key, value) { values.set(key, String(value)); },
+  };
+}
+
+test("country preferences round-trip within the supplied session storage", () => {
+  const storage = memoryStorage();
+  assert.equal(writeCountryPreferences(["UG", "ES"], storage), true);
+  assert.deepEqual(readCountryPreferences(storage), ["ES", "UG"]);
+  assert.deepEqual(JSON.parse(storage.getItem(DISCOVERY_COUNTRY_PREFERENCES_KEY)), ["ES", "UG"]);
+});
+
+test("country preferences remove duplicates and reject unknown or malformed codes", () => {
+  const storage = memoryStorage();
+  writeCountryPreferences(["UG", "UG", "ZZ", "Spain", null, "es"], storage);
+  assert.deepEqual(readCountryPreferences(storage), ["UG"]);
+});
+
+test("missing, corrupt and non-array storage values safely mean no country restriction", () => {
+  assert.deepEqual(readCountryPreferences(memoryStorage()), []);
+  assert.deepEqual(readCountryPreferences(memoryStorage({ [DISCOVERY_COUNTRY_PREFERENCES_KEY]: "{" })), []);
+  assert.deepEqual(readCountryPreferences(memoryStorage({ [DISCOVERY_COUNTRY_PREFERENCES_KEY]: JSON.stringify({ country: "UG" }) })), []);
+});
+
+test("storage access failures do not break the Discover preview", () => {
+  const denied = {
+    getItem() { throw new Error("storage denied"); },
+    setItem() { throw new Error("storage denied"); },
+  };
+  assert.deepEqual(readCountryPreferences(denied), []);
+  assert.equal(writeCountryPreferences(["UG"], denied), false);
+});
+
+test("empty preferences are stored as an explicit unrestricted selection", () => {
+  const storage = memoryStorage();
+  assert.equal(writeCountryPreferences([], storage), true);
+  assert.deepEqual(readCountryPreferences(storage), []);
+});
