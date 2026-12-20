@@ -1,3 +1,7 @@
+## Round309 — verification case lifecycle — 20 December 2026
+
+[Round309 delivery record](docs/ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) records merged PR #251 and its CI evidence. Verification now has a pure lifecycle contract for review, evidence references, information requests, appeals and expiry. Authenticated API, encrypted evidence storage, reviewer queues, vendor integrations and retention remain outstanding. Production is **NO-GO**.
+
 ## Round307–308 — support, membership, chapters and messaging — 20 December 2026
 
 [Round307–308 delivery record](docs/ROUND307_308_PARALLEL_DELIVERY_AND_HARDENING_2026-12-20.md) records merged PRs #244–#246, #248 and #249. The new contracts cover support cases, subscription entitlements, chapter events/registration closure and private messaging. All PR-head and post-merge frontend/navigation/recovery checks passed. Runtime integration remains outstanding; production is **NO-GO**.

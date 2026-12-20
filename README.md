@@ -1,3 +1,7 @@
+## Latest ecosystem update — Round309 (20 December 2026)
+
+[Round309 verification lifecycle delivery](docs/ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) records merged PR #251: reviewer assignment, information requests/resubmission, evidence-referenced approval/rejection, independent appeals and expiry. PR-head checks passed; post-merge checks are being monitored. This is a domain contract, not a live identity-verification service. Production remains **NO-GO**.
+
 ## Latest ecosystem update — Round307–308 (20 December 2026)
 
 [Round307–308 parallel delivery and hardening](docs/ROUND307_308_PARALLEL_DELIVERY_AND_HARDENING_2026-12-20.md) records merged support (#244), membership entitlements (#245), chapter events (#246), private messaging (#248) and chapter registration closure hardening (#249). All PR-head and post-merge frontend build/test and recovery-governance checks passed. These are domain contracts, not live services. Production remains **NO-GO**.
