@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseAreaHash } from "../src/navigation.mjs";
+import { filterNavigationItems, parseAreaHash } from "../src/navigation.mjs";
 
 const areas = ["Overview", "My profile", "Discover"];
 
@@ -23,4 +23,19 @@ test("falls back for malformed percent encoding", () => {
 test("falls back for empty or invalid inputs", () => {
   assert.equal(parseAreaHash("#", areas, "Overview"), "Overview");
   assert.equal(parseAreaHash(null, areas, "Overview"), "Overview");
+});
+
+test("navigation search ignores leading and trailing whitespace", () => {
+  assert.deepEqual(filterNavigationItems(areas.map((label) => ({ label })), "  Discover  "), [{ label: "Discover" }]);
+});
+test("navigation search is case-insensitive and trims whitespace", () => {
+  assert.deepEqual(filterNavigationItems(areas.map((label) => ({ label })), "  MY PROF "), [{ label: "My profile" }]);
+});
+test("empty navigation search returns every visible item in original order", () => {
+  const items = areas.map((label) => ({ label }));
+  assert.deepEqual(filterNavigationItems(items, "   "), items);
+});
+test("navigation search safely handles invalid collections and null queries", () => {
+  assert.deepEqual(filterNavigationItems(null, "Discover"), []);
+  assert.deepEqual(filterNavigationItems(areas.map((label) => ({ label })), null), areas.map((label) => ({ label })));
 });
