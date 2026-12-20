@@ -33,3 +33,9 @@ test('mobile drawer moves focus inside, contains Tab navigation, and restores tr
  assert.match(app,/else if\(!event\.shiftKey&&\(active===last\|\|!sidebarRef\.current\?\.contains\(active\)\)\)/);
  assert.match(app,/event\.key==="Escape"/);
 });
+
+
+test('country preferences clearly disclose that they are preview-only and not applied to live discovery',()=>{
+ assert.match(app,/preview as discovery preferences/);
+ assert.match(app,/Preview only: selections stay in this browser session and are not saved or applied to live member discovery/);
+});
