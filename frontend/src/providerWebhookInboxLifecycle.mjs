@@ -1,0 +1,71 @@
+const SYSTEM = new Set(["system", "integration-worker"]);
+const TERMINAL = new Set(["processed", "dead_letter"]);
+function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
+function audit(context) { text(context?.auditEventId, "audit_event_id"); }
+function system(actor) { if (!actor || !SYSTEM.has(actor.role)) throw new Error("INTEGRATION_WORKER_REQUIRED"); }
+function time(context) { const value = context.now ?? new Date().toISOString(); if (!Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW"); return value; }
+
+/**
+ * Provider webhook inbox state machine. Signature verification, raw-body
+ * preservation, event uniqueness, lease CAS, durable retries and domain
+ * transaction/outbox writes must be performed by the authenticated server.
+ */
+export function receiveProviderWebhook(input, context = {}) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) throw new TypeError("INVALID_WEBHOOK");
+  for (const key of ["provider", "providerEventId", "tenantId", "eventType", "payloadHash", "idempotencyKey"]) text(input[key], key);
+  if (context.signatureVerified !== true) throw new Error("PROVIDER_SIGNATURE_NOT_VERIFIED");
+  if (context.providerAllowed !== true) throw new Error("PROVIDER_NOT_ALLOWED");
+  if (context.tenantProviderBindingVerified !== true) throw new Error("PROVIDER_TENANT_BINDING_NOT_VERIFIED");
+  if (context.duplicateEvent === true) throw new Error("DUPLICATE_PROVIDER_EVENT");
+  audit(context);
+  const receivedAt = time(context);
+  return {
+    id: input.provider + ":" + input.providerEventId,
+    provider: input.provider, providerEventId: input.providerEventId,
+    tenantId: input.tenantId, eventType: input.eventType,
+    payloadHash: input.payloadHash, idempotencyKey: input.idempotencyKey,
+    status: "queued", attempts: 0, receivedAt, nextAttemptAt: receivedAt,
+    updatedAt: receivedAt, lastAuditEventId: context.auditEventId,
+  };
+}
+export function transitionProviderWebhook(record, command, actor, context = {}) {
+  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_WEBHOOK_RECORD");
+  for (const key of ["id", "provider", "providerEventId", "tenantId", "eventType", "status", "idempotencyKey"]) text(record[key], key);
+  text(actor?.tenantId, "actor_tenant_id");
+  if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
+  audit(context);
+  const now = time(context);
+  const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
+  switch(command?.type) {
+    case "claim":
+      system(actor);
+      if (!["queued", "retryable"].includes(record.status)) throw new Error("WEBHOOK_NOT_CLAIMABLE");
+      if (Date.parse(record.nextAttemptAt) > Date.parse(now)) throw new Error("WEBHOOK_RETRY_NOT_DUE");
+      text(command.leaseId, "lease_id");
+      if (!Number.isFinite(Date.parse(command.leaseExpiresAt)) || Date.parse(command.leaseExpiresAt) <= Date.parse(now)) throw new Error("INVALID_WEBHOOK_LEASE");
+      if (!Number.isInteger(context.maxAttempts) || context.maxAttempts < 1 || record.attempts >= context.maxAttempts) throw new Error("WEBHOOK_ATTEMPTS_EXHAUSTED");
+      next.status = "processing"; next.attempts = record.attempts + 1;
+      next.lease = { id: command.leaseId, workerId: actor.id, expiresAt: command.leaseExpiresAt }; break;
+    case "complete":
+      system(actor);
+      if (record.status !== "processing" || record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id || Date.parse(record.lease.expiresAt) <= Date.parse(now)) throw new Error("WEBHOOK_LEASE_INVALID");
+      text(command.domainReceiptRef, "domain_receipt_ref");
+      next.status = "processed"; next.processedAt = now; next.domainReceiptRef = command.domainReceiptRef; next.lease = null; break;
+    case "retry":
+      system(actor);
+      if (record.status !== "processing" || record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id) throw new Error("WEBHOOK_LEASE_INVALID");
+      if (!Number.isInteger(context.maxAttempts) || record.attempts >= context.maxAttempts) throw new Error("WEBHOOK_ATTEMPTS_EXHAUSTED");
+      text(command.failureCode, "failure_code");
+      if (!Number.isFinite(Date.parse(command.nextAttemptAt)) || Date.parse(command.nextAttemptAt) <= Date.parse(now)) throw new Error("INVALID_RETRY_TIME");
+      next.status = "retryable"; next.failureCode = command.failureCode; next.nextAttemptAt = command.nextAttemptAt; next.lease = null; break;
+    case "dead-letter":
+      system(actor);
+      if (!["queued", "retryable", "processing"].includes(record.status)) throw new Error("WEBHOOK_DEAD_LETTER_NOT_ALLOWED");
+      if (record.status === "processing" && (record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id)) throw new Error("WEBHOOK_LEASE_INVALID");
+      text(command.reasonCode, "reason_code");
+      next.status = "dead_letter"; next.deadLetterReason = command.reasonCode; next.deadLetteredAt = now; next.lease = null; break;
+    default: throw new Error("UNKNOWN_WEBHOOK_COMMAND");
+  }
+  return next;
+}
+export function isWebhookTerminal(status) { return TERMINAL.has(status); }

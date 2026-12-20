@@ -1,0 +1,39 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { receiveProviderWebhook, transitionProviderWebhook, isWebhookTerminal } from "./providerWebhookInboxLifecycle.mjs";
+const ctx = { now: "2026-12-20T12:00:00.000Z", auditEventId: "audit-1", signatureVerified: true, providerAllowed: true, tenantProviderBindingVerified: true };
+const worker = { id: "worker-1", tenantId: "tenant-1", role: "integration-worker" };
+const input = () => ({ provider: "payment-provider", providerEventId: "evt-1", tenantId: "tenant-1", eventType: "invoice.paid", payloadHash: "sha256:abc", idempotencyKey: "idem-1" });
+const receive = (extra = {}) => receiveProviderWebhook(input(), { ...ctx, ...extra });
+const step = (record, type, fields = {}, extra = {}) => transitionProviderWebhook(record, { type, ...fields }, worker, { ...ctx, ...extra });
+test("webhook intake requires verified signature, provider and tenant binding", () => {
+  assert.equal(receive().status, "queued");
+  assert.throws(() => receive({ signatureVerified: false }), /SIGNATURE_NOT_VERIFIED/);
+  assert.throws(() => receive({ providerAllowed: false }), /PROVIDER_NOT_ALLOWED/);
+  assert.throws(() => receive({ tenantProviderBindingVerified: false }), /TENANT_BINDING_NOT_VERIFIED/);
+  assert.throws(() => receive({ duplicateEvent: true }), /DUPLICATE_PROVIDER_EVENT/);
+});
+test("webhook lease processing, completion and audit lineage", () => {
+  const queued = receive();
+  const claimed = step(queued, "claim", { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { maxAttempts: 3 });
+  const done = step(claimed, "complete", { domainReceiptRef: "receipt-1" }, { leaseId: "lease-1" });
+  assert.equal(done.status, "processed");
+  assert.equal(done.attempts, 1);
+  assert.equal(isWebhookTerminal(done.status), true);
+});
+test("failed delivery retries only after backoff and dead letters after attempts", () => {
+  const queued = receive();
+  const claimed = step(queued, "claim", { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { maxAttempts: 2 });
+  const retryable = step(claimed, "retry", { failureCode: "PROVIDER_TIMEOUT", nextAttemptAt: "2026-12-20T12:02:00.000Z" }, { leaseId: "lease-1", maxAttempts: 2 });
+  assert.throws(() => step(retryable, "claim", { leaseId: "lease-2", leaseExpiresAt: "2026-12-20T12:06:00.000Z" }, { maxAttempts: 2 }), /RETRY_NOT_DUE/);
+  const second = step(retryable, "claim", { leaseId: "lease-2", leaseExpiresAt: "2026-12-20T12:06:00.000Z" }, { now: "2026-12-20T12:02:00.000Z", maxAttempts: 2 });
+  assert.equal(second.attempts, 2);
+  assert.throws(() => step(second, "retry", { failureCode: "TIMEOUT", nextAttemptAt: "2026-12-20T12:03:00.000Z" }, { now: "2026-12-20T12:02:00.000Z", leaseId: "lease-2", maxAttempts: 2 }), /ATTEMPTS_EXHAUSTED/);
+  const dead = step(second, "dead-letter", { reasonCode: "RETRIES_EXHAUSTED" }, { now: "2026-12-20T12:02:00.000Z", leaseId: "lease-2" });
+  assert.equal(dead.status, "dead_letter");
+});
+test("tenant scope and audit are mandatory", () => {
+  const queued = receive();
+  assert.throws(() => transitionProviderWebhook(queued, { type: "claim", leaseId: "l", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { ...worker, tenantId: "tenant-2" }, { ...ctx, maxAttempts: 3 }), /TENANT_SCOPE_MISMATCH/);
+  assert.throws(() => transitionProviderWebhook(queued, { type: "dead-letter", reasonCode: "INVALID" }, worker, { now: ctx.now }), /INVALID_AUDIT_EVENT_ID/);
+});
