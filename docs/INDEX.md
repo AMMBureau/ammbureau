@@ -1,3 +1,7 @@
+# Round319 — member profile and discovery eligibility (20 December 2026)
+
+- [Round319 profile and discovery delivery](./ROUND319_PROFILE_DISCOVERY_AND_GLOBAL_STATUS_2026-12-20.md) — PRs #265–#266, member profile review/publication/visibility and tenant/consent-aware discovery gates, CI evidence and remaining integration.
+
 # Round316 — post-merge billing lifecycle and ecosystem status (20 December 2026)
 
 - [Round316 post-merge billing and ecosystem status](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md) — PR #259 merge, exact PR-head CI evidence, financial integration boundary, global standards baseline and parallel completion priorities.
