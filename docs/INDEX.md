@@ -452,3 +452,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round281 — post-merge CI and candidate hold audit (20 December 2026)
 - [Round281 post-merge CI and candidate hold audit](./ROUND281_POST_MERGE_CI_AND_CANDIDATE_HOLD_AUDIT_2026-12-20.md) — records PR #216 merge and passing post-merge governance, current open-candidate dispositions, unresolved Round221 patch identity, remaining archive/source integration work and production NO-GO gates.
+
+
+## Round283 — Discover session preferences and release boundary (20 December 2026)
+- [Round283 Discover session preferences and release boundary](./ROUND283_DISCOVER_SESSION_PREFERENCES_AND_RELEASE_BOUNDARY_2026-12-20.md) — records PR #219, passing PR-head frontend/navigation/governance checks, preview-only persistence boundaries and remaining authenticated integration/release gates.
