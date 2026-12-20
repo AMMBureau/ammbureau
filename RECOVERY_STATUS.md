@@ -6,6 +6,14 @@
 
 [Round315 global ecosystem research](docs/ROUND315_GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_REMEDIATION_2026-12-20.md) records global product/competitor patterns, EU/African privacy research, OWASP ASVS and multi-tenant security, WCAG 2.2, NIST AI governance, the current module inventory, recovery blockers and parallel execution plan. Round316 supersedes its earlier billing/PR snapshot.
 
+## Round318 — discovery eligibility policy — 20 December 2026
+
+PR #266 merged at `b53037b366d689a0bc5d746ce369b6539892a47f`. The policy contract gates discovery on tenant, mutual consent, age eligibility/verification, country availability, blocks, safety holds, profile visibility and active introductions. PR-head and post-merge frontend/recovery checks passed. Trusted server-side facts, searchable API/query integration and runtime tests remain outstanding.
+
+## Round317 — member profile lifecycle — 20 December 2026
+
+PR #265 merged at `8f09c828f98bb111cce94577b12e8e59d84aca99`, adding draft edits, review, approval/change requests, publication, visibility, pause/resume, safety hide and archive. Authenticated profile APIs, field validation, consent persistence, secure media and transactional audit remain outstanding.
+
 ## Round309 — verification case lifecycle — 20 December 2026
 
 [Round309 delivery record](docs/ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) records merged PR #251 and its CI evidence. Verification now has a pure lifecycle contract for review, evidence references, information requests, appeals and expiry. Authenticated API, encrypted evidence storage, reviewer queues, vendor integrations and retention remain outstanding. Production is **NO-GO**.
