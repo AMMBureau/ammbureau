@@ -1,3 +1,7 @@
+# Round290 — global ecosystem research and implementation audit (20 December 2026)
+
+- [Round290 global ecosystem research and implementation audit](./ROUND290_GLOBAL_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_AUDIT_2026-12-20.md) — global research on Muslim marriage product patterns, trust/safety, privacy and jurisdictional obligations, OWASP multi-tenant security, WCAG 2.2, NIST AI governance and provider adapters; evidence-based canonical implementation matrix; recovery blockers; P0–P4 roadmap and acceptance gates. Explicitly separates preview, candidate, designed and runtime-verified work.
+
 # Round276 — fresh recovered-source archive and offline test revalidation (20 December 2026)
 
 - [Round276 fresh archive and offline-test revalidation](./ROUND276_FRESH_SOURCE_ARCHIVE_AND_OFFLINE_TEST_REVALIDATION_2026-12-20.md) — independently rechecks the recovered Round20, Round23 and Iteration16 ZIP hashes/CRCs and reproduces their declared offline suites (244, 246 and 9 passing tests respectively). Corrects the unsupported earlier Iteration16 126-test figure; candidate-only evidence, no canonical source integration or live runtime certification.
