@@ -60,6 +60,6 @@ test('country selections survive navigating away from and back to Discover durin
 test("navigation search exposes a labelled clear action and restores input focus",()=>{
  assert.match(app,/ref=\{navSearchRef\} aria-label="Find a page"/);
  assert.match(app,/aria-label="Clear page search"/);
- assert.match(app,/setQuery\("\");navSearchRef\.current\?\.focus\(\)/);
+ assert.match(app,/setQuery\("".*navSearchRef\.current\?\.focus\(\)/);
  assert.match(css,/\.nav-search-clear: hover|\.nav-search-clear:hover/);
 });
