@@ -58,6 +58,9 @@ export function completeMfaEnrollment(account, actor, command, context = {}) {
   const now = validNow(context); audit(context); stepUp(context, now);
   if (account.active !== true || account.mfaEnabled === true) throw new Error("MFA_ENROLLMENT_NOT_ALLOWED");
   if (context.pendingSecretVerified !== true || context.encryptedSecretVerified !== true) throw new Error("MFA_ENROLLMENT_PROOF_REQUIRED");
+  text(account.mfaPendingSecretEncrypted, "pending_mfa_secret");
+  const pendingExpiry = Date.parse(account.mfaPendingSecretExpiresAt);
+  if (!Number.isFinite(pendingExpiry) || pendingExpiry <= Date.parse(now)) throw new Error("MFA_PENDING_SECRET_EXPIRED");
   text(command?.mfaSecretEncrypted, "mfa_secret_encrypted");
   const hashes = recoveryHashes(command.recoveryCodeHashes);
   return { ...account, mfaEnabled: true, mfaSecretEncrypted: command.mfaSecretEncrypted,
@@ -84,6 +87,7 @@ export function rotateMfaRecoveryCodes(account, actor, command, context = {}) {
   if (account.mfaEnabled !== true) throw new Error("MFA_NOT_ENABLED");
   if (context.mfaProofVerified !== true) throw new Error("MFA_PROOF_REQUIRED");
   const hashes = recoveryHashes(command?.recoveryCodeHashes);
+  if (hashes.some((hash) => (account.mfaRecoveryCodeHashes ?? []).includes(hash))) throw new Error("RECOVERY_CODE_REUSE_NOT_ALLOWED");
   return { ...account, mfaRecoveryCodeHashes: hashes, recoveryCodesRotatedAt: now,
     sessionVersion: sessionVersion(account), lastSecurityAuditEventId: context.auditEventId };
 }
