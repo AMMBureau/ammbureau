@@ -1,3 +1,7 @@
+## Latest canonical update — Round296 (20 December 2026)
+
+[Round296 parallel workstream implementation status](docs/ROUND296_PARALLEL_WORKSTREAM_IMPLEMENTATION_STATUS_2026-12-20.md) records merged introduction/privacy lifecycle, MAC provider-neutral deployment planning, safety-case/appeal workflow and autonomous-agent policy contracts, plus independent-review separation. Their frontend and recovery CI passed; these are domain contracts, not live authenticated services. Main remains **NO-GO** for production.
+
 ## Latest canonical update — Round290 (20 December 2026)
 
 [Round290 global ecosystem research and implementation audit](docs/ROUND290_GLOBAL_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_AUDIT_2026-12-20.md) maps the global marriage-service, trust/safety, privacy, multi-tenant security, accessibility, AI-governance and provider ecosystem against the live canonical tree. It distinguishes implemented repository foundations from preview-only UI, candidate-only recovery, documented architecture and missing live workflows. Main remains unprotected; root integrated build/API runtime and authenticated production acceptance remain absent. Production remains **NO-GO**.
