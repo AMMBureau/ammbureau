@@ -425,3 +425,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round260 — live repository audit and release-gate checkpoint (20 December 2026)
 - [Round260 live audit and release-gate checkpoint](./ROUND260_LIVE_REPOSITORY_AUDIT_AND_RELEASE_GATE_2026-12-20.md) — records PR #187, passing PR-head/post-merge preview CI, current source/runtime boundary, seven held PRs, branch protection state, and remaining full-application, agent, MAC and deployment gates.
+
+
+## Round274 — recovery archive inventory correction (20 December 2026)
+- [Round274 recovery archive inventory correction](./recovery/ROUND274_RECOVERY_ARCHIVE_INVENTORY_CORRECTION_2026-12-20.md) — distinguishes the older 121-file Round68 archive from the missing 322-file target by exact SHA-256; records eight Round31–38 patch ZIP identities and CRC results; documents 77 passing offline test cases and the source-promotion boundary.
