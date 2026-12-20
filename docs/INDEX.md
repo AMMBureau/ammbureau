@@ -1,3 +1,7 @@
+# Round324 — autonomous-agent worker lease renewal (20 December 2026)
+
+- [Round324 autonomous-agent worker lease renewal](./ROUND324_AUTONOMOUS_AGENT_WORKER_LEASE_RENEWAL_2026-12-20.md) — PR #288, renewal invariants, regression coverage, CI evidence and distributed-runtime requirements.
+
 # Round323 — agent lease hardening and post-merge verification (20 December 2026)
 
 - [Round323 agent lease hardening and post-merge verification](./ROUND323_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md) — PR #283 malformed/expired lease guards, regression tests, exact CI evidence and remaining runtime controls.
