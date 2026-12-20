@@ -67,7 +67,7 @@ export function transitionTenant(record, command, actor, context = {}) {
     case "complete-deletion":
       if (actor.role !== "system" || record.status !== "offboarding") throw new Error("TENANT_DELETION_NOT_ALLOWED");
       requireText(command.deletionReceiptId, "deletion_receipt_id");
-      if (context.backupsPurged !== true || context.legalHoldActive === true) throw new Error("TENANT_DELETION_GATES_INCOMPLETE");
+      if (context.backupsPurged !== true || context.legalHoldActive !== false) throw new Error("TENANT_DELETION_GATES_INCOMPLETE");
       next.status = "deleted";
       next.deletion = { receiptId: command.deletionReceiptId, completedAt: now };
       break;
