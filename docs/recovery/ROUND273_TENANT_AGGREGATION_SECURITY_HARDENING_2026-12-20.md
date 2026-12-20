@@ -38,7 +38,7 @@ The PR CI must pass both recovery documentation invariants and all three securit
 ## Remaining recovery and release blockers
 
 - Round20/Iteration16 still have 66 divergent shared paths requiring function-level reconciliation.
-- Round68 322-file archive is not present in the complete 342-file Library listing; only its verification summary was found.
+- Round274 clarifies the Round68 inventory: an older 121-file archive named `AMMBureau_latest_no_omission_audit_remediation.zip` exists (SHA-256 `afefadc8106f86a062c9f51cc7fc0dcdb71ee339c024fb593f8c216131b9f511`), but it does not match the distinct 322-file target archive SHA-256 `6c8f5c590530de712af8a65976239d2bee12c3a19946a701eb2e8a0961774ad4`; the exact target remains missing.
 - Exact Round129/130/131 and Round161/162/163 source payload archives/patches are not present in the inspected Library listing; reports and partial evidence do not replace payload bytes.
 - Complete integrated API bootstrap, root/server dependency graph, transactional audit/outbox, erasure executor, MAC/MAD, and autonomous agent lifecycle remain unverified/incomplete.
 - GitHub `main` branch protection remains disabled. The connected integration can read protection state but exposes no write action for changing it; repository administrator settings are required.
