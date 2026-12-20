@@ -43,3 +43,10 @@ test('country preferences clearly disclose that they are preview-only and not ap
 test('preview role selector explicitly cannot grant permissions',()=>{
  assert.match(app,/Preview role; changes navigation preview only and does not grant permissions/);
 });
+
+test('selected country preferences expose individually labelled removal controls',()=>{
+ assert.match(app,/className="selected-country-list" role="group" aria-label="Selected countries and territories"/);
+ assert.match(app,/aria-label=\{"Remove \+\(COUNTRIES\.find\(country=>country\.code===code\)\?\.name\?\?code\)\}/);
+ assert.match(app,/onClick=\{\(\)=>toggleCountry\(code\)\}/);
+ assert.match(css,/\.selected-country-chip:focus-visible|:where\(button,a,input,select\):focus-visible/);
+});
