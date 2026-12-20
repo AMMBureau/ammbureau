@@ -1,3 +1,7 @@
+## Round322 — private saved-search lifecycle — 20 December 2026
+
+[Round322 delivery record](docs/ROUND322_SAVED_SEARCH_AND_CURRENT_MEMBER_JOURNEY_STATUS_2026-12-20.md) records PR #273 merged at `9bdcfdd02e41e7482b369bd2f391ca21063683c6`. The contract provides private saved-search lifecycle, consent/quota gates, versioning and an allowlisted filter schema. CI passed on PR head and post-merge. Authenticated persistence, query execution, quota concurrency and alerts remain outstanding.
+
 ## Round317–320 — profile, discovery, blocking and notification preferences — 20 December 2026
 
 PR #265 merged member profile lifecycle at `8f09c828f98bb111cce94577b12e8e59d84aca99`; PR #266 merged tenant/consent/age/country/block/safety-aware discovery eligibility at `b53037b366d689a0bc5d746ce369b6539892a47f`. PR #271 merged member block/unblock at `315244a02222d2373773424b61ede7ef155b887a`; PR #272 merged notification channel preferences at `103e0c12879d3444039ff4cc61ddb2241cb5f995`. All PR-head frontend/navigation/recovery checks passed; PR #265/#266 post-merge frontend/recovery checks passed. Authenticated profile APIs, server-side discovery query enforcement, block enforcement across all paths and durable notification delivery remain outstanding. Production remains **NO-GO**.
