@@ -1,3 +1,7 @@
+## Latest canonical update — Round288 (20 December 2026)
+
+Round288 compared the `frontend/round23-product-source-candidate-2026-12-19` branch against current `main`. It is a preview/source-foundation snapshot, not the full Round23 application: it lacks the full product `App.tsx`, server bootstrap/routes/services/workers and root dependency graph, and several files are older than main's later tenant/privacy and Discover hardening. Do not wholesale merge it. Round286's Round118/123 artifact-integrity CI is passing; sequential source replay remains outstanding. Production remains **NO-GO**.
+
 ## Latest canonical update — Round287 (20 December 2026)
 
 PR #225 merged at `ee742a8adb8e8b5ef49e114e4b09481a838bcdf3`. Recovery-governance push run `50603511155` passed all three jobs, including the new Round118/Round123 artifact-integrity verifier. The Round118 compressed patch and Round123 patch identity are now verified; sequential replay against the exact Round23 source archive is still outstanding. Production remains **NO-GO**.
