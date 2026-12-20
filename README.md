@@ -1,3 +1,7 @@
+## Latest chapter/community delivery — Round328 (20 December 2026)
+
+[Round328 chapter service directory and post-merge evidence](docs/ROUND328_CHAPTER_DIRECTORY_DELIVERY_AND_POSTMERGE_EVIDENCE_2026-12-20.md) records merged PR #294 (`ca7054b0d07f64f56dc2092c2b490ae2a9313855`): moderated chapter service-directory lifecycle, consent, independent review, publication gates, suspension/reinstatement, actor identity and expiry hardening. All three PR-head workflows passed; immediate post-merge workflow lookup returned no run. The report also records post-merge success for PR #296, #293, #297 and #291. The directory remains a domain contract, not a live service. Production remains **NO-GO**.
+
 ## Latest autonomous-agent security fix — Round327 (20 December 2026)
 
 [Round327 emergency kill-switch correction](docs/ROUND327_AUTONOMOUS_AGENT_KILL_SWITCH_SECURITY_FIX_2026-12-20.md) records merged PR #296 (`22aaba573f32da99c91ed31f776c54ec663966e3`): worker start now fails closed unless trusted kill-switch state is explicitly inactive; malformed persisted approval expiry also fails closed. All three PR-head workflows passed. Immediate post-merge workflow discovery returned no run; post-merge verification remains to be checked. This is a domain contract, not a live distributed worker. Production remains **NO-GO**.
