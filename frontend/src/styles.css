@@ -34,3 +34,8 @@
 .selected-country-chip span{font-size:14px;line-height:1}
 .dark .selected-country-chip{background:#4a3b36;border-color:#805a49;color:#ffd0b5}
 .dark .selected-country-chip:hover{background:#624638}
+
+/* Keep the navigation search clear action visible, compact and keyboard accessible. */
+.nav-search-clear{display:grid;place-items:center;flex:0 0 auto;padding:2px;border:0;border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+.nav-search-clear:hover{background:#edf2f6;color:#40566d}
+.dark .nav-search-clear:hover{background:#3a5064;color:#fff}

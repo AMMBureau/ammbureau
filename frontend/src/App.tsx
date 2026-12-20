@@ -74,6 +74,7 @@ function App(){
  const menuButtonRef=useRef<HTMLButtonElement>(null);
  const sidebarRef=useRef<HTMLElement>(null);
  const closeMenuButtonRef=useRef<HTMLButtonElement>(null);
+ const navSearchRef=useRef<HTMLInputElement>(null);
  const wasMobileOpen=useRef(false);
  const setArea=(next:Area)=>{
   setAreaState(next);
@@ -129,7 +130,7 @@ function App(){
   <aside ref={sidebarRef} className={mobile?"sidebar open":"sidebar"} role={mobile?"dialog":undefined} aria-modal={mobile?true:undefined} aria-label="Primary navigation">
    <div className="brand"><div className="brand-mark">A</div><div><strong>AMMB</strong><small>Marriage Bureau</small></div><button ref={closeMenuButtonRef} className="icon-btn close-nav" type="button" onClick={()=>setMobile(false)} aria-label="Close menu"><X size={18}/></button></div>
    <div className="tenant"><span className="tenant-dot"/><div><b>Preview workspace</b><small>Tenant context is not connected</small></div><ChevronDown size={15}/></div>
-   <div className="nav-search"><Search size={16}/><input aria-label="Find a page" placeholder="Find a page..." value={query} onChange={e=>setQuery(e.target.value)}/></div>
+   <div className="nav-search"><Search size={16}/><input ref={navSearchRef} aria-label="Find a page" placeholder="Find a page..." value={query} onChange={e=>setQuery(e.target.value)}/>{query.length>0&&<button type="button" className="nav-search-clear" aria-label="Clear page search" onClick={()=>{setQuery("");navSearchRef.current?.focus();}}><X size={14}/></button>}</div>
    <nav id="primary-navigation" aria-label="Primary navigation">{groups.map(group=><section className="nav-group" key={group}><p>{group}</p>{filtered.filter(n=>n.group===group).map(n=><button key={n.label} type="button" aria-current={area===n.label?"page":undefined} className={area===n.label?"nav-link active":"nav-link"} onClick={()=>{setArea(n.label);setMobile(false)}}><n.icon size={17}/><span>{n.label}</span></button>)}</section>)}{filtered.length===0&&<p className="nav-empty" role="status">No pages match “{query}”.</p>}</nav>
    <div className="sidebar-bottom"><div className="secure-note"><ShieldCheck size={17}/><span><b>Security status</b><small>Live security services not connected.</small></span></div><button className="nav-link" onClick={()=>setArea("Help & support")}><CircleHelp size={17}/>Help centre preview</button></div>
   </aside>
