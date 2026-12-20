@@ -26,7 +26,14 @@ The following PR-head workflows completed successfully for `dd2ada55c1ef44909f1f
 
 The frontend build workflow confirmed lockfile installation, TypeScript/Vite build and frontend contract tests. Navigation tests and tenant/privacy/recovery governance checks also passed.
 
-A post-merge push workflow lookup for merge commit `bc43531c34128e83b76d005ab99f37b15f46f4ad` returned no runs at audit time. Do not claim post-merge CI for this commit until a run is observed.
+A subsequent post-merge push workflow lookup found and verified these completed runs for merge commit `bc43531c34128e83b76d005ab99f37b15f46f4ad`:
+
+| Workflow | Run | Result |
+|---|---:|---|
+| Frontend build and tests | [50602590473](https://github.com/AMMBureau/ammbureau/actions/runs/50602590473) | PASS |
+| Recovery governance | [50602590434](https://github.com/AMMBureau/ammbureau/actions/runs/50602590434) | PASS |
+
+The frontend job confirms committed-lockfile installation, TypeScript/Vite production build and frontend contract tests all passed after merge. This is stronger than the earlier pre-run lookup, which returned no push runs. It still does not establish authenticated runtime, live API/database, browser E2E or production acceptance.
 
 ## Scope boundary — not backend integration
 
