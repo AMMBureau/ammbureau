@@ -22,7 +22,6 @@ test("least privilege prevents tenant admins from granting or suspending admins"
   assert.throws(() => step(active, "change-role", admin, { role: "tenant_admin" }, { targetMfaEnabled: true }), /TENANT_OWNER_REQUIRED/);
 });
 test("owner role changes require another owner and MFA for privileged grants", () => {
-  const invited = invite({ inviteeMfaEnabled: false });
   assert.throws(() => invite({ inviteeMfaEnabled: false }), /STAFF_MFA_REQUIRED/);
   const active = step(invite(), "accept", staff, {}, { explicitConsent: true, mfaEnabled: true });
   assert.throws(() => step(active, "change-role", owner, { role: "moderator" }, { targetMfaEnabled: false }), /STAFF_MFA_REQUIRED/);
