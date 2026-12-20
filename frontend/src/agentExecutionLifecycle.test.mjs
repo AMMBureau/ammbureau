@@ -45,3 +45,12 @@ test("expired worker lease cannot complete or fail an agent run", () => {
   assert.throws(() => transitionAgentRun(running, { type: "complete", resultRef: "result-1" }, worker, { ...ctx, ...expiredContext }), /AGENT_LEASE_INVALID/);
   assert.throws(() => transitionAgentRun(running, { type: "fail", failureCode: "WORKER_ERROR" }, worker, { ...ctx, ...expiredContext }), /AGENT_LEASE_INVALID/);
 });
+
+test("malformed worker lease expiry cannot complete or fail an agent run", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-malformed", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true });
+  const malformed = { ...running, lease: { ...running.lease, expiresAt: "not-a-valid-date" } };
+  const leaseContext = { ...ctx, leaseId: "lease-malformed" };
+  assert.throws(() => transitionAgentRun(malformed, { type: "complete", resultRef: "result-1" }, worker, leaseContext), /AGENT_LEASE_INVALID/);
+  assert.throws(() => transitionAgentRun(malformed, { type: "fail", failureCode: "WORKER_ERROR" }, worker, leaseContext), /AGENT_LEASE_INVALID/);
+});
