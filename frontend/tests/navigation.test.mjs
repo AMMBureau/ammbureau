@@ -39,3 +39,11 @@ test("navigation search safely handles invalid collections and null queries", ()
   assert.deepEqual(filterNavigationItems(null, "Discover"), []);
   assert.deepEqual(filterNavigationItems(areas.map((label) => ({ label })), null), areas.map((label) => ({ label })));
 });
+
+test("navigation search is locale-independent for ASCII labels", () => {
+  const items = [{ label: "Introductions" }, { label: "Overview" }];
+  assert.deepEqual(filterNavigationItems(items, "introductions"), [items[0]]);
+  assert.deepEqual(filterNavigationItems(items, "INTRODUCTIONS"), [items[0]]);
+  const source = readFileSync(new URL("../src/navigation.mjs", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /toLocaleLowerCase/);
+});
