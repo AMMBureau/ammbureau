@@ -2,6 +2,10 @@
 
 [Round317–318 member profile and discovery delivery](docs/ROUND317_318_MEMBER_PROFILE_AND_DISCOVERY_DELIVERY_2026-12-20.md) records merged PR #265 (reviewed member-profile lifecycle) and #266 (tenant-, consent-, age-, country-, block- and safety-aware discovery eligibility), with successful PR-head and post-merge frontend/recovery checks. These are domain contracts, not complete live services. Production remains **NO-GO**.
 
+## Latest ecosystem update — Round320–321 (20 December 2026)
+
+[Round320–321 saved search, blocking and notification preferences](docs/ROUND320_321_SAVED_SEARCH_BLOCK_AND_NOTIFICATION_PREFERENCES_2026-12-20.md) records merged PRs #271–#273, including member block/revoke, per-channel notification preferences and private saved-search lifecycle. PR-head and post-merge frontend/recovery checks passed. These are domain contracts, not live API or provider services.
+
 ## Latest ecosystem update — Round316 (20 December 2026)
 
 [Round316 post-merge billing and ecosystem status](docs/ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md) records merged PR #259 (`8274b0e7f6c215d58988ecbca69c4e5feb827341`), invoice/refund lifecycle tests and their exact CI evidence. This is a domain contract, not a payment service. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. Production remains **NO-GO**.
