@@ -389,3 +389,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round248 — family-background discovery consent correction (19–20 December 2026)
 - [Round248 privacy correction](./ROUND248_FAMILY_BACKGROUND_DISCOVERY_CONSENT_FIX_2026-12-19.md) — records PR #177, the default-deny structured/legacy family-background consent correction, regression coverage, and successful PR-head tenant-safety and governance checks.
+
+
+## Round260 — live repository audit and release-gate checkpoint (20 December 2026)
+- [Round260 live audit and release-gate checkpoint](./ROUND260_LIVE_REPOSITORY_AUDIT_AND_RELEASE_GATE_2026-12-20.md) — records PR #187, passing PR-head/post-merge preview CI, current source/runtime boundary, seven held PRs, branch protection state, and remaining full-application, agent, MAC and deployment gates.
