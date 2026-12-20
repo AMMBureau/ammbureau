@@ -23,8 +23,8 @@ test("provider verification, idempotency, amount and currency guards fail closed
   assert.throws(() => step(open, "payment-captured", { amountMinor: 10000, currency: "USD", transactionRef: "txn" }), /CURRENCY_MISMATCH/);
 });
 test("dispute and overdue transitions enforce their source states", () => {
-  const open = step(base(), "issue", { dueAt: "2026-12-19T00:00:00.000Z" });
-  const overdue = step(open, "mark-overdue");
+  const issued = step(base(), "issue", { dueAt: "2026-12-19T00:00:00.000Z" }, { now: "2026-12-18T12:00:00.000Z" });
+  const overdue = step(issued, "mark-overdue");
   assert.equal(overdue.status, "overdue");
   const paid = step(overdue, "payment-captured", { amountMinor: 10000, currency: "EUR", transactionRef: "txn" });
   const disputed = step(paid, "dispute-opened", { disputeRef: "dispute-1", reasonCode: "PAYMENT_CHALLENGE" });
