@@ -20,7 +20,7 @@ test("support case triage, assignment, wait, resolution and closure", () => {
 });
 test("support transitions fail closed on tenant, assignment and audit violations", () => {
   assert.throws(() => step(base(), "triage", { ...agent, tenantId: "tenant-2" }), /TENANT_SCOPE_MISMATCH/);
-  assert.throws(() => step(base(), "assign", agent, { assigneeId: "agent-2" }, { assigneeTenantId: "tenant-2" }), /ASSIGNEE_TENANT_MISMATCH/);
+  assert.throws(() => step({ ...base(), status: "triaged" }, "assign", agent, { assigneeId: "agent-2" }, { assigneeTenantId: "tenant-2" }), /ASSIGNEE_TENANT_MISMATCH/);
   assert.throws(() => transitionSupportCase(base(), { type: "triage" }, agent, { now: context.now }), /INVALID_AUDIT_EVENT_ID/);
   assert.throws(() => step({ ...base(), status: "closed" }, "triage", agent), /INVALID_SUPPORT_TRANSITION/);
 });
