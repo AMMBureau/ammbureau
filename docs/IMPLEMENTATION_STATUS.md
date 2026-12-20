@@ -1,3 +1,7 @@
+## Round322 — private saved-search lifecycle — 20 December 2026
+
+PR #273 merged at `9bdcfdd02e41e7482b369bd2f391ca21063683c6`. The helper supports private saved-search creation, versioned updates, pause/resume and deletion, with active-member, discovery-consent, quota, idempotency, filter allowlist and audit gates. PR-head and post-merge frontend/recovery checks passed. Authenticated CRUD, query execution, quota concurrency and saved-search alerts remain outstanding. Production remains **NO-GO**.
+
 ## Round317–320 — profile, discovery, blocking and notification preferences — 20 December 2026
 
 PRs #265–#266 add reviewed profile lifecycle and fail-closed discovery eligibility. PRs #271–#272 add member-controlled blocking and per-category/channel notification preferences with essential-channel safeguards. Their exact merge commits and integration boundaries are recorded in [Round317–318](./ROUND317_318_MEMBER_PROFILE_AND_DISCOVERY_DELIVERY_2026-12-20.md) and [Round319–320](./ROUND319_320_SAFETY_BLOCKING_AND_NOTIFICATION_PREFERENCES_2026-12-20.md). PR-head frontend/navigation/recovery checks passed; #265/#266 post-merge checks passed. Live APIs, database query enforcement, durable workers and provider delivery remain outstanding. Production remains **NO-GO**.
