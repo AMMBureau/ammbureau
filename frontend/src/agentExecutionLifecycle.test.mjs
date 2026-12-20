@@ -18,7 +18,7 @@ test("high-risk run requires independent approval and verified unexpired approva
   const high = { ...request(), risk: "deployment" };
   const pending = createAgentRun(high, requester, { ...ctx, policyDecision: "approval_required" });
   assert.equal(pending.status, "awaiting_approval");
-  assert.throws(() => step(pending, "approve", requester, { approvalId: "approval-1", expiresAt: "2026-12-20T12:20:00.000Z" }), /INDEPENDENT_APPROVER_REQUIRED/);
+  assert.throws(() => step(pending, "approve", { ...requester, role: "agent-approver" }, { approvalId: "approval-1", expiresAt: "2026-12-20T12:20:00.000Z" }), /INDEPENDENT_APPROVER_REQUIRED/);
   const approved = step(pending, "approve", approver, { approvalId: "approval-1", expiresAt: "2026-12-20T12:20:00.000Z" });
   assert.throws(() => step(approved, "start", worker, { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true, approvalVerified: false, approvalId: "approval-1" }), /AGENT_APPROVAL_NOT_VALID/);
   const running = step(approved, "start", worker, { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true, approvalVerified: true, approvalId: "approval-1" });
