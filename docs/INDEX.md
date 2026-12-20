@@ -1,3 +1,6 @@
+## Round257 — active-request BSON identity hardening (20 December 2026)
+- [Round257 active-request BSON identity hardening](./ROUND257_ACTIVE_REQUEST_BSON_IDENTITY_HARDENING_2026-12-20.md) — extends the gated unique-index preflight to reject missing, null, and non-ObjectId tenant/owner identity values in legacy active records; adds aggregation-pipeline and blocker regression tests. No database migration or live runtime is claimed.
+
 ## Round256 — live repository continuation and status corrections (20 December 2026)
 - [Round256 live repository continuation and status corrections](./ROUND256_LIVE_REPOSITORY_CONTINUATION_2026-12-20.md) — verifies PR #183 merge and successful post-merge recovery governance, refreshes frontend/build/agent/concurrency issue status, inventories seven held draft PRs, and records remaining integration and release blockers. Production remains NO-GO.
 
