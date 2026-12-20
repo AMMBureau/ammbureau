@@ -54,3 +54,23 @@ test("malformed worker lease expiry cannot complete or fail an agent run", () =>
   assert.throws(() => transitionAgentRun(malformed, { type: "complete", resultRef: "result-1" }, worker, leaseContext), /AGENT_LEASE_INVALID/);
   assert.throws(() => transitionAgentRun(malformed, { type: "fail", failureCode: "WORKER_ERROR" }, worker, leaseContext), /AGENT_LEASE_INVALID/);
 });
+
+test("worker can renew only its own live lease to a strictly later expiry", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-renew", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true });
+  const renewed = step(running, "renew", worker, { leaseExpiresAt: "2026-12-20T12:20:00.000Z" }, { leaseId: "lease-renew" });
+  assert.equal(renewed.lease.id, "lease-renew");
+  assert.equal(renewed.lease.workerId, worker.id);
+  assert.equal(renewed.lease.expiresAt, "2026-12-20T12:20:00.000Z");
+  assert.throws(() => step(running, "renew", { ...worker, id: "worker-2" }, { leaseExpiresAt: "2026-12-20T12:20:00.000Z" }, { leaseId: "lease-renew" }), /AGENT_LEASE_INVALID/);
+  assert.throws(() => step(running, "renew", worker, { leaseExpiresAt: "2026-12-20T12:09:00.000Z" }, { leaseId: "lease-renew" }), /INVALID_AGENT_LEASE_RENEWAL/);
+  assert.throws(() => step(running, "renew", worker, { leaseExpiresAt: "not-a-date" }, { leaseId: "lease-renew" }), /INVALID_AGENT_LEASE_RENEWAL/);
+});
+test("worker cannot renew an expired or malformed current lease", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-renew-expired", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true });
+  const expired = { ...ctx, now: "2026-12-20T12:06:00.000Z", leaseId: "lease-renew-expired" };
+  assert.throws(() => transitionAgentRun(running, { type: "renew", leaseExpiresAt: "2026-12-20T12:30:00.000Z" }, worker, expired), /AGENT_LEASE_INVALID/);
+  const malformed = { ...running, lease: { ...running.lease, expiresAt: "not-a-date" } };
+  assert.throws(() => transitionAgentRun(malformed, { type: "renew", leaseExpiresAt: "2026-12-20T12:30:00.000Z" }, worker, { ...ctx, leaseId: "lease-renew-expired" }), /AGENT_LEASE_INVALID/);
+});
