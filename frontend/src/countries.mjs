@@ -269,5 +269,7 @@ export function searchCountries(query) {
   if (!normalized) return alphabetical([...COUNTRIES]);
   const exactCodeMatch = COUNTRIES.find(({ code }) => code.toLocaleLowerCase() === normalized);
   if (exactCodeMatch) return [exactCodeMatch];
-  return alphabetical(COUNTRIES.filter(({ name }) => normalizeSearchText(name).includes(normalized)));
+  return alphabetical(COUNTRIES.filter(({ code, name }) =>
+    normalizeSearchText(name).includes(normalized) || code.toLocaleLowerCase().startsWith(normalized)
+  ));
 }

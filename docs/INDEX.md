@@ -1,3 +1,7 @@
+# Round267 — country search ISO prefix support and dataset contracts (20 December 2026)
+
+- [Round267 Discover country search and dataset tests](./ROUND267_COUNTRY_SEARCH_ISO_PREFIX_2026-12-20.md) — supports partial ISO alpha-2 prefixes and adds direct regression tests for dataset integrity and search normalization.
+
 # Round266 — current main and frontend CI reconciliation (20 December 2026)
 
 - [Round266 current main and frontend CI reconciliation](./ROUND266_CURRENT_MAIN_AND_FRONTEND_CI_RECONCILIATION_2026-12-20.md) — records PRs #192/#193 frontend fixes, reconciles the recent #178/#169 documentation merges, lists current recovery holds and release gates.
