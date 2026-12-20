@@ -40,6 +40,21 @@ test("changes, suspension, reinstatement, withdrawal and expiry are controlled",
   assert.equal(step(reinstated, "withdraw", owner).status, "withdrawn");
   assert.equal(step(published, "expire", system, {}, { now: "2027-01-21T12:00:00.000Z" }).status, "expired");
 });
+test("expired unpublished listings cannot be submitted and can be expired by the system", () => {
+  const expiredDraft = { ...create(), expiresAt: "2026-12-19T12:00:00.000Z" };
+  assert.throws(() => step(expiredDraft, "submit", owner, {}, { contentScanPassed: true, requiredFieldsValid: true }), /SERVICE_LISTING_EXPIRED/);
+  const expired = step(expiredDraft, "expire", system);
+  assert.equal(expired.status, "expired");
+  assert.equal(expired.visibility, "private");
+  const expiredSubmitted = { ...step(create(), "submit", owner, {}, { contentScanPassed: true, requiredFieldsValid: true }), expiresAt: "2026-12-19T12:00:00.000Z" };
+  assert.equal(step(expiredSubmitted, "expire", system).status, "expired");
+});
+
+test("every transition requires an identified actor", () => {
+  const listing = create();
+  assert.throws(() => transitionServiceListing(listing, { type: "suspend", reasonCode: "SAFETY" }, { tenantId: "tenant-1", chapterId: "chapter-1", role: "chapter-admin" }, ctx), /INVALID_ACTOR_ID/);
+});
+
 test("tenant/chapter scope, consent and audit are mandatory", () => {
   const listing = create();
   assert.throws(() => transitionServiceListing(listing, { type: "submit" }, { ...owner, chapterId: "chapter-2" }, { ...ctx, contentScanPassed: true, requiredFieldsValid: true }), /CHAPTER_SCOPE_MISMATCH/);
