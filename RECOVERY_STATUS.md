@@ -1,6 +1,6 @@
 ## Latest canonical update — Round257 (20 December 2026)
 
-[Round257 active-request BSON identity hardening](docs/ROUND257_ACTIVE_REQUEST_BSON_IDENTITY_HARDENING_2026-12-20.md) extends the explicit active-request unique-index preflight: legacy active records with missing/null **or non-ObjectId BSON** tenant/owner keys now block rollout. Regression tests assert the aggregation type checks and prove malformed identity rows prevent every index build. This is helper/CI-level coverage only; no MongoDB was connected, no index was applied, and live migration/route conflict/concurrency behavior remains unverified. Production remains **NO-GO**.
+[Round257 active-request BSON identity hardening](docs/ROUND257_ACTIVE_REQUEST_BSON_IDENTITY_HARDENING_2026-12-20.md) was merged through PR [#185](https://github.com/AMMBureau/ammbureau/pull/185) as `6fcb90d241ae0df6e8ce90fac1cc77cf4550d56c`. The pre-merge and post-merge tenant-query-safety and recovery documentation workflows all passed (runs `50583735110`, `50583735102`, `50583770790`, `50583770822`). Legacy active records with missing/null or non-ObjectId BSON tenant/owner keys now block rollout. This is helper/CI-level coverage only; no MongoDB was connected, no index was applied, and live migration/route conflict/concurrency behavior remains unverified. Production remains **NO-GO**.
 
 ## Latest canonical update — Round256 (20 December 2026)
 
