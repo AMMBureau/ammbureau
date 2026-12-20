@@ -20,7 +20,7 @@ Added direct Node tests covering:
 - exact code lookup;
 - partial code-prefix lookup;
 - case/accent-insensitive name lookup;
-- whitespace trimming and no-match behavior.
+- whitespace trimming and no-match behavior. The first CI pass exposed an ambiguous test substring (`aland` also occurs inside `New Zealand`); the fixture was tightened to `aland islands`, preserving the intended accent-normalization assertion.
 
 ## Boundary
 
