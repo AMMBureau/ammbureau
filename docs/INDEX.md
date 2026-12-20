@@ -1,3 +1,7 @@
+# Round321 — global ecosystem research and live implementation audit (20 December 2026)
+
+- [Round321 global ecosystem research and live implementation audit](./ROUND321_GLOBAL_ECOSYSTEM_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-20.md) — global market, EU/African privacy, security, accessibility and AI governance; verified current merged modules; exact runtime boundaries; recovery blockers; parallel plan and production gates.
+
 ## Round319–320 — safety blocking and notification preferences (20 December 2026)
 
 - [Round319–320 safety blocking and notification preference delivery](./ROUND319_320_SAFETY_BLOCKING_AND_NOTIFICATION_PREFERENCES_2026-12-20.md) — PR #271 member-controlled blocking and PR #272 per-category/channel notification preferences, verification evidence and remaining runtime integration.
