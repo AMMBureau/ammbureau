@@ -70,13 +70,13 @@ export function transitionAgentRun(run, command, actor, context = {}) {
     case "complete":
       if (run.status !== "running") throw new Error("AGENT_RUN_NOT_RUNNING");
       worker(actor);
-      if (run.lease?.workerId !== actor.id || context.leaseId !== run.lease.id || Date.parse(run.lease.expiresAt) <= Date.parse(timestamp)) throw new Error("AGENT_LEASE_INVALID");
+      if (run.lease?.workerId !== actor.id || context.leaseId !== run.lease.id || !Number.isFinite(Date.parse(run.lease?.expiresAt)) || Date.parse(run.lease.expiresAt) <= Date.parse(timestamp)) throw new Error("AGENT_LEASE_INVALID");
       text(command.resultRef, "result_ref");
       next.status = "completed"; next.resultRef = command.resultRef; next.completedAt = timestamp; next.lease = null; break;
     case "fail":
       if (run.status !== "running") throw new Error("AGENT_RUN_NOT_RUNNING");
       worker(actor);
-      if (run.lease?.workerId !== actor.id || context.leaseId !== run.lease.id || Date.parse(run.lease.expiresAt) <= Date.parse(timestamp)) throw new Error("AGENT_LEASE_INVALID");
+      if (run.lease?.workerId !== actor.id || context.leaseId !== run.lease.id || !Number.isFinite(Date.parse(run.lease?.expiresAt)) || Date.parse(run.lease.expiresAt) <= Date.parse(timestamp)) throw new Error("AGENT_LEASE_INVALID");
       text(command.failureCode, "failure_code");
       next.status = "failed"; next.failureCode = command.failureCode; next.failedAt = timestamp; next.lease = null; break;
     case "cancel":
