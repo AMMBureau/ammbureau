@@ -4,6 +4,10 @@ Round288's product-source branch comparison is recorded in [the Round288 audit](
 
 ## Latest canonical update — Round288 (20 December 2026)
 
+Round288's product-source branch comparison is recorded in [the Round288 audit](docs/ROUND288_PRODUCT_SOURCE_BRANCH_VS_MAIN_AUDIT_2026-12-20.md). The `frontend/round23-product-source-candidate-2026-12-19` branch is an incomplete preview/source-foundation snapshot, not the full Round23 application. It contains older versions of files now hardened on `main`; wholesale promotion would regress country discovery, tenant/privacy and active-request safeguards. Preserve main's later foundations and recover/reconcile exact source lineage before porting. Production remains **NO-GO**.
+
+## Latest canonical update — Round288 (20 December 2026)
+
 Round288 compared the `frontend/round23-product-source-candidate-2026-12-19` branch against current `main`. It is a preview/source-foundation snapshot, not the full Round23 application: it lacks the full product `App.tsx`, server bootstrap/routes/services/workers and root dependency graph, and several files are older than main's later tenant/privacy and Discover hardening. Do not wholesale merge it. Round286's Round118/123 artifact-integrity CI is passing; sequential source replay remains outstanding. Production remains **NO-GO**.
 
 ## Latest canonical update — Round287 (20 December 2026)
