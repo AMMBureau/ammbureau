@@ -1,3 +1,7 @@
+## Round319 — member profile and discovery eligibility — 20 December 2026
+
+[Round319 delivery record](docs/ROUND319_PROFILE_DISCOVERY_AND_GLOBAL_STATUS_2026-12-20.md) records merged PRs #265–#266, their profile review/publication and discovery eligibility contracts, CI evidence and remaining authenticated integration.
+
 ## Round316 — billing lifecycle and current ecosystem status — 20 December 2026
 
 [Round316 report](docs/ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md) records PR #259 merged at `8274b0e7f6c215d58988ecbca69c4e5feb827341` after all three PR-head workflows passed. Invoice issue/capture/refund/dispute/overdue/void transitions are pure contracts; provider verification, payment execution, durable financial transactions and accounting remain server work. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. Production remains **NO-GO**.
