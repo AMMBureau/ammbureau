@@ -31,3 +31,9 @@ The tests use a mock MongoDB Db-like adapter. They validate pipeline constructio
 Route-level duplicate-key to HTTP 409 handling, real collection/index catalogue verification, concurrent request tests, authenticated application integration and production deployment remain outstanding.
 
 **Production remains NO-GO.**
+## Merge and CI verification
+
+- Implemented in PR [#185](https://github.com/AMMBureau/ammbureau/pull/185), merged to canonical `main` as `6fcb90d241ae0df6e8ce90fac1cc77cf4550d56c`.
+- PR-head tenant-query-safety and recovery documentation invariants passed (runs `50583735110` and `50583735102`).
+- Post-merge tenant-query-safety and recovery documentation invariants passed on the exact merge commit (runs `50583770790` and `50583770822`).
+- The merge changes the source preflight and tests only; no MongoDB connection or index creation occurred.
