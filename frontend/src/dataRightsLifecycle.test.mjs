@@ -30,6 +30,7 @@ test("erasure is blocked by legal hold and requires verified backup propagation"
 
 test("only privacy staff can review, approve or deny", () => {
   assert.throws(() => step(request("export"), "start-review", member), /REVIEW_NOT_ALLOWED/);
+  assert.throws(() => step(request("export"), "start-review", system), /REVIEW_NOT_ALLOWED/);
   const reviewed = step(request("export"), "start-review", officer);
   assert.throws(() => step(reviewed, "approve", member), /APPROVAL_NOT_ALLOWED/);
   assert.equal(step(reviewed, "deny", officer, { reasonCode: "INSUFFICIENT_PROOF" }).status, "denied");
