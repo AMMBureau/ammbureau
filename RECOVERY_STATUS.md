@@ -1,3 +1,11 @@
+## Round317–320 — profile, discovery, blocking and notification preferences — 20 December 2026
+
+PR #265 merged member profile lifecycle at `8f09c828f98bb111cce94577b12e8e59d84aca99`; PR #266 merged tenant/consent/age/country/block/safety-aware discovery eligibility at `b53037b366d689a0bc5d746ce369b6539892a47f`. PR #271 merged member block/unblock at `315244a02222d2373773424b61ede7ef155b887a`; PR #272 merged notification channel preferences at `103e0c12879d3444039ff4cc61ddb2241cb5f995`. All PR-head frontend/navigation/recovery checks passed; PR #265/#266 post-merge frontend/recovery checks passed. Authenticated profile APIs, server-side discovery query enforcement, block enforcement across all paths and durable notification delivery remain outstanding. Production remains **NO-GO**.
+
+## Round319–320 — safety blocking and notification preferences — 20 December 2026
+
+PR #271 merged member-controlled block creation/revocation and bilateral block lookup at `315244a02222d2373773424b61ede7ef155b887a`. PR #272 merged member/tenant-owned per-category notification channel preferences and essential-channel safeguards at `103e0c12879d3444039ff4cc61ddb2241cb5f995`. Both PR-head frontend build/navigation/recovery checks passed. Database query enforcement, authenticated APIs, durable notification workers and provider delivery remain outstanding. Production remains **NO-GO**.
+
 ## Round316 — billing lifecycle and current ecosystem status — 20 December 2026
 
 [Round316 report](docs/ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md) records PR #259 merged at `8274b0e7f6c215d58988ecbca69c4e5feb827341` after all three PR-head workflows passed. Invoice issue/capture/refund/dispute/overdue/void transitions are pure contracts; provider verification, payment execution, durable financial transactions and accounting remain server work. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. Production remains **NO-GO**.

@@ -1,3 +1,7 @@
+## Round319–320 — safety blocking and notification preferences (20 December 2026)
+
+- [Round319–320 safety blocking and notification preference delivery](./ROUND319_320_SAFETY_BLOCKING_AND_NOTIFICATION_PREFERENCES_2026-12-20.md) — PR #271 member-controlled blocking and PR #272 per-category/channel notification preferences, verification evidence and remaining runtime integration.
+
 ## Round317–318 — member profile and discovery delivery (20 December 2026)
 
 - [Round317–318 member profile and discovery delivery](./ROUND317_318_MEMBER_PROFILE_AND_DISCOVERY_DELIVERY_2026-12-20.md) — PR #265 reviewed profile lifecycle and PR #266 tenant/consent/age/country/block/safety-aware discovery policy, exact merge SHAs, tests and remaining API/runtime integration.
