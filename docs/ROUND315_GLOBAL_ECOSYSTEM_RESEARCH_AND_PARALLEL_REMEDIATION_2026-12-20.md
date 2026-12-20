@@ -14,6 +14,14 @@ This report is the current evidence snapshot after inspecting the live GitHub re
 - PR #259 is merged. Duplicate/stale documentation PRs #260–#262 were closed without merging because the canonical Round315 research/status report superseded them and their branches were stale/conflicting. Five historical recovery/design drafts remain open: #149, #37, #43, #59 and #60. They retain documented provenance or byte-integrity holds and must not be merged as application source.
 - Canonical root-level application integration, authenticated server/runtime verification and production release remain incomplete. Production remains **NO-GO**.
 
+## Latest parallel delivery — PRs #265–#266
+
+After the initial research snapshot, two additional independent workstreams were merged:
+- PR #265 — member profile lifecycle: draft editing, review, approval/change request, publication, visibility, pause/resume, safety hide and archive. Merge commit: `8f09c828f98bb111cce94577b12e8e59d84aca99`.
+- PR #266 — discovery eligibility policy: tenant, consent, age eligibility/verification, country availability, block, safety-hold, chapter visibility and introduction gates. Merge commit: `b53037b366d689a0bc5d746ce369b6539892a47f`.
+
+Both PR heads passed frontend build/test, navigation and recovery-governance checks. Post-merge frontend build/test and recovery-governance checks passed on both merge commits. These are policy/lifecycle contracts; they do not implement profile CRUD APIs, a database discovery query, ranking or authenticated authorization. Client-supplied flags must never replace server-derived eligibility facts.
+
 ## 1. Global product and competitor research
 
 ### Product landscape
