@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { filterNavigationItems, parseAreaHash } from "./navigation.mjs";
 import { COUNTRIES, searchCountries } from "./countries.mjs";
+import { readCountryPreferences, writeCountryPreferences } from "./discoveryPreferences.mjs";
 import { Activity, Bell, BookOpen, CalendarDays, ChevronDown, CircleHelp, ClipboardCheck, Compass, FileText, HeartHandshake, Home, Layers, LayoutDashboard, LogOut, Menu, MessageCircle, Moon, Search, Settings, Shield, ShieldCheck, Sparkles, Users, Wallet, X } from "lucide-react";
 
 type Area = "Overview"|"My profile"|"Discover"|"Introductions"|"Wali & family"|"Verification"|"Reports"|"Services"|"Chapters"|"Events"|"Notifications"|"MAC"|"MAD"|"Audit trail"|"Platform settings"|"Moderation"|"Help & support";
@@ -70,7 +71,8 @@ function DiscoverCountryFilters({selectedCountries,setSelectedCountries}:{select
 }
 function App(){
  const [area,setAreaState]=useState<Area>(readAreaFromHash),[role,setRole]=useState("User"),[mobile,setMobile]=useState(false),[dark,setDark]=useState(false),[query,setQuery]=useState("");
- const [selectedCountries,setSelectedCountries]=useState<string[]>([]);
+ const [selectedCountries,setSelectedCountries]=useState<string[]>(()=>readCountryPreferences());
+ useEffect(()=>{writeCountryPreferences(selectedCountries);},[selectedCountries]);
  const menuButtonRef=useRef<HTMLButtonElement>(null);
  const sidebarRef=useRef<HTMLElement>(null);
  const closeMenuButtonRef=useRef<HTMLButtonElement>(null);
