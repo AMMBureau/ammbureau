@@ -1,6 +1,6 @@
 ## Latest chapter/community delivery — Round328 (20 December 2026)
 
-[Round328 chapter service directory and post-merge evidence](docs/ROUND328_CHAPTER_DIRECTORY_DELIVERY_AND_POSTMERGE_EVIDENCE_2026-12-20.md) records merged PR #294 (`ca7054b0d07f64f56dc2092c2b490ae2a9313855`): moderated chapter service-directory lifecycle, consent, independent review, publication gates, suspension/reinstatement, actor identity and expiry hardening. All three PR-head workflows passed; immediate post-merge workflow lookup returned no run. The report also records post-merge success for PR #296, #293, #297 and #291. The directory remains a domain contract, not a live service. Production remains **NO-GO**.
+[Round328 chapter service directory and post-merge evidence](docs/ROUND328_CHAPTER_DIRECTORY_DELIVERY_AND_POSTMERGE_EVIDENCE_2026-12-20.md) records merged PR #294 (`ca7054b0d07f64f56dc2092c2b490ae2a9313855`): moderated chapter service-directory lifecycle, consent, independent review, publication gates, suspension/reinstatement, actor identity and expiry hardening. All three PR-head workflows and post-merge frontend build/test #50682332173 plus recovery governance #50682332231 passed. The report also records post-merge success for PR #296, #293, #297 and #291. The directory remains a domain contract, not a live service. Production remains **NO-GO**.
 
 ## Latest autonomous-agent security fix — Round327 (20 December 2026)
 
