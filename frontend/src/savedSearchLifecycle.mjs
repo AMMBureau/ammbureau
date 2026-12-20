@@ -1,0 +1,82 @@
+const FILTERS = new Set(["countryCodes", "regionCodes", "ageRange", "languages", "maritalStatuses", "educationLevels", "occupationCategories"]);
+function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
+function audit(context) { text(context?.auditEventId, "audit_event_id"); }
+function normalizeCriteria(criteria) {
+  if (!criteria || typeof criteria !== "object" || Array.isArray(criteria)) throw new TypeError("INVALID_SEARCH_CRITERIA");
+  const keys = Object.keys(criteria);
+  if (!keys.length || keys.some((key) => !FILTERS.has(key))) throw new Error("SEARCH_FILTER_NOT_ALLOWED");
+  const normalized = {};
+  for (const key of keys) {
+    if (key === "ageRange") {
+      const range = criteria.ageRange;
+      if (!range || typeof range !== "object" || Array.isArray(range) ||
+          !Number.isInteger(range.min) || !Number.isInteger(range.max) ||
+          range.min < 18 || range.max > 100 || range.min > range.max) throw new Error("INVALID_AGE_RANGE");
+      normalized.ageRange = { min: range.min, max: range.max };
+      continue;
+    }
+    const values = criteria[key];
+    if (!Array.isArray(values) || values.length === 0 || values.length > 100 ||
+        values.some((value) => typeof value !== "string" || value.trim() === "")) throw new Error("INVALID_SEARCH_FILTER_VALUES");
+    const unique = [...new Set(values.map((value) => value.trim()))];
+    if (key === "countryCodes" && unique.some((value) => !/^[A-Z]{2}$/.test(value))) throw new Error("INVALID_COUNTRY_CODE");
+    if (key === "languages" && unique.some((value) => !/^[a-z]{2,3}(-[A-Z]{2})?$/.test(value))) throw new Error("INVALID_LANGUAGE_CODE");
+    normalized[key] = unique;
+  }
+  return normalized;
+}
+
+/**
+ * Private saved-search lifecycle. This deliberately rejects unspecified/sensitive
+ * filter keys; adding new dimensions requires privacy/legal review and explicit
+ * product approval. The API must persist consent, enforce quota and audit atomically.
+ */
+export function createSavedSearch(command, actor, context = {}) {
+  text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
+  if (actor.role !== "member" || context.memberStatus !== "active") throw new Error("ACTIVE_MEMBER_REQUIRED");
+  if (context.discoveryConsentActive !== true) throw new Error("DISCOVERY_CONSENT_REQUIRED");
+  if (!Number.isInteger(context.currentSearchCount) || !Number.isInteger(context.maxSearches) ||
+      context.currentSearchCount < 0 || context.maxSearches < 1 || context.currentSearchCount >= context.maxSearches) throw new Error("SAVED_SEARCH_QUOTA_EXCEEDED");
+  text(command?.id, "search_id"); text(command?.name, "search_name"); text(command?.idempotencyKey, "idempotency_key");
+  audit(context);
+  const now = context.now ?? new Date().toISOString();
+  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  return { id: command.id, tenantId: actor.tenantId, ownerId: actor.id, name: command.name.trim().slice(0, 80),
+    criteria: normalizeCriteria(command.criteria), status: "active", visibility: "private",
+    version: 1, idempotencyKey: command.idempotencyKey, createdAt: now, updatedAt: now,
+    lastAuditEventId: context.auditEventId };
+}
+export function transitionSavedSearch(record, command, actor, context = {}) {
+  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_SAVED_SEARCH");
+  for (const key of ["id", "tenantId", "ownerId", "status"]) text(record[key], key);
+  text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
+  if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
+  if (actor.id !== record.ownerId || actor.role !== "member") throw new Error("SAVED_SEARCH_OWNER_REQUIRED");
+  audit(context);
+  const now = context.now ?? new Date().toISOString();
+  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
+  switch (command?.type) {
+    case "update":
+      if (record.status !== "active" && record.status !== "paused") throw new Error("SAVED_SEARCH_NOT_EDITABLE");
+      text(command.name, "search_name");
+      next.name = command.name.trim().slice(0, 80);
+      next.criteria = normalizeCriteria(command.criteria);
+      next.version = (Number.isInteger(record.version) && record.version > 0 ? record.version : 0) + 1; break;
+    case "pause":
+      if (record.status !== "active") throw new Error("SAVED_SEARCH_NOT_ACTIVE");
+      next.status = "paused"; next.pausedAt = now; break;
+    case "resume":
+      if (record.status !== "paused") throw new Error("SAVED_SEARCH_NOT_PAUSED");
+      if (context.discoveryConsentActive !== true) throw new Error("DISCOVERY_CONSENT_REQUIRED");
+      next.status = "active"; next.resumedAt = now; break;
+    case "delete":
+      if (record.status === "deleted") throw new Error("SAVED_SEARCH_ALREADY_DELETED");
+      next.status = "deleted"; next.deletedAt = now; next.criteria = null; break;
+    default: throw new Error("UNKNOWN_SAVED_SEARCH_COMMAND");
+  }
+  return next;
+}
+export function isSavedSearchRunnable(record, context = {}) {
+  return record?.status === "active" && record?.visibility === "private" && context.discoveryConsentActive === true;
+}
