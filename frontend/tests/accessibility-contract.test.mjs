@@ -54,7 +54,8 @@ test('selected country preferences expose individually labelled removal controls
 
 test('country selections survive navigating away from and back to Discover during the app session',()=>{
  assert.match(app,/function DiscoverCountryFilters\(\{selectedCountries,setSelectedCountries\}/);
- assert.match(app,/const \[selectedCountries,setSelectedCountries\]=useState<string\[]>\(\[\]\)/);
+ assert.match(app,/const \[selectedCountries,setSelectedCountries\]=useState<string\[]>\(\(\)=>readCountryPreferences\(\)\)/);
+ assert.match(app,/writeCountryPreferences\(selectedCountries\)/);
  assert.match(app,/DiscoverCountryFilters selectedCountries=\{selectedCountries\} setSelectedCountries=\{setSelectedCountries\}/);
 });
 
