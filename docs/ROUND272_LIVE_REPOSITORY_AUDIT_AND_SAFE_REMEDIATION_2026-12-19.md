@@ -25,7 +25,7 @@ The server directory contains selected tenant-context, validation, member-privac
 ## Verified CI state
 
 At audit time the latest observed main workflows completed successfully:
-- Frontend build and tests on main commit `ff9c9eee7dc54481dcd84b6f0f7ff26e71f96a902`: success (run 50588545166).
+- Frontend build and tests on main commit `ff9c9eee7dc76ddccbd926bd97934bae6bc3c8a3`: success (run 50588545166).
 - Recovery governance checks on main commit `77348353ad5c3d617259a0a4cd6ce80d4f729a64`: success (run 50588876682).
 - Earlier frontend navigation and governance PR checks also reported success.
 
