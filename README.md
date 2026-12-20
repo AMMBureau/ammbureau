@@ -1,3 +1,7 @@
+## Latest agent hardening — Round322 (20 December 2026)
+
+[Round322 agent lease hardening and post-merge verification](docs/ROUND322_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md) records merged PR #281 (`1cc2549be5aeb50c0f847a8fc38d9c41fe2bd447`): expired worker leases can no longer mutate a run through the failure transition. PR-head navigation/build/tests/recovery checks passed; post-merge frontend build/test #50680341997 and recovery governance #50680342095 passed. This is a state-machine contract fix, not an operational agent. Production remains **NO-GO**.
+
 ## Latest ecosystem audit — Round321 (20 December 2026)
 
 [Round321 global ecosystem research and live implementation audit](docs/ROUND321_GLOBAL_ECOSYSTEM_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-20.md) refreshes global product, privacy, Africa/EU jurisdiction, security, accessibility and AI-governance research against the current canonical implementation. It records verified merged lifecycle contracts (#259, #265, #266, #271, #272, #273 and earlier workstreams), exact operational boundaries, historical recovery/build blockers and parallel delivery priorities. Production remains **NO-GO**.
