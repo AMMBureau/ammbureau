@@ -52,7 +52,7 @@ test('selected country preferences expose individually labelled removal controls
  assert.match(css,/\.selected-country-chip:focus-visible|:where\(button,a,input,select\):focus-visible/);
 });
 
-test('country selections survive navigating away from and back to Discover during the app session',()=>{
+test('country selections survive navigation and are hydrated after reload',()=>{
  assert.match(app,/function DiscoverCountryFilters\(\{selectedCountries,setSelectedCountries\}/);
  assert.match(app,/const \[selectedCountries,setSelectedCountries\]=useState<string\[]>\(\(\)=>readCountryPreferences\(\)\)/);
  assert.match(app,/writeCountryPreferences\(selectedCountries\)/);
