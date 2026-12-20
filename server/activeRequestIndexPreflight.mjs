@@ -10,6 +10,7 @@ const ACTIVE_STATUSES = Object.freeze([
 export const ACTIVE_REQUEST_INDEX_SPECS = Object.freeze([
   Object.freeze({
     collection: 'datarightsrequests',
+    identityFields: Object.freeze(['tenantId', 'accountId']),
     indexName: 'uniq_active_account_deletion_per_tenant_account',
     key: Object.freeze({ tenantId: 1, accountId: 1, requestType: 1 }),
     partialFilterExpression: Object.freeze({ requestType: 'account_deletion', $or: ACTIVE_STATUSES }),
@@ -18,6 +19,7 @@ export const ACTIVE_REQUEST_INDEX_SPECS = Object.freeze([
   }),
   Object.freeze({
     collection: 'verificationcases',
+    identityFields: Object.freeze(['tenantId', 'accountId']),
     indexName: 'uniq_active_verification_per_tenant_account_type',
     key: Object.freeze({ tenantId: 1, accountId: 1, type: 1 }),
     partialFilterExpression: Object.freeze({ $or: ACTIVE_STATUSES }),
@@ -26,6 +28,7 @@ export const ACTIVE_REQUEST_INDEX_SPECS = Object.freeze([
   }),
   Object.freeze({
     collection: 'walirelationships',
+    identityFields: Object.freeze(['tenantId', 'memberId']),
     indexName: 'uniq_active_wali_per_tenant_member',
     key: Object.freeze({ tenantId: 1, memberId: 1 }),
     partialFilterExpression: Object.freeze({ $or: [Object.freeze({ status: 'invited' }), Object.freeze({ status: 'connected' })] }),
@@ -45,6 +48,14 @@ function duplicatePipeline(spec) {
   ];
 }
 
+function invalidIdentityPipeline(spec) {
+  return [
+    { $match: spec.duplicateMatch },
+    { $match: { $or: spec.identityFields.map((field) => ({ [field]: null })) } },
+    { $count: 'invalidCount' },
+  ];
+}
+
 export async function preflightActiveRequestIndexes(db) {
   if (!db || typeof db.collection !== 'function') throw new TypeError('A connected MongoDB Db-like object is required.');
   const results = [];
@@ -52,12 +63,15 @@ export async function preflightActiveRequestIndexes(db) {
     const collection = db.collection(spec.collection);
     if (!collection || typeof collection.aggregate !== 'function') throw new TypeError(`Collection ${spec.collection} does not support aggregate().`);
     const rows = await collection.aggregate(duplicatePipeline(spec)).toArray();
+    const invalidRows = await collection.aggregate(invalidIdentityPipeline(spec)).toArray();
+    const invalidIdentityCount = Number(invalidRows[0]?.invalidCount ?? 0);
     results.push(Object.freeze({
       collection: spec.collection,
       indexName: spec.indexName,
       duplicateGroupsSampled: rows.length,
       sampleDuplicateCounts: rows.map((row) => Number(row.duplicateCount)),
-      ready: rows.length === 0,
+      invalidIdentityCount,
+      ready: rows.length === 0 && invalidIdentityCount === 0,
     }));
   }
   return Object.freeze({ ready: results.every((result) => result.ready), readOnly: true, results: Object.freeze(results) });
