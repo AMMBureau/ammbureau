@@ -1,3 +1,7 @@
+# Round264 — Discover selected-country controls (20 December 2026)
+
+- [Round264 Discover selected-country preference controls](./ROUND264_DISCOVER_SELECTED_COUNTRY_CONTROLS_2026-12-20.md) — adds individually removable, keyboard-accessible country/territory chips to the session-only frontend preview; no live discovery or persistence is claimed.
+
 # Round263 — recovery search and PR revalidation (20 December 2026)
 
 - [Round263 recovery search and PR revalidation](./ROUND263_RECOVERY_SEARCH_AND_PR_REVALIDATION_2026-12-20.md) — records the newly found Round68 summary and Round130 one-line status note, clearly distinguishes evidence from missing source payloads, and revalidates the seven remaining open PRs and repository branch-protection state.

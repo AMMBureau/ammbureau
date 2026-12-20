@@ -61,6 +61,7 @@ function DiscoverCountryFilters(){
   </div>
   <p className="country-preview-note" role="note">Preview only: selections stay in this browser session and are not saved or applied to live member discovery.</p>
   <p className="country-selection" aria-live="polite">{selectedCountries.length===0?"Any country selected — no country restriction.":selectedCountries.length+" selected: "+selectedCountries.map(code=>COUNTRIES.find(country=>country.code===code)?.name??code).join(", ")}</p>
+  {selectedCountries.length>0&&<div className="selected-country-list" role="group" aria-label="Selected countries and territories">{selectedCountries.map(code=><button type="button" className="selected-country-chip" key={code} onClick={()=>toggleCountry(code)} aria-label={"Remove "+(COUNTRIES.find(country=>country.code===code)?.name??code)}>{COUNTRIES.find(country=>country.code===code)?.name??code}<span aria-hidden="true"> ×</span></button>)}</div>}
   <div className="country-list" role="group" aria-label="Select countries and territories">
    {visibleCountries.map(country=><label className="country-option" key={country.code}><input type="checkbox" checked={selectedCountries.includes(country.code)} onChange={()=>toggleCountry(country.code)}/><span>{country.name}</span><small>{country.code}</small></label>)}
    {visibleCountries.length===0&&<p className="country-empty" role="status">No countries or territories match that search.</p>}

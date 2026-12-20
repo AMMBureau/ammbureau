@@ -26,3 +26,11 @@
 .dark .country-selection{color:#c4d1dd}
 @media(max-width:900px){.country-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.country-toolbar{align-items:stretch;flex-direction:column}.country-list{grid-template-columns:1fr}}
+
+/* Selected discovery preferences remain session-only and can be removed individually. */
+.selected-country-list{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+.selected-country-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #f0c4aa;border-radius:999px;background:#fff7f1;color:#9e4b22;padding:6px 10px;font:600 10px ui-sans-serif;cursor:pointer}
+.selected-country-chip:hover{background:#ffeadc;border-color:#e99a6b}
+.selected-country-chip span{font-size:14px;line-height:1}
+.dark .selected-country-chip{background:#4a3b36;border-color:#805a49;color:#ffd0b5}
+.dark .selected-country-chip:hover{background:#624638}
