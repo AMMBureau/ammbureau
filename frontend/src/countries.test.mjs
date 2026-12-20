@@ -47,3 +47,11 @@ test("dynamic preview notices are announced politely to assistive technology", (
   const appSource = readFileSync(new URL("./App.tsx", import.meta.url), "utf8");
   assert.match(appSource, /className="notice" role="status" aria-live="polite"/);
 });
+
+test("country matching is locale-independent for ASCII names and ISO codes", () => {
+  assert.deepEqual(searchCountries("iceland").map(({ code }) => code), ["IS"]);
+  assert.deepEqual(searchCountries("ICELAND").map(({ code }) => code), ["IS"]);
+  assert.deepEqual(searchCountries("is").map(({ name }) => name), ["Iceland"]);
+  const source = readFileSync(new URL("./countries.mjs", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /toLocaleLowerCase/);
+});
