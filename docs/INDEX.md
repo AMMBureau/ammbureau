@@ -1,3 +1,7 @@
+# Round310–313 — parallel ecosystem delivery (20 December 2026)
+
+- [Round310–313 parallel ecosystem delivery](./ROUND310_313_PARALLEL_ECOSYSTEM_DELIVERY_2026-12-20.md) — agent execution, chapter membership, event waitlists/attendance, media safety, provider webhook inbox, CI evidence and remaining runtime work.
+
 # Round309 — verification case lifecycle (20 December 2026)
 
 - [Round309 verification case lifecycle delivery](./ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) — reviewer workflow, evidence references, independent appeals, expiry, CI evidence and runtime boundaries.
