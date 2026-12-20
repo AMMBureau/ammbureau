@@ -1,0 +1,51 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { revokeAccountSessions, completeMfaEnrollment, consumeMfaRecoveryCode, rotateMfaRecoveryCodes, disableMfa, recordPasswordChange } from "./accountSecurityLifecycle.mjs";
+const now = "2026-12-20T12:00:00.000Z";
+const context = { now, auditEventId: "audit-1", stepUpVerified: true, stepUpVerifiedAt: "2026-12-20T11:55:00.000Z" };
+const owner = { id: "account-1", tenantId: "tenant-1", role: "member" };
+const base = () => ({ id: "account-1", tenantId: "tenant-1", active: true, sessionVersion: 4, mfaEnabled: false, mfaRecoveryCodeHashes: [] });
+const hashes = () => Array.from({ length: 8 }, (_, i) => (i + 1).toString(16).padStart(64, "0"));
+test("session revocation increments sessionVersion and requires recent step-up", () => {
+  const revoked = revokeAccountSessions(base(), owner, { reasonCode: "PASSWORD_RESET" }, context);
+  assert.equal(revoked.sessionVersion, 5);
+  assert.equal(revoked.sessionsRevokedAt, now);
+  assert.throws(() => revokeAccountSessions(base(), owner, { reasonCode: "RESET" }, { ...context, stepUpVerified: false }), /STEP_UP_AUTH_REQUIRED/);
+  assert.throws(() => revokeAccountSessions(base(), { ...owner, tenantId: "tenant-2" }, { reasonCode: "RESET" }, context), /TENANT_SCOPE_MISMATCH/);
+});
+test("MFA enrollment requires verified pending secret, encrypted secret and unique recovery hashes", () => {
+  const enrolled = completeMfaEnrollment(base(), owner, { mfaSecretEncrypted: "kms:ciphertext-ref", recoveryCodeHashes: hashes() }, { ...context, pendingSecretVerified: true, encryptedSecretVerified: true });
+  assert.equal(enrolled.mfaEnabled, true);
+  assert.equal(enrolled.sessionVersion, 5);
+  assert.equal(enrolled.mfaRecoveryCodeHashes.length, 8);
+  assert.throws(() => completeMfaEnrollment(base(), owner, { mfaSecretEncrypted: "x", recoveryCodeHashes: hashes() }, context), /MFA_ENROLLMENT_PROOF_REQUIRED/);
+  assert.throws(() => completeMfaEnrollment(base(), owner, { mfaSecretEncrypted: "x", recoveryCodeHashes: [...hashes().slice(1), hashes()[1]] }, { ...context, pendingSecretVerified: true, encryptedSecretVerified: true }), /INVALID_RECOVERY_CODE_HASHES/);
+});
+test("recovery codes are single-use and only the account owner can consume them", () => {
+  const account = { ...base(), mfaEnabled: true, mfaRecoveryCodeHashes: hashes() };
+  const consumed = consumeMfaRecoveryCode(account, owner, { recoveryCodeHash: hashes()[0] }, context);
+  assert.equal(consumed.mfaRecoveryCodeHashes.length, 7);
+  assert.throws(() => consumeMfaRecoveryCode(consumed, owner, { recoveryCodeHash: hashes()[0] }, context), /RECOVERY_CODE_INVALID_OR_USED/);
+  assert.throws(() => consumeMfaRecoveryCode(account, { ...owner, id: "other" }, { recoveryCodeHash: hashes()[0] }, context), /ACCOUNT_OWNER_REQUIRED/);
+});
+test("recovery code rotation requires recent step-up and verified MFA proof", () => {
+  const account = { ...base(), mfaEnabled: true, mfaRecoveryCodeHashes: hashes() };
+  const rotated = rotateMfaRecoveryCodes(account, owner, { recoveryCodeHashes: hashes().reverse() }, { ...context, mfaProofVerified: true });
+  assert.equal(rotated.sessionVersion, 5);
+  assert.throws(() => rotateMfaRecoveryCodes(account, owner, { recoveryCodeHashes: hashes() }, context), /MFA_PROOF_REQUIRED/);
+});
+test("MFA disable and password change revoke existing sessions", () => {
+  const mfa = { ...base(), mfaEnabled: true, mfaSecretEncrypted: "kms:secret", mfaRecoveryCodeHashes: hashes() };
+  const disabled = disableMfa(mfa, owner, { reasonCode: "MEMBER_REQUEST" }, { ...context, alternateFactorVerified: true });
+  assert.equal(disabled.mfaEnabled, false);
+  assert.equal(disabled.mfaRecoveryCodeHashes.length, 0);
+  assert.equal(disabled.sessionVersion, 5);
+  assert.throws(() => disableMfa(mfa, owner, { reasonCode: "x" }, context), /ALTERNATE_FACTOR_REQUIRED/);
+  const changed = recordPasswordChange(base(), owner, { ...context, passwordHashUpdated: true });
+  assert.equal(changed.sessionVersion, 5);
+  assert.throws(() => recordPasswordChange(base(), owner, context), /PASSWORD_HASH_UPDATE_REQUIRED/);
+});
+test("step-up expires after ten minutes and missing audit fails closed", () => {
+  assert.throws(() => recordPasswordChange(base(), owner, { ...context, stepUpVerifiedAt: "2026-12-20T11:40:00.000Z", passwordHashUpdated: true }), /STEP_UP_AUTH_EXPIRED/);
+  assert.throws(() => recordPasswordChange(base(), owner, { ...context, auditEventId: undefined, passwordHashUpdated: true }), /INVALID_AUDIT_EVENT_ID/);
+});
