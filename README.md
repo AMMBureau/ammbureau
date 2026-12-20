@@ -1,3 +1,7 @@
+## Latest ecosystem update — Round319–320 (20 December 2026)
+
+[Round319–320 safety blocking and notification preference delivery](docs/ROUND319_320_SAFETY_BLOCKING_AND_NOTIFICATION_PREFERENCES_2026-12-20.md) records merged PR #271 (member-controlled block/unblock) and #272 (per-category/channel notification preferences with essential-channel safeguards). Both PR-head frontend/navigation/recovery checks passed. These are policy contracts, not live query interception or notification delivery services. Production remains **NO-GO**.
+
 ## Latest ecosystem update — Round316 (20 December 2026)
 
 [Round316 post-merge billing and ecosystem status](docs/ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md) records merged PR #259 (`8274b0e7f6c215d58988ecbca69c4e5feb827341`), invoice/refund lifecycle tests and their exact CI evidence. This is a domain contract, not a payment service. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. Production remains **NO-GO**.
