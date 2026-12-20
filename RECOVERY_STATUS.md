@@ -1,3 +1,7 @@
+## Round265 — Discover selection lifecycle correction — 20 December 2026
+
+A lifecycle review found that Round264's selected-country state was owned by the Discover component and therefore reset when navigating away. The fix lifts the state to the root App component and passes it back as props, preserving selections across workspace navigation while keeping them memory-only. Reloading the app still clears them; no persistence or live discovery integration is implied. PR/CI evidence will be recorded after verification. Production remains **NO-GO**.
+
 ## Round264 — Discover selected-country controls — 20 December 2026
 
 The preview Discover selector now provides individually removable, accessible selected-country/territory chips while preserving the explicit session-only, non-persistent disclosure. Regression coverage was added. This is preview-only frontend UX; no API, persistence or live member discovery integration was added. PR/CI evidence is recorded after workflow completion. Production remains **NO-GO**.
