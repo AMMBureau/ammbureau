@@ -2,6 +2,10 @@
 
 - [Round323 agent lease hardening and post-merge verification](./ROUND323_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md) — PR #283 malformed/expired lease guards, regression tests, exact CI evidence and remaining runtime controls.
 
+# Round323 — malformed autonomous-agent lease expiry hardening (20 December 2026)
+
+- [Round323 malformed agent lease expiry hardening](./ROUND323_AGENT_MALFORMED_LEASE_EXPIRY_HARDENING_2026-12-20.md) — PR #283, finite/unexpired lease checks for completion and failure, CI evidence and remaining runtime requirements.
+
 # Round322 — autonomous-agent lease hardening (20 December 2026)
 
 - [Round322 agent lease hardening and post-merge verification](./ROUND322_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md) — PR #281 expired worker-lease failure guard, regression coverage, exact PR-head/post-merge CI evidence and remaining autonomous-agent runtime work.
