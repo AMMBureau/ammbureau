@@ -1,0 +1,73 @@
+const ENVIRONMENTS = new Set(["development", "staging", "production"]);
+const CAPABILITIES = new Set(["deploy", "environment-sync", "custom-domain", "rollback", "backup", "restore"]);
+const REFERENCE = /^(secret|config):\/\/[A-Za-z0-9._/-]+$/;
+
+function requireText(value, field) {
+  if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
+}
+
+export function validateProviderAdapter(adapter) {
+  if (!adapter || typeof adapter !== "object" || Array.isArray(adapter)) throw new TypeError("INVALID_PROVIDER_ADAPTER");
+  requireText(adapter.id, "provider_id");
+  if (adapter.apiVersion !== 1) throw new Error("UNSUPPORTED_ADAPTER_API_VERSION");
+  if (!Array.isArray(adapter.capabilities) || adapter.capabilities.length === 0) throw new Error("ADAPTER_CAPABILITIES_REQUIRED");
+  const unique = [...new Set(adapter.capabilities)];
+  if (unique.length !== adapter.capabilities.length || unique.some((item) => !CAPABILITIES.has(item))) {
+    throw new Error("INVALID_ADAPTER_CAPABILITIES");
+  }
+  if (!unique.includes("deploy")) throw new Error("DEPLOY_CAPABILITY_REQUIRED");
+  return { id: adapter.id, apiVersion: 1, capabilities: unique.sort() };
+}
+
+/**
+ * Build a provider-neutral deployment plan from references and explicit evidence.
+ * This does not connect to a provider, retrieve secrets, deploy or prove adapter capability.
+ */
+export function createDeploymentPlan(input, adapter, context = {}) {
+  const provider = validateProviderAdapter(adapter);
+  if (!input || typeof input !== "object" || Array.isArray(input)) throw new TypeError("INVALID_DEPLOYMENT_INPUT");
+  for (const field of ["id", "tenantId", "environment", "releaseVersion", "idempotencyKey"]) requireText(input[field], field);
+  if (!ENVIRONMENTS.has(input.environment)) throw new Error("INVALID_ENVIRONMENT");
+  const requested = Array.isArray(input.requiredCapabilities) ? [...new Set(input.requiredCapabilities)] : ["deploy"];
+  if (requested.some((item) => !CAPABILITIES.has(item)) || !requested.includes("deploy")) throw new Error("INVALID_REQUIRED_CAPABILITIES");
+  const missing = requested.filter((item) => !provider.capabilities.includes(item));
+  if (missing.length) throw new Error("PROVIDER_CAPABILITY_MISSING");
+
+  const references = input.configurationReferences ?? {};
+  if (!references || typeof references !== "object" || Array.isArray(references)) throw new TypeError("INVALID_CONFIGURATION_REFERENCES");
+  const safeReferences = {};
+  for (const [key, value] of Object.entries(references)) {
+    if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(key) || typeof value !== "string" || !REFERENCE.test(value) || value.includes("..")) {
+      throw new Error("RAW_SECRET_OR_INVALID_REFERENCE");
+    }
+    safeReferences[key] = value;
+  }
+
+  if (input.environment === "production") {
+    const approvals = context.approvals ?? {};
+    for (const gate of ["security", "privacy", "operations", "release"]) {
+      if (approvals[gate] !== true) throw new Error("PRODUCTION_APPROVAL_MISSING:" + gate);
+    }
+    if (context.backupRestoreVerified !== true) throw new Error("BACKUP_RESTORE_NOT_VERIFIED");
+    requireText(context.changeWindowId, "change_window_id");
+  }
+
+  return Object.freeze({
+    id: input.id,
+    tenantId: input.tenantId,
+    providerId: provider.id,
+    adapterApiVersion: provider.apiVersion,
+    environment: input.environment,
+    releaseVersion: input.releaseVersion,
+    idempotencyKey: input.idempotencyKey,
+    requiredCapabilities: requested.sort(),
+    configurationReferences: Object.freeze(safeReferences),
+    changeWindowId: input.environment === "production" ? context.changeWindowId : null,
+    createdAt: context.now ?? new Date().toISOString(),
+    executionState: "planned",
+  });
+}
+
+export function isSecretReference(value) {
+  return typeof value === "string" && value.startsWith("secret://") && REFERENCE.test(value);
+}
