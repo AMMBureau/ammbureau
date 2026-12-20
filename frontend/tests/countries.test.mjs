@@ -35,3 +35,18 @@ test("search trims whitespace and returns an empty list for no match", () => {
   assert.deepEqual(searchCountries("  US  ").map(({ code }) => code), ["US"]);
   assert.deepEqual(searchCountries("no-such-country-or-code"), []);
 });
+
+test("every catalogue entry is individually searchable by its exact ISO code", () => {
+  for (const { code, name } of COUNTRIES) {
+    assert.deepEqual(searchCountries(code.toLowerCase()), [{ code, name }], `code lookup failed for ${code}`);
+  }
+});
+
+test("empty country search returns the full catalogue in stable alphabetical order", () => {
+  const results = searchCountries("   ");
+  assert.equal(results.length, COUNTRIES.length);
+  assert.deepEqual(
+    results.map(({ name }) => name),
+    [...results.map(({ name }) => name)].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" })),
+  );
+});
