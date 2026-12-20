@@ -464,3 +464,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round286 — Round118/Round123 artifact integrity gate (20 December 2026)
 - [Round286 artifact integrity gate](./ROUND286_ROUND118_ROUND123_ARTIFACT_INTEGRITY_GATE_2026-12-20.md) — adds a dependency-free CI verifier for the Round118 full/chunked compressed patch representation, decoded patch manifest hash/path set and Round123 Git blob identity; explicitly does not claim source replay.
+
+
+## Round288 — product source candidate branch versus main (20 December 2026)
+- [Round288 product-source branch comparison](./ROUND288_PRODUCT_SOURCE_BRANCH_VS_MAIN_AUDIT_2026-12-20.md) — byte-level comparison of the Round23-named GitHub candidate branch against current main; confirms it is a partial preview/source-foundation snapshot with older files and no full application bootstrap, so it must not be merged wholesale.
