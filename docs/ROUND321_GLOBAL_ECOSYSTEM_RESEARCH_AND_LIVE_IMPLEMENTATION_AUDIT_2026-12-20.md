@@ -11,6 +11,8 @@ This report refreshes Round315 against the current live repository and primary-s
 
 The repository has progressed since the earlier audit. Verified merged work now includes member profile lifecycle (#265), discovery eligibility (#266), saved-search lifecycle (#273), member blocking (#271), notification preferences (#272), invoice reconciliation (#259), verification/appeals (#251), support (#244), membership entitlements (#245), chapter events (#246), private messaging/media (#248), chapter registration hardening (#249), Wali/family consent (#239/#241), notification outbox lifecycle (#240), tenant lifecycle/offboarding (#242), introductions/privacy (#233), MAC provider-neutral deployment planning (#234), safety cases/appeals (#235), and autonomous-agent policy/run-lifecycle contracts (#236/#237).
 
+Agent execution was extended by PR #253; PR #281 rejects expired leases for failure transitions, and PR #283 rejects malformed/missing expiry values for both completion and failure. PR-head and post-merge frontend/recovery checks passed. The agent remains a state-machine foundation, not a live authenticated multi-dimensional autonomous agent.
+
 For #265, #266, #271, #272 and #273, the inspected PR-head frontend/navigation/recovery checks passed. Post-merge frontend build/test and recovery-governance checks were verified for #265, #266, #271, #272 and #273. For #259, PR-head checks and post-merge frontend build/test plus recovery governance passed. The contracts remain deliberately separate from live service claims.
 
 The complete recovered application source is not integrated as one coherent root application. The repository still requires historical source reconciliation, complete root build/API bootstrap, authenticated MongoDB-backed workflows, production agent runtime, operational MAC/MAD and authenticated staging acceptance. Production remains NO-GO.
@@ -143,7 +145,7 @@ The agent must have authenticated user/staff identity, explicit tenant scope, le
 | Introductions/privacy | #233: lifecycle contract | Authenticated matching/acceptance and privacy enforcement |
 | MAC deployment | #234: provider-neutral planning | Vault, provider adapters, live deployment registry and orchestration |
 | Safety/appeals | #235: case/appeal contracts | Full moderation runtime, evidence custody and independent review |
-| Agent | #236/#237: policy and run-lifecycle foundations | Operational orchestrator, integrations, sandbox and monitoring |
+| Agent | #236/#237 policy and separation of duties; #253 execution-run lifecycle; #281/#283 lease expiry and malformed-expiry hardening | Authenticated orchestrator, signed approvals, durable queue/leases, sandboxed tools, atomic budgets, monitoring and kill switch |
 
 PR-head and post-merge CI evidence is recorded in the corresponding delivery reports and GitHub workflow runs. The test scope is the isolated frontend workspace, pure lifecycle helpers and selected governance/tenant/privacy contracts. It does not certify full application operation.
 
