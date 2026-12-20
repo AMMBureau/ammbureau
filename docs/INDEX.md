@@ -1,3 +1,7 @@
+## Round316 — whole ecosystem research and implementation status (20 December 2026)
+
+- [Round316 whole ecosystem research and implementation status](./ROUND316_WHOLE_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_STATUS_2026-12-20.md) — global research, PR #244–#259 implementation evidence, current module inventory, integration boundaries and production blockers.
+
 # Round315 — global ecosystem research and parallel remediation (20 December 2026)
 
 - [Round315 global ecosystem research and parallel remediation](./ROUND315_GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_REMEDIATION_2026-12-20.md) — current live repository snapshot; competitor research; EU/African privacy, security, accessibility and AI baselines; verified merged modules; open-PR/CI triage; recovery and release blockers; parallel delivery plan.
