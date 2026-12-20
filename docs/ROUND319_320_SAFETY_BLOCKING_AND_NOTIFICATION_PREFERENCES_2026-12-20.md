@@ -49,7 +49,7 @@ Both PR heads passed:
 - Recovery documentation invariants.
 - Round118/Round123 recovery artifact integrity.
 
-Post-merge frontend build/test and recovery-governance checks must be verified for the final merge commits before production acceptance. The PR-head results establish only the isolated workspace and pure helper contracts.
+Post-merge frontend build/test and recovery-governance checks passed for both merge commits. PR #271: frontend build/test run #50679742724 and recovery-governance run #50679742747. PR #272: frontend build/test run #50679777186 and recovery-governance run #50679777107. These verify the isolated workspace and pure helper contracts only; they do not establish live service operation.
 
 ## 4. Integration checklist
 
