@@ -56,13 +56,14 @@ export function transitionAgentRun(run, command, actor, context = {}) {
     case "start":
       if (run.status !== "queued") throw new Error("AGENT_RUN_NOT_QUEUED");
       worker(actor);
-      if (context.killSwitchEnabled !== true) throw new Error("AGENT_KILL_SWITCH_ACTIVE");
+      if (context.killSwitchEnabled !== false) throw new Error("AGENT_KILL_SWITCH_ACTIVE");
       if (context.policyDecision !== "allow") throw new Error("AGENT_POLICY_NOT_APPROVED");
       if (context.budgetReserved !== true) throw new Error("AGENT_BUDGET_NOT_RESERVED");
       if (run.approvalRequired) {
         const approval = run.approval;
         if (context.approvalVerified !== true || !approval || context.approvalId !== approval.id ||
-            approval.approvedBy === run.requestedBy || Date.parse(approval.expiresAt) <= Date.parse(timestamp)) throw new Error("AGENT_APPROVAL_NOT_VALID");
+            approval.approvedBy === run.requestedBy || !Number.isFinite(Date.parse(approval.expiresAt)) ||
+            Date.parse(approval.expiresAt) <= Date.parse(timestamp)) throw new Error("AGENT_APPROVAL_NOT_VALID");
       }
       text(command.leaseId, "lease_id");
       if (!Number.isFinite(Date.parse(command.leaseExpiresAt)) || Date.parse(command.leaseExpiresAt) <= Date.parse(timestamp)) throw new Error("INVALID_AGENT_LEASE");
