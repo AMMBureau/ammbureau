@@ -39,7 +39,7 @@ No partial candidate or mismatched artifact is merged on the basis of documentat
 
 ## Repository controls and release gates
 
-- Main branch protection remains disabled (`protected=false)); repository-administrator action is required to enable protection and required checks.
+- Main branch protection remains disabled (`protected=false`); repository-administrator action is required to enable protection and required checks.
 - Full recovered product frontend and authenticated API integration remain outstanding.
 - Complete backend HTTP entry point, routes, services, workers and bootstrap remain outstanding.
 - Full root application dependency manifest/lockfile and reproducible full-stack build remain outstanding. The isolated frontend package is not the root application.
