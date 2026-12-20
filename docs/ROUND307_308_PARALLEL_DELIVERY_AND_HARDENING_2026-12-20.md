@@ -20,7 +20,7 @@
 - PR #245: PR-head navigation, frontend build/test and recovery-governance checks passed; post-merge frontend build/test and recovery-governance checks passed.
 - PR #246: PR-head navigation, frontend build/test and recovery-governance checks passed; post-merge checks passed.
 - PR #248: PR-head navigation, frontend build/test and recovery-governance checks passed; post-merge frontend build/test and recovery-governance checks passed.
-- PR #249: PR-head navigation, frontend build/test and recovery-governance checks passed. The post-merge frontend build/test workflow was queued when this record was prepared.
+- PR #249: PR-head navigation, frontend build/test and recovery-governance checks passed. Its post-merge frontend build/test and recovery-governance checks also passed.
 
 The chapter registration hardening was added after review found that a `registrationClosedAt` timestamp was recorded but not checked by the registration transition. The regression test now verifies that closed registration cannot accept a new registration intent.
 
