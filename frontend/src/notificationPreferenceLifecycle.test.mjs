@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { updateNotificationPreference, shouldDeliverNotification } from "./notificationPreferenceLifecycle.mjs";
+import { updateNotificationPreference, shouldDeliverNotification, hasEssentialDeliveryChannel } from "./notificationPreferenceLifecycle.mjs";
 const actor = { id: "member-1", tenantId: "tenant-1", role: "member" };
 const context = { now: "2026-12-20T12:00:00.000Z", auditEventId: "audit-1" };
 const base = () => ({ id: "pref-1", tenantId: "tenant-1", memberId: "member-1", channelsByCategory: { security: { email: true, in_app: true }, marketing: { email: true } } });
@@ -13,6 +13,8 @@ test("members control marketing and product notification channels", () => {
 test("essential categories retain at least one delivery channel", () => {
   const oneChannel = step(base(), "security", "email", false);
   assert.equal(shouldDeliverNotification(oneChannel, "security", "in_app"), true);
+  assert.equal(shouldDeliverNotification(oneChannel, "security", "email"), false);
+  assert.equal(hasEssentialDeliveryChannel(oneChannel, "security"), true);
   assert.throws(() => step(oneChannel, "security", "in_app", false), /ESSENTIAL_CHANNEL_REQUIRED/);
 });
 test("preference writes enforce tenant and member ownership", () => {
