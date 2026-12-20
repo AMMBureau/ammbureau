@@ -358,3 +358,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round244 — Round20 / Iteration16 semantic security triage (19 December 2026)
 - [Round244 source security triage](./ROUND244_ROUND20_ITERATION16_SECURITY_SEMANTIC_TRIAGE_2026-12-19.md) — records independently verified archive hashes/ZIP integrity, exact 66-path divergence counts, and concrete security/product-scope regressions and improvements that prohibit a wholesale Iteration16 overlay.
+
+
+## Round247 — live repository audit and autonomous continuation (19 December 2026)
+- [Round247 live repository audit and continuation](./ROUND247_LIVE_REPOSITORY_AUDIT_AND_AUTONOMOUS_CONTINUATION_2026-12-19.md) — records the 439-entry live main tree, exact passing current-main tenant-safety and recovery-governance runs, frontend-preview/backend-scaffolding boundary, six open draft PRs, active blockers, archive reconciliation rules and production NO-GO gates.
