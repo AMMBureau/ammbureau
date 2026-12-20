@@ -1,3 +1,7 @@
+## Round306 — parallel support, membership and chapter delivery — 20 December 2026
+
+[Round306 delivery record](docs/ROUND306_PARALLEL_WORKSTREAM_DELIVERY_2026-12-20.md) records merged PRs #244–#246, including tenant-scoped support cases, provider-verified membership entitlement transitions and chapter event/registration gates. All PR-head frontend/navigation/recovery checks passed. #244 post-merge checks were queued at report time. Runtime integration remains outstanding; production is **NO-GO**.
+
 ## Round301 — Wali, notification and tenant workstreams — 20 December 2026
 
 [Round301 delivery record](docs/ROUND301_ADDITIONAL_WORKSTREAM_DELIVERY_2026-12-20.md) records merged PRs #239, #240 and #242: scoped Wali consent, notification outbox lease/retry lifecycle and guarded tenant provisioning/offboarding/deletion contracts. Their PR-head and post-merge frontend/recovery checks passed. PR #241 hardens malformed Wali expiry and scope handling; it merged at `f67e524f7166337e600481141565fb1d82b26504` after all PR-head checks passed, with post-merge checks being monitored. No live service or production readiness is claimed.
