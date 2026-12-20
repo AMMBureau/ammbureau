@@ -1,6 +1,6 @@
 ## Round310–313 — parallel ecosystem delivery — 20 December 2026
 
-See [Round310–313 delivery record](./ROUND310_313_PARALLEL_ECOSYSTEM_DELIVERY_2026-12-20.md). Canonical main includes PRs #253–#257 for agent execution, chapter membership, event waitlists/attendance, media scanning/retention and provider webhook inbox. All PR-head and post-merge frontend/recovery checks passed. These are domain contracts, not live services; authenticated APIs, durable transactions, providers, storage/scanning and operational acceptance remain outstanding. Production remains **NO-GO**.
+See [Round310–313 delivery record](./ROUND310_313_PARALLEL_ECOSYSTEM_DELIVERY_2026-12-20.md). Canonical main includes PRs #253–#258 for agent execution, chapter membership, event waitlists/attendance, media scanning/retention, provider webhook inbox and versioned member consent ledger. All PR-head and post-merge frontend/recovery checks passed. These are domain contracts, not live services; authenticated APIs, durable transactions, providers, storage/scanning and operational acceptance remain outstanding. Production remains **NO-GO**.
 
 ## Round309 — verification lifecycle — 20 December 2026
 
