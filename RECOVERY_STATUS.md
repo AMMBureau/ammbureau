@@ -1,3 +1,13 @@
+## Round275 — post-merge CI and current open-work inventory — 20 December 2026
+
+PR #207's post-merge recovery-governance run #50590043627 completed successfully on `main` at `07f5759ce42fbeccbdc6a6411c7f070ecbf86ad4`. Both jobs passed: tenant isolation/privacy contract tests and recovery documentation invariants. The prior PR #206 security hardening remains merged; its tenant aggregation guard rejects the non-tenant-scoped MongoDB introspection stages `$currentOp`, `$planCacheStats`, `$listLocalSessions` and `$listSessions`, with nested pipeline regression coverage.
+
+Current open PR inventory: #149, #60, #59, #43 and #37. All remain drafts and are not merge-ready: #149 has a repository artifact blob mismatch against the locally replay-tested Round221 patch; #60 and #59 are partial Round131/Round130 audit evidence; #43 is incomplete Round29 source evidence; #37 is a design-only transactional-outbox proposal. No unsafe merge was performed.
+
+The current tree has 469 entries, including an isolated `frontend/` React/Vite preview workspace, selected `server/` tenant/privacy/model foundations, and no root `package.json` or complete integrated API bootstrap. The frontend workspace includes the 249-entry assigned ISO alpha-2 country/territory dataset; this is a preview foundation, not the recovered full product frontend. The exact Round68 322-file archive remains missing; the older 121-file archive is not a substitute. Round20/Iteration16's 66 divergent shared paths and missing Round129–131/Round161–163 payloads remain recovery blockers.
+
+Production remains **NO-GO**. Live authenticated API/database/browser acceptance, full application dependency/build graph, audit transactionality, erasure execution, MAC/MAD deployment control plane, autonomous agent lifecycle, and main branch protection are not established. Continue to preserve exact source lineage and require passing PR-head and post-merge checks before promotion.
+
 ## Round268 — navigation search whitespace handling — verification complete — 20 December 2026
 
 Merged candidate PR #198: trimmed, case-insensitive navigation filtering is extracted into a dependency-free helper with stable item ordering, empty-query and invalid-collection handling. Added direct helper tests and updated the existing mobile navigation source-contract test. Added the matching `.d.mts` declaration required by TypeScript. PR-head TypeScript/Vite build + frontend contracts `50587806826`, navigation tests `50587806861`, and recovery documentation invariants `50587806863` all passed. Initial CI attempts exposed the missing declaration and stale source-contract matcher; both were corrected before the final passing run. Local preview navigation only; no permission/API changes. Production remains **NO-GO**.
