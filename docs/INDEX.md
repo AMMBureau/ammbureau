@@ -1,3 +1,7 @@
+# Round321 — global ecosystem research and parallel remediation (20 December 2026)
+
+- [Round321 global ecosystem research and parallel remediation](./ROUND321_GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_REMEDIATION_2026-12-20.md) — current competitor/regulatory/security research, latest merged work, implementation boundaries and parallel delivery plan.
+
 ## Round319–320 — safety blocking and notification preferences (20 December 2026)
 
 - [Round319–320 safety blocking and notification preference delivery](./ROUND319_320_SAFETY_BLOCKING_AND_NOTIFICATION_PREFERENCES_2026-12-20.md) — PR #271 member-controlled blocking and PR #272 per-category/channel notification preferences, verification evidence and remaining runtime integration.
