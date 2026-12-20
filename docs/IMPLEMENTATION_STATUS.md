@@ -1,3 +1,7 @@
+## Round319–320 — member safety and notification preferences — 20 December 2026
+
+PR #271 adds member-controlled block/unblock with tenant and ownership checks; PR #272 adds category/channel notification preferences with essential-channel safeguards. Merge commits: `315244a02222d2373773424b61ede7ef155b887a` and `103e0c12879d3444039ff4cc61ddb2241cb5f995`. PR-head frontend/navigation/recovery checks passed. Live block enforcement across all query and delivery paths, authenticated preference APIs, durable outbox and provider delivery remain outstanding. Production remains **NO-GO**.
+
 ## Round316 — billing lifecycle and ecosystem status — 20 December 2026
 
 See [Round316 report](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md). PR #259 is merged at `8274b0e7f6c215d58988ecbca69c4e5feb827341` after all three PR-head workflows passed. Invoice lifecycle is a pure contract, not a payment service. Provider webhook verification, charge/refund execution, financial persistence, accounting and authenticated finance APIs remain outstanding. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. Production remains **NO-GO**.
