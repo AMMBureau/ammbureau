@@ -1,4 +1,4 @@
-const STAFF = new Set(["safety-officer", "safety-admin", "independent-reviewer"]);
+const STAFF = new Set(["safety-officer", "safety-admin"]);
 const ACTIONS = new Set(["warning", "temporary-restriction", "content-removal", "account-suspension", "no-action"]);
 
 function requireText(value, field) {
