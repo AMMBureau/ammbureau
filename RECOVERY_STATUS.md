@@ -2,6 +2,10 @@
 
 [Round323 report](docs/ROUND323_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md) records PR #283 merged at `5191742f33dac44b569b0675e3c991521629c048`. The worker completion/failure guards now reject non-finite or malformed lease expiry values as well as expired leases. All PR-head frontend/build/navigation/recovery checks and post-merge frontend build/test and recovery-governance checks passed. Durable distributed leases, fencing tokens, atomic renewal and production agent runtime remain outstanding. Production remains **NO-GO**.
 
+## Round323 — malformed autonomous-agent lease expiry — 20 December 2026
+
+[Round323 report](docs/ROUND323_AGENT_MALFORMED_LEASE_EXPIRY_HARDENING_2026-12-20.md) records PR #283 merged at `5191742f33dac44b569b0675e3c991521629c048`. Completion and failure reject malformed or expired worker lease expiry values. All PR-head and post-merge frontend/recovery checks passed. Durable leases, orchestration, tool sandboxing, approvals and monitoring remain outstanding. Production **NO-GO**.
+
 ## Round322 — autonomous-agent lease hardening — 20 December 2026
 
 [Round322 report](docs/ROUND322_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md) records PR #281 merged at `1cc2549be5aeb50c0f847a8fc38d9c41fe2bd447`. Failure transitions now reject expired worker leases, matching completion checks. All three PR-head checks passed; post-merge frontend build/test #50680341997 and recovery governance #50680342095 passed. Durable orchestrator, atomic leases/budgets, signed approvals, sandboxed tools, integrations, monitoring and live authenticated agent remain outstanding. Production **NO-GO**.
