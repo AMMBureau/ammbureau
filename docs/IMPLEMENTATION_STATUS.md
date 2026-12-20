@@ -1,3 +1,7 @@
+## Round322–323 — saved search and agent lease hardening — 20 December 2026
+
+PR #273 adds private saved-search lifecycle with consent, quota, version and filter validation. PR #281 rejects agent failure transitions after worker-lease expiry, matching completion. PR-head and post-merge frontend/recovery checks passed. Authenticated query execution, durable quotas, distributed lease management and production agent runtime remain outstanding.
+
 ## Round321 — whole ecosystem research and implementation audit — 20 December 2026
 
 See [Round321 global ecosystem research and live implementation audit](./ROUND321_GLOBAL_ECOSYSTEM_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-20.md). Current canonical main contains selected member-profile (#265), discovery (#266), saved-search (#273), blocking (#271), notification-preference (#272), billing (#259), verification (#251), support (#244), membership (#245), chapter/event (#246/#249), messaging/media (#248), Wali/family (#239/#241), notification-outbox (#240), tenant lifecycle (#242), introductions (#233), MAC planning (#234), safety/appeal (#235) and agent policy/run lifecycle (#236/#237) contracts. Frontend preview and selected server foundations exist; they are not a complete authenticated application. Full source recovery, root build/API runtime, durable provider-backed workflows, operational MAC/MAD and autonomous agent, authenticated staging and country launch acceptance remain outstanding. Production **NO-GO**.
