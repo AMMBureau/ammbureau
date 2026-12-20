@@ -1,3 +1,7 @@
+## Latest ecosystem update — Round314 (20 December 2026)
+
+[Round314 global ecosystem implementation update](docs/ROUND314_GLOBAL_ECOSYSTEM_IMPLEMENTATION_UPDATE_2026-12-20.md) records the current research baseline and merged verification (#251), agent execution (#253), chapter membership (#254), event attendance (#255), media safety/retention (#256) and provider webhook inbox (#257) contracts. Their corrected PR-head checks passed; #257 post-merge frontend and recovery checks passed. These are domain contracts, not live services. Production remains **NO-GO**.
+
 ## Latest ecosystem update — Round309 (20 December 2026)
 
 [Round309 verification lifecycle delivery](docs/ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) records merged PR #251: reviewer assignment, information requests/resubmission, evidence-referenced approval/rejection, independent appeals and expiry. PR-head checks passed; post-merge checks are being monitored. This is a domain contract, not a live identity-verification service. Production remains **NO-GO**.
