@@ -1,3 +1,7 @@
+## Round309 — verification lifecycle — 20 December 2026
+
+See [Round309 verification delivery record](./ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md). PR #251 is merged and its PR-head navigation, frontend build/test and recovery-governance checks passed. The contract covers reviewer assignment, information requests/resubmission, evidence-referenced approval/rejection, independent appeals and expiry. It is not a live identity-verification service. Authenticated API integration, encrypted evidence storage, vendor processing, reviewer operations and retention remain outstanding. Production remains **NO-GO**.
+
 ## Round307–308 — parallel ecosystem delivery — 20 December 2026
 
 See [Round307–308 delivery record](./ROUND307_308_PARALLEL_DELIVERY_AND_HARDENING_2026-12-20.md). Canonical main now includes PR #244 support cases, #245 membership entitlements, #246 chapter events, #248 private messaging and #249 registration-closure hardening. All PR-head and post-merge frontend/navigation/recovery checks passed. These are domain contracts, not live services. Authenticated API integration, durable transactions, provider execution and runtime acceptance remain outstanding. Production remains **NO-GO**.
