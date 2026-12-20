@@ -1,6 +1,6 @@
 ## Round307–308 — parallel ecosystem delivery — 20 December 2026
 
-See [Round307–308 delivery record](./ROUND307_308_PARALLEL_DELIVERY_AND_HARDENING_2026-12-20.md). Canonical main now includes PR #244 support cases, #245 membership entitlements, #246 chapter events, #248 private messaging and #249 registration-closure hardening. All PR-head frontend/navigation/recovery checks passed. #249 post-merge frontend build/test was queued at report time. These are domain contracts, not live services. Authenticated API integration, durable transactions, provider execution and runtime acceptance remain outstanding. Production remains **NO-GO**.
+See [Round307–308 delivery record](./ROUND307_308_PARALLEL_DELIVERY_AND_HARDENING_2026-12-20.md). Canonical main now includes PR #244 support cases, #245 membership entitlements, #246 chapter events, #248 private messaging and #249 registration-closure hardening. All PR-head and post-merge frontend/navigation/recovery checks passed. These are domain contracts, not live services. Authenticated API integration, durable transactions, provider execution and runtime acceptance remain outstanding. Production remains **NO-GO**.
 
 ## Round306 — parallel ecosystem delivery — 20 December 2026
 
