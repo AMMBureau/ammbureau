@@ -35,7 +35,7 @@ export function updateNotificationPreference(record, command, actor, context = {
   };
 }
 
-export function shouldDeliverNotification(record, category, channel, urgency = "normal") {
+export function shouldDeliverNotification(record, category, channel) {
   if (!CATEGORIES.has(category) || !CHANNELS.has(channel)) return false;
   const enabled = record?.channelsByCategory?.[category]?.[channel] === true;
   return enabled;
