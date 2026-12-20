@@ -1,3 +1,7 @@
+## Latest agent hardening — Round323 (20 December 2026)
+
+[Round322–323 saved-search and agent lease hardening](docs/ROUND322_323_SAVED_SEARCH_AND_AGENT_LEASE_HARDENING_2026-12-20.md) records PR #273 private saved-search lifecycle, PR #281 expired worker-lease failure hardening and PR #283 malformed-lease fail-closed validation. PR-head and post-merge frontend/recovery checks passed. Authenticated search persistence and durable agent orchestration remain outstanding.
+
 ## Latest ecosystem audit — Round321 (20 December 2026)
 
 [Round321 global ecosystem research and live implementation audit](docs/ROUND321_GLOBAL_ECOSYSTEM_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-20.md) refreshes global product, privacy, Africa/EU jurisdiction, security, accessibility and AI-governance research against the current canonical implementation. It records verified merged lifecycle contracts (#259, #265, #266, #271, #272, #273 and earlier workstreams), exact operational boundaries, historical recovery/build blockers and parallel delivery priorities. Production remains **NO-GO**.
