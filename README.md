@@ -1,6 +1,6 @@
 ## Latest ecosystem update — Round310–313 (20 December 2026)
 
-[Round310–313 parallel ecosystem delivery](docs/ROUND310_313_PARALLEL_ECOSYSTEM_DELIVERY_2026-12-20.md) records merged PRs #253–#257: autonomous-agent execution, chapter membership, event waitlist/attendance, member media safety and provider webhook inbox. All PR-head and post-merge frontend/recovery checks passed. These are domain contracts, not live services. Production remains **NO-GO**.
+[Round310–313 parallel ecosystem delivery](docs/ROUND310_313_PARALLEL_ECOSYSTEM_DELIVERY_2026-12-20.md) records merged PRs #253–#258: autonomous-agent execution, chapter membership, event waitlist/attendance, member media safety, provider webhook inbox and versioned member consent ledger. All PR-head and post-merge frontend/recovery checks passed. These are domain contracts, not live services. Production remains **NO-GO**.
 
 ## Latest ecosystem update — Round309 (20 December 2026)
 
