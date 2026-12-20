@@ -1,3 +1,7 @@
+# Round309 — verification case lifecycle (20 December 2026)
+
+- [Round309 verification case lifecycle delivery](./ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) — reviewer workflow, evidence references, independent appeals, expiry, CI evidence and runtime boundaries.
+
 # Round307–308 — parallel ecosystem delivery (20 December 2026)
 
 - [Round307–308 parallel delivery and hardening](./ROUND307_308_PARALLEL_DELIVERY_AND_HARDENING_2026-12-20.md) — support cases, membership entitlements, chapter events, private messaging, registration closure hardening, CI evidence and remaining runtime work.
