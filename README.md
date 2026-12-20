@@ -1,3 +1,7 @@
+## Latest canonical update — Round290 (20 December 2026)
+
+[Round290 global ecosystem research and implementation audit](docs/ROUND290_GLOBAL_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_AUDIT_2026-12-20.md) maps the global marriage-service, trust/safety, privacy, multi-tenant security, accessibility, AI-governance and provider ecosystem against the live canonical tree. It distinguishes implemented repository foundations from preview-only UI, candidate-only recovery, documented architecture and missing live workflows. Main remains unprotected; root integrated build/API runtime and authenticated production acceptance remain absent. Production remains **NO-GO**.
+
 ## Latest canonical update — Round288 (20 December 2026)
 
 Round288 compared the `frontend/round23-product-source-candidate-2026-12-19` branch against current `main`. It is a preview/source-foundation snapshot, not the full Round23 application: it lacks the full product `App.tsx`, server bootstrap/routes/services/workers and root dependency graph, and several files are older than main's later tenant/privacy and Discover hardening. Do not wholesale merge it. Round286's Round118/123 artifact-integrity CI is passing; sequential source replay remains outstanding. Production remains **NO-GO**.
