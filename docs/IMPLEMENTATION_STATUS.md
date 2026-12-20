@@ -1,3 +1,7 @@
+## Round317–320 — profile, discovery, blocking and notification preferences — 20 December 2026
+
+PRs #265–#266 add reviewed profile lifecycle and fail-closed discovery eligibility. PRs #271–#272 add member-controlled blocking and per-category/channel notification preferences with essential-channel safeguards. Their exact merge commits and integration boundaries are recorded in [Round317–318](./ROUND317_318_MEMBER_PROFILE_AND_DISCOVERY_DELIVERY_2026-12-20.md) and [Round319–320](./ROUND319_320_SAFETY_BLOCKING_AND_NOTIFICATION_PREFERENCES_2026-12-20.md). PR-head frontend/navigation/recovery checks passed; #265/#266 post-merge checks passed. Live APIs, database query enforcement, durable workers and provider delivery remain outstanding. Production remains **NO-GO**.
+
 ## Round319–320 — member safety and notification preferences — 20 December 2026
 
 PR #271 adds member-controlled block/unblock with tenant and ownership checks; PR #272 adds category/channel notification preferences with essential-channel safeguards. Merge commits: `315244a02222d2373773424b61ede7ef155b887a` and `103e0c12879d3444039ff4cc61ddb2241cb5f995`. PR-head frontend/navigation/recovery checks passed. Live block enforcement across all query and delivery paths, authenticated preference APIs, durable outbox and provider delivery remain outstanding. Production remains **NO-GO**.
