@@ -2,14 +2,16 @@
 
 ## Executive status
 
+> **Status refresh:** This report's initial snapshot is superseded for post-merge billing and PR triage by [Round316](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md). PR #259 is now merged and post-merge checks passed; duplicate documentation PRs #260–#262 were closed without merging.
+
 This report is the current evidence snapshot after inspecting the live GitHub repository and recent CI runs. It supersedes earlier round snapshots where repository state differs.
 
 - Repository: https://github.com/AMMBureau/ammbureau
 - Default branch: `main`
-- Latest observed pre-merge main commit: `a98ba625d29a229a7484467871f7d310a29ad12c` (merge of PR #257).
+- Initial research snapshot baseline: `a98ba625d29a229a7484467871f7d310a29ad12c` (main immediately after PR #257); subsequent merges and status corrections are recorded in Round316.
 - PR #258 (versioned member-consent ledger) was reviewed against its head commit `c03119c41571233f32226baa76c7eade25df688c`; all three PR workflows passed, it was non-draft and GitHub reported mergeable. It was squash-merged successfully as `2474418d1e0ba619aebb70d4af616750d5ec4a67`.
-- PR #259 (invoice/payment/refund reconciliation) remains open. Initial frontend build/typecheck passed, but one of 130 frontend contract tests failed in each test workflow because the overdue test fixture attempted to issue an invoice with a due date already in the past. The test fixture was corrected to issue the invoice at a pre-due-date clock value and then mark it overdue at the later clock value. First correction commit: `3a98c42353a4825531e30def37e8df6069da4121`. That rerun exposed a second fixture issue: the test helper did not supply the required billing-admin actor for invoice issue/void operations, and the overdue case needs a system actor. The helper and overdue test were corrected in commit `223db18d745ddccf92377deeee9a3fb2e81586a0`. No workflow runs or status checks are currently attached to this latest head; PR #259 remains open and must not be merged until fresh frontend build, contract, navigation and governance checks complete successfully. Latest main documentation checkpoint at the recheck was `4a1725c06492331a70f9fa3850e38ee50db1b515`.
-- The initial live audit found seven open PRs (#258, #259, #149, #37, #43, #59 and #60). A later live recheck found nine open PRs: #259, #260, #261, #262, #149, #37, #43, #59 and #60. PRs #260–#262 are documentation-only candidates; #260 and #261 had successful recovery-governance checks but GitHub reported them not mergeable, and #262 had no workflow run and was not mergeable. Do not merge any until the branch/base state and required checks are revalidated. Historical recovery drafts #37/#43/#59/#60 and #149 have documented provenance or byte-integrity holds; do not merge them as application source.
+- PR #259 (invoice/payment/refund reconciliation) was corrected in final head `223db18d745ddccf92377deeee9a3fb2e81586a0`; all three PR-head workflows passed, and it merged as `8274b0e7f6c215d58988ecbca69c4e5feb827341`. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. The helper remains a pure contract, not a payment provider or authenticated finance service. See [Round316](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md).
+- PR #259 is merged. Duplicate/stale documentation PRs #260–#262 were closed without merging because the canonical Round315 research/status report superseded them and their branches were stale/conflicting. Five historical recovery/design drafts remain open: #149, #37, #43, #59 and #60. They retain documented provenance or byte-integrity holds and must not be merged as application source.
 - Canonical root-level application integration, authenticated server/runtime verification and production release remain incomplete. Production remains **NO-GO**.
 
 ## 1. Global product and competitor research
@@ -132,6 +134,7 @@ These examples are not an exhaustive Africa compliance register. Before onboardi
 | #256 | Member media | Scanning and retention lifecycle | Live scanner/storage integration and operational deletion |
 | #257 | Integrations | Verified provider webhook inbox lifecycle | Production secrets, provider adapters and durable processing |
 | #258 | Privacy | Versioned consent ledger; merged in this checkpoint | Legal basis validation, persistence and downstream purpose enforcement |
+| #259 | Billing | Invoice issue, verified payment capture, partial/full refunds, disputes, overdue and void transitions | Payment provider execution, finance API authorization, tax/accounting and durable settlement |
 
 ### Existing repository foundations
 
