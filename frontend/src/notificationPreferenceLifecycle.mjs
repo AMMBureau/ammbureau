@@ -38,9 +38,10 @@ export function updateNotificationPreference(record, command, actor, context = {
 export function shouldDeliverNotification(record, category, channel, urgency = "normal") {
   if (!CATEGORIES.has(category) || !CHANNELS.has(channel)) return false;
   const enabled = record?.channelsByCategory?.[category]?.[channel] === true;
-  if (enabled) return true;
-  if (ESSENTIAL.has(category) && urgency === "critical") {
-    return [...CHANNELS].some((candidate) => record?.channelsByCategory?.[category]?.[candidate] === true);
-  }
-  return false;
+  return enabled;
+}
+
+export function hasEssentialDeliveryChannel(record, category) {
+  return ESSENTIAL.has(category) &&
+    [...CHANNELS].some((channel) => record?.channelsByCategory?.[category]?.[channel] === true);
 }
