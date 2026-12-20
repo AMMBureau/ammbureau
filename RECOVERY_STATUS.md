@@ -1,3 +1,7 @@
+## Round316 — billing lifecycle and current ecosystem status — 20 December 2026
+
+[Round316 report](docs/ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md) records PR #259 merged at `8274b0e7f6c215d58988ecbca69c4e5feb827341` after all three PR-head workflows passed. Invoice issue/capture/refund/dispute/overdue/void transitions are pure contracts; provider verification, payment execution, durable financial transactions and accounting remain server work. Post-merge checks were still running at report time. Production remains **NO-GO**.
+
 ## Round309 — verification case lifecycle — 20 December 2026
 
 [Round309 delivery record](docs/ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) records merged PR #251 and its CI evidence. Verification now has a pure lifecycle contract for review, evidence references, information requests, appeals and expiry. Authenticated API, encrypted evidence storage, reviewer queues, vendor integrations and retention remain outstanding. Production is **NO-GO**.
