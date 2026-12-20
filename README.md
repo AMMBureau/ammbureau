@@ -1,3 +1,15 @@
+## Latest ecosystem update — Round319 (20 December 2026)
+
+[Round319 profile and discovery delivery](docs/ROUND319_PROFILE_DISCOVERY_AND_GLOBAL_STATUS_2026-12-20.md) records merged PR #265 member-profile lifecycle and PR #266 tenant/consent-aware discovery eligibility, with PR-head and post-merge frontend/recovery checks passed. These are policy/domain contracts, not live authenticated profile or search services.
+
+## Latest ecosystem update — Round318 (20 December 2026)
+
+PR #266 merged at `b53037b366d689a0bc5d746ce369b6539892a47f`, adding tenant, mutual-consent, age-verification, country availability, block, safety-hold and visibility gates to discovery eligibility. Search API/query integration and runtime negative tests remain outstanding.
+
+## Latest ecosystem update — Round317 (20 December 2026)
+
+PR #265 merged at `8f09c828f98bb111cce94577b12e8e59d84aca99`, adding member profile draft/review/publication, visibility, pause/resume, safety hide and archive contracts. Authenticated profile APIs, field validation, consent persistence, secure media and transactional audit remain outstanding.
+
 ## Latest ecosystem update — Round316 (20 December 2026)
 
 [Round316 post-merge billing and ecosystem status](docs/ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md) records merged PR #259 (`8274b0e7f6c215d58988ecbca69c4e5feb827341`), invoice/refund lifecycle tests and their exact CI evidence. This is a domain contract, not a payment service. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. Production remains **NO-GO**.
