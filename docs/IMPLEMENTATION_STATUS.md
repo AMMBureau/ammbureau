@@ -1,3 +1,7 @@
+## Round323 — agent lease hardening — 20 December 2026
+
+See [Round323 report](./ROUND323_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md). PR #283 merged at `5191742f33dac44b569b0675e3c991521629c048`; agent completion/failure transitions now reject malformed/non-finite lease expiries as well as expired leases. PR-head frontend build/test, navigation and recovery checks passed; post-merge frontend build/test #50680501467 and recovery governance #50680501306 passed. Durable distributed lease persistence, fencing, atomic renewal, sandboxed execution and production worker runtime remain outstanding. Production remains **NO-GO**.
+
 ## Round322 — autonomous-agent lease hardening — 20 December 2026
 
 See [Round322 agent lease hardening and post-merge verification](./ROUND322_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md). PR #281 is merged at `1cc2549be5aeb50c0f847a8fc38d9c41fe2bd447`; failure transitions now reject expired worker leases. PR-head frontend navigation/build/test/recovery checks and post-merge frontend build/test #50680341997 and recovery governance #50680342095 passed. This remains a pure state-machine contract; durable orchestration, atomic distributed leases/budgets, signed approvals, sandboxed tools, connectors, monitoring and live authenticated runtime remain outstanding. Production **NO-GO**.
