@@ -23,7 +23,13 @@ Post-merge verification is complete:
 
 This confirms the merged helper passes the current frontend/contract and recovery workflow scope. It does not establish a live payment provider, authenticated finance API or production settlement.
 
-## 2. Scope and implementation boundary
+## 2. Subsequent profile and discovery work
+
+- PR #265 merged at `8f09c828f98bb111cce94577b12e8e59d84aca99`: member profile draft/review/publication, visibility, pause/resume, safety hide and archive.
+- PR #266 merged at `b53037b366d689a0bc5d746ce369b6539892a47f`: discovery eligibility gates for tenant, mutual consent, age verification, country availability, blocks, safety holds, visibility and active introductions.
+- Both PR-head checks passed; post-merge frontend build/test run #50679228248 and recovery-governance run #50679228167 passed.
+
+## 3. Scope and implementation boundary
 
 The invoice helper is a pure domain contract. It does not:
 - Execute card, bank or wallet charges/refunds.
