@@ -1,3 +1,7 @@
+## Round314 — global ecosystem implementation update — 20 December 2026
+
+See [Round314 global ecosystem implementation update](./ROUND314_GLOBAL_ECOSYSTEM_IMPLEMENTATION_UPDATE_2026-12-20.md). Main includes tested lifecycle contracts for verification/appeals, autonomous-agent run state, chapter membership, event attendance/waitlists, media scanning/retention and provider webhook inbox. PRs #251–#257 were merged after PR-head checks; #257 post-merge frontend and recovery checks passed. These remain pure domain contracts. Authenticated API integration, durable transactions, provider execution, complete root app build, staging and production acceptance remain outstanding. Production remains **NO-GO**.
+
 ## Round309 — verification lifecycle — 20 December 2026
 
 See [Round309 verification delivery record](./ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md). PR #251 is merged and its PR-head navigation, frontend build/test and recovery-governance checks passed. The contract covers reviewer assignment, information requests/resubmission, evidence-referenced approval/rejection, independent appeals and expiry. It is not a live identity-verification service. Authenticated API integration, encrypted evidence storage, vendor processing, reviewer operations and retention remain outstanding. Production remains **NO-GO**.
