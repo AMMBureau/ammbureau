@@ -44,7 +44,7 @@ test("failed requests can retry within a bounded attempt count", () => {
   assert.equal(retried.status, "processing");
   assert.equal(retried.attempts, 2);
   const failedAgain = step(retried, "fail", officer, { reasonCode: "TIMEOUT" });
-  const retriedAgain = step(failedAgain, "retry", officer, {}, { maxAttempts: 2 });
+  const retriedAgain = step(failedAgain, "retry", officer, {}, { maxAttempts: 3 });
   assert.equal(retriedAgain.attempts, 3);
   assert.throws(() => step(step(retriedAgain, "fail", officer, { reasonCode: "TIMEOUT" }), "retry", officer, {}, { maxAttempts: 3 }), /RETRY_LIMIT_REACHED/);
 });
