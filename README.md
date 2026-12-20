@@ -1,3 +1,7 @@
+## Latest whole-ecosystem research — Round326 (20 December 2026)
+
+[Round326 global research and live implementation audit](docs/ROUND326_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-20.md) refreshes the full AMMB product architecture, global marriage-platform benchmark, EU/African privacy baseline, OWASP/WCAG/NIST standards, verified implementation inventory after PR #288/#289/#291, recovery blockers and parallel delivery plan. PR #291 merged at `a54304ea8d4f319616f350896e2710d386b35051`; PR-head and post-merge recovery-governance checks passed (post-merge run #50681632528). Production remains **NO-GO**.
+
 ## Latest authentication update — Round325 (20 December 2026)
 
 [Round325 account security, MFA and session lifecycle](docs/ROUND325_ACCOUNT_SECURITY_MFA_SESSION_LIFECYCLE_2026-12-20.md) records PR #289: sessionVersion-based revocation, fresh step-up authentication, MFA enrollment, one-time recovery codes, recovery-code rotation, alternate-factor MFA disable and password-change session invalidation. PR-head and post-merge frontend/recovery checks passed. TOTP/passkey cryptography, KMS, JWT/session integration and live authenticated routes remain outstanding.
