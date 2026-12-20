@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { transitionVerificationCase } from "./verificationCaseLifecycle.mjs";
+const context = { now: "2026-12-20T12:00:00.000Z", auditEventId: "audit-1" };
+const member = { id: "member-1", tenantId: "tenant-1", role: "member" };
+const reviewer = { id: "reviewer-1", tenantId: "tenant-1", role: "verification-reviewer" };
+const independent = { id: "reviewer-2", tenantId: "tenant-1", role: "independent-reviewer" };
+const base = () => ({ id: "verification-1", tenantId: "tenant-1", memberId: "member-1", verificationType: "identity", status: "submitted" });
+const step = (record, type, actor, fields = {}, extra = {}) => transitionVerificationCase(record, { type, ...fields }, actor, { ...context, ...extra });
+test("reviewer can request information and member can resubmit opaque evidence references", () => {
+  const reviewing = step(base(), "start-review", reviewer);
+  const waiting = step(reviewing, "request-information", reviewer, { reasonCode: "DOCUMENT_UNCLEAR", dueAt: "2026-12-25T12:00:00.000Z" });
+  const submitted = step(waiting, "submit-information", member, { evidenceRefs: ["vault-ref-1"] });
+  assert.equal(submitted.status, "submitted");
+  assert.deepEqual(submitted.submittedEvidenceRefs, ["vault-ref-1"]);
+});
+test("approval requires assigned reviewer and evidence references", () => {
+  const reviewing = step(base(), "start-review", reviewer);
+  assert.throws(() => step(reviewing, "approve", { ...reviewer, id: "reviewer-2" }, { reasonCode: "MATCHED", evidenceRefs: ["vault-1"] }), /ASSIGNED_REVIEWER_REQUIRED/);
+  assert.throws(() => step(reviewing, "approve", reviewer, { reasonCode: "MATCHED", evidenceRefs: [] }), /EVIDENCE_REFERENCES_REQUIRED/);
+  assert.equal(step(reviewing, "approve", reviewer, { reasonCode: "MATCHED", evidenceRefs: ["vault-1"] }).status, "approved");
+});
+test("appeals require subject and independent reviewer distinct from original reviewer", () => {
+  const reviewing = step(base(), "start-review", reviewer);
+  const rejected = step(reviewing, "reject", reviewer, { reasonCode: "MISMATCH", evidenceRefs: ["vault-1"] });
+  const appealed = step(rejected, "appeal", member, { reasonCode: "DOCUMENT_CORRECTED" });
+  assert.throws(() => step(appealed, "resolve-appeal", reviewer, { outcome: "reverse", reasonCode: "REVIEW" }), /INDEPENDENT_REVIEWER_REQUIRED/);
+  assert.throws(() => step(appealed, "resolve-appeal", { ...independent, id: "reviewer-1" }, { outcome: "reverse", reasonCode: "REVIEW" }), /ORIGINAL_REVIEWER_CANNOT_HEAR_APPEAL/);
+  assert.equal(step(appealed, "resolve-appeal", independent, { outcome: "reverse", reasonCode: "NEW_EVIDENCE" }).status, "approved");
+});
+test("tenant, expiry and audit boundaries fail closed", () => {
+  assert.throws(() => step(base(), "start-review", { ...reviewer, tenantId: "tenant-2" }), /TENANT_SCOPE_MISMATCH/);
+  assert.throws(() => step({ ...base(), expiresAt: "2026-12-21T12:00:00.000Z" }, "expire", { id: "system", tenantId: "tenant-1", role: "system" }), /VERIFICATION_NOT_EXPIRED/);
+  assert.equal(step({ ...base(), expiresAt: "2026-12-19T12:00:00.000Z" }, "expire", { id: "system", tenantId: "tenant-1", role: "system" }).status, "expired");
+  assert.throws(() => transitionVerificationCase(base(), { type: "start-review" }, reviewer, { now: context.now }), /INVALID_AUDIT_EVENT_ID/);
+});
