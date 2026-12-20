@@ -1,3 +1,7 @@
+# Round301 — additional ecosystem workstream delivery (20 December 2026)
+
+- [Round301 additional workstream delivery](./ROUND301_ADDITIONAL_WORKSTREAM_DELIVERY_2026-12-20.md) — merged Wali/family consent, notification outbox lifecycle and tenant lifecycle/offboarding contracts; verification evidence, integration boundaries and remaining runtime work.
+
 # Round296 — parallel ecosystem workstream implementation status (20 December 2026)
 
 - [Round296 parallel workstream implementation status](./ROUND296_PARALLEL_WORKSTREAM_IMPLEMENTATION_STATUS_2026-12-20.md) — merged PRs #233–#237 across introductions/privacy, MAC deployment planning, safety/appeals and autonomous-agent guardrails; CI evidence, integration boundaries and remaining parallel workstreams.

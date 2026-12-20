@@ -1,3 +1,7 @@
+## Round301 — additional ecosystem workstreams — 20 December 2026
+
+See [Round301 delivery record](./ROUND301_ADDITIONAL_WORKSTREAM_DELIVERY_2026-12-20.md). Canonical main now includes CI-tested domain contracts for Wali/family consent (#239), notification outbox lease/retry/dead-letter lifecycle (#240) and tenant activation/suspension/offboarding/deletion gates (#242). PR #241 adds Wali expiry/scope hardening and merged at `f67e524f7166337e600481141565fb1d82b26504` after all PR-head checks passed; post-merge checks are being monitored. These helpers are not live invitation, notification, tenant provisioning or erasure services. Authenticated API integration, durable transactions, provider/worker execution and runtime acceptance remain outstanding. Production remains **NO-GO**.
+
 ## Round296 — parallel workstream implementation status — 20 December 2026
 
 See [Round296 delivery record](./ROUND296_PARALLEL_WORKSTREAM_IMPLEMENTATION_STATUS_2026-12-20.md). Canonical main now includes CI-tested domain contracts for introduction lifecycle, data-rights review/erasure gates, MAC provider-neutral deployment plans, safety-case/appeal transitions, autonomous-agent action policy and independent-review separation (PRs #233–#237). Frontend build/test and recovery-governance checks passed on their PR heads; this does not prove live authenticated API, database, provider, agent or production operation. Root integrated runtime, full frontend source recovery, operational MAC/MAD and authenticated end-to-end workflows remain outstanding. Production remains **NO-GO**.

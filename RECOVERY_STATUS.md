@@ -1,3 +1,7 @@
+## Round301 — Wali, notification and tenant workstreams — 20 December 2026
+
+[Round301 delivery record](docs/ROUND301_ADDITIONAL_WORKSTREAM_DELIVERY_2026-12-20.md) records merged PRs #239, #240 and #242: scoped Wali consent, notification outbox lease/retry lifecycle and guarded tenant provisioning/offboarding/deletion contracts. Their PR-head and post-merge frontend/recovery checks passed. PR #241 hardens malformed Wali expiry and scope handling; it merged at `f67e524f7166337e600481141565fb1d82b26504` after all PR-head checks passed, with post-merge checks being monitored. No live service or production readiness is claimed.
+
 ## Round296 — parallel workstream implementation status — 20 December 2026
 
 [Round296 delivery record](docs/ROUND296_PARALLEL_WORKSTREAM_IMPLEMENTATION_STATUS_2026-12-20.md) records merged PRs #233–#237: introduction/privacy lifecycle contracts, MAC provider-neutral deployment-plan validation, safety-case lifecycle, autonomous-agent action-policy guardrails and independent-review separation. PR-head frontend/build and recovery checks passed; post-merge checks for #233–#236 passed and #237 post-merge checks were pending at record time. These contracts do not establish live API/runtime operation. Production remains **NO-GO**.
