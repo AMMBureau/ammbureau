@@ -1,3 +1,7 @@
+## Round267 — Discover country search ISO prefix support — 20 December 2026
+
+The country search now matches partial ISO alpha-2 code prefixes as well as normalized country names. Added direct tests for all 249 entries, unique uppercase two-letter codes, immutable records, exact/prefix lookup, accent/case normalization, whitespace and empty results. This remains a local preview; saved preferences and live member discovery are not implemented. CI verification pending. Production remains **NO-GO**.
+
 ## Round266 — current main and frontend CI reconciliation — 20 December 2026
 
 PRs #192 and #193 added accessible removable Discover selections and preserved them across navigation; PR-head and post-merge frontend build/contracts, navigation and governance checks passed. PRs #178 and #169 were subsequently merged as documentation/evidence only, with their post-merge governance checks passing. Remaining open recovery PRs are #149, #60, #59, #43 and #37, each still held for provenance/completeness or implementation gaps. Main remains unprotected and needs administrator action. The frontend remains a preview, not the complete authenticated product. Root app build, backend runtime, autonomous agent, MAC deployment lifecycle and live MongoDB acceptance remain outstanding. Production remains **NO-GO**.
