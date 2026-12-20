@@ -468,3 +468,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round288 — product source candidate branch versus main (20 December 2026)
 - [Round288 product-source branch comparison](./ROUND288_PRODUCT_SOURCE_BRANCH_VS_MAIN_AUDIT_2026-12-20.md) — byte-level comparison of the Round23-named GitHub candidate branch against current main; confirms it is a partial preview/source-foundation snapshot with older files and no full application bootstrap, so it must not be merged wholesale.
+
+
+## Round288 — product-source candidate branch versus canonical main (20 December 2026)
+- [Round288 product-source branch comparison](./ROUND288_PRODUCT_SOURCE_BRANCH_VS_MAIN_AUDIT_2026-12-20.md) — byte-level tree/blob comparison; preserves later mainline country, Discover, tenant/privacy and active-request hardening and rejects wholesale promotion of the incomplete preview branch.
