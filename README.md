@@ -1,3 +1,7 @@
+## Latest ecosystem update — Round316 (20 December 2026)
+
+[Round316 post-merge billing and ecosystem status](docs/ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md) records merged PR #259 (`8274b0e7f6c215d58988ecbca69c4e5feb827341`), invoice/refund lifecycle tests and their exact CI evidence. This is a domain contract, not a payment service. Post-merge checks were still running at report time. Production remains **NO-GO**.
+
 ## Latest ecosystem update — Round309 (20 December 2026)
 
 [Round309 verification lifecycle delivery](docs/ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) records merged PR #251: reviewer assignment, information requests/resubmission, evidence-referenced approval/rejection, independent appeals and expiry. PR-head checks passed; post-merge checks are being monitored. This is a domain contract, not a live identity-verification service. Production remains **NO-GO**.
