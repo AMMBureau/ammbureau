@@ -13,6 +13,8 @@ The repository has progressed since the earlier audit. Verified merged work now 
 
 For #265, #266, #271, #272 and #273, the inspected PR-head frontend/navigation/recovery checks passed. Post-merge frontend build/test and recovery-governance checks were verified for #265, #266, #271, #272 and #273. For #259, PR-head checks and post-merge frontend build/test plus recovery governance passed. The contracts remain deliberately separate from live service claims.
 
+The agent foundation includes policy guardrails and separation of duties (#236/#237), execution state lifecycle (#253), and expired-lease failure hardening (#281). It is not yet a live authenticated multi-dimensional autonomous agent.
+
 The complete recovered application source is not integrated as one coherent root application. The repository still requires historical source reconciliation, complete root build/API bootstrap, authenticated MongoDB-backed workflows, production agent runtime, operational MAC/MAD and authenticated staging acceptance. Production remains NO-GO.
 
 ## 1. Whole ecosystem product architecture
@@ -143,7 +145,7 @@ The agent must have authenticated user/staff identity, explicit tenant scope, le
 | Introductions/privacy | #233: lifecycle contract | Authenticated matching/acceptance and privacy enforcement |
 | MAC deployment | #234: provider-neutral planning | Vault, provider adapters, live deployment registry and orchestration |
 | Safety/appeals | #235: case/appeal contracts | Full moderation runtime, evidence custody and independent review |
-| Agent | #236/#237: policy and run-lifecycle foundations | Operational orchestrator, integrations, sandbox and monitoring |
+| Agent | #236/#237 policy and separation of duties; #253 execution-run lifecycle; #281 expired-lease failure hardening | Authenticated orchestrator, signed approvals, durable queue/leases, sandboxed tools, atomic budgets, monitoring and kill switch |
 
 PR-head and post-merge CI evidence is recorded in the corresponding delivery reports and GitHub workflow runs. The test scope is the isolated frontend workspace, pure lifecycle helpers and selected governance/tenant/privacy contracts. It does not certify full application operation.
 
