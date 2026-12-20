@@ -1,3 +1,7 @@
+## Round315 — current whole-ecosystem checkpoint (20 December 2026)
+
+[Whole ecosystem global research and implementation checkpoint](docs/ROUND315_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_IMPLEMENTATION_CHECKPOINT_2026-12-20.md) supersedes older summary statements about workflow coverage and records the current lifecycle modules. PRs #244–#258 include support, membership, chapters/events, messaging, verification, tenant-scoped agent execution, media retention, verified provider webhook inbox and member consent contracts. Recent frontend build/test and recovery-governance checks pass, but the root application/API integration, authenticated runtime and production acceptance remain incomplete. PR #259 invoice reconciliation remains under test remediation. `main` remains unprotected. Production remains **NO-GO**.
+
 ## Latest ecosystem update — Round309 (20 December 2026)
 
 [Round309 verification lifecycle delivery](docs/ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) records merged PR #251: reviewer assignment, information requests/resubmission, evidence-referenced approval/rejection, independent appeals and expiry. PR-head checks passed; post-merge checks are being monitored. This is a domain contract, not a live identity-verification service. Production remains **NO-GO**.
