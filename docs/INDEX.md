@@ -448,3 +448,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round280 — current main build and source boundary (20 December 2026)
 - [Round280 current-main verification](./ROUND280_CURRENT_MAIN_BUILD_AND_SOURCE_BOUNDARY_2026-12-20.md) — confirms the preview frontend and selected server foundations now present on main, successful post-merge frontend build/test and governance runs, 249 assigned ISO alpha-2 catalogue entries, and the remaining full-application integration/release blockers.
+
+
+## Round281 — post-merge CI and candidate hold audit (20 December 2026)
+- [Round281 post-merge CI and candidate hold audit](./ROUND281_POST_MERGE_CI_AND_CANDIDATE_HOLD_AUDIT_2026-12-20.md) — records PR #216 merge and passing post-merge governance, current open-candidate dispositions, unresolved Round221 patch identity, remaining archive/source integration work and production NO-GO gates.

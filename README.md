@@ -1,3 +1,7 @@
+## Latest canonical update — Round281 (20 December 2026)
+
+Round280 / PR #216 merged at `0e2ec1ef955166560f383ce519f2334e6eb36f21`; PR-head tenant/privacy and recovery-governance checks passed, and post-merge governance run `50601379995` passed. Round281 records current candidate holds, the unresolved Round221 patch identity mismatch, exact source-recovery and integration sequence, and the production NO-GO boundary. The preview frontend and selected server foundations are not the complete authenticated application; production remains **NO-GO**.
+
 ## Latest canonical update — Round280 (20 December 2026)
 
 The current-main source boundary and CI recheck are recorded in [Round280](docs/ROUND280_CURRENT_MAIN_BUILD_AND_SOURCE_BOUNDARY_2026-12-20.md). Canonical `main` contains a buildable frontend preview workspace and selected tenant/privacy server foundations, but still lacks the complete root application dependency graph and full server bootstrap/routes/services/workers. The 249-entry assigned ISO alpha-2 country catalogue and its post-merge frontend build/tests are verified. Round279 (#215) is merged and its governance/tenant-contract CI passed. Recovery candidates #37, #43, #59, #60 and #149 remain unmerged; PR #149 has an unresolved patch-blob mismatch. Production remains **NO-GO**.
