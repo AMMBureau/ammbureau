@@ -1,3 +1,7 @@
+## Latest ecosystem audit — Round321 (20 December 2026)
+
+[Round321 global ecosystem research and live implementation audit](docs/ROUND321_GLOBAL_ECOSYSTEM_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-20.md) refreshes global product, privacy, Africa/EU jurisdiction, security, accessibility and AI-governance research against the current canonical implementation. It records verified merged lifecycle contracts (#259, #265, #266, #271, #272, #273 and earlier workstreams), exact operational boundaries, historical recovery/build blockers and parallel delivery priorities. Production remains **NO-GO**.
+
 ## Latest ecosystem update — Round317–320 (20 December 2026)
 
 [Round317–318 member profile and discovery delivery](docs/ROUND317_318_MEMBER_PROFILE_AND_DISCOVERY_DELIVERY_2026-12-20.md) records PR #265 (reviewed profile lifecycle) and #266 (tenant/consent/age/country/block/safety-aware discovery eligibility). [Round319–320 safety and notification delivery](docs/ROUND319_320_SAFETY_BLOCKING_AND_NOTIFICATION_PREFERENCES_2026-12-20.md) records PR #271 (member blocking) and #272 (notification channel preferences). All four PR-head frontend/navigation/recovery checks passed; #265/#266 post-merge frontend/recovery checks also passed. These are domain contracts, not complete live services. Production remains **NO-GO**.
