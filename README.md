@@ -1,3 +1,7 @@
+## Latest authentication update — Round325 (20 December 2026)
+
+[Round325 account security, MFA and session lifecycle](docs/ROUND325_ACCOUNT_SECURITY_MFA_SESSION_LIFECYCLE_2026-12-20.md) records PR #289: sessionVersion-based revocation, fresh step-up authentication, MFA enrollment, one-time recovery codes, recovery-code rotation, alternate-factor MFA disable and password-change session invalidation. PR-head and post-merge frontend/recovery checks passed. TOTP/passkey cryptography, KMS, JWT/session integration and live authenticated routes remain outstanding.
+
 ## Latest agent hardening — Round324 (20 December 2026)
 
 [Round324 autonomous-agent worker lease renewal](docs/ROUND324_AUTONOMOUS_AGENT_WORKER_LEASE_RENEWAL_2026-12-20.md) records merged PR #288 (`89807d1f3f5e75613c953f3a92b2ef006c1d6564`): a worker may renew only its own valid, unexpired lease to a strictly later expiry. All PR-head and post-merge frontend/recovery checks passed. Atomic distributed renewal and fencing remain server-runtime work. Production remains **NO-GO**.

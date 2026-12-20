@@ -1,3 +1,7 @@
+# Round325 — account security, MFA and session lifecycle (20 December 2026)
+
+- [Round325 account security, MFA and session lifecycle](./ROUND325_ACCOUNT_SECURITY_MFA_SESSION_LIFECYCLE_2026-12-20.md) — PR #289, sessionVersion revocation, step-up, MFA/recovery controls, CI evidence and server integration boundary.
+
 # Round324 — autonomous-agent worker lease renewal (20 December 2026)
 
 - [Round324 autonomous-agent worker lease renewal](./ROUND324_AUTONOMOUS_AGENT_WORKER_LEASE_RENEWAL_2026-12-20.md) — PR #288, renewal invariants, regression coverage, CI evidence and distributed-runtime requirements.

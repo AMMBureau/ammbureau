@@ -126,6 +126,7 @@ The agent must have authenticated user/staff identity, explicit tenant scope, le
 
 | Area | Verified implementation | Remaining runtime boundary |
 |---|---|---|
+| Authentication/security | #289: sessionVersion revocation, step-up, MFA enrollment/recovery, password-change invalidation | TOTP/passkey cryptography, KMS, JWT/session middleware, refresh-token rotation and authenticated routes |
 | Member profile | #265: allowlisted edits, review, visibility, pause/archive/hide | Authenticated CRUD, durable profile/media, consent transactions |
 | Discovery | #266: tenant/consent/age/country/block/safety eligibility | Trusted server facts, database filtering, ranking, browser journey |
 | Saved searches | #273: private versioned lifecycle, consent/quota/filter validation | Persistence, scheduled alerts, query execution, quota concurrency |
@@ -143,7 +144,7 @@ The agent must have authenticated user/staff identity, explicit tenant scope, le
 | Introductions/privacy | #233: lifecycle contract | Authenticated matching/acceptance and privacy enforcement |
 | MAC deployment | #234: provider-neutral planning | Vault, provider adapters, live deployment registry and orchestration |
 | Safety/appeals | #235: case/appeal contracts | Full moderation runtime, evidence custody and independent review |
-| Agent | #236/#237: policy and run-lifecycle foundations | Operational orchestrator, integrations, sandbox and monitoring |
+| Agent | #236/#237 policy and separation of duties; #253 execution-run lifecycle; #281/#283 expiry hardening; #288 worker lease renewal | Authenticated orchestrator, signed approvals, durable queue/leases, sandboxed tools, atomic budgets, monitoring and kill switch |
 
 PR-head and post-merge CI evidence is recorded in the corresponding delivery reports and GitHub workflow runs. The test scope is the isolated frontend workspace, pure lifecycle helpers and selected governance/tenant/privacy contracts. It does not certify full application operation.
 

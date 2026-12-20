@@ -1,3 +1,7 @@
+## Round325 — account security, MFA and session lifecycle — 20 December 2026
+
+PR #289 merged at `4ef856f8c21cf170af70b6cffce2ca71bd24967a`. The contract covers sessionVersion revocation, ten-minute step-up freshness, privileged revocation, MFA enrollment with unexpired encrypted pending secret, one-time hashed recovery codes, unique recovery-code rotation, alternate-factor MFA disable and password-change invalidation. PR-head frontend/navigation/recovery checks and post-merge frontend/recovery checks passed. TOTP/passkey cryptography, KMS, JWT/session middleware, token rotation and authenticated APIs remain outstanding. Production remains **NO-GO**.
+
 ## Round324 — autonomous-agent worker lease renewal — 20 December 2026
 
 See [Round324 report](./ROUND324_AUTONOMOUS_AGENT_WORKER_LEASE_RENEWAL_2026-12-20.md). PR #288 merged at `89807d1f3f5e75613c953f3a92b2ef006c1d6564`; only the current worker may renew its matching live lease, and the new expiry must be valid and strictly later. PR-head and post-merge frontend build/test plus recovery-governance checks passed. Atomic distributed lease renewal, fencing tokens, durable queues and production agent runtime remain outstanding. Production remains **NO-GO**.
