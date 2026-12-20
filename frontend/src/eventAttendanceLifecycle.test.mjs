@@ -5,12 +5,12 @@ const context = { now: "2026-12-20T12:00:00.000Z", auditEventId: "audit-1" };
 const member = { id: "member-1", tenantId: "tenant-1", chapterId: "chapter-1", role: "member" };
 const organizer = { id: "organizer-1", tenantId: "tenant-1", chapterId: "chapter-1", role: "chapter-organizer" };
 const event = () => ({ id: "event-1", tenantId: "tenant-1", chapterId: "chapter-1", status: "published", startsAt: "2026-12-21T12:00:00.000Z", endsAt: "2026-12-21T14:00:00.000Z", capacity: 1, waitlistEnabled: true });
-const create = (extra = {}) => createEventRegistration(event(), { registrationId: "registration-1", memberId: "member-1", idempotencyKey: "idem-1" }, member, { ...context, registrationOpen: true, memberEligible: true, alreadyRegistered: false, confirmedCount: 0, ...extra });
+const create = (extra = {}) => { const { event: eventOverrides = {}, ...contextOverrides } = extra; return createEventRegistration({ ...event(), ...eventOverrides }, { registrationId: "registration-1", memberId: "member-1", idempotencyKey: "idem-1" }, member, { ...context, registrationOpen: true, memberEligible: true, alreadyRegistered: false, confirmedCount: 0, ...contextOverrides }); };
 const step = (registration, type, actor, fields = {}, extra = {}) => transitionEventRegistration(event(), registration, { type, ...fields }, actor, { ...context, ...extra });
 test("event registration confirms within capacity and queues overflow on waitlist", () => {
   assert.equal(create().status, "confirmed");
   assert.equal(create({ confirmedCount: 1 }).status, "waitlisted");
-  assert.throws(() => create({ confirmedCount: 1, event: { ...event(), waitlistEnabled: false } }), /EVENT_FULL/);
+  assert.throws(() => create({ confirmedCount: 1, event: { waitlistEnabled: false } }), /EVENT_FULL/);
 });
 test("waitlist promotion requires available capacity and chapter staff", () => {
   const waiting = create({ confirmedCount: 1 });
