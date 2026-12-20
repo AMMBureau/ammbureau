@@ -2,6 +2,8 @@ const PROHIBITED_AGGREGATION_STAGES = new Set([
   '$lookup', '$unionWith', '$graphLookup', '$out', '$merge',
   '$search', '$searchMeta', '$geoNear', '$vectorSearch', '$changeStream',
   '$collStats', '$indexStats', '$documents',
+  // Global/server introspection stages cannot be made tenant-safe by a prepended $match.
+  '$currentOp', '$planCacheStats', '$listLocalSessions', '$listSessions',
 ]);
 
 export function hasUnsafeTenantAggregation(pipeline) {
