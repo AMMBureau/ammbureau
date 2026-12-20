@@ -1,3 +1,7 @@
+## Latest canonical update — Round283 (20 December 2026)
+
+PR #219 merged at `bc43531c34128e83b76d005ab99f37b15f46f4ad`, adding safe tab-session persistence for Discover country selections. PR-head frontend navigation, TypeScript/Vite build and contract tests, and recovery governance all passed. This remains preview-only: no authenticated profile persistence or live server discovery filtering. Round283 records exact verification and outstanding integration/recovery gates; production remains **NO-GO**.
+
 ## Latest canonical update — Round281 (20 December 2026)
 
 Round280 / PR #216 merged at `0e2ec1ef955166560f383ce519f2334e6eb36f21`; PR-head tenant/privacy and recovery-governance checks passed, and post-merge governance run `50601379995` passed. Round281 records current candidate holds, the unresolved Round221 patch identity mismatch, exact source-recovery and integration sequence, and the production NO-GO boundary. The preview frontend and selected server foundations are not the complete authenticated application; production remains **NO-GO**.
