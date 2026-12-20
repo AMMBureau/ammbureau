@@ -46,6 +46,14 @@ The key distinction remains:
 
 The complete recovered product source is still not integrated as one coherent application. The preview frontend is not the full product frontend; selected server models/helpers are not a complete API/bootstrap/worker runtime. Main branch protection remains an administrator action.
 
+## 3A. Round317–318 member profile and discovery contracts
+
+Two additional parallel workstreams merged after PR #259:
+- PR #265 adds a reviewed member profile lifecycle contract, including controlled field updates, verification/consent gates, reviewer separation, visibility modes, pause/resume, safety hide and archive. Merge commit: `8f09c828f98bb111cce94577b12e8e59d84aca99`.
+- PR #266 adds a fail-closed discovery eligibility policy for profile state/visibility, tenant scope, both participants' consent, age eligibility/verification, country availability, blocks, safety holds, chapter visibility and existing introduction state. Merge commit: `b53037b366d689a0bc5d746ce369b6539892a47f`.
+
+Both PR-head build, navigation and recovery checks passed. Post-merge build/test and recovery-governance checks passed for the observed merge commits. The profile helper stores changed field identifiers rather than profile values; the discovery policy requires trusted server-derived facts and does not infer sensitive traits. Authenticated profile APIs, persistent consent, secure media, database discovery queries and runtime acceptance remain outstanding.
+
 ## 4. Global research baselines to apply during integration
 
 Use the maintained research baseline in [Round290](./ROUND290_GLOBAL_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_AUDIT_2026-12-20.md) and [Round315](./ROUND315_GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_REMEDIATION_2026-12-20.md). Current external baselines include:
