@@ -14,3 +14,11 @@ Added direct tests for leading/trailing whitespace, case-insensitive partial mat
 
 ## Boundary
 This is a local navigation usability fix only. Preview navigation roles remain non-authoritative; no permission or backend behavior is introduced. Production remains **NO-GO**.
+
+## CI verification
+
+- PR-head TypeScript/Vite build and frontend contract tests: `50587806826` — passed.
+- PR-head navigation unit tests: `50587806861` — passed.
+- PR-head recovery documentation invariants: `50587806863` — passed.
+
+The first CI attempts correctly exposed two integration gaps: the new `.mjs` export needed a matching `.d.mts` TypeScript declaration, and an existing source-contract test still asserted the old inline filtering expression. Both were fixed; the final runs above passed. The earlier failed runs are not counted as successful verification.
