@@ -1,3 +1,7 @@
+## Round322 — private saved-search lifecycle (20 December 2026)
+
+- [Round322 saved-search and member-journey status](./ROUND322_SAVED_SEARCH_AND_CURRENT_MEMBER_JOURNEY_STATUS_2026-12-20.md) — PR #273, private search, consent/quota/filter validation, CI evidence and remaining runtime integration.
+
 ## Round319–320 — safety blocking and notification preferences (20 December 2026)
 
 - [Round319–320 safety blocking and notification preference delivery](./ROUND319_320_SAFETY_BLOCKING_AND_NOTIFICATION_PREFERENCES_2026-12-20.md) — PR #271 member-controlled blocking and PR #272 per-category/channel notification preferences, verification evidence and remaining runtime integration.
