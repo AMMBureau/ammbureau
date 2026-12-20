@@ -17,7 +17,7 @@
 - PR #239 frontend navigation, frontend build/test and recovery-governance checks passed; post-merge frontend and recovery checks passed.
 - PR #240 frontend navigation, frontend build/test and recovery-governance checks passed; post-merge frontend and recovery checks passed.
 - PR #242 frontend navigation, frontend build/test and recovery-governance checks passed; post-merge frontend and recovery checks passed.
-- PR #241 is a follow-up hardening change for malformed Wali invitation expiry and scope validation. Earlier CI attempts exposed test/helper syntax defects; those were corrected, and the latest PR-head workflows were still running when this record was prepared.
+- PR #241 hardened malformed Wali invitation expiry and scope validation; earlier CI attempts exposed syntax defects that were corrected. Its latest PR-head frontend navigation, frontend build/test and recovery-governance checks all passed, and it merged as `f67e524f7166337e600481141565fb1d82b26504`. Post-merge checks were pending when this record was updated.
 
 These tests execute dependency-free frontend/domain contracts. They do not prove a distributed notification worker, live Wali authorization, tenant provisioning, database deletion or production operations.
 
