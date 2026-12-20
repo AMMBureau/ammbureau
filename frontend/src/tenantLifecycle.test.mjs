@@ -36,7 +36,8 @@ test("offboarding requires approval, member export and retention resolution", ()
 test("tenant deletion requires system actor, verified backup purge and no legal hold", () => {
   const offboarding = { ...base(), status: "offboarding" };
   assert.throws(() => step(offboarding, "complete-deletion", admin, { deletionReceiptId: "receipt-1" }, { backupsPurged: true }), /TENANT_DELETION_NOT_ALLOWED/);
-  assert.throws(() => step(offboarding, "complete-deletion", system, { deletionReceiptId: "receipt-1" }, { backupsPurged: true }), /TENANT_DELETION_GATES_INCOMPLETE/);\n  assert.throws(() => step(offboarding, "complete-deletion", system, { deletionReceiptId: "receipt-1" }, { backupsPurged: true, legalHoldActive: true }), /TENANT_DELETION_GATES_INCOMPLETE/);
+  assert.throws(() => step(offboarding, "complete-deletion", system, { deletionReceiptId: "receipt-1" }, { backupsPurged: true }), /TENANT_DELETION_GATES_INCOMPLETE/);
+  assert.throws(() => step(offboarding, "complete-deletion", system, { deletionReceiptId: "receipt-1" }, { backupsPurged: true, legalHoldActive: true }), /TENANT_DELETION_GATES_INCOMPLETE/);
   const deleted = step(offboarding, "complete-deletion", system, { deletionReceiptId: "receipt-1" }, { backupsPurged: true, legalHoldActive: false });
   assert.equal(deleted.status, "deleted");
   assert.equal(isTenantOperational(deleted.status), false);
