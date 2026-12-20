@@ -445,3 +445,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round279 — open candidate PR integrity and promotion audit (20 December 2026)
 - [Round279 candidate PR integrity audit](./ROUND279_OPEN_CANDIDATE_PR_INTEGRITY_AND_PROMOTION_AUDIT_2026-12-20.md) — reviews open recovery candidates #37, #43, #59, #60 and #149; records incomplete lineage, partial audit coverage and a fresh Round221 repository patch blob mismatch. No candidate is promoted to application source.
+
+## Round280 — current main build and source boundary (20 December 2026)
+- [Round280 current-main verification](./ROUND280_CURRENT_MAIN_BUILD_AND_SOURCE_BOUNDARY_2026-12-20.md) — confirms the preview frontend and selected server foundations now present on main, successful post-merge frontend build/test and governance runs, 249 assigned ISO alpha-2 catalogue entries, and the remaining full-application integration/release blockers.
