@@ -1,3 +1,7 @@
+## Round319 — member profile and discovery eligibility — 20 December 2026
+
+See [Round319 delivery record](./ROUND319_PROFILE_DISCOVERY_AND_GLOBAL_STATUS_2026-12-20.md). PR #265 adds member profile draft/review/publication/visibility/pause/resume/safety-hide/archive contracts; PR #266 adds tenant-, consent-, age-, country-, block- and safety-aware discovery eligibility. PR-head and post-merge frontend/recovery checks passed. These are not live profile or search APIs. Authenticated persistence, trusted server facts, query integration and browser acceptance remain outstanding.
+
 ## Round316 — billing lifecycle and ecosystem status — 20 December 2026
 
 See [Round316 report](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md). PR #259 is merged at `8274b0e7f6c215d58988ecbca69c4e5feb827341` after all three PR-head workflows passed. Invoice lifecycle is a pure contract, not a payment service. Provider webhook verification, charge/refund execution, financial persistence, accounting and authenticated finance APIs remain outstanding. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. Production remains **NO-GO**.
