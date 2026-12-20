@@ -57,7 +57,7 @@ export function transitionSafetyCase(record, command, actor, context = {}) {
       requireStaff(actor);
       if (record.assignedTo && record.assignedTo !== actor.id && actor.role !== "safety-admin") throw new Error("ASSIGNED_REVIEWER_REQUIRED");
       if (!ACTIONS.has(command.action)) throw new Error("INVALID_ENFORCEMENT_ACTION");
-      if (!Array.isArray(command.evidenceIds) || command.evidenceIds.some((id) => typeof id !== "string" || id.trim() === "")) {
+      if (!Array.isArray(command.evidenceIds) || command.evidenceIds.length === 0 || command.evidenceIds.some((id) => typeof id !== "string" || id.trim() === "")) {
         throw new Error("EVIDENCE_REFERENCES_REQUIRED");
       }
       next.status = "actioned";
