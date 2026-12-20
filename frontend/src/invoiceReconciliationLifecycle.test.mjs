@@ -1,0 +1,37 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { transitionInvoice, invoiceBalance } from "./invoiceReconciliationLifecycle.mjs";
+const context = { provider: "test-provider", providerVerified: true, idempotencyKey: "idem-1", auditEventId: "audit-1", now: "2026-12-20T12:00:00.000Z" };
+const base = () => ({ id: "invoice-1", tenantId: "tenant-1", memberId: "member-1", currency: "EUR", status: "draft", totalMinor: 10000, paidMinor: 0, refundedMinor: 0 });
+const step = (invoice, type, fields = {}, extra = {}) => transitionInvoice(invoice, { id: "event-1", type, ...fields }, { ...context, ...extra });
+test("issue, capture, partial refund and full refund reconcile integer minor units", () => {
+  const open = step(base(), "issue", { dueAt: "2027-01-01T00:00:00.000Z" });
+  const paid = step(open, "payment-captured", { amountMinor: 10000, currency: "EUR", transactionRef: "txn-1" });
+  assert.equal(paid.status, "paid");
+  assert.deepEqual(invoiceBalance(paid), { outstandingMinor: 0, refundableMinor: 10000 });
+  const partial = step(paid, "refund-issued", { amountMinor: 2500, refundRef: "refund-1" });
+  assert.equal(partial.status, "partially_refunded");
+  const full = step(partial, "refund-issued", { amountMinor: 7500, refundRef: "refund-2" });
+  assert.equal(full.status, "refunded");
+  assert.equal(full.lastAuditEventId, "audit-1");
+});
+test("provider verification, idempotency, amount and currency guards fail closed", () => {
+  const open = step(base(), "issue", { dueAt: "2027-01-01T00:00:00.000Z" });
+  assert.throws(() => step(open, "payment-captured", { amountMinor: 10000, currency: "EUR", transactionRef: "txn" }, { providerVerified: false }), /UNVERIFIED_PROVIDER_EVENT/);
+  assert.throws(() => step(open, "payment-captured", { amountMinor: 10000, currency: "EUR", transactionRef: "txn" }, { eventPreviouslyProcessed: true }), /DUPLICATE_PROVIDER_EVENT/);
+  assert.throws(() => step(open, "payment-captured", { amountMinor: 10001, currency: "EUR", transactionRef: "txn" }), /PAYMENT_EXCEEDS_BALANCE/);
+  assert.throws(() => step(open, "payment-captured", { amountMinor: 10000, currency: "USD", transactionRef: "txn" }), /CURRENCY_MISMATCH/);
+});
+test("dispute and overdue transitions enforce their source states", () => {
+  const open = step(base(), "issue", { dueAt: "2026-12-19T00:00:00.000Z" });
+  const overdue = step(open, "mark-overdue");
+  assert.equal(overdue.status, "overdue");
+  const paid = step(overdue, "payment-captured", { amountMinor: 10000, currency: "EUR", transactionRef: "txn" });
+  const disputed = step(paid, "dispute-opened", { disputeRef: "dispute-1", reasonCode: "PAYMENT_CHALLENGE" });
+  assert.equal(disputed.status, "disputed");
+  assert.equal(step(disputed, "dispute-resolved", { outcome: "won" }).status, "paid");
+});
+test("invoice audit references and positive totals are mandatory", () => {
+  assert.throws(() => step(base(), "issue", { dueAt: "2027-01-01T00:00:00.000Z" }, { auditEventId: undefined }), /INVALID_AUDIT_EVENT_ID/);
+  assert.throws(() => step({ ...base(), totalMinor: 0 }, "issue", { dueAt: "2027-01-01T00:00:00.000Z" }), /INVOICE_TOTAL_MUST_BE_POSITIVE/);
+});
