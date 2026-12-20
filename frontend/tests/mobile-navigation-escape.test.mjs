@@ -18,7 +18,8 @@ test("mobile menu trigger exposes its disclosure state and controlled navigation
 });
 
 test("navigation search renders only groups containing matching links", () => {
-  assert.match(app, /const filtered=visible\.filter\(n=>n\.label\.toLowerCase\(\)\.includes\(query\.toLowerCase\(\)\)\);\s*const groups=\[\.\.\.new Set\(filtered\.map\(n=>n\.group\)\)\];/);
+  assert.match(app, /filterNavigationItems\(visible,query\)/);
+  assert.match(app, /const groups=\[\.\.\.new Set\(filtered\.map\(n=>n\.group\)\)\];/);
   assert.doesNotMatch(app, /const groups=\[\.\.\.new Set\(visible\.map\(n=>n\.group\)\)\]/);
 });
 

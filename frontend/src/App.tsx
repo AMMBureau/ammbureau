@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { parseAreaHash } from "./navigation.mjs";
+import { filterNavigationItems, parseAreaHash } from "./navigation.mjs";
 import { COUNTRIES, searchCountries } from "./countries.mjs";
 import { Activity, Bell, BookOpen, CalendarDays, ChevronDown, CircleHelp, ClipboardCheck, Compass, FileText, HeartHandshake, Home, Layers, LayoutDashboard, LogOut, Menu, MessageCircle, Moon, Search, Settings, Shield, ShieldCheck, Sparkles, Users, Wallet, X } from "lucide-react";
 
@@ -122,7 +122,7 @@ function App(){
  const [showNotice,setShowNotice]=useState(true);
 
  const stats=[["Profile","Not connected","Live member data will appear after API integration"],["Introductions","Not connected","Introduction service integration pending"],["Verification","Not connected","Verification service integration pending"],["Chapter activity","Not connected","Live chapter service integration pending"]];
- const filtered=visible.filter(n=>n.label.toLowerCase().includes(query.toLowerCase()));
+ const filtered=filterNavigationItems(visible,query);
  const groups=[...new Set(filtered.map(n=>n.group))];
  return <div className={dark?"app dark":"app"}>
   <a className="skip-link" href="#main-content">Skip to main content</a>

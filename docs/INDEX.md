@@ -1,3 +1,7 @@
+# Round268 — navigation search whitespace handling (20 December 2026)
+
+- [Round268 navigation search fix](./ROUND268_NAVIGATION_SEARCH_WHITESPACE_2026-12-20.md) — trims navigation queries and adds direct helper tests.
+
 # Round267 — country search ISO prefix support and dataset contracts (20 December 2026)
 
 - [Round267 Discover country search and dataset tests](./ROUND267_COUNTRY_SEARCH_ISO_PREFIX_2026-12-20.md) — supports partial ISO alpha-2 prefixes and adds direct regression tests for dataset integrity and search normalization.
