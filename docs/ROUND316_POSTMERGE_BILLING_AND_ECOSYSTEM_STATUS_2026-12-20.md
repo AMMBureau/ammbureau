@@ -6,6 +6,13 @@
 
 ## 1. Verified repository change
 
+Subsequent mainline additions:
+- PR #265 merged at `8f09c828f98bb111cce94577b12e8e59d84aca99`: member profile draft/review/publication/visibility/pause/resume/safety-hide/archive contract.
+- PR #266 merged at `b53037b366d689a0bc5d746ce369b6539892a47f`: discovery eligibility policy covering tenant boundary, mutual consent, age eligibility/verification, country availability, blocks, safety holds, visibility and active introductions.
+- Both PR-head suites passed; post-merge frontend build/test run #50679228248 and recovery-governance run #50679228167 passed for PR #266's main commit.
+
+
+
 PR #259 adds:
 - `frontend/src/invoiceReconciliationLifecycle.mjs`: invoice issue, verified payment capture, partial/full refunds, disputes, overdue state and void transitions.
 - `frontend/src/invoiceReconciliationLifecycle.test.mjs`: regression tests for reconciliation, provider verification, idempotency, amount/currency guards, disputes, overdue state and audit references.
