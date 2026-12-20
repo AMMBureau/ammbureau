@@ -37,3 +37,11 @@ test("requester can cancel a nonterminal run but cannot cancel a completed run",
   assert.equal(canceled.status, "cancelled");
   assert.throws(() => step(canceled, "cancel", requester, { reasonCode: "AGAIN" }), /AGENT_RUN_TERMINAL/);
 });
+
+test("expired worker lease cannot complete or fail an agent run", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-expired", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true });
+  const expiredContext = { now: "2026-12-20T12:06:00.000Z", leaseId: "lease-expired" };
+  assert.throws(() => transitionAgentRun(running, { type: "complete", resultRef: "result-1" }, worker, { ...ctx, ...expiredContext }), /AGENT_LEASE_INVALID/);
+  assert.throws(() => transitionAgentRun(running, { type: "fail", failureCode: "WORKER_ERROR" }, worker, { ...ctx, ...expiredContext }), /AGENT_LEASE_INVALID/);
+});
