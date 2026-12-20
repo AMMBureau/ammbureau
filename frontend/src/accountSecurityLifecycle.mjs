@@ -1,4 +1,4 @@
-const ADMIN = new Set(["platform-admin", "security-admin"]);
+const ADMIN = new Set(["platform_admin", "security_admin"]);
 const HASH = /^[a-f0-9]{64}$/i;
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
@@ -43,7 +43,10 @@ export function revokeAccountSessions(account, actor, command, context = {}) {
   scope(account, actor);
   const now = validNow(context);
   if (actor.id === account.id) stepUp(context, now);
-  else if (!ADMIN.has(actor.role) || context.adminAuthorizationVerified !== true) throw new Error("SESSION_ADMIN_AUTH_REQUIRED");
+  else {
+    if (!ADMIN.has(actor.role) || context.adminAuthorizationVerified !== true) throw new Error("SESSION_ADMIN_AUTH_REQUIRED");
+    stepUp(context, now);
+  }
   text(command?.reasonCode, "reason_code"); audit(context);
   return { ...account, sessionVersion: sessionVersion(account), sessionsRevokedAt: now,
     sessionsRevokedBy: actor.id, sessionRevocationReasonCode: command.reasonCode,
