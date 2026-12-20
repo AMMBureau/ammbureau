@@ -1,3 +1,7 @@
+## Round317–318 — member profile and discovery delivery (20 December 2026)
+
+- [Round317–318 member profile and discovery delivery](./ROUND317_318_MEMBER_PROFILE_AND_DISCOVERY_DELIVERY_2026-12-20.md) — PR #265 reviewed profile lifecycle and PR #266 tenant/consent/age/country/block/safety-aware discovery policy, exact merge SHAs, tests and remaining API/runtime integration.
+
 # Round316 — post-merge billing lifecycle and ecosystem status (20 December 2026)
 
 - [Round316 post-merge billing and ecosystem status](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md) — PR #259 merge, exact PR-head CI evidence, financial integration boundary, global standards baseline and parallel completion priorities.
