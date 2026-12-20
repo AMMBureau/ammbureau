@@ -1,3 +1,7 @@
+## Latest agent hardening — Round324 (20 December 2026)
+
+[Round324 autonomous-agent worker lease renewal](docs/ROUND324_AUTONOMOUS_AGENT_WORKER_LEASE_RENEWAL_2026-12-20.md) records merged PR #288 (`89807d1f3f5e75613c953f3a92b2ef006c1d6564`): a worker may renew only its own valid, unexpired lease to a strictly later expiry. All PR-head and post-merge frontend/recovery checks passed. Atomic distributed renewal and fencing remain server-runtime work. Production remains **NO-GO**.
+
 ## Latest agent hardening — Round323 (20 December 2026)
 
 [Round323 agent lease hardening and post-merge verification](docs/ROUND323_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md) records merged PR #283 (`5191742f33dac44b569b0675e3c991521629c048`): both agent completion and failure transitions now reject malformed or expired worker lease expiries. All three PR-head workflows and post-merge frontend build/test plus recovery-governance checks passed. This is a state-machine contract fix, not an operational agent. Production remains **NO-GO**.

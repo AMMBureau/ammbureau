@@ -1,3 +1,7 @@
+## Round324 — autonomous-agent lease renewal — 20 December 2026
+
+[Round324 report](docs/ROUND324_AUTONOMOUS_AGENT_WORKER_LEASE_RENEWAL_2026-12-20.md) records PR #288 merged at `89807d1f3f5e75613c953f3a92b2ef006c1d6564`. Renewal is restricted to the current worker and matching live lease, and must extend a valid expiry strictly forward. PR-head frontend/build/navigation/recovery checks and post-merge frontend build/test #50680825752 plus recovery governance #50680825681 passed. Durable atomic lease renewal, fencing tokens, distributed locking and production agent runtime remain outstanding. Production remains **NO-GO**.
+
 ## Round323 — agent lease hardening — 20 December 2026
 
 [Round323 report](docs/ROUND323_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md) records PR #283 merged at `5191742f33dac44b569b0675e3c991521629c048`. The worker completion/failure guards now reject non-finite or malformed lease expiry values as well as expired leases. All PR-head frontend/build/navigation/recovery checks and post-merge frontend build/test and recovery-governance checks passed. Durable distributed leases, fencing tokens, atomic renewal and production agent runtime remain outstanding. Production remains **NO-GO**.
