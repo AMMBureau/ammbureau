@@ -1,3 +1,7 @@
+## Round327 — autonomous-agent emergency kill-switch correction — 20 December 2026
+
+See [Round327 report](./ROUND327_AUTONOMOUS_AGENT_KILL_SWITCH_SECURITY_FIX_2026-12-20.md). PR #296 merged at `22aaba573f32da99c91ed31f776c54ec663966e3`; start now requires explicitly inactive kill-switch state and malformed persisted approval expiry fails closed. All three PR-head workflows passed. Distributed atomic enforcement, fencing, durable worker runtime and post-merge verification remain outstanding. Production remains **NO-GO**.
+
 ## Round326 — whole ecosystem global research and live audit — 20 December 2026
 
 See [Round326 report](./ROUND326_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-20.md). Current inventory includes Round324 worker lease renewal and Round325 account-security/MFA contracts. These remain domain contracts, not live distributed agent/authentication services. PR #291 documentation refresh merged at `a54304ea8d4f319616f350896e2710d386b35051`; PR-head and post-merge recovery-governance run #50681632528 passed. Production remains **NO-GO**.
