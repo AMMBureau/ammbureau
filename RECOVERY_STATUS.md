@@ -1,3 +1,7 @@
+## Round296 — parallel workstream implementation status — 20 December 2026
+
+[Round296 delivery record](docs/ROUND296_PARALLEL_WORKSTREAM_IMPLEMENTATION_STATUS_2026-12-20.md) records merged PRs #233–#237: introduction/privacy lifecycle contracts, MAC provider-neutral deployment-plan validation, safety-case lifecycle, autonomous-agent action-policy guardrails and independent-review separation. PR-head frontend/build and recovery checks passed; post-merge checks for #233–#236 passed and #237 post-merge checks were pending at record time. These contracts do not establish live API/runtime operation. Production remains **NO-GO**.
+
 ## Round290 — global ecosystem research and implementation audit — 20 December 2026
 
 [Full research and implementation audit](docs/ROUND290_GLOBAL_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_AUDIT_2026-12-20.md) records global product, safety, privacy/regulatory, OWASP, WCAG and NIST AI-governance research; inventories the 484-entry canonical tree; distinguishes the 17-area disconnected frontend preview and selected server/data foundations from complete workflows; and sets P0–P4 remediation and acceptance gates. No application source or runtime was changed in this round. Main remains unprotected; production remains **NO-GO**.
