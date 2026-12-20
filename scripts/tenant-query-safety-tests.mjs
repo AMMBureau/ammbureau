@@ -179,3 +179,13 @@ test('family background is discoverable only with explicit field-level or legacy
   const noConsent = projectDiscoverableMember({...discoveryProfile});
   assert.equal(noConsent.familyBackground, undefined);
 });
+
+
+test('tenant aggregation rejects server-global introspection stages at every pipeline depth', () => {
+  const stages = ['$currentOp', '$planCacheStats', '$listLocalSessions', '$listSessions'];
+  for (const stage of stages) {
+    assert.equal(hasUnsafeTenantAggregation([{ [stage]: {} }]), true, `${stage} is not tenant-scopable`);
+    assert.equal(hasUnsafeTenantAggregation([{ $facet: { nested: [{ [stage]: {} }] } }]), true, `${stage} is rejected inside $facet`);
+    assert.equal(hasUnsafeTenantAggregation([{ $facet: { nested: [{ $facet: { deep: [{ [stage]: {} }] } }] } }]), true, `${stage} is rejected at arbitrary nesting depth`);
+  }
+});
