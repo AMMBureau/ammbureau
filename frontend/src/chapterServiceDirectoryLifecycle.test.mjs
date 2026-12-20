@@ -21,6 +21,9 @@ test("publication requires independent review, verified owner and clean content"
   const published = step(submitted, "approve", reviewer, {}, { ownerVerified: true, contentModerationPassed: true, contactReferenceValidated: true });
   assert.equal(published.status, "published");
   assert.equal(published.visibility, "public");
+  assert.equal(isServiceListingPublic(published, { now: "2026-12-20T12:00:00.000Z" }), true);
+  assert.equal(isServiceListingPublic(published, { now: "2027-01-21T12:00:00.000Z" }), false);
+  assert.throws(() => step({ ...submitted, expiresAt: "not-a-date" }, "approve", reviewer, {}, { ownerVerified: true, contentModerationPassed: true, contactReferenceValidated: true }), /INVALID_SERVICE_EXPIRY/);
 });
 test("changes, suspension, reinstatement, withdrawal and expiry are controlled", () => {
   const submitted = step(create(), "submit", owner, {}, { contentScanPassed: true, requiredFieldsValid: true });
