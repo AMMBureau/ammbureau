@@ -1,0 +1,39 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createAgentRun, transitionAgentRun, isAgentRunTerminal } from "./agentExecutionLifecycle.mjs";
+const ctx = { now: "2026-12-20T12:00:00.000Z", auditEventId: "audit-1" };
+const requester = { id: "member-1", tenantId: "tenant-1", role: "member" };
+const worker = { id: "worker-1", tenantId: "tenant-1", role: "agent-worker" };
+const approver = { id: "reviewer-1", tenantId: "tenant-1", role: "agent-approver" };
+const request = () => ({ id: "run-1", tenantId: "tenant-1", actorId: "member-1", toolName: "profile.read", risk: "read", idempotencyKey: "idem-1" });
+const step = (run, type, actor, fields = {}, extra = {}) => transitionAgentRun(run, { type, ...fields }, actor, { ...ctx, ...extra });
+test("read-only agent run queues, starts with reserved budget and completes under a valid lease", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true });
+  const completed = step(running, "complete", worker, { resultRef: "opaque-result-1" }, { leaseId: "lease-1" });
+  assert.equal(completed.status, "completed");
+  assert.equal(isAgentRunTerminal(completed.status), true);
+});
+test("high-risk run requires independent approval and verified unexpired approval at start", () => {
+  const high = { ...request(), risk: "deployment" };
+  const pending = createAgentRun(high, requester, { ...ctx, policyDecision: "approval_required" });
+  assert.equal(pending.status, "awaiting_approval");
+  assert.throws(() => step(pending, "approve", { ...requester, role: "agent-approver" }, { approvalId: "approval-1", expiresAt: "2026-12-20T12:20:00.000Z" }), /INDEPENDENT_APPROVER_REQUIRED/);
+  const approved = step(pending, "approve", approver, { approvalId: "approval-1", expiresAt: "2026-12-20T12:20:00.000Z" });
+  assert.throws(() => step(approved, "start", worker, { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true, approvalVerified: false, approvalId: "approval-1" }), /AGENT_APPROVAL_NOT_VALID/);
+  const running = step(approved, "start", worker, { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true, approvalVerified: true, approvalId: "approval-1" });
+  assert.equal(running.status, "running");
+});
+test("agent run fails closed on tenant, kill switch, budget, lease and audit violations", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  assert.throws(() => step(queued, "start", { ...worker, tenantId: "tenant-2" }, { leaseId: "l", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: true }), /TENANT_SCOPE_MISMATCH/);
+  assert.throws(() => step(queued, "start", worker, { leaseId: "l", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true }), /KILL_SWITCH/);
+  assert.throws(() => step(queued, "start", worker, { leaseId: "l", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: true, policyDecision: "allow", budgetReserved: false }), /BUDGET_NOT_RESERVED/);
+  assert.throws(() => transitionAgentRun(queued, { type: "cancel", reasonCode: "STOP" }, requester, { now: ctx.now }), /INVALID_AUDIT_EVENT_ID/);
+});
+test("requester can cancel a nonterminal run but cannot cancel a completed run", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const canceled = step(queued, "cancel", requester, { reasonCode: "MEMBER_REQUEST" });
+  assert.equal(canceled.status, "cancelled");
+  assert.throws(() => step(canceled, "cancel", requester, { reasonCode: "AGAIN" }), /AGENT_RUN_TERMINAL/);
+});

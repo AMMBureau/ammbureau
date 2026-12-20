@@ -1,0 +1,91 @@
+const WORKERS = new Set(["agent-worker", "system"]);
+const APPROVERS = new Set(["agent-approver", "agent-admin"]);
+const TERMINAL = new Set(["completed", "failed", "cancelled", "denied"]);
+function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
+function audit(context) { text(context?.auditEventId, "audit_event_id"); }
+function now(context) { const value = context.now ?? new Date().toISOString(); if (!Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW"); return value; }
+function scope(run, actor) { text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id"); if (actor.tenantId !== run.tenantId) throw new Error("TENANT_SCOPE_MISMATCH"); }
+function worker(actor) { if (!actor || !WORKERS.has(actor.role)) throw new Error("AGENT_WORKER_REQUIRED"); }
+function approver(actor) { if (!actor || !APPROVERS.has(actor.role)) throw new Error("AGENT_APPROVER_REQUIRED"); }
+
+/**
+ * Records the agent execution state machine only; it never invokes a tool.
+ * The trusted service must verify signatures, reserve budgets atomically,
+ * issue/renew leases, enforce kill switches and persist audit/run state
+ * transactionally before allowing execution.
+ */
+export function createAgentRun(request, actor, context = {}) {
+  if (!request || typeof request !== "object" || Array.isArray(request)) throw new TypeError("INVALID_AGENT_REQUEST");
+  for (const key of ["id", "tenantId", "actorId", "toolName", "risk", "idempotencyKey"]) text(request[key], key);
+  text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
+  if (actor.id !== request.actorId || actor.tenantId !== request.tenantId) throw new Error("AGENT_REQUEST_SCOPE_MISMATCH");
+  if (!["read", "write", "privileged", "destructive", "deployment"].includes(request.risk)) throw new Error("INVALID_AGENT_RISK");
+  if (!["allow", "approval_required"].includes(context.policyDecision)) throw new Error("AGENT_POLICY_NOT_APPROVED");
+  audit(context);
+  const createdAt = now(context);
+  return {
+    id: request.id, tenantId: request.tenantId, requestedBy: request.actorId,
+    toolName: request.toolName, risk: request.risk, idempotencyKey: request.idempotencyKey,
+    status: context.policyDecision === "approval_required" ? "awaiting_approval" : "queued",
+    approvalRequired: context.policyDecision === "approval_required",
+    createdAt, updatedAt: createdAt, lastAuditEventId: context.auditEventId,
+  };
+}
+
+export function transitionAgentRun(run, command, actor, context = {}) {
+  if (!run || typeof run !== "object" || Array.isArray(run)) throw new TypeError("INVALID_AGENT_RUN");
+  for (const key of ["id", "tenantId", "requestedBy", "toolName", "risk", "status"]) text(run[key], key);
+  scope(run, actor); audit(context);
+  const timestamp = now(context);
+  const next = { ...run, updatedAt: timestamp, lastAuditEventId: context.auditEventId };
+  switch (command?.type) {
+    case "approve":
+      if (run.status !== "awaiting_approval") throw new Error("AGENT_APPROVAL_NOT_PENDING");
+      approver(actor);
+      if (actor.id === run.requestedBy) throw new Error("INDEPENDENT_APPROVER_REQUIRED");
+      text(command.approvalId, "approval_id");
+      if (!Number.isFinite(Date.parse(command.expiresAt)) || Date.parse(command.expiresAt) <= Date.parse(timestamp)) throw new Error("INVALID_APPROVAL_EXPIRY");
+      next.status = "queued";
+      next.approval = { id: command.approvalId, approvedBy: actor.id, expiresAt: command.expiresAt };
+      break;
+    case "deny":
+      if (run.status !== "awaiting_approval") throw new Error("AGENT_APPROVAL_NOT_PENDING");
+      approver(actor); if (actor.id === run.requestedBy) throw new Error("INDEPENDENT_APPROVER_REQUIRED");
+      text(command.reasonCode, "reason_code"); next.status = "denied";
+      next.denial = { reasonCode: command.reasonCode, deniedBy: actor.id, at: timestamp }; break;
+    case "start":
+      if (run.status !== "queued") throw new Error("AGENT_RUN_NOT_QUEUED");
+      worker(actor);
+      if (context.killSwitchEnabled !== true) throw new Error("AGENT_KILL_SWITCH_ACTIVE");
+      if (context.policyDecision !== "allow") throw new Error("AGENT_POLICY_NOT_APPROVED");
+      if (context.budgetReserved !== true) throw new Error("AGENT_BUDGET_NOT_RESERVED");
+      if (run.approvalRequired) {
+        const approval = run.approval;
+        if (context.approvalVerified !== true || !approval || context.approvalId !== approval.id ||
+            approval.approvedBy === run.requestedBy || Date.parse(approval.expiresAt) <= Date.parse(timestamp)) throw new Error("AGENT_APPROVAL_NOT_VALID");
+      }
+      text(command.leaseId, "lease_id");
+      if (!Number.isFinite(Date.parse(command.leaseExpiresAt)) || Date.parse(command.leaseExpiresAt) <= Date.parse(timestamp)) throw new Error("INVALID_AGENT_LEASE");
+      next.status = "running"; next.lease = { id: command.leaseId, expiresAt: command.leaseExpiresAt, workerId: actor.id }; next.startedAt = timestamp; break;
+    case "complete":
+      if (run.status !== "running") throw new Error("AGENT_RUN_NOT_RUNNING");
+      worker(actor);
+      if (run.lease?.workerId !== actor.id || context.leaseId !== run.lease.id || Date.parse(run.lease.expiresAt) <= Date.parse(timestamp)) throw new Error("AGENT_LEASE_INVALID");
+      text(command.resultRef, "result_ref");
+      next.status = "completed"; next.resultRef = command.resultRef; next.completedAt = timestamp; next.lease = null; break;
+    case "fail":
+      if (run.status !== "running") throw new Error("AGENT_RUN_NOT_RUNNING");
+      worker(actor);
+      if (run.lease?.workerId !== actor.id || context.leaseId !== run.lease.id) throw new Error("AGENT_LEASE_INVALID");
+      text(command.failureCode, "failure_code");
+      next.status = "failed"; next.failureCode = command.failureCode; next.failedAt = timestamp; next.lease = null; break;
+    case "cancel":
+      if (TERMINAL.has(run.status)) throw new Error("AGENT_RUN_TERMINAL");
+      if (actor.id !== run.requestedBy && actor.role !== "agent-admin") throw new Error("AGENT_CANCEL_NOT_ALLOWED");
+      text(command.reasonCode, "reason_code");
+      next.status = "cancelled"; next.cancelledAt = timestamp; next.cancelReasonCode = command.reasonCode; next.lease = null; break;
+    default: throw new Error("UNKNOWN_AGENT_RUN_COMMAND");
+  }
+  return next;
+}
+export function isAgentRunTerminal(status) { return TERMINAL.has(status); }
