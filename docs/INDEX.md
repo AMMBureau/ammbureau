@@ -1,3 +1,6 @@
+## Round251 — active-request concurrency preflight and guarded index rollout (20 December 2026)
+- [Active-request unique-index rollout](./ACTIVE_REQUEST_UNIQUE_INDEX_ROLLOUT.md) — adds a dependency-free read-only duplicate preflight and explicitly gated unique partial-index rollout helper for deletion, verification and Wali active requests, with mock-backed tests. Not connected to the absent full server/bootstrap and not applied to any database; runtime integration remains required.
+
 ## Round250 — direct source archive reconciliation revalidation (20 December 2026)
 - [Round250 direct source archive reconciliation](./ROUND250_DIRECT_SOURCE_ARCHIVE_RECONCILIATION_2026-12-20.md) — re-materialises and hash/CRC-verifies Round20, Round23 and Iteration16; validates all 233 Round20 base files plus the three Round23 patch hashes; reproduces the 114 shared-path comparison (48 identical, 66 divergent; 119 Round20-only, 49 Iteration16-only); reruns isolated suites (244/246/126). Documentation/evidence only; no source integration; production remains NO-GO.
 
