@@ -1,3 +1,7 @@
+# Round266 — current main and frontend CI reconciliation (20 December 2026)
+
+- [Round266 current main and frontend CI reconciliation](./ROUND266_CURRENT_MAIN_AND_FRONTEND_CI_RECONCILIATION_2026-12-20.md) — records PRs #192/#193 frontend fixes, reconciles the recent #178/#169 documentation merges, lists current recovery holds and release gates.
+
 # Round265 — preserve Discover selections across navigation (20 December 2026)
 
 - [Round265 Discover selection lifecycle correction](./ROUND265_DISCOVER_SELECTION_LIFECYCLE_2026-12-20.md) — lifts selected-country state to the app session so navigation away from Discover no longer silently clears preview selections; still memory-only and non-persistent.
