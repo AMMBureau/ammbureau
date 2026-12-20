@@ -1,4 +1,8 @@
-## Round317–318 — member profile and discovery delivery (20 December 2026)
+## Round320–321 — saved search, member blocking and notification preferences (20 December 2026)
+
+- [Round320–321 saved search, blocking and notification preferences](./ROUND320_321_SAVED_SEARCH_BLOCK_AND_NOTIFICATION_PREFERENCES_2026-12-20.md) — PRs #271–#273, privacy/consent/tenant safeguards, CI evidence and remaining runtime integration.
+
+# Round317–318 — member profile and discovery delivery (20 December 2026)
 
 - [Round317–318 member profile and discovery delivery](./ROUND317_318_MEMBER_PROFILE_AND_DISCOVERY_DELIVERY_2026-12-20.md) — PR #265 reviewed profile lifecycle and PR #266 tenant/consent/age/country/block/safety-aware discovery policy, exact merge SHAs, tests and remaining API/runtime integration.
 
