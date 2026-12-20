@@ -5,7 +5,7 @@ function text(value, field) { if (typeof value !== "string" || value.trim() === 
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
 function now(context) { const value = context.now ?? new Date().toISOString(); if (!Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW"); return value; }
 function scope(record, actor) {
-  text(actor?.tenantId, "actor_tenant_id"); text(actor?.chapterId, "actor_chapter_id");
+  text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id"); text(actor?.chapterId, "actor_chapter_id");
   if (actor.tenantId !== record.tenantId || actor.chapterId !== record.chapterId) throw new Error("CHAPTER_SCOPE_MISMATCH");
 }
 function owner(record, actor) { scope(record, actor); if (actor.id !== record.ownerId || actor.role !== "member") throw new Error("SERVICE_OWNER_REQUIRED"); }
@@ -57,6 +57,7 @@ export function transitionServiceListing(record, command, actor, context = {}) {
       owner(record, actor);
       if (!["draft", "changes_requested"].includes(record.status)) throw new Error("SERVICE_LISTING_NOT_SUBMITTABLE");
       if (context.memberConsentActive !== true || context.contentScanPassed !== true || context.requiredFieldsValid !== true) throw new Error("SERVICE_SUBMISSION_GATES_FAILED");
+      if (expiryAt <= Date.parse(timestamp)) throw new Error("SERVICE_LISTING_EXPIRED");
       next.status = "submitted"; next.submittedAt = timestamp; break;
     case "approve":
       reviewer(record, actor);
@@ -84,7 +85,7 @@ export function transitionServiceListing(record, command, actor, context = {}) {
       if (!["draft", "submitted", "changes_requested", "published", "suspended"].includes(record.status)) throw new Error("SERVICE_WITHDRAW_NOT_ALLOWED");
       next.status = "withdrawn"; next.visibility = "private"; next.withdrawnAt = timestamp; break;
     case "expire":
-      if (actor.role !== "system" || Date.parse(record.expiresAt) > Date.parse(timestamp) || !["published", "suspended"].includes(record.status)) throw new Error("SERVICE_EXPIRY_NOT_ALLOWED");
+      if (actor.role !== "system" || expiryAt > Date.parse(timestamp) || !["draft", "submitted", "changes_requested", "published", "suspended"].includes(record.status)) throw new Error("SERVICE_EXPIRY_NOT_ALLOWED");
       next.status = "expired"; next.visibility = "private"; next.expiredAt = timestamp; break;
     default: throw new Error("UNKNOWN_SERVICE_LISTING_COMMAND");
   }
