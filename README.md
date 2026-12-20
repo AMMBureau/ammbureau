@@ -1,3 +1,7 @@
+## Latest agent hardening — Round323 (20 December 2026)
+
+[Round323 agent lease hardening and post-merge verification](docs/ROUND323_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md) records merged PR #283 (`5191742f33dac44b569b0675e3c991521629c048`): both agent completion and failure transitions now reject malformed or expired worker lease expiries. All three PR-head workflows and post-merge frontend build/test plus recovery-governance checks passed. This is a state-machine contract fix, not an operational agent. Production remains **NO-GO**.
+
 ## Latest agent hardening — Round322 (20 December 2026)
 
 [Round322 agent lease hardening and post-merge verification](docs/ROUND322_AGENT_LEASE_HARDENING_AND_POSTMERGE_VERIFICATION_2026-12-20.md) records merged PR #281 (`1cc2549be5aeb50c0f847a8fc38d9c41fe2bd447`): expired worker leases can no longer mutate a run through the failure transition. PR-head navigation/build/tests/recovery checks passed; post-merge frontend build/test #50680341997 and recovery governance #50680342095 passed. This is a state-machine contract fix, not an operational agent. Production remains **NO-GO**.
