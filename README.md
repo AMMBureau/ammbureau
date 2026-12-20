@@ -1,3 +1,7 @@
+## Latest canonical update — Round301 (20 December 2026)
+
+[Round301 additional workstream delivery](docs/ROUND301_ADDITIONAL_WORKSTREAM_DELIVERY_2026-12-20.md) records merged Wali/family consent (#239), notification outbox lifecycle (#240) and tenant lifecycle/offboarding (#242) contracts, their CI evidence and remaining runtime requirements. PR #241 adds Wali expiry/scope hardening and is still under verification. These are domain contracts, not live services. Production remains **NO-GO**.
+
 ## Latest canonical update — Round296 (20 December 2026)
 
 [Round296 parallel workstream implementation status](docs/ROUND296_PARALLEL_WORKSTREAM_IMPLEMENTATION_STATUS_2026-12-20.md) records merged introduction/privacy lifecycle, MAC provider-neutral deployment planning, safety-case/appeal workflow and autonomous-agent policy contracts, plus independent-review separation. Their frontend and recovery CI passed; these are domain contracts, not live authenticated services. Main remains **NO-GO** for production.
