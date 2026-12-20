@@ -1,3 +1,7 @@
+## Round316 — latest whole ecosystem checkpoint (20 December 2026)
+
+[Round316 whole ecosystem research and implementation status](docs/ROUND316_WHOLE_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_STATUS_2026-12-20.md) records global research, merged lifecycle modules #244–#259, current integration boundaries and release blockers. PR #259 invoice reconciliation merged at `8274b0e7f6c215d58988ecbca69c4e5feb827341` after corrected checks passed. The frontend workspace and recovery-governance CI are passing; the complete root app/API and authenticated production runtime remain incomplete. `main` protection remains an administrator action. Production remains **NO-GO**.
+
 ## Latest ecosystem update — Round309 (20 December 2026)
 
 [Round309 verification lifecycle delivery](docs/ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md) records merged PR #251: reviewer assignment, information requests/resubmission, evidence-referenced approval/rejection, independent appeals and expiry. PR-head checks passed; post-merge checks are being monitored. This is a domain contract, not a live identity-verification service. Production remains **NO-GO**.
