@@ -1,3 +1,7 @@
+# Round276 — fresh recovered-source archive and offline test revalidation (20 December 2026)
+
+- [Round276 fresh archive and offline-test revalidation](./ROUND276_FRESH_SOURCE_ARCHIVE_AND_OFFLINE_TEST_REVALIDATION_2026-12-20.md) — independently rechecks the recovered Round20, Round23 and Iteration16 ZIP hashes/CRCs and reproduces their declared offline suites (244, 246 and 9 passing tests respectively). Corrects the unsupported earlier Iteration16 126-test figure; candidate-only evidence, no canonical source integration or live runtime certification.
+
 # Round268 — navigation search whitespace handling (20 December 2026)
 
 - [Round268 navigation search fix](./ROUND268_NAVIGATION_SEARCH_WHITESPACE_2026-12-20.md) — trims navigation queries and adds direct helper tests.
