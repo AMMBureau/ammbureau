@@ -18,6 +18,8 @@ test("chapter and tenant scope, capacity and duplicate registration fail closed"
   const published = step(base(), "publish", admin);
   assert.throws(() => step(published, "register", member, { memberId: "member-1" }, { confirmedRegistrationCount: 2 }), /EVENT_FULL/);
   assert.throws(() => step(published, "register", member, { memberId: "member-1" }, { confirmedRegistrationCount: 0, registrationAlreadyExists: true }), /ALREADY_REGISTERED/);
+  const closed = step(published, "close-registration", admin);
+  assert.throws(() => step(closed, "register", member, { memberId: "member-1" }, { confirmedRegistrationCount: 0 }), /EVENT_REGISTRATION_CLOSED/);
   assert.throws(() => step(published, "register", { ...member, id: "someone-else" }, { memberId: "member-1" }, { confirmedRegistrationCount: 0 }), /SELF_REGISTRATION_ONLY/);
 });
 test("invalid event windows and unaudited commands are rejected", () => {

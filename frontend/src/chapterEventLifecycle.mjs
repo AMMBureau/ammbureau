@@ -32,7 +32,7 @@ export function transitionChapterEvent(record, command, actor, context = {}) {
       text(command.reasonCode, "reason_code");
       next.status = "canceled"; next.cancellation = { reasonCode: command.reasonCode, actorId: actor.id, at: now }; break;
     case "register":
-      if (record.status !== "published") throw new Error("EVENT_REGISTRATION_CLOSED");
+      if (record.status !== "published" || record.registrationClosedAt) throw new Error("EVENT_REGISTRATION_CLOSED");
       text(command.memberId, "member_id");
       if (actor.id !== command.memberId || actor.role !== "member") throw new Error("SELF_REGISTRATION_ONLY");
       if (context.registrationAlreadyExists === true) throw new Error("ALREADY_REGISTERED");
