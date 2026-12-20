@@ -1,3 +1,7 @@
+# Round328 — chapter service directory delivery and post-merge evidence (20 December 2026)
+
+- [Round328 chapter directory delivery and post-merge evidence](./ROUND328_CHAPTER_DIRECTORY_DELIVERY_AND_POSTMERGE_EVIDENCE_2026-12-20.md) — PR #294 lifecycle, review hardening, CI evidence, remaining runtime integration and verified post-merge results for recent workstreams.
+
 # Round327 — autonomous-agent emergency kill-switch security correction (20 December 2026)
 
 - [Round327 agent kill-switch correction](./ROUND327_AUTONOMOUS_AGENT_KILL_SWITCH_SECURITY_FIX_2026-12-20.md) — PR #296, inverted guard correction, malformed approval expiry hardening, regression coverage, exact PR-head CI evidence and live-runtime boundary.
