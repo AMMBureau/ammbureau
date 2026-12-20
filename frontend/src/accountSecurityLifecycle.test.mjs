@@ -4,8 +4,8 @@ import { revokeAccountSessions, completeMfaEnrollment, consumeMfaRecoveryCode, r
 const now = "2026-12-20T12:00:00.000Z";
 const context = { now, auditEventId: "audit-1", stepUpVerified: true, stepUpVerifiedAt: "2026-12-20T11:55:00.000Z" };
 const owner = { id: "account-1", tenantId: "tenant-1", role: "member" };
-const base = () => ({ id: "account-1", tenantId: "tenant-1", active: true, sessionVersion: 4, mfaEnabled: false, mfaRecoveryCodeHashes: [] });
-const hashes = () => Array.from({ length: 8 }, (_, i) => (i + 1).toString(16).padStart(64, "0"));
+const base = () => ({ id: "account-1", tenantId: "tenant-1", active: true, sessionVersion: 4, mfaEnabled: false, mfaRecoveryCodeHashes: [], mfaPendingSecretEncrypted: "kms:pending-ciphertext", mfaPendingSecretExpiresAt: "2026-12-20T12:10:00.000Z" });
+const hashes = (start = 1) => Array.from({ length: 8 }, (_, i) => (start + i).toString(16).padStart(64, "0"));
 test("session revocation increments sessionVersion and requires recent step-up", () => {
   const revoked = revokeAccountSessions(base(), owner, { reasonCode: "PASSWORD_RESET" }, context);
   assert.equal(revoked.sessionVersion, 5);
@@ -23,6 +23,7 @@ test("MFA enrollment requires verified pending secret, encrypted secret and uniq
   assert.equal(enrolled.sessionVersion, 5);
   assert.equal(enrolled.mfaRecoveryCodeHashes.length, 8);
   assert.throws(() => completeMfaEnrollment(base(), owner, { mfaSecretEncrypted: "x", recoveryCodeHashes: hashes() }, context), /MFA_ENROLLMENT_PROOF_REQUIRED/);
+  assert.throws(() => completeMfaEnrollment({ ...base(), mfaPendingSecretExpiresAt: "2026-12-20T11:59:00.000Z" }, owner, { mfaSecretEncrypted: "x", recoveryCodeHashes: hashes() }, { ...context, pendingSecretVerified: true, encryptedSecretVerified: true }), /MFA_PENDING_SECRET_EXPIRED/);
   assert.throws(() => completeMfaEnrollment(base(), owner, { mfaSecretEncrypted: "x", recoveryCodeHashes: [...hashes().slice(1), hashes()[1]] }, { ...context, pendingSecretVerified: true, encryptedSecretVerified: true }), /INVALID_RECOVERY_CODE_HASHES/);
 });
 test("recovery codes are single-use and only the account owner can consume them", () => {
@@ -34,9 +35,10 @@ test("recovery codes are single-use and only the account owner can consume them"
 });
 test("recovery code rotation requires recent step-up and verified MFA proof", () => {
   const account = { ...base(), mfaEnabled: true, mfaRecoveryCodeHashes: hashes() };
-  const rotated = rotateMfaRecoveryCodes(account, owner, { recoveryCodeHashes: hashes().reverse() }, { ...context, mfaProofVerified: true });
+  const rotated = rotateMfaRecoveryCodes(account, owner, { recoveryCodeHashes: hashes(100) }, { ...context, mfaProofVerified: true });
   assert.equal(rotated.sessionVersion, 5);
-  assert.throws(() => rotateMfaRecoveryCodes(account, owner, { recoveryCodeHashes: hashes() }, context), /MFA_PROOF_REQUIRED/);
+  assert.throws(() => rotateMfaRecoveryCodes(account, owner, { recoveryCodeHashes: hashes() }, { ...context, mfaProofVerified: true }), /RECOVERY_CODE_REUSE_NOT_ALLOWED/);
+  assert.throws(() => rotateMfaRecoveryCodes(account, owner, { recoveryCodeHashes: hashes(100) }, context), /MFA_PROOF_REQUIRED/);
 });
 test("MFA disable and password change revoke existing sessions", () => {
   const mfa = { ...base(), mfaEnabled: true, mfaSecretEncrypted: "kms:secret", mfaRecoveryCodeHashes: hashes() };
