@@ -12,6 +12,10 @@ test("session revocation increments sessionVersion and requires recent step-up",
   assert.equal(revoked.sessionsRevokedAt, now);
   assert.throws(() => revokeAccountSessions(base(), owner, { reasonCode: "RESET" }, { ...context, stepUpVerified: false }), /STEP_UP_AUTH_REQUIRED/);
   assert.throws(() => revokeAccountSessions(base(), { ...owner, tenantId: "tenant-2" }, { reasonCode: "RESET" }, context), /TENANT_SCOPE_MISMATCH/);
+  const admin = { id: "security-1", tenantId: "tenant-1", role: "security_admin" };
+  assert.throws(() => revokeAccountSessions(base(), admin, { reasonCode: "ADMIN_RESET" }, context), /SESSION_ADMIN_AUTH_REQUIRED/);
+  const adminRevoked = revokeAccountSessions(base(), admin, { reasonCode: "ADMIN_RESET" }, { ...context, adminAuthorizationVerified: true });
+  assert.equal(adminRevoked.sessionVersion, 5);
 });
 test("MFA enrollment requires verified pending secret, encrypted secret and unique recovery hashes", () => {
   const enrolled = completeMfaEnrollment(base(), owner, { mfaSecretEncrypted: "kms:ciphertext-ref", recoveryCodeHashes: hashes() }, { ...context, pendingSecretVerified: true, encryptedSecretVerified: true });
