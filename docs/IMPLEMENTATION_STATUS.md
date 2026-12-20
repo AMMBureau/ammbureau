@@ -6,6 +6,14 @@ See [Round316 report](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-
 
 See [Round315 global ecosystem research and parallel remediation](./ROUND315_GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_REMEDIATION_2026-12-20.md). PR #258's versioned member-consent ledger merged at `2474418d1e0ba619aebb70d4af616750d5ec4a67`; PR #259 invoice/payment/refund reconciliation merged at `8274b0e7f6c215d58988ecbca69c4e5feb827341` after all PR-head checks and post-merge frontend/recovery checks passed. PRs #253–#258 add agent execution, chapter membership, event attendance, media safety, provider webhook inbox and consent ledger contracts. These are domain contracts, not live authenticated services. The global research report records competitor patterns, EU/African privacy baselines, OWASP ASVS 5.0, WCAG 2.2, NIST AI RMF/AISVS, current recovery holds and parallel workstream acceptance gates. Production remains **NO-GO**.
 
+## Round318 — discovery eligibility — 20 December 2026
+
+PR #266 merged at `b53037b366d689a0bc5d746ce369b6539892a47f`. The pure policy contract requires active/published participants, appropriate visibility, tenant policy, mutual consent, verified age eligibility, country availability, clear block checks, no safety hold and no conflicting active introduction. CI passed on PR head and post-merge. It does not execute live database discovery or ranking.
+
+## Round317 — member profile lifecycle — 20 December 2026
+
+PR #265 merged at `8f09c828f98bb111cce94577b12e8e59d84aca99`. The pure profile contract covers draft edits, review submission, approval/change requests, publication, visibility, pause/resume, safety hide and archive. CI passed on PR head; it is not an authenticated profile service.
+
 ## Round309 — verification lifecycle — 20 December 2026
 
 See [Round309 verification delivery record](./ROUND309_VERIFICATION_CASE_LIFECYCLE_DELIVERY_2026-12-20.md). PR #251 is merged and its PR-head navigation, frontend build/test and recovery-governance checks passed. The contract covers reviewer assignment, information requests/resubmission, evidence-referenced approval/rejection, independent appeals and expiry. It is not a live identity-verification service. Authenticated API integration, encrypted evidence storage, vendor processing, reviewer operations and retention remain outstanding. Production remains **NO-GO**.
