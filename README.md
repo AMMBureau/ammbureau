@@ -1,3 +1,7 @@
+## Latest canonical update — Round247 (19 December 2026)
+
+The live repository audit is recorded in [Round247](docs/ROUND247_LIVE_REPOSITORY_AUDIT_AND_AUTONOMOUS_CONTINUATION_2026-12-19.md). Canonical `main` was verified at `0b6efa0b39771ffb652d2e344ace01437df88a1b` before the Round247 documentation commits; the recursive tree contained 439 entries. Current-main tenant-safety and recovery-governance workflows passed. The frontend remains a preview workspace and the backend remains selected models/security primitives, not a complete authenticated application. Six open PRs remain drafts; no draft was merged. Production remains **NO-GO**.
+
 ## Latest canonical update — Round233 (19 December 2026)
 
 The live repository audit is recorded in [Round233](docs/ROUND233_LIVE_REPOSITORY_AUDIT_AND_CONTINUATION_2026-12-19.md). It verifies the current preview frontend, selected server foundations, latest merged work (#151, #153, #162–#167), current CI scope, outstanding source-reconciliation holds and whole-project implementation sequence. Production remains **NO-GO**; no complete authenticated application or live ecosystem is certified.
