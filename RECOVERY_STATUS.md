@@ -1,3 +1,7 @@
+## Round321 — global ecosystem research and parallel remediation — 20 December 2026
+
+[Round321 report](docs/ROUND321_GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_REMEDIATION_2026-12-20.md) records merged PR #273 private saved-search lifecycle (merge `9bdcfdd02e41e7482b369bd2f391ca21063683c6`) and successful PR-head and post-merge frontend/recovery checks. It also consolidates PR #265/#266 profile/discovery and #271/#272 blocking/notification preference contracts, their verified post-merge checks, global research and remaining source/runtime/recovery blockers. Production remains **NO-GO**.
+
 ## Round317–320 — profile, discovery, blocking and notification preferences — 20 December 2026
 
 PR #265 merged member profile lifecycle at `8f09c828f98bb111cce94577b12e8e59d84aca99`; PR #266 merged tenant/consent/age/country/block/safety-aware discovery eligibility at `b53037b366d689a0bc5d746ce369b6539892a47f`. PR #271 merged member block/unblock at `315244a02222d2373773424b61ede7ef155b887a`; PR #272 merged notification channel preferences at `103e0c12879d3444039ff4cc61ddb2241cb5f995`. All PR-head frontend/navigation/recovery checks passed. Post-merge frontend build/test and recovery-governance checks passed for all four merge commits. Authenticated profile APIs, server-side discovery query enforcement, block enforcement across all paths and durable notification delivery remain outstanding. Production remains **NO-GO**.
