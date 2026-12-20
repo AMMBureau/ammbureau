@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Preserve a repeatable, dependency-free CI check for the exact Round118 MAC lifecycle patch representation and the Round123 incremental patch artifact stored on the recovery branches.
+Preserve a repeatable, dependency-free check inside the existing AMMB recovery-governance workflow for the exact Round118 MAC lifecycle patch representation and the Round123 incremental patch artifact stored on the recovery branches.
 
 ## Checks
 
@@ -14,6 +14,6 @@ Preserve a repeatable, dependency-free CI check for the exact Round118 MAC lifec
 
 ## Explicit limitation
 
-This workflow validates artifact identity only. It does not have the Round23 ZIP as a workflow input and therefore does not apply/replay either patch, run the offline suite, or establish application runtime/production readiness. A separate clean extraction of the exact Round23 archive is still required for sequential Round118 then Round123 replay and byte-for-byte candidate verification.
+The recovery-governance workflow validates artifact identity only. It does not have the Round23 ZIP as a workflow input and therefore does not apply/replay either patch, run the offline suite, or establish application runtime/production readiness. A separate clean extraction of the exact Round23 archive is still required for sequential Round118 then Round123 replay and byte-for-byte candidate verification.
 
 **Production remains NO-GO.**
