@@ -23,3 +23,10 @@ The recovery-governance workflow validates artifact identity only. It does not h
 The verifier passed in recovery-governance run [50603434195](https://github.com/AMMBureau/ammbureau/actions/runs/50603434195), job **Round118 and Round123 recovery artifact integrity**. It also passed in the initial dedicated verifier run [50603381654](https://github.com/AMMBureau/ammbureau/actions/runs/50603381654). The recovery-governance run additionally passed tenant isolation/privacy contracts; documentation invariants were still completing when this note was authored.
 
 This confirms artifact integrity only. No Round23 patch replay, application build, MongoDB/API runtime or browser E2E is claimed.
+
+
+## Post-merge CI evidence
+
+After PR #225 merged at `ee742a8adb8e8b5ef49e114e4b09481a838bcdf3`, recovery-governance push run [50603511155](https://github.com/AMMBureau/ammbureau/actions/runs/50603511155) completed successfully. All three jobs passed: tenant isolation/privacy contracts, recovery documentation invariants, and Round118/Round123 artifact integrity. The artifact job again verified the full/chunked Round118 representation, decoded patch hash/size/path manifest and Round123 Git blob identity.
+
+This remains artifact-integrity evidence only. The Round118→Round123 source patches have not yet been replayed against a clean Round23 extraction; live application/runtime and production readiness are not established.
