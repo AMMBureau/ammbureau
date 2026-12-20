@@ -1,3 +1,7 @@
+## Latest canonical update — Round285 (20 December 2026)
+
+Round285 rechecks the exact later source-payload lineage: the Round68 322-file archive and Round72–76/Round129–131/Round161–163 patches remain unavailable as exact bytes; manifests and documentation branches are not source payloads. It identifies preserved Round118/123 patch artifacts for independent replay, records the unresolved Round98/Round130 audit-helper conflict, and confirms the 85-archive handoff integrity. Production remains **NO-GO**.
+
 ## Latest canonical update — Round283 (20 December 2026)
 
 PR #219 merged at `bc43531c34128e83b76d005ab99f37b15f46f4ad`, adding safe tab-session persistence for Discover country selections. PR-head frontend navigation, TypeScript/Vite build and contract tests, and recovery governance all passed. This remains preview-only: no authenticated profile persistence or live server discovery filtering. Round283 records exact verification and outstanding integration/recovery gates; production remains **NO-GO**.
