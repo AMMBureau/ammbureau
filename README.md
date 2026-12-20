@@ -1,6 +1,6 @@
 ## Latest canonical update — Round301 (20 December 2026)
 
-[Round301 additional workstream delivery](docs/ROUND301_ADDITIONAL_WORKSTREAM_DELIVERY_2026-12-20.md) records merged Wali/family consent (#239), notification outbox lifecycle (#240) and tenant lifecycle/offboarding (#242) contracts, their CI evidence and remaining runtime requirements. PR #241 adds Wali expiry/scope hardening and is still under verification. These are domain contracts, not live services. Production remains **NO-GO**.
+[Round301 additional workstream delivery](docs/ROUND301_ADDITIONAL_WORKSTREAM_DELIVERY_2026-12-20.md) records merged Wali/family consent (#239), notification outbox lifecycle (#240) and tenant lifecycle/offboarding (#242) contracts, their CI evidence and remaining runtime requirements. PR #241's Wali expiry/scope hardening merged at `f67e524f7166337e600481141565fb1d82b26504` after all PR-head checks passed; post-merge checks are being monitored. These are domain contracts, not live services. Production remains **NO-GO**.
 
 ## Latest canonical update — Round296 (20 December 2026)
 
