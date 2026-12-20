@@ -1,6 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
-const DiscoveryFieldVisibilitySchema = new Schema({ age: { type: Boolean, default: false }, gender: { type: Boolean, default: false }, country: { type: Boolean, default: false }, region: { type: Boolean, default: false }, language: { type: Boolean, default: false }, bio: { type: Boolean, default: false }, deenValues: { type: Boolean, default: false }, marriageGoals: { type: Boolean, default: false } }, { _id: false, strict: 'throw' });
+const DiscoveryFieldVisibilitySchema = new Schema({ age: { type: Boolean, default: false }, gender: { type: Boolean, default: false }, country: { type: Boolean, default: false }, region: { type: Boolean, default: false }, language: { type: Boolean, default: false }, bio: { type: Boolean, default: false }, deenValues: { type: Boolean, default: false }, familyBackground: { type: Boolean, default: false }, marriageGoals: { type: Boolean, default: false } }, { _id: false, strict: 'throw' });
 const MemberSchema = new Schema({
   accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true },
   displayName: { type: String, trim: true, maxlength: 80, required: true },
