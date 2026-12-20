@@ -433,3 +433,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round274 — recovery archive inventory correction (20 December 2026)
 - [Round274 recovery archive inventory correction](./recovery/ROUND274_RECOVERY_ARCHIVE_INVENTORY_CORRECTION_2026-12-20.md) — distinguishes the older 121-file Round68 archive from the missing 322-file target by exact SHA-256; records eight Round31–38 patch ZIP identities and CRC results; documents 77 passing offline test cases and the source-promotion boundary.
+
+
+## Round277 — fresh archive reconciliation and offline test correction (20 December 2026)
+- [Round277 archive reconciliation and test correction](./ROUND277_FRESH_ARCHIVE_RECONCILIATION_AND_TEST_CORRECTION_2026-12-20.md) — re-materializes and verifies Round20, Round23 and Iteration16; reproduces the 66-path divergence; reruns 244/246/126 offline candidate suites (616 total); corrects the Round276 truncated Iteration16 count; confirms all three candidate builds still stop at missing `vite/client` and canonical main lacks the full root application.
