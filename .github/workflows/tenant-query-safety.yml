@@ -10,6 +10,8 @@ on:
       - 'server/models/**'
       - 'scripts/tenant-query-safety-tests.mjs'
       - 'scripts/tenant-model-registration-tests.mjs'
+      - 'server/activeRequestIndexPreflight.mjs'
+      - 'scripts/active-request-index-preflight-tests.mjs'
       - '.github/workflows/tenant-query-safety.yml'
   push:
     branches:
@@ -24,6 +26,8 @@ on:
       - 'server/models/**'
       - 'scripts/tenant-query-safety-tests.mjs'
       - 'scripts/tenant-model-registration-tests.mjs'
+      - 'server/activeRequestIndexPreflight.mjs'
+      - 'scripts/active-request-index-preflight-tests.mjs'
       - '.github/workflows/tenant-query-safety.yml'
 permissions:
   contents: read
