@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   DISCOVERY_COUNTRY_PREFERENCES_KEY,
   readCountryPreferences,
@@ -46,4 +47,12 @@ test("empty preferences are stored as an explicit unrestricted selection", () =>
   const storage = memoryStorage();
   assert.equal(writeCountryPreferences([], storage), true);
   assert.deepEqual(readCountryPreferences(storage), []);
+});
+
+test("Discover restores saved preferences and writes updates without claiming live integration", () => {
+  const appSource = readFileSync(new URL("./App.tsx", import.meta.url), "utf8");
+  assert.match(appSource, /useState<string\[]>\(\(\)=>readCountryPreferences\(\)\)/);
+  assert.match(appSource, /writeCountryPreferences\(selectedCountries\)/);
+  assert.match(appSource, /saved in this browser tab session and restored on reload/);
+  assert.match(appSource, /not saved to your member profile or applied to live discovery/);
 });
