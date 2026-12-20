@@ -1,3 +1,7 @@
+# Round296 — parallel ecosystem workstream implementation status (20 December 2026)
+
+- [Round296 parallel workstream implementation status](./ROUND296_PARALLEL_WORKSTREAM_IMPLEMENTATION_STATUS_2026-12-20.md) — merged PRs #233–#237 across introductions/privacy, MAC deployment planning, safety/appeals and autonomous-agent guardrails; CI evidence, integration boundaries and remaining parallel workstreams.
+
 # Round290 — global ecosystem research and implementation audit (20 December 2026)
 
 - [Round290 global ecosystem research and implementation audit](./ROUND290_GLOBAL_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_AUDIT_2026-12-20.md) — global research on Muslim marriage product patterns, trust/safety, privacy and jurisdictional obligations, OWASP multi-tenant security, WCAG 2.2, NIST AI governance and provider adapters; evidence-based canonical implementation matrix; recovery blockers; P0–P4 roadmap and acceptance gates. Explicitly separates preview, candidate, designed and runtime-verified work.
