@@ -1,3 +1,7 @@
+## Round268 — navigation search whitespace handling — verification complete — 20 December 2026
+
+Merged candidate PR #198: trimmed, case-insensitive navigation filtering is extracted into a dependency-free helper with stable item ordering, empty-query and invalid-collection handling. Added direct helper tests and updated the existing mobile navigation source-contract test. Added the matching `.d.mts` declaration required by TypeScript. PR-head TypeScript/Vite build + frontend contracts `50587806826`, navigation tests `50587806861`, and recovery documentation invariants `50587806863` all passed. Initial CI attempts exposed the missing declaration and stale source-contract matcher; both were corrected before the final passing run. Local preview navigation only; no permission/API changes. Production remains **NO-GO**.
+
 ## Round268 — navigation search whitespace handling — 20 December 2026
 
 Fixed navigation search so leading/trailing whitespace no longer hides valid page results. Filtering is now a dependency-free helper with trimmed, case-insensitive matching, stable visible-item ordering, empty-query behavior and invalid-input handling. Added direct regression tests. CI verification pending. This does not change preview-role permissions or connect live services. Production remains **NO-GO**.
