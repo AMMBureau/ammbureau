@@ -8,7 +8,7 @@ This report is the current evidence snapshot after inspecting the live GitHub re
 
 - Repository: https://github.com/AMMBureau/ammbureau
 - Default branch: `main`
-- Latest observed pre-merge main commit: `a98ba625d29a229a7484467871f7d310a29ad12c` (merge of PR #257).
+- Initial research snapshot baseline: `a98ba625d29a229a7484467871f7d310a29ad12c` (main immediately after PR #257); subsequent merges and status corrections are recorded in Round316.
 - PR #258 (versioned member-consent ledger) was reviewed against its head commit `c03119c41571233f32226baa76c7eade25df688c`; all three PR workflows passed, it was non-draft and GitHub reported mergeable. It was squash-merged successfully as `2474418d1e0ba619aebb70d4af616750d5ec4a67`.
 - PR #259 (invoice/payment/refund reconciliation) was corrected in final head `223db18d745ddccf92377deeee9a3fb2e81586a0`; all three PR-head workflows passed, and it merged as `8274b0e7f6c215d58988ecbca69c4e5feb827341`. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. The helper remains a pure contract, not a payment provider or authenticated finance service. See [Round316](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md).
 - PR #259 is merged. Duplicate/stale documentation PRs #260–#262 were closed without merging because the canonical Round315 research/status report superseded them and their branches were stale/conflicting. Five historical recovery/design drafts remain open: #149, #37, #43, #59 and #60. They retain documented provenance or byte-integrity holds and must not be merged as application source.
