@@ -17,3 +17,9 @@ Preserve a repeatable, dependency-free check inside the existing AMMB recovery-g
 The recovery-governance workflow validates artifact identity only. It does not have the Round23 ZIP as a workflow input and therefore does not apply/replay either patch, run the offline suite, or establish application runtime/production readiness. A separate clean extraction of the exact Round23 archive is still required for sequential Round118 then Round123 replay and byte-for-byte candidate verification.
 
 **Production remains NO-GO.**
+
+## Observed CI evidence
+
+The verifier passed in recovery-governance run [50603434195](https://github.com/AMMBureau/ammbureau/actions/runs/50603434195), job **Round118 and Round123 recovery artifact integrity**. It also passed in the initial dedicated verifier run [50603381654](https://github.com/AMMBureau/ammbureau/actions/runs/50603381654). The recovery-governance run additionally passed tenant isolation/privacy contracts; documentation invariants were still completing when this note was authored.
+
+This confirms artifact integrity only. No Round23 patch replay, application build, MongoDB/API runtime or browser E2E is claimed.
