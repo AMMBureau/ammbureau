@@ -2,6 +2,10 @@
 
 [Round321 global ecosystem research and live implementation audit](docs/ROUND321_GLOBAL_ECOSYSTEM_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-20.md) refreshes global product, privacy, Africa/EU jurisdiction, security, accessibility and AI-governance research against the current canonical implementation. It records verified merged lifecycle contracts (#259, #265, #266, #271, #272, #273 and earlier workstreams), exact operational boundaries, historical recovery/build blockers and parallel delivery priorities. Production remains **NO-GO**.
 
+## Latest ecosystem update — Round322–323 (20 December 2026)
+
+[Round322–323 saved-search and agent lease hardening](docs/ROUND322_323_SAVED_SEARCH_AND_AGENT_LEASE_HARDENING_2026-12-20.md) records PR #273 private saved-search lifecycle and PR #281 expired worker-lease failure hardening. PR-head and post-merge frontend/recovery checks passed. Authenticated search persistence and durable agent orchestration remain outstanding.
+
 ## Latest ecosystem update — Round317–320 (20 December 2026)
 
 [Round317–318 member profile and discovery delivery](docs/ROUND317_318_MEMBER_PROFILE_AND_DISCOVERY_DELIVERY_2026-12-20.md) records PR #265 (reviewed profile lifecycle) and #266 (tenant/consent/age/country/block/safety-aware discovery eligibility). [Round319–320 safety and notification delivery](docs/ROUND319_320_SAFETY_BLOCKING_AND_NOTIFICATION_PREFERENCES_2026-12-20.md) records PR #271 (member blocking) and #272 (notification channel preferences). All four PR-head frontend/navigation/recovery checks passed; #265/#266 post-merge frontend/recovery checks passed; #271/#272 post-merge frontend build/test and recovery-governance checks also passed. These are domain contracts, not complete live services. Production remains **NO-GO**.
