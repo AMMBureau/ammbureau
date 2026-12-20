@@ -12,6 +12,7 @@ This report is the current evidence snapshot after inspecting the live GitHub re
 - PR #258 (versioned member-consent ledger) was reviewed against its head commit `c03119c41571233f32226baa76c7eade25df688c`; all three PR workflows passed, it was non-draft and GitHub reported mergeable. It was squash-merged successfully as `2474418d1e0ba619aebb70d4af616750d5ec4a67`.
 - PR #259 (invoice/payment/refund reconciliation) was corrected in final head `223db18d745ddccf92377deeee9a3fb2e81586a0`; all three PR-head workflows passed, and it merged as `8274b0e7f6c215d58988ecbca69c4e5feb827341`. Post-merge frontend build/test run #50678800126 and recovery-governance run #50678800204 both passed. The helper remains a pure contract, not a payment provider or authenticated finance service. See [Round316](./ROUND316_POSTMERGE_BILLING_AND_ECOSYSTEM_STATUS_2026-12-20.md).
 - PR #259 is merged. Duplicate/stale documentation PRs #260–#262 were closed without merging because the canonical Round315 research/status report superseded them and their branches were stale/conflicting. Five historical recovery/design drafts remain open: #149, #37, #43, #59 and #60. They retain documented provenance or byte-integrity holds and must not be merged as application source.
+- PR #265 (member profile lifecycle) merged as `8f09c828f98bb111cce94577b12e8e59d84aca99`; PR #266 (tenant- and consent-aware discovery eligibility) merged as `b53037b366d689a0bc5d746ce369b6539892a47f`. Both PR-head frontend/navigation/recovery checks passed; post-merge frontend build/test and recovery-governance checks also passed on #266's main commit (runs #50679228248 and #50679228167). See [Round319](./ROUND319_PROFILE_DISCOVERY_AND_GLOBAL_STATUS_2026-12-20.md).
 - Canonical root-level application integration, authenticated server/runtime verification and production release remain incomplete. Production remains **NO-GO**.
 
 ## 1. Global product and competitor research
@@ -135,6 +136,8 @@ These examples are not an exhaustive Africa compliance register. Before onboardi
 | #257 | Integrations | Verified provider webhook inbox lifecycle | Production secrets, provider adapters and durable processing |
 | #258 | Privacy | Versioned consent ledger; merged in this checkpoint | Legal basis validation, persistence and downstream purpose enforcement |
 | #259 | Billing | Invoice issue, verified payment capture, partial/full refunds, disputes, overdue and void transitions | Payment provider execution, finance API authorization, tax/accounting and durable settlement |
+| #265 | Member profiles | Review, publication, visibility, pause/resume, safety hide and archive | Authenticated profile APIs, field-level validation, consent persistence and atomic audit |
+| #266 | Discovery eligibility | Tenant, consent, age verification, country availability, block, safety hold, visibility and active-introduction gates | Trusted server-side facts, searchable query integration, ranking, pagination and runtime negative tests |
 
 ### Existing repository foundations
 
