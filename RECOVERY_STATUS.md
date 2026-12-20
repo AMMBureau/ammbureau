@@ -1,3 +1,7 @@
+## Round267 — Discover country search ISO prefix support — verification complete — 20 December 2026
+
+Merged as PR #196 at `5cb35e599e022f7d23f082013b5615362f3d8ad4`. Search now matches partial ISO alpha-2 prefixes and normalized country names. Added direct tests for 249 unique assigned ISO alpha-2 entries, immutable records, exact/prefix lookup, accent/case normalization, whitespace and no-match behavior. PR-head frontend build/contracts `50587168937`, navigation `50587168958`, governance `50587168912`, post-merge frontend build/contracts `50587210312` and post-merge governance `50587210322` all passed. A first CI test exposed an ambiguous `aland` substring because New Zealand also contains that sequence; corrected the fixture to `aland islands` before final passing run. Local preview only; no preference persistence or authenticated live member discovery. Production remains **NO-GO**.
+
 ## Round267 — Discover country search ISO prefix support — 20 December 2026
 
 The country search now matches partial ISO alpha-2 code prefixes as well as normalized country names. Added direct tests for all 249 entries, unique uppercase two-letter codes, immutable records, exact/prefix lookup, accent/case normalization, whitespace and empty results. This remains a local preview; saved preferences and live member discovery are not implemented. CI verification pending. Production remains **NO-GO**.
