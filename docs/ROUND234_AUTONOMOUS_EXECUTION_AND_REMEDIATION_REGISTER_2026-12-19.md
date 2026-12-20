@@ -114,3 +114,18 @@ Complete and test registration/verification/password recovery/MFA; member profil
 ## 7. Immediate next action
 
 Resolve P0-A and P0-B first, then transfer the reconciled full application to a dedicated integration branch. MAC, Telegram and autonomous-agent production activation remain gated on the integrated authenticated runtime and security acceptance.
+
+
+---
+
+## Round264 current-state addendum — 20 December 2026
+
+This Round234 execution register is retained as a historical plan. The following evidence supersedes its earlier baseline statements:
+
+- Canonical main is `830084265530b751b74b7c3b1397bff4f3b26104` after PR #192. The Discover preview includes 249 assigned ISO alpha-2 country/territory options and individually removable accessible selection chips; preferences remain browser-session-only and are not applied to live discovery.
+- PR #192 final-head and post-merge frontend build/contract checks passed; recovery documentation invariants passed; dependency-free navigation tests passed. These checks cover only the isolated preview package.
+- The Round262 handoff archive inventory verifies 85/85 nested ZIP payloads. Round263 additionally found a Round68 verification summary and a one-line Round130 status note, but neither supplies the missing later source payload bytes. Round67/Round68, Round129–131 and Round161–163 remain blocked for exact replay/integration.
+- PRs #178, #169, #149, #60, #59, #43 and #37 were revalidated in Round263; none was eligible to merge at that inspection due to stale base, provenance mismatch, incomplete recovery or design-only scope. Do not treat this register as proof that any blocked work has been implemented.
+- The full product frontend/backend, root dependency graph, authenticated API, live MongoDB migration, MAC vault/provider lifecycle, Telegram provisioning, autonomous agent runtime and authenticated staging acceptance remain incomplete or unverified. Main branch protection remains disabled pending administrator action.
+
+**Production remains NO-GO.** This historical register must not be interpreted as a completed implementation plan or release certification.
