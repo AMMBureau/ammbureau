@@ -456,3 +456,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round283 — Discover session preferences and release boundary (20 December 2026)
 - [Round283 Discover session preferences and release boundary](./ROUND283_DISCOVER_SESSION_PREFERENCES_AND_RELEASE_BOUNDARY_2026-12-20.md) — records PR #219, passing PR-head frontend/navigation/governance checks, preview-only persistence boundaries and remaining authenticated integration/release gates.
+
+
+## Round283 — Discover session preferences and acceptance (20 December 2026)
+- [Round283 Discover session preference acceptance](./ROUND283_DISCOVER_SESSION_PREFERENCES_ACCEPTANCE_2026-12-20.md) — records PR #219, session-scoped country preference persistence, passing post-merge frontend build/contract and governance workflows, and the explicit boundary before authenticated/live discovery integration.
