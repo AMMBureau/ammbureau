@@ -15,7 +15,7 @@
 
 ## Open recovery-candidate disposition
 
-A fresh open-PR search returned four candidates:
+A fresh open-PR search returned five candidates:
 
 | PR | Scope | Disposition |
 |---|---|---|
