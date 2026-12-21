@@ -1,3 +1,7 @@
+# Round437 — live whole-ecosystem audit and parallel remediation (21 December 2026)
+
+- [Round437 live whole-ecosystem audit and parallel remediation](./ROUND437_LIVE_WHOLE_ECOSYSTEM_AUDIT_AND_PARALLEL_REMEDIATION_2026-12-21.md) — fresh main/tree/CI/branch-governance inspection, 18-domain/26-workstream research scope, implementation classifications, source-recovery/build blockers and parallel acceptance tracks.
+
 # Round436 — verified source archive recovery and reconciliation (21 December 2026)
 
 - [Round436 source archive recovery and reconciliation evidence](./ROUND436_SOURCE_ARCHIVE_RECOVERY_AND_RECONCILIATION_EVIDENCE_2026-12-21.md) — verified 85-archive handoff, Round20/Iteration16 test reruns, 66 divergent shared paths, and reproduced dependency/build blockers.
