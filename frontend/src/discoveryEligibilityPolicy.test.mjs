@@ -26,3 +26,58 @@ test("self-discovery and disabled country service are rejected", () => {
   assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, id: "viewer-1" }, context).reason, "SELF_DISCOVERY");
   assert.equal(evaluateDiscoveryEligibility(viewer, candidate, { ...context, countryServiceEnabled: false }).reason, "COUNTRY_SERVICE_UNAVAILABLE");
 });
+
+test("inherited participant properties cannot establish identity, tenant or eligibility", () => {
+  const inheritedViewer = Object.assign(Object.create({ id: viewer.id }), { tenantId: viewer.tenantId, status: viewer.status });
+  const inheritedCandidate = Object.assign(Object.create({ visibility: candidate.visibility }), { id: candidate.id, tenantId: candidate.tenantId, status: candidate.status });
+  assert.equal(evaluateDiscoveryEligibility(inheritedViewer, candidate, context).reason, "INVALID_PARTICIPANT");
+  assert.equal(evaluateDiscoveryEligibility(viewer, inheritedCandidate, context).reason, "INVALID_PARTICIPANT");
+});
+
+test("inherited context flags cannot grant consent, age, country or block clearance", () => {
+  const inherited = Object.assign(Object.create({
+    viewerConsentActive: true,
+    candidateConsentActive: true,
+    viewerAgeEligible: true,
+    candidateAgeEligible: true,
+    viewerAgeVerified: true,
+    candidateAgeVerified: true,
+    countryServiceEnabled: true,
+    blockExists: false,
+  }), {});
+  assert.equal(evaluateDiscoveryEligibility(viewer, candidate, inherited).reason, "INVALID_CONTEXT");
+});
+
+test("inherited optional context flags cannot enable cross-tenant or restricted discovery", () => {
+  const inheritedCrossTenant = Object.assign(Object.create({ crossTenantDiscoveryEnabled: true }), context);
+  assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, tenantId: "tenant-2" }, inheritedCrossTenant).reason, "INVALID_CONTEXT");
+  const inheritedChapter = Object.assign(Object.create({ sameChapter: true }), context);
+  assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, visibility: "same_chapter" }, inheritedChapter).reason, "INVALID_CONTEXT");
+  const inheritedIntroduction = Object.assign(Object.create({ acceptedIntroductionExists: true }), context);
+  assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, visibility: "introduced_only" }, inheritedIntroduction).reason, "INVALID_CONTEXT");
+});
+
+test("accessor-backed decision inputs fail closed without invoking getters", () => {
+  let calls = 0;
+  const accessorViewer = {
+    tenantId: viewer.tenantId,
+    status: viewer.status,
+    get id() { calls += 1; return viewer.id; },
+  };
+  const accessorContext = {
+    ...context,
+    get viewerConsentActive() { calls += 1; return true; },
+  };
+  assert.equal(evaluateDiscoveryEligibility(accessorViewer, candidate, context).reason, "INVALID_PARTICIPANT");
+  assert.equal(evaluateDiscoveryEligibility(viewer, candidate, accessorContext).reason, "INVALID_CONTEXT");
+  assert.equal(calls, 0);
+});
+
+test("class instances and malformed decision contexts are rejected", () => {
+  class Participant {
+    constructor(value) { Object.assign(this, value); }
+  }
+  assert.equal(evaluateDiscoveryEligibility(new Participant(viewer), candidate, context).reason, "INVALID_PARTICIPANT");
+  assert.equal(evaluateDiscoveryEligibility(viewer, candidate, null).reason, "INVALID_CONTEXT");
+  assert.equal(evaluateDiscoveryEligibility(viewer, candidate, { ...context, blockExists: "false" }).reason, "INVALID_CONTEXT");
+});
