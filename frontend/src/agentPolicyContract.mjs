@@ -5,10 +5,7 @@ function deny(reason) {
 }
 
 function isTimestamp(value) { return typeof value === "string" && Number.isFinite(Date.parse(value)); }
-
-function nonEmpty(value) {
-  return typeof value === "string" && value.trim() !== "";
-}
+function nonEmpty(value) { return typeof value === "string" && value.trim() !== ""; }
 
 function isPlainDataRecord(value) {
   try {
@@ -60,20 +57,28 @@ export function evaluateAgentAction(action, policy, context = {}) {
   if (!isPlainDataRecord(context)) return deny("INVALID_CONTEXT");
   if (!isPlainStringArray(policy.allowedTools) ||
       (policy.approvalRequiredFor !== undefined && !isPlainStringArray(policy.approvalRequiredFor))) return deny("INVALID_POLICY");
+  if (policy.approvalRequiredFor?.some((risk) => !RISK.includes(risk))) return deny("INVALID_POLICY");
+  if (policy.maxRisk !== undefined && !RISK.includes(policy.maxRisk)) return deny("INVALID_POLICY");
+  if (!Number.isFinite(policy.maxCostPerAction) || policy.maxCostPerAction < 0) return deny("INVALID_POLICY");
+  if (context.dryRun !== undefined && typeof context.dryRun !== "boolean") return deny("INVALID_CONTEXT");
   if (policy.killSwitchEnabled !== false) return deny("AGENT_KILL_SWITCH_ACTIVE");
   for (const field of ["tenantId", "actorId", "toolName", "requestId", "risk"]) {
     if (!nonEmpty(action[field])) return deny("MISSING_" + field.toUpperCase());
   }
+  if (action.requireHumanApproval !== undefined && typeof action.requireHumanApproval !== "boolean") return deny("INVALID_ACTION");
+  if (action.targetTenantId !== undefined && !nonEmpty(action.targetTenantId)) return deny("INVALID_ACTION");
+  if (action.idempotencyKey !== undefined && !nonEmpty(action.idempotencyKey)) return deny("INVALID_ACTION");
   if (!nonEmpty(context.auditEventId)) return deny("AUDIT_EVENT_REQUIRED");
   if (action.targetTenantId !== undefined && action.targetTenantId !== action.tenantId) return deny("CROSS_TENANT_ACTION");
-  if (!Array.isArray(policy.allowedTools) || !includesString(policy.allowedTools, action.toolName)) return deny("TOOL_NOT_ALLOWLISTED");
+  if (!includesString(policy.allowedTools, action.toolName)) return deny("TOOL_NOT_ALLOWLISTED");
   const riskIndex = RISK.indexOf(action.risk);
   const maxRiskIndex = RISK.indexOf(policy.maxRisk ?? "read");
   if (riskIndex < 0 || maxRiskIndex < 0 || riskIndex > maxRiskIndex) return deny("RISK_EXCEEDS_POLICY");
   const estimatedCost = action.estimatedCost ?? 0;
   if (!Number.isFinite(estimatedCost) || estimatedCost < 0) return deny("INVALID_COST");
-  if (!Number.isFinite(policy.maxCostPerAction) || estimatedCost > policy.maxCostPerAction) return deny("ACTION_BUDGET_EXCEEDED");
-  if (!Number.isFinite(context.remainingBudget) || estimatedCost > context.remainingBudget) return deny("TENANT_BUDGET_EXCEEDED");
+  if (estimatedCost > policy.maxCostPerAction) return deny("ACTION_BUDGET_EXCEEDED");
+  if (!Number.isFinite(context.remainingBudget) || context.remainingBudget < 0) return deny("INVALID_BUDGET");
+  if (estimatedCost > context.remainingBudget) return deny("TENANT_BUDGET_EXCEEDED");
   if (action.risk !== "read" && !nonEmpty(action.idempotencyKey)) return deny("IDEMPOTENCY_KEY_REQUIRED");
 
   const approvalRequired = action.requireHumanApproval === true ||
