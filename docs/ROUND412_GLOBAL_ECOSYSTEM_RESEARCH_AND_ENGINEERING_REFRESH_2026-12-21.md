@@ -100,7 +100,9 @@ Repository inspection on 21 December 2026:
 - Frontend has a separate package manifest and isolated preview/build/test scope.
 - No evidence from this inspection establishes a complete authenticated server bootstrap, complete route graph, durable worker runtime or production deployment.
 
-New fail-closed issue discovered: `server/tenantScope.mjs` accepted non-enumerable own data properties for `tenantId`, `tenantSlug` and `demoBatchId`, although tenant context is authority-bearing data placed into AsyncLocalStorage. PR #411 rejects those hidden fields and adds regression tests. Do not treat it as merged until exact-head CI is green: https://github.com/AMMBureau/ammbureau/pull/411
+New fail-closed issue discovered and fixed: `server/tenantScope.mjs` accepted non-enumerable own data properties for `tenantId`, `tenantSlug` and `demoBatchId`, although tenant context is authority-bearing data placed into AsyncLocalStorage. PR #411 rejects those hidden fields and adds regression tests; merged after all four exact-head checks passed as `5f8a0b473c27fbebad74543d0a40886797d67337`. https://github.com/AMMBureau/ammbureau/pull/411
+
+Library recovery inventory refresh: the Library currently exposes the 85-archive source handoff and checksum/inventory evidence, including the Round20 source archive and Iteration16 archive. The inventory is not itself a semantic merge. A separately identifiable 322-file Round68 tenant-lifecycle archive and independent Round129–131 / Round161–163 executable payloads were not surfaced in the current targeted Library listing/search. Keep each of these as unresolved until its exact bytes, length, checksum and provenance are independently verified.
 
 ## 6. Parallel execution register
 
