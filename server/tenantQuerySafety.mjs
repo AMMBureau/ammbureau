@@ -73,7 +73,7 @@ function ownArrayDataEntries(value) {
   if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return null;
   const keys = Reflect.ownKeys(value);
   if (keys.some((key) => key !== 'length' &&
-    (typeof key !== 'string' || !/^(0|[1-9]\d*)$/.test(key)))) return null;
+          (typeof key !== 'string' || !/^(0|[1-9]\d*)$/.test(key)))) unsafe = true;
   const entries = [];
   for (let index = 0; index < value.length; index += 1) {
     const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
@@ -150,7 +150,7 @@ export function hasUnsafeTenantFilter(filter) {
       else {
         const keys = Reflect.ownKeys(value);
         if (keys.some((key) => key !== 'length' &&
-          (typeof key !== 'string' || !/^(0|[1-9]\\d*)$/.test(key)))) unsafe = true;
+          (typeof key !== 'string' || !/^(0|[1-9]\d*)$/.test(key)))) unsafe = true;
         for (let index = 0; !unsafe && index < value.length; index += 1) {
           const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
           if (!descriptor || !Object.hasOwn(descriptor, 'value') || !descriptor.enumerable || inspect(descriptor.value)) unsafe = true;
