@@ -1,3 +1,7 @@
+## Round337 — agent reconciliation post-merge verification
+
+[Round337 report](docs/ROUND337_AGENT_RECONCILIATION_POSTMERGE_VERIFICATION_2026-12-20.md) records PR #305's merge at `593d1921a1488d9fbdce7d1b87c71df26bbf41dd` after frontend build/tests, navigation and recovery-governance checks passed. Agent lease recovery/reconciliation remains a source contract, not a durable runtime. Production remains **NO-GO**.
+
 ## Round336 — post-merge ecosystem and agent recovery status
 
 [Round336 status report](docs/ROUND336_POSTMERGE_ECOSYSTEM_AND_AGENT_RECOVERY_STATUS_2026-12-20.md) records merged PR #303 (global research) and #304 (expired worker lease recovery), plus PR #305's pending explicit reconciliation change. The 97-requirement register remains UNVERIFIED — NOT ACCEPTED until row-level acceptance evidence exists. Production remains **NO-GO**.
