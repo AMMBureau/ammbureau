@@ -58,8 +58,15 @@ export function createDeploymentPlan(input, adapter, context = {}) {
 
   if (input.environment === "production") {
     const approvals = context.approvals ?? {};
+    if (!approvals || typeof approvals !== "object" || Array.isArray(approvals)) {
+      throw new TypeError("INVALID_PRODUCTION_APPROVALS");
+    }
     for (const gate of ["security", "privacy", "operations", "release"]) {
-      if (approvals[gate] !== true) throw new Error("PRODUCTION_APPROVAL_MISSING:" + gate);
+      // Approval gates must be explicit own properties; inherited truthy values
+      // are not evidence that a release approver signed off this plan.
+      if (!Object.hasOwn(approvals, gate) || approvals[gate] !== true) {
+        throw new Error("PRODUCTION_APPROVAL_MISSING:" + gate);
+      }
     }
     if (context.backupRestoreVerified !== true) throw new Error("BACKUP_RESTORE_NOT_VERIFIED");
     requireText(context.changeWindowId, "change_window_id");
