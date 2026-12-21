@@ -107,3 +107,29 @@ test("malformed persisted attempt counters fail closed instead of resetting retr
     assert.throws(() => step({ ...approved, attempts }, "begin-processing", officer), /INVALID_ATTEMPTS/);
   }
 });
+
+test("initial processing and retries share a validated safe-integer attempt ceiling", () => {
+  const approved = step(step(request("export"), "start-review", officer), "approve", officer, {
+    evidenceId: "approval-evidence-attempt-ceiling",
+  });
+  for (const maxAttempts of [0, -1, 1.5, "3", Number.NaN, Number.POSITIVE_INFINITY]) {
+    assert.throws(() => step(approved, "begin-processing", officer, {}, { maxAttempts }), /INVALID_MAX_ATTEMPTS/);
+  }
+  assert.throws(() => step({ ...approved, attempts: 3 }, "begin-processing", officer, {}, {
+    maxAttempts: 3,
+  }), /RETRY_LIMIT_REACHED/);
+  const processing = step(approved, "begin-processing", officer, {}, { maxAttempts: 3 });
+  const failed = step(processing, "fail", officer, { reasonCode: "PROVIDER_UNAVAILABLE" });
+  assert.throws(() => step(failed, "retry", officer, {}, { maxAttempts: "3" }), /INVALID_MAX_ATTEMPTS/);
+  assert.throws(() => step({ ...failed, attempts: 3 }, "retry", officer, {}, {
+    maxAttempts: 3,
+  }), /RETRY_LIMIT_REACHED/);
+});
+
+test("unsafe integer attempt counters fail closed", () => {
+  const approved = step(step(request("export"), "start-review", officer), "approve", officer, {
+    evidenceId: "approval-evidence-unsafe-attempts",
+  });
+  assert.throws(() => step({ ...approved, attempts: Number.MAX_SAFE_INTEGER + 1 },
+    "begin-processing", officer), /INVALID_ATTEMPTS/);
+});
