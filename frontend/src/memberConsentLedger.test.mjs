@@ -33,3 +33,42 @@ test("expiry and supersession require due dates and admin authority", () => {
 test("audit evidence is mandatory", () => {
   assert.throws(() => transitionMemberConsent(base(), { type: "grant", purpose: "p", legalBasis: "contract", noticeVersion: "n", policyVersion: "p", evidenceRef: "e" }, member, { now }), /INVALID_AUDIT_EVENT_ID/);
 });
+
+test("rejects coercible timestamps and boxed strings without invoking coercion hooks", () => {
+  let calls = 0;
+  const hostile = Object.defineProperty({}, "toString", { enumerable: true, get() { calls += 1; return () => { calls += 1; return now; }; } });
+  const cmd = { purpose: "p", legalBasis: "contract", noticeVersion: "n", policyVersion: "p", evidenceRef: "e" };
+  assert.throws(() => step(base(), "grant", cmd, member, { now: hostile }), /INVALID_NOW/);
+  assert.throws(() => step(base(), "grant", cmd, member, { now: new String(now) }), /INVALID_NOW/);
+  assert.throws(() => step(base(), "grant", { ...cmd, expiresAt: hostile }), /INVALID_CONSENT_EXPIRY/);
+  assert.equal(calls, 0);
+});
+
+test("rejects accessor-backed consent, command, actor and context records before getters run", () => {
+  let calls = 0;
+  const record = base();
+  Object.defineProperty(record, "status", { enumerable: true, get() { calls += 1; return "draft"; } });
+  assert.throws(() => step(record, "grant", { purpose: "p" }), /ACCESSOR_CONSENT_RECORD_REJECTED/);
+  const command = Object.defineProperty({ type: "grant" }, "type", { enumerable: true, get() { calls += 1; return "grant"; } });
+  assert.throws(() => transitionMemberConsent(base(), command, member, context), /ACCESSOR_CONSENT_COMMAND_REJECTED/);
+  const actor = Object.defineProperty({ tenantId: "tenant-1", role: "member" }, "id", { enumerable: true, get() { calls += 1; return "member-1"; } });
+  assert.throws(() => transitionMemberConsent(base(), { type: "grant" }, actor, context), /ACCESSOR_CONSENT_ACTOR_REJECTED/);
+  const ctx = Object.defineProperty({ now }, "auditEventId", { enumerable: true, get() { calls += 1; return "audit-1"; } });
+  assert.throws(() => transitionMemberConsent(base(), { type: "grant" }, member, ctx), /ACCESSOR_CONSENT_CONTEXT_REJECTED/);
+  assert.equal(calls, 0);
+});
+
+test("isConsentActive validates record and timestamps rather than coercing malformed values", () => {
+  const active = grant();
+  assert.equal(isConsentActive(active, now), true);
+  assert.throws(() => isConsentActive(active, new String(now)), /INVALID_NOW/);
+  assert.throws(() => isConsentActive({ ...active, expiresAt: {} }, now), /INVALID_CONSENT_EXPIRY/);
+  const accessor = Object.defineProperty({ status: "active" }, "expiresAt", { enumerable: true, get() { throw new Error("getter must not run"); } });
+  assert.throws(() => isConsentActive(accessor, now), /ACCESSOR_CONSENT_RECORD_REJECTED/);
+});
+
+test("consent version must be a safe non-negative integer", () => {
+  const cmd = { purpose: "p", legalBasis: "contract", noticeVersion: "n", policyVersion: "p", evidenceRef: "e" };
+  assert.throws(() => step({ ...base(), version: -1 }, "grant", cmd), /INVALID_CONSENT_VERSION/);
+  assert.throws(() => step({ ...base(), version: Number.MAX_SAFE_INTEGER + 1 }, "grant", cmd), /INVALID_CONSENT_VERSION/);
+});
