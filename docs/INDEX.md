@@ -1,3 +1,7 @@
+# Round376 — global market, regulatory and assurance research refresh (21 December 2026)
+
+- [Round376 global market, regulatory and assurance research refresh](./ROUND376_GLOBAL_MARKET_REGULATORY_AND_ASSURANCE_RESEARCH_REFRESH_2026-12-21.md) — whole-ecosystem domain map, competitor benchmark, primary legal sources, AI/application assurance and launch gates.
+
 # Round374 — nested tenant update array accessor hardening (21 December 2026)
 
 - [Round374 nested tenant update array accessor hardening](./ROUND374_NESTED_TENANT_UPDATE_ARRAY_ACCESSOR_HARDENING_2026-12-21.md) — descriptor-based nested-array inspection and exact-head/post-merge CI evidence.
