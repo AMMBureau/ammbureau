@@ -4,7 +4,7 @@ const TERMINAL = new Set(["processed", "dead_letter"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
 function system(actor) { if (!actor || !SYSTEM.has(actor.role)) throw new Error("INTEGRATION_WORKER_REQUIRED"); }
-function time(context) { const value = context.now ?? new Date().toISOString(); if (!Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW"); return value; }
+function timestamp(value, field) {\n  if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);\n  const parsed = Date.parse(value);\n  if (!Number.isFinite(parsed)) throw new TypeError(`INVALID_${field.toUpperCase()}`);\n  return parsed;\n}\nfunction time(context) { const value = context.now ?? new Date().toISOString(); timestamp(value, "now"); return value; }
 
 /**
  * Provider webhook inbox state machine. Signature verification, raw-body
@@ -45,15 +45,15 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
     case "claim":
       system(actor);
       if (!["queued", "retryable"].includes(record.status)) throw new Error("WEBHOOK_NOT_CLAIMABLE");
-      if (Date.parse(record.nextAttemptAt) > Date.parse(now)) throw new Error("WEBHOOK_RETRY_NOT_DUE");
+      if (timestamp(record.nextAttemptAt, "next_attempt_at") > timestamp(now, "now")) throw new Error("WEBHOOK_RETRY_NOT_DUE");
       text(command.leaseId, "lease_id");
-      if (!Number.isFinite(Date.parse(command.leaseExpiresAt)) || Date.parse(command.leaseExpiresAt) <= Date.parse(now)) throw new Error("INVALID_WEBHOOK_LEASE");
+      if (timestamp(command.leaseExpiresAt, "lease_expires_at") <= timestamp(now, "now")) throw new Error("INVALID_WEBHOOK_LEASE");
       if (!Number.isInteger(context.maxAttempts) || context.maxAttempts < 1 || record.attempts >= context.maxAttempts) throw new Error("WEBHOOK_ATTEMPTS_EXHAUSTED");
       next.status = "processing"; next.attempts = record.attempts + 1;
       next.lease = { id: command.leaseId, workerId: actor.id, expiresAt: command.leaseExpiresAt }; break;
     case "complete":
       system(actor);
-      if (record.status !== "processing" || record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id || Date.parse(record.lease.expiresAt) <= Date.parse(now)) throw new Error("WEBHOOK_LEASE_INVALID");
+      if (record.status !== "processing" || record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id || timestamp(record.lease.expiresAt, "lease_expires_at") <= timestamp(now, "now")) throw new Error("WEBHOOK_LEASE_INVALID");
       text(command.domainReceiptRef, "domain_receipt_ref");
       next.status = "processed"; next.processedAt = now; next.domainReceiptRef = command.domainReceiptRef; next.lease = null; break;
     case "retry":
@@ -61,7 +61,7 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
       if (record.status !== "processing" || record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id) throw new Error("WEBHOOK_LEASE_INVALID");
       if (!Number.isInteger(context.maxAttempts) || record.attempts >= context.maxAttempts) throw new Error("WEBHOOK_ATTEMPTS_EXHAUSTED");
       text(command.failureCode, "failure_code");
-      if (!Number.isFinite(Date.parse(command.nextAttemptAt)) || Date.parse(command.nextAttemptAt) <= Date.parse(now)) throw new Error("INVALID_RETRY_TIME");
+      if (timestamp(command.nextAttemptAt, "next_attempt_at") <= timestamp(now, "now")) throw new Error("INVALID_RETRY_TIME");
       next.status = "retryable"; next.failureCode = command.failureCode; next.nextAttemptAt = command.nextAttemptAt; next.lease = null; break;
     case "dead-letter":
       system(actor);
