@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { hasUnsafeTenantAggregation, hasUnsafeTenantUpdate } from '../server/tenantQuerySafety.mjs';
+import { hasUnsafeTenantAggregation, hasUnsafeTenantFilter, hasUnsafeTenantUpdate } from '../server/tenantQuerySafety.mjs';
 test('tenant aggregation blocks direct cross-collection and write stages', () => {
   for (const stage of ['$lookup', '$unionWith', '$graphLookup', '$out', '$merge']) assert.equal(hasUnsafeTenantAggregation([{ [stage]: {} }]), true, `${stage} blocked`);
   assert.equal(hasUnsafeTenantAggregation([{ $match: { active: true } }, { $sort: { createdAt: -1 } }]), false);
@@ -365,4 +365,36 @@ test('discovery projection preserves inherited Mongoose-like toObject methods', 
   }
   const projected = projectDiscoverableMember(new MongooseLikeDocument());
   assert.equal(projected.country, 'Uganda');
+});
+
+
+test('tenant query filters reject accessor-backed, inherited, cyclic and custom-class data without invoking getters', () => {
+  let calls = 0;
+  const accessor = {};
+  Object.defineProperty(accessor, 'displayName', { enumerable: true, get() { calls += 1; return 'unsafe'; } });
+  assert.equal(hasUnsafeTenantFilter({ profile: accessor }), true);
+  const inherited = Object.create({ displayName: 'inherited' });
+  assert.equal(hasUnsafeTenantFilter(inherited), true);
+  const cyclic = {}; cyclic.self = cyclic;
+  assert.equal(hasUnsafeTenantFilter({ profile: cyclic }), true);
+  class CustomFilter { toString() { calls += 1; return 'unsafe'; } }
+  assert.equal(hasUnsafeTenantFilter({ profile: new (class CustomFilter {})() }), true);
+  assert.equal(calls, 0);
+});
+
+test('tenant query filters accept ordinary nested filters and supported scalar values', () => {
+  assert.equal(hasUnsafeTenantFilter({ active: true, age: { $gte: 18 }, tags: { $in: ['member', 'verified'] } }), false);
+  assert.equal(hasUnsafeTenantFilter({ createdAt: { $gte: new Date('2026-01-01T00:00:00Z') } }), false);
+  assert.equal(hasUnsafeTenantFilter({ displayName: /^AMMB/i }), false);
+  assert.equal(hasUnsafeTenantFilter({ _id: new (class CustomFilter {})() }), true);
+});
+
+test('tenant query filters reject JavaScript execution and malformed arrays', () => {
+  assert.equal(hasUnsafeTenantFilter({ $where: 'this.tenantId == tenantId' }), true);
+  const sparse = []; sparse.length = 1;
+  assert.equal(hasUnsafeTenantFilter({ age: { $in: sparse } }), true);
+  const accessorArray = [];
+  Object.defineProperty(accessorArray, '0', { enumerable: true, get() { throw new Error('must not execute'); } });
+  accessorArray.length = 1;
+  assert.equal(hasUnsafeTenantFilter({ age: { $in: accessorArray } }), true);
 });

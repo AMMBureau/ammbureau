@@ -1,6 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { hasUnsafeTenantAggregation, hasUnsafeTenantUpdate } from './tenantQuerySafety.mjs';
+import { hasUnsafeTenantAggregation, hasUnsafeTenantFilter, hasUnsafeTenantUpdate } from './tenantQuerySafety.mjs';
 import { normalizeTenantScope } from './tenantScope.mjs';
 export type TenantScope = Readonly<{ tenantId: string; tenantSlug: string; demoBatchId?: string }>;
 const tenantStorage = new AsyncLocalStorage<TenantScope>();
@@ -59,7 +59,8 @@ export const tenantIsolationPlugin = (schema: Schema) => {
     const scope = currentTenant();
     if (!scope) return next(new Error('Tenant context is required for tenant-owned queries.'));
     if (this.getOptions().overwrite === true) return next(new Error('Overwrite updates are disabled for tenant-owned collections.'));
-    const current = this.getFilter() || {};
+    const current = this.getFilter();
+    if (hasUnsafeTenantFilter(current)) return next(new Error('Malformed or unsafe tenant query filter is disabled.'));
     if (current.tenantId && String(current.tenantId) !== scope.tenantId) return next(new Error('Cross-tenant query denied.'));
     const update: any = this.getUpdate();
     if (hasUnsafeTenantUpdate(update)) return next(new Error('Unsafe tenant ownership mutation or update pipeline is disabled for tenant-owned collections.'));
