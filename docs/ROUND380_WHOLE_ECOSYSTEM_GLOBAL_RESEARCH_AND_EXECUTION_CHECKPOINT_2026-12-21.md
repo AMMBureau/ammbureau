@@ -1,0 +1,153 @@
+# AMMB Whole-Ecosystem Global Research and Execution Checkpoint
+
+**Date:** 21 December 2026  
+**Canonical repository:** https://github.com/AMMBureau/ammbureau  
+**Release decision:** PRODUCTION NO-GO  
+**Controlling inventories:** 97 requirements; 26 workstreams; seven roadmap phases.
+
+This checkpoint consolidates the current global market, legal, technical-assurance and product research with the verified canonical implementation state and parallel remediation priorities. It is not legal advice, a certification, a competitor security audit, or proof of production operation.
+
+## 1. Whole ecosystem scope
+
+AMMB is a multi-tenant, human-governed Muslim marriage bureau ecosystem, not merely a matchmaking interface. Its 15 capability domains are:
+
+1. Identity and account security: adult eligibility, registration, email/phone verification, sessions, MFA/passkeys, recovery and appeals.
+2. Member profiles and privacy: profile lifecycle, preferences, field-level consent, visibility, correction, export, deletion and retention.
+3. Discovery and matching: country/region/age/gender filters, saved searches, pagination, ranking, relevance explanations and consent-aware projections.
+4. Introductions: request, accept/decline, staff-assisted workflows, Wali review, scheduling, outcomes and follow-up.
+5. Wali and family: invitation, relationship verification, delegated permissions, consent, expiry, revocation and audit.
+6. Communications: private messaging, media, notifications, delivery retries, abuse reporting and retention.
+7. Verification and safeguarding: identity/eligibility checks, reports, blocks, evidence, moderation, escalation and appeals.
+8. Bureau and staff operations: matchmakers, counsellors, support, complaints, assignments, SLAs and role separation.
+9. Chapters and community: mosque/chapter directories, services, events, attendance, referrals and local staff.
+10. Membership and payments: plans, entitlements, checkout, invoices, webhooks, refunds, cancellations, reconciliation and chargebacks.
+11. MAC deployment control plane: vault, deployment registry, provider adapters, environment synchronization, release approvals, health checks and rollback.
+12. MAD administration: tenant onboarding/suspension/closure, global policy, delegated administration, feature flags and operational oversight.
+13. Autonomous agent ecosystem: orchestrator, specialized agents, durable runs/queues, signed approvals, sandboxed tools, budgets, scoped memory/RAG, evaluations and human handoff.
+14. Data and infrastructure: tenant isolation, migrations, transactional audit/outbox, retention, erasure, legal holds, backups, restore, monitoring and incident response.
+15. Global readiness: country launch packs, language, currency, time zones, accessibility, local payment methods and jurisdictional compliance.
+
+## 2. Global market benchmark
+
+### International product watchlist
+
+- Muzz: discovery, profile privacy, selfie/optional ID verification, Wali/chaperone participation, messaging and voice/video features.
+- Salams: Muslim matchmaking/social positioning, profile discovery, verification and paid features.
+- Pure Matrimony: marriage-intent positioning, compatibility, privacy and Wali/family support.
+- Nikah.com, SingleMuslim, Muslima, LoveHabibi, Zeegah, Wali Marriage, Zauj/NikahForever and InshAllah: benchmark profile discovery, matrimonial intent, communications, memberships and regional reach.
+- African/Ugandan watchlist: Barakameet, MyNikahGuide, NikahNamah, Uganda Muslim Marriage Bureau and Noble Marriage Uganda.
+
+First-party product listing observations (vendor claims, not independently audited):
+- Muzz Google Play listing: https://play.google.com/store/apps/details?id=com.muzmatch.muzmatchapp
+- Muzz Uganda App Store listing: https://apps.apple.com/ug/app/muzz-where-muslims-marry/id969997496
+- Pure Matrimony Google Play listing: https://play.google.com/store/apps/details?id=com.purematrimony.purematrimonyapp
+- Salams Google Play listing: https://play.google.com/store/apps/details?id=com.minderapps.minder
+
+AMMB differentiation is the combined operating model: consent-first member privacy; accountable human-assisted introductions; Wali/family delegation and revocation; safeguarding and appeals; mosque/chapter services; multi-tenant bureau operations; and governed AI assistance that does not make unreviewable consequential decisions.
+
+## 3. Jurisdictional research and launch implications
+
+| Market | Primary framework / authority | Required engineering and governance assessment |
+|---|---|---|
+| Uganda | Data Protection and Privacy Act 2019; Data Protection and Privacy Regulations 2021; PDPO | Controller/processor obligations, registration, notices, lawful basis, rights, security, breach handling, cross-border transfers and vendor contracts |
+| Kenya | Data Protection Act 2019; ODPC; 2021 regulations | Registration, DPIA, rights, breach handling, processor contracts and transfers |
+| Nigeria | Nigeria Data Protection Act 2023; NDPC | Territorial scope, lawful processing, rights, security, transfer controls and registration |
+| Ghana | Data Protection Act 2012 (Act 843); DPC | Verify current legal status and Gazette text; registration, principles, rights and guidance |
+| South Africa | POPIA; Information Regulator | Special personal information, responsible-party duties, operator contracts, security, rights and transfers |
+| UK | UK GDPR; Data Protection Act 2018; ICO | Lawful basis, special-category data, transparency, rights, DPIA, processors and international transfers |
+| EU/EEA | GDPR, EDPB guidance and member-state law | Territorial scope, lawful basis, special-category data, DPIAs, transfers, rights and supervisory obligations |
+| Other markets | Applicable national, state/provincial privacy, consumer, online-safety and breach laws | Country-specific applicability review before launch |
+
+Primary sources:
+- Uganda consolidated Act, ULII: https://ulii.org/en/akn/ug/act/2019/9/eng%402023-12-31
+- Uganda Regulations 2021, PDPO PDF: https://pdpo.go.ug/media/2022/03/Data_Protection_and_Privacy_Regulations-2021.pdf
+- Kenya ODPC legal framework: https://www.odpc.go.ke/data-protection-laws-kenya/
+- Nigeria NDPA 2023, NDPC: https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf
+- Ghana DPC laws portal: https://dpc.gov.gh/regulation/
+- EU GDPR/EDPB: https://www.edpb.europa.eu/about-edpb/legal-framework_en
+- UK legislation overview: https://www.gov.uk/data-protection
+- EU AI Act, consolidated EUR-Lex: https://eur-lex.europa.eu/eli/reg/2024/1689
+
+**Uganda cross-border transfer gate:** Regulation 30 of the 2021 Regulations addresses processing/storage outside Uganda. Before selecting a hosting, analytics, support or AI provider, map data categories, locations, subprocessors, onward transfers, adequacy evidence and the legal basis/consent route. Do not assume that a vendor's region selector alone establishes compliance.
+
+Proposed launch sequence: Uganda/East Africa first, then separately assessed Nigeria, Ghana and South Africa, followed by UK/EU and other markets. This is a sequencing proposal, not legal clearance.
+
+## 4. Technical and AI assurance baselines
+
+- OWASP ASVS 5.0.0: stable web-application/service verification baseline. https://asvs.owasp.org/
+- OWASP AISVS 1.01: stable AI-specific security verification baseline; use with ASVS, not instead of it. https://github.com/OWASP/AISVS
+- NIST AI RMF 1.0 and Generative AI Profile: govern, map, measure and manage AI risk. https://www.nist.gov/itl/ai-risk-management-framework
+- WCAG 2.2: W3C Recommendation; target AA for member, Wali, staff and administrative journeys. https://www.w3.org/TR/WCAG22/
+- PCI DSS: apply to entities that store, process or transmit payment account data or can affect the cardholder data environment. Prefer hosted/tokenized payment flows to minimize AMMB card-data scope. https://www.pcisecuritystandards.org/standards/PCI-DSS/
+- EU AI Act: assess applicability by intended purpose, role, users, market and classification; respect staged application dates. https://eur-lex.europa.eu/eli/reg/2024/1689
+
+Translate standards into version-pinned requirement IDs, automated checks, manual review procedures and retained evidence. Framework alignment is not certification.
+
+## 5. Canonical repository baseline — verified 21 December 2026
+
+Latest inspected main tree:
+- 600 tree entries.
+- 71 files under frontend/src.
+- 26 files under server/models.
+- The 97-row register has 26 workstreams and seven roadmap phases.
+- No root package.json.
+- No server/index.ts bootstrap.
+- A frontend preview workspace exists with its own package/lockfile and CI.
+
+The preview build is not a complete application build. Role/account selectors are not authentication. Mongoose models and lifecycle contracts are not an operational API. Live database, tenant isolation, payment processing, agent runtime, deployment and legal compliance remain unverified.
+
+The 97-row source crosswalk records 26 P0, 56 P1 and 15 P2 requirements; accepted=0 and production_certified=0. Candidate evidence remains isolated and is not canonical application integration.
+
+## 6. Recent merged repository remediation
+
+- PR #377: approved account-deletion requests remain covered by active-request uniqueness until erasure completes. https://github.com/AMMBureau/ammbureau/pull/377
+- PR #378: agent policy evaluator rejects inherited/accessor-backed action, policy, context and approval records; malformed allowlists are rejected. https://github.com/AMMBureau/ammbureau/pull/378
+- PR #379: executable tests enforce AMMB-001..097 sequence/uniqueness, 26/56/15 priority totals, 26 workstreams, seven phases, unaccepted evidence states and candidate hash-record structure. https://github.com/AMMBureau/ammbureau/pull/379
+
+PR #379 post-merge frontend build/tests and recovery governance checks passed:
+- https://github.com/AMMBureau/ammbureau/actions/runs/50792807296
+- https://github.com/AMMBureau/ammbureau/actions/runs/50792807292
+
+These tests validate the preview package and governance records, not a complete application runtime or actual archive-byte rehash.
+
+## 7. Parallel execution register
+
+### P0 — recovery and application completion
+1. Issue #91: reconcile Round20/Round23/Iteration16 path by path; retain security controls and produce a complete frontend source manifest.
+2. Issue #160 and #30: recover missing exact historical payloads; checksums/manifests/reports do not replace source bytes.
+3. Issue #54: reconcile concurrency/security semantics including auth/session/MFA, tenant isolation, CSRF, proxy trust, rate limits, privacy/erasure, moderation, audit and migrations.
+4. Issue #6: restore authoritative root package/dependency graph and clean reproducible build; never fabricate a lockfile.
+5. Issue #47: map every requirement to source, provenance, tests, tenant/role policy, runtime acceptance and accountable owner.
+6. Issue #1: configure branch protection/rulesets before canonical source integration.
+7. Issue #90: complete authenticated autonomous-agent runtime, not just policy/state contracts.
+
+### P1 — independent operational workstreams
+- MAC #110: provider-neutral registry, encrypted vault, environment sync, disconnected dry-run, approvals, release orchestration, health checks, rollback and audit.
+- Audit #32: transactional outbox, fail-closed behavior, idempotency and durable event reconciliation.
+- Demo data #3/#4: tenant-owned generated records, enable/disable/hide, safe complete cleanup and fail-closed audit.
+- Telegram #103: vault-backed token injection, authenticated webhook, tenant routing, replay protection, least-privilege tools, audit and revocation.
+- Community: chapters, events, services, referrals and attendance.
+- Commerce: plans, entitlements, provider webhooks, refunds, chargebacks and reconciliation.
+- Communications: private messaging, media scanning, reporting, retention and notification retries.
+- Trust/safety: verification, moderation, appeals, evidence preservation and human review.
+- Global readiness: localization, accessibility, low-bandwidth behavior, country launch packs and legal reviews.
+
+## 8. Acceptance gates and release decision
+
+| Gate | Current state |
+|---|---|
+| Preview build and focused CI | Passing for preview scope |
+| Complete frontend/backend source integrated | Blocked |
+| Historical source reconciliation | Blocked; divergent paths remain |
+| Reproducible root install/build | Blocked; root manifest absent |
+| Authenticated API + MongoDB | Not verified |
+| Tenant isolation runtime tests | Not verified |
+| Complete member/Wali/staff/moderation browser journeys | Not verified |
+| Durable audit/outbox and erasure execution | Not verified |
+| Autonomous agent end-to-end authenticated lifecycle | Not verified |
+| MAC provider deployment/rollback | Not verified |
+| Backup/restore and disaster recovery | Not verified |
+| WCAG 2.2 AA and localization acceptance | Not verified |
+| Country legal reviews and independent security assessment | Not verified |
+
+**Release decision: PRODUCTION NO-GO.** No production deployment, database migration, secret synchronization or destructive cleanup is authorized by this research checkpoint. Continue through isolated branches, exact-head CI, reviewed PRs and documented acceptance evidence. Never merge incomplete historical fragments simply to increase apparent completion.
