@@ -1,3 +1,7 @@
+# Round341 — global research primary-source verification (20 December 2026)
+
+- [Round341 source verification addendum](./ROUND333_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_2026-12-20.md#round341--primary-source-research-verification-addendum-20-december-2026) — fresh primary-source review of Muzz vendor-described features, OWASP ASVS/Top 10, WCAG 2.2 and selected privacy jurisdictions. It is not legal or security certification.
+
 # Round340 — post-merge agent approval and recovery status
 
 - [Round340 report](./ROUND340_POSTMERGE_AGENT_APPROVAL_AND_RECOVERY_STATUS_2026-12-20.md) — PR #308/#309 merge commits, exact PR-head and post-merge CI evidence, agent runtime boundaries, ecosystem status and remaining P0/P1 gates.

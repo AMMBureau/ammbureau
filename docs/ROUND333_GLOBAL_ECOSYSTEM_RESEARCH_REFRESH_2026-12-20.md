@@ -152,3 +152,54 @@ The user's 97 requirements and 26 workstreams must remain traceable to a named o
 - Muzz public app listing (vendor claims): https://play.google.com/store/apps/details?id=com.muzmatch.muzmatchapp
 
 No secrets, credentials or member data are included.
+
+
+## Round341 — primary-source research verification addendum (20 December 2026)
+
+This addendum records a fresh primary-source review of selected global benchmark, security, accessibility and privacy references. It does not replace the country-by-country legal dossier requirement or independently validate vendor claims.
+
+### Product benchmark — current vendor-described trust features
+
+Muzz's public Apple App Store and Google Play listings describe selfie verification, optional ID verification, profile/photo privacy controls, chaperone/Wali participation, targeted filters and voice/video features. These are vendor-published descriptions and should be treated as competitor feature claims, not independently tested performance:
+- Apple App Store: https://apps.apple.com/us/app/muzz-where-muslims-marry/id969997496
+- Google Play: https://play.google.com/store/apps/details?id=com.muzmatch.muzmatchapp
+
+AMMB implication: benchmark the complete trust journey, but differentiate through bureau accountability, auditable member/Wali permissions, clear revocation, human case ownership and enforceable privacy controls. Do not copy any competitor's sensitive-data defaults without a privacy/legal assessment.
+
+### Security and accessibility source check
+
+- OWASP confirms ASVS 5.0.0 as its stable release (published 30 May 2025): https://asvs.owasp.org/ . Its release page distinguishes stable 5.0.0 from the continuously changing bleeding-edge branch: https://github.com/OWASP/ASVS/releases .
+- OWASP Top 10:2025 is the current awareness edition. OWASP recommends using ASVS for comprehensive, testable security requirements rather than claiming the Top 10 alone proves coverage: https://owasp.org/Top10/2025/ .
+- WCAG 2.2 is a W3C Recommendation dated 12 December 2024. W3C encourages using the latest WCAG version for new and updated accessibility work: https://www.w3.org/TR/wcag/ .
+
+AMMB engineering consequence: maintain a versioned ASVS control-to-test map; include API object/property/function authorization, abuse/resource limits, secure design and supply-chain controls; and use WCAG 2.2 AA as the product accessibility target, including keyboard, focus, accessible authentication, responsive reflow and Arabic RTL verification.
+
+### Privacy and jurisdiction source check
+
+- EU GDPR official consolidated legal text: https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/
+- UK Government overview identifies UK GDPR and Data Protection Act 2018: https://www.gov.uk/data-protection
+- Kenya ODPC lists the Data Protection Act 2019 and related 2021 regulations: https://www.odpc.go.ke/data-protection-laws-kenya
+- Nigeria NDPA 2023, Uganda PDPA 2019, Ghana DPA 2012 and South Africa POPIA remain in the jurisdiction matrix and require fresh regulator/legal-source validation in each launch dossier.
+
+AMMB must specifically assess whether religious affiliation, family/Wali information, marriage intentions, verification evidence and communications constitute sensitive/special-category or otherwise high-risk personal data in each applicable jurisdiction. Legal basis, DPIA/impact assessment, controller/processor roles, transfers, retention, rights and breach response require local legal review before launch.
+
+### Research quality and unresolved questions
+
+- Competitor comparisons are feature-level desk research; no controlled product testing, market-share validation, pricing audit or independent security audit is claimed.
+- Jurisdiction coverage is an initial launch watchlist, not a complete worldwide legal register.
+- The standards list is a design/verification baseline, not evidence that AMMB conforms.
+- New market entry requires local counsel and regulator-source checks immediately before launch because laws and guidance can change.
+
+### Round341 source references
+
+1. Muzz Apple App Store listing: https://apps.apple.com/us/app/muzz-where-muslims-marry/id969997496
+2. Muzz Google Play listing: https://play.google.com/store/apps/details?id=com.muzmatch.muzmatchapp
+3. OWASP ASVS: https://asvs.owasp.org/
+4. OWASP ASVS release history: https://github.com/OWASP/ASVS/releases
+5. OWASP Top 10:2025: https://owasp.org/Top10/2025/
+6. W3C WCAG 2.2: https://www.w3.org/TR/wcag/
+7. EU GDPR: https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/
+8. UK data protection legislation: https://www.gov.uk/data-protection
+9. Kenya ODPC laws: https://www.odpc.go.ke/data-protection-laws-kenya
+
+**Release status unchanged: PRODUCTION NO-GO.**
