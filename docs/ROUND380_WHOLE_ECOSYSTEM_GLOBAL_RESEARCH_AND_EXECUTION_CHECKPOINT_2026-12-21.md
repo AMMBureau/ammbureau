@@ -402,3 +402,83 @@ This refresh updates research and requirements only. It does not:
 - change the status of the 97 requirements.
 
 All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**. Production remains **NO-GO**.
+
+
+---
+
+# Round 404 — competitor and regulatory landscape refresh
+
+**Date:** 21 December 2026  
+**Status:** External desk research; competitor claims are self-published or app-store descriptions and are not independently audited.
+
+## 1. Global Muslim marriage product landscape
+
+| Product | Publicly described positioning/features | AMMB design implication |
+|---|---|---|
+| Muzz | Large global marriage/social product; selfie and optional ID verification, photo privacy, Wali/chaperone, filters, voice/video, screenshot protection (store descriptions). | Treat verification, granular privacy, family involvement and safe communication as baseline expectations; independently validate controls rather than copying claims. |
+| Salams | Marriage, friendship and networking; detailed profiles, selfie verification, screenshot stopper, matching/chat and paid upgrades (store description). | Clearly separate marriage journey from community/social features; make safety and monetisation boundaries transparent. |
+| Pure Matrimony | Marriage-first positioning, manual profile approval, Wali chat, mosque/community partnerships, private photos and purposeful messaging (official site). | Strong reference for mosque/chapter partnerships, staff-assisted introductions, purposeful workflow and privacy defaults. |
+| Nikah.com | Long-running global matrimonial service; family search, profile verification, photo privacy and contact controls (store description). | Support delegated family-assisted search with explicit member consent and auditable access. |
+| SingleMuslim / Muslima | International database and marriage-focused introduction positioning (official site). | Maintain searchable, structured profiles without exposing internal identifiers or non-consented fields. |
+| Regional/community bureau models | Mosque and local-bureau facilitated introductions, referrals and human review. | AMMB's chapter/tenant model should serve local institutions, with central safeguards and configurable local operations. |
+
+Primary product references:
+- Muzz app listing: https://play.google.com/store/apps/details?id=com.muzmatch.muzmatchapp
+- Salams app listing: https://play.google.com/store/apps/details?id=com.minderapps.minder
+- Pure Matrimony about and Wali/community model: https://purematrimony.com/about-us
+- Pure Matrimony privacy policy: https://purematrimony.com/privacy-policy
+- Nikah.com app listing: https://play.google.com/store/apps/details?id=com.nikah
+- SingleMuslim: https://singlemuslim.com/content/site/SingleMuslim
+
+## 2. Differentiation and product strategy
+
+AMMB should not compete only on swipe volume or profile count. The defensible opportunity is a trusted, institution-ready, multi-tenant marriage bureau ecosystem combining:
+- Member-controlled profile visibility and field-level discovery consent.
+- Human-assisted, marriage-intent introductions with accountable Wali/family delegation.
+- Mosque/chapter/bureau tenant operations and staff workflows.
+- Safety reports, moderation, evidence, appeals and safeguarding.
+- Cross-tenant privacy isolation and auditable administration.
+- Accessible, localised, low-bandwidth workflows suitable for African deployment contexts.
+- AI assistance constrained by policy, human approval and traceable actions—not autonomous decisions about marriage suitability.
+- Provider-independent operations and deployment through MAC.
+
+## 3. Regulatory and assurance map
+
+| Market / framework | Research baseline | AMMB implementation consequence |
+|---|---|---|
+| Uganda — Data Protection and Privacy Act 2019; Regulations 2021 | PDPO registration and compliance duties; sensitive data, retention, data subject rights and Regulation 30 cross-border transfer rules. | Verify controller/processor registration and filing; map all data transfers and onward processors; implement purpose, consent, retention, export, deletion and automated-decision review. |
+| Nigeria — Nigeria Data Protection Act 2023 and NDPC GAID | Territorial scope includes certain processing of Nigerian data subjects by non-resident organisations. | Country-aware notices, lawful bases, rights handling, processor contracts, transfer controls and regulatory assessment. |
+| Kenya — Data Protection Act 2019 and regulations | ODPC oversight; registration and cross-border obligations require applicability review. | Assess controller/processor registration, DPIA triggers, transfer safeguards and rights workflows before Kenyan launch. |
+| Ghana — Data Protection Act 2012 | Data Protection Commission registration and compliance framework. | Verify local registration, privacy notices, security and data-subject request procedures. |
+| South Africa — POPIA | Responsible-party accountability, special personal information and cross-border transfer requirements. | Assess special personal information, operator agreements, security safeguards and section 72 transfer basis. |
+| UK / EU — UK GDPR, DPA 2018, GDPR | Territorial scope, special-category data, rights, DPIAs, international transfers; EU AI Act may apply depending on role/use. | Maintain region-specific transfer mechanisms, DPIA, records, rights and human review; classify AI use before launch. |
+| Security / accessibility — OWASP ASVS 5.0, OWASP AISVS 1.0, OWASP GenAI 2026, NIST AI RMF, WCAG 2.2 AA | Testable application, AI and accessibility control catalogues. | Map each requirement to a test, evidence artifact, owner and release gate. |
+
+Regulatory references:
+- Uganda PDPO: https://pdpo.go.ug/
+- Uganda Regulations 2021: https://pdpo.go.ug/media/2022/03/Data_Protection_and_Privacy_Regulations-2021.pdf
+- Nigeria NDPC: https://ndpc.gov.ng/
+- Nigeria Act and GAID: https://ndpc.gov.ng/resources/
+- Kenya ODPC: https://www.odpc.go.ke/
+- Ghana DPC: https://dataprotection.org.gh/
+- South Africa Information Regulator: https://inforegulator.org.za/
+- UK ICO: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/
+- European Data Protection Board: https://www.edpb.europa.eu/
+- OWASP ASVS: https://asvs.owasp.org/
+- OWASP AISVS 1.0: https://owasp.github.io/www-project-artificial-intelligence-security-verification-standard-aisvs-docs/
+- OWASP GenAI 2026: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+- NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework
+- WCAG 2.2: https://www.w3.org/TR/WCAG22/
+
+## 4. Research-to-engineering traceability
+
+Convert the landscape into measurable backlog acceptance, not feature-copying:
+1. Product: intentional introductions, Wali/family consent, community chapters, member safety, profile privacy and accessible onboarding.
+2. Security: tenant isolation, identity verification workflow, account recovery, MFA/passkeys, abuse prevention, secure media, audit and incident response.
+3. AI: least privilege, prompt-injection resistance, tool sandboxing, approvals, budget/lease controls, memory provenance, evaluations and human handoff.
+4. Operations: MAC provider adapters, deployment registry, vault, environment sync, rollback, backups and disaster recovery.
+5. Compliance: market-specific applicability review, registration evidence, DPIAs, transfer inventory, retention and rights workflows.
+
+## 5. Acceptance boundary
+
+This is external research and strategy, not evidence that any competitor claim is independently validated or that AMMB is legally compliant. It does not change source integration, runtime, deployment or requirement acceptance status. All 97 requirements remain UNVERIFIED — NOT ACCEPTED until mapped to integrated source, automated tests and operational evidence. Production remains NO-GO.
