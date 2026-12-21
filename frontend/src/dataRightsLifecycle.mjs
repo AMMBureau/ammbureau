@@ -15,6 +15,8 @@ export function transitionDataRightsRequest(request, command, actor, context = {
   for (const field of ["id", "tenantId", "subjectId", "type", "status"]) requireText(request[field], field);
   if (!["access", "export", "rectification", "erasure"].includes(request.type)) throw new Error("UNSUPPORTED_REQUEST_TYPE");
   requireText(actor?.id, "actor_id");
+  requireText(actor?.tenantId, "actor_tenant_id");
+  if (actor.tenantId !== request.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   const now = context.now ?? new Date().toISOString();
   requireText(now, "now");
   if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
