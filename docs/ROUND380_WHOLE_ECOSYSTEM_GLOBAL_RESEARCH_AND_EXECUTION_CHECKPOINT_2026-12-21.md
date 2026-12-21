@@ -255,3 +255,16 @@ PR [#394](https://github.com/AMMBureau/ammbureau/pull/394) merged as `e2327fa965
 The Round31 manifest points to a Round30 source patch ZIP with expected SHA-256 `a9df069e7f199c67efbda1f13078e8df3a3127967a57e426e95c9030b5d71210`. That Round30 archive and its Round29 predecessor are not present in the inspected Library inventory. The later patch chain therefore cannot be safely replayed or merged onto Round20/main yet.
 
 **Boundary:** archive integrity and manifest checks do not reconstruct the missing parent source. Do not apply these deltas by filename alone. Production remains **NO-GO** and all 97 requirements remain **UNVERIFIED — NOT ACCEPTED**.
+
+## 20. Round 396 agent policy approval timestamp hardening — 21 December 2026
+
+PR [#396](https://github.com/AMMBureau/ammbureau/pull/396) merged as `3593155b5f13a9f04c553944859f201041a82a2d`.
+
+- `evaluateAgentAction` now requires primitive string values for the evaluation time and persisted human-approval expiry before parsing timestamps.
+- Coercible objects and boxed strings fail closed without invoking custom `toString` getters.
+- Regression coverage verifies no getter is executed for hostile timestamps.
+- Exact-head frontend build/tests, navigation, tenant/privacy and recovery governance/artifact checks all passed.
+
+This complements PR #391's agent run/lease timestamp boundary. Both remain pure contracts: they do not provide the authenticated orchestrator, durable state, cryptographic approvals, atomic budgets, worker/lease fencing infrastructure, sandboxed tool execution, model/provider adapters, governed memory or live staging E2E.
+
+All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**; production remains **NO-GO**.
