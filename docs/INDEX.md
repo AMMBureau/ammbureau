@@ -1,3 +1,7 @@
+# Round333 — global ecosystem research refresh (20 December 2026)
+
+- [Round333 global ecosystem research refresh](./ROUND333_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_2026-12-20.md) — global product benchmark, security/accessibility/AI standards, jurisdiction launch matrix, 15-domain ecosystem map, implementation boundaries and prioritized delivery acceptance gates.
+
 # Round331 — agent cancellation and approval expiry (20 December 2026)
 
 - [Round331 agent lifecycle delivery and verification](./ROUND331_AGENT_APPROVAL_EXPIRY_AND_CANCELLATION_HANDSHAKE_2026-12-20.md) — PR #300 worker-acknowledged cancellation and PR #301 system-only approval expiry; exact merge commits, PR-head CI evidence and remaining durable-runtime requirements.
