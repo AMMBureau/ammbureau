@@ -1,3 +1,11 @@
+# Round356 — global market, product and assurance research refresh (21 December 2026)
+
+- [Round356 global market and assurance research](./ROUND356_GLOBAL_MARKET_AND_ASSURANCE_RESEARCH_2026-12-21.md) — preserves focused Muzz/Salams product disclosures, multi-country privacy baselines, OWASP/NIST/WCAG/PCI assurance requirements and AMMB acceptance implications.
+
+# Round355 — live repository verification and parallel remediation boundary (21 December 2026)
+
+- [Round355 live repository verification and parallel remediation boundary](./ROUND355_LIVE_REPOSITORY_VERIFICATION_AND_PARALLEL_REMEDIATION_2026-12-21.md) — records the earlier live-main preview/runtime boundary and P0/P1 tracking issue map; retained as a historical checkpoint and superseded by the newer Round357–Round359 audits where they differ.
+
 # Round359 — discovery consent hardening and global assurance checkpoint (21 December 2026)
 
 - [Round359 discovery consent hardening and global assurance checkpoint](./ROUND359_DISCOVERY_CONSENT_HARDENING_AND_GLOBAL_ASSURANCE_2026-12-21.md) — records PR #354's own-property consent enforcement and passing tenant/privacy CI; refreshes the 28 frontend lifecycle/policy contract modules and their tests, global research references, parallel workstreams and production NO-GO gates.
