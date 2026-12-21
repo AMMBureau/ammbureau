@@ -230,3 +230,20 @@ PR [#389](https://github.com/AMMBureau/ammbureau/pull/389) merged as `563170e69c
 **Boundary:** this remains browser transport hardening only. It does not supply a backend API runtime, authentication/session issuance, authorization, CSRF server validation, database persistence or live authenticated E2E.
 
 Production remains **NO-GO**; all 97 requirements remain **UNVERIFIED — NOT ACCEPTED**.
+
+## 17. Round 391 autonomous agent lifecycle timestamp hardening — 21 December 2026
+
+PR [#391](https://github.com/AMMBureau/ammbureau/pull/391) merged as `cbf3c5bf8814e4a57642f2e9ee395c434e704b31`.
+
+- The agent execution state-machine contract now requires primitive string timestamps before parsing approval expiry, lease expiry/renewal and persisted recovery records.
+- Prevents attacker-controlled objects with custom coercion/getter behavior from executing through `Date.parse`.
+- Regression tests cover hostile `toString` getters, boxed strings and corrupted persisted lease/approval timestamps.
+- Exact-head frontend build/tests, navigation, tenant/privacy and recovery governance/artifact checks passed. All four post-merge checks also passed.
+
+**Boundary:** this is agent lifecycle contract hardening, not the live autonomous agent. Authenticated orchestration, durable run/approval persistence, cryptographic approval verification, atomic budget reservation, worker identity/lease fencing infrastructure, sandboxed tools, model/provider adapters, governed memory/RAG, human handoff and staging E2E remain outstanding.
+
+## 18. Round 392 global Muslim marriage market benchmark — 21 December 2026
+
+PR [#392](https://github.com/AMMBureau/ammbureau/pull/392) merged as `142d4a138ccedfd19e40aa4b32e70271998bfe31`. Section 9 of the [Round387 global research refresh](./ROUND387_GLOBAL_MARKET_PRIVACY_AND_AI_GOVERNANCE_RESEARCH_REFRESH_2026-12-21.md) now compares vendor-published features from Muzz, Salams, Pure Matrimony, Nikah.com and LoveHabibi, records African/regional bureau research leads, and translates market signals into architecture actions for trust, consent, Wali delegation, introductions, community, privacy and governed AI. Vendor claims are not independently validated and do not establish AMMB compliance or operational acceptance.
+
+Production remains **NO-GO**; all 97 requirements remain **UNVERIFIED — NOT ACCEPTED**.
