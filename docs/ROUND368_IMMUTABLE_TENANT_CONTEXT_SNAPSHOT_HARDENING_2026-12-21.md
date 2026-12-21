@@ -34,7 +34,8 @@ Exact PR-head checks passed:
 
 Post-merge:
 - Tenant query safety passed: https://github.com/AMMBureau/ammbureau/actions/runs/50787158793
-- Recovery governance run: https://github.com/AMMBureau/ammbureau/actions/runs/50787158794 (check current completion status before claiming success).
+- Recovery governance passed: https://github.com/AMMBureau/ammbureau/actions/runs/50787158794.
+- Documentation-only PR #369 post-merge recovery governance passed: https://github.com/AMMBureau/ammbureau/actions/runs/50787433491.
 
 ## 3. Scope boundary
 
