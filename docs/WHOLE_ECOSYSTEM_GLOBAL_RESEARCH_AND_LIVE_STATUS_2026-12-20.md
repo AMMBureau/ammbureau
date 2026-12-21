@@ -252,3 +252,19 @@ Public sources reviewed:
 ## Final status
 
 AMMB has substantial canonical domain-contract, frontend-preview, CI and security-foundation work. It does not yet have a fully integrated, authenticated and production-verified ecosystem. Continue all parallel lanes, preserve exact provenance, and keep production **NO-GO** until every release gate is met.
+
+
+## 8. Follow-up repository verification — 20/21 December 2026
+
+The research and audit report was merged to canonical `main` by PR #326 after all three PR-head checks passed:
+- Recovery documentation invariants — success.
+- Round118 and Round123 recovery artifact integrity — success.
+- Tenant isolation and privacy contract tests — success.
+
+PR #326 merge commit: `92ca782d20dcf2e53d6d9275ca1211b9f5698edb`. The immediately preceding archive-identity correction PR #324 was merged at `f7be614ba716e6913b5fe6ea0dce73448c207079`.
+
+A fresh canonical-main inventory after PR #326 contains 568 recursive tree entries. The source boundary remains unchanged: the React/Vite frontend is a preview workspace, `server/` is selected security/model foundations rather than a complete API runtime, and no authenticated end-to-end ecosystem has been certified. PR #326 was documentation-only and does not change application capability status.
+
+Current open P0 work remains concentrated in issues #91 (complete frontend), #90 (autonomous agent), #160 (archive payloads and reconciliation), #110 (MAC deployment control plane), and #47 (97-requirement traceability). Related work remains in #103, #32, #6, #1, #30, #54, #3 and #4. Draft PRs #149, #37, #43, #59 and #60 remain non-mergeable evidence/design candidates; do not merge without exact source provenance and acceptance evidence.
+
+**No new runtime module is certified by this follow-up. Production remains NO-GO.**
