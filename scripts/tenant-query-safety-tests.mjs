@@ -293,3 +293,19 @@ test('tenant update policy rejects accessors and symbol keys without invoking ge
   update[Symbol('hidden')] = true;
   assert.equal(hasUnsafeTenantUpdate(update), true);
 });
+
+test('tenant update policy rejects nested array accessors and sparse arrays without invoking getters', () => {
+  let calls = 0;
+  const nested = [];
+  Object.defineProperty(nested, '0', { enumerable: true, configurable: true, get() { calls += 1; return { tenantId: 'foreign' }; } });
+  nested.length = 1;
+  assert.equal(hasUnsafeTenantUpdate({ $set: { members: nested } }), true);
+  assert.equal(calls, 0, 'nested array inspection must never execute getters');
+  const sparse = [];
+  sparse.length = 1;
+  assert.equal(hasUnsafeTenantUpdate({ $set: { members: sparse } }), true);
+  const customArray = [];
+  Object.setPrototypeOf(customArray, Object.create(Array.prototype));
+  customArray.push({ displayName: 'member' });
+  assert.equal(hasUnsafeTenantUpdate({ $set: { members: customArray } }), true);
+});
