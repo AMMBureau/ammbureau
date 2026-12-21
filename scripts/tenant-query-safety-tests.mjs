@@ -189,3 +189,24 @@ test('tenant aggregation rejects server-global introspection stages at every pip
     assert.equal(hasUnsafeTenantAggregation([{ $facet: { nested: [{ $facet: { deep: [{ [stage]: {} }] } }] } }]), true, `${stage} is rejected at arbitrary nesting depth`);
   }
 });
+
+test('discovery field consent ignores inherited prototype properties', () => {
+  const inherited = Object.create({ age: true, bio: true, familyBackground: true });
+  const inheritedOnly = projectDiscoverableMember({
+    ...discoveryProfile,
+    discoveryFieldVisibility: inherited,
+    discoveryBioVisible: false,
+    discoveryFamilyVisible: false,
+  });
+  assert.deepEqual(Object.keys(inheritedOnly).sort(), ['_id', 'displayName'].sort());
+
+  const explicitAndInherited = Object.create({ bio: true, gender: true });
+  explicitAndInherited.age = true;
+  const mixed = projectDiscoverableMember({
+    ...discoveryProfile,
+    discoveryFieldVisibility: explicitAndInherited,
+  });
+  assert.equal(mixed.age, 30);
+  assert.equal(mixed.bio, undefined);
+  assert.equal(mixed.gender, undefined);
+});
