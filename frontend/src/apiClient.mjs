@@ -1,3 +1,5 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
+
 /**
  * Same-origin JSON transport for the AMMB browser application.
  *
@@ -50,13 +52,17 @@ function validateApiPath(path, basePath) {
 
 function normalizeHeaders(input) {
   if (input == null) return {};
-  if (typeof input !== "object" || Array.isArray(input)) {
-    throw new ApiError("Request headers must be an object.", { code: "INVALID_HEADERS" });
+  try {
+    assertPlainDataRecord(input, "headers");
+  } catch {
+    throw new ApiError("Request headers must be a plain data record without inherited or accessor-backed fields.", { code: "INVALID_HEADERS" });
   }
   // A null-prototype map prevents inherited object members from becoming
   // accidental header entries and keeps untrusted header names data-only.
   const result = Object.create(null);
-  for (const [name, value] of Object.entries(input)) {
+  for (const name of Reflect.ownKeys(input)) {
+    if (typeof name !== "string") throw new ApiError("Invalid request header.", { code: "INVALID_HEADERS" });
+    const value = Object.getOwnPropertyDescriptor(input, name).value;
     const normalized = name.toLowerCase();
     if (FORBIDDEN_HEADERS.has(normalized)) {
       throw new ApiError(`The ${name} header is controlled by the API client.`, { code: "FORBIDDEN_HEADER" });
@@ -69,11 +75,17 @@ function normalizeHeaders(input) {
   return result;
 }
 
-export function createApiClient({
-  fetchImpl = globalThis.fetch,
-  basePath = "/api",
-  csrfToken = () => null,
-} = {}) {
+export function createApiClient(options = {}) {
+  try {
+    assertPlainDataRecord(options, "api_client_options");
+  } catch {
+    throw new ApiError("API client options must be a plain data record.", { code: "INVALID_API_OPTIONS" });
+  }
+  const {
+    fetchImpl = globalThis.fetch,
+    basePath = "/api",
+    csrfToken = () => null,
+  } = options;
   if (typeof fetchImpl !== "function") {
     throw new ApiError("A Fetch-compatible implementation is required.", { code: "FETCH_UNAVAILABLE" });
   }
@@ -85,15 +97,16 @@ export function createApiClient({
   }
 
   return Object.freeze({
-    async request(path, {
-      method = "GET",
-      body,
-      headers,
-      signal,
-      idempotencyKey,
-    } = {}) {
+    async request(path, options = {}) {
+      try {
+        assertPlainDataRecord(options, "request_options");
+      } catch {
+        throw new ApiError("Request options must be a plain data record.", { code: "INVALID_REQUEST_OPTIONS" });
+      }
+      const { method = "GET", body, headers, signal, idempotencyKey } = options;
       const url = validateApiPath(path, basePath);
-      const verb = String(method).toUpperCase();
+      if (typeof method !== "string") throw new ApiError("Unsupported API method.", { code: "INVALID_METHOD" });
+      const verb = method.toUpperCase();
       if (!ALLOWED_METHODS.has(verb)) {
         throw new ApiError("Unsupported API method.", { code: "INVALID_METHOD" });
       }
