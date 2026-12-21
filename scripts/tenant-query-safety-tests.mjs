@@ -398,3 +398,24 @@ test('tenant query filters reject JavaScript execution and malformed arrays', ()
   accessorArray.length = 1;
   assert.equal(hasUnsafeTenantFilter({ age: { $in: accessorArray } }), true);
 });
+
+test('tenant aggregation rejects arrays with custom own properties', () => {
+  const pipeline = [{ $match: { tenantId: 'tenant-a' } }];
+  pipeline.extra = true;
+  assert.equal(hasUnsafeTenantAggregation(pipeline), true);
+});
+
+test('tenant update array scanners fail closed on custom, symbol and non-enumerable array properties', () => {
+  const custom = [{ displayName: 'safe' }];
+  Object.defineProperty(custom, 'unexpected', { value: true, enumerable: true });
+  assert.equal(hasUnsafeTenantUpdate({ $set: { list: custom } }), true);
+
+  const symbolKeyed = [{ displayName: 'safe' }];
+  symbolKeyed[Symbol('hidden')] = true;
+  assert.equal(hasUnsafeTenantUpdate({ $set: { list: symbolKeyed } }), true);
+
+  const hiddenIndex = [];
+  Object.defineProperty(hiddenIndex, '0', { value: { displayName: 'safe' }, enumerable: false });
+  hiddenIndex.length = 1;
+  assert.equal(hasUnsafeTenantUpdate({ $set: { list: hiddenIndex } }), true);
+});
