@@ -1,3 +1,7 @@
+# Round367 — global ecosystem research refresh and agent lifecycle input hardening (21 December 2026)
+
+- [Round367 global ecosystem research refresh and agent lifecycle input hardening](./ROUND367_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_AND_AGENT_BOUNDARY_HARDENING_2026-12-21.md) — 15-domain scope, market/regulatory/security research refresh, PR #366 implementation evidence, and source-recovery distinctions.
+
 # Round364 — discovery eligibility own-property hardening (21 December 2026)
 
 - [Round364 discovery eligibility own-property hardening](./ROUND364_DISCOVERY_ELIGIBILITY_OWN_PROPERTY_HARDENING_2026-12-21.md) — PR #364 own-data-property enforcement for participant/context facts, inherited/accessor regression tests, and exact PR-head CI evidence.
