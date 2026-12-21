@@ -48,3 +48,15 @@ test("invalid lease policy and unknown states fail closed", () => {
   assert.throws(() => claim(queued(), "worker-a", now, { leaseMs: 10 }), /INVALID_WORKER_POLICY/);
   assert.throws(() => claim({ ...queued(), status: "sent" }), /INVALID_NOTIFICATION_STATE/);
 });
+
+test("outbox lifecycle rejects inherited and accessor-backed records before reading fields", () => {
+  let getterCalls = 0;
+  const accessorRecord = Object.defineProperty(queued(), "status", { enumerable: true, get() { getterCalls += 1; return "queued"; } });
+  assert.throws(() => claim(accessorRecord), /ACCESSOR_NOTIFICATION_REJECTED/);
+  assert.equal(getterCalls, 0);
+  const inherited = Object.create(queued());
+  assert.throws(() => claim(inherited), /INVALID_NOTIFICATION_RECORD/);
+  const accessorOptions = Object.defineProperty({}, "now", { enumerable: true, get() { getterCalls += 1; return now; } });
+  assert.throws(() => claim(queued(), "worker-a", now, accessorOptions), /ACCESSOR_OPTIONS_REJECTED/);
+  assert.equal(getterCalls, 0);
+});
