@@ -1,3 +1,7 @@
+# Round358 — frontend API transport hardening and ecosystem continuation (21 December 2026)
+
+- [Round358 frontend API transport hardening and ecosystem continuation](./ROUND358_FRONTEND_API_TRANSPORT_HARDENING_AND_ECOSYSTEM_CONTINUATION_2026-12-21.md) — records PR #352, null-prototype request-header normalization, regression coverage, passing exact PR-head frontend build/tests, merge commit and the remaining full-ecosystem production gates.
+
 # Round357 — whole ecosystem global research and implementation audit (21 December 2026)
 
 - [Round357 whole ecosystem global research and implementation audit](./ROUND357_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_IMPLEMENTATION_AUDIT_2026-12-21.md) — consolidated 15-domain global scope, competitor/regulatory/security research, verified source/runtime boundaries, parallel remediation tracks and production release gates.
