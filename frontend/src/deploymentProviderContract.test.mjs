@@ -43,6 +43,19 @@ test("rejects raw secret values, path traversal and missing provider capabilitie
   assert.throws(() => createDeploymentPlan(input({ requiredCapabilities: ["deploy", "restore"] }), adapter), /PROVIDER_CAPABILITY_MISSING/);
 });
 
+test("configuration and secret references must match the plan tenant and environment", () => {
+  assert.throws(() => createDeploymentPlan(input({
+    configurationReferences: { DATABASE_URL: "secret://tenant-2/staging/database-url" },
+  }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
+  assert.throws(() => createDeploymentPlan(input({
+    configurationReferences: { DATABASE_URL: "secret://tenant-1/production/database-url" },
+  }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
+  assert.throws(() => createDeploymentPlan(input({
+    configurationReferences: { DATABASE_URL: "config://tenant-1/staging/" },
+  }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
+  assert.throws(() => createDeploymentPlan(input({ tenantId: "tenant-1/tenant-2" }), adapter), /INVALID_TENANT_SCOPE/);
+});
+
 test("production plans require all release approvals, backup restore evidence and a change window", () => {
   assert.throws(() => createDeploymentPlan(input({ environment: "production" }), adapter, {}), /PRODUCTION_APPROVAL_MISSING:security/);
   assert.throws(() => createDeploymentPlan(input({ environment: "production" }), adapter, { ...production, backupRestoreVerified: false }), /BACKUP_RESTORE_NOT_VERIFIED/);
