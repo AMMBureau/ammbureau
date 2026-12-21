@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: 22
       - name: Run tenant query and discovery privacy contracts
-        run: node --test scripts/tenant-query-safety-tests.mjs
+        run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-scope-tests.mjs
       - name: Verify tenant model plugin coverage
         run: node --test scripts/tenant-model-registration-tests.mjs
       - name: Verify active-request index migration preflight
