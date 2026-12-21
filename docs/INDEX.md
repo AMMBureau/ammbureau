@@ -1,3 +1,7 @@
+# Round360 — discovery projection own-property privacy hardening (21 December 2026)
+
+- [Round360 discovery projection own-property privacy hardening](./ROUND360_DISCOVERY_PROJECTION_OWN_PROPERTY_PRIVACY_HARDENING_2026-12-21.md) — PR #358, inherited-property privacy regression coverage, exact-head CI and post-merge verification. Does not certify authenticated discovery runtime or production readiness.
+
 # Round356 — global market, product and assurance research refresh (21 December 2026)
 
 - [Round356 global market and assurance research](./ROUND356_GLOBAL_MARKET_AND_ASSURANCE_RESEARCH_2026-12-21.md) — preserves focused Muzz/Salams product disclosures, multi-country privacy baselines, OWASP/NIST/WCAG/PCI assurance requirements and AMMB acceptance implications.
