@@ -4,7 +4,7 @@ import { updateNotificationPreference, shouldDeliverNotification, hasEssentialDe
 const actor = { id: "member-1", tenantId: "tenant-1", role: "member" };
 const context = { now: "2026-12-20T12:00:00.000Z", auditEventId: "audit-1" };
 const base = () => ({ id: "pref-1", tenantId: "tenant-1", memberId: "member-1", channelsByCategory: { security: { email: true, in_app: true }, marketing: { email: true } } });
-const step = (record, category, channel, enabled, who = actor) => updateNotificationPreference(record, { category, channel, enabled }, who, context);
+const step = (record, category, channel, enabled, who = actor, ctx = context) => updateNotificationPreference(record, { category, channel, enabled }, who, ctx);
 test("members control marketing and product notification channels", () => {
   const updated = step(base(), "marketing", "email", false);
   assert.equal(shouldDeliverNotification(updated, "marketing", "email"), false);
@@ -24,4 +24,21 @@ test("preference writes enforce tenant and member ownership", () => {
 test("unknown categories and channels fail closed", () => {
   assert.throws(() => updateNotificationPreference(base(), { category: "all", channel: "email", enabled: false }, actor, context), /INVALID_NOTIFICATION_CATEGORY/);
   assert.throws(() => updateNotificationPreference(base(), { category: "marketing", channel: "fax", enabled: false }, actor, context), /INVALID_NOTIFICATION_CHANNEL/);
+});
+test("timestamps reject coercible objects and boxed strings without invoking hooks", () => {
+  let calls = 0;
+  const hostile = Object.defineProperty({}, "toString", { enumerable: true, get() { calls += 1; return () => { calls += 1; return context.now; }; } });
+  assert.throws(() => step(base(), "marketing", "email", false, actor, { ...context, now: hostile }), /INVALID_NOW/);
+  assert.throws(() => step(base(), "marketing", "email", false, actor, { ...context, now: new String(context.now) }), /INVALID_NOW/);
+  assert.equal(calls, 0);
+});
+test("record and nested preference accessors are rejected without invoking getters", () => {
+  let calls = 0;
+  const record = base();
+  Object.defineProperty(record, "memberId", { enumerable: true, get() { calls += 1; return actor.id; } });
+  assert.throws(() => step(record, "marketing", "email", false), /ACCESSOR_NOTIFICATION_PREFERENCES_REJECTED/);
+  const nested = base();
+  Object.defineProperty(nested.channelsByCategory.security, "email", { enumerable: true, get() { calls += 1; return true; } });
+  assert.throws(() => step(nested, "marketing", "email", false), /ACCESSOR_NOTIFICATION_CATEGORY_CHANNELS_REJECTED/);
+  assert.equal(calls, 0);
 });
