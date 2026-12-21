@@ -74,6 +74,30 @@ export function transitionAgentRun(run, command, actor, context = {}) {
       next.recoveryLeaseId = run.lease.id;
       next.recoveryWorkerId = run.lease.workerId;
       break;
+    case "reconcile-lease":
+      if (run.status !== "recovery_required") throw new Error("AGENT_RUN_NOT_AWAITING_RECOVERY");
+      if (!SYSTEM_ACTORS.has(actor.role)) throw new Error("AGENT_SYSTEM_REQUIRED");
+      text(command.reconciliationId, "reconciliation_id");
+      if (command.workerStopped !== true) throw new Error("AGENT_WORKER_STOP_NOT_CONFIRMED");
+      if (!run.lease || run.lease.id !== run.recoveryLeaseId || run.lease.workerId !== run.recoveryWorkerId) throw new Error("AGENT_RECOVERY_FENCE_MISMATCH");
+      if (run.recoveryPreviousStatus === "cancel_requested") {
+        if (command.outcome !== "cancel") throw new Error("AGENT_RECOVERY_OUTCOME_MISMATCH");
+        next.status = "cancelled";
+        next.cancelledAt = timestamp;
+        next.cancellationReconciliationId = command.reconciliationId;
+      } else {
+        if (command.outcome !== "fail") throw new Error("AGENT_RECOVERY_OUTCOME_MISMATCH");
+        text(command.failureCode, "failure_code");
+        next.status = "failed";
+        next.failedAt = timestamp;
+        next.failureCode = command.failureCode;
+        next.reconciliationId = command.reconciliationId;
+      }
+      next.lease = null;
+      next.reconciledAt = timestamp;
+      next.reconciledBy = actor.id;
+      next.workerStoppedConfirmed = true;
+      break;
     case "start":
       if (run.status !== "queued") throw new Error("AGENT_RUN_NOT_QUEUED");
       worker(actor);
