@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'server/tenantContext.ts'
+      - 'server/tenantScope.mjs'
+      - 'server/tenantScope.d.mts'
+      - 'scripts/tenant-scope-tests.mjs'
       - 'server/tenantQuerySafety.mjs'
       - 'server/tenantQuerySafety.d.mts'
       - 'server/memberPrivacy.mjs'
@@ -21,6 +24,9 @@ on:
       - 'backend/**'
     paths:
       - 'server/tenantContext.ts'
+      - 'server/tenantScope.mjs'
+      - 'server/tenantScope.d.mts'
+      - 'scripts/tenant-scope-tests.mjs'
       - 'server/tenantQuerySafety.mjs'
       - 'server/tenantQuerySafety.d.mts'
       - 'server/memberPrivacy.mjs'
@@ -47,4 +53,4 @@ jobs:
         with:
           node-version: 22
       - name: Run dependency-free tenant safety and model registration tests
-        run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-model-registration-tests.mjs scripts/active-request-index-preflight-tests.mjs frontend/src/discoveryEligibilityPolicy.test.mjs
+        run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-model-registration-tests.mjs scripts/active-request-index-preflight-tests.mjs scripts/tenant-scope-tests.mjs frontend/src/discoveryEligibilityPolicy.test.mjs
