@@ -1,3 +1,7 @@
+## Round344 — current ecosystem implementation audit — 20 December 2026
+
+See [Round344 current ecosystem implementation audit](./ROUND344_CURRENT_ECOSYSTEM_IMPLEMENTATION_AUDIT_2026-12-20.md). Canonical main at `01808f5a091000fce8d418ef670705274ebd1be8` contains an isolated React/Vite preview workspace, selected lifecycle contracts/tests and selected server models/helpers; it does not contain a complete integrated product runtime or root dependency manifest. The Round343 post-merge recovery-governance workflow #50724707221 completed successfully, covering tenant/privacy contracts, Round118/Round123 recovery artifact integrity and documentation invariants only. Five draft PRs remain open with explicit evidence holds. The 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
 ## Round343 — global Muslim matrimony benchmark refresh — 20 December 2026
 
 See [Round333 Round343 addendum](./ROUND333_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_2026-12-20.md#round343--global-muslim-matrimony-benchmark-refresh-20-december-2026). Public vendor sources were refreshed for Muzz, Salams, Pure Matrimony, Zauj and Nikah.com. Their membership/marriage figures are vendor-published claims and not independent market evidence. Research limitations and regional evidence gaps are documented. Product release remains NO-GO.
