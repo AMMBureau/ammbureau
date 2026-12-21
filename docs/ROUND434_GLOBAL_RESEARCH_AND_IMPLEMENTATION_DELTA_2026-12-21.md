@@ -60,11 +60,13 @@ Engineering actions: establish AMMB controller/processor roles; appoint accounta
 - Secure development also requires threat modelling, tenant isolation tests, authorization negative tests, dependency provenance, secrets management, incident response, backup restore drills and evidence-backed release gates.
 
 ## Verified implementation delta on canonical main
-Canonical main at this update: `80cae8cdda7a818a9ee85377a7133c3a81f548cd`.
+Canonical main at final review: `513e2204216b2b35dd044984e440139f0dc10c1`.
 
 Recently merged:
 - PR #431 — notification preference lifecycle rejects non-primitive/coercible timestamps and accessor-backed preference/command/actor/context records; all three PR checks passed before merge. Merge commit: `d12ed04b764e8db3055d426b412c3d7c590fead6`.
 - PR #432 — saved-search lifecycle validates timestamps and plain records for command, actor, context, criteria, age-range and persisted record; all three PR checks passed before merge. Merge commit: `80cae8cdda7a818a9ee85377a7133c3a81f548cd`.
+
+- PR #433 — account security lifecycle rejects coercible timestamps, accessor-backed records and sparse/accessor-backed recovery-code arrays; frontend build/tests, navigation tests and recovery governance all passed on the exact PR head before merge. Merge commit: `513e2204216b2b35dd044984e440139f0dc10c1`.
 
 These are frontend/domain lifecycle contracts only. They do not implement authenticated backend persistence, atomic quota/audit transactions, server-side discovery authorization or durable delivery/worker services.
 
