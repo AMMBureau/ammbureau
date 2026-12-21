@@ -30,6 +30,18 @@ test('preflight groups active states and never projects identifying values', asy
     }
   }
 });
+test('approved deletion requests remain covered by active-request uniqueness until erasure completes', () => {
+  const deletion = ACTIVE_REQUEST_INDEX_SPECS.find((spec) => spec.collection === 'datarightsrequests');
+  const verification = ACTIVE_REQUEST_INDEX_SPECS.find((spec) => spec.collection === 'verificationcases');
+  assert.deepEqual(deletion.partialFilterExpression.$or, [
+    { status: 'pending' }, { status: 'in_review' }, { status: 'approved' },
+  ]);
+  assert.deepEqual(deletion.duplicateMatch.$or, deletion.partialFilterExpression.$or);
+  assert.deepEqual(verification.partialFilterExpression.$or, [
+    { status: 'pending' }, { status: 'in_review' },
+  ]);
+});
+
 test('invalid-identity aggregation rejects missing, null and non-ObjectId tenant/owner values', async () => {
   const { db, calls } = fakeDb();
   await preflightActiveRequestIndexes(db);
