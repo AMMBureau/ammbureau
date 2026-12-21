@@ -79,3 +79,16 @@ Use AISVS for AI-specific verification, OWASP ASVS for the underlying applicatio
 ---
 
 **Acceptance note:** This refresh corrects the AISVS version reference and updates the research baseline. It does not certify competitors, AMMB compliance, implementation completeness or production readiness.
+
+
+## 6. Historical source-recovery evidence rechecked against Library
+
+A targeted Library search surfaced:
+- Round20 offline test/preflight report and Round23 erasure-default remediation report. These describe a substantial recovered candidate, but not a canonical integrated application.
+- A Round68 verification summary. It documents route-inventory freshness and authorization-contract checks against an isolated Round67 candidate; it is **not** the missing 322-file Round68 tenant-lifecycle archive.
+- The archive manifest and conflicting-path inventory, which are useful provenance evidence but do not themselves resolve source conflicts.
+- Round22/continuation records documenting 143 divergent normalized paths, and the need for reviewed file-level merge decisions before importing the recovered application.
+
+No exact 322-file archive payload was surfaced in this targeted search. No Round129–131 or Round161–163 executable payload was verified by this search. These are still separate recovery targets; a summary, manifest, reverse-patch check or evidence-only PR must not be treated as the executable source payload.
+
+Round20 archive-specific offline tests and candidate checksums are useful evidence, but remain scoped to that isolated candidate. They do not prove root dependency installation, a clean production build, a live database/API, browser E2E or deployment readiness.
