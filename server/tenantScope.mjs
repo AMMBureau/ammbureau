@@ -16,7 +16,7 @@ export function normalizeTenantScope(scope) {
   for (const key of Reflect.ownKeys(scope)) {
     if (typeof key !== "string" || !ALLOWED_KEYS.has(key)) throw new TypeError("INVALID_TENANT_SCOPE");
     const descriptor = Object.getOwnPropertyDescriptor(scope, key);
-    if (!descriptor || !Object.hasOwn(descriptor, "value")) throw new TypeError("INVALID_TENANT_SCOPE");
+    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("INVALID_TENANT_SCOPE");
   }
 
   const tenantId = Object.getOwnPropertyDescriptor(scope, "tenantId")?.value;
