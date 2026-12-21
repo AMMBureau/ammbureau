@@ -93,3 +93,27 @@ test("worker cannot renew an expired or malformed current lease", () => {
   const malformed = { ...running, lease: { ...running.lease, expiresAt: "not-a-date" } };
   assert.throws(() => transitionAgentRun(malformed, { type: "renew", leaseExpiresAt: "2026-12-20T12:30:00.000Z" }, worker, { ...ctx, leaseId: "lease-renew-expired" }), /AGENT_LEASE_INVALID/);
 });
+
+test("cancelling a running agent requests cancellation and requires its live lease owner to acknowledge", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-cancel", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true });
+  const requested = step(running, "cancel", requester, { reasonCode: "MEMBER_REQUEST" });
+  assert.equal(requested.status, "cancel_requested");
+  assert.equal(requested.lease.id, "lease-cancel");
+  assert.equal(isAgentRunTerminal(requested.status), false);
+  assert.throws(() => step(requested, "complete", worker, { resultRef: "late-result" }, { leaseId: "lease-cancel" }), /AGENT_RUN_NOT_RUNNING/);
+  assert.throws(() => step(requested, "acknowledge-cancel", { ...worker, id: "worker-2" }, {}, { leaseId: "lease-cancel" }), /AGENT_LEASE_INVALID/);
+  assert.throws(() => step(requested, "cancel", requester, { reasonCode: "AGAIN" }), /AGENT_CANCELLATION_ALREADY_REQUESTED/);
+  const acknowledged = step(requested, "acknowledge-cancel", worker, {}, { leaseId: "lease-cancel" });
+  assert.equal(acknowledged.status, "cancelled");
+  assert.equal(acknowledged.lease, null);
+  assert.equal(acknowledged.cancellationAcknowledgedBy, worker.id);
+  assert.equal(isAgentRunTerminal(acknowledged.status), true);
+});
+
+test("queued agent run can be cancelled immediately without acquiring a worker lease", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const cancelled = step(queued, "cancel", requester, { reasonCode: "MEMBER_REQUEST" });
+  assert.equal(cancelled.status, "cancelled");
+  assert.equal(cancelled.lease, null);
+});
