@@ -1,0 +1,26 @@
+name: Account abuse risk policy
+on:
+  pull_request:
+    paths:
+      - 'server/accountAbuseRiskPolicy.mjs'
+      - 'scripts/account-abuse-risk-policy-tests.mjs'
+      - '.github/workflows/account-abuse-risk-policy.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'server/accountAbuseRiskPolicy.mjs'
+      - 'scripts/account-abuse-risk-policy-tests.mjs'
+      - '.github/workflows/account-abuse-risk-policy.yml'
+permissions:
+  contents: read
+jobs:
+  account-abuse-risk-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run dependency-free account-abuse risk policy tests
+        run: node --test scripts/account-abuse-risk-policy-tests.mjs
