@@ -1,3 +1,7 @@
+## Round376 — global market, regulatory and assurance research refresh — 21 December 2026
+
+See [Round376 report](./ROUND376_GLOBAL_MARKET_REGULATORY_AND_ASSURANCE_RESEARCH_REFRESH_2026-12-21.md). Refreshes the 15-domain ecosystem map, competitor feature benchmark, Uganda/East Africa and wider African legal launch baselines, UK/EU/US expansion considerations, OWASP ASVS/AISVS, NIST AI RMF, EU AI Act and WCAG. Vendor feature claims are distinguished from independent audits; legal baselines require counsel validation. No jurisdiction is marked launch-cleared. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
 ## Round374 — nested tenant update array accessor hardening — 21 December 2026
 
 See [Round374 report](./ROUND374_NESTED_TENANT_UPDATE_ARRAY_ACCESSOR_HARDENING_2026-12-21.md). PR #374 merged at `33a5254bc69bd655a9782179503c67025629e4be`. Nested tenant update arrays are now inspected through own data descriptors; accessor-backed elements, sparse arrays, custom-prototype arrays and malformed keys fail closed without invoking getters. Exact PR-head tenant-safety and recovery-governance passed; post-merge tenant-safety and all recovery-governance jobs passed (runs 50790510286 and 50790510252). This does not establish live authenticated tenant isolation. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
