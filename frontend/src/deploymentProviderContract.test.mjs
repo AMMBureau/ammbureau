@@ -56,3 +56,18 @@ test("rejects invalid environments and unsupported adapter capability declaratio
   assert.throws(() => createDeploymentPlan(input({ environment: "live" }), adapter), /INVALID_ENVIRONMENT/);
   assert.throws(() => createDeploymentPlan(input(), { id: "adapter", apiVersion: 1, capabilities: ["rollback"] }), /DEPLOY_CAPABILITY_REQUIRED/);
 });
+
+test("deployment plan is deeply immutable for its exposed collections", () => {
+  const plan = createDeploymentPlan(input(), adapter, { now: "2026-12-20T12:00:00.000Z" });
+  assert.equal(Object.isFrozen(plan), true);
+  assert.equal(Object.isFrozen(plan.requiredCapabilities), true);
+  assert.equal(Object.isFrozen(plan.configurationReferences), true);
+  assert.throws(() => plan.requiredCapabilities.push("restore"), TypeError);
+  assert.throws(() => { plan.configurationReferences.APP_ORIGIN = "secret://other/value"; }, TypeError);
+});
+
+test("rejects malformed deployment context, timestamp and capability collection", () => {
+  assert.throws(() => createDeploymentPlan(input(), adapter, null), /INVALID_DEPLOYMENT_CONTEXT/);
+  assert.throws(() => createDeploymentPlan(input(), adapter, { now: "not-a-date" }), /INVALID_CREATED_AT/);
+  assert.throws(() => createDeploymentPlan(input({ requiredCapabilities: "deploy" }), adapter), /INVALID_REQUIRED_CAPABILITIES/);
+});
