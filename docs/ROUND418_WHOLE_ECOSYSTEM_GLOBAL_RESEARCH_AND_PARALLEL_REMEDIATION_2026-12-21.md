@@ -119,3 +119,21 @@ Production remains NO-GO until all applicable gates have independent evidence:
 This Round418 report is a documentation and planning update only. It does not claim application code was integrated or a production defect was fixed. Subsequent implementation PRs must be small, provenance-aware, tested at exact PR head, and merged only when required checks pass. Do not merge incomplete recovery-evidence drafts merely because they are technically mergeable.
 
 Never commit secrets, credentials, private member records or production values. Keep the 97-requirement register as the authoritative acceptance ledger and update it after every verified increment.
+
+
+## 8. Same-turn source archive verification addendum
+
+The following Library artifacts were independently materialized, SHA-256 checked and ZIP-integrity tested during this Round418 execution:
+
+| Candidate | Exact file | SHA-256 | Archive check | Offline suite |
+|---|---|---|---|---|
+| Round20 | `AMMB_candidate_round20.zip` | `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed` | 244 files; ZIP CRC passed | 244/244 passed |
+| Iteration16 | `AMMBureau_iteration16_recovery_2026-11-29.zip` | `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4` | ZIP CRC passed | 126/126 passed |
+
+Both candidates were tested independently. The results are not combined and do not prove the candidates are semantically reconciled or production-buildable. The Round20 candidate build was re-run and remains blocked by TS2688 (missing `vite/client`). Its runtime preflight was re-run: 0/15 checks passed; dependencies, lockfile, Docker/Podman, MongoDB tools and ClamAV are unavailable, and npm registry DNS returned ECONNREFUSED.
+
+A complete Library filename inventory (342 entries) found `ROUND68_VERIFICATION_SUMMARY.md` but did not find the distinct 322-file Round68 tenant-lifecycle archive. It found a Round130 reverse-patch-check note, but no exact Round129–131 or Round161–163 executable patch archive. The 85-archive handoff inventory and summary evidence do not substitute for these exact missing payloads. Keep issues #160, #30 and #54 open; continue path/function-level reconciliation without blind overlays.
+
+The Round23 recovery-candidate patch ZIP and checksum manifests are present, but the distinct full Round23 archive itself was not independently located by filename in this complete Library listing. Do not claim the full Round23 bytes were re-verified in this pass.
+
+These checks establish archive integrity and reproducible offline test results for the two named candidates only. They do not resolve the 114 shared-path Iteration16/Round20 differences, integrate a canonical application, produce a full build, or change the production NO-GO decision.
