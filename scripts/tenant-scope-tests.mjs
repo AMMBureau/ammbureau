@@ -47,3 +47,24 @@ test("accepts null-prototype tenant scopes with explicit own data properties", (
   const scope = Object.assign(Object.create(null), { tenantId: "tenant-1", tenantSlug: "bureau" });
   assert.deepEqual(normalizeTenantScope(scope), { tenantId: "tenant-1", tenantSlug: "bureau" });
 });
+
+
+test("rejects non-enumerable tenant authority fields", () => {
+  const hiddenTenant = { tenantSlug: "bureau" };
+  Object.defineProperty(hiddenTenant, "tenantId", {
+    value: "tenant-1", enumerable: false, configurable: true,
+  });
+  assert.throws(() => normalizeTenantScope(hiddenTenant), /INVALID_TENANT_SCOPE/);
+
+  const hiddenSlug = { tenantId: "tenant-1" };
+  Object.defineProperty(hiddenSlug, "tenantSlug", {
+    value: "bureau", enumerable: false, configurable: true,
+  });
+  assert.throws(() => normalizeTenantScope(hiddenSlug), /INVALID_TENANT_SCOPE/);
+
+  const hiddenOptional = { tenantId: "tenant-1", tenantSlug: "bureau" };
+  Object.defineProperty(hiddenOptional, "demoBatchId", {
+    value: "demo-1", enumerable: false, configurable: true,
+  });
+  assert.throws(() => normalizeTenantScope(hiddenOptional), /INVALID_TENANT_SCOPE/);
+});
