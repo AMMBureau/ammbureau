@@ -137,3 +137,46 @@ test("rejects inherited request options and non-string methods before network ac
   await assert.rejects(client.request("/api/member/profile", { method: { toString() { calls += 100; return "GET"; } } }), (error) => error instanceof ApiError && error.code === "INVALID_METHOD");
   assert.equal(calls, 0);
 });
+
+
+test("rejects accessor-backed JSON bodies without executing getters", async () => {
+  let getterCalls = 0;
+  let networkCalls = 0;
+  const client = createApiClient({ fetchImpl: async () => { networkCalls += 1; return jsonResponse({}); } });
+  const body = {};
+  Object.defineProperty(body, "displayName", { enumerable: true, get() { getterCalls += 1; return "unsafe"; } });
+  await assert.rejects(client.request("/api/member/profile", { method: "PATCH", body }), (error) => error instanceof ApiError && error.code === "INVALID_JSON_BODY");
+
+  const nested = { profile: {} };
+  Object.defineProperty(nested.profile, "bio", { enumerable: true, get() { getterCalls += 1; return "unsafe"; } });
+  await assert.rejects(client.request("/api/member/profile", { method: "PATCH", body: nested }), (error) => error instanceof ApiError && error.code === "INVALID_JSON_BODY");
+  assert.equal(getterCalls, 0);
+  assert.equal(networkCalls, 0);
+});
+
+test("rejects inherited, sparse, accessor-backed, cyclic and non-plain JSON body values", async () => {
+  let networkCalls = 0;
+  const client = createApiClient({ fetchImpl: async () => { networkCalls += 1; return jsonResponse({}); } });
+  const inherited = Object.create({ displayName: "inherited" });
+  const sparse = [];
+  sparse.length = 1;
+  const accessorArray = [];
+  Object.defineProperty(accessorArray, "0", { enumerable: true, get() { throw new Error("getter must not run"); } });
+  accessorArray.length = 1;
+  const cyclic = {};
+  cyclic.self = cyclic;
+  for (const body of [inherited, sparse, accessorArray, cyclic, new Date(), new Number(4), { amount: Infinity }, { nested: undefined }]) {
+    await assert.rejects(client.request("/api/member/profile", { method: "PATCH", body }), (error) => error instanceof ApiError && error.code === "INVALID_JSON_BODY");
+  }
+  assert.equal(networkCalls, 0);
+});
+
+test("serializes ordinary nested JSON data and rejects CRLF header injection", async () => {
+  let captured;
+  const client = createApiClient({ fetchImpl: async (_url, options) => { captured = options; return jsonResponse({}); } });
+  const body = { profile: { displayName: "AMMB", fields: ["country", "language"] }, active: true };
+  await client.request("/api/member/profile", { method: "PATCH", body });
+  assert.equal(captured.body, JSON.stringify(body));
+
+  await assert.rejects(client.request("/api/member/profile", { headers: { "X-Trace-Id": "safe\r\nX-Admin: true" } }), (error) => error instanceof ApiError && error.code === "INVALID_HEADERS");
+});
