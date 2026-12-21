@@ -419,3 +419,23 @@ test('tenant update array scanners fail closed on custom, symbol and non-enumera
   hiddenIndex.length = 1;
   assert.equal(hasUnsafeTenantUpdate({ $set: { list: hiddenIndex } }), true);
 });
+
+
+test('tenant aggregation rejects non-enumerable numeric array elements at every pipeline depth', () => {
+  const outer = [];
+  Object.defineProperty(outer, '0', { value: { $match: { active: true } }, enumerable: false });
+  outer.length = 1;
+  assert.equal(hasUnsafeTenantAggregation(outer), true, 'top-level non-enumerable stage must fail closed');
+
+  const nestedStages = [];
+  Object.defineProperty(nestedStages, '0', { value: { $lookup: { from: 'members' } }, enumerable: false });
+  nestedStages.length = 1;
+  assert.equal(hasUnsafeTenantAggregation([{ $facet: { nested: nestedStages } }]), true,
+    'nested non-enumerable pipeline stage must fail closed');
+
+  const nestedData = [];
+  Object.defineProperty(nestedData, '0', { value: { $match: { active: true } }, enumerable: false });
+  nestedData.length = 1;
+  assert.equal(hasUnsafeTenantAggregation([{ $facet: { nested: nestedData } }]), true,
+    'non-enumerable nested array values must fail closed even when the stage is otherwise safe');
+});
