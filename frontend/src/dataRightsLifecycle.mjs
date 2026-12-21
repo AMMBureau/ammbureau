@@ -40,7 +40,7 @@ export function transitionDataRightsRequest(request, command, actor, context = {
       next.decisionEvidenceId = command.evidenceId;
       break;
     case "deny":
-      if (request.status !== "identity-review" || !staff) throw new Error("DENIAL_NOT_ALLOWED");
+      if (request.status !== "identity-review" || !independentStaff) throw new Error("DENIAL_NOT_ALLOWED");
       requireText(command.reasonCode, "reason_code");
       next.status = "denied";
       next.reasonCode = command.reasonCode;
