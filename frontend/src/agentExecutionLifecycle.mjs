@@ -47,7 +47,7 @@ export function transitionAgentRun(run, command, actor, context = {}) {
       text(command.approvalId, "approval_id");
       if (!Number.isFinite(Date.parse(command.expiresAt)) || Date.parse(command.expiresAt) <= Date.parse(timestamp)) throw new Error("INVALID_APPROVAL_EXPIRY");
       next.status = "queued";
-      next.approval = { id: command.approvalId, approvedBy: actor.id, expiresAt: command.expiresAt };
+      next.approval = { id: command.approvalId, approvedBy: actor.id, risk: run.risk, expiresAt: command.expiresAt };
       break;
     case "deny":
       if (run.status !== "awaiting_approval") throw new Error("AGENT_APPROVAL_NOT_PENDING");
@@ -59,6 +59,7 @@ export function transitionAgentRun(run, command, actor, context = {}) {
       if (!SYSTEM_ACTORS.has(actor.role)) throw new Error("AGENT_SYSTEM_REQUIRED");
       text(run.approval.id, "approval_id");
       text(run.approval.approvedBy, "approval_approved_by");
+      if (run.approval.risk !== run.risk) throw new Error("AGENT_APPROVAL_RISK_MISMATCH");
       if (run.approval.approvedBy === run.requestedBy) throw new Error("AGENT_APPROVAL_NOT_INDEPENDENT");
       if (!Number.isFinite(Date.parse(run.approval.expiresAt)) || Date.parse(run.approval.expiresAt) > Date.parse(timestamp)) throw new Error("AGENT_APPROVAL_NOT_EXPIRED");
       next.status = "expired";
@@ -122,6 +123,7 @@ export function transitionAgentRun(run, command, actor, context = {}) {
         try {
           text(approval.id, "approval_id");
           text(approval.approvedBy, "approval_approved_by");
+          if (approval.risk !== run.risk) throw new Error("AGENT_APPROVAL_RISK_MISMATCH");
         } catch {
           throw new Error("AGENT_APPROVAL_NOT_VALID");
         }
