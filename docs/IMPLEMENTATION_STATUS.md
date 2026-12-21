@@ -1,3 +1,7 @@
+## Round337 — agent lease reconciliation post-merge verification — 20 December 2026
+
+See [Round337 report](./ROUND337_AGENT_RECONCILIATION_POSTMERGE_VERIFICATION_2026-12-20.md). PR #305 merged at `593d1921a1488d9fbdce7d1b87c71df26bbf41dd` after exact PR-head frontend build/tests (#175), navigation (#107) and recovery governance (#1093) passed. System-only reconciliation requires confirmed worker stop and matching lease fence identity. This remains a source state-machine contract, not a durable live agent runtime. Production remains **NO-GO**.
+
 ## Round336 — post-merge ecosystem and agent recovery status — 20 December 2026
 
 See [Round336 report](./ROUND336_POSTMERGE_ECOSYSTEM_AND_AGENT_RECOVERY_STATUS_2026-12-20.md). PR #303 merged at `f5d9a83290ecc5b4f8ae5f4e295fecc056c212f1`; Round333 global research is canonical. PR #304 merged at `0a58056e7032e376913abab9d701cce6b4dded0e`; expired worker leases now require recovery reconciliation rather than assumed termination/retry. PR #305 adds explicit worker-stop reconciliation and is pending exact PR-head workflow evidence. The 97 requirement register remains UNVERIFIED — NOT ACCEPTED. State-machine contracts are not a durable live agent runtime. Production remains **NO-GO**.
