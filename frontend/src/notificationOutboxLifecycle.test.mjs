@@ -13,7 +13,6 @@ test("worker claims queued notification with a bounded lease", () => {
   assert.equal(leased.attempts, 1);
   assert.equal(leased.leaseUntil, "2026-12-20T12:00:30.000Z");
 });
-
 test("active leases prevent double claims; expired leases may be reclaimed", () => {
   const leased = claim(queued());
   assert.throws(() => claim(leased, "worker-b", "2026-12-20T12:00:10.000Z"), /NOTIFICATION_ALREADY_LEASED/);
@@ -21,7 +20,6 @@ test("active leases prevent double claims; expired leases may be reclaimed", () 
   assert.equal(reclaimed.leaseOwner, "worker-b");
   assert.equal(reclaimed.attempts, 2);
 });
-
 test("only the current unexpired lease owner can complete delivery", () => {
   const leased = claim(queued());
   assert.throws(() => completeNotification(leased, "worker-b", "provider-1", { now }), /LEASE_OWNER_MISMATCH/);
@@ -30,7 +28,6 @@ test("only the current unexpired lease owner can complete delivery", () => {
   assert.equal(delivered.status, "delivered");
   assert.equal(delivered.providerMessageId, "provider-1");
 });
-
 test("failures schedule exponential retry and eventually dead-letter", () => {
   const firstLease = claim(queued());
   const failed = failNotification(firstLease, "worker-a", "PROVIDER_TIMEOUT", { now, baseDelayMs: 1000, maxDelayMs: 10000 });
@@ -43,12 +40,12 @@ test("failures schedule exponential retry and eventually dead-letter", () => {
   assert.equal(dead.nextAttemptAt, null);
   assert.throws(() => claim(dead, "worker-c", "2026-12-20T13:00:00.000Z"), /NOTIFICATION_TERMINAL/);
 });
-
 test("invalid lease policy and unknown states fail closed", () => {
   assert.throws(() => claim(queued(), "worker-a", now, { leaseMs: 10 }), /INVALID_WORKER_POLICY/);
   assert.throws(() => claim({ ...queued(), status: "sent" }), /INVALID_NOTIFICATION_STATE/);
+  assert.throws(() => claim(queued(), "worker-a", now, { leaseMs: Number.MAX_SAFE_INTEGER }), /INVALID_WORKER_POLICY/);
+  assert.throws(() => claim(queued(), "worker-a", now, { maxAttempts: 1.5 }), /INVALID_WORKER_POLICY/);
 });
-
 test("outbox lifecycle rejects inherited and accessor-backed records before reading fields", () => {
   let getterCalls = 0;
   const accessorRecord = Object.defineProperty(queued(), "status", { enumerable: true, get() { getterCalls += 1; return "queued"; } });
@@ -60,21 +57,25 @@ test("outbox lifecycle rejects inherited and accessor-backed records before read
   assert.throws(() => claimNotification(queued(), "worker-a", accessorOptions), /ACCESSOR_OPTIONS_REJECTED/);
   assert.equal(getterCalls, 0);
 });
-
 test("outbox timestamps reject coercible objects and boxed strings without invoking getters", () => {
   let getterCalls = 0;
   const hostileTimestamp = {};
-  Object.defineProperty(hostileTimestamp, "toString", {
-    enumerable: true,
-    get() {
-      getterCalls += 1;
-      return () => now;
-    },
-  });
+  Object.defineProperty(hostileTimestamp, "toString", { enumerable: true, get() { getterCalls += 1; return () => now; } });
   assert.throws(() => claim(queued(), "worker-a", hostileTimestamp), /INVALID_NOW/);
   assert.throws(() => claimNotification(queued(), "worker-a", { now: new String(now) }), /INVALID_NOW/);
   const leased = claim(queued());
   assert.throws(() => completeNotification(leased, "worker-a", "provider-1", { now: hostileTimestamp }), /INVALID_NOW/);
   assert.throws(() => failNotification(leased, "worker-a", "TIMEOUT", { now: hostileTimestamp }), /INVALID_NOW/);
   assert.equal(getterCalls, 0);
+});
+test("persisted attempts must be safe bounded integers and never silently reset", () => {
+  assert.throws(() => claim({ ...queued(), attempts: -1 }), /INVALID_ATTEMPTS/);
+  assert.throws(() => claim({ ...queued(), attempts: 1.5 }), /INVALID_ATTEMPTS/);
+  assert.throws(() => claim({ ...queued(), attempts: Number.MAX_SAFE_INTEGER }), /INVALID_ATTEMPTS/);
+  assert.throws(() => failNotification({ ...queued(), status: "leased", attempts: 1, leaseOwner: "worker-a", leaseUntil: "2026-12-20T12:01:00.000Z" }, "worker-a", "TIMEOUT", { now, maxAttempts: 101 }), /INVALID_RETRY_POLICY/);
+});
+test("lease and retry timestamps remain within the JavaScript date range", () => {
+  assert.throws(() => claim(queued(), "worker-a", "+275760-09-13T00:00:00.000Z"), /INVALID_LEASE_EXPIRY/);
+  const leased = { ...queued(), status: "leased", attempts: 1, leaseOwner: "worker-a", leaseUntil: "2026-12-20T12:01:00.000Z" };
+  assert.throws(() => failNotification(leased, "worker-a", "TIMEOUT", { now: "+275760-09-12T23:59:59.999Z", baseDelayMs: 10000, maxDelayMs: 10000 }), /INVALID_RETRY_EXPIRY/);
 });
