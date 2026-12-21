@@ -6,7 +6,7 @@
 
 ## 1. Agent safety changes merged
 
-- PR #315 merged at `352e7a01e40b91ae8ad8f3aa4a7a8c46b43865ab`. The policy action evaluator now requires `killSwitchEnabled === false`; active, missing and malformed states fail closed. All five PR-head checks passed.
+- PR #315 merged as `528e42cf9c00f8742db9d10ddced201c02826169` (PR head `352e7a01e40b91ae8ad8f3aa4a7a8c46b43865ab`). The policy action evaluator now requires `killSwitchEnabled === false`; active, missing and malformed states fail closed. All five PR-head checks passed.
 - PR #316 merged at `ebf1a0c0d61a296ee3fb6f6ddc5c15111eab8267`. Added cross-layer regression coverage proving that the policy evaluator and execution lifecycle enforce the same kill-switch semantics. All five PR-head checks passed.
 - PR #317 merged at `7f06a68baca5886d7622bf4dc5273273bd7025ea`. Approval scope now includes the approved action risk. Policy evaluation rejects a risk mismatch; lifecycle approval records persist the run risk and reject altered risk at expiry or worker start. Added policy and persisted-state regression tests. All five PR-head checks passed.
 
