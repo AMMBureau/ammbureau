@@ -59,9 +59,9 @@ export function transitionDataRightsRequest(request, command, actor, context = {
       if (!staff || request.status !== "failed") throw new Error("PROCESSING_NOT_ALLOWED");
       requireText(request.decisionEvidenceId, "decision_evidence_id");
       requireText(request.failureReasonCode, "failure_reason_code");
-      const maxAttempts = context.maxAttempts ?? 3;
-      if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1) throw new TypeError("INVALID_MAX_ATTEMPTS");
-      if (next.attempts >= maxAttempts) throw new Error("RETRY_LIMIT_REACHED");
+      const retryLimit = context.maxAttempts ?? 3;
+      if (!Number.isSafeInteger(retryLimit) || retryLimit < 1) throw new TypeError("INVALID_MAX_ATTEMPTS");
+      if (next.attempts >= retryLimit) throw new Error("RETRY_LIMIT_REACHED");
       if (request.type === "erasure" && context.legalHoldActive === true) throw new Error("LEGAL_HOLD_ACTIVE");
       next.status = "processing";
       next.attempts += 1;
