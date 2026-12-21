@@ -14,9 +14,10 @@ function assertPlainDataRecord(value, code) {
     if (!descriptor || !Object.hasOwn(descriptor, "value")) throw new TypeError(code);
   }
 }
+function isTimestamp(value) { return typeof value === "string" && Number.isFinite(Date.parse(value)); }
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
-function now(context) { const value = context.now ?? new Date().toISOString(); if (!Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW"); return value; }
+function now(context) { const value = context.now ?? new Date().toISOString(); if (!isTimestamp(value)) throw new TypeError("INVALID_NOW"); return value; }
 function scope(run, actor) { text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id"); if (actor.tenantId !== run.tenantId) throw new Error("TENANT_SCOPE_MISMATCH"); }
 function worker(actor) { if (!actor || !WORKERS.has(actor.role)) throw new Error("AGENT_WORKER_REQUIRED"); }
 function approver(actor) { if (!actor || !APPROVERS.has(actor.role)) throw new Error("AGENT_APPROVER_REQUIRED"); }
@@ -66,7 +67,7 @@ export function transitionAgentRun(run, command, actor, context = {}) {
       approver(actor);
       if (actor.id === run.requestedBy) throw new Error("INDEPENDENT_APPROVER_REQUIRED");
       text(command.approvalId, "approval_id");
-      if (!Number.isFinite(Date.parse(command.expiresAt)) || Date.parse(command.expiresAt) <= Date.parse(timestamp)) throw new Error("INVALID_APPROVAL_EXPIRY");
+      if (!isTimestamp(command.expiresAt) || Date.parse(command.expiresAt) <= Date.parse(timestamp)) throw new Error("INVALID_APPROVAL_EXPIRY");
       next.status = "queued";
       next.approval = { id: command.approvalId, approvedBy: actor.id, risk: run.risk, idempotencyKey: run.idempotencyKey, expiresAt: command.expiresAt };
       break;
@@ -83,7 +84,7 @@ export function transitionAgentRun(run, command, actor, context = {}) {
       if (run.approval.risk !== run.risk) throw new Error("AGENT_APPROVAL_RISK_MISMATCH");
       if (run.approval.idempotencyKey !== run.idempotencyKey) throw new Error("AGENT_APPROVAL_IDEMPOTENCY_MISMATCH");
       if (run.approval.approvedBy === run.requestedBy) throw new Error("AGENT_APPROVAL_NOT_INDEPENDENT");
-      if (!Number.isFinite(Date.parse(run.approval.expiresAt)) || Date.parse(run.approval.expiresAt) > Date.parse(timestamp)) throw new Error("AGENT_APPROVAL_NOT_EXPIRED");
+      if (!isTimestamp(run.approval.expiresAt) || Date.parse(run.approval.expiresAt) > Date.parse(timestamp)) throw new Error("AGENT_APPROVAL_NOT_EXPIRED");
       next.status = "expired";
       next.expiredAt = timestamp;
       next.expiredApprovalId = run.approval.id;
@@ -91,7 +92,7 @@ export function transitionAgentRun(run, command, actor, context = {}) {
     case "expire-lease":
       if (run.status !== "running" && run.status !== "cancel_requested") throw new Error("AGENT_LEASE_NOT_RECOVERABLE");
       if (!SYSTEM_ACTORS.has(actor.role)) throw new Error("AGENT_SYSTEM_REQUIRED");
-      if (!run.lease || !Number.isFinite(Date.parse(run.lease.expiresAt)) || Date.parse(run.lease.expiresAt) > Date.parse(timestamp)) throw new Error("AGENT_LEASE_NOT_EXPIRED");
+      if (!run.lease || !isTimestamp(run.lease.expiresAt) || Date.parse(run.lease.expiresAt) > Date.parse(timestamp)) throw new Error("AGENT_LEASE_NOT_EXPIRED");
       // A malformed persisted lease must never create an incomplete recovery fence.
       text(run.lease.id, "lease_id");
       text(run.lease.workerId, "lease_worker_id");
@@ -151,11 +152,11 @@ export function transitionAgentRun(run, command, actor, context = {}) {
           throw new Error("AGENT_APPROVAL_NOT_VALID");
         }
         if (context.approvalId !== approval.id || approval.approvedBy === run.requestedBy ||
-            !Number.isFinite(Date.parse(approval.expiresAt)) ||
+            !isTimestamp(approval.expiresAt) ||
             Date.parse(approval.expiresAt) <= Date.parse(timestamp)) throw new Error("AGENT_APPROVAL_NOT_VALID");
       }
       text(command.leaseId, "lease_id");
-      if (!Number.isFinite(Date.parse(command.leaseExpiresAt)) || Date.parse(command.leaseExpiresAt) <= Date.parse(timestamp)) throw new Error("INVALID_AGENT_LEASE");
+      if (!isTimestamp(command.leaseExpiresAt) || Date.parse(command.leaseExpiresAt) <= Date.parse(timestamp)) throw new Error("INVALID_AGENT_LEASE");
       next.status = "running"; next.lease = { id: command.leaseId, expiresAt: command.leaseExpiresAt, workerId: actor.id }; next.startedAt = timestamp; break;
     case "renew":
       if (run.status !== "running") throw new Error("AGENT_RUN_NOT_RUNNING");
