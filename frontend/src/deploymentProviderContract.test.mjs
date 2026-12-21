@@ -112,3 +112,25 @@ test("configuration reference map safely handles inherited object property names
   assert.equal(plan.configurationReferences.valueOf, references.valueOf);
   assert.equal(Object.isFrozen(plan.configurationReferences), true);
 });
+
+test("production approvals must be explicit own properties, not inherited prototype values", () => {
+  const productionInput = input({
+    environment: "production",
+    configurationReferences: {
+      DATABASE_URL: "secret://tenant-1/production/database-url",
+      APP_ORIGIN: "config://tenant-1/production/app-origin",
+    },
+  });
+  const inherited = Object.create({
+    security: true, privacy: true, operations: true, release: true,
+  });
+  assert.throws(() => createDeploymentPlan(productionInput, adapter, {
+    ...production, approvals: inherited,
+  }), /PRODUCTION_APPROVAL_MISSING:security/);
+  assert.throws(() => createDeploymentPlan(productionInput, adapter, {
+    ...production, approvals: [],
+  }), /INVALID_PRODUCTION_APPROVALS/);
+  assert.throws(() => createDeploymentPlan(productionInput, adapter, {
+    ...production, approvals: null,
+  }), /PRODUCTION_APPROVAL_MISSING:security/);
+});
