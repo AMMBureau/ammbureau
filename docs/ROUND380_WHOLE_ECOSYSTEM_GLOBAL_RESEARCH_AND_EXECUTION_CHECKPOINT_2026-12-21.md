@@ -482,3 +482,35 @@ Convert the landscape into measurable backlog acceptance, not feature-copying:
 ## 5. Acceptance boundary
 
 This is external research and strategy, not evidence that any competitor claim is independently validated or that AMMB is legally compliant. It does not change source integration, runtime, deployment or requirement acceptance status. All 97 requirements remain UNVERIFIED — NOT ACCEPTED until mapped to integrated source, automated tests and operational evidence. Production remains NO-GO.
+
+
+## Round405 — Africa-focused competitor and service map
+
+**Research date:** 21 December 2026. Provider descriptions and reach statements below are self-published; do not treat them as independent performance or safety audits.
+
+| Market / provider | Publicly described model | Strategic relevance to AMMB |
+|---|---|---|
+| West Africa — Barakameet | Marriage-only positioning; integrated Wali option, profile verification, moderation, country/city/age filters, PWA and Android; public pages describe West African and diaspora focus. | Benchmark French/English localisation, low-bandwidth PWA, Wali workflows, and African payment methods; independently test privacy/security claims. |
+| Uganda / regional — NobleMarriage | Global Muslim matrimonial service; screening, guided communication, moderation and marriage-focused positioning. | Benchmark profile screening, structured introduction and counselling/service support. Do not assume it is Uganda-based solely from regional familiarity. |
+| South Africa — Connect Nikah | Private moderated marriage platform; Wali support, optional ID verification, structured contact and compatibility explanations. | Benchmark local privacy positioning, guided introduction and explainable compatibility. |
+| South Africa — Linking Hearts | Private matchmaking with no public browsing, human-guided introductions, optional Wali/family involvement and app journey. | Benchmark concierge-style human review, member confidentiality and consent-led matching. |
+| Nigeria — Spouse.ng | Marriage-focused service; public description highlights transparent one-time fees, Wali-supported process and declared genotype preference safeguards. | Benchmark transparent pricing and localised screening; health/genotype data is highly sensitive and must not be treated as medically verified or used without lawful basis and safeguards. |
+| Nigeria — Zawaaj Muslim Matchmaking Center | Human-assisted faith-based matchmaking and compatibility service. | Benchmark offline/online bureau workflow and human matchmaker operations. |
+| South Africa — Soulful Match | Guided, structured faith-based marriage events and in-person programmes. | Benchmark community event and offline introduction integration. |
+| South Africa / global — Nikah.com | Country-specific South African matrimonial pages and mobile-verified profiles. | Benchmark diaspora and country-market discovery. |
+
+References:
+- Barakameet: https://barakameet.com/en/muslim-marriage-app and https://play.google.com/store/apps/details?id=com.barakameet.app
+- NobleMarriage: https://noblemarriage.com/about-us
+- Connect Nikah: https://connect-nikah.co.za/
+- Linking Hearts: https://linkinghearts.co.za/
+- Spouse.ng: https://spouse.ng/about
+- Zawaaj: https://zawaaj.com.ng/home/
+- Soulful Match: https://aspirepromotions.co.za/services/soulful-match/
+- Nikah.com South Africa: https://za.nikah.com/
+
+### Africa-specific strategic conclusion
+
+AMMB should combine the strengths of local bureau trust and digital reach: multi-tenant mosque/bureau workspaces, human-assisted case queues, Wali delegation with revocable consent, privacy-first discovery, verified profiles, structured introductions, events and community services, mobile-money-ready billing, low-data mobile UX, multilingual support (including English, French and relevant local languages), and accountable safeguarding. No single competitor feature should be copied without threat modelling, consent design, legal review and testable acceptance criteria.
+
+This addition is market research only; it does not assert competitor compliance or AMMB implementation. The 97 requirements remain UNVERIFIED — NOT ACCEPTED.
