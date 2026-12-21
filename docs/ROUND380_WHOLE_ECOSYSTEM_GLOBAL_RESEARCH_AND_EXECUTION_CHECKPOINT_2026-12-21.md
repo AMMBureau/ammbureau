@@ -195,3 +195,38 @@ PR [#385](https://github.com/AMMBureau/ammbureau/pull/385) was merged to `main` 
 **Scope boundary:** these are pure lifecycle contracts, not operational infrastructure. Durable database claims/leases, provider signature and raw-body verification, webhook persistence, transactional outbox coupling, delivery workers, provider integrations and authenticated API endpoints remain outstanding. Post-merge checks must be separately verified; the merge itself does not establish runtime readiness.
 
 Production remains **NO-GO**. All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**.
+
+## 13. Round 386 same-origin API transport input hardening — 21 December 2026
+
+PR [#386](https://github.com/AMMBureau/ammbureau/pull/386) merged as `66291dec8c6590cef58456ee382c2b25d1987530`.
+
+- The browser API client now rejects inherited and accessor-backed client configuration, request-option and header records before reading them.
+- Non-string methods are rejected rather than coerced through attacker-controlled objects.
+- Regression tests verify getters are not executed and rejected inputs do not reach the network.
+- Exact-head frontend build/tests, navigation, tenant/privacy and recovery governance/artifact checks passed. All four post-merge checks also passed.
+
+**Boundary:** this remains browser transport hardening, not server-side authentication, authorization, CSRF enforcement, API routes or tenant middleware integration.
+
+## 14. Round 387 global research refresh — 21 December 2026
+
+PR [#387](https://github.com/AMMBureau/ammbureau/pull/387) merged as `5aed5e31c078e8cf8f57d83a96fd8511b1e9ee05`. The new [Round387 research addendum](./ROUND387_GLOBAL_MARKET_PRIVACY_AND_AI_GOVERNANCE_RESEARCH_REFRESH_2026-12-21.md) covers current Uganda, Kenya, Nigeria, Ghana, South Africa, UK and EU developments, including the passed Uganda annual-report deadline and amended EU AI Act dates. This is research only; AMMB registration, filing, transfer compliance, DPIA completion and AI Act classification remain unverified.
+
+## 15. Round 388 source archive reconciliation — 21 December 2026
+
+PR [#388](https://github.com/AMMBureau/ammbureau/pull/388) merged as `05f2416e067a564f304bc48184a4df39e738c0bc`. The [Round388 source reconciliation report](./ROUND388_ROUND20_ROUND23_ITERATION16_SOURCE_RECONCILIATION_2026-12-21.md) records retrieved archive SHA-256/ZIP integrity checks, Round20 244/244 and Iteration16 126/126 reproduced offline tests, and the exact 114 shared paths / 48 identical / 66 divergent / 121 Round20-only / 49 Iteration16-only comparison. Round20 is the broader review baseline, not a wholesale canonical winner; Iteration16 security/tenant changes require selective file-level reconciliation.
+
+**Updated release interpretation:** the recovery archives are now verified and available for controlled reconciliation. This does not resolve the 66 divergent shared files, missing later historical patch payloads, reproducible dependency install, full application build, live MongoDB/API, browser E2E, deployment or regulatory acceptance. All 97 requirements remain **UNVERIFIED — NOT ACCEPTED** and production remains **NO-GO**.
+
+## 16. Round 389 API JSON body data-only serialization — 21 December 2026
+
+PR [#389](https://github.com/AMMBureau/ammbureau/pull/389) merged as `563170e69c6b8ac85777a24fceae2ef60849c04b`.
+
+- The browser API transport now clones request bodies from plain enumerable data properties rather than invoking arbitrary object serialization behavior.
+- It rejects getters/setters, inherited/class-instance records, symbol/non-enumerable keys, sparse/accessor arrays, cycles, non-finite numbers, undefined and non-JSON values before network access.
+- Caller-supplied header values containing CR/LF are rejected.
+- Regression tests prove getters are not executed and invalid bodies do not reach fetch.
+- Exact-head frontend build/tests, navigation tests, tenant/privacy contracts, recovery documentation invariants and recovery artifact integrity all passed.
+
+**Boundary:** this remains browser transport hardening only. It does not supply a backend API runtime, authentication/session issuance, authorization, CSRF server validation, database persistence or live authenticated E2E.
+
+Production remains **NO-GO**; all 97 requirements remain **UNVERIFIED — NOT ACCEPTED**.
