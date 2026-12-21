@@ -1,18 +1,44 @@
 import { assertPlainDataRecord } from "./plainDataContract.mjs";
+const MAX_DATE_MS = 8_640_000_000_000_000;
+const MAX_LEASE_MS = 86_400_000;
+const MAX_ATTEMPTS = 100;
+
 function requireText(value, field) {
   if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
 }
-
 function parseTime(value, field) {
   if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
   const parsed = Date.parse(value);
   if (!Number.isFinite(parsed)) throw new TypeError(`INVALID_${field.toUpperCase()}`);
   return parsed;
 }
-
+function attemptCount(value, field = "attempts", minimum = 0) {
+  if (!Number.isSafeInteger(value) || value < minimum || value > MAX_ATTEMPTS) throw new Error(`INVALID_${field.toUpperCase()}`);
+  return value;
+}
 function requireLease(record, workerId, now) {
   if (record.status !== "leased" || record.leaseOwner !== workerId) throw new Error("LEASE_OWNER_MISMATCH");
   if (parseTime(record.leaseUntil, "lease_until") <= parseTime(now, "now")) throw new Error("LEASE_EXPIRED");
+}
+function workerPolicy(options) {
+  const leaseMs = options.leaseMs ?? 30000;
+  const maxAttempts = options.maxAttempts ?? 5;
+  if (!Number.isSafeInteger(leaseMs) || leaseMs < 1000 || leaseMs > MAX_LEASE_MS ||
+      !Number.isSafeInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > MAX_ATTEMPTS) {
+    throw new Error("INVALID_WORKER_POLICY");
+  }
+  return { leaseMs, maxAttempts };
+}
+function retryPolicy(options) {
+  const maxAttempts = options.maxAttempts ?? 5;
+  const baseDelayMs = options.baseDelayMs ?? 30000;
+  const maxDelayMs = options.maxDelayMs ?? 3600000;
+  if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > MAX_ATTEMPTS ||
+      !Number.isSafeInteger(baseDelayMs) || baseDelayMs < 0 ||
+      !Number.isSafeInteger(maxDelayMs) || maxDelayMs < baseDelayMs) {
+    throw new Error("INVALID_RETRY_POLICY");
+  }
+  return { maxAttempts, baseDelayMs, maxDelayMs };
 }
 
 /**
@@ -27,21 +53,22 @@ export function claimNotification(record, workerId, options = {}) {
   requireText(workerId, "worker_id");
   const now = options.now ?? new Date().toISOString();
   const nowMs = parseTime(now, "now");
-  const leaseMs = options.leaseMs ?? 30000;
-  const maxAttempts = options.maxAttempts ?? 5;
-  if (!Number.isInteger(leaseMs) || leaseMs < 1000 || !Number.isInteger(maxAttempts) || maxAttempts < 1) throw new Error("INVALID_WORKER_POLICY");
+  const { leaseMs, maxAttempts } = workerPolicy(options);
+  if (record.attempts !== undefined) attemptCount(record.attempts);
   if (["delivered", "dead"].includes(record.status)) throw new Error("NOTIFICATION_TERMINAL");
   if (record.status === "leased" && parseTime(record.leaseUntil, "lease_until") > nowMs) throw new Error("NOTIFICATION_ALREADY_LEASED");
   if (record.status === "failed" && record.nextAttemptAt && parseTime(record.nextAttemptAt, "next_attempt_at") > nowMs) throw new Error("RETRY_NOT_DUE");
   if (!["queued", "failed", "leased"].includes(record.status)) throw new Error("INVALID_NOTIFICATION_STATE");
-  const attempts = Number.isInteger(record.attempts) && record.attempts >= 0 ? record.attempts : 0;
+  const attempts = record.attempts ?? 0;
   if (attempts >= maxAttempts) throw new Error("MAX_ATTEMPTS_REACHED");
+  const leaseUntilMs = nowMs + leaseMs;
+  if (leaseUntilMs > MAX_DATE_MS) throw new Error("INVALID_LEASE_EXPIRY");
   return {
     ...record,
     status: "leased",
     attempts: attempts + 1,
     leaseOwner: workerId,
-    leaseUntil: new Date(nowMs + leaseMs).toISOString(),
+    leaseUntil: new Date(leaseUntilMs).toISOString(),
     lastAttemptAt: new Date(nowMs).toISOString(),
   };
 }
@@ -50,6 +77,7 @@ export function completeNotification(record, workerId, providerMessageId, option
   assertPlainDataRecord(record, "notification");
   assertPlainDataRecord(options, "options");
   requireText(providerMessageId, "provider_message_id");
+  requireText(workerId, "worker_id");
   const now = options.now ?? new Date().toISOString();
   requireLease(record, workerId, now);
   return {
@@ -66,23 +94,22 @@ export function failNotification(record, workerId, errorCode, options = {}) {
   assertPlainDataRecord(record, "notification");
   assertPlainDataRecord(options, "options");
   requireText(errorCode, "error_code");
+  requireText(workerId, "worker_id");
   const now = options.now ?? new Date().toISOString();
   requireLease(record, workerId, now);
-  const attempts = Number.isInteger(record.attempts) ? record.attempts : 1;
-  const maxAttempts = options.maxAttempts ?? 5;
-  if (!Number.isInteger(maxAttempts) || maxAttempts < 1) throw new Error("INVALID_WORKER_POLICY");
+  const attempts = attemptCount(record.attempts, "attempts", 1);
+  const { maxAttempts, baseDelayMs, maxDelayMs } = retryPolicy(options);
   const terminal = attempts >= maxAttempts;
-  const baseDelayMs = options.baseDelayMs ?? 30000;
-  const maxDelayMs = options.maxDelayMs ?? 3600000;
-  if (!Number.isFinite(baseDelayMs) || baseDelayMs < 0 || !Number.isFinite(maxDelayMs) || maxDelayMs < baseDelayMs) {
-    throw new Error("INVALID_RETRY_POLICY");
-  }
-  const delayMs = Math.min(baseDelayMs * (2 ** Math.max(0, attempts - 1)), maxDelayMs);
+  const exponent = Math.max(0, attempts - 1);
+  const delayMs = Math.min(baseDelayMs * (2 ** exponent), maxDelayMs);
+  const nowMs = parseTime(now, "now");
+  const retryAtMs = nowMs + delayMs;
+  if (!Number.isFinite(retryAtMs) || retryAtMs > MAX_DATE_MS) throw new Error("INVALID_RETRY_EXPIRY");
   return {
     ...record,
     status: terminal ? "dead" : "failed",
     lastErrorCode: errorCode,
-    nextAttemptAt: terminal ? null : new Date(parseTime(now, "now") + delayMs).toISOString(),
+    nextAttemptAt: terminal ? null : new Date(retryAtMs).toISOString(),
     leaseOwner: null,
     leaseUntil: null,
   };
