@@ -15,7 +15,7 @@ Exact PR-head commit: `0ee8ec2a4510bb987f29fb2a304c9f988b82f030`. Both PR-head w
 - AMMB recovery governance checks — run 1197.
 - Tenant query safety — run 85.
 
-PR #354 was squash-merged at `33fc52dac26b51efd5a732322f6e0ed346796b88`. No separate push-triggered post-merge run was returned, so only the exact PR-head checks are claimed.
+PR #354 was squash-merged at `33fc52dac26b51efd5a732322f6e0ed346796b88`. Subsequent push-triggered post-merge workflows also completed successfully: Tenant query safety run 86 and AMMB recovery governance run 1198. Both exact PR-head workflows and these post-merge workflows are green.
 
 ## 2. Refreshed implementation inventory
 
