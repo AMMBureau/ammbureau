@@ -1,3 +1,7 @@
+## Round333 — global research and capability baseline refresh — 20 December 2026
+
+See [Round333 global ecosystem research refresh](./ROUND333_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_2026-12-20.md). Adds public product benchmark and current standards snapshot: OWASP ASVS 5.0.0, OWASP Top 10 2025, API Security Top 10 2023, WCAG 2.2, NIST AI RMF / GenAI Profile and the draft SI RMF 2.0 notice published 9 December 2026. Jurisdiction matrix and capability map are planning baselines, not compliance certification. Production remains **NO-GO**.
+
 ## Round331 — agent cancellation handshake and approval expiry — 20 December 2026
 
 See [Round331 agent lifecycle delivery and verification](./ROUND331_AGENT_APPROVAL_EXPIRY_AND_CANCELLATION_HANDSHAKE_2026-12-20.md). PR #300 merged at `bda5aa9873ab5f3731585ba66e50b2725d8790d8` after all three exact PR-head workflows passed; running cancellation now waits for acknowledgement from the lease-owning worker. PR #301 merged at `6159527fe7cde416aee08d211d399b217a0ba597` after all three exact PR-head workflows passed; system-only approval expiry now marks overdue approved runs terminal. These remain pure state-machine contracts. Durable scheduler/reaper, transactional persistence/audit, distributed fencing, worker interruption/recovery and authenticated live runtime remain outstanding. Production remains **NO-GO**.

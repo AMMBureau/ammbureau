@@ -1,3 +1,7 @@
+## Round333 — global research refresh (20 December 2026)
+
+[Round333 global ecosystem research refresh](docs/ROUND333_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_2026-12-20.md) extends the Round326 benchmark with a current public product snapshot, OWASP ASVS 5.0 / Top 10 2025 / API Security baseline, WCAG 2.2, NIST AI governance updates (including the 9 December 2026 draft SI RMF 2.0), jurisdiction launch checklist, ecosystem capability map and recovery/production gates. Research claims are sourced and vendor feature claims are labelled as such. Production remains **NO-GO**.
+
 ## Latest autonomous-agent lifecycle safeguards — Round331 (20 December 2026)
 
 [Round331 agent lifecycle delivery and verification](docs/ROUND331_AGENT_APPROVAL_EXPIRY_AND_CANCELLATION_HANDSHAKE_2026-12-20.md) records PR #300 (worker-acknowledged cancellation, merge `bda5aa9873ab5f3731585ba66e50b2725d8790d8`) and PR #301 (system-only approval expiry, merge `6159527fe7cde416aee08d211d399b217a0ba597`). All three PR-head workflows passed for each change. These are source-level state-machine safeguards; durable scheduler, transactional persistence/audit, distributed fencing, worker interruption/recovery and authenticated live runtime remain outstanding. Production remains **NO-GO**.
