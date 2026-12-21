@@ -33,7 +33,7 @@ export function hasUnsafeTenantAggregation(pipeline) {
     active.add(value);
     let unsafe = false;
     if (Array.isArray(value)) {
-      if (Object.getPrototypeOf(value) !== Array.prototype) unsafe = true;
+      if (Object.getPrototypeOf(value) !== Array.prototype) return null;
       else {
         const keys = Reflect.ownKeys(value);
         if (keys.some((key) => key !== 'length' &&
