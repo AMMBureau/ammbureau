@@ -62,6 +62,18 @@ export function transitionAgentRun(run, command, actor, context = {}) {
       next.expiredAt = timestamp;
       next.expiredApprovalId = run.approval.id;
       break;
+    case "expire-lease":
+      if (run.status !== "running" && run.status !== "cancel_requested") throw new Error("AGENT_LEASE_NOT_RECOVERABLE");
+      if (!SYSTEM_ACTORS.has(actor.role)) throw new Error("AGENT_SYSTEM_REQUIRED");
+      if (!run.lease || !Number.isFinite(Date.parse(run.lease.expiresAt)) || Date.parse(run.lease.expiresAt) > Date.parse(timestamp)) throw new Error("AGENT_LEASE_NOT_EXPIRED");
+      // Do not assume the process stopped when its lease elapsed. Preserve the
+      // lease identity as a fence/evidence and block retries pending reconciliation.
+      next.status = "recovery_required";
+      next.recoveryRequiredAt = timestamp;
+      next.recoveryPreviousStatus = run.status;
+      next.recoveryLeaseId = run.lease.id;
+      next.recoveryWorkerId = run.lease.workerId;
+      break;
     case "start":
       if (run.status !== "queued") throw new Error("AGENT_RUN_NOT_QUEUED");
       worker(actor);
