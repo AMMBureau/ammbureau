@@ -1,3 +1,7 @@
+## Round348 — agent approval/idempotency binding — 21 December 2026
+
+See [Round348 report](./ROUND348_AGENT_APPROVAL_IDEMPOTENCY_BINDING_2026-12-21.md). PR #322 merged as `b12b57b2b705b0149b72c2c858f9debb0aac09a2` after all five exact-head checks passed. Agent approvals now bind the operation idempotency key alongside tenant, request, actor, tool and risk; worker start, approval expiry and policy evaluation reject mismatches. This is a pure contract/state-machine improvement, not durable transactional execution or external side-effect idempotency. Durable authenticated agent runtime remains outstanding. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
 ## Round347 — MAC configuration reference isolation — 20 December 2026
 
 See [Round347 report](./ROUND347_MAC_CONFIGURATION_REFERENCE_ISOLATION_2026-12-20.md). PR #320 merged as `2f30a61477990d4292645221cfb72ab63c4f9cda` after all five exact-head checks passed. Deployment plans now require every secret/config reference to match the plan tenant and environment and reject malformed, empty or traversal path segments. This is a provider-neutral validation contract only; vault, provider credentials, environment synchronization, deployment and rollback remain unimplemented. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
