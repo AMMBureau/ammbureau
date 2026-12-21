@@ -1,3 +1,7 @@
+# Round337 — agent reconciliation post-merge verification
+
+- [Round337 report](./ROUND337_AGENT_RECONCILIATION_POSTMERGE_VERIFICATION_2026-12-20.md) — PR #305 merge SHA and exact workflow evidence; current agent runtime boundary and remaining gates.
+
 # Round336 — post-merge ecosystem and agent recovery status
 
 - [Round336 status report](./ROUND336_POSTMERGE_ECOSYSTEM_AND_AGENT_RECOVERY_STATUS_2026-12-20.md) — merged Round333 global research and Round334 lease recovery, pending Round335 explicit reconciliation, agent runtime gaps and release decision.
