@@ -308,6 +308,21 @@ PR [#399](https://github.com/AMMBureau/ammbureau/pull/399) merged to `main` as `
 - Tenant query middleware now validates the filter before reading the tenant field or applying the authenticated tenant predicate.
 - Added TypeScript declaration and regression tests.
 - Exact PR-head checks passed: tenant-query-safety, tenant isolation/privacy contracts, recovery documentation invariants and Round118/Round123 recovery artifact integrity.
-- Post-merge checks were triggered for the same four workflows; results must be polled before marking post-merge verification complete.
+- All four post-merge checks completed successfully.
 
 **Boundary:** this hardens Mongoose tenant query middleware. It does not create an Express bootstrap, authenticate an API request, prove live MongoDB isolation or establish production readiness.
+
+
+## 24. Round 400 malformed tenant-array fail-closed correction — 21 December 2026
+
+PR [#400](https://github.com/AMMBureau/ammbureau/pull/400) merged to `main` as `096ba4527d031cd7aa40f6b5a8ad0aa53b518977`.
+
+- Corrected the aggregation-array scanner so malformed custom own properties return an unsafe/reject result instead of a false-like `null`.
+- Corrected the shared update-array scanner to reject custom own properties and non-enumerable array indices rather than relying on an undeclared variable.
+- Added regression coverage for custom properties on aggregation arrays and for custom, symbol-keyed and non-enumerable properties on update arrays.
+- Exact PR-head checks all completed successfully: tenant-query-safety, tenant isolation/privacy contract tests, recovery documentation invariants and Round118/Round123 recovery artifact integrity.
+- The PR was merged using the exact checked head SHA; GitHub returned merge commit `096ba4527d031cd7aa40f6b5a8ad0aa53b518977`.
+
+**Boundary:** this is a tenant query/update validation correction, not proof of end-to-end database isolation or an authenticated application runtime. Root `package.json`, root lockfile and Express bootstrap remain absent from the inspected canonical tree.
+
+All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**. Production remains **NO-GO**.
