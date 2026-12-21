@@ -1,3 +1,7 @@
+## Latest autonomous-agent lifecycle safeguards — Round331 (20 December 2026)
+
+[Round331 agent lifecycle delivery and verification](docs/ROUND331_AGENT_APPROVAL_EXPIRY_AND_CANCELLATION_HANDSHAKE_2026-12-20.md) records PR #300 (worker-acknowledged cancellation, merge `bda5aa9873ab5f3731585ba66e50b2725d8790d8`) and PR #301 (system-only approval expiry, merge `6159527fe7cde416aee08d211d399b217a0ba597`). All three PR-head workflows passed for each change. These are source-level state-machine safeguards; durable scheduler, transactional persistence/audit, distributed fencing, worker interruption/recovery and authenticated live runtime remain outstanding. Production remains **NO-GO**.
+
 ## Latest chapter/community delivery — Round328 (20 December 2026)
 
 [Round328 chapter service directory and post-merge evidence](docs/ROUND328_CHAPTER_DIRECTORY_DELIVERY_AND_POSTMERGE_EVIDENCE_2026-12-20.md) records merged PR #294 (`ca7054b0d07f64f56dc2092c2b490ae2a9313855`): moderated chapter service-directory lifecycle, consent, independent review, publication gates, suspension/reinstatement, actor identity and expiry hardening. All three PR-head workflows and post-merge frontend build/test #50682332173 plus recovery governance #50682332231 passed. The report also records post-merge success for PR #296, #293, #297 and #291. The directory remains a domain contract, not a live service. Production remains **NO-GO**.
