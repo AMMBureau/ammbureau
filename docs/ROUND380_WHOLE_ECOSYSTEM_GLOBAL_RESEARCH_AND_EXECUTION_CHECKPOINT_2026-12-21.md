@@ -268,3 +268,31 @@ PR [#396](https://github.com/AMMBureau/ammbureau/pull/396) merged as `3593155b5f
 This complements PR #391's agent run/lease timestamp boundary. Both remain pure contracts: they do not provide the authenticated orchestrator, durable state, cryptographic approvals, atomic budgets, worker/lease fencing infrastructure, sandboxed tool execution, model/provider adapters, governed memory or live staging E2E.
 
 All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**; production remains **NO-GO**.
+
+
+## 21. Round 398 discovery privacy projection accessor hardening — 21 December 2026
+
+PR [#398](https://github.com/AMMBureau/ammbureau/pull/398) merged to `main` as `d0b0097476f7f36df2c5f770fcadd4cfb481c8ae`.
+
+- Discovery projection now reads member visibility, consent, identity and exposed profile fields only through own enumerable data descriptors.
+- Accessor-backed visibility, consent and profile fields fail closed without invoking getters.
+- An accessor-backed `toObject` hook is rejected without invocation; ordinary inherited Mongoose-style prototype `toObject()` methods remain supported.
+- Regression tests cover hostile visibility, conversion, consent and profile accessors, plus Mongoose-like document compatibility.
+- Exact PR-head checks passed: tenant query safety, tenant isolation/privacy contracts, recovery documentation invariants and Round118/Round123 recovery artifact integrity.
+- All four post-merge checks passed independently.
+
+**Boundary:** this is a privacy projection contract hardening change. It does not integrate the projection into an authenticated discovery API, verify database query execution, provide live member discovery or establish production acceptance.
+
+## 22. Fresh repository integration gate — 21 December 2026
+
+A fresh inspection of canonical `main` after PR #398 confirms:
+
+- The repository root still has no `package.json`; the frontend has its own `frontend/package.json` and Vite build workflow.
+- `server/index.ts` and an integrated Express application bootstrap are absent from the current server tree. The server tree contains tenant-scope/query-safety modules, models, privacy projection and supporting policies, but these are not a running API.
+- The frontend contains the preview application and numerous independently tested lifecycle/contract modules. These must not be represented as a complete authenticated product frontend.
+- The five open historical/recovery drafts at this inspection are PRs [#37](https://github.com/AMMBureau/ammbureau/pull/37), [#43](https://github.com/AMMBureau/ammbureau/pull/43), [#59](https://github.com/AMMBureau/ammbureau/pull/59), [#60](https://github.com/AMMBureau/ammbureau/pull/60) and [#149](https://github.com/AMMBureau/ammbureau/pull/149). They remain unmerged: they are design-only, partial evidence or have unresolved exact-byte/parent-lineage integrity holds.
+- The Round29/Round30 predecessor archive gap remains a source-replay blocker. Round31–Round38 patches must not be replayed against a different base merely by filename or round number.
+
+**Execution priority:** recover and hash-verify the missing Round29/Round30 parent artifacts; selectively reconcile the verified Round20/Round23/Iteration16 candidates; restore a root dependency graph and reproducible lockfile; then build the authenticated server bootstrap and connect the frontend to tenant-scoped APIs. Continue contract-level security, agent and MAC work in parallel, but do not mistake it for operational runtime.
+
+All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**. Production remains **NO-GO**.
