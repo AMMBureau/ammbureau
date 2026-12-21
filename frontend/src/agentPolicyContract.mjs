@@ -4,6 +4,8 @@ function deny(reason) {
   return Object.freeze({ decision: "deny", reason });
 }
 
+function isTimestamp(value) { return typeof value === "string" && Number.isFinite(Date.parse(value)); }
+
 function nonEmpty(value) {
   return typeof value === "string" && value.trim() !== "";
 }
@@ -85,9 +87,11 @@ export function evaluateAgentAction(action, policy, context = {}) {
         approval.actorId !== action.actorId || approval.toolName !== action.toolName ||
         approval.risk !== action.risk || approval.idempotencyKey !== (action.idempotencyKey ?? null)) return deny("APPROVAL_SCOPE_MISMATCH");
     if (!nonEmpty(approval.approvedBy) || approval.approvedBy === action.actorId) return deny("INDEPENDENT_APPROVER_REQUIRED");
-    const now = Date.parse(context.now ?? new Date().toISOString());
+    const nowValue = context.now ?? new Date().toISOString();
+    if (!isTimestamp(nowValue) || !isTimestamp(approval.expiresAt)) return deny("APPROVAL_EXPIRED_OR_INVALID");
+    const now = Date.parse(nowValue);
     const expiresAt = Date.parse(approval.expiresAt);
-    if (!Number.isFinite(now) || !Number.isFinite(expiresAt) || expiresAt <= now) return deny("APPROVAL_EXPIRED_OR_INVALID");
+    if (expiresAt <= now) return deny("APPROVAL_EXPIRED_OR_INVALID");
   }
 
   return Object.freeze({
