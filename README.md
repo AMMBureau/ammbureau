@@ -1,3 +1,7 @@
+## Round424 — implementation delivery and whole-ecosystem checkpoint (21 December 2026)
+
+[Round424 checkpoint](docs/ROUND424_IMPLEMENTATION_DELIVERY_AND_WHOLE_ECOSYSTEM_CHECKPOINT_2026-12-21.md) records merged frontend API path hardening, exact PR-head CI evidence, the Round423 research update, current module implementation boundaries, backlog and production release gates.
+
 ## Round423 — global research and regulatory update (21 December 2026)
 
 [Round423 update](docs/ROUND423_GLOBAL_ECOSYSTEM_RESEARCH_REGULATORY_UPDATE_2026-12-21.md) adds current Uganda PDPO reporting guidance, Kenya ODPC 2026 cross-border transfer guidance, NIST identity/AI disclosure implications, and refreshed Muzz/Pure Matrimony vendor-claim benchmarking. Research only; no compliance or production claim.
