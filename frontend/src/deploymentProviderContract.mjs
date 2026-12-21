@@ -6,13 +6,43 @@ function requireText(value, field) {
   if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
 }
 
+// Treat adapter, plan and context values as untrusted data. Reading an accessor
+// can execute caller code, while inherited fields can counterfeit authority.
+function assertPlainDataRecord(value, code) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
+  const prototype = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
+  for (const key of Reflect.ownKeys(value)) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (!descriptor || !Object.hasOwn(descriptor, "value")) throw new TypeError(code);
+  }
+}
+
+function readDenseDataArray(value, code) {
+  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new TypeError(code);
+  const result = [];
+  for (let index = 0; index < value.length; index += 1) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+    if (!descriptor || !Object.hasOwn(descriptor, "value")) throw new TypeError(code);
+    result.push(descriptor.value);
+  }
+  for (const key of Reflect.ownKeys(value)) {
+    if (key === "length") continue;
+    if (typeof key !== "string" || !/^(0|[1-9][0-9]*)$/.test(key) || Number(key) >= value.length) {
+      throw new TypeError(code);
+    }
+  }
+  return result;
+}
+
 export function validateProviderAdapter(adapter) {
-  if (!adapter || typeof adapter !== "object" || Array.isArray(adapter)) throw new TypeError("INVALID_PROVIDER_ADAPTER");
+  assertPlainDataRecord(adapter, "INVALID_PROVIDER_ADAPTER");
   requireText(adapter.id, "provider_id");
   if (adapter.apiVersion !== 1) throw new Error("UNSUPPORTED_ADAPTER_API_VERSION");
-  if (!Array.isArray(adapter.capabilities) || adapter.capabilities.length === 0) throw new Error("ADAPTER_CAPABILITIES_REQUIRED");
-  const unique = [...new Set(adapter.capabilities)];
-  if (unique.length !== adapter.capabilities.length || unique.some((item) => !CAPABILITIES.has(item))) {
+  const capabilities = readDenseDataArray(adapter.capabilities, "ADAPTER_CAPABILITIES_REQUIRED");
+  if (capabilities.length === 0) throw new Error("ADAPTER_CAPABILITIES_REQUIRED");
+  const unique = [...new Set(capabilities)];
+  if (unique.length !== capabilities.length || unique.some((item) => !CAPABILITIES.has(item))) {
     throw new Error("INVALID_ADAPTER_CAPABILITIES");
   }
   if (!unique.includes("deploy")) throw new Error("DEPLOY_CAPABILITY_REQUIRED");
@@ -24,21 +54,21 @@ export function validateProviderAdapter(adapter) {
  * This does not connect to a provider, retrieve secrets, deploy or prove adapter capability.
  */
 export function createDeploymentPlan(input, adapter, context = {}) {
+  assertPlainDataRecord(input, "INVALID_DEPLOYMENT_INPUT");
+  assertPlainDataRecord(context, "INVALID_DEPLOYMENT_CONTEXT");
   const provider = validateProviderAdapter(adapter);
-  if (!context || typeof context !== "object" || Array.isArray(context)) throw new TypeError("INVALID_DEPLOYMENT_CONTEXT");
-  if (!input || typeof input !== "object" || Array.isArray(input)) throw new TypeError("INVALID_DEPLOYMENT_INPUT");
   for (const field of ["id", "tenantId", "environment", "releaseVersion", "idempotencyKey"]) requireText(input[field], field);
   if (!ENVIRONMENTS.has(input.environment)) throw new Error("INVALID_ENVIRONMENT");
-  if (input.requiredCapabilities !== undefined && !Array.isArray(input.requiredCapabilities)) throw new TypeError("INVALID_REQUIRED_CAPABILITIES");
-  const requested = input.requiredCapabilities === undefined ? ["deploy"] : [...new Set(input.requiredCapabilities)];
+  const requested = input.requiredCapabilities === undefined
+    ? ["deploy"]
+    : [...new Set(readDenseDataArray(input.requiredCapabilities, "INVALID_REQUIRED_CAPABILITIES"))];
   if (requested.some((item) => !CAPABILITIES.has(item)) || !requested.includes("deploy")) throw new Error("INVALID_REQUIRED_CAPABILITIES");
   const missing = requested.filter((item) => !provider.capabilities.includes(item));
   if (missing.length) throw new Error("PROVIDER_CAPABILITY_MISSING");
 
   if (!/^[A-Za-z0-9_-]+$/.test(input.tenantId)) throw new Error("INVALID_TENANT_SCOPE");
   const references = input.configurationReferences ?? {};
-  if (!references || typeof references !== "object" || Array.isArray(references)) throw new TypeError("INVALID_CONFIGURATION_REFERENCES");
-  // A null-prototype map prevents inherited property names from being treated as configuration keys.
+  assertPlainDataRecord(references, "INVALID_CONFIGURATION_REFERENCES");
   const safeReferences = Object.create(null);
   const referenceDescriptors = Object.getOwnPropertyDescriptors(references);
   for (const [key, descriptor] of Object.entries(referenceDescriptors)) {
@@ -61,12 +91,8 @@ export function createDeploymentPlan(input, adapter, context = {}) {
 
   if (input.environment === "production") {
     const approvals = context.approvals ?? {};
-    if (!approvals || typeof approvals !== "object" || Array.isArray(approvals)) {
-      throw new TypeError("INVALID_PRODUCTION_APPROVALS");
-    }
+    assertPlainDataRecord(approvals, "INVALID_PRODUCTION_APPROVALS");
     for (const gate of ["security", "privacy", "operations", "release"]) {
-      // Only a plain own data property is evidence. Accessors can execute code
-      // during validation and are not an approval record.
       const descriptor = Object.getOwnPropertyDescriptor(approvals, gate);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || descriptor.value !== true) {
         throw new Error("PRODUCTION_APPROVAL_MISSING:" + gate);
