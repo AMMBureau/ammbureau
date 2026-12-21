@@ -40,7 +40,7 @@ export function hasUnsafeTenantAggregation(pipeline) {
           (typeof key !== 'string' || !/^(0|[1-9]\d*)$/.test(key)))) return true;
         for (let index = 0; !unsafe && index < value.length; index += 1) {
           const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
-          if (!descriptor || !Object.hasOwn(descriptor, 'value') || inspect(descriptor.value)) unsafe = true;
+          if (!descriptor || !Object.hasOwn(descriptor, 'value') || !descriptor.enumerable || inspect(descriptor.value)) unsafe = true;
         }
       }
     } else if (isPlainRecord(value)) {
@@ -62,7 +62,7 @@ export function hasUnsafeTenantAggregation(pipeline) {
   if (!Array.isArray(pipeline) || Object.getPrototypeOf(pipeline) !== Array.prototype) return true;
   for (let index = 0; index < pipeline.length; index += 1) {
     const descriptor = Object.getOwnPropertyDescriptor(pipeline, String(index));
-    if (!descriptor || !Object.hasOwn(descriptor, 'value') || !isPlainRecord(descriptor.value)) return true;
+    if (!descriptor || !Object.hasOwn(descriptor, 'value') || !descriptor.enumerable || !isPlainRecord(descriptor.value)) return true;
   }
   return inspect(pipeline);
 }
