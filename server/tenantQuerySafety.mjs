@@ -33,7 +33,7 @@ export function hasUnsafeTenantAggregation(pipeline) {
     active.add(value);
     let unsafe = false;
     if (Array.isArray(value)) {
-      if (Object.getPrototypeOf(value) !== Array.prototype) return null;
+      if (Object.getPrototypeOf(value) !== Array.prototype) unsafe = true;
       else {
         const keys = Reflect.ownKeys(value);
         if (keys.some((key) => key !== 'length' &&
@@ -73,7 +73,7 @@ function ownArrayDataEntries(value) {
   if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return null;
   const keys = Reflect.ownKeys(value);
   if (keys.some((key) => key !== 'length' &&
-          (typeof key !== 'string' || !/^(0|[1-9]\d*)$/.test(key)))) unsafe = true;
+          (typeof key !== 'string' || !/^(0|[1-9]\d*)$/.test(key)))) return null;
   const entries = [];
   for (let index = 0; index < value.length; index += 1) {
     const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
