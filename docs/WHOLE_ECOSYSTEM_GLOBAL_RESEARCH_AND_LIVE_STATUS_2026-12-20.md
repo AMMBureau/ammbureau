@@ -353,3 +353,32 @@ Add the following acceptance checks to the relevant requirements and workstreams
 - Privacy: DPIA triggers, privacy-default settings, purpose limitation, processor register, transfer assessment and retention automation.
 
 This section is research and requirements refinement only. It does not certify any of these workflows as implemented or operational, and it does not change the production NO-GO decision.
+
+
+## 11. Global ecosystem research addendum — 20 December 2026
+
+This addendum records a further first-party/platform and regulatory-source check. Marketplace listings are self-published product descriptions and do not constitute independent assurance, market-share evidence or proof that a feature is available in every territory.
+
+### 11.1 Competitor capability signals
+
+- **Muzz**'s current App Store and Google Play descriptions advertise selfie verification, optional ID verification, profile/photo privacy, chaperone/Wali participation, detailed discovery filters, voice/video and voice notes. Treat these as competitor capability signals to validate, not as evidence of AMMB implementation: https://apps.apple.com/us/app/muzz-where-muslims-marry/id969997496 and https://play.google.com/store/apps/details?id=com.muzmatch.muzmatchapp
+- **Salams**' current Google Play description advertises detailed profiles, selfie verification, screenshot protection and paid membership tiers. Validate the feature, platform and territory details before using them in comparative product claims: https://play.google.com/store/apps/details?id=com.minderapps.minder
+- **Product differentiation opportunity:** AMMB should compete on a complete marriage-service lifecycle—member-controlled Wali consent, accountable local bureaus/chapters, transparent verification and safeguarding, accessible support, auditable privacy rights and community service workflows—not by copying swipe mechanics or making unverified claims about safety.
+
+### 11.2 EU privacy and AI regulatory calendar
+
+- The European Data Protection Board's 2026 guidance-at-a-glance explains that privacy by design/default requires effective safeguards based on risk, state of the art, implementation cost and the nature/scope/context/purposes of processing. It highlights data minimisation, limited retention and need-to-know access. AMMB should convert these into design reviews, DPIA screening, default visibility tests and retention automation: https://www.edpb.europa.eu/system/files_en?file=2026-11/edpb-guidelines-at-a-glance-gdpr-data-protection-design-default_en.pdf
+- The European Commission's current AI Act timeline states that most provisions apply from 2 August 2026, while certain high-risk AI system rules have later application dates, including 2 December 2027 for specified Annex III systems and 2 August 2028 for specified product-related systems. AMMB must classify each AI use by intended purpose and role; it must not assume every recommender or assistant is automatically high-risk, nor assume that later high-risk dates postpone already-applicable AI literacy, prohibited-practice, GPAI or transparency duties: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai and https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act
+- The European Commission's GDPR principles page reiterates privacy by design/default, data minimisation and restricted access. These controls are especially material to AMMB because religious-belief information and certain biometric processing can engage special-category protections: https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en
+- WCAG 2.2 remains the W3C Recommendation for current accessibility acceptance. AMMB should test the actual journeys—registration, discovery, Wali consent, reporting, payments and staff workflows—not just the shell: https://www.w3.org/TR/wcag/
+
+### 11.3 Engineering acceptance implications
+
+1. Establish a per-feature AI inventory: intended purpose, affected people, autonomy, data categories, provider/model, output audience, human review, appeal and kill-switch owner.
+2. Add privacy-by-default tests for profile visibility, sensitive fields, Wali access, verification evidence and staff search; test denied access across tenant and chapter boundaries.
+3. Maintain explicit retention/deletion propagation across primary databases, object storage, search indexes, vector stores, caches, exports and backups, with lawful holds handled separately.
+4. Treat screenshot blocking, identity verification, AI detection and automated moderation as claims requiring platform-specific validation and failure-mode disclosures.
+5. Benchmark competitor capabilities using dated, territory-specific evidence; do not copy marketplace marketing numbers into AMMB market sizing without independent verification.
+6. Run accessibility tests against complete workflows and real error/empty/loading states, including mobile and right-to-left layouts where supported.
+
+This addendum is research and backlog refinement only. It does not certify implementation, legal compliance, market opportunity, or production readiness. Production remains NO-GO until the repository's technical and country-specific release gates are independently accepted.
