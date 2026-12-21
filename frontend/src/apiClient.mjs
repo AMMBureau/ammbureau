@@ -53,7 +53,9 @@ function normalizeHeaders(input) {
   if (typeof input !== "object" || Array.isArray(input)) {
     throw new ApiError("Request headers must be an object.", { code: "INVALID_HEADERS" });
   }
-  const result = {};
+  // A null-prototype map prevents inherited object members from becoming
+  // accidental header entries and keeps untrusted header names data-only.
+  const result = Object.create(null);
   for (const [name, value] of Object.entries(input)) {
     const normalized = name.toLowerCase();
     if (FORBIDDEN_HEADERS.has(normalized)) {
