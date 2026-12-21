@@ -1,3 +1,7 @@
+## Round336 — post-merge ecosystem and agent recovery status
+
+[Round336 status report](docs/ROUND336_POSTMERGE_ECOSYSTEM_AND_AGENT_RECOVERY_STATUS_2026-12-20.md) records merged PR #303 (global research) and #304 (expired worker lease recovery), plus PR #305's pending explicit reconciliation change. The 97-requirement register remains UNVERIFIED — NOT ACCEPTED until row-level acceptance evidence exists. Production remains **NO-GO**.
+
 ## Round333 — global research refresh (20 December 2026)
 
 [Round333 global ecosystem research refresh](docs/ROUND333_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_2026-12-20.md) extends the Round326 benchmark with a current public product snapshot, OWASP ASVS 5.0 / Top 10 2025 / API Security baseline, WCAG 2.2, NIST AI governance updates (including the 9 December 2026 draft SI RMF 2.0), jurisdiction launch checklist, ecosystem capability map and recovery/production gates. Research claims are sourced and vendor feature claims are labelled as such. Production remains **NO-GO**.
