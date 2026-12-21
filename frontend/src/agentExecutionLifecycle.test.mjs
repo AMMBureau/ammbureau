@@ -323,3 +323,24 @@ test("agent policy and execution lifecycle enforce the same fail-closed kill-swi
     killSwitchEnabled: false, policyDecision: enabled.decision, budgetReserved: true,
   }).status, "running");
 });
+
+test("persisted agent runs fail closed when idempotency, risk or status integrity is missing", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const commands = [
+    { type: "cancel", reasonCode: "MEMBER_REQUEST" },
+    { type: "start", leaseId: "lease-integrity", leaseExpiresAt: "2026-12-20T12:10:00.000Z" },
+  ];
+  for (const command of commands) {
+    const malformedKey = { ...queued };
+    delete malformedKey.idempotencyKey;
+    assert.throws(() => transitionAgentRun(malformedKey, command, requester, {
+      ...ctx, killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+    }), /INVALID_IDEMPOTENCYKEY/);
+  }
+  assert.throws(() => transitionAgentRun({ ...queued, idempotencyKey: "  " },
+    { type: "cancel", reasonCode: "MEMBER_REQUEST" }, requester, ctx), /INVALID_IDEMPOTENCYKEY/);
+  assert.throws(() => transitionAgentRun({ ...queued, risk: "unknown" },
+    { type: "cancel", reasonCode: "MEMBER_REQUEST" }, requester, ctx), /INVALID_AGENT_RISK/);
+  assert.throws(() => transitionAgentRun({ ...queued, status: "running-unverified" },
+    { type: "cancel", reasonCode: "MEMBER_REQUEST" }, requester, ctx), /INVALID_AGENT_STATUS/);
+});
