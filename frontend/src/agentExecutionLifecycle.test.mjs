@@ -371,3 +371,57 @@ test("worker lease operations reject missing persisted and supplied lease identi
     leaseExpiresAt: "2026-12-20T12:20:00.000Z",
   }, { leaseId: " " }), /INVALID_LEASE_ID/);
 });
+
+
+test("agent run creation rejects inherited participant and context fields", () => {
+  const inheritedActor = Object.assign(Object.create({ id: requester.id }), { tenantId: requester.tenantId, role: requester.role });
+  const inheritedContext = Object.assign(Object.create({ policyDecision: "allow" }), { ...ctx });
+  assert.throws(() => createAgentRun(request(), inheritedActor, { ...ctx, policyDecision: "allow" }), /INVALID_AGENT_ACTOR/);
+  assert.throws(() => createAgentRun(request(), requester, inheritedContext), /INVALID_AGENT_CONTEXT/);
+});
+
+test("agent lifecycle rejects accessor-backed decision inputs without invoking getters", () => {
+  let calls = 0;
+  const accessorRequest = { ...request() };
+  Object.defineProperty(accessorRequest, "risk", { enumerable: true, get() { calls += 1; return "read"; } });
+  const accessorActor = { tenantId: requester.tenantId, role: requester.role };
+  Object.defineProperty(accessorActor, "id", { enumerable: true, get() { calls += 1; return requester.id; } });
+  const accessorContext = { ...ctx };
+  Object.defineProperty(accessorContext, "policyDecision", { enumerable: true, get() { calls += 1; return "allow"; } });
+  assert.throws(() => createAgentRun(accessorRequest, requester, { ...ctx, policyDecision: "allow" }), /INVALID_AGENT_REQUEST/);
+  assert.throws(() => createAgentRun(request(), accessorActor, { ...ctx, policyDecision: "allow" }), /INVALID_AGENT_ACTOR/);
+  assert.throws(() => createAgentRun(request(), requester, accessorContext), /INVALID_AGENT_CONTEXT/);
+  assert.equal(calls, 0);
+});
+
+test("agent transitions reject inherited command, actor and context authority", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const inheritedCommand = Object.assign(Object.create({ type: "cancel" }), { reasonCode: "STOP" });
+  const inheritedActor = Object.assign(Object.create({ role: "agent-worker" }), { id: worker.id, tenantId: worker.tenantId });
+  const inheritedContext = Object.assign(Object.create({ killSwitchEnabled: false }), { ...ctx, policyDecision: "allow", budgetReserved: true });
+  assert.throws(() => transitionAgentRun(queued, inheritedCommand, requester, ctx), /INVALID_AGENT_COMMAND/);
+  assert.throws(() => transitionAgentRun(queued, { type: "start", leaseId: "lease", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, inheritedActor, { ...ctx, killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true }), /INVALID_AGENT_ACTOR/);
+  assert.throws(() => transitionAgentRun(queued, { type: "start", leaseId: "lease", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, worker, inheritedContext), /INVALID_AGENT_CONTEXT/);
+});
+
+test("persisted agent approval and lease records reject custom prototypes and accessors", () => {
+  const pending = createAgentRun({ ...request(), risk: "deployment" }, requester, { ...ctx, policyDecision: "approval_required" });
+  const approved = step(pending, "approve", approver, { approvalId: "approval-own-data", expiresAt: "2026-12-20T12:20:00.000Z" });
+  const inheritedApproval = { ...approved, approval: Object.assign(Object.create({ approvedBy: approver.id }), {
+    id: approved.approval.id, risk: approved.approval.risk,
+    idempotencyKey: approved.approval.idempotencyKey, expiresAt: approved.approval.expiresAt,
+  }) };
+  assert.throws(() => step(inheritedApproval, "start", worker, {
+    leaseId: "lease-own-data", leaseExpiresAt: "2026-12-20T12:10:00.000Z",
+  }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true, approvalVerified: true, approvalId: approved.approval.id }), /INVALID_AGENT_APPROVAL_RECORD/);
+
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-accessor", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  });
+  let calls = 0;
+  const accessorLease = { workerId: worker.id, expiresAt: running.lease.expiresAt };
+  Object.defineProperty(accessorLease, "id", { enumerable: true, get() { calls += 1; return "lease-accessor"; } });
+  assert.throws(() => step({ ...running, lease: accessorLease }, "complete", worker, { resultRef: "opaque-result" }, { leaseId: "lease-accessor" }), /INVALID_AGENT_LEASE_RECORD/);
+  assert.equal(calls, 0);
+});

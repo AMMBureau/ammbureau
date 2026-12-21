@@ -4,6 +4,16 @@ const SYSTEM_ACTORS = new Set(["agent-system"]);
 const TERMINAL = new Set(["completed", "failed", "cancelled", "denied", "expired"]);
 const RISKS = new Set(["read", "write", "privileged", "destructive", "deployment"]);
 const STATUSES = new Set(["awaiting_approval", "queued", "running", "cancel_requested", "recovery_required", ...TERMINAL]);
+
+function assertPlainDataRecord(value, code) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
+  const prototype = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
+  for (const key of Reflect.ownKeys(value)) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (!descriptor || !Object.hasOwn(descriptor, "value")) throw new TypeError(code);
+  }
+}
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
 function now(context) { const value = context.now ?? new Date().toISOString(); if (!Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW"); return value; }
@@ -18,7 +28,9 @@ function approver(actor) { if (!actor || !APPROVERS.has(actor.role)) throw new E
  * transactionally before allowing execution.
  */
 export function createAgentRun(request, actor, context = {}) {
-  if (!request || typeof request !== "object" || Array.isArray(request)) throw new TypeError("INVALID_AGENT_REQUEST");
+  assertPlainDataRecord(request, "INVALID_AGENT_REQUEST");
+  assertPlainDataRecord(actor, "INVALID_AGENT_ACTOR");
+  assertPlainDataRecord(context, "INVALID_AGENT_CONTEXT");
   for (const key of ["id", "tenantId", "actorId", "toolName", "risk", "idempotencyKey"]) text(request[key], key);
   text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
   if (actor.id !== request.actorId || actor.tenantId !== request.tenantId) throw new Error("AGENT_REQUEST_SCOPE_MISMATCH");
@@ -36,7 +48,12 @@ export function createAgentRun(request, actor, context = {}) {
 }
 
 export function transitionAgentRun(run, command, actor, context = {}) {
-  if (!run || typeof run !== "object" || Array.isArray(run)) throw new TypeError("INVALID_AGENT_RUN");
+  assertPlainDataRecord(run, "INVALID_AGENT_RUN");
+  assertPlainDataRecord(command, "INVALID_AGENT_COMMAND");
+  assertPlainDataRecord(actor, "INVALID_AGENT_ACTOR");
+  assertPlainDataRecord(context, "INVALID_AGENT_CONTEXT");
+  if (run.approval !== undefined && run.approval !== null) assertPlainDataRecord(run.approval, "INVALID_AGENT_APPROVAL_RECORD");
+  if (run.lease !== undefined && run.lease !== null) assertPlainDataRecord(run.lease, "INVALID_AGENT_LEASE_RECORD");
   for (const key of ["id", "tenantId", "requestedBy", "toolName", "risk", "status", "idempotencyKey"]) text(run[key], key);
   if (!RISKS.has(run.risk)) throw new Error("INVALID_AGENT_RISK");
   if (!STATUSES.has(run.status)) throw new Error("INVALID_AGENT_STATUS");
