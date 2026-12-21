@@ -128,6 +128,20 @@ test('discovery projection accepts Mongoose-like documents and escapes filter te
   assert.notEqual(escaped, value);
 });
 
+test('discovery filter escaping rejects coercion and never executes caller-controlled conversion', () => {
+  let calls = 0;
+  const hostile = {};
+  Object.defineProperty(hostile, 'toString', {
+    enumerable: true,
+    get() { calls += 1; return () => '.*'; },
+  });
+  assert.throws(() => escapeDiscoveryFilter(hostile), /DISCOVERY_FILTER_MUST_BE_STRING/);
+  assert.throws(() => escapeDiscoveryFilter(new String('Kampala')), /DISCOVERY_FILTER_MUST_BE_STRING/);
+  assert.throws(() => escapeDiscoveryFilter(null), /DISCOVERY_FILTER_MUST_BE_STRING/);
+  assert.equal(calls, 0, 'untrusted conversion hooks must never execute');
+  assert.equal(escapeDiscoveryFilter('Kampala.*'), 'Kampala\\.\\*');
+});
+
 test('member visibility schema is default-deny and profile updates remain partial', () => {
   const model = fs.readFileSync(new URL('../server/models/Member.ts', import.meta.url), 'utf8');
   const validation = fs.readFileSync(new URL('../server/validation.ts', import.meta.url), 'utf8');
