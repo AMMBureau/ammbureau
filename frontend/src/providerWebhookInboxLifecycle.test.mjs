@@ -50,3 +50,31 @@ test("webhook intake and transitions reject inherited/accessor records without i
   assert.throws(() => transitionProviderWebhook(queued, { type: "dead-letter", reasonCode: "INVALID" }, worker, accessorContext), /ACCESSOR_CONTEXT_REJECTED/);
   assert.equal(getterCalls, 0);
 });
+
+test("webhook timestamps reject coercible objects and boxed strings without invoking conversion hooks", () => {
+  let coercions = 0;
+  const hostile = Object.defineProperty({}, "toString", {
+    enumerable: true,
+    get() { coercions += 1; return () => { coercions += 1; return "2026-12-20T12:00:00.000Z"; }; },
+  });
+  assert.throws(() => receiveProviderWebhook(input(), { ...ctx, now: hostile }), /INVALID_NOW/);
+  assert.throws(() => receiveProviderWebhook(input(), { ...ctx, now: new String(ctx.now) }), /INVALID_NOW/);
+
+  const queued = receive();
+  assert.throws(() => step({ ...queued, nextAttemptAt: hostile }, "claim", {
+    leaseId: "lease-hostile", leaseExpiresAt: "2026-12-20T12:05:00.000Z",
+  }, { maxAttempts: 3 }), /INVALID_NEXT_ATTEMPT_AT/);
+  assert.throws(() => step(queued, "claim", {
+    leaseId: "lease-boxed", leaseExpiresAt: new String("2026-12-20T12:05:00.000Z"),
+  }, { maxAttempts: 3 }), /INVALID_LEASE_EXPIRES_AT/);
+
+  const claimed = step(queued, "claim", {
+    leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:05:00.000Z",
+  }, { maxAttempts: 3 });
+  const malformedLease = { ...claimed, lease: { ...claimed.lease, expiresAt: hostile } };
+  assert.throws(() => step(malformedLease, "complete", { domainReceiptRef: "receipt-1" }, { leaseId: "lease-1" }), /INVALID_LEASE_EXPIRES_AT/);
+  assert.throws(() => step(claimed, "retry", {
+    failureCode: "TIMEOUT", nextAttemptAt: hostile,
+  }, { leaseId: "lease-1", maxAttempts: 3 }), /INVALID_NEXT_ATTEMPT_AT/);
+  assert.equal(coercions, 0);
+});
