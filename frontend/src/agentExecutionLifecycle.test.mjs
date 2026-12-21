@@ -117,3 +117,27 @@ test("queued agent run can be cancelled immediately without acquiring a worker l
   assert.equal(cancelled.status, "cancelled");
   assert.equal(cancelled.lease, null);
 });
+
+test("system expires an approved queued run after its approval deadline", () => {
+  const pending = createAgentRun({ ...request(), risk: "deployment" }, requester, { ...ctx, policyDecision: "approval_required" });
+  const approved = step(pending, "approve", approver, { approvalId: "approval-expire", expiresAt: "2026-12-20T12:05:00.000Z" });
+  const system = { id: "agent-system-1", tenantId: "tenant-1", role: "agent-system" };
+  assert.throws(() => transitionAgentRun(approved, { type: "expire-approval" }, system, { ...ctx, now: "2026-12-20T12:04:59.999Z" }), /AGENT_APPROVAL_NOT_EXPIRED/);
+  const expired = transitionAgentRun(approved, { type: "expire-approval" }, system, { ...ctx, now: "2026-12-20T12:05:00.000Z" });
+  assert.equal(expired.status, "expired");
+  assert.equal(expired.expiredApprovalId, "approval-expire");
+  assert.equal(isAgentRunTerminal(expired.status), true);
+  assert.throws(() => step(expired, "start", worker, { leaseId: "lease-expired-approval", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, {
+    now: "2026-12-20T12:05:01.000Z", killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  }), /AGENT_RUN_NOT_QUEUED/);
+});
+test("approval expiry fails closed for non-system actors, malformed deadlines and unapproved runs", () => {
+  const pending = createAgentRun({ ...request(), risk: "deployment" }, requester, { ...ctx, policyDecision: "approval_required" });
+  const approved = step(pending, "approve", approver, { approvalId: "approval-expire-2", expiresAt: "2026-12-20T12:05:00.000Z" });
+  const system = { id: "agent-system-1", tenantId: "tenant-1", role: "agent-system" };
+  assert.throws(() => transitionAgentRun(approved, { type: "expire-approval" }, approver, { ...ctx, now: "2026-12-20T12:06:00.000Z" }), /AGENT_SYSTEM_REQUIRED/);
+  const malformed = { ...approved, approval: { ...approved.approval, expiresAt: "invalid" } };
+  assert.throws(() => transitionAgentRun(malformed, { type: "expire-approval" }, system, { ...ctx, now: "2026-12-20T12:06:00.000Z" }), /AGENT_APPROVAL_NOT_EXPIRED/);
+  const ordinary = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  assert.throws(() => transitionAgentRun(ordinary, { type: "expire-approval" }, system, { ...ctx, now: "2026-12-20T12:06:00.000Z" }), /AGENT_APPROVAL_NOT_EXPIRABLE/);
+});
