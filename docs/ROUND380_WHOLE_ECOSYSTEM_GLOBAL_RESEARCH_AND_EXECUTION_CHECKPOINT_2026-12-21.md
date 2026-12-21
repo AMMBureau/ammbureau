@@ -326,3 +326,79 @@ PR [#400](https://github.com/AMMBureau/ammbureau/pull/400) merged to `main` as `
 **Boundary:** this is a tenant query/update validation correction, not proof of end-to-end database isolation or an authenticated application runtime. Root `package.json`, root lockfile and Express bootstrap remain absent from the inspected canonical tree.
 
 All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**. Production remains **NO-GO**.
+
+
+---
+
+# Round 402 — AI-agent security and Uganda privacy compliance research refresh
+
+**Date:** 21 December 2026  
+**Repository:** AMMBureau/ammbureau  
+**Status:** Research and backlog refinement only; not legal advice, certification, or evidence of AMMB registration/filing.
+
+## 1. Uganda PDPO registration and annual reporting
+
+The official PDPO portal states that organisations collecting personal data must register and obtain a certificate. Its resources page published a reminder that registered controllers, collectors and processors should submit their annual Data Protection and Privacy Compliance Reports by **23 November 2026**.
+
+That deadline has passed as of this checkpoint. AMMB's actual registration, renewal and 2026 filing status must be verified from the organisation's certificates, portal account and submission receipts. This document does not assume that AMMB is registered or that a report was filed.
+
+Operational actions:
+- Verify the legal entity/controller/processor roles and current PDPO certificate/renewal.
+- Obtain the actual 2026 report and filing acknowledgement, or record an exception/remediation with counsel and PDPO.
+- Assign an accountable privacy lead/DPO where required and maintain evidence.
+- Map all processors, sub-processors, hosting regions and transfer destinations.
+- Maintain transfer records documenting legal basis, purpose, recipient, safeguards, retention and onward-transfer restrictions.
+
+Sources:
+- PDPO portal: https://pdpo.go.ug/
+- PDPO resources and 23 November 2026 notice: https://pdpo.go.ug/information-center/resources
+- Uganda Data Protection and Privacy Regulations 2021, Regulation 30: https://pdpo.go.ug/media/2022/03/Data_Protection_and_Privacy_Regulations-2021.pdf
+- Legal update on PDPO's 2025 offshore-entity decision and transfer-record expectations: https://www.dlapiperafrica.com/en/uganda/insights/2025/CLIENT-ALERT
+
+## 2. Cross-border data processing
+
+Regulation 30 addresses processing or storage outside Uganda, requiring an adequate-protection basis or data-subject consent; it also restricts onward transfer or processing in a third country without express consent. A 2025 legal update reports PDPO expectations for documented transfer grounds, safeguards and accountability measures.
+
+AMMB architecture consequences:
+- Treat hosting, backups, analytics, support access, messaging, AI inference, telemetry and file storage as potential transfer pathways.
+- Record data locations and subprocessors at the service/tenant level.
+- Keep consent specific, informed, auditable and revocable where consent is the relied-upon basis.
+- Prevent unapproved onward transfers by provider configuration and contractual controls.
+- Do not represent a country as PDPO-designated adequate without checking the current Gazette/PDPO position.
+
+## 3. AI-agent security standards refresh
+
+OWASP GenAI Security Project announced its 2026 Top 10 for LLM Applications and an Agent Control Standard in September 2026. NIST AI RMF remains a voluntary risk-management framework and NIST notes that AI RMF 1.0 is being revised. OWASP ASVS 5.0.0 remains the stable application-security verification release identified on the official ASVS site.
+
+AMMB agent requirements to map into the threat model and acceptance evidence:
+- Agent identity, delegated authority, least-privilege tool scopes and tenant binding.
+- Prompt injection and untrusted retrieved-content isolation.
+- Human approval for consequential, financial, privacy-sensitive and destructive actions.
+- Tool invocation validation, sandboxing, egress restrictions and secret isolation.
+- Durable run state, idempotency, retry/lease fencing, budgets and cancellation.
+- Audit trails, traceability, model/provider governance, evaluation and incident response.
+- Memory/RAG consent, provenance, tenant isolation, deletion propagation and retention.
+- Human handoff, appeals and accountable review of significant automated decisions.
+
+Sources:
+- OWASP GenAI Security Project 2026 announcement: https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/
+- OWASP 2026 LLM Top 10: https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
+- NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework
+- OWASP ASVS 5.0: https://asvs.owasp.org/
+
+## 4. Recovery inventory clarification
+
+A Library search for the distinct 15 December Round68 322-file tenant-lifecycle archive returned the older `ROUND68_VERIFICATION_SUMMARY.md`, but did not surface the 322-file archive payload. The summary describes a Round68 patch against the exact Round67 candidate and reports offline contract results; it explicitly does not establish application-source integration or live runtime verification.
+
+Do not treat this summary as the missing archive. Keep the 322-file payload separately unresolved until its exact bytes, entry count, SHA-256, CRC, parent hash and replay are verified. Continue artifact-by-artifact searches for Round129–131, Round161–163 and Round72–76 payloads, distinguishing evidence summaries from executable patches.
+
+## 5. Implementation and acceptance boundary
+
+This refresh updates research and requirements only. It does not:
+- establish AMMB's PDPO registration or 2026 report filing;
+- certify cross-border transfers or legal compliance;
+- implement agent runtime controls or connect providers;
+- recover missing archive bytes;
+- change the status of the 97 requirements.
+
+All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**. Production remains **NO-GO**.
