@@ -37,6 +37,13 @@ function validateApiPath(path, basePath) {
   if (typeof path !== "string" || !path.startsWith("/") || path.startsWith("//") || path.includes("\\")) {
     throw new ApiError("API requests must use an absolute same-origin path.", { code: "INVALID_API_PATH" });
   }
+  // Encoded separators can be decoded differently by browsers, proxies and
+  // application routers. Reject them in the path (not the query string) so a
+  // same-origin URL cannot be reinterpreted as a different route downstream.
+  const rawPath = path.split(/[?#]/, 1)[0];
+  if (/%(?:2f|5c|00)/i.test(rawPath) || /%25(?:2f|5c|00)/i.test(rawPath)) {
+    throw new ApiError("API paths must not contain encoded separators or null bytes.", { code: "INVALID_API_PATH" });
+  }
   const base = basePath.endsWith("/") ? basePath.slice(0, -1) : basePath;
   let parsed;
   try {
