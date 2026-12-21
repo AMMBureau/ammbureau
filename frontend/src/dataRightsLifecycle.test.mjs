@@ -55,7 +55,7 @@ test("subjects can cancel before processing; terminal requests cannot transition
   const cancelled = step(request("rectification"), "cancel", member);
   assert.equal(cancelled.status, "cancelled");
   assert.throws(() => step(cancelled, "start-review", officer), /REQUEST_TERMINAL/);
-  assert.throws(() => step(request("erasure"), "cancel", { id: "other-member", role: "member" }), /CANCELLATION_NOT_ALLOWED/);
+  assert.throws(() => step(request("erasure"), "cancel", { id: "other-member", tenantId: "tenant-1", role: "member" }), /CANCELLATION_NOT_ALLOWED/);
 });
 
 test("unknown and unsupported operations fail closed", () => {
