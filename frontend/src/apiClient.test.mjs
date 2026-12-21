@@ -64,7 +64,7 @@ test("rejects bodies on GET and malformed idempotency keys before network access
 });
 
 test("returns null for no-content success and maps structured API errors", async () => {
-  const noContent = createApiClient({ fetchImpl: async () => jsonResponse(null, { status: 204 }) });
+  const noContent = createApiClient({ csrfToken: () => "csrf-token-for-delete", fetchImpl: async () => jsonResponse(null, { status: 204 }) });
   assert.equal(await noContent.request("/api/member/profile", { method: "DELETE" }), null);
 
   const failing = createApiClient({ fetchImpl: async () => jsonResponse({ message: "Permission denied", code: "FORBIDDEN" }, { status: 403 }) });
