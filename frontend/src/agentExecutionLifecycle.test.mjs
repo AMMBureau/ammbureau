@@ -185,3 +185,45 @@ test("an expired lease after a cancellation request requires reconciliation, not
   assert.equal(recovered.lease.id, "lease-cancel-recovery");
   assert.equal(isAgentRunTerminal(recovered.status), false);
 });
+
+test("system can reconcile an expired running lease only after confirming the old worker stopped", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-reconcile", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  });
+  const system = { id: "agent-system-reconcile", tenantId: "tenant-1", role: "agent-system" };
+  const recovery = transitionAgentRun(running, { type: "expire-lease" }, system, { ...ctx, now: "2026-12-20T12:06:00.000Z" });
+  assert.throws(() => transitionAgentRun(recovery, { type: "reconcile-lease", reconciliationId: "rec-1", workerStopped: false, outcome: "fail", failureCode: "LEASE_EXPIRED" }, system, { ...ctx, now: "2026-12-20T12:07:00.000Z" }), /AGENT_WORKER_STOP_NOT_CONFIRMED/);
+  assert.throws(() => transitionAgentRun(recovery, { type: "reconcile-lease", reconciliationId: "rec-1", workerStopped: true, outcome: "cancel" }, system, { ...ctx, now: "2026-12-20T12:07:00.000Z" }), /AGENT_RECOVERY_OUTCOME_MISMATCH/);
+  const failed = transitionAgentRun(recovery, { type: "reconcile-lease", reconciliationId: "rec-1", workerStopped: true, outcome: "fail", failureCode: "LEASE_EXPIRED" }, system, { ...ctx, now: "2026-12-20T12:07:00.000Z" });
+  assert.equal(failed.status, "failed");
+  assert.equal(failed.lease, null);
+  assert.equal(failed.reconciliationId, "rec-1");
+  assert.equal(isAgentRunTerminal(failed.status), true);
+});
+test("cancellation-request recovery can only reconcile to cancelled after old worker stop is confirmed", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-reconcile-cancel", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  });
+  const requested = step(running, "cancel", requester, { reasonCode: "MEMBER_REQUEST" });
+  const system = { id: "agent-system-reconcile", tenantId: "tenant-1", role: "agent-system" };
+  const recovery = transitionAgentRun(requested, { type: "expire-lease" }, system, { ...ctx, now: "2026-12-20T12:06:00.000Z" });
+  assert.throws(() => transitionAgentRun(recovery, { type: "reconcile-lease", reconciliationId: "rec-2", workerStopped: true, outcome: "fail", failureCode: "STOPPED" }, system, { ...ctx, now: "2026-12-20T12:07:00.000Z" }), /AGENT_RECOVERY_OUTCOME_MISMATCH/);
+  const cancelled = transitionAgentRun(recovery, { type: "reconcile-lease", reconciliationId: "rec-2", workerStopped: true, outcome: "cancel" }, system, { ...ctx, now: "2026-12-20T12:07:00.000Z" });
+  assert.equal(cancelled.status, "cancelled");
+  assert.equal(cancelled.lease, null);
+  assert.equal(cancelled.cancellationReconciliationId, "rec-2");
+  assert.equal(isAgentRunTerminal(cancelled.status), true);
+});
+test("lease reconciliation fails closed for non-system actors and changed fence identity", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-reconcile-fence", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  });
+  const system = { id: "agent-system-reconcile", tenantId: "tenant-1", role: "agent-system" };
+  const recovery = transitionAgentRun(running, { type: "expire-lease" }, system, { ...ctx, now: "2026-12-20T12:06:00.000Z" });
+  assert.throws(() => transitionAgentRun(recovery, { type: "reconcile-lease", reconciliationId: "rec-3", workerStopped: true, outcome: "fail", failureCode: "STOPPED" }, worker, { ...ctx, now: "2026-12-20T12:07:00.000Z" }), /AGENT_SYSTEM_REQUIRED/);
+  const corrupted = { ...recovery, lease: { ...recovery.lease, id: "different-lease" } };
+  assert.throws(() => transitionAgentRun(corrupted, { type: "reconcile-lease", reconciliationId: "rec-3", workerStopped: true, outcome: "fail", failureCode: "STOPPED" }, system, { ...ctx, now: "2026-12-20T12:07:00.000Z" }), /AGENT_RECOVERY_FENCE_MISMATCH/);
+});
