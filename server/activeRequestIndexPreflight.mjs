@@ -7,15 +7,21 @@ const ACTIVE_STATUSES = Object.freeze([
   Object.freeze({ status: 'in_review' }),
 ]);
 
+// An approved deletion request remains active until a separately authorized erasure workflow completes.
+const ACTIVE_DELETION_STATUSES = Object.freeze([
+  ...ACTIVE_STATUSES,
+  Object.freeze({ status: 'approved' }),
+]);
+
 export const ACTIVE_REQUEST_INDEX_SPECS = Object.freeze([
   Object.freeze({
     collection: 'datarightsrequests',
     identityFields: Object.freeze(['tenantId', 'accountId']),
     indexName: 'uniq_active_account_deletion_per_tenant_account',
     key: Object.freeze({ tenantId: 1, accountId: 1, requestType: 1 }),
-    partialFilterExpression: Object.freeze({ requestType: 'account_deletion', $or: ACTIVE_STATUSES }),
+    partialFilterExpression: Object.freeze({ requestType: 'account_deletion', $or: ACTIVE_DELETION_STATUSES }),
     groupId: Object.freeze({ tenantId: '$tenantId', accountId: '$accountId', requestType: '$requestType' }),
-    duplicateMatch: Object.freeze({ requestType: 'account_deletion', $or: ACTIVE_STATUSES }),
+    duplicateMatch: Object.freeze({ requestType: 'account_deletion', $or: ACTIVE_DELETION_STATUSES }),
   }),
   Object.freeze({
     collection: 'verificationcases',
