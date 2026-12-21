@@ -18,7 +18,7 @@ function isPlainDataRecord(value) {
     for (const key of Reflect.ownKeys(value)) {
       if (typeof key !== "string") return false;
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
-      if (!descriptor || !Object.hasOwn(descriptor, "value")) return false;
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) return false;
     }
     return true;
   } catch {
@@ -34,7 +34,7 @@ function isPlainStringArray(value) {
       (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) return false;
     for (let index = 0; index < value.length; index += 1) {
       const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
-      if (!descriptor || !Object.hasOwn(descriptor, "value") || typeof descriptor.value !== "string") return false;
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable || typeof descriptor.value !== "string") return false;
     }
     return true;
   } catch {
