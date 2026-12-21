@@ -25,10 +25,12 @@ export function validateProviderAdapter(adapter) {
  */
 export function createDeploymentPlan(input, adapter, context = {}) {
   const provider = validateProviderAdapter(adapter);
+  if (!context || typeof context !== "object" || Array.isArray(context)) throw new TypeError("INVALID_DEPLOYMENT_CONTEXT");
   if (!input || typeof input !== "object" || Array.isArray(input)) throw new TypeError("INVALID_DEPLOYMENT_INPUT");
   for (const field of ["id", "tenantId", "environment", "releaseVersion", "idempotencyKey"]) requireText(input[field], field);
   if (!ENVIRONMENTS.has(input.environment)) throw new Error("INVALID_ENVIRONMENT");
-  const requested = Array.isArray(input.requiredCapabilities) ? [...new Set(input.requiredCapabilities)] : ["deploy"];
+  if (input.requiredCapabilities !== undefined && !Array.isArray(input.requiredCapabilities)) throw new TypeError("INVALID_REQUIRED_CAPABILITIES");
+  const requested = input.requiredCapabilities === undefined ? ["deploy"] : [...new Set(input.requiredCapabilities)];
   if (requested.some((item) => !CAPABILITIES.has(item)) || !requested.includes("deploy")) throw new Error("INVALID_REQUIRED_CAPABILITIES");
   const missing = requested.filter((item) => !provider.capabilities.includes(item));
   if (missing.length) throw new Error("PROVIDER_CAPABILITY_MISSING");
@@ -52,6 +54,9 @@ export function createDeploymentPlan(input, adapter, context = {}) {
     requireText(context.changeWindowId, "change_window_id");
   }
 
+  const createdAt = context.now ?? new Date().toISOString();
+  if (typeof createdAt !== "string" || !Number.isFinite(Date.parse(createdAt))) throw new TypeError("INVALID_CREATED_AT");
+
   return Object.freeze({
     id: input.id,
     tenantId: input.tenantId,
@@ -60,10 +65,10 @@ export function createDeploymentPlan(input, adapter, context = {}) {
     environment: input.environment,
     releaseVersion: input.releaseVersion,
     idempotencyKey: input.idempotencyKey,
-    requiredCapabilities: requested.sort(),
+    requiredCapabilities: Object.freeze(requested.sort()),
     configurationReferences: Object.freeze(safeReferences),
     changeWindowId: input.environment === "production" ? context.changeWindowId : null,
-    createdAt: context.now ?? new Date().toISOString(),
+    createdAt,
     executionState: "planned",
   });
 }
