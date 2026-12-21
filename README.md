@@ -1,3 +1,7 @@
+## Round423 — global research and regulatory update (21 December 2026)
+
+[Round423 update](docs/ROUND423_GLOBAL_ECOSYSTEM_RESEARCH_REGULATORY_UPDATE_2026-12-21.md) adds current Uganda PDPO reporting guidance, Kenya ODPC 2026 cross-border transfer guidance, NIST identity/AI disclosure implications, and refreshed Muzz/Pure Matrimony vendor-claim benchmarking. Research only; no compliance or production claim.
+
 ## Round420 — whole-ecosystem global research and live implementation audit (21 December 2026)
 
 [Round420 report](docs/ROUND420_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_IMPLEMENTATION_AUDIT_AND_PARALLEL_DELIVERY_2026-12-21.md) refreshes the global marriage-platform benchmark, OWASP/NIST assurance references, regional launch research, canonical repository state, implemented-vs-preview boundaries, all 97 requirement acceptance status, open issues/PRs and parallel delivery lanes. It records the current main head and the unprotected-branch governance risk. Production remains **NO-GO**.
