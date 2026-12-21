@@ -181,3 +181,17 @@ These changes improve security and evidence quality in existing pure lifecycle/p
 6. Complete transactional audit/outbox, database migration/concurrency tests, backup/restore, accessibility/localization, country launch packs and independent security/privacy review.
 
 **Release gate remains PRODUCTION NO-GO.** Keep historical fragments and incomplete evidence PRs isolated; merge only exact-head, fully verified changes with clean mergeability.
+
+## 12. Round 385 notification and webhook boundary remediation — 21 December 2026
+
+PR [#385](https://github.com/AMMBureau/ammbureau/pull/385) was merged to `main` as commit `b75d0dd2abb53be25f506b3195465bb2622589cb`.
+
+- Hardened notification-outbox claim, completion and failure entrypoints against inherited and accessor-backed input records.
+- Hardened provider-webhook intake and transition entrypoints using the shared plain-data contract.
+- Added regression tests that verify hostile getters are not executed.
+- Exact PR-head frontend build/tests, navigation tests, tenant/privacy contracts and recovery governance/artifact checks passed before merge.
+- The initial CI run exposed a test-helper defect: spreading an accessor-backed options object invoked its getter before the contract function was called. The test now passes the object directly to the lifecycle boundary, and the exact corrected PR head passed all five required checks.
+
+**Scope boundary:** these are pure lifecycle contracts, not operational infrastructure. Durable database claims/leases, provider signature and raw-body verification, webhook persistence, transactional outbox coupling, delivery workers, provider integrations and authenticated API endpoints remain outstanding. Post-merge checks must be separately verified; the merge itself does not establish runtime readiness.
+
+Production remains **NO-GO**. All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**.
