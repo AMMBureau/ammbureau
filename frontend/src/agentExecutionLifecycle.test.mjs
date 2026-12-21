@@ -141,3 +141,47 @@ test("approval expiry fails closed for non-system actors, malformed deadlines an
   const ordinary = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
   assert.throws(() => transitionAgentRun(ordinary, { type: "expire-approval" }, system, { ...ctx, now: "2026-12-20T12:06:00.000Z" }), /AGENT_APPROVAL_NOT_EXPIRABLE/);
 });
+
+test("system moves expired running leases to recovery_required without releasing the fence", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-recovery", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  });
+  const system = { id: "agent-system-reaper", tenantId: "tenant-1", role: "agent-system" };
+  assert.throws(() => transitionAgentRun(running, { type: "expire-lease" }, system, { ...ctx, now: "2026-12-20T12:04:59.999Z" }), /AGENT_LEASE_NOT_EXPIRED/);
+  const recovered = transitionAgentRun(running, { type: "expire-lease" }, system, { ...ctx, now: "2026-12-20T12:05:00.000Z" });
+  assert.equal(recovered.status, "recovery_required");
+  assert.equal(recovered.recoveryLeaseId, "lease-recovery");
+  assert.equal(recovered.recoveryWorkerId, worker.id);
+  assert.equal(recovered.lease.id, "lease-recovery");
+  assert.equal(isAgentRunTerminal(recovered.status), false);
+  assert.throws(() => step(recovered, "complete", worker, { resultRef: "stale-result" }, { now: "2026-12-20T12:06:00.000Z", leaseId: "lease-recovery" }), /AGENT_RUN_NOT_RUNNING/);
+  assert.throws(() => step(recovered, "start", worker, { leaseId: "lease-new", leaseExpiresAt: "2026-12-20T12:20:00.000Z" }, {
+    now: "2026-12-20T12:06:00.000Z", killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  }), /AGENT_RUN_NOT_QUEUED/);
+});
+test("expired lease recovery is system-only and fails closed for malformed or missing leases", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-recovery-invalid", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  });
+  const system = { id: "agent-system-reaper", tenantId: "tenant-1", role: "agent-system" };
+  assert.throws(() => transitionAgentRun(running, { type: "expire-lease" }, worker, { ...ctx, now: "2026-12-20T12:06:00.000Z" }), /AGENT_SYSTEM_REQUIRED/);
+  const malformed = { ...running, lease: { ...running.lease, expiresAt: "not-a-date" } };
+  assert.throws(() => transitionAgentRun(malformed, { type: "expire-lease" }, system, { ...ctx, now: "2026-12-20T12:06:00.000Z" }), /AGENT_LEASE_NOT_EXPIRED/);
+  const withoutLease = { ...running, lease: null };
+  assert.throws(() => transitionAgentRun(withoutLease, { type: "expire-lease" }, system, { ...ctx, now: "2026-12-20T12:06:00.000Z" }), /AGENT_LEASE_NOT_EXPIRED/);
+});
+test("an expired lease after a cancellation request requires reconciliation, not assumed cancellation", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-cancel-recovery", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  });
+  const requested = step(running, "cancel", requester, { reasonCode: "MEMBER_REQUEST" });
+  const system = { id: "agent-system-reaper", tenantId: "tenant-1", role: "agent-system" };
+  const recovered = transitionAgentRun(requested, { type: "expire-lease" }, system, { ...ctx, now: "2026-12-20T12:06:00.000Z" });
+  assert.equal(recovered.status, "recovery_required");
+  assert.equal(recovered.recoveryPreviousStatus, "cancel_requested");
+  assert.equal(recovered.lease.id, "lease-cancel-recovery");
+  assert.equal(isAgentRunTerminal(recovered.status), false);
+});
