@@ -137,3 +137,14 @@ A complete Library filename inventory (342 entries) found `ROUND68_VERIFICATION_
 The Round23 recovery-candidate patch ZIP and checksum manifests are present, but the distinct full Round23 archive itself was not independently located by filename in this complete Library listing. Do not claim the full Round23 bytes were re-verified in this pass.
 
 These checks establish archive integrity and reproducible offline test results for the two named candidates only. They do not resolve the 114 shared-path Iteration16/Round20 differences, integrate a canonical application, produce a full build, or change the production NO-GO decision.
+
+
+### Round20 / Iteration16 file-level comparison reproduced
+
+A normalized relative-path and SHA-256 comparison was run over the two extracted archives:
+- Round20: 233 source files.
+- Iteration16: 163 source files.
+- Shared paths: 114; identical hashes: 48; divergent hashes: 66.
+- Round20-only paths: 119; Iteration16-only paths: 49.
+
+Divergent security/application-critical paths include `package.json`, `src/App.tsx`, `src/lib/api.ts`, `src/styles.css`, `server/index.ts`, `server/security.mjs`, `server/tenantContext.ts`, `server/authorization.ts`, `server/validation.ts`, `server/models/Account.ts`, `server/models/Member.ts`, `server/models/DataRightsRequest.ts`, `server/models/NotificationOutbox.ts`, `server/models/Report.ts`, `server/models/VerificationCase.ts` and `server/models/WaliRelationship.ts`. These are explicit reconciliation holds: do not choose a whole archive or copy these files without function/contract-level review and later-patch analysis.
