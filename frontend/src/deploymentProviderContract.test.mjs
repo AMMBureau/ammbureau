@@ -166,3 +166,63 @@ test("configuration reference accessors are rejected without executing getters",
   assert.throws(() => createDeploymentPlan(input({ configurationReferences: references }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
   assert.equal(getterCalls, 0);
 });
+
+
+test("provider adapters reject inherited and accessor-backed authority without executing getters", () => {
+  let getterCalls = 0;
+  const accessorAdapter = { id: "provider", apiVersion: 1, capabilities: ["deploy"] };
+  Object.defineProperty(accessorAdapter, "apiVersion", { enumerable: true, get() { getterCalls += 1; return 1; } });
+  assert.throws(() => validateProviderAdapter(accessorAdapter), /INVALID_PROVIDER_ADAPTER/);
+  assert.equal(getterCalls, 0);
+  const inheritedAdapter = Object.create({ apiVersion: 1, capabilities: ["deploy"] });
+  inheritedAdapter.id = "provider";
+  assert.throws(() => validateProviderAdapter(inheritedAdapter), /INVALID_PROVIDER_ADAPTER/);
+});
+
+test("adapter and requested capability arrays must be dense plain data arrays", () => {
+  const sparse = [];
+  sparse.length = 1;
+  assert.throws(() => validateProviderAdapter({ ...adapter, capabilities: sparse }), /ADAPTER_CAPABILITIES_REQUIRED/);
+  const accessorCapabilities = ["deploy"];
+  Object.defineProperty(accessorCapabilities, "0", { enumerable: true, get() { throw new Error("getter executed"); } });
+  assert.throws(() => validateProviderAdapter({ ...adapter, capabilities: accessorCapabilities }), /ADAPTER_CAPABILITIES_REQUIRED/);
+  assert.throws(() => createDeploymentPlan(input({ requiredCapabilities: ["deploy", , "rollback"] }), adapter), /INVALID_REQUIRED_CAPABILITIES/);
+});
+
+test("deployment input and context reject accessor-backed or inherited properties before reading them", () => {
+  let getterCalls = 0;
+  const hostileInput = input();
+  Object.defineProperty(hostileInput, "tenantId", { enumerable: true, get() { getterCalls += 1; return "tenant-1"; } });
+  assert.throws(() => createDeploymentPlan(hostileInput, adapter), /INVALID_DEPLOYMENT_INPUT/);
+  const hostileContext = {};
+  Object.defineProperty(hostileContext, "now", { enumerable: true, get() { getterCalls += 1; return "2026-12-20T12:00:00.000Z"; } });
+  assert.throws(() => createDeploymentPlan(input(), adapter, hostileContext), /INVALID_DEPLOYMENT_CONTEXT/);
+  const inheritedInput = Object.create({ tenantId: "tenant-1" });
+  Object.assign(inheritedInput, input());
+  assert.throws(() => createDeploymentPlan(inheritedInput, adapter), /INVALID_DEPLOYMENT_INPUT/);
+  assert.equal(getterCalls, 0);
+});
+
+test("production approval objects reject class instances and accessor-backed gates", () => {
+  const productionInput = input({
+    environment: "production",
+    configurationReferences: {
+      DATABASE_URL: "secret://tenant-1/production/database-url",
+      APP_ORIGIN: "config://tenant-1/production/app-origin",
+    },
+  });
+  let getterCalls = 0;
+  const approvals = { privacy: true, operations: true, release: true };
+  Object.defineProperty(approvals, "security", {
+    enumerable: true,
+    get() { getterCalls += 1; return true; },
+  });
+  assert.throws(() => createDeploymentPlan(productionInput, adapter, {
+    ...production, approvals,
+  }), /PRODUCTION_APPROVAL_MISSING:security/);
+  assert.equal(getterCalls, 0);
+  class ApprovalEvidence { constructor() { Object.assign(this, production.approvals); } }
+  assert.throws(() => createDeploymentPlan(productionInput, adapter, {
+    ...production, approvals: new ApprovalEvidence(),
+  }), /INVALID_PRODUCTION_APPROVALS/);
+});
