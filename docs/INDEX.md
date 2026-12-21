@@ -1,3 +1,7 @@
+# Round331 — agent cancellation and approval expiry (20 December 2026)
+
+- [Round331 agent lifecycle delivery and verification](./ROUND331_AGENT_APPROVAL_EXPIRY_AND_CANCELLATION_HANDSHAKE_2026-12-20.md) — PR #300 worker-acknowledged cancellation and PR #301 system-only approval expiry; exact merge commits, PR-head CI evidence and remaining durable-runtime requirements.
+
 # Round328 — chapter service directory delivery and post-merge evidence (20 December 2026)
 
 - [Round328 chapter directory delivery and post-merge evidence](./ROUND328_CHAPTER_DIRECTORY_DELIVERY_AND_POSTMERGE_EVIDENCE_2026-12-20.md) — PR #294 lifecycle, review hardening, CI evidence, remaining runtime integration and verified post-merge results for recent workstreams.
