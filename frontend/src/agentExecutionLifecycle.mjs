@@ -1,6 +1,7 @@
 const WORKERS = new Set(["agent-worker", "system"]);
 const APPROVERS = new Set(["agent-approver", "agent-admin"]);
-const TERMINAL = new Set(["completed", "failed", "cancelled", "denied"]);
+const SYSTEM_ACTORS = new Set(["agent-system"]);
+const TERMINAL = new Set(["completed", "failed", "cancelled", "denied", "expired"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
 function now(context) { const value = context.now ?? new Date().toISOString(); if (!Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW"); return value; }
@@ -53,6 +54,14 @@ export function transitionAgentRun(run, command, actor, context = {}) {
       approver(actor); if (actor.id === run.requestedBy) throw new Error("INDEPENDENT_APPROVER_REQUIRED");
       text(command.reasonCode, "reason_code"); next.status = "denied";
       next.denial = { reasonCode: command.reasonCode, deniedBy: actor.id, at: timestamp }; break;
+    case "expire-approval":
+      if (run.status !== "queued" || run.approvalRequired !== true || !run.approval) throw new Error("AGENT_APPROVAL_NOT_EXPIRABLE");
+      if (!SYSTEM_ACTORS.has(actor.role)) throw new Error("AGENT_SYSTEM_REQUIRED");
+      if (!Number.isFinite(Date.parse(run.approval.expiresAt)) || Date.parse(run.approval.expiresAt) > Date.parse(timestamp)) throw new Error("AGENT_APPROVAL_NOT_EXPIRED");
+      next.status = "expired";
+      next.expiredAt = timestamp;
+      next.expiredApprovalId = run.approval.id;
+      break;
     case "start":
       if (run.status !== "queued") throw new Error("AGENT_RUN_NOT_QUEUED");
       worker(actor);
