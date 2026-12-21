@@ -35,11 +35,21 @@ export function createDeploymentPlan(input, adapter, context = {}) {
   const missing = requested.filter((item) => !provider.capabilities.includes(item));
   if (missing.length) throw new Error("PROVIDER_CAPABILITY_MISSING");
 
+  if (!/^[A-Za-z0-9_-]+$/.test(input.tenantId)) throw new Error("INVALID_TENANT_SCOPE");
   const references = input.configurationReferences ?? {};
   if (!references || typeof references !== "object" || Array.isArray(references)) throw new TypeError("INVALID_CONFIGURATION_REFERENCES");
   const safeReferences = {};
   for (const [key, value] of Object.entries(references)) {
-    if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(key) || typeof value !== "string" || !REFERENCE.test(value) || value.includes("..")) {
+    const scopedPrefix = typeof value === "string"
+      ? value.startsWith("secret://") ? `secret://${input.tenantId}/${input.environment}/`
+        : value.startsWith("config://") ? `config://${input.tenantId}/${input.environment}/`
+          : null
+      : null;
+    const referencePath = scopedPrefix && typeof value === "string" ? value.slice(scopedPrefix.length) : "";
+    const invalidPathSegment = referencePath.split("/").some((segment) => segment === "" || segment === "." || segment === "..");
+    if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(key) || !scopedPrefix ||
+        !REFERENCE.test(value) || !value.startsWith(scopedPrefix) ||
+        !referencePath || invalidPathSegment) {
       throw new Error("RAW_SECRET_OR_INVALID_REFERENCE");
     }
     safeReferences[key] = value;
