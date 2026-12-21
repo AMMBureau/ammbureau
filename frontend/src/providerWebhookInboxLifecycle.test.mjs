@@ -37,3 +37,16 @@ test("tenant scope and audit are mandatory", () => {
   assert.throws(() => transitionProviderWebhook(queued, { type: "claim", leaseId: "l", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { ...worker, tenantId: "tenant-2" }, { ...ctx, maxAttempts: 3 }), /TENANT_SCOPE_MISMATCH/);
   assert.throws(() => transitionProviderWebhook(queued, { type: "dead-letter", reasonCode: "INVALID" }, worker, { now: ctx.now }), /INVALID_AUDIT_EVENT_ID/);
 });
+
+test("webhook intake and transitions reject inherited/accessor records without invoking getters", () => {
+  let getterCalls = 0;
+  const accessorInput = Object.defineProperty(input(), "tenantId", { enumerable: true, get() { getterCalls += 1; return "tenant-1"; } });
+  assert.throws(() => receiveProviderWebhook(accessorInput, ctx), /ACCESSOR_WEBHOOK_REJECTED/);
+  assert.equal(getterCalls, 0);
+  const inheritedActor = Object.create(worker);
+  const queued = receive();
+  assert.throws(() => transitionProviderWebhook(queued, { type: "dead-letter", reasonCode: "INVALID" }, inheritedActor, ctx), /INVALID_ACTOR_RECORD/);
+  const accessorContext = Object.defineProperty({ ...ctx }, "auditEventId", { enumerable: true, get() { getterCalls += 1; return "audit-2"; } });
+  assert.throws(() => transitionProviderWebhook(queued, { type: "dead-letter", reasonCode: "INVALID" }, worker, accessorContext), /ACCESSOR_CONTEXT_REJECTED/);
+  assert.equal(getterCalls, 0);
+});
