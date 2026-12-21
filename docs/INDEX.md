@@ -1,3 +1,7 @@
+# Round354 — parallel security remediation and verification (21 December 2026)
+
+- [Round354 parallel security remediation and verification](./ROUND354_PARALLEL_SECURITY_REMEDIATION_AND_VERIFICATION_2026-12-21.md) — records PR #340–#344 MAC, agent, privacy and global-research changes, exact merge SHAs and green PR/post-merge checks, plus remaining runtime and production gates.
+
 # Round353 — Salams and African privacy research (21 December 2026)
 
 - [Round353 Salams and African privacy research](./ROUND353_SALAMS_AND_AFRICA_PRIVACY_RESEARCH_2026-12-21.md) — refreshes the Salams marketplace benchmark, compares Muzz/Salams/AMMB capabilities, records regulator source pointers for Uganda, Nigeria, Kenya, Ghana, South Africa, EU/EEA and UK, and translates findings into acceptance backlog.
