@@ -226,3 +226,22 @@ test("production approval objects reject class instances and accessor-backed gat
     ...production, approvals: new ApprovalEvidence(),
   }), /INVALID_PRODUCTION_APPROVALS/);
 });
+
+
+test("deployment capability arrays reject non-enumerable numeric elements", () => {
+  const hiddenAdapterCapabilities = ["deploy"];
+  Object.defineProperty(hiddenAdapterCapabilities, "0", {
+    value: "deploy", enumerable: false, writable: true, configurable: true,
+  });
+  assert.throws(() => validateProviderAdapter({
+    ...adapter, capabilities: hiddenAdapterCapabilities,
+  }), /ADAPTER_CAPABILITIES_REQUIRED/);
+
+  const hiddenRequiredCapabilities = ["deploy"];
+  Object.defineProperty(hiddenRequiredCapabilities, "0", {
+    value: "deploy", enumerable: false, writable: true, configurable: true,
+  });
+  assert.throws(() => createDeploymentPlan(input({
+    requiredCapabilities: hiddenRequiredCapabilities,
+  }), adapter), /INVALID_REQUIRED_CAPABILITIES/);
+});
