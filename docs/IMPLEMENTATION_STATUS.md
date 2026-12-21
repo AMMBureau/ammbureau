@@ -631,3 +631,8 @@ Evidence: [Round57 current repository status reconciliation](./ROUND57_CURRENT_R
 Evidence: [Round102 report](./ROUND102_SOURCE_CANDIDATE_REPRODUCTION_AND_LINEAGE_RECONCILIATION_2026-12-06.md).
 
 **Production status: NO-GO.**
+
+
+## Round360 — discovery projection own-property privacy hardening — 21 December 2026
+
+See [Round360 report](./ROUND360_DISCOVERY_PROJECTION_OWN_PROPERTY_PRIVACY_HARDENING_2026-12-21.md). PR #358 merged at `2799f046295d3b744e993574522e1ef2c6278374`. Discovery projection now requires own profile-visibility, legacy-consent, field-consent and projected profile-data properties; inherited prototype values cannot grant visibility or disclose data. Exact PR-head tenant-query-safety and recovery-governance checks passed. Post-merge recovery governance run 50780960731 passed all four checks, including tenant isolation/privacy contract tests and tenant-query-safety. This is a targeted projection contract fix, not authenticated API or live MongoDB acceptance. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
