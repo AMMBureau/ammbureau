@@ -1,3 +1,7 @@
+# Round347 — MAC configuration reference isolation (20 December 2026)
+
+- [Round347 MAC configuration reference isolation](./ROUND347_MAC_CONFIGURATION_REFERENCE_ISOLATION_2026-12-20.md) — PR #320 tenant/environment-scoped reference validation, regression coverage, exact-head CI evidence and remaining MAC runtime boundaries.
+
 # Round346 — agent safety and source recovery revalidation (20 December 2026)
 
 - [Round346 agent safety and source recovery revalidation](./ROUND346_AGENT_SAFETY_AND_SOURCE_RECOVERY_REVALIDATION_2026-12-20.md) — merged kill-switch and approval-risk hardening, exact PR-head CI evidence, independent Round20/Round23 archive checksums, manifest-verified overlay comparison, research baseline and remaining source/runtime gates.
