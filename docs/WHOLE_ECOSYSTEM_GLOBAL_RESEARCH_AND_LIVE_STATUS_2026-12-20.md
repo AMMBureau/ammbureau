@@ -306,3 +306,50 @@ For each global feature, require:
 8. traceability to the authoritative 97-requirement register.
 
 This research update does not alter implementation status or production gates.
+
+
+## 10. Competitor safety and privacy-by-design research refresh — 20 December 2026
+
+This supplemental review adds first-party competitor safety material and current European data-protection guidance. Product statements below are self-descriptions, not independent audits. Feature availability and pricing can vary by country, app version and account tier.
+
+### 10.1 Trust, verification and Wali workflow patterns
+
+- **Muzz** describes mandatory selfie verification, manual review when automated matching is inconclusive, reporting/blocking, photo privacy and moderation supported by automated tools. Its public help material says verification selfies are not displayed to other members and are restricted to its trust-and-safety process: https://muzz.com/us/en/help/safety-and-privacy/how-does-muzz-keep-users-safe/ and https://muzz.com/us/en/help/getting-started/what-is-selfie-verification/
+- **Pure Matrimony** describes detailed marriage-intent profiles, controlled communication, optional Wali participation, and mosque/community partnerships. Its Wali model emphasizes consent-controlled visibility and the ability for a Wali to view or participate in conversations: https://purematrimony.com/ and https://purematrimony.com/about-us
+- **Market comparison caveat:** competitor feature comparisons are useful for identifying user expectations, but AMMB should validate all claims, pricing, availability and actual workflows directly before making product or commercial decisions.
+
+AMMB product implications:
+1. Separate identity verification from public profile display. Store the minimum verification evidence, restrict reviewer access, record access, define retention and delete raw biometric material when no longer necessary.
+2. Offer explicit, revocable Wali invitations and relationship/authority checks. The member's consent and visibility settings must be enforced server-side, including when a Wali is removed.
+3. Treat blocking, reporting, evidence preservation, moderation, appeals and support as one connected safeguarding lifecycle.
+4. Detect suspicious behaviour through proportionate signals and human review; avoid opaque automated decisions that can unfairly exclude members.
+5. Provide clear photo controls, audience visibility, download/screenshot risk disclosures and abuse-report pathways. Do not promise technical screenshot prevention unless verified on each supported platform.
+
+### 10.2 Updated European privacy-by-design guidance
+
+The European Data Protection Board's February 2026 guidance-at-a-glance reiterates that data protection by design and by default is a continuous obligation. It calls for privacy and security to be incorporated when selecting processing methods and throughout ongoing processing, including asking whether the same purpose can be achieved with less data: https://www.edpb.europa.eu/system/files_en?file=2026-11/edpb-guidelines-at-a-glance-gdpr-data-protection-design-default_en.pdf
+
+The European Commission identifies religious beliefs and biometric data used for unique identification among GDPR special categories. Their processing is generally prohibited unless a valid exception applies, with appropriate safeguards: https://commission.europa.eu/law/law-topic/data-protection/information-individuals_en
+
+Required AMMB design controls:
+- Maintain a data inventory that identifies special-category data, purpose, legal basis, Article 9 condition where applicable, recipients, processors, retention and international transfers.
+- Use privacy-friendly defaults: private profiles, minimum disclosure, least-privilege staff access, short-lived verification artifacts and no secondary use without a separately assessed basis.
+- Perform DPIA screening and a full DPIA where processing is likely to result in high risk, especially for large-scale sensitive data, biometrics, profiling or vulnerable users.
+- Make consent specific, informed, recorded and revocable where consent is the chosen legal basis; do not treat consent as a universal substitute for legal analysis.
+- Enforce data subject access, correction, export, objection/restriction where applicable, erasure and legally justified retention/holds through auditable workflows.
+
+### 10.3 AI and automated decision governance
+
+For agentic or AI-assisted functions, distinguish low-impact assistance from decisions that affect member visibility, eligibility, verification, moderation, account access or safety. Use human review for consequential or disputed outcomes; provide explanation and appeal routes; test for bias, false positives, prompt injection, data leakage and unsafe tool use. The EU AI Act and GDPR obligations must be assessed by the actual system purpose, role and deployment context rather than by a generic claim that AMMB uses AI: https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng
+
+### 10.4 Research-to-implementation backlog additions
+
+Add the following acceptance checks to the relevant requirements and workstreams:
+- Verification: reviewer access segregation, retention/deletion, false-match appeal and evidence minimisation.
+- Wali: invite, accept, revoke, re-invite, member consent, least-privilege visibility and complete audit.
+- Safety: block/report flows, duplicate-account abuse, evidence chain of custody, moderator conflicts and appeal review.
+- Discovery: explainable ranking, sensitive-attribute minimisation, fairness evaluation and user controls.
+- AI agent: action classification, tool sandboxing, independent approvals, budget limits, kill switch and immutable audit.
+- Privacy: DPIA triggers, privacy-default settings, purpose limitation, processor register, transfer assessment and retention automation.
+
+This section is research and requirements refinement only. It does not certify any of these workflows as implemented or operational, and it does not change the production NO-GO decision.
