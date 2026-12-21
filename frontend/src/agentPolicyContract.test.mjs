@@ -50,10 +50,11 @@ test("privileged actions require matching, unexpired, independent human approval
   assert.equal(evaluateAgentAction(proposed, policy(), context).decision, "approval_required");
   const approval = {
     status: "approved", requestId: "request-1", tenantId: "tenant-a", actorId: "agent-a",
-    toolName: "introduction.create", approvedBy: "human-reviewer", expiresAt: "2026-12-20T13:00:00.000Z",
+    toolName: "introduction.create", risk: "privileged", approvedBy: "human-reviewer", expiresAt: "2026-12-20T13:00:00.000Z",
   };
   assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval }).decision, "allow");
   assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval: { ...approval, tenantId: "tenant-b" } }).reason, "APPROVAL_SCOPE_MISMATCH");
+  assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval: { ...approval, risk: "read" } }).reason, "APPROVAL_SCOPE_MISMATCH");
   assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval: { ...approval, approvedBy: "agent-a" } }).reason, "INDEPENDENT_APPROVER_REQUIRED");
   assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval: { ...approval, expiresAt: "2026-12-20T11:00:00.000Z" } }).reason, "APPROVAL_EXPIRED_OR_INVALID");
 });
