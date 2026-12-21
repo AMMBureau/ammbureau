@@ -1,3 +1,7 @@
+# Round368 — immutable tenant context snapshot hardening (21 December 2026)
+
+- [Round368 immutable tenant context snapshot hardening](./ROUND368_IMMUTABLE_TENANT_CONTEXT_SNAPSHOT_HARDENING_2026-12-21.md) — tenant scope validation, frozen AsyncLocalStorage snapshot, regression tests and CI evidence.
+
 # Round367 — global ecosystem research refresh and agent lifecycle input hardening (21 December 2026)
 
 - [Round367 global ecosystem research refresh and agent lifecycle input hardening](./ROUND367_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_AND_AGENT_BOUNDARY_HARDENING_2026-12-21.md) — 15-domain scope, market/regulatory/security research refresh, PR #366 implementation evidence, and source-recovery distinctions.
