@@ -2,13 +2,30 @@ const PROHIBITED_AGGREGATION_STAGES = new Set([
   '$lookup', '$unionWith', '$graphLookup', '$out', '$merge',
   '$search', '$searchMeta', '$geoNear', '$vectorSearch', '$changeStream',
   '$collStats', '$indexStats', '$documents',
-  // Global/server introspection stages cannot be made tenant-safe by a prepended $match.
   '$currentOp', '$planCacheStats', '$listLocalSessions', '$listSessions',
 ]);
 
+function isPlainRecord(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+
+/** Read own data properties without invoking getters; null means malformed. */
+function ownDataEntries(value) {
+  if (!isPlainRecord(value)) return null;
+  const keys = Reflect.ownKeys(value);
+  if (keys.some((key) => typeof key !== 'string')) return null;
+  const entries = [];
+  for (const key of keys) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (!descriptor || !Object.hasOwn(descriptor, 'value')) return null;
+    entries.push([key, descriptor.value]);
+  }
+  return entries;
+}
+
 export function hasUnsafeTenantAggregation(pipeline) {
-  // Track only the active recursion path: shared acyclic references are valid,
-  // but a cycle is malformed input and must fail closed.
   const active = new Set();
   const inspect = (value) => {
     if (!value || typeof value !== 'object') return false;
@@ -16,21 +33,38 @@ export function hasUnsafeTenantAggregation(pipeline) {
     active.add(value);
     let unsafe = false;
     if (Array.isArray(value)) {
-      unsafe = value.some(inspect);
-    } else {
-      for (const [key, nested] of Object.entries(value)) {
-        if (PROHIBITED_AGGREGATION_STAGES.has(key) || inspect(nested)) {
-          unsafe = true;
-          break;
+      if (Object.getPrototypeOf(value) !== Array.prototype) unsafe = true;
+      else {
+        const keys = Reflect.ownKeys(value);
+        if (keys.some((key) => key !== 'length' &&
+          (typeof key !== 'string' || !/^(0|[1-9]\\d*)$/.test(key)))) unsafe = true;
+        for (let index = 0; !unsafe && index < value.length; index += 1) {
+          const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+          if (!descriptor || !Object.hasOwn(descriptor, 'value') || inspect(descriptor.value)) unsafe = true;
+        }
+      }
+    } else if (isPlainRecord(value)) {
+      const entries = ownDataEntries(value);
+      if (!entries) unsafe = true;
+      else {
+        for (const [key, nested] of entries) {
+          if (PROHIBITED_AGGREGATION_STAGES.has(key) || inspect(nested)) {
+            unsafe = true;
+            break;
+          }
         }
       }
     }
+    // BSON ObjectId and Date values are scalar expression values, not pipelines.
     active.delete(value);
     return unsafe;
   };
-  return !Array.isArray(pipeline) ||
-    pipeline.some((stage) => !stage || typeof stage !== 'object' || Array.isArray(stage)) ||
-    inspect(pipeline);
+  if (!Array.isArray(pipeline) || Object.getPrototypeOf(pipeline) !== Array.prototype) return true;
+  for (let index = 0; index < pipeline.length; index += 1) {
+    const descriptor = Object.getOwnPropertyDescriptor(pipeline, String(index));
+    if (!descriptor || !Object.hasOwn(descriptor, 'value') || !isPlainRecord(descriptor.value)) return true;
+  }
+  return inspect(pipeline);
 }
 
 const PROTECTED_TENANT_FIELDS = new Set(['tenantId', 'demoBatchId', 'isDemoData']);
@@ -39,7 +73,17 @@ function hasNestedProtectedField(value, allowRootProtectedFields = false, seen =
   if (!value || typeof value !== 'object') return false;
   if (seen.has(value)) return true;
   seen.add(value);
-  for (const [field, nested] of Object.entries(value)) {
+  let entries;
+  if (Array.isArray(value)) {
+    entries = value.map((item, index) => [String(index), item]);
+  } else if (isPlainRecord(value)) {
+    entries = ownDataEntries(value);
+    if (!entries) return true;
+  } else {
+    seen.delete(value);
+    return false;
+  }
+  for (const [field, nested] of entries) {
     const pathParts = String(field).split('.');
     const isAllowedRootField = allowRootProtectedFields && pathParts.length === 1 && PROTECTED_TENANT_FIELDS.has(field);
     if (pathParts.some((part) => PROTECTED_TENANT_FIELDS.has(part)) && !isAllowedRootField) return true;
@@ -49,17 +93,17 @@ function hasNestedProtectedField(value, allowRootProtectedFields = false, seen =
   return false;
 }
 
-/** Reject mutations of tenant/demo ownership metadata; root $setOnInsert keys are accepted only for middleware stamping. */
+/** Root $setOnInsert protected fields are accepted only for middleware stamping. */
 export function hasUnsafeTenantUpdate(update) {
-  if (Array.isArray(update)) return true;
-  if (!update || typeof update !== 'object') return false;
-  const entries = Object.entries(update);
+  if (!isPlainRecord(update)) return update !== null && update !== undefined && typeof update === 'object';
+  const entries = ownDataEntries(update);
+  if (!entries) return true;
   const operatorEntries = entries.filter(([key]) => key.startsWith('$'));
-  if (operatorEntries.length === 0) return false; // Replacement docs are stamped by tenant middleware.
+  if (operatorEntries.length === 0) return false;
   if (operatorEntries.length !== entries.length) return true;
   for (const [operator, values] of operatorEntries) {
     if (operator === '$rename') return true;
-    if (!values || typeof values !== 'object' || Array.isArray(values)) return true;
+    if (!isPlainRecord(values)) return true;
     if (operator === '$setOnInsert') {
       if (hasNestedProtectedField(values, true)) return true;
       continue;
