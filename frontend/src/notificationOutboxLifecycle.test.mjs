@@ -57,6 +57,6 @@ test("outbox lifecycle rejects inherited and accessor-backed records before read
   const inherited = Object.create(queued());
   assert.throws(() => claim(inherited), /INVALID_NOTIFICATION_RECORD/);
   const accessorOptions = Object.defineProperty({}, "now", { enumerable: true, get() { getterCalls += 1; return now; } });
-  assert.throws(() => claim(queued(), "worker-a", now, accessorOptions), /ACCESSOR_OPTIONS_REJECTED/);
+  assert.throws(() => claimNotification(queued(), "worker-a", accessorOptions), /ACCESSOR_OPTIONS_REJECTED/);
   assert.equal(getterCalls, 0);
 });
