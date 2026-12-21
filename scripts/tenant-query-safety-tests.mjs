@@ -378,7 +378,7 @@ test('tenant query filters reject accessor-backed, inherited, cyclic and custom-
   const cyclic = {}; cyclic.self = cyclic;
   assert.equal(hasUnsafeTenantFilter({ profile: cyclic }), true);
   class CustomFilter { toString() { calls += 1; return 'unsafe'; } }
-  assert.equal(hasUnsafeTenantFilter({ profile: new CustomFilter() }), true);
+  assert.equal(hasUnsafeTenantFilter({ profile: new (class CustomFilter {})() }), true);
   assert.equal(calls, 0);
 });
 
