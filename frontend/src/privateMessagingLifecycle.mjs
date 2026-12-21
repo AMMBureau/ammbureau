@@ -1,3 +1,4 @@
+import { assertPlainDataRecord, assertDenseDataArray } from "./plainDataContract.mjs";
 function text(value, field) {
   if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
 }
@@ -10,6 +11,10 @@ function audit(context) { text(context?.auditEventId, "audit_event_id"); }
  * Audit events must reference opaque IDs only, never message bodies or attachments.
  */
 export function openPrivateConversation(introduction, command, actor, context = {}) {
+  assertPlainDataRecord(introduction, "introduction");
+  assertPlainDataRecord(command, "command");
+  assertPlainDataRecord(actor, "actor");
+  assertPlainDataRecord(context, "context");
   if (!introduction || typeof introduction !== "object" || Array.isArray(introduction)) throw new TypeError("INVALID_INTRODUCTION");
   for (const key of ["id", "tenantId", "requesterId", "recipientId", "status"]) text(introduction[key], key);
   text(actor?.id, "actor_id");
@@ -36,9 +41,14 @@ export function openPrivateConversation(introduction, command, actor, context = 
 }
 
 export function appendPrivateMessage(conversation, command, actor, context = {}) {
+  assertPlainDataRecord(conversation, "conversation");
+  assertPlainDataRecord(command, "command");
+  assertPlainDataRecord(actor, "actor");
+  assertPlainDataRecord(context, "context");
   if (!conversation || typeof conversation !== "object" || Array.isArray(conversation)) throw new TypeError("INVALID_CONVERSATION");
   for (const key of ["id", "tenantId", "status"]) text(conversation[key], key);
-  if (!Array.isArray(conversation.participantIds) || conversation.participantIds.length !== 2) throw new Error("INVALID_CONVERSATION_PARTICIPANTS");
+  assertDenseDataArray(conversation.participantIds, "participant_ids");
+  if (conversation.participantIds.length !== 2) throw new Error("INVALID_CONVERSATION_PARTICIPANTS");
   text(actor?.id, "actor_id");
   text(actor?.tenantId, "actor_tenant_id");
   if (actor.tenantId !== conversation.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
@@ -70,6 +80,10 @@ export function appendPrivateMessage(conversation, command, actor, context = {})
 }
 
 export function transitionPrivateMessage(message, command, actor, context = {}) {
+  assertPlainDataRecord(message, "message");
+  assertPlainDataRecord(command, "command");
+  assertPlainDataRecord(actor, "actor");
+  assertPlainDataRecord(context, "context");
   if (!message || typeof message !== "object" || Array.isArray(message)) throw new TypeError("INVALID_MESSAGE");
   for (const key of ["id", "tenantId", "senderId", "recipientId", "status"]) text(message[key], key);
   text(actor?.id, "actor_id");
