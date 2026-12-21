@@ -17,6 +17,8 @@ on:
       - 'frontend/src/discoveryEligibilityPolicy.mjs'
       - 'frontend/src/discoveryEligibilityPolicy.test.mjs'
       - 'scripts/active-request-index-preflight-tests.mjs'
+      - 'server/dataRightsReviewPolicy.mjs'
+      - 'scripts/data-rights-review-policy-tests.mjs'
       - '.github/workflows/tenant-query-safety.yml'
   push:
     branches:
@@ -38,6 +40,8 @@ on:
       - 'frontend/src/discoveryEligibilityPolicy.mjs'
       - 'frontend/src/discoveryEligibilityPolicy.test.mjs'
       - 'scripts/active-request-index-preflight-tests.mjs'
+      - 'server/dataRightsReviewPolicy.mjs'
+      - 'scripts/data-rights-review-policy-tests.mjs'
       - '.github/workflows/tenant-query-safety.yml'
 permissions:
   contents: read
@@ -53,4 +57,4 @@ jobs:
         with:
           node-version: 22
       - name: Run dependency-free tenant safety and model registration tests
-        run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-model-registration-tests.mjs scripts/active-request-index-preflight-tests.mjs scripts/tenant-scope-tests.mjs frontend/src/discoveryEligibilityPolicy.test.mjs
+        run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-model-registration-tests.mjs scripts/active-request-index-preflight-tests.mjs scripts/tenant-scope-tests.mjs scripts/data-rights-review-policy-tests.mjs frontend/src/discoveryEligibilityPolicy.test.mjs
