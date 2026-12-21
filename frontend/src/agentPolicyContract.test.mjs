@@ -4,7 +4,7 @@ import { evaluateAgentAction, isAgentActionAllowed } from "./agentPolicyContract
 
 const now = "2026-12-20T12:00:00.000Z";
 const policy = () => ({
-  killSwitchEnabled: true,
+  killSwitchEnabled: false,
   allowedTools: ["member.lookup", "introduction.create"],
   maxRisk: "privileged",
   approvalRequiredFor: ["privileged", "destructive", "deployment"],
@@ -31,7 +31,9 @@ test("allows a tenant-scoped allowlisted read and dry-run does not authorize exe
 });
 
 test("kill switch, allowlist and tenant boundaries fail closed", () => {
-  assert.equal(evaluateAgentAction(action(), { ...policy(), killSwitchEnabled: false }, context).reason, "AGENT_KILL_SWITCH_ACTIVE");
+  assert.equal(evaluateAgentAction(action(), { ...policy(), killSwitchEnabled: true }, context).reason, "AGENT_KILL_SWITCH_ACTIVE");
+  assert.equal(evaluateAgentAction(action(), { ...policy(), killSwitchEnabled: undefined }, context).reason, "AGENT_KILL_SWITCH_ACTIVE");
+  assert.equal(evaluateAgentAction(action(), policy(), context).decision, "allow");
   assert.equal(evaluateAgentAction(action({ toolName: "shell.exec" }), policy(), context).reason, "TOOL_NOT_ALLOWLISTED");
   assert.equal(evaluateAgentAction(action({ targetTenantId: "tenant-b" }), policy(), context).reason, "CROSS_TENANT_ACTION");
 });

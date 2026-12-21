@@ -16,7 +16,7 @@ function nonEmpty(value) {
 export function evaluateAgentAction(action, policy, context = {}) {
   if (!action || typeof action !== "object" || Array.isArray(action)) return deny("INVALID_ACTION");
   if (!policy || typeof policy !== "object" || Array.isArray(policy)) return deny("INVALID_POLICY");
-  if (policy.killSwitchEnabled !== true) return deny("AGENT_KILL_SWITCH_ACTIVE");
+  if (policy.killSwitchEnabled !== false) return deny("AGENT_KILL_SWITCH_ACTIVE");
   for (const field of ["tenantId", "actorId", "toolName", "requestId", "risk"]) {
     if (!nonEmpty(action[field])) return deny("MISSING_" + field.toUpperCase());
   }
