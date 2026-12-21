@@ -461,3 +461,29 @@ test("agent lifecycle requires string timestamps in persisted approvals and leas
     killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true, approvalVerified: true, approvalId: "approval-string-date",
   }), /AGENT_APPROVAL_NOT_VALID/);
 });
+
+
+test("agent lifecycle rejects non-enumerable authority fields in request, actor and context", () => {
+  const hiddenRequest = request();
+  Object.defineProperty(hiddenRequest, "tenantId", {
+    value: "tenant-1", enumerable: false, configurable: true,
+  });
+  assert.throws(() => createAgentRun(hiddenRequest, requester, {
+    ...ctx, policyDecision: "allow",
+  }), /INVALID_AGENT_REQUEST/);
+
+  const hiddenActor = { ...requester };
+  Object.defineProperty(hiddenActor, "role", {
+    value: "member", enumerable: false, configurable: true,
+  });
+  assert.throws(() => createAgentRun(request(), hiddenActor, {
+    ...ctx, policyDecision: "allow",
+  }), /INVALID_AGENT_ACTOR/);
+
+  const hiddenContext = { ...ctx, policyDecision: "allow" };
+  Object.defineProperty(hiddenContext, "auditEventId", {
+    value: "audit-1", enumerable: false, configurable: true,
+  });
+  assert.throws(() => createAgentRun(request(), requester, hiddenContext),
+    /INVALID_AGENT_CONTEXT/);
+});
