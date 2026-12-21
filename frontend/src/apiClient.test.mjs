@@ -45,6 +45,26 @@ test("rejects absolute, protocol-relative, traversal-outside and non-API paths",
   }
 });
 
+test("rejects encoded path separators and null bytes before network access", async () => {
+  let calls = 0;
+  const client = createApiClient({ fetchImpl: async () => { calls += 1; return jsonResponse({}); } });
+  for (const path of [
+    "/api/member%2Fadmin",
+    "/api/member%5cadmin",
+    "/api/member%00admin",
+    "/api/member%252Fadmin",
+    "/api/member%255cadmin",
+    "/api/member/profile?next=%2Fsafe%2Fpath",
+  ]) {
+    if (path.includes("?")) {
+      await client.request(path);
+    } else {
+      await assert.rejects(client.request(path), (error) => error instanceof ApiError && error.code === "INVALID_API_PATH");
+    }
+  }
+  assert.equal(calls, 1, "encoded path attacks are rejected; query values remain available");
+});
+
 test("rejects caller-supplied identity, session and security headers", async () => {
   const client = createApiClient({ fetchImpl: async () => jsonResponse({}) });
   for (const name of ["Authorization", "Cookie", "X-Tenant-Id", "X-User-Id", "X-CSRF-Token", "Idempotency-Key", "Content-Type", "Accept"]) {
