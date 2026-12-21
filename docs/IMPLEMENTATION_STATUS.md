@@ -1,3 +1,7 @@
+## Round336 — post-merge ecosystem and agent recovery status — 20 December 2026
+
+See [Round336 report](./ROUND336_POSTMERGE_ECOSYSTEM_AND_AGENT_RECOVERY_STATUS_2026-12-20.md). PR #303 merged at `f5d9a83290ecc5b4f8ae5f4e295fecc056c212f1`; Round333 global research is canonical. PR #304 merged at `0a58056e7032e376913abab9d701cce6b4dded0e`; expired worker leases now require recovery reconciliation rather than assumed termination/retry. PR #305 adds explicit worker-stop reconciliation and is pending exact PR-head workflow evidence. The 97 requirement register remains UNVERIFIED — NOT ACCEPTED. State-machine contracts are not a durable live agent runtime. Production remains **NO-GO**.
+
 ## Round333 — global research and capability baseline refresh — 20 December 2026
 
 See [Round333 global ecosystem research refresh](./ROUND333_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_2026-12-20.md). Adds public product benchmark and current standards snapshot: OWASP ASVS 5.0.0, OWASP Top 10 2025, API Security Top 10 2023, WCAG 2.2, NIST AI RMF / GenAI Profile and the draft SI RMF 2.0 notice published 9 December 2026. Jurisdiction matrix and capability map are planning baselines, not compliance certification. Production remains **NO-GO**.
