@@ -1,3 +1,7 @@
+# Round352 — AI-agent security and competitor research (21 December 2026)
+
+- [Round352 AI-agent security and competitor research](./ROUND352_AI_AGENT_SECURITY_AND_COMPETITOR_RESEARCH_2026-12-21.md) — adds OWASP AISVS 1.01 as a testable AI security baseline, records the current NIST AI RMF revision status, refreshes Muzz marketplace capability/disclosure evidence and translates findings into agent/member acceptance controls.
+
 # Round351 — post-merge data-rights retry hardening (21 December 2026)
 
 - [Round351 post-merge data-rights retry hardening](./ROUND351_POSTMERGE_DATA_RIGHTS_RETRY_HARDENING_2026-12-21.md) — records PR #338's retry-limit bypass correction, exact source scope, five pre-merge and four post-merge passing checks, related PR #335–#337 verification and remaining runtime/production gates.
