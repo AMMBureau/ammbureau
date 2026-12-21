@@ -1,3 +1,4 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
 const SYSTEM = new Set(["system", "integration-worker"]);
 const TERMINAL = new Set(["processed", "dead_letter"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
@@ -11,7 +12,8 @@ function time(context) { const value = context.now ?? new Date().toISOString(); 
  * transaction/outbox writes must be performed by the authenticated server.
  */
 export function receiveProviderWebhook(input, context = {}) {
-  if (!input || typeof input !== "object" || Array.isArray(input)) throw new TypeError("INVALID_WEBHOOK");
+  assertPlainDataRecord(input, "webhook");
+  assertPlainDataRecord(context, "context");
   for (const key of ["provider", "providerEventId", "tenantId", "eventType", "payloadHash", "idempotencyKey"]) text(input[key], key);
   if (context.signatureVerified !== true) throw new Error("PROVIDER_SIGNATURE_NOT_VERIFIED");
   if (context.providerAllowed !== true) throw new Error("PROVIDER_NOT_ALLOWED");
@@ -29,7 +31,10 @@ export function receiveProviderWebhook(input, context = {}) {
   };
 }
 export function transitionProviderWebhook(record, command, actor, context = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_WEBHOOK_RECORD");
+  assertPlainDataRecord(record, "webhook_record");
+  assertPlainDataRecord(command, "command");
+  assertPlainDataRecord(actor, "actor");
+  assertPlainDataRecord(context, "context");
   for (const key of ["id", "provider", "providerEventId", "tenantId", "eventType", "status", "idempotencyKey"]) text(record[key], key);
   text(actor?.tenantId, "actor_tenant_id");
   if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");

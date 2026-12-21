@@ -1,3 +1,4 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
 function requireText(value, field) {
   if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
 }
@@ -19,7 +20,8 @@ function requireLease(record, workerId, now) {
  * does not send messages or guarantee distributed-worker exclusivity.
  */
 export function claimNotification(record, workerId, options = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_NOTIFICATION");
+  assertPlainDataRecord(record, "notification");
+  assertPlainDataRecord(options, "options");
   for (const field of ["id", "tenantId", "status"]) requireText(record[field], field);
   requireText(workerId, "worker_id");
   const now = options.now ?? new Date().toISOString();
@@ -44,6 +46,8 @@ export function claimNotification(record, workerId, options = {}) {
 }
 
 export function completeNotification(record, workerId, providerMessageId, options = {}) {
+  assertPlainDataRecord(record, "notification");
+  assertPlainDataRecord(options, "options");
   requireText(providerMessageId, "provider_message_id");
   const now = options.now ?? new Date().toISOString();
   requireLease(record, workerId, now);
@@ -58,6 +62,8 @@ export function completeNotification(record, workerId, providerMessageId, option
 }
 
 export function failNotification(record, workerId, errorCode, options = {}) {
+  assertPlainDataRecord(record, "notification");
+  assertPlainDataRecord(options, "options");
   requireText(errorCode, "error_code");
   const now = options.now ?? new Date().toISOString();
   requireLease(record, workerId, now);
