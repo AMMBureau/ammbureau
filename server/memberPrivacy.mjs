@@ -9,7 +9,11 @@ export function projectDiscoverableMember(member) {
   // Internal account identifiers are deliberately excluded from public discovery output.
   const result = { _id: source._id, displayName: source.displayName };
   for (const field of DISCOVERY_FIELDS) {
-    if ((visibility[field] === true || (visibility[field] === undefined && legacy[field] === true)) && source[field] !== undefined) result[field] = source[field];
+    // Only an own, explicit field-level setting may override the legacy
+    // consent fallback. Inherited values are not member consent.
+    const hasFieldSetting = Object.hasOwn(visibility, field);
+    const optedIn = hasFieldSetting ? visibility[field] === true : legacy[field] === true;
+    if (optedIn && source[field] !== undefined) result[field] = source[field];
   }
   return Object.fromEntries(Object.entries(result).filter(([, value]) => value !== undefined));
 }
