@@ -111,7 +111,7 @@ test("privileged actions require matching, unexpired, independent human approval
 
 test("missing audit evidence, malformed policy and invalid cost are denied", () => {
   assert.equal(evaluateAgentAction(action(), policy(), { remainingBudget: 10 }).reason, "AUDIT_EVENT_REQUIRED");
-  assert.equal(evaluateAgentAction(action(), { ...policy(), maxCostPerAction: Infinity }, context).reason, "ACTION_BUDGET_EXCEEDED");
+  assert.equal(evaluateAgentAction(action(), { ...policy(), maxCostPerAction: Infinity }, context).reason, "INVALID_POLICY");
   assert.equal(evaluateAgentAction(action({ estimatedCost: -1 }), policy(), context).reason, "INVALID_COST");
   assert.equal(evaluateAgentAction(null, policy(), context).reason, "INVALID_ACTION");
 });
@@ -168,4 +168,25 @@ test("agent policy allowlists reject non-enumerable numeric entries", () => {
   const hiddenApprovalRisks = ["privileged"];
   Object.defineProperty(hiddenApprovalRisks, "0", { value: "privileged", enumerable: false });
   assert.equal(evaluateAgentAction(action(), { ...policy(), approvalRequiredFor: hiddenApprovalRisks }, context).reason, "INVALID_POLICY");
+});
+
+test("agent policy rejects malformed approval intent flags instead of silently treating them as false", () => {
+  assert.equal(evaluateAgentAction(action({ requireHumanApproval: "true" }), policy(), context).reason, "INVALID_ACTION");
+  assert.equal(evaluateAgentAction(action({ requireHumanApproval: 1 }), policy(), context).reason, "INVALID_ACTION");
+  assert.equal(evaluateAgentAction(action({ idempotencyKey: "" }), policy(), context).reason, "INVALID_ACTION");
+  assert.equal(evaluateAgentAction(action({ targetTenantId: "" }), policy(), context).reason, "INVALID_ACTION");
+  assert.equal(evaluateAgentAction(action({ targetTenantId: "tenant-b" }), policy(), context).reason, "CROSS_TENANT_ACTION");
+});
+
+test("agent policy rejects invalid risk entries and budget policy values", () => {
+  assert.equal(evaluateAgentAction(action(), { ...policy(), approvalRequiredFor: ["privileged", "unknown"] }, context).reason, "INVALID_POLICY");
+  assert.equal(evaluateAgentAction(action(), { ...policy(), maxRisk: "superuser" }, context).reason, "INVALID_POLICY");
+  assert.equal(evaluateAgentAction(action(), { ...policy(), maxCostPerAction: -1 }, context).reason, "INVALID_POLICY");
+  assert.equal(evaluateAgentAction(action(), policy(), { ...context, remainingBudget: -1 }).reason, "INVALID_BUDGET");
+  assert.equal(evaluateAgentAction(action(), policy(), { ...context, dryRun: "true" }).reason, "INVALID_CONTEXT");
+  assert.equal(evaluateAgentAction(action(), policy(), { ...context, dryRun: false }).decision, "allow");
+});
+
+test("approval-required flag cannot be smuggled through boxed or coercible boolean values", () => {
+  assert.equal(evaluateAgentAction(action({ requireHumanApproval: new Boolean(true) }), policy(), context).reason, "INVALID_ACTION");
 });
