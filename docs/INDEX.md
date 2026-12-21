@@ -681,3 +681,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round389 — API JSON transport data-only serialization (21 December 2026)
 - [PR #389 — API JSON body hardening](https://github.com/AMMBureau/ammbureau/pull/389) — rejects executable/accessor-backed JSON body values, inherited/class instances, sparse/accessor arrays, cycles and non-JSON values; rejects CR/LF header injection. Exact-head frontend build/tests, navigation, tenant/privacy and recovery governance/artifact checks passed.
+
+## Round392 — Muslim marriage market benchmark expansion (21 December 2026)
+- [Round387 global research refresh](./ROUND387_GLOBAL_MARKET_PRIVACY_AND_AI_GOVERNANCE_RESEARCH_REFRESH_2026-12-21.md) — section 9 now includes vendor-source feature comparisons for Muzz, Salams, Pure Matrimony, Nikah.com and LoveHabibi, a regional bureau research watchlist, and AMMB architecture implications. See [PR #392](https://github.com/AMMBureau/ammbureau/pull/392).
