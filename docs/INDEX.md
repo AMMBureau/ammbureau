@@ -1,3 +1,7 @@
+# Round362 — account-abuse signal prototype and accessor hardening (21 December 2026)
+
+- [Round362 account-abuse signal prototype and accessor hardening](./ROUND362_ACCOUNT_ABUSE_SIGNAL_PROTOTYPE_HARDENING_2026-12-21.md) — PR #362 own-data-property enforcement, prototype-pollution/accessor regression coverage, exact PR-head and post-merge CI evidence, and explicit live-integration limitations.
+
 # Round361 — account-integrity abuse triage policy (21 December 2026)
 
 - [Round361 account-integrity abuse triage policy](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-21.md) — PR #360, corroborated-signal triage, protected-trait exclusion, human-review-only outcome and exact-head CI evidence.
