@@ -60,3 +60,21 @@ test("outbox lifecycle rejects inherited and accessor-backed records before read
   assert.throws(() => claimNotification(queued(), "worker-a", accessorOptions), /ACCESSOR_OPTIONS_REJECTED/);
   assert.equal(getterCalls, 0);
 });
+
+test("outbox timestamps reject coercible objects and boxed strings without invoking getters", () => {
+  let getterCalls = 0;
+  const hostileTimestamp = {};
+  Object.defineProperty(hostileTimestamp, "toString", {
+    enumerable: true,
+    get() {
+      getterCalls += 1;
+      return () => now;
+    },
+  });
+  assert.throws(() => claim(queued(), "worker-a", hostileTimestamp), /INVALID_NOW/);
+  assert.throws(() => claimNotification(queued(), "worker-a", { now: new String(now) }), /INVALID_NOW/);
+  const leased = claim(queued());
+  assert.throws(() => completeNotification(leased, "worker-a", "provider-1", { now: hostileTimestamp }), /INVALID_NOW/);
+  assert.throws(() => failNotification(leased, "worker-a", "TIMEOUT", { now: hostileTimestamp }), /INVALID_NOW/);
+  assert.equal(getterCalls, 0);
+});
