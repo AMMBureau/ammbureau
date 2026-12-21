@@ -115,3 +115,23 @@ test("missing audit evidence, malformed policy and invalid cost are denied", () 
   assert.equal(evaluateAgentAction(action({ estimatedCost: -1 }), policy(), context).reason, "INVALID_COST");
   assert.equal(evaluateAgentAction(null, policy(), context).reason, "INVALID_ACTION");
 });
+
+
+test("approval policy rejects coercible object timestamps without invoking getters", () => {
+  let getterCalls = 0;
+  const hostileTimestamp = {};
+  Object.defineProperty(hostileTimestamp, "toString", {
+    enumerable: true,
+    get() { getterCalls += 1; return () => "2026-12-20T13:00:00.000Z"; },
+  });
+  const proposed = action({ toolName: "introduction.create", risk: "privileged", idempotencyKey: "once" });
+  const approval = {
+    status: "approved", requestId: "request-1", tenantId: "tenant-a", actorId: "agent-a",
+    toolName: "introduction.create", risk: "privileged", idempotencyKey: "once",
+    approvedBy: "human-reviewer", expiresAt: "2026-12-20T13:00:00.000Z",
+  };
+  assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval: { ...approval, expiresAt: hostileTimestamp } }).reason, "APPROVAL_EXPIRED_OR_INVALID");
+  assert.equal(evaluateAgentAction(proposed, policy(), { ...context, now: hostileTimestamp, approval }).reason, "APPROVAL_EXPIRED_OR_INVALID");
+  assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval: { ...approval, expiresAt: new String(approval.expiresAt) } }).reason, "APPROVAL_EXPIRED_OR_INVALID");
+  assert.equal(getterCalls, 0);
+});
