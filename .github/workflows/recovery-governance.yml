@@ -40,6 +40,8 @@ jobs:
         run: node --test scripts/tenant-model-registration-tests.mjs
       - name: Verify active-request index migration preflight
         run: node --test scripts/active-request-index-preflight-tests.mjs
+      - name: Verify account-abuse risk triage policy
+        run: node --test scripts/account-abuse-risk-policy-tests.mjs
 
   recovery-artifact-integrity:
     name: Round118 and Round123 recovery artifact integrity

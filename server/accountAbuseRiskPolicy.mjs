@@ -1,0 +1,72 @@
+/**
+ * Explainable, server-side account-integrity triage policy.
+ *
+ * This module never blocks, suspends, verifies or penalizes an account. It
+ * returns a human-review recommendation only. Callers must supply corroborated
+ * server-side evidence; member-reported allegations alone are not risk signals.
+ * Never pass religion, ethnicity, gender, disability, nationality, marital
+ * status, protected traits or inferred personal characteristics as signals.
+ */
+const SIGNAL_WEIGHTS = Object.freeze({
+  credential_stuffing_pattern: 35,
+  repeated_signup_fingerprint: 25,
+  identity_check_inconsistency: 25,
+  known_automation_signature: 25,
+  high_velocity_account_actions: 20,
+  duplicate_profile_content: 15,
+  repeated_contact_verification_failure: 10,
+  disposable_email_domain: 5,
+});
+
+const EVIDENCE_REF = /^[A-Za-z0-9._:-]{8,128}$/;
+
+export function evaluateAccountAbuseRisk({ signals = [] } = {}) {
+  if (!Array.isArray(signals)) {
+    throw new TypeError('Account-integrity signals must be an array.');
+  }
+
+  const accepted = new Map();
+  for (const signal of signals) {
+    if (!signal || typeof signal !== 'object' || Array.isArray(signal)) {
+      throw new TypeError('Each account-integrity signal must be an object.');
+    }
+    if (typeof signal.code !== 'string' || !Object.hasOwn(SIGNAL_WEIGHTS, signal.code)) {
+      throw new TypeError('Unknown account-integrity signal code.');
+    }
+    if (signal.corroborated !== true) {
+      throw new TypeError('Only corroborated server-side signals may be evaluated.');
+    }
+    if (typeof signal.evidenceRef !== 'string' || !EVIDENCE_REF.test(signal.evidenceRef)) {
+      throw new TypeError('Each signal requires an opaque evidence reference.');
+    }
+    // One contribution per signal family per evaluation prevents repeated
+    // copies of the same event from inflating a member's score.
+    if (!accepted.has(signal.code)) {
+      accepted.set(signal.code, Object.freeze({
+        code: signal.code,
+        weight: SIGNAL_WEIGHTS[signal.code],
+        evidenceRef: signal.evidenceRef,
+      }));
+    }
+  }
+
+  const evidence = [...accepted.values()];
+  const score = Math.min(100, evidence.reduce((total, item) => total + item.weight, 0));
+  const level = score >= 50 ? 'expedited_human_review' : score >= 20 ? 'human_review' : 'routine';
+  const recommendation = level === 'expedited_human_review'
+    ? 'Prioritize trained human review; preserve evidence and allow member response.'
+    : level === 'human_review'
+      ? 'Queue for trained human review before any adverse account action.'
+      : 'No additional review is indicated by these signals alone.';
+
+  return Object.freeze({
+    score,
+    level,
+    recommendation,
+    action: level === 'routine' ? 'no_automated_action' : 'human_review_only',
+    evidence,
+    automatedEnforcement: false,
+  });
+}
+
+export const accountAbuseRiskSignalCodes = Object.freeze(Object.keys(SIGNAL_WEIGHTS));
