@@ -135,3 +135,37 @@ test("approval policy rejects coercible object timestamps without invoking gette
   assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval: { ...approval, expiresAt: new String(approval.expiresAt) } }).reason, "APPROVAL_EXPIRED_OR_INVALID");
   assert.equal(getterCalls, 0);
 });
+
+
+test("agent policy rejects non-enumerable authority fields in action, policy, context and approval", () => {
+  const hiddenAction = action();
+  Object.defineProperty(hiddenAction, "tenantId", { value: "tenant-a", enumerable: false });
+  assert.equal(evaluateAgentAction(hiddenAction, policy(), context).reason, "INVALID_ACTION");
+
+  const hiddenPolicy = policy();
+  Object.defineProperty(hiddenPolicy, "killSwitchEnabled", { value: false, enumerable: false });
+  assert.equal(evaluateAgentAction(action(), hiddenPolicy, context).reason, "INVALID_POLICY");
+
+  const hiddenContext = { ...context };
+  Object.defineProperty(hiddenContext, "auditEventId", { value: "audit-1", enumerable: false });
+  assert.equal(evaluateAgentAction(action(), policy(), hiddenContext).reason, "INVALID_CONTEXT");
+
+  const proposed = action({ toolName: "introduction.create", risk: "privileged", idempotencyKey: "once" });
+  const approval = {
+    status: "approved", requestId: "request-1", tenantId: "tenant-a", actorId: "agent-a",
+    toolName: "introduction.create", risk: "privileged", idempotencyKey: "once",
+    approvedBy: "human-reviewer", expiresAt: "2026-12-20T13:00:00.000Z",
+  };
+  Object.defineProperty(approval, "status", { value: "approved", enumerable: false });
+  assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval }).reason, "INVALID_APPROVAL");
+});
+
+test("agent policy allowlists reject non-enumerable numeric entries", () => {
+  const hiddenAllowedTools = ["member.lookup"];
+  Object.defineProperty(hiddenAllowedTools, "0", { value: "member.lookup", enumerable: false });
+  assert.equal(evaluateAgentAction(action(), { ...policy(), allowedTools: hiddenAllowedTools }, context).reason, "INVALID_POLICY");
+
+  const hiddenApprovalRisks = ["privileged"];
+  Object.defineProperty(hiddenApprovalRisks, "0", { value: "privileged", enumerable: false });
+  assert.equal(evaluateAgentAction(action(), { ...policy(), approvalRequiredFor: hiddenApprovalRisks }, context).reason, "INVALID_POLICY");
+});
