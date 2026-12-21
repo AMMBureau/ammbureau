@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createAgentRun, transitionAgentRun, isAgentRunTerminal } from "./agentExecutionLifecycle.mjs";
+import { evaluateAgentAction } from "./agentPolicyContract.mjs";
 const ctx = { now: "2026-12-20T12:00:00.000Z", auditEventId: "audit-1" };
 const requester = { id: "member-1", tenantId: "tenant-1", role: "member" };
 const worker = { id: "worker-1", tenantId: "tenant-1", role: "agent-worker" };
@@ -282,4 +283,39 @@ test("approval expiry rejects malformed persisted approval identity", () => {
   assert.throws(() => transitionAgentRun({ ...approved, approval: { ...approved.approval, id: "" } }, command, system, expiredContext), /INVALID_APPROVAL_ID/);
   assert.throws(() => transitionAgentRun({ ...approved, approval: { ...approved.approval, approvedBy: "" } }, command, system, expiredContext), /INVALID_APPROVAL_APPROVED_BY/);
   assert.throws(() => transitionAgentRun({ ...approved, approval: { ...approved.approval, approvedBy: requester.id } }, command, system, expiredContext), /AGENT_APPROVAL_NOT_INDEPENDENT/);
+});
+
+test("agent policy and execution lifecycle enforce the same fail-closed kill-switch contract", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const action = {
+    tenantId: "tenant-1", actorId: "member-1", toolName: "profile.read",
+    requestId: "run-1", risk: "read", estimatedCost: 1,
+  };
+  const policy = {
+    allowedTools: ["profile.read"], maxRisk: "read",
+    maxCostPerAction: 2,
+  };
+  for (const killSwitchEnabled of [true, undefined]) {
+    const evaluated = evaluateAgentAction(action, { ...policy, killSwitchEnabled }, {
+      auditEventId: "audit-1", remainingBudget: 5, now: ctx.now,
+    });
+    assert.equal(evaluated.decision, "deny");
+    assert.equal(evaluated.reason, "AGENT_KILL_SWITCH_ACTIVE");
+    assert.throws(() => step(queued, "start", worker, {
+      leaseId: "lease-cross-layer",
+      leaseExpiresAt: "2026-12-20T12:10:00.000Z",
+    }, {
+      killSwitchEnabled, policyDecision: "allow", budgetReserved: true,
+    }), /AGENT_KILL_SWITCH_ACTIVE/);
+  }
+  const enabled = evaluateAgentAction(action, { ...policy, killSwitchEnabled: false }, {
+    auditEventId: "audit-1", remainingBudget: 5, now: ctx.now,
+  });
+  assert.equal(enabled.decision, "allow");
+  assert.equal(step(queued, "start", worker, {
+    leaseId: "lease-cross-layer-safe",
+    leaseExpiresAt: "2026-12-20T12:10:00.000Z",
+  }, {
+    killSwitchEnabled: false, policyDecision: enabled.decision, budgetReserved: true,
+  }).status, "running");
 });
