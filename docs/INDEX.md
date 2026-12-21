@@ -1,3 +1,7 @@
+# Round372 — tenant query inspection accessor hardening (21 December 2026)
+
+- [Round372 tenant query inspection accessor and hidden-key hardening](./ROUND372_TENANT_QUERY_INSPECTION_ACCESSOR_AND_HIDDEN_KEY_HARDENING_2026-12-21.md) — descriptor-based inspection, hostile getter regression tests and exact-head/post-merge CI evidence.
+
 # Round371 — verified historical archive recovery (21 December 2026)
 
 - [Round371 verified archive recovery and pairwise reconciliation](./ROUND371_VERIFIED_ARCHIVE_RECOVERY_AND_PAIRWISE_RECONCILIATION_2026-12-21.md) — exact archive hashes, ZIP integrity, offline test reruns, pairwise path/hash comparisons, build blockers and safe integration sequence.
