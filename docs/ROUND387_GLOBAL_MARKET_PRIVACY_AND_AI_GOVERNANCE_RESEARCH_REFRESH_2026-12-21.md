@@ -111,3 +111,39 @@ Sources:
 ## Implementation status boundary
 
 This research does not implement legal compliance. It does not establish AMMB's regulator registrations, annual filing status, DPIAs, transfer agreements, security certification or AI Act classification. All 97 AMMB requirements remain **UNVERIFIED — NOT ACCEPTED** until mapped to integrated source, tests, runtime evidence and accountable acceptance. Production remains **NO-GO**.
+
+## 9. Muslim marriage market benchmark — current vendor-published feature signals
+
+This is a product-positioning scan, not an independent quality, safety, security, user-outcome or Shariah-compliance audit. Feature descriptions and success metrics below are vendor-published and should be treated as claims until independently validated.
+
+| Platform | Vendor-published product signals | Implication for AMMB |
+|---|---|---|
+| Muzz | Selfie verification and optional ID verification; photo/profile visibility controls; Wali/chaperone participation; targeted filters; voice/video; screenshot protection claims. | Baseline expectations include layered verification, privacy controls and optional Wali involvement. AMMB should add bureau case accountability, auditable delegated authority and regional operations. |
+| Salams | Combines marriage/dating, friendship and networking verticals; swipe-based discovery; broad social/community positioning. | AMMB should remain explicitly marriage-intent and bureau-governed, while chapters and community services can provide a separate, moderated community layer. |
+| Pure Matrimony | Vendor describes multi-step profile verification/manual approval, marriage-focused communication, optional Wali chat, detailed profiles and mosque/local matchmaking partnerships. | Strong reference for intentional matching, Wali-friendly journeys and mosque/community relationships. AMMB can differentiate with multi-bureau tenant controls, service workflows, appeals and accountable staff actions. |
+| Nikah.com | Vendor describes profile approval, partner preferences, search across multiple parameters, daily matches, shortlist/block tools and privacy controls for contact details. | Benchmark structured search, profile review, member-controlled contact release and shortlist/block lifecycle. |
+| LoveHabibi | Positions itself for Arab, Muslim and Arab-Christian singles across international regions, with a broader dating/friendship/marriage positioning. | Benchmark international reach and culturally aware discovery, but maintain AMMB's clearly stated adult marriage-bureau purpose and consent-led eligibility. |
+
+Primary vendor sources:
+- Muzz product and safety features: https://muzz.com/us/en/ and https://play.google.com/store/apps/details?id=com.muzmatch.muzmatchapp
+- Salams Google Play listing: https://play.google.com/store/apps/details?id=com.minderapps.minder
+- Pure Matrimony product/about pages: https://purematrimony.com/about-us and https://purematrimony.com/muslim-marriage-app
+- Nikah.com profile approval and search FAQs: https://www.nikah.com/supports/faqHelp and privacy: https://nikah.com/help/privacy
+- LoveHabibi: https://www.lovehabibi.com/
+
+### Regional and community-service research watchlist
+
+Continue direct, evidence-led research on Barakameet, MyNikahGuide, NikahNamah, Uganda Muslim Marriage Bureau (including mosque/community operations in Kampala), and Noble Marriage Uganda. These names remain a regional research watchlist; this refresh does not assert current feature sets, market share, registration status, operational quality or endorsements for them.
+
+### Product architecture conclusions
+
+1. **Trust layer:** profile verification must be explainable and layered; selfie/ID checks are signals, not proof of suitability or guaranteed safety.
+2. **Consent layer:** profile, photo, contact, family and Wali sharing require separate purposes, granular controls, expiry/revocation and audit history.
+3. **Introduction layer:** replace unbounded engagement loops with explicit marriage-intent requests, acceptance/decline, structured next steps, human assistance and outcome tracking.
+4. **Wali/family layer:** delegated access must be invited, verified, scoped, visible to the member, revocable and independently auditable; no silent family access.
+5. **Bureau layer:** multi-tenant bureau workspaces, staff roles, assignment, SLAs, moderation, complaints and appeals are core differentiators—not optional admin add-ons.
+6. **Community layer:** chapters, mosque partnerships, events, education and services should be tenant-scoped, moderated and consent-aware, not mixed into private member discovery by default.
+7. **Privacy layer:** minimize disclosure, keep sensitive data out of broad discovery projections, provide rights workflows and human reconsideration of significant automated decisions.
+8. **AI layer:** use AI for bounded assistance, safety triage and explainable recommendations under human governance; do not let unreviewed model output make final significant marriage or eligibility decisions.
+
+No competitor's vendor claims establish AMMB compliance or operational acceptance. All 97 requirements remain **UNVERIFIED — NOT ACCEPTED** and production remains **NO-GO**.
