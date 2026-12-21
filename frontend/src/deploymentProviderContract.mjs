@@ -14,7 +14,7 @@ function assertPlainDataRecord(value, code) {
   if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
   for (const key of Reflect.ownKeys(value)) {
     const descriptor = Object.getOwnPropertyDescriptor(value, key);
-    if (!descriptor || !Object.hasOwn(descriptor, "value")) throw new TypeError(code);
+    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
   }
 }
 
