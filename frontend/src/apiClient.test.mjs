@@ -103,3 +103,37 @@ test("fails closed when an unsafe request has no CSRF token", async () => {
   await assert.rejects(client.request("/api/member/profile", { method: "POST", body: {} }), { code: "CSRF_TOKEN_UNAVAILABLE" });
   assert.equal(calls, 0);
 });
+
+
+test("rejects accessor-backed and inherited API client options without executing getters", () => {
+  let calls = 0;
+  const options = {};
+  Object.defineProperty(options, "fetchImpl", { enumerable: true, get() { calls += 1; return async () => jsonResponse({}); } });
+  assert.throws(() => createApiClient(options), (error) => error instanceof ApiError && error.code === "INVALID_API_OPTIONS");
+  assert.equal(calls, 0);
+
+  const inherited = Object.create({ fetchImpl: async () => jsonResponse({}) });
+  assert.throws(() => createApiClient(inherited), (error) => error instanceof ApiError && error.code === "INVALID_API_OPTIONS");
+});
+
+test("rejects accessor-backed request options and headers without executing getters", async () => {
+  let calls = 0;
+  const client = createApiClient({ fetchImpl: async () => { calls += 1; return jsonResponse({}); } });
+  const options = {};
+  Object.defineProperty(options, "method", { enumerable: true, get() { calls += 100; return "POST"; } });
+  await assert.rejects(client.request("/api/member/profile", options), (error) => error instanceof ApiError && error.code === "INVALID_REQUEST_OPTIONS");
+
+  const headers = {};
+  Object.defineProperty(headers, "X-Trace-Id", { enumerable: true, get() { calls += 1000; return "trace"; } });
+  await assert.rejects(client.request("/api/member/profile", { headers }), (error) => error instanceof ApiError && error.code === "INVALID_HEADERS");
+  assert.equal(calls, 0);
+});
+
+test("rejects inherited request options and non-string methods before network access", async () => {
+  let calls = 0;
+  const client = createApiClient({ fetchImpl: async () => { calls += 1; return jsonResponse({}); } });
+  const inherited = Object.create({ method: "POST" });
+  await assert.rejects(client.request("/api/member/profile", inherited), (error) => error instanceof ApiError && error.code === "INVALID_REQUEST_OPTIONS");
+  await assert.rejects(client.request("/api/member/profile", { method: { toString() { calls += 100; return "GET"; } } }), (error) => error instanceof ApiError && error.code === "INVALID_METHOD");
+  assert.equal(calls, 0);
+});
