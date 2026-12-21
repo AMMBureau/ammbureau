@@ -247,3 +247,11 @@ PR [#391](https://github.com/AMMBureau/ammbureau/pull/391) merged as `cbf3c5bf88
 PR [#392](https://github.com/AMMBureau/ammbureau/pull/392) merged as `142d4a138ccedfd19e40aa4b32e70271998bfe31`. Section 9 of the [Round387 global research refresh](./ROUND387_GLOBAL_MARKET_PRIVACY_AND_AI_GOVERNANCE_RESEARCH_REFRESH_2026-12-21.md) now compares vendor-published features from Muzz, Salams, Pure Matrimony, Nikah.com and LoveHabibi, records African/regional bureau research leads, and translates market signals into architecture actions for trust, consent, Wali delegation, introductions, community, privacy and governed AI. Vendor claims are not independently validated and do not establish AMMB compliance or operational acceptance.
 
 Production remains **NO-GO**; all 97 requirements remain **UNVERIFIED — NOT ACCEPTED**.
+
+## 19. Round 394 Round31–Round38 patch lineage recovery — 21 December 2026
+
+PR [#394](https://github.com/AMMBureau/ammbureau/pull/394) merged as `e2327fa9651207830dfcd65b387b5738c75df701`. The [Round394 report](./ROUND394_ROUND31_TO_ROUND38_PATCH_LINEAGE_AND_REPLAY_GATE_2026-12-21.md) records the eight retrieved patch ZIP hashes and CRC checks, validates Round32/34/35 manifest-listed payload hashes, and documents the candidate-only improvements to evidence storage, moderation step-up, tenant backfill, raw MongoDB access and aggregation safety.
+
+The Round31 manifest points to a Round30 source patch ZIP with expected SHA-256 `a9df069e7f199c67efbda1f13078e8df3a3127967a57e426e95c9030b5d71210`. That Round30 archive and its Round29 predecessor are not present in the inspected Library inventory. The later patch chain therefore cannot be safely replayed or merged onto Round20/main yet.
+
+**Boundary:** archive integrity and manifest checks do not reconstruct the missing parent source. Do not apply these deltas by filename alone. Production remains **NO-GO** and all 97 requirements remain **UNVERIFIED — NOT ACCEPTED**.

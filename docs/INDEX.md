@@ -684,3 +684,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round392 — Muslim marriage market benchmark expansion (21 December 2026)
 - [Round387 global research refresh](./ROUND387_GLOBAL_MARKET_PRIVACY_AND_AI_GOVERNANCE_RESEARCH_REFRESH_2026-12-21.md) — section 9 now includes vendor-source feature comparisons for Muzz, Salams, Pure Matrimony, Nikah.com and LoveHabibi, a regional bureau research watchlist, and AMMB architecture implications. See [PR #392](https://github.com/AMMBureau/ammbureau/pull/392).
+
+## Round394 — Round31–Round38 patch lineage and replay gate (21 December 2026)
+- [Round394 patch lineage report](./ROUND394_ROUND31_TO_ROUND38_PATCH_LINEAGE_AND_REPLAY_GATE_2026-12-21.md) — verifies eight Round31–Round38 patch ZIPs and records their security scope and exact parent relationships. Round29 and Round30 source patch archives remain missing, so the chain must not be replayed onto another source snapshot.
