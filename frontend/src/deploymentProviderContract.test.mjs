@@ -134,3 +134,35 @@ test("production approvals must be explicit own properties, not inherited protot
     ...production, approvals: null,
   }), /PRODUCTION_APPROVAL_MISSING:security/);
 });
+
+test("production approval evidence rejects accessor properties without executing getters", () => {
+  const productionInput = input({
+    environment: "production",
+    configurationReferences: {
+      DATABASE_URL: "secret://tenant-1/production/database-url",
+      APP_ORIGIN: "config://tenant-1/production/app-origin",
+    },
+  });
+  let getterCalls = 0;
+  const approvals = { privacy: true, operations: true, release: true };
+  Object.defineProperty(approvals, "security", {
+    enumerable: true,
+    configurable: false,
+    get() { getterCalls += 1; return true; },
+  });
+  assert.throws(() => createDeploymentPlan(productionInput, adapter, {
+    ...production, approvals,
+  }), /PRODUCTION_APPROVAL_MISSING:security/);
+  assert.equal(getterCalls, 0);
+});
+
+test("configuration reference accessors are rejected without executing getters", () => {
+  let getterCalls = 0;
+  const references = {};
+  Object.defineProperty(references, "DATABASE_URL", {
+    enumerable: true,
+    get() { getterCalls += 1; return "secret://tenant-1/staging/database-url"; },
+  });
+  assert.throws(() => createDeploymentPlan(input({ configurationReferences: references }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
+  assert.equal(getterCalls, 0);
+});
