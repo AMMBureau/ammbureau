@@ -1,38 +1,107 @@
 /** Explicit allowlist for member discovery responses. */
 const DISCOVERY_FIELDS = ['age', 'gender', 'country', 'region', 'language', 'bio', 'deenValues', 'familyBackground', 'marriageGoals'];
-const hasOwn = (value, key) => value !== null && (typeof value === 'object' || typeof value === 'function') && Object.hasOwn(value, key);
+
+function isRecordObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isPlainRecord(value) {
+  if (!isRecordObject(value)) return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+
+/** Read an own enumerable data property without executing caller code. */
+function readOwnData(record, key) {
+  if (!isRecordObject(record) || !Object.hasOwn(record, key)) {
+    return { present: false, valid: true, value: undefined };
+  }
+  const descriptor = Object.getOwnPropertyDescriptor(record, key);
+  if (!descriptor || !Object.hasOwn(descriptor, 'value') || descriptor.enumerable !== true) {
+    return { present: true, valid: false, value: undefined };
+  }
+  return { present: true, valid: true, value: descriptor.value };
+}
+
+/**
+ * Convert a Mongoose-like document without reading an accessor-backed
+ * toObject property. The method may be inherited from the document prototype,
+ * as it is for ordinary Mongoose documents.
+ */
+function toPlainMemberRecord(member) {
+  if (!isRecordObject(member)) return null;
+
+  let cursor = member;
+  while (cursor && cursor !== Object.prototype) {
+    const descriptor = Object.getOwnPropertyDescriptor(cursor, 'toObject');
+    if (descriptor) {
+      if (!Object.hasOwn(descriptor, 'value') || typeof descriptor.value !== 'function') return null;
+      let converted;
+      try {
+        converted = Reflect.apply(descriptor.value, member, []);
+      } catch {
+        return null;
+      }
+      return isPlainRecord(converted) ? converted : null;
+    }
+    cursor = Object.getPrototypeOf(cursor);
+  }
+
+  // Custom prototypes are allowed for compatibility, but inherited fields
+  // never contribute: every consumed value is still read as an own data field.
+  return member;
+}
+
+function ownBoolean(record, key) {
+  const entry = readOwnData(record, key);
+  return entry.valid && entry.value === true;
+}
 
 export function projectDiscoverableMember(member) {
-  const source = typeof member?.toObject === 'function' ? member.toObject() : member ?? {};
-  // Visibility and consent must be explicit persisted properties. Inherited
-  // values are never evidence of a member's privacy choice.
-  if (!hasOwn(source, 'profileVisibility') || source.profileVisibility !== 'members') return null;
+  const source = toPlainMemberRecord(member);
+  if (!source) return null;
 
-  const visibility = hasOwn(source, 'discoveryFieldVisibility') && source.discoveryFieldVisibility && typeof source.discoveryFieldVisibility === 'object'
-    ? source.discoveryFieldVisibility
-    : {};
+  // Visibility must be an explicit own data value; malformed/accessor-backed
+  // visibility is a denial, never a reason to expose the profile.
+  const profileVisibility = readOwnData(source, 'profileVisibility');
+  if (!profileVisibility.valid || profileVisibility.value !== 'members') return null;
+
+  const visibilityEntry = readOwnData(source, 'discoveryFieldVisibility');
+  const visibility = visibilityEntry.valid && isRecordObject(visibilityEntry.value)
+    ? visibilityEntry.value
+    : null;
   const legacy = {
-    bio: hasOwn(source, 'discoveryBioVisible') && source.discoveryBioVisible === true,
-    deenValues: hasOwn(source, 'discoveryDeenVisible') && source.discoveryDeenVisible === true,
-    familyBackground: hasOwn(source, 'discoveryFamilyVisible') && source.discoveryFamilyVisible === true,
-    marriageGoals: hasOwn(source, 'discoveryGoalsVisible') && source.discoveryGoalsVisible === true,
+    bio: ownBoolean(source, 'discoveryBioVisible'),
+    deenValues: ownBoolean(source, 'discoveryDeenVisible'),
+    familyBackground: ownBoolean(source, 'discoveryFamilyVisible'),
+    marriageGoals: ownBoolean(source, 'discoveryGoalsVisible'),
   };
 
   // Identity is also copied only from own data properties. Internal account
   // identifiers are deliberately excluded from public discovery output.
+  const id = readOwnData(source, '_id');
+  const displayName = readOwnData(source, 'displayName');
   const result = {
-    _id: hasOwn(source, '_id') ? source._id : undefined,
-    displayName: hasOwn(source, 'displayName') ? source.displayName : undefined,
+    _id: id.valid ? id.value : undefined,
+    displayName: displayName.valid ? displayName.value : undefined,
   };
+
   for (const field of DISCOVERY_FIELDS) {
-    // Only an own, explicit field-level setting may override the legacy
-    // consent fallback. Inherited values are not member consent or profile data.
-    const hasFieldSetting = hasOwn(visibility, field);
-    const optedIn = hasFieldSetting ? visibility[field] === true : legacy[field] === true;
-    if (optedIn && hasOwn(source, field) && source[field] !== undefined) result[field] = source[field];
+    // A present but malformed field-level setting is an explicit denial.
+    // Inherited and accessor-backed values never establish member consent.
+    const setting = visibility ? readOwnData(visibility, field) : { present: false, valid: false };
+    const optedIn = setting.present
+      ? setting.valid && setting.value === true
+      : legacy[field] === true;
+    if (!optedIn) continue;
+
+    const value = readOwnData(source, field);
+    if (value.valid && value.present && value.value !== undefined) result[field] = value.value;
   }
+
   return Object.fromEntries(Object.entries(result).filter(([, value]) => value !== undefined));
 }
+
 export function escapeDiscoveryFilter(value) {
   return String(value).replace(/[.*+?^{}()|[\]\\$]/g, '\\$&');
 }

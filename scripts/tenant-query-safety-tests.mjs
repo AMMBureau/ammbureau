@@ -309,3 +309,60 @@ test('tenant update policy rejects nested array accessors and sparse arrays with
   customArray.push({ displayName: 'member' });
   assert.equal(hasUnsafeTenantUpdate({ $set: { members: customArray } }), true);
 });
+
+
+test('discovery projection rejects accessor-backed visibility and toObject without invoking getters', () => {
+  let calls = 0;
+  const visibility = { displayName: 'Member' };
+  Object.defineProperty(visibility, 'profileVisibility', {
+    enumerable: true,
+    get() { calls += 1; return 'members'; },
+  });
+  assert.equal(projectDiscoverableMember(visibility), null);
+
+  const accessorDocument = {};
+  Object.defineProperty(accessorDocument, 'toObject', {
+    get() { calls += 1; return () => discoveryProfile; },
+  });
+  assert.equal(projectDiscoverableMember(accessorDocument), null);
+  assert.equal(calls, 0, 'visibility and document conversion accessors must never execute');
+});
+
+test('discovery projection rejects accessor-backed consent and profile values without invoking getters', () => {
+  let calls = 0;
+  const fieldVisibility = {};
+  Object.defineProperty(fieldVisibility, 'age', {
+    enumerable: true,
+    get() { calls += 1; return true; },
+  });
+  const source = {
+    ...discoveryProfile,
+    discoveryFieldVisibility: fieldVisibility,
+  };
+  Object.defineProperty(source, 'discoveryBioVisible', {
+    enumerable: true,
+    get() { calls += 1; return true; },
+  });
+  Object.defineProperty(source, 'age', {
+    enumerable: true,
+    get() { calls += 1; return 99; },
+  });
+  Object.defineProperty(source, 'bio', {
+    enumerable: true,
+    get() { calls += 1; return 'secret'; },
+  });
+
+  const projected = projectDiscoverableMember(source);
+  assert.deepEqual(projected, { _id: 'profile', displayName: 'Member' });
+  assert.equal(calls, 0, 'consent and profile accessors must never execute');
+});
+
+test('discovery projection preserves inherited Mongoose-like toObject methods', () => {
+  class MongooseLikeDocument {
+    toObject() {
+      return { ...discoveryProfile, discoveryFieldVisibility: { country: true } };
+    }
+  }
+  const projected = projectDiscoverableMember(new MongooseLikeDocument());
+  assert.equal(projected.country, 'Uganda');
+});
