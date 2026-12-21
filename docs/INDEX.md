@@ -1,3 +1,8 @@
+# Round371 — verified historical archive recovery (21 December 2026)
+
+- [Round371 verified archive recovery and pairwise reconciliation](./ROUND371_VERIFIED_ARCHIVE_RECOVERY_AND_PAIRWISE_RECONCILIATION_2026-12-21.md) — exact archive hashes, ZIP integrity, offline test reruns, pairwise path/hash comparisons, build blockers and safe integration sequence.
+- [Recovery archive verification manifest](./RECOVERY_ARCHIVE_VERIFICATION_2026-12-21.csv) — machine-readable archive hashes, entry counts, test outcomes and classification.
+
 # Round368 — immutable tenant context snapshot hardening (21 December 2026)
 
 - [Round368 immutable tenant context snapshot hardening](./ROUND368_IMMUTABLE_TENANT_CONTEXT_SNAPSHOT_HARDENING_2026-12-21.md) — tenant scope validation, frozen AsyncLocalStorage snapshot, regression tests and CI evidence.
