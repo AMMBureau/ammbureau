@@ -1,3 +1,7 @@
+# Round346 — agent safety and source recovery revalidation (20 December 2026)
+
+- [Round346 agent safety and source recovery revalidation](./ROUND346_AGENT_SAFETY_AND_SOURCE_RECOVERY_REVALIDATION_2026-12-20.md) — merged kill-switch and approval-risk hardening, exact PR-head CI evidence, independent Round20/Round23 archive checksums, manifest-verified overlay comparison, research baseline and remaining source/runtime gates.
+
 # Round344 — current ecosystem implementation audit (20 December 2026)
 
 - [Round344 current ecosystem implementation audit](./ROUND344_CURRENT_ECOSYSTEM_IMPLEMENTATION_AUDIT_2026-12-20.md) — audits canonical main commit `01808f5a091000fce8d418ef670705274ebd1be8`, distinguishes frontend preview and source contracts from live runtime, records the successful Round343 governance workflow, open draft PR holds, historical recovery blockers, parallel workstreams and production NO-GO gates.
