@@ -1,3 +1,7 @@
+## Round426 — whole-ecosystem global research refresh (21 December 2026)
+
+[Round426 research](docs/ROUND426_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_REFRESH_2026-12-21.md) expands the ecosystem map, refreshes competitor and NIST/OWASP evidence, records the AISVS upstream version discrepancy, and maps legal, identity, agent, tenant, MAC/MAD and operational research to implementation actions.
+
 ## Round424 — implementation delivery and whole-ecosystem checkpoint (21 December 2026)
 
 [Round424 checkpoint](docs/ROUND424_IMPLEMENTATION_DELIVERY_AND_WHOLE_ECOSYSTEM_CHECKPOINT_2026-12-21.md) records merged frontend API path hardening, exact PR-head CI evidence, the Round423 research update, current module implementation boundaries, backlog and production release gates.
