@@ -1,3 +1,7 @@
+# Round350 — global ecosystem research and parallel hardening (21 December 2026)
+
+- [Round350 global ecosystem status and parallel hardening](./ROUND350_GLOBAL_ECOSYSTEM_STATUS_AND_PARALLEL_HARDENING_2026-12-21.md) — refreshes the 15-domain global ecosystem map, competitor and regulatory research, canonical implementation/runtime boundaries, PR #335 agent persisted-run integrity merge, PR #336 MAC approval prototype hardening merge, exact CI evidence, Library source-payload search and production NO-GO gates.
+
 # Whole ecosystem global research and live implementation audit — 20 December 2026
 
 - [Whole ecosystem global research and live implementation audit](./WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_STATUS_2026-12-20.md) — current canonical source inventory, competitor/standards research, implementation evidence, parallel workstreams, open blockers and production release gates.
