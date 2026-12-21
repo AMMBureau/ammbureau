@@ -1,3 +1,7 @@
+# Round344 — current ecosystem implementation audit (20 December 2026)
+
+- [Round344 current ecosystem implementation audit](./ROUND344_CURRENT_ECOSYSTEM_IMPLEMENTATION_AUDIT_2026-12-20.md) — audits canonical main commit `01808f5a091000fce8d418ef670705274ebd1be8`, distinguishes frontend preview and source contracts from live runtime, records the successful Round343 governance workflow, open draft PR holds, historical recovery blockers, parallel workstreams and production NO-GO gates.
+
 ## Round343 — global Muslim matrimony benchmark refresh — 20 December 2026
 - [Round343 vendor benchmark addendum](./ROUND333_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_2026-12-20.md#round343--global-muslim-matrimony-benchmark-refresh-20-december-2026) — refreshes vendor-described positioning for Muzz, Salams, Pure Matrimony, Zauj and Nikah.com. Market statistics are explicitly attributed to vendors; no independent audit or market-share claim is made.
 
