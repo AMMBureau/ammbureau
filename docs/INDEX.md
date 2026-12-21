@@ -1,3 +1,7 @@
+# Round440 — exact Round20/Iteration16 source inventory comparison (21 December 2026)
+
+- [Round20/Iteration16 exact source inventory comparison](./ROUND20_ITERATION16_EXACT_SOURCE_INVENTORY_COMPARISON_2026-12-21.md) — independently reproduces the 66 byte-different shared paths, 119 Round20-only paths and 49 Iteration16-only paths, with archive hashes and explicit source-promotion safety boundary.
+
 # Round439 — live ecosystem implementation and parallel execution checkpoint (21 December 2026)
 
 - [Round439 live ecosystem implementation and parallel execution checkpoint](./ROUND439_LIVE_ECOSYSTEM_IMPLEMENTATION_AND_PARALLEL_EXECUTION_CHECKPOINT_2026-12-21.md) — fresh 624-entry main-tree inventory, preview/backend implementation boundaries, recovery PR holds, nine parallel delivery tracks and production release gates.
