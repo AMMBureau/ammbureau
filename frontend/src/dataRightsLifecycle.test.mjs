@@ -84,3 +84,26 @@ test("every actor must carry a tenant scope, including the subject and system wo
   const processing = step(approved, "begin-processing", officer);
   assert.throws(() => step(processing, "complete", { id: system.id, role: "system" }, { completionEvidenceId: "receipt-unscoped" }), /INVALID_ACTOR_TENANT_ID/);
 });
+
+test("processing can begin only from an evidence-backed approval and retry only from a failed request", () => {
+  const reviewed = step(request("export"), "start-review", officer);
+  const approved = step(reviewed, "approve", officer, { evidenceId: "approval-evidence" });
+  const missingApprovalEvidence = { ...approved };
+  delete missingApprovalEvidence.decisionEvidenceId;
+  assert.throws(() => step(missingApprovalEvidence, "begin-processing", officer), /INVALID_DECISION_EVIDENCE_ID/);
+  assert.throws(() => step(approved, "retry", officer, {}, { maxAttempts: 3 }), /PROCESSING_NOT_ALLOWED/);
+  const processing = step(approved, "begin-processing", officer);
+  const failed = step(processing, "fail", officer, { reasonCode: "PROVIDER_UNAVAILABLE" });
+  assert.throws(() => step(failed, "begin-processing", officer, {}, { maxAttempts: 3 }), /PROCESSING_NOT_ALLOWED/);
+  const missingFailureReason = { ...failed };
+  delete missingFailureReason.failureReasonCode;
+  assert.throws(() => step(missingFailureReason, "retry", officer, {}, { maxAttempts: 3 }), /INVALID_FAILURE_REASON_CODE/);
+  assert.equal(step(failed, "retry", officer, {}, { maxAttempts: 3 }).status, "processing");
+});
+
+test("malformed persisted attempt counters fail closed instead of resetting retry limits", () => {
+  const approved = step(step(request("export"), "start-review", officer), "approve", officer, { evidenceId: "approval-evidence-attempts" });
+  for (const attempts of [-1, 1.5, "2", Number.NaN]) {
+    assert.throws(() => step({ ...approved, attempts }, "begin-processing", officer), /INVALID_ATTEMPTS/);
+  }
+});
