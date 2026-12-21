@@ -40,7 +40,10 @@ export function createDeploymentPlan(input, adapter, context = {}) {
   if (!references || typeof references !== "object" || Array.isArray(references)) throw new TypeError("INVALID_CONFIGURATION_REFERENCES");
   // A null-prototype map prevents inherited property names from being treated as configuration keys.
   const safeReferences = Object.create(null);
-  for (const [key, value] of Object.entries(references)) {
+  const referenceDescriptors = Object.getOwnPropertyDescriptors(references);
+  for (const [key, descriptor] of Object.entries(referenceDescriptors)) {
+    if (!Object.hasOwn(descriptor, "value")) throw new Error("RAW_SECRET_OR_INVALID_REFERENCE");
+    const value = descriptor.value;
     const scopedPrefix = typeof value === "string"
       ? value.startsWith("secret://") ? `secret://${input.tenantId}/${input.environment}/`
         : value.startsWith("config://") ? `config://${input.tenantId}/${input.environment}/`
@@ -62,9 +65,10 @@ export function createDeploymentPlan(input, adapter, context = {}) {
       throw new TypeError("INVALID_PRODUCTION_APPROVALS");
     }
     for (const gate of ["security", "privacy", "operations", "release"]) {
-      // Approval gates must be explicit own properties; inherited truthy values
-      // are not evidence that a release approver signed off this plan.
-      if (!Object.hasOwn(approvals, gate) || approvals[gate] !== true) {
+      // Only a plain own data property is evidence. Accessors can execute code
+      // during validation and are not an approval record.
+      const descriptor = Object.getOwnPropertyDescriptor(approvals, gate);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || descriptor.value !== true) {
         throw new Error("PRODUCTION_APPROVAL_MISSING:" + gate);
       }
     }
