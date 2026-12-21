@@ -53,6 +53,9 @@ test("configuration and secret references must match the plan tenant and environ
   assert.throws(() => createDeploymentPlan(input({
     configurationReferences: { DATABASE_URL: "config://tenant-1/staging/" },
   }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
+  assert.throws(() => createDeploymentPlan(input({
+    configurationReferences: { DATABASE_URL: "secret://tenant-1/staging//database-url" },
+  }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
   assert.throws(() => createDeploymentPlan(input({ tenantId: "tenant-1/tenant-2" }), adapter), /INVALID_TENANT_SCOPE/);
 });
 
