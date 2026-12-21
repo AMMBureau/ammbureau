@@ -1,15 +1,19 @@
 /** Explicit allowlist for member discovery responses. */
 const DISCOVERY_FIELDS = ['age', 'gender', 'country', 'region', 'language', 'bio', 'deenValues', 'familyBackground', 'marriageGoals'];
 
+function isRecordObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
 function isPlainRecord(value) {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  if (!isRecordObject(value)) return false;
   const prototype = Object.getPrototypeOf(value);
   return prototype === Object.prototype || prototype === null;
 }
 
 /** Read an own enumerable data property without executing caller code. */
 function readOwnData(record, key) {
-  if (!isPlainRecord(record) || !Object.hasOwn(record, key)) {
+  if (!isRecordObject(record) || !Object.hasOwn(record, key)) {
     return { present: false, valid: true, value: undefined };
   }
   const descriptor = Object.getOwnPropertyDescriptor(record, key);
@@ -25,7 +29,7 @@ function readOwnData(record, key) {
  * as it is for ordinary Mongoose documents.
  */
 function toPlainMemberRecord(member) {
-  if (!member || typeof member !== 'object' || Array.isArray(member)) return null;
+  if (!isRecordObject(member)) return null;
 
   let cursor = member;
   while (cursor && cursor !== Object.prototype) {
@@ -43,7 +47,9 @@ function toPlainMemberRecord(member) {
     cursor = Object.getPrototypeOf(cursor);
   }
 
-  return isPlainRecord(member) ? member : null;
+  // Custom prototypes are allowed for compatibility, but inherited fields
+  // never contribute: every consumed value is still read as an own data field.
+  return member;
 }
 
 function ownBoolean(record, key) {
@@ -61,7 +67,7 @@ export function projectDiscoverableMember(member) {
   if (!profileVisibility.valid || profileVisibility.value !== 'members') return null;
 
   const visibilityEntry = readOwnData(source, 'discoveryFieldVisibility');
-  const visibility = visibilityEntry.valid && isPlainRecord(visibilityEntry.value)
+  const visibility = visibilityEntry.valid && isRecordObject(visibilityEntry.value)
     ? visibilityEntry.value
     : null;
   const legacy = {
@@ -97,5 +103,5 @@ export function projectDiscoverableMember(member) {
 }
 
 export function escapeDiscoveryFilter(value) {
-  return String(value).replace(/[.*+?^{}()|[\\]\\\\$]/g, '\\\\$&');
+  return String(value).replace(/[.*+?^{}()|[\]\\$]/g, '\\$&');
 }
