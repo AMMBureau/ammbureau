@@ -296,3 +296,18 @@ A fresh inspection of canonical `main` after PR #398 confirms:
 **Execution priority:** recover and hash-verify the missing Round29/Round30 parent artifacts; selectively reconcile the verified Round20/Round23/Iteration16 candidates; restore a root dependency graph and reproducible lockfile; then build the authenticated server bootstrap and connect the frontend to tenant-scoped APIs. Continue contract-level security, agent and MAC work in parallel, but do not mistake it for operational runtime.
 
 All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**. Production remains **NO-GO**.
+
+
+## 23. Round 399 tenant query-filter trust-boundary hardening — 21 December 2026
+
+PR [#399](https://github.com/AMMBureau/ammbureau/pull/399) merged to `main` as `bd99f4afa2206241da182e365fea4204add6b0e6`.
+
+- Added `hasUnsafeTenantFilter` to validate tenant-scoped MongoDB query filters before Mongoose inspects them.
+- Rejects accessor-backed and inherited query values, cyclic structures, sparse/accessor-backed arrays, custom-class values and JavaScript `$where` clauses without invoking getters.
+- Preserves ordinary nested selectors, Date/RegExp values and named BSON scalar types used by database filters.
+- Tenant query middleware now validates the filter before reading the tenant field or applying the authenticated tenant predicate.
+- Added TypeScript declaration and regression tests.
+- Exact PR-head checks passed: tenant-query-safety, tenant isolation/privacy contracts, recovery documentation invariants and Round118/Round123 recovery artifact integrity.
+- Post-merge checks were triggered for the same four workflows; results must be polled before marking post-merge verification complete.
+
+**Boundary:** this hardens Mongoose tenant query middleware. It does not create an Express bootstrap, authenticate an API request, prove live MongoDB isolation or establish production readiness.
