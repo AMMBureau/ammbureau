@@ -514,3 +514,55 @@ References:
 AMMB should combine the strengths of local bureau trust and digital reach: multi-tenant mosque/bureau workspaces, human-assisted case queues, Wali delegation with revocable consent, privacy-first discovery, verified profiles, structured introductions, events and community services, mobile-money-ready billing, low-data mobile UX, multilingual support (including English, French and relevant local languages), and accountable safeguarding. No single competitor feature should be copied without threat modelling, consent design, legal review and testable acceptance criteria.
 
 This addition is market research only; it does not assert competitor compliance or AMMB implementation. The 97 requirements remain UNVERIFIED — NOT ACCEPTED.
+
+
+---
+
+# Round406 — post-merge whole-ecosystem implementation audit
+
+**Audit date:** 21 December 2026  
+**Audited main:** `a2a20ffed775501ab8983bc7134d47a3944ab3dc`  
+**Scope:** recursive Git tree and source-path inspection; this is not a production runtime test.
+
+## 1. Latest merged work
+
+- PR #403 — tenant aggregation validator now rejects non-enumerable numeric array elements at top level and nested pipelines; exact-head CI passed 4/4. Merge: `8d33d18cc3e98956c1d0c8a261ebb1a6a3f3f3e7`.
+- PR #404 — global Muslim marriage market, jurisdictional privacy and assurance research refresh; exact-head CI passed 3/3. Merge: `73383be6e4abf1add1f35f8ca2d030a47594303c`.
+- PR #405 — Africa-focused competitor and service map; exact-head CI passed 3/3 and merged. Merge: `a2a20ffed775501ab8983bc7134d47a3944ab3dc`.
+
+## 2. Rechecked repository structure
+
+Recursive Git tree: 606 entries; 115 source files with JS/TS-family extensions.
+
+| Structural check | Observed result | Interpretation |
+|---|---|---|
+| Root `package.json` | Absent | No root application dependency/build entry point |
+| Root package lockfile | Absent | No root reproducible dependency installation |
+| `frontend/package.json` | Present | Isolated frontend package exists |
+| `frontend/src/App.tsx` | Present | Preview application shell exists; not proof of complete frontend |
+| `server/index.ts`, `server/app.ts`, `server/server.ts` | None found | No inspected Express/server bootstrap entry point |
+| `server/routes/` or `server/api/` | None found | No integrated API route tree surfaced by this audit |
+| Queue/scheduler/worker implementation paths | None found; only worker-related documentation surfaced | Durable live agent worker runtime not established |
+
+This path audit does not prove that no implementation exists under any other naming convention. It does establish that the expected conventional root/build/server entry points are absent from the inspected main tree.
+
+## 3. Implemented source-level foundations versus operational services
+
+The repository contains source modules and contract tests for tenant query safety, member privacy projection, tenant lifecycle/staff access, agent policy and execution lifecycle, notification outbox/preferences, chapter directory and selected profile/verification/safety/moderation workflows. These are source-level foundations and should not be represented as end-to-end operational services until wired into authenticated routes, persistent storage, workers and deployment.
+
+Not verified as operational: complete authenticated frontend; complete backend/API bootstrap; database-connected workflows; durable notification delivery; distributed agent scheduler/workers; live MAC provider adapters/vault/registry; production audit outbox; end-to-end privacy erasure; multi-tenant runtime isolation; backup restore; live provider deployment.
+
+## 4. Parallel work and dependency gates
+
+Continue independent source-level modules in parallel, but hold integration behind these gates:
+1. Recover and verify Round20/Round23 and Iteration16 lineage; never replace security controls with a later partial archive.
+2. Recover the missing Round68 322-file payload and individually track Round129–131 and Round161–163 source payloads.
+3. Restore root package manifest/lockfile and reproducible build without fabricating dependency versions or lock data.
+4. Integrate a real backend bootstrap, routes, services, persistence and worker process.
+5. Wire frontend workflows to authenticated APIs and run browser-level end-to-end tests.
+6. Verify tenant isolation, audit, consent, export/deletion, notification delivery and agent safety against a disposable database and isolated environment.
+7. Run provider deployment, rollback, backup and restore drills before release acceptance.
+
+## 5. Release and requirement acceptance
+
+No live deployment or production runtime was tested by this tree audit. The 97-requirement register remains UNVERIFIED — NOT ACCEPTED until every row is linked to integrated source, passing automated acceptance, and operational evidence. Production remains NO-GO.
