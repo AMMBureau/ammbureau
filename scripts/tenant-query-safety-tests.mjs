@@ -386,7 +386,7 @@ test('tenant query filters accept ordinary nested filters and supported scalar v
   assert.equal(hasUnsafeTenantFilter({ active: true, age: { $gte: 18 }, tags: { $in: ['member', 'verified'] } }), false);
   assert.equal(hasUnsafeTenantFilter({ createdAt: { $gte: new Date('2026-01-01T00:00:00Z') } }), false);
   assert.equal(hasUnsafeTenantFilter({ displayName: /^AMMB/i }), false);
-  assert.equal(hasUnsafeTenantFilter({ _id: new (class ObjectId { toString() { return '507f1f77bcf86cd799439011'; } })() }), true);
+  assert.equal(hasUnsafeTenantFilter({ _id: new CustomFilter() }), true);
 });
 
 test('tenant query filters reject JavaScript execution and malformed arrays', () => {
