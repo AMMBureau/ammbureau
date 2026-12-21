@@ -268,9 +268,10 @@ test("worker start rejects persisted approvals without identity or an independen
   const missingApprover = { ...approved, approval: { ...approved.approval, approvedBy: "" } };
   const selfApproved = { ...approved, approval: { ...approved.approval, approvedBy: requester.id } };
   const mismatchedRisk = { ...approved, approval: { ...approved.approval, risk: "read" } };
+  const mismatchedIdempotencyKey = { ...approved, approval: { ...approved.approval, idempotencyKey: "replayed-operation" } };
   const start = { leaseId: "lease-approval-integrity", leaseExpiresAt: "2026-12-20T12:10:00.000Z" };
   const authorization = { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true, approvalVerified: true, approvalId: "approval-integrity" };
-  for (const corrupted of [missingId, missingApprover, selfApproved, mismatchedRisk]) {
+  for (const corrupted of [missingId, missingApprover, selfApproved, mismatchedRisk, mismatchedIdempotencyKey]) {
     assert.throws(() => step(corrupted, "start", worker, start, authorization), /AGENT_APPROVAL_NOT_VALID/);
   }
 });
@@ -285,6 +286,7 @@ test("approval expiry rejects malformed persisted approval identity", () => {
   assert.throws(() => transitionAgentRun({ ...approved, approval: { ...approved.approval, approvedBy: "" } }, command, system, expiredContext), /INVALID_APPROVAL_APPROVED_BY/);
   assert.throws(() => transitionAgentRun({ ...approved, approval: { ...approved.approval, approvedBy: requester.id } }, command, system, expiredContext), /AGENT_APPROVAL_NOT_INDEPENDENT/);
   assert.throws(() => transitionAgentRun({ ...approved, approval: { ...approved.approval, risk: "read" } }, command, system, expiredContext), /AGENT_APPROVAL_RISK_MISMATCH/);
+  assert.throws(() => transitionAgentRun({ ...approved, approval: { ...approved.approval, idempotencyKey: "replayed-operation" } }, command, system, expiredContext), /AGENT_APPROVAL_IDEMPOTENCY_MISMATCH/);
 });
 
 test("agent policy and execution lifecycle enforce the same fail-closed kill-switch contract", () => {

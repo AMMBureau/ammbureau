@@ -38,7 +38,8 @@ export function evaluateAgentAction(action, policy, context = {}) {
     const approval = context.approval;
     if (!approval || approval.status !== "approved") return Object.freeze({ decision: "approval_required", reason: "HUMAN_APPROVAL_REQUIRED" });
     if (approval.requestId !== action.requestId || approval.tenantId !== action.tenantId ||
-        approval.actorId !== action.actorId || approval.toolName !== action.toolName || approval.risk !== action.risk) return deny("APPROVAL_SCOPE_MISMATCH");
+        approval.actorId !== action.actorId || approval.toolName !== action.toolName ||
+        approval.risk !== action.risk || approval.idempotencyKey !== (action.idempotencyKey ?? null)) return deny("APPROVAL_SCOPE_MISMATCH");
     if (!nonEmpty(approval.approvedBy) || approval.approvedBy === action.actorId) return deny("INDEPENDENT_APPROVER_REQUIRED");
     const now = Date.parse(context.now ?? new Date().toISOString());
     const expiresAt = Date.parse(approval.expiresAt);
