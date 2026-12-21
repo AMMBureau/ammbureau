@@ -1,3 +1,7 @@
+# Whole ecosystem global research and live implementation audit — 20 December 2026
+
+- [Whole ecosystem global research and live implementation audit](./WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_STATUS_2026-12-20.md) — current canonical source inventory, competitor/standards research, implementation evidence, parallel workstreams, open blockers and production release gates.
+
 # Round349 — source archive identity revalidation (21 December 2026)
 
 - [Round349 source archive identity revalidation](./ROUND349_SOURCE_ARCHIVE_IDENTITY_REVALIDATION_2026-12-21.md) — distinguishes manifest archive index 68 from the specifically reported missing 322-file Round68 payload and records the exact-hash search and payload-verification boundary.
