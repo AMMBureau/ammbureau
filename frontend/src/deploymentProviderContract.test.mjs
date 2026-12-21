@@ -94,3 +94,21 @@ test("rejects malformed deployment context, timestamp and capability collection"
   assert.throws(() => createDeploymentPlan(input(), adapter, { now: "not-a-date" }), /INVALID_CREATED_AT/);
   assert.throws(() => createDeploymentPlan(input({ requiredCapabilities: "deploy" }), adapter), /INVALID_REQUIRED_CAPABILITIES/);
 });
+
+
+test("configuration reference map safely handles inherited object property names", () => {
+  const references = {
+    constructor: "secret://tenant-1/staging/constructor",
+    toString: "config://tenant-1/staging/to-string",
+    valueOf: "config://tenant-1/staging/value-of",
+  };
+  const plan = createDeploymentPlan(input({ configurationReferences: references }), adapter, {
+    now: "2026-12-20T12:00:00.000Z",
+  });
+  assert.equal(Object.getPrototypeOf(plan.configurationReferences), null);
+  assert.deepEqual(Object.keys(plan.configurationReferences).sort(), ["constructor", "toString", "valueOf"]);
+  assert.equal(plan.configurationReferences.constructor, references.constructor);
+  assert.equal(plan.configurationReferences.toString, references.toString);
+  assert.equal(plan.configurationReferences.valueOf, references.valueOf);
+  assert.equal(Object.isFrozen(plan.configurationReferences), true);
+});
