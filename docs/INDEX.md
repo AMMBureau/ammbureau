@@ -672,3 +672,9 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round289 — canonical main branch governance audit (20 December 2026)
 - [Round289 main branch governance audit](./ROUND289_MAIN_BRANCH_GOVERNANCE_AUDIT_2026-12-20.md) — live GitHub branch metadata reports `main` as unprotected (`protected: false`, enforcement off); records the P0 administrator action and confirms the connector cannot change branch-protection/ruleset settings.
+
+## Round387 — global privacy and AI governance research refresh (21 December 2026)
+- [Round387 global research refresh](./ROUND387_GLOBAL_MARKET_PRIVACY_AND_AI_GOVERNANCE_RESEARCH_REFRESH_2026-12-21.md) — adds current Uganda PDPO annual reporting deadline, Kenya ODPC 2026 transfer/policy guidance, Nigeria NDPA/GAID, Ghana DPC registration, South Africa POPIA prior-authorisation screening, UK ICO transfer guidance and EU AI Act Omnibus dates, with AMMB engineering actions and evidence boundaries.
+
+## Round388 — Round20 / Round23 / Iteration16 source reconciliation (21 December 2026)
+- [Round388 source reconciliation](./ROUND388_ROUND20_ROUND23_ITERATION16_SOURCE_RECONCILIATION_2026-12-21.md) — verifies the three retrieved ZIP hashes and CRCs, independently reproduces Round20 244/244 and Iteration16 126/126 offline tests, and records the exact 66-file divergent shared-path comparison plus security-sensitive findings. No wholesale source import is authorized.
