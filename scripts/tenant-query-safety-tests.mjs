@@ -210,3 +210,53 @@ test('discovery field consent ignores inherited prototype properties', () => {
   assert.equal(mixed.bio, undefined);
   assert.equal(mixed.gender, undefined);
 });
+
+
+test('discovery projection rejects inherited visibility, legacy consent, identity and profile values', () => {
+  const inheritedSource = Object.assign(Object.create({
+    profileVisibility: 'members',
+    discoveryBioVisible: true,
+    discoveryFamilyVisible: true,
+    _id: 'inherited-id',
+    displayName: 'Inherited member',
+    bio: 'Inherited bio',
+    familyBackground: 'Inherited family data',
+  }), {
+    discoveryFieldVisibility: { bio: true, familyBackground: true },
+  });
+  const denied = projectDiscoverableMember(inheritedSource);
+  assert.equal(denied, null, 'inherited profile visibility must not make a profile discoverable');
+
+  const visibleButInherited = Object.assign(Object.create({
+    discoveryBioVisible: true,
+    discoveryFamilyVisible: true,
+    bio: 'Inherited bio',
+    familyBackground: 'Inherited family data',
+    age: 42,
+  }), {
+    profileVisibility: 'members',
+    _id: 'member-own-id',
+    displayName: 'Member',
+    discoveryFieldVisibility: { bio: true, familyBackground: true, age: true },
+  });
+  const projected = projectDiscoverableMember(visibleButInherited);
+  assert.deepEqual(projected, { _id: 'member-own-id', displayName: 'Member' },
+    'inherited legacy consent and inherited member values must not enter discovery output');
+});
+
+test('discovery projection accepts own visibility and consent while ignoring inherited profile fields', () => {
+  const source = Object.assign(Object.create({
+    discoveryBioVisible: true,
+    bio: 'Inherited bio',
+    age: 99,
+  }), {
+    ...discoveryProfile,
+    profileVisibility: 'members',
+    discoveryFieldVisibility: { age: true, bio: true },
+    age: 31,
+    bio: 'Own bio',
+  });
+  const projected = projectDiscoverableMember(source);
+  assert.equal(projected.age, 31);
+  assert.equal(projected.bio, 'Own bio');
+});
