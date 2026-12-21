@@ -2,6 +2,8 @@ const WORKERS = new Set(["agent-worker", "system"]);
 const APPROVERS = new Set(["agent-approver", "agent-admin"]);
 const SYSTEM_ACTORS = new Set(["agent-system"]);
 const TERMINAL = new Set(["completed", "failed", "cancelled", "denied", "expired"]);
+const RISKS = new Set(["read", "write", "privileged", "destructive", "deployment"]);
+const STATUSES = new Set(["awaiting_approval", "queued", "running", "cancel_requested", "recovery_required", ...TERMINAL]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
 function now(context) { const value = context.now ?? new Date().toISOString(); if (!Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW"); return value; }
@@ -20,7 +22,7 @@ export function createAgentRun(request, actor, context = {}) {
   for (const key of ["id", "tenantId", "actorId", "toolName", "risk", "idempotencyKey"]) text(request[key], key);
   text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
   if (actor.id !== request.actorId || actor.tenantId !== request.tenantId) throw new Error("AGENT_REQUEST_SCOPE_MISMATCH");
-  if (!["read", "write", "privileged", "destructive", "deployment"].includes(request.risk)) throw new Error("INVALID_AGENT_RISK");
+  if (!RISKS.has(request.risk)) throw new Error("INVALID_AGENT_RISK");
   if (!["allow", "approval_required"].includes(context.policyDecision)) throw new Error("AGENT_POLICY_NOT_APPROVED");
   audit(context);
   const createdAt = now(context);
@@ -35,7 +37,9 @@ export function createAgentRun(request, actor, context = {}) {
 
 export function transitionAgentRun(run, command, actor, context = {}) {
   if (!run || typeof run !== "object" || Array.isArray(run)) throw new TypeError("INVALID_AGENT_RUN");
-  for (const key of ["id", "tenantId", "requestedBy", "toolName", "risk", "status"]) text(run[key], key);
+  for (const key of ["id", "tenantId", "requestedBy", "toolName", "risk", "status", "idempotencyKey"]) text(run[key], key);
+  if (!RISKS.has(run.risk)) throw new Error("INVALID_AGENT_RISK");
+  if (!STATUSES.has(run.status)) throw new Error("INVALID_AGENT_STATUS");
   scope(run, actor); audit(context);
   const timestamp = now(context);
   const next = { ...run, updatedAt: timestamp, lastAuditEventId: context.auditEventId };
