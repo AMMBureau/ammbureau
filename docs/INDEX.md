@@ -1,3 +1,6 @@
+## Round343 — global Muslim matrimony benchmark refresh — 20 December 2026
+- [Round343 vendor benchmark addendum](./ROUND333_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_2026-12-20.md#round343--global-muslim-matrimony-benchmark-refresh-20-december-2026) — refreshes vendor-described positioning for Muzz, Salams, Pure Matrimony, Zauj and Nikah.com. Market statistics are explicitly attributed to vendors; no independent audit or market-share claim is made.
+
 # Round341 — global research primary-source verification (20 December 2026)
 
 - [Round341 source verification addendum](./ROUND333_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_2026-12-20.md#round341--primary-source-research-verification-addendum-20-december-2026) — fresh primary-source review of Muzz vendor-described features, OWASP ASVS/Top 10, WCAG 2.2 and selected privacy jurisdictions. It is not legal or security certification.
