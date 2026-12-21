@@ -439,3 +439,12 @@ test('tenant aggregation rejects non-enumerable numeric array elements at every 
   assert.equal(hasUnsafeTenantAggregation([{ $facet: { nested: nestedData } }]), true,
     'non-enumerable nested array values must fail closed even when the stage is otherwise safe');
 });
+
+
+test("tenant middleware has one authoritative plugin and enforces query-filter validation", () => {
+  const source = fs.readFileSync(new URL('../server/tenantContext.ts', import.meta.url), 'utf8');
+  assert.equal((source.match(/export const tenantIsolationPlugin/g) || []).length, 1,
+    'tenant middleware must have exactly one plugin declaration');
+  assert.match(source, /if \(hasUnsafeTenantFilter\(current\)\) return next\(new Error\('Malformed or unsafe tenant query filter is disabled\.'\)\)/);
+  assert.match(source, /const current = this\.getFilter\(\);/);
+});
