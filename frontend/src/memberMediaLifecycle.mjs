@@ -1,3 +1,4 @@
+import { assertPlainDataRecord, assertDenseDataArray } from "./plainDataContract.mjs";
 const MEDIA_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
@@ -8,6 +9,9 @@ function audit(context) { text(context?.auditEventId, "audit_event_id"); }
  * must be implemented by trusted server/provider services.
  */
 export function requestMemberMediaUpload(command, actor, context = {}) {
+  assertPlainDataRecord(command, "command");
+  assertPlainDataRecord(actor, "actor");
+  assertPlainDataRecord(context, "context");
   text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
   if (actor.role !== "member") throw new Error("MEMBER_ROLE_REQUIRED");
   text(command?.assetId, "asset_id"); text(command?.conversationId, "conversation_id");
@@ -31,6 +35,10 @@ export function requestMemberMediaUpload(command, actor, context = {}) {
 }
 
 export function completeMemberMediaScan(asset, scan, actor, context = {}) {
+  assertPlainDataRecord(asset, "asset");
+  assertPlainDataRecord(scan, "scan");
+  assertPlainDataRecord(actor, "actor");
+  assertPlainDataRecord(context, "context");
   if (!asset || typeof asset !== "object" || Array.isArray(asset)) throw new TypeError("INVALID_MEDIA_ASSET");
   for (const key of ["id", "tenantId", "ownerId", "status", "mimeType", "checksum"]) text(asset[key], key);
   text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
@@ -53,6 +61,11 @@ export function completeMemberMediaScan(asset, scan, actor, context = {}) {
 }
 
 export function authorizeMediaAttachment(asset, conversation, actor, context = {}) {
+  assertPlainDataRecord(asset, "asset");
+  assertPlainDataRecord(conversation, "conversation");
+  assertPlainDataRecord(actor, "actor");
+  assertPlainDataRecord(context, "context");
+  assertDenseDataArray(conversation.participantIds, "participant_ids");
   if (!asset || !conversation || typeof asset !== "object" || typeof conversation !== "object") throw new TypeError("INVALID_MEDIA_ATTACHMENT");
   if (asset.status !== "ready") throw new Error("MEDIA_NOT_READY");
   if (asset.tenantId !== conversation.tenantId || actor?.tenantId !== conversation.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
@@ -64,6 +77,9 @@ export function authorizeMediaAttachment(asset, conversation, actor, context = {
 }
 
 export function tombstoneMemberMedia(asset, actor, context = {}) {
+  assertPlainDataRecord(asset, "asset");
+  assertPlainDataRecord(actor, "actor");
+  assertPlainDataRecord(context, "context");
   if (!asset || typeof asset !== "object" || Array.isArray(asset)) throw new TypeError("INVALID_MEDIA_ASSET");
   text(actor?.id, "actor_id"); text(actor?.role, "actor_role");
   if (actor.role !== "system" && actor.role !== "privacy-admin") throw new Error("MEDIA_ERASURE_ROLE_REQUIRED");

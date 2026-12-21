@@ -34,3 +34,20 @@ test("media tombstone requires role, resolved retention, no legal hold and backu
   assert.throws(() => tombstoneMemberMedia(ready, system, { ...context, legalHoldActive: false, retentionResolved: false, backupDeletionPlanVerified: true }), /MEDIA_ERASURE_GATES_INCOMPLETE/);
   assert.equal(tombstoneMemberMedia(ready, system, { ...context, legalHoldActive: false, retentionResolved: true, backupDeletionPlanVerified: true }).status, "tombstoned");
 });
+
+test("rejects inherited and accessor-backed media inputs without invoking getters", () => {
+  let getterCalls = 0;
+  const accessorScan = Object.defineProperties({}, {
+    scannerVersion: { enumerable: true, get() { getterCalls += 1; return "scanner-1"; } },
+    malwareDetected: { enumerable: true, value: false },
+    mimeVerified: { enumerable: true, value: true },
+    checksumVerified: { enumerable: true, value: true },
+  });
+  assert.throws(() => completeMemberMediaScan(upload(), accessorScan, system, { ...context, scanCompleted: true }), /ACCESSOR_SCAN_REJECTED/);
+  assert.equal(getterCalls, 0);
+  const inheritedActor = Object.create(system);
+  assert.throws(() => completeMemberMediaScan(upload(), { scannerVersion: "scanner-1", malwareDetected: false, mimeVerified: true, checksumVerified: true }, inheritedActor, { ...context, scanCompleted: true }), /INVALID_ACTOR_RECORD/);
+  const ready = completeMemberMediaScan(upload(), { scannerVersion: "scanner-1", malwareDetected: false, mimeVerified: true, checksumVerified: true }, system, { ...context, scanCompleted: true });
+  const sparseConversation = { ...conversation, participantIds: ["member-1", , "member-2"] };
+  assert.throws(() => authorizeMediaAttachment(ready, sparseConversation, member, { ...context, blockExists: false, consentActive: true }), /INVALID_PARTICIPANT_IDS/);
+});
