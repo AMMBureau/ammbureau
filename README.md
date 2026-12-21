@@ -1,6 +1,6 @@
 ## Round418 — whole-ecosystem research and parallel remediation (21 December 2026)
 
-[Round418 report](docs/ROUND418_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_PARALLEL_REMEDIATION_2026-12-21.md) consolidates the Round415 source/build boundary, Round412 global market and jurisdiction research, Round417 Uganda PDPO/AISVS update, current P0/P1 issues and parallel delivery lanes. It preserves the distinction between source contracts, CI evidence, runtime verification and production approval. The 97 requirements remain unverified/not accepted; production remains **NO-GO**.
+[Round418 report](docs/ROUND418_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_PARALLEL_REMEDIATION_2026-12-21.md) consolidates the Round415 source/build boundary, Round412 global market and jurisdiction research, Round417 Uganda PDPO/AISVS update, and current P0/P1 issues. Same-turn checks verified Round20 (SHA-256 and ZIP CRC; 244/244 offline tests) and Iteration16 (SHA-256 and ZIP CRC; 126/126 offline tests) independently; full builds remain blocked and historical payload reconciliation remains open. It preserves the distinction between source contracts, CI evidence, runtime verification and production approval. The 97 requirements remain unverified/not accepted; production remains **NO-GO**.
 
 ## Round340 — post-merge agent approval and recovery status
 
