@@ -32,7 +32,19 @@ The Round23 evidence manifest identifies the Round20 archive hash above as its e
 
 All three manifest-declared patch file byte sizes and SHA-256 digests independently matched the manifest. The `.env.example` patch explicitly keeps erasure execution and policy approval disabled by default; the package patch adds the erasure environment contract test to the offline suite.
 
-This confirms archive lineage and the declared Round23 overlay. It does not by itself select Round23 as canonical, resolve Iteration16 divergences, replay every later patch, or establish a successful integrated build/runtime. No archive files were overlaid into `main`.
+This confirms archive lineage and the declared Round23 overlay. It does not by itself select Round23 as canonical, replay every later patch, or establish a successful integrated build/runtime. No archive files were overlaid into `main`.
+
+### Iteration16 comparison revalidation
+
+The preserved `AMMBureau_iteration16_recovery_2026-11-29.zip` was also materialized and independently verified:
+
+- Size: 1,700,529 bytes.
+- SHA-256: `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`.
+- ZIP CRC: passed; 163 normalized application files.
+
+After stripping each archive's declared workspace root, the Round20 ↔ Iteration16 comparison reproduced the established matrix exactly: 114 shared paths, 48 byte-identical, 66 divergent, 119 Round20-only and 49 Iteration16-only. Round23 ↔ Iteration16 has the same 114 shared, 48 identical and 66 divergent paths, with 125 Round23-only and 49 Iteration16-only. These counts independently confirm the existing conflict inventory; the 66 divergent shared paths still require semantic/security review and explicit keep/port/adapt/reject decisions.
+
+The Library listing located `ROUND68_VERIFICATION_SUMMARY.md`, but not the distinct 322-file Round68 archive payload. The summary is evidence about the historical round, not a substitute for its executable source archive.
 
 ## 3. Global ecosystem research baseline
 
