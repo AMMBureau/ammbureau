@@ -219,7 +219,7 @@ test("production approval objects reject class instances and accessor-backed gat
   });
   assert.throws(() => createDeploymentPlan(productionInput, adapter, {
     ...production, approvals,
-  }), /INVALID_PRODUCTION_APPROVALS/);
+  }), /PRODUCTION_APPROVAL_MISSING:security/);
   assert.equal(getterCalls, 0);
   class ApprovalEvidence { constructor() { Object.assign(this, production.approvals); } }
   assert.throws(() => createDeploymentPlan(productionInput, adapter, {
