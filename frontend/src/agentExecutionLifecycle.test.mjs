@@ -227,3 +227,34 @@ test("lease reconciliation fails closed for non-system actors and changed fence 
   const corrupted = { ...recovery, lease: { ...recovery.lease, id: "different-lease" } };
   assert.throws(() => transitionAgentRun(corrupted, { type: "reconcile-lease", reconciliationId: "rec-3", workerStopped: true, outcome: "fail", failureCode: "STOPPED" }, system, { ...ctx, now: "2026-12-20T12:07:00.000Z" }), /AGENT_RECOVERY_FENCE_MISMATCH/);
 });
+
+
+test("expired lease recovery rejects persisted leases without complete worker fence identity", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-missing-fence", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  });
+  const system = { id: "agent-system-reaper", tenantId: "tenant-1", role: "agent-system" };
+  const missingLeaseId = { ...running, lease: { ...running.lease, id: "" } };
+  const missingWorkerId = { ...running, lease: { ...running.lease, workerId: "" } };
+  const expiredContext = { ...ctx, now: "2026-12-20T12:06:00.000Z" };
+  assert.throws(() => transitionAgentRun(missingLeaseId, { type: "expire-lease" }, system, expiredContext), /INVALID_LEASE_ID/);
+  assert.throws(() => transitionAgentRun(missingWorkerId, { type: "expire-lease" }, system, expiredContext), /INVALID_LEASE_WORKER_ID/);
+});
+
+test("lease reconciliation rejects malformed persisted recovery state before releasing its fence", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, { leaseId: "lease-corrupt-recovery", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  });
+  const system = { id: "agent-system-reconcile", tenantId: "tenant-1", role: "agent-system" };
+  const recovery = transitionAgentRun(running, { type: "expire-lease" }, system, { ...ctx, now: "2026-12-20T12:06:00.000Z" });
+  const malformedPreviousStatus = { ...recovery, recoveryPreviousStatus: "completed" };
+  const missingRecoveryLease = { ...recovery, recoveryLeaseId: "" };
+  const missingRecoveryWorker = { ...recovery, recoveryWorkerId: "" };
+  const command = { type: "reconcile-lease", reconciliationId: "rec-corrupt", workerStopped: true, outcome: "fail", failureCode: "LEASE_EXPIRED" };
+  const reconcileContext = { ...ctx, now: "2026-12-20T12:07:00.000Z" };
+  assert.throws(() => transitionAgentRun(malformedPreviousStatus, command, system, reconcileContext), /AGENT_RECOVERY_STATE_INVALID/);
+  assert.throws(() => transitionAgentRun(missingRecoveryLease, command, system, reconcileContext), /INVALID_RECOVERY_LEASE_ID/);
+  assert.throws(() => transitionAgentRun(missingRecoveryWorker, command, system, reconcileContext), /INVALID_RECOVERY_WORKER_ID/);
+});

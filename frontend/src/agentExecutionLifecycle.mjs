@@ -66,6 +66,9 @@ export function transitionAgentRun(run, command, actor, context = {}) {
       if (run.status !== "running" && run.status !== "cancel_requested") throw new Error("AGENT_LEASE_NOT_RECOVERABLE");
       if (!SYSTEM_ACTORS.has(actor.role)) throw new Error("AGENT_SYSTEM_REQUIRED");
       if (!run.lease || !Number.isFinite(Date.parse(run.lease.expiresAt)) || Date.parse(run.lease.expiresAt) > Date.parse(timestamp)) throw new Error("AGENT_LEASE_NOT_EXPIRED");
+      // A malformed persisted lease must never create an incomplete recovery fence.
+      text(run.lease.id, "lease_id");
+      text(run.lease.workerId, "lease_worker_id");
       // Do not assume the process stopped when its lease elapsed. Preserve the
       // lease identity as a fence/evidence and block retries pending reconciliation.
       next.status = "recovery_required";
@@ -79,7 +82,13 @@ export function transitionAgentRun(run, command, actor, context = {}) {
       if (!SYSTEM_ACTORS.has(actor.role)) throw new Error("AGENT_SYSTEM_REQUIRED");
       text(command.reconciliationId, "reconciliation_id");
       if (command.workerStopped !== true) throw new Error("AGENT_WORKER_STOP_NOT_CONFIRMED");
-      if (!run.lease || run.lease.id !== run.recoveryLeaseId || run.lease.workerId !== run.recoveryWorkerId) throw new Error("AGENT_RECOVERY_FENCE_MISMATCH");
+      if (run.recoveryPreviousStatus !== "running" && run.recoveryPreviousStatus !== "cancel_requested") throw new Error("AGENT_RECOVERY_STATE_INVALID");
+      text(run.recoveryLeaseId, "recovery_lease_id");
+      text(run.recoveryWorkerId, "recovery_worker_id");
+      if (!run.lease) throw new Error("AGENT_RECOVERY_FENCE_MISMATCH");
+      text(run.lease.id, "lease_id");
+      text(run.lease.workerId, "lease_worker_id");
+      if (run.lease.id !== run.recoveryLeaseId || run.lease.workerId !== run.recoveryWorkerId) throw new Error("AGENT_RECOVERY_FENCE_MISMATCH");
       if (run.recoveryPreviousStatus === "cancel_requested") {
         if (command.outcome !== "cancel") throw new Error("AGENT_RECOVERY_OUTCOME_MISMATCH");
         next.status = "cancelled";
