@@ -1,3 +1,7 @@
+## Round364 — discovery eligibility own-property hardening — 21 December 2026
+
+See [Round364 report](./ROUND364_DISCOVERY_ELIGIBILITY_OWN_PROPERTY_HARDENING_2026-12-21.md). PR #364 merged at `d7c4625e017259c18fbc12a2cf745a433f10dd45`. Discovery eligibility now requires plain records and own data properties for participant identity/status/visibility and mandatory context facts; inherited optional flags cannot grant access and accessors fail closed. The tenant-query-safety workflow now runs discovery policy tests. Exact PR-head tenant-query-safety, frontend navigation, frontend build/tests and recovery-governance workflows passed. Post-merge checks were queued at report creation and must be verified separately. This remains a pure policy contract, not authenticated/live discovery. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
 ## Round362 — account-abuse signal prototype and accessor hardening — 21 December 2026
 
 See [Round362 report](./ROUND362_ACCOUNT_ABUSE_SIGNAL_PROTOTYPE_HARDENING_2026-12-21.md). PR #362 merged at `d819a17b7c7377984667a6df9885ffd5efe1eb86`. Account-abuse signals now require plain records and own data properties; inherited values, `Object.prototype` pollution, accessors and class instances fail closed. Exact PR-head account-abuse and recovery-governance checks passed; both post-merge main workflows passed. This remains a human-review-only policy contract, not live fraud detection or automated enforcement. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.

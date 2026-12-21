@@ -1,3 +1,7 @@
+# Round364 — discovery eligibility own-property hardening (21 December 2026)
+
+- [Round364 discovery eligibility own-property hardening](./ROUND364_DISCOVERY_ELIGIBILITY_OWN_PROPERTY_HARDENING_2026-12-21.md) — PR #364 own-data-property enforcement for participant/context facts, inherited/accessor regression tests, and exact PR-head CI evidence.
+
 # Round362 — account-abuse signal prototype and accessor hardening (21 December 2026)
 
 - [Round362 account-abuse signal prototype and accessor hardening](./ROUND362_ACCOUNT_ABUSE_SIGNAL_PROTOTYPE_HARDENING_2026-12-21.md) — PR #362 own-data-property enforcement, prototype-pollution/accessor regression coverage, exact PR-head and post-merge CI evidence, and explicit live-integration limitations.
