@@ -45,10 +45,11 @@ export function createDeploymentPlan(input, adapter, context = {}) {
         : value.startsWith("config://") ? `config://${input.tenantId}/${input.environment}/`
           : null
       : null;
+    const referencePath = scopedPrefix && typeof value === "string" ? value.slice(scopedPrefix.length) : "";
+    const invalidPathSegment = referencePath.split("/").some((segment) => segment === "" || segment === "." || segment === "..");
     if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(key) || !scopedPrefix ||
         !REFERENCE.test(value) || !value.startsWith(scopedPrefix) ||
-        value.length === scopedPrefix.length || value.endsWith("/") ||
-        value.includes("//") || value.includes("..")) {
+        !referencePath || invalidPathSegment) {
       throw new Error("RAW_SECRET_OR_INVALID_REFERENCE");
     }
     safeReferences[key] = value;
