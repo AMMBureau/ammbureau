@@ -28,16 +28,17 @@ test("erasure is blocked by legal hold and requires verified backup propagation"
   assert.equal(completed.status, "completed");
 });
 
-test("only privacy staff can review, approve or deny", () => {
+test("only privacy staff can review, approve or deny, and approval requires evidence", () => {
   assert.throws(() => step(request("export"), "start-review", member), /REVIEW_NOT_ALLOWED/);
   assert.throws(() => step(request("export"), "start-review", system), /REVIEW_NOT_ALLOWED/);
   const reviewed = step(request("export"), "start-review", officer);
-  assert.throws(() => step(reviewed, "approve", member), /APPROVAL_NOT_ALLOWED/);
+  assert.throws(() => step(reviewed, "approve", officer), /INVALID_EVIDENCE_ID/);
+  assert.throws(() => step(reviewed, "approve", member, { evidenceId: "evidence-1" }), /APPROVAL_NOT_ALLOWED/);
   assert.equal(step(reviewed, "deny", officer, { reasonCode: "INSUFFICIENT_PROOF" }).status, "denied");
 });
 
 test("failed requests can retry within a bounded attempt count", () => {
-  const approved = step(step(request("export"), "start-review", officer), "approve", officer);
+  const approved = step(step(request("export"), "start-review", officer), "approve", officer, { evidenceId: "approval-evidence-2" });
   const processing = step(approved, "begin-processing", officer);
   const failed = step(processing, "fail", officer, { reasonCode: "PROVIDER_UNAVAILABLE" });
   const retried = step(failed, "retry", officer, {}, { maxAttempts: 3 });
