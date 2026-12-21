@@ -50,6 +50,53 @@ function validateApiPath(path, basePath) {
   return path;
 }
 
+function cloneJsonBodyValue(value, ancestors) {
+  if (value === null || typeof value === "string" || typeof value === "boolean") return value;
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value !== "object") throw new ApiError("Request body must contain only JSON data values.", { code: "INVALID_JSON_BODY" });
+  if (ancestors.has(value)) throw new ApiError("Request body must not contain cycles.", { code: "INVALID_JSON_BODY" });
+  ancestors.add(value);
+  try {
+    if (Array.isArray(value)) {
+      const keys = Reflect.ownKeys(value);
+      if (Object.getPrototypeOf(value) !== Array.prototype || keys.length !== value.length + 1 || !keys.includes("length")) {
+        throw new ApiError("Request body arrays must be dense plain arrays.", { code: "INVALID_JSON_BODY" });
+      }
+      const result = [];
+      for (let index = 0; index < value.length; index += 1) {
+        const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+        if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+          throw new ApiError("Request body arrays must contain only enumerable data elements.", { code: "INVALID_JSON_BODY" });
+        }
+        result.push(cloneJsonBodyValue(descriptor.value, ancestors));
+      }
+      return result;
+    }
+
+    try {
+      assertPlainDataRecord(value, "json_body");
+    } catch {
+      throw new ApiError("Request body objects must be plain data records without inherited or accessor-backed fields.", { code: "INVALID_JSON_BODY" });
+    }
+    const result = Object.create(null);
+    for (const key of Reflect.ownKeys(value)) {
+      if (typeof key !== "string") throw new ApiError("Request body object keys must be strings.", { code: "INVALID_JSON_BODY" });
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+        throw new ApiError("Request body objects must contain only enumerable data properties.", { code: "INVALID_JSON_BODY" });
+      }
+      result[key] = cloneJsonBodyValue(descriptor.value, ancestors);
+    }
+    return result;
+  } finally {
+    ancestors.delete(value);
+  }
+}
+
+function serializeJsonBody(value) {
+  return JSON.stringify(cloneJsonBodyValue(value, new WeakSet()));
+}
+
 function normalizeHeaders(input) {
   if (input == null) return {};
   try {
@@ -67,7 +114,7 @@ function normalizeHeaders(input) {
     if (FORBIDDEN_HEADERS.has(normalized)) {
       throw new ApiError(`The ${name} header is controlled by the API client.`, { code: "FORBIDDEN_HEADER" });
     }
-    if (!/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(name) || typeof value !== "string") {
+    if (!/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(name) || typeof value !== "string" || /[\r\n]/.test(value)) {
       throw new ApiError("Invalid request header.", { code: "INVALID_HEADERS" });
     }
     result[name] = value;
@@ -124,9 +171,10 @@ export function createApiClient(options = {}) {
       let serializedBody;
       if (body !== undefined) {
         try {
-          serializedBody = JSON.stringify(body);
-        } catch {
-          throw new ApiError("Request body must be JSON serializable.", { code: "INVALID_JSON_BODY" });
+          serializedBody = serializeJsonBody(body);
+        } catch (error) {
+          if (error instanceof ApiError) throw error;
+          throw new ApiError("Request body must be valid JSON data.", { code: "INVALID_JSON_BODY" });
         }
         if (serializedBody === undefined) {
           throw new ApiError("Request body must be JSON serializable.", { code: "INVALID_JSON_BODY" });
