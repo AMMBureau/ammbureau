@@ -20,6 +20,14 @@ const SIGNAL_WEIGHTS = Object.freeze({
 
 const EVIDENCE_REF = /^[A-Za-z0-9._:-]{8,128}$/;
 
+function readOwnDataProperty(record, key) {
+  const descriptor = Object.getOwnPropertyDescriptor(record, key);
+  if (!descriptor || !Object.hasOwn(descriptor, 'value')) {
+    throw new TypeError(`Each account-integrity signal requires an own data property: ${key}.`);
+  }
+  return descriptor.value;
+}
+
 export function evaluateAccountAbuseRisk({ signals = [] } = {}) {
   if (!Array.isArray(signals)) {
     throw new TypeError('Account-integrity signals must be an array.');
@@ -30,22 +38,34 @@ export function evaluateAccountAbuseRisk({ signals = [] } = {}) {
     if (!signal || typeof signal !== 'object' || Array.isArray(signal)) {
       throw new TypeError('Each account-integrity signal must be an object.');
     }
-    if (typeof signal.code !== 'string' || !Object.hasOwn(SIGNAL_WEIGHTS, signal.code)) {
+    const prototype = Object.getPrototypeOf(signal);
+    if (prototype !== Object.prototype && prototype !== null) {
+      throw new TypeError('Each account-integrity signal must be a plain record.');
+    }
+
+    // Do not accept inherited fields or accessors for security decisions.
+    // Reading only own data properties prevents prototype pollution and
+    // getter side effects from silently supplying evidence or corroboration.
+    const code = readOwnDataProperty(signal, 'code');
+    const corroborated = readOwnDataProperty(signal, 'corroborated');
+    const evidenceRef = readOwnDataProperty(signal, 'evidenceRef');
+
+    if (typeof code !== 'string' || !Object.hasOwn(SIGNAL_WEIGHTS, code)) {
       throw new TypeError('Unknown account-integrity signal code.');
     }
-    if (signal.corroborated !== true) {
+    if (corroborated !== true) {
       throw new TypeError('Only corroborated server-side signals may be evaluated.');
     }
-    if (typeof signal.evidenceRef !== 'string' || !EVIDENCE_REF.test(signal.evidenceRef)) {
+    if (typeof evidenceRef !== 'string' || !EVIDENCE_REF.test(evidenceRef)) {
       throw new TypeError('Each signal requires an opaque evidence reference.');
     }
     // One contribution per signal family per evaluation prevents repeated
     // copies of the same event from inflating a member's score.
-    if (!accepted.has(signal.code)) {
-      accepted.set(signal.code, Object.freeze({
-        code: signal.code,
-        weight: SIGNAL_WEIGHTS[signal.code],
-        evidenceRef: signal.evidenceRef,
+    if (!accepted.has(code)) {
+      accepted.set(code, Object.freeze({
+        code,
+        weight: SIGNAL_WEIGHTS[code],
+        evidenceRef,
       }));
     }
   }
