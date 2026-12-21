@@ -104,5 +104,5 @@ export function projectDiscoverableMember(member) {
 
 export function escapeDiscoveryFilter(value) {
   if (typeof value !== 'string') throw new TypeError('DISCOVERY_FILTER_MUST_BE_STRING');
-  return value.replace(/[.*+?^{}()|[\]\\$]/g, '\\  return String(value).replace(/[.*+?^{}()|[\]\\$]/g, '\\$&');');
+  return value.replace(/[.*+?^{}()|[\]\\$]/g, '\\$&');
 }
