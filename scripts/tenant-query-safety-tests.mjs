@@ -260,3 +260,36 @@ test('discovery projection accepts own visibility and consent while ignoring inh
   assert.equal(projected.age, 31);
   assert.equal(projected.bio, 'Own bio');
 });
+
+test('tenant aggregation rejects accessor-backed pipeline data without invoking getters', () => {
+  let calls = 0;
+  const match = {};
+  Object.defineProperty(match, 'filter', { enumerable: true, get() { calls += 1; return true; } });
+  assert.equal(hasUnsafeTenantAggregation([{ $match: match }]), true);
+  assert.equal(calls, 0, 'tenant policy inspection must never execute caller getters');
+  const stage = {};
+  Object.defineProperty(stage, '$lookup', { enumerable: false, value: { from: 'members' } });
+  assert.equal(hasUnsafeTenantAggregation([stage]), true, 'non-enumerable prohibited stages fail closed');
+});
+
+test('tenant aggregation rejects symbol keys, sparse arrays and non-plain stage objects', () => {
+  const symbolStage = { $match: {} };
+  symbolStage[Symbol('hidden')] = true;
+  assert.equal(hasUnsafeTenantAggregation([symbolStage]), true);
+  const sparse = [];
+  sparse.length = 1;
+  assert.equal(hasUnsafeTenantAggregation(sparse), true);
+  const inheritedStage = Object.assign(Object.create({ $lookup: { from: 'members' } }), { $match: {} });
+  assert.equal(hasUnsafeTenantAggregation([inheritedStage]), true);
+});
+
+test('tenant update policy rejects accessors and symbol keys without invoking getters', () => {
+  let calls = 0;
+  const values = {};
+  Object.defineProperty(values, 'tenantId', { enumerable: true, get() { calls += 1; return 'foreign'; } });
+  assert.equal(hasUnsafeTenantUpdate({ $set: values }), true);
+  assert.equal(calls, 0);
+  const update = { $set: { displayName: 'Safe' } };
+  update[Symbol('hidden')] = true;
+  assert.equal(hasUnsafeTenantUpdate(update), true);
+});
