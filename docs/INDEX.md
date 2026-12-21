@@ -1,3 +1,7 @@
+# Round340 — post-merge agent approval and recovery status
+
+- [Round340 report](./ROUND340_POSTMERGE_AGENT_APPROVAL_AND_RECOVERY_STATUS_2026-12-20.md) — PR #308/#309 merge commits, exact PR-head and post-merge CI evidence, agent runtime boundaries, ecosystem status and remaining P0/P1 gates.
+
 # Round336 — post-merge ecosystem and agent recovery status
 
 - [Round336 status report](./ROUND336_POSTMERGE_ECOSYSTEM_AND_AGENT_RECOVERY_STATUS_2026-12-20.md) — merged Round333 global research and Round334 lease recovery, pending Round335 explicit reconciliation, agent runtime gaps and release decision.
