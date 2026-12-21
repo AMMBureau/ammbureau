@@ -611,3 +611,10 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round289 — canonical main branch governance audit (20 December 2026)
 - [Round289 main branch governance audit](./ROUND289_MAIN_BRANCH_GOVERNANCE_AUDIT_2026-12-20.md) — live GitHub branch metadata reports `main` as unprotected (`protected: false`, enforcement off); records the P0 administrator action and confirms the connector cannot change branch-protection/ruleset settings.
+
+
+## Round355 — live repository verification and parallel remediation boundary (21 December 2026)
+- [Round355 live repository verification and parallel remediation boundary](./ROUND355_LIVE_REPOSITORY_VERIFICATION_AND_PARALLEL_REMEDIATION_2026-12-21.md) — records the inspected canonical commit, frontend preview-only source boundaries, successful push governance workflow and active P0/P1 integration gates. This is an evidence refresh, not a production-readiness claim.
+
+## Round356 — global market and assurance research refresh (21 December 2026)
+- [Round356 global market and assurance research](./ROUND356_GLOBAL_MARKET_AND_ASSURANCE_RESEARCH_2026-12-21.md) — refreshes Muzz/Salams public feature benchmarks, global privacy/security/accessibility baselines and AMMB's product and operational acceptance criteria. Competitor claims are attributed to publishers; country launch remains subject to local legal review.
