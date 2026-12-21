@@ -4,7 +4,13 @@ const TERMINAL = new Set(["processed", "dead_letter"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
 function system(actor) { if (!actor || !SYSTEM.has(actor.role)) throw new Error("INTEGRATION_WORKER_REQUIRED"); }
-function timestamp(value, field) {\n  if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);\n  const parsed = Date.parse(value);\n  if (!Number.isFinite(parsed)) throw new TypeError(`INVALID_${field.toUpperCase()}`);\n  return parsed;\n}\nfunction time(context) { const value = context.now ?? new Date().toISOString(); timestamp(value, "now"); return value; }
+function timestamp(value, field) {
+  if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed)) throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  return parsed;
+}
+function time(context) { const value = context.now ?? new Date().toISOString(); timestamp(value, "now"); return value; }
 
 /**
  * Provider webhook inbox state machine. Signature verification, raw-body
