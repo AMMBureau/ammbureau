@@ -1,3 +1,15 @@
+# Round436 — verified source archive recovery and reconciliation (21 December 2026)
+
+- [Round436 source archive recovery and reconciliation evidence](./ROUND436_SOURCE_ARCHIVE_RECOVERY_AND_RECONCILIATION_EVIDENCE_2026-12-21.md) — verified 85-archive handoff, Round20/Iteration16 test reruns, 66 divergent shared paths, and reproduced dependency/build blockers.
+
+# Round435 — Uganda privacy, Wali governance and trust/safety research (21 December 2026)
+
+- [Round435 Uganda privacy, Wali and trust/safety research](./ROUND435_UGANDA_PRIVACY_WALI_AND_TRUST_SAFETY_RESEARCH_2026-12-21.md) — primary PDPO Regulation 30 and decision references, 2026 Wali access evidence, and AMMB consent/revocation/security requirements.
+
+# Round434 — whole-ecosystem global research and implementation delta (21 December 2026)
+
+- [Round434 whole-ecosystem global research and implementation delta](./ROUND434_GLOBAL_RESEARCH_AND_IMPLEMENTATION_DELTA_2026-12-21.md) — 18 research domains, 26 delivery workstreams, global competitor and assurance research, implementation boundaries, and parallel remediation priorities.
+
 # Round376 — global market, regulatory and assurance research refresh (21 December 2026)
 
 - [Round376 global market, regulatory and assurance research refresh](./ROUND376_GLOBAL_MARKET_REGULATORY_AND_ASSURANCE_RESEARCH_REFRESH_2026-12-21.md) — whole-ecosystem domain map, competitor benchmark, primary legal sources, AI/application assurance and launch gates.
