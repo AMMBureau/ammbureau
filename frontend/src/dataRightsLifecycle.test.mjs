@@ -73,4 +73,14 @@ test("data-rights staff and system actors cannot cross tenant boundaries", () =>
   assert.throws(() => step(approved, "begin-processing", foreignOfficer), /TENANT_SCOPE_MISMATCH/);
   const processing = step(approved, "begin-processing", officer);
   assert.throws(() => step(processing, "complete", { ...system, tenantId: "tenant-2" }, { completionEvidenceId: "receipt-foreign" }, { backupPropagationVerified: true }), /TENANT_SCOPE_MISMATCH/);
+  assert.throws(() => step(processing, "fail", foreignOfficer, { reasonCode: "FOREIGN_FAILURE" }), /TENANT_SCOPE_MISMATCH/);
+  assert.throws(() => step(request("erasure"), "cancel", foreignOfficer), /TENANT_SCOPE_MISMATCH/);
+});
+
+test("every actor must carry a tenant scope, including the subject and system worker", () => {
+  assert.throws(() => step(request("access"), "start-review", { id: "privacy-unscoped", role: "privacy-officer" }), /INVALID_ACTOR_TENANT_ID/);
+  const reviewed = step(request("access"), "start-review", officer);
+  const approved = step(reviewed, "approve", officer, { evidenceId: "approval-evidence" });
+  const processing = step(approved, "begin-processing", officer);
+  assert.throws(() => step(processing, "complete", { id: system.id, role: "system" }, { completionEvidenceId: "receipt-unscoped" }), /INVALID_ACTOR_TENANT_ID/);
 });
