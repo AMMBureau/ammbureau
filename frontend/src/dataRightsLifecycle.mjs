@@ -22,7 +22,7 @@ export function transitionDataRightsRequest(request, command, actor, context = {
   if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
   if (TERMINAL.has(request.status)) throw new Error("REQUEST_TERMINAL");
   const attempts = request.attempts === undefined ? 0 : request.attempts;
-  if (!Number.isInteger(attempts) || attempts < 0) throw new TypeError("INVALID_ATTEMPTS");
+  if (!Number.isSafeInteger(attempts) || attempts < 0) throw new TypeError("INVALID_ATTEMPTS");
   const next = { ...request, updatedAt: now, attempts };
   const staff = STAFF_ROLES.has(actor.role);
 
@@ -47,6 +47,9 @@ export function transitionDataRightsRequest(request, command, actor, context = {
     case "begin-processing":
       if (!staff || request.status !== "approved") throw new Error("PROCESSING_NOT_ALLOWED");
       requireText(request.decisionEvidenceId, "decision_evidence_id");
+      const maxAttempts = context.maxAttempts ?? 3;
+      if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1) throw new TypeError("INVALID_MAX_ATTEMPTS");
+      if (next.attempts >= maxAttempts) throw new Error("RETRY_LIMIT_REACHED");
       if (request.type === "erasure" && context.legalHoldActive === true) throw new Error("LEGAL_HOLD_ACTIVE");
       next.status = "processing";
       next.attempts += 1;
@@ -56,7 +59,9 @@ export function transitionDataRightsRequest(request, command, actor, context = {
       if (!staff || request.status !== "failed") throw new Error("PROCESSING_NOT_ALLOWED");
       requireText(request.decisionEvidenceId, "decision_evidence_id");
       requireText(request.failureReasonCode, "failure_reason_code");
-      if (next.attempts >= (context.maxAttempts ?? 3)) throw new Error("RETRY_LIMIT_REACHED");
+      const maxAttempts = context.maxAttempts ?? 3;
+      if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1) throw new TypeError("INVALID_MAX_ATTEMPTS");
+      if (next.attempts >= maxAttempts) throw new Error("RETRY_LIMIT_REACHED");
       if (request.type === "erasure" && context.legalHoldActive === true) throw new Error("LEGAL_HOLD_ACTIVE");
       next.status = "processing";
       next.attempts += 1;
