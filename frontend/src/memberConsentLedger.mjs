@@ -1,10 +1,15 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
 const BASES = new Set(["consent", "contract", "legal-obligation", "vital-interests", "public-task", "legitimate-interests"]);
 const STATUSES = new Set(["draft", "active", "withdrawn", "expired", "superseded"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
-function audit(context) { text(context?.auditEventId, "audit_event_id"); }
+function audit(context) { text(context.auditEventId, "audit_event_id"); }
+function timestamp(value, field) {
+  if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  return value;
+}
 function scope(record, actor) {
-  text(record?.tenantId, "tenant_id"); text(record?.subjectId, "subject_id");
-  text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
+  text(record.tenantId, "tenant_id"); text(record.subjectId, "subject_id");
+  text(actor.id, "actor_id"); text(actor.tenantId, "actor_tenant_id");
   if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
 }
 
@@ -15,14 +20,16 @@ function scope(record, actor) {
  * special-category conditions, retention and subject-rights workflows.
  */
 export function transitionMemberConsent(record, command, actor, context = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_CONSENT_RECORD");
+  assertPlainDataRecord(record, "consent_record");
+  assertPlainDataRecord(command, "consent_command");
+  assertPlainDataRecord(actor, "consent_actor");
+  assertPlainDataRecord(context, "consent_context");
   scope(record, actor);
   if (!STATUSES.has(record.status)) throw new Error("INVALID_CONSENT_STATUS");
   audit(context);
-  const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const now = timestamp(context.now ?? new Date().toISOString(), "now");
   const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
-  switch (command?.type) {
+  switch (command.type) {
     case "grant": {
       if (!["draft", "expired", "withdrawn"].includes(record.status)) throw new Error("CONSENT_GRANT_NOT_ALLOWED");
       if (actor.id !== record.subjectId && actor.role !== "consent-admin") throw new Error("CONSENT_SUBJECT_REQUIRED");
@@ -32,13 +39,18 @@ export function transitionMemberConsent(record, command, actor, context = {}) {
       if (!BASES.has(command.legalBasis)) throw new Error("INVALID_LAWFUL_BASIS");
       if (command.specialCategory === true && !["consent", "vital-interests", "legal-obligation", "public-task"].includes(command.specialCategoryCondition)) throw new Error("SPECIAL_CATEGORY_CONDITION_REQUIRED");
       if (command.legalBasis === "consent" && command.explicitConsent !== true) throw new Error("EXPLICIT_CONSENT_REQUIRED");
+      if (record.version !== undefined && (!Number.isSafeInteger(record.version) || record.version < 0)) throw new Error("INVALID_CONSENT_VERSION");
       next.status = "active"; next.purpose = command.purpose; next.legalBasis = command.legalBasis;
       next.noticeVersion = command.noticeVersion; next.policyVersion = command.policyVersion;
       next.evidenceRef = command.evidenceRef; next.grantedAt = now;
-      next.version = Number.isInteger(record.version) && record.version > 0 ? record.version + 1 : 1;
+      next.version = (record.version ?? 0) + 1;
       next.withdrawnAt = null; next.expiresAt = command.expiresAt ?? null;
-      if (next.expiresAt !== null && (!Number.isFinite(Date.parse(next.expiresAt)) || Date.parse(next.expiresAt) <= Date.parse(now))) throw new Error("INVALID_CONSENT_EXPIRY");
+      if (next.expiresAt !== null) {
+        timestamp(next.expiresAt, "consent_expiry");
+        if (Date.parse(next.expiresAt) <= Date.parse(now)) throw new Error("INVALID_CONSENT_EXPIRY");
+      }
       if (command.specialCategory === true) next.specialCategoryCondition = command.specialCategoryCondition;
+      else { delete next.specialCategoryCondition; }
       break;
     }
     case "withdraw":
@@ -48,10 +60,13 @@ export function transitionMemberConsent(record, command, actor, context = {}) {
       text(command.reasonCode, "reason_code"); text(command.evidenceRef, "evidence_ref");
       next.status = "withdrawn"; next.withdrawnAt = now; next.withdrawalReasonCode = command.reasonCode;
       next.withdrawalEvidenceRef = command.evidenceRef; break;
-    case "expire":
-      if (record.status !== "active" || !record.expiresAt || Date.parse(record.expiresAt) > Date.parse(now)) throw new Error("CONSENT_EXPIRY_NOT_DUE");
+    case "expire": {
+      if (record.status !== "active" || !record.expiresAt) throw new Error("CONSENT_EXPIRY_NOT_DUE");
+      const expiry = Date.parse(timestamp(record.expiresAt, "consent_expiry"));
+      if (expiry > Date.parse(now)) throw new Error("CONSENT_EXPIRY_NOT_DUE");
       if (actor.role !== "system") throw new Error("SYSTEM_ACTOR_REQUIRED");
       next.status = "expired"; next.expiredAt = now; break;
+    }
     case "supersede":
       if (record.status !== "active") throw new Error("CONSENT_NOT_ACTIVE");
       if (actor.role !== "consent-admin") throw new Error("CONSENT_ADMIN_REQUIRED");
@@ -63,5 +78,9 @@ export function transitionMemberConsent(record, command, actor, context = {}) {
   return next;
 }
 export function isConsentActive(record, now = new Date().toISOString()) {
-  return record?.status === "active" && (!record.expiresAt || Date.parse(record.expiresAt) > Date.parse(now));
+  assertPlainDataRecord(record, "consent_record");
+  const current = timestamp(now, "now");
+  if (record.status !== "active") return false;
+  if (record.expiresAt === null || record.expiresAt === undefined || record.expiresAt === "") return true;
+  return Date.parse(timestamp(record.expiresAt, "consent_expiry")) > Date.parse(current);
 }
