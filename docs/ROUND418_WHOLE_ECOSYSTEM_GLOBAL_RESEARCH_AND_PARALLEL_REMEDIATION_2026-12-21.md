@@ -148,3 +148,36 @@ A normalized relative-path and SHA-256 comparison was run over the two extracted
 - Round20-only paths: 119; Iteration16-only paths: 49.
 
 Divergent security/application-critical paths include `package.json`, `src/App.tsx`, `src/lib/api.ts`, `src/styles.css`, `server/index.ts`, `server/security.mjs`, `server/tenantContext.ts`, `server/authorization.ts`, `server/validation.ts`, `server/models/Account.ts`, `server/models/Member.ts`, `server/models/DataRightsRequest.ts`, `server/models/NotificationOutbox.ts`, `server/models/Report.ts`, `server/models/VerificationCase.ts` and `server/models/WaliRelationship.ts`. These are explicit reconciliation holds: do not choose a whole archive or copy these files without function/contract-level review and later-patch analysis.
+
+
+## 9. Global research refresh — 21 December 2026
+
+### Competitor capability benchmark (vendor-published claims, not independent assurance)
+
+| Capability | Muzz public listing | Salams public listing | AMMB product target |
+|---|---|---|---|
+| Marriage/matchmaking | Advertised | Advertised | Required |
+| Profile/selfie/ID verification | Selfie and ID verification advertised | Selfie verification advertised | Verification cases and reviewer controls |
+| Privacy | Private-photo controls advertised | Screenshot/privacy protections advertised | Consent, field-level visibility, media access grants and audit |
+| Wali/chaperone | Chaperone/Wali participation advertised | Wali requirement/parent call options referenced | Full governed relationship, scoped delegation, review and revocation |
+| Communication | Voice/video and chat advertised | Messaging and audio/video advertised | Private, moderated and consent-aware messaging |
+| Bureau SaaS / multi-tenant operations | Not established by reviewed public listing | Not established by reviewed public listing | Core differentiation |
+| Autonomous operations | Not established by reviewed public listing | Not established by reviewed public listing | Governed multi-agent operations |
+
+Sources: https://play.google.com/store/apps/details?id=com.muzmatch.muzmatchapp ; https://play.google.com/store/apps/details?id=com.minderapps.minder ; https://apps.apple.com/ug/app/muzz-where-muslims-marry/id969997496?platform=ipad . Marketing claims and app-store listings are dynamic and are not independent security or outcome audits.
+
+### Regulatory market expansion
+
+Maintain a jurisdiction register with legal basis, territorial scope, regulator, controller/processor registration, DPO obligations, lawful basis, sensitive-data rules, children/adult eligibility, data-subject rights, breach notification, retention, international transfer mechanism and launch sign-off. Initial country packs: Uganda (Data Protection and Privacy Act 2019; Regulations 2021; PDPO), Kenya (Data Protection Act 2019; ODPC), Nigeria (Nigeria Data Protection Act 2023; NDPC), Ghana (Data Protection Act 2012; DPC), South Africa (POPIA; Information Regulator), UK (UK GDPR and Data Protection Act 2018; ICO), EU/EEA (GDPR and national supervisory authorities).
+
+Uganda primary/official references: https://pdpo.go.ug/ ; https://pdpo.go.ug/knowledge-center ; https://pdpo.go.ug/media/2022/03/Data_Protection_and_Privacy_Regulations-2021.pdf . PDPO's 23 November 2026 annual report deadline has passed as of this checkpoint. Verify AMMB's actual registration and filing evidence; public notices do not prove AMMB's status. Registration scope and any exemptions must be confirmed against the Act, Regulations and regulator records. The Uganda government business portal states registration broadly applies to controllers, processors and collectors: https://doingbusiness.finance.go.ug/licensing/pdpo-data-protection-registration .
+
+Additional official/regulatory references: Nigeria Data Protection Act 2023, https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf ; Kenya ODPC, https://www.odpc.go.ke/ ; Ghana Data Protection Commission, https://dataprotection.org.gh/ ; South Africa Information Regulator, https://inforegulator.org.za/ ; UK ICO, https://ico.org.uk/ ; European Data Protection Board, https://www.edpb.europa.eu/ . Obtain jurisdiction-specific legal review before launch; this research is not a legal opinion.
+
+### Current standards version control
+
+- OWASP ASVS 5.0.0 is the stable application-security baseline: https://asvs.owasp.org/ .
+- OWASP AISVS 1.01 is the latest stable AI-security baseline; 1.02 is the active development line. Pin 1.01 requirement identifiers in the acceptance register and monitor 1.02 without treating draft requirements as stable: https://github.com/OWASP/AISVS .
+- NIST SP 800-63-4 is the current digital identity guideline suite (published July 2025): https://csrc.nist.gov/pubs/sp/800/63/4/final .
+
+Agent acceptance must explicitly test prompt injection and untrusted retrieved content, hidden/non-enumerable authority fields, tenant-context manipulation, tool scope escalation, human approval, cancellation, replay/idempotency, retry fencing, budget ceilings, secret redaction, memory retention and cross-tenant retrieval. This complements rather than replaces ASVS, AISVS and infrastructure/supply-chain verification.
