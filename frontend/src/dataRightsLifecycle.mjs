@@ -21,7 +21,9 @@ export function transitionDataRightsRequest(request, command, actor, context = {
   requireText(now, "now");
   if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
   if (TERMINAL.has(request.status)) throw new Error("REQUEST_TERMINAL");
-  const next = { ...request, updatedAt: now, attempts: Number.isInteger(request.attempts) && request.attempts >= 0 ? request.attempts : 0 };
+  const attempts = request.attempts === undefined ? 0 : request.attempts;
+  if (!Number.isInteger(attempts) || attempts < 0) throw new TypeError("INVALID_ATTEMPTS");
+  const next = { ...request, updatedAt: now, attempts };
   const staff = STAFF_ROLES.has(actor.role);
 
   switch (command?.type) {
@@ -43,9 +45,18 @@ export function transitionDataRightsRequest(request, command, actor, context = {
       next.reasonCode = command.reasonCode;
       break;
     case "begin-processing":
+      if (!staff || request.status !== "approved") throw new Error("PROCESSING_NOT_ALLOWED");
+      requireText(request.decisionEvidenceId, "decision_evidence_id");
+      if (request.type === "erasure" && context.legalHoldActive === true) throw new Error("LEGAL_HOLD_ACTIVE");
+      next.status = "processing";
+      next.attempts += 1;
+      next.processingStartedAt = now;
+      break;
     case "retry":
-      if (!staff || !["approved", "failed"].includes(request.status)) throw new Error("PROCESSING_NOT_ALLOWED");
-      if (command.type === "retry" && next.attempts >= (context.maxAttempts ?? 3)) throw new Error("RETRY_LIMIT_REACHED");
+      if (!staff || request.status !== "failed") throw new Error("PROCESSING_NOT_ALLOWED");
+      requireText(request.decisionEvidenceId, "decision_evidence_id");
+      requireText(request.failureReasonCode, "failure_reason_code");
+      if (next.attempts >= (context.maxAttempts ?? 3)) throw new Error("RETRY_LIMIT_REACHED");
       if (request.type === "erasure" && context.legalHoldActive === true) throw new Error("LEGAL_HOLD_ACTIVE");
       next.status = "processing";
       next.attempts += 1;
