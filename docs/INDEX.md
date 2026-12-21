@@ -678,3 +678,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round388 — Round20 / Round23 / Iteration16 source reconciliation (21 December 2026)
 - [Round388 source reconciliation](./ROUND388_ROUND20_ROUND23_ITERATION16_SOURCE_RECONCILIATION_2026-12-21.md) — verifies the three retrieved ZIP hashes and CRCs, independently reproduces Round20 244/244 and Iteration16 126/126 offline tests, and records the exact 66-file divergent shared-path comparison plus security-sensitive findings. No wholesale source import is authorized.
+
+## Round389 — API JSON transport data-only serialization (21 December 2026)
+- [PR #389 — API JSON body hardening](https://github.com/AMMBureau/ammbureau/pull/389) — rejects executable/accessor-backed JSON body values, inherited/class instances, sparse/accessor arrays, cycles and non-JSON values; rejects CR/LF header injection. Exact-head frontend build/tests, navigation, tenant/privacy and recovery governance/artifact checks passed.
