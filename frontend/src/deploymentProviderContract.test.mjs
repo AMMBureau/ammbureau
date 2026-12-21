@@ -60,10 +60,17 @@ test("configuration and secret references must match the plan tenant and environ
 });
 
 test("production plans require all release approvals, backup restore evidence and a change window", () => {
-  assert.throws(() => createDeploymentPlan(input({ environment: "production" }), adapter, {}), /PRODUCTION_APPROVAL_MISSING:security/);
-  assert.throws(() => createDeploymentPlan(input({ environment: "production" }), adapter, { ...production, backupRestoreVerified: false }), /BACKUP_RESTORE_NOT_VERIFIED/);
-  assert.throws(() => createDeploymentPlan(input({ environment: "production" }), adapter, { ...production, changeWindowId: "" }), /INVALID_CHANGE_WINDOW_ID/);
-  const plan = createDeploymentPlan(input({ environment: "production" }), adapter, production);
+  const productionInput = input({
+    environment: "production",
+    configurationReferences: {
+      DATABASE_URL: "secret://tenant-1/production/database-url",
+      APP_ORIGIN: "config://tenant-1/production/app-origin",
+    },
+  });
+  assert.throws(() => createDeploymentPlan(productionInput, adapter, {}), /PRODUCTION_APPROVAL_MISSING:security/);
+  assert.throws(() => createDeploymentPlan(productionInput, adapter, { ...production, backupRestoreVerified: false }), /BACKUP_RESTORE_NOT_VERIFIED/);
+  assert.throws(() => createDeploymentPlan(productionInput, adapter, { ...production, changeWindowId: "" }), /INVALID_CHANGE_WINDOW_ID/);
+  const plan = createDeploymentPlan(productionInput, adapter, production);
   assert.equal(plan.environment, "production");
   assert.equal(plan.changeWindowId, production.changeWindowId);
 });
