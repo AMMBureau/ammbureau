@@ -425,3 +425,39 @@ test("persisted agent approval and lease records reject custom prototypes and ac
   assert.throws(() => step({ ...running, lease: accessorLease }, "complete", worker, { resultRef: "opaque-result" }, { leaseId: "lease-accessor" }), /INVALID_AGENT_LEASE_RECORD/);
   assert.equal(calls, 0);
 });
+
+
+test("agent lifecycle rejects coercible object timestamps without invoking toString getters", () => {
+  let getterCalls = 0;
+  const hostileTimestamp = {};
+  Object.defineProperty(hostileTimestamp, "toString", {
+    enumerable: true,
+    get() { getterCalls += 1; return () => "2026-12-20T12:30:00.000Z"; },
+  });
+
+  assert.throws(() => createAgentRun(request(), requester, { ...ctx, now: hostileTimestamp, policyDecision: "allow" }), /INVALID_NOW/);
+
+  const pending = createAgentRun({ ...request(), risk: "deployment" }, requester, { ...ctx, policyDecision: "approval_required" });
+  assert.throws(() => step(pending, "approve", approver, { approvalId: "approval-object-date", expiresAt: hostileTimestamp }), /INVALID_APPROVAL_EXPIRY/);
+
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  assert.throws(() => step(queued, "start", worker, { leaseId: "lease-object-date", leaseExpiresAt: hostileTimestamp }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  }), /INVALID_AGENT_LEASE/);
+
+  const running = step(queued, "start", worker, { leaseId: "lease-valid", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+  });
+  const corruptedLease = { ...running, lease: { ...running.lease, expiresAt: hostileTimestamp } };
+  assert.throws(() => step(corruptedLease, "complete", worker, { resultRef: "result-object-date" }, { leaseId: "lease-valid" }), /AGENT_LEASE_INVALID/);
+  assert.equal(getterCalls, 0);
+});
+
+test("agent lifecycle requires string timestamps in persisted approvals and leases", () => {
+  const pending = createAgentRun({ ...request(), risk: "deployment" }, requester, { ...ctx, policyDecision: "approval_required" });
+  const approved = step(pending, "approve", approver, { approvalId: "approval-string-date", expiresAt: "2026-12-20T12:20:00.000Z" });
+  const corruptedApproval = { ...approved, approval: { ...approved.approval, expiresAt: new String("2026-12-20T12:20:00.000Z") } };
+  assert.throws(() => step(corruptedApproval, "start", worker, { leaseId: "lease-approval-date", leaseExpiresAt: "2026-12-20T12:10:00.000Z" }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true, approvalVerified: true, approvalId: "approval-string-date",
+  }), /AGENT_APPROVAL_NOT_VALID/);
+});
