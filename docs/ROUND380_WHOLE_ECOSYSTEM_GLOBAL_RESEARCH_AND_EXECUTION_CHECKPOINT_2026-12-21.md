@@ -217,3 +217,16 @@ PR [#388](https://github.com/AMMBureau/ammbureau/pull/388) merged as `05f2416e06
 
 **Updated release interpretation:** the recovery archives are now verified and available for controlled reconciliation. This does not resolve the 66 divergent shared files, missing later historical patch payloads, reproducible dependency install, full application build, live MongoDB/API, browser E2E, deployment or regulatory acceptance. All 97 requirements remain **UNVERIFIED — NOT ACCEPTED** and production remains **NO-GO**.
 
+## 16. Round 389 API JSON body data-only serialization — 21 December 2026
+
+PR [#389](https://github.com/AMMBureau/ammbureau/pull/389) merged as `563170e69c6b8ac85777a24fceae2ef60849c04b`.
+
+- The browser API transport now clones request bodies from plain enumerable data properties rather than invoking arbitrary object serialization behavior.
+- It rejects getters/setters, inherited/class-instance records, symbol/non-enumerable keys, sparse/accessor arrays, cycles, non-finite numbers, undefined and non-JSON values before network access.
+- Caller-supplied header values containing CR/LF are rejected.
+- Regression tests prove getters are not executed and invalid bodies do not reach fetch.
+- Exact-head frontend build/tests, navigation tests, tenant/privacy contracts, recovery documentation invariants and recovery artifact integrity all passed.
+
+**Boundary:** this remains browser transport hardening only. It does not supply a backend API runtime, authentication/session issuance, authorization, CSRF server validation, database persistence or live authenticated E2E.
+
+Production remains **NO-GO**; all 97 requirements remain **UNVERIFIED — NOT ACCEPTED**.
