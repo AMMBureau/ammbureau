@@ -50,11 +50,11 @@ test("inherited context flags cannot grant consent, age, country or block cleara
 
 test("inherited optional context flags cannot enable cross-tenant or restricted discovery", () => {
   const inheritedCrossTenant = Object.assign(Object.create({ crossTenantDiscoveryEnabled: true }), context);
-  assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, tenantId: "tenant-2" }, inheritedCrossTenant).reason, "TENANT_DISCOVERY_DISABLED");
+  assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, tenantId: "tenant-2" }, inheritedCrossTenant).reason, "INVALID_CONTEXT");
   const inheritedChapter = Object.assign(Object.create({ sameChapter: true }), context);
-  assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, visibility: "same_chapter" }, inheritedChapter).reason, "CHAPTER_VISIBILITY_RESTRICTED");
+  assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, visibility: "same_chapter" }, inheritedChapter).reason, "INVALID_CONTEXT");
   const inheritedIntroduction = Object.assign(Object.create({ acceptedIntroductionExists: true }), context);
-  assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, visibility: "introduced_only" }, inheritedIntroduction).reason, "INTRODUCTION_REQUIRED");
+  assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, visibility: "introduced_only" }, inheritedIntroduction).reason, "INVALID_CONTEXT");
 });
 
 test("accessor-backed decision inputs fail closed without invoking getters", () => {
