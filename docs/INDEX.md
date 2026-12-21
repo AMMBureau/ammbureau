@@ -1,3 +1,7 @@
+# Round359 — discovery consent hardening and global assurance checkpoint (21 December 2026)
+
+- [Round359 discovery consent hardening and global assurance checkpoint](./ROUND359_DISCOVERY_CONSENT_HARDENING_AND_GLOBAL_ASSURANCE_2026-12-21.md) — records PR #354's own-property consent enforcement and passing tenant/privacy CI; refreshes the 28 frontend lifecycle/policy contract modules and their tests, global research references, parallel workstreams and production NO-GO gates.
+
 # Round358 — frontend API transport hardening and ecosystem continuation (21 December 2026)
 
 - [Round358 frontend API transport hardening and ecosystem continuation](./ROUND358_FRONTEND_API_TRANSPORT_HARDENING_AND_ECOSYSTEM_CONTINUATION_2026-12-21.md) — records PR #352, null-prototype request-header normalization, regression coverage, passing exact PR-head frontend build/tests, merge commit and the remaining full-ecosystem production gates.
