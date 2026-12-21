@@ -29,7 +29,7 @@ function isPlainStringArray(value) {
     if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return false;
     const keys = Reflect.ownKeys(value);
     if (keys.some((key) => key !== "length" &&
-      (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key)))) return false;
+      (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) return false;
     for (let index = 0; index < value.length; index += 1) {
       const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
       if (!descriptor || !Object.hasOwn(descriptor, "value") || typeof descriptor.value !== "string") return false;
