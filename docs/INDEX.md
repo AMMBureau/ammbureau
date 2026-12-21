@@ -1,3 +1,7 @@
+# Round348 — agent approval/idempotency binding (21 December 2026)
+
+- [Round348 agent approval/idempotency binding](./ROUND348_AGENT_APPROVAL_IDEMPOTENCY_BINDING_2026-12-21.md) — PR #322 approval replay hardening, exact-head CI evidence and remaining authenticated runtime requirements.
+
 # Round347 — MAC configuration reference isolation (20 December 2026)
 
 - [Round347 MAC configuration reference isolation](./ROUND347_MAC_CONFIGURATION_REFERENCE_ISOLATION_2026-12-20.md) — PR #320 tenant/environment-scoped reference validation, regression coverage, exact-head CI evidence and remaining MAC runtime boundaries.
