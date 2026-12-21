@@ -1,3 +1,7 @@
+# Whole ecosystem global research and live implementation audit — 20 December 2026
+
+- [Whole ecosystem global research and live implementation audit](./WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_STATUS_2026-12-20.md) — current canonical source inventory, competitor/standards research, implementation evidence, parallel workstreams, open blockers and production release gates.
+
 # Round348 — agent approval/idempotency binding (21 December 2026)
 
 - [Round348 agent approval/idempotency binding](./ROUND348_AGENT_APPROVAL_IDEMPOTENCY_BINDING_2026-12-21.md) — PR #322 approval replay hardening, exact-head CI evidence and remaining authenticated runtime requirements.
