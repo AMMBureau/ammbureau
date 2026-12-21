@@ -70,9 +70,34 @@ test('inherited properties cannot supply a signal code, corroboration or evidenc
     corroborated: true,
   });
 
-  assert.throws(() => evaluateAccountAbuseRisk({ signals: [inheritedCode] }), /own data property: code/);
-  assert.throws(() => evaluateAccountAbuseRisk({ signals: [inheritedCorroboration] }), /own data property: corroborated/);
-  assert.throws(() => evaluateAccountAbuseRisk({ signals: [inheritedEvidence] }), /own data property: evidenceRef/);
+  assert.throws(() => evaluateAccountAbuseRisk({ signals: [inheritedCode] }), /plain record/);
+  assert.throws(() => evaluateAccountAbuseRisk({ signals: [inheritedCorroboration] }), /plain record/);
+  assert.throws(() => evaluateAccountAbuseRisk({ signals: [inheritedEvidence] }), /plain record/);
+});
+
+
+test('Object.prototype pollution cannot supply missing security fields', () => {
+  const cases = [
+    ['code', 'credential_stuffing_pattern', { corroborated: true, evidenceRef: 'evidence-0001' }],
+    ['corroborated', true, { code: 'credential_stuffing_pattern', evidenceRef: 'evidence-0001' }],
+    ['evidenceRef', 'evidence-0001', { code: 'credential_stuffing_pattern', corroborated: true }],
+  ];
+
+  for (const [key, inheritedValue, ownFields] of cases) {
+    Object.defineProperty(Object.prototype, key, {
+      configurable: true,
+      enumerable: false,
+      value: inheritedValue,
+    });
+    try {
+      assert.throws(
+        () => evaluateAccountAbuseRisk({ signals: [ownFields] }),
+        new RegExp(`own data property: ${key}`),
+      );
+    } finally {
+      delete Object.prototype[key];
+    }
+  }
 });
 
 test('accessor properties and non-plain signal instances are rejected without invoking getters', () => {
