@@ -258,3 +258,28 @@ test("lease reconciliation rejects malformed persisted recovery state before rel
   assert.throws(() => transitionAgentRun(missingRecoveryLease, command, system, reconcileContext), /INVALID_RECOVERY_LEASE_ID/);
   assert.throws(() => transitionAgentRun(missingRecoveryWorker, command, system, reconcileContext), /INVALID_RECOVERY_WORKER_ID/);
 });
+
+
+test("worker start rejects persisted approvals without identity or an independent approver", () => {
+  const pending = createAgentRun({ ...request(), risk: "deployment" }, requester, { ...ctx, policyDecision: "approval_required" });
+  const approved = step(pending, "approve", approver, { approvalId: "approval-integrity", expiresAt: "2026-12-20T12:20:00.000Z" });
+  const missingId = { ...approved, approval: { ...approved.approval, id: "" } };
+  const missingApprover = { ...approved, approval: { ...approved.approval, approvedBy: "" } };
+  const selfApproved = { ...approved, approval: { ...approved.approval, approvedBy: requester.id } };
+  const start = { leaseId: "lease-approval-integrity", leaseExpiresAt: "2026-12-20T12:10:00.000Z" };
+  const authorization = { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true, approvalVerified: true, approvalId: "approval-integrity" };
+  for (const corrupted of [missingId, missingApprover, selfApproved]) {
+    assert.throws(() => step(corrupted, "start", worker, start, authorization), /AGENT_APPROVAL_NOT_VALID/);
+  }
+});
+
+test("approval expiry rejects malformed persisted approval identity", () => {
+  const pending = createAgentRun({ ...request(), risk: "deployment" }, requester, { ...ctx, policyDecision: "approval_required" });
+  const approved = step(pending, "approve", approver, { approvalId: "approval-expiry-integrity", expiresAt: "2026-12-20T12:20:00.000Z" });
+  const system = { id: "agent-system-expiry", tenantId: "tenant-1", role: "agent-system" };
+  const expiredContext = { ...ctx, now: "2026-12-20T12:21:00.000Z" };
+  const command = { type: "expire-approval" };
+  assert.throws(() => transitionAgentRun({ ...approved, approval: { ...approved.approval, id: "" } }, command, system, expiredContext), /INVALID_APPROVAL_ID/);
+  assert.throws(() => transitionAgentRun({ ...approved, approval: { ...approved.approval, approvedBy: "" } }, command, system, expiredContext), /INVALID_APPROVAL_APPROVED_BY/);
+  assert.throws(() => transitionAgentRun({ ...approved, approval: { ...approved.approval, approvedBy: requester.id } }, command, system, expiredContext), /AGENT_APPROVAL_NOT_INDEPENDENT/);
+});
