@@ -30,8 +30,9 @@ export function transitionDataRightsRequest(request, command, actor, context = {
       break;
     case "approve":
       if (request.status !== "identity-review" || !staff) throw new Error("APPROVAL_NOT_ALLOWED");
+      requireText(command.evidenceId, "evidence_id");
       next.status = "approved";
-      next.decisionEvidenceId = command.evidenceId ?? null;
+      next.decisionEvidenceId = command.evidenceId;
       break;
     case "deny":
       if (request.status !== "identity-review" || !staff) throw new Error("DENIAL_NOT_ALLOWED");
