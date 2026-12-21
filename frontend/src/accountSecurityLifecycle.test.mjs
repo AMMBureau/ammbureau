@@ -55,3 +55,28 @@ test("step-up expires after ten minutes and missing audit fails closed", () => {
   assert.throws(() => recordPasswordChange(base(), owner, { ...context, stepUpVerifiedAt: "2026-12-20T11:40:00.000Z", passwordHashUpdated: true }), /STEP_UP_AUTH_EXPIRED/);
   assert.throws(() => recordPasswordChange(base(), owner, { ...context, auditEventId: undefined, passwordHashUpdated: true }), /INVALID_AUDIT_EVENT_ID/);
 });
+test("security timestamps reject objects and boxed strings without invoking coercion hooks", () => {
+  let calls = 0;
+  const hostile = Object.defineProperty({}, "toString", { enumerable: true, get() { calls += 1; return () => { calls += 1; return now; }; } });
+  assert.throws(() => recordPasswordChange(base(), owner, { ...context, now: hostile, passwordHashUpdated: true }), /INVALID_NOW/);
+  assert.throws(() => recordPasswordChange(base(), owner, { ...context, now: new String(now), passwordHashUpdated: true }), /INVALID_NOW/);
+  assert.throws(() => recordPasswordChange(base(), owner, { ...context, stepUpVerifiedAt: hostile, passwordHashUpdated: true }), /STEP_UP_AUTH_EXPIRED/);
+  assert.equal(calls, 0);
+});
+test("account security rejects accessor-backed records before invoking getters", () => {
+  let calls = 0;
+  const account = base();
+  Object.defineProperty(account, "sessionVersion", { enumerable: true, get() { calls += 1; return 4; } });
+  assert.throws(() => revokeAccountSessions(account, owner, { reasonCode: "RESET" }, context), /ACCESSOR_ACCOUNT_REJECTED/);
+  const command = Object.defineProperty({ reasonCode: "RESET" }, "reasonCode", { enumerable: true, get() { calls += 1; return "RESET"; } });
+  assert.throws(() => revokeAccountSessions(base(), owner, command, context), /ACCESSOR_SESSION_REVOCATION_COMMAND_REJECTED/);
+  assert.equal(calls, 0);
+});
+test("recovery hash arrays reject holes and accessor elements", () => {
+  const sparse = hashes();
+  delete sparse[3];
+  assert.throws(() => completeMfaEnrollment(base(), owner, { mfaSecretEncrypted: "kms:ciphertext-ref", recoveryCodeHashes: sparse }, { ...context, pendingSecretVerified: true, encryptedSecretVerified: true }), /INVALID_RECOVERY_CODE_HASHES/);
+  const hostile = hashes();
+  Object.defineProperty(hostile, "0", { enumerable: true, get() { throw new Error("getter must not run"); } });
+  assert.throws(() => completeMfaEnrollment(base(), owner, { mfaSecretEncrypted: "kms:ciphertext-ref", recoveryCodeHashes: hostile }, { ...context, pendingSecretVerified: true, encryptedSecretVerified: true }), /INVALID_RECOVERY_CODE_HASHES/);
+});
