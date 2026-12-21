@@ -92,9 +92,34 @@ export function transitionAgentRun(run, command, actor, context = {}) {
       next.status = "failed"; next.failureCode = command.failureCode; next.failedAt = timestamp; next.lease = null; break;
     case "cancel":
       if (TERMINAL.has(run.status)) throw new Error("AGENT_RUN_TERMINAL");
+      if (run.status === "cancel_requested") throw new Error("AGENT_CANCELLATION_ALREADY_REQUESTED");
       if (actor.id !== run.requestedBy && actor.role !== "agent-admin") throw new Error("AGENT_CANCEL_NOT_ALLOWED");
       text(command.reasonCode, "reason_code");
-      next.status = "cancelled"; next.cancelledAt = timestamp; next.cancelReasonCode = command.reasonCode; next.lease = null; break;
+      if (run.status === "running") {
+        // Keep the lease until its owner acknowledges cancellation. The worker
+        // must stop at a safe checkpoint before the run becomes terminal.
+        next.status = "cancel_requested";
+        next.cancelRequestedAt = timestamp;
+        next.cancelReasonCode = command.reasonCode;
+        next.cancelRequestedBy = actor.id;
+      } else {
+        next.status = "cancelled";
+        next.cancelledAt = timestamp;
+        next.cancelReasonCode = command.reasonCode;
+        next.lease = null;
+      }
+      break;
+    case "acknowledge-cancel":
+      if (run.status !== "cancel_requested") throw new Error("AGENT_CANCELLATION_NOT_PENDING");
+      worker(actor);
+      if (run.lease?.workerId !== actor.id || context.leaseId !== run.lease.id ||
+          !Number.isFinite(Date.parse(run.lease?.expiresAt)) ||
+          Date.parse(run.lease.expiresAt) <= Date.parse(timestamp)) throw new Error("AGENT_LEASE_INVALID");
+      next.status = "cancelled";
+      next.cancelledAt = timestamp;
+      next.cancellationAcknowledgedBy = actor.id;
+      next.lease = null;
+      break;
     default: throw new Error("UNKNOWN_AGENT_RUN_COMMAND");
   }
   return next;
