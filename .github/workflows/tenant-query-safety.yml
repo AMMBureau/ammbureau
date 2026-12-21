@@ -24,6 +24,9 @@ on:
       - 'backend/**'
     paths:
       - 'server/tenantContext.ts'
+      - 'server/tenantScope.mjs'
+      - 'server/tenantScope.d.mts'
+      - 'scripts/tenant-scope-tests.mjs'
       - 'server/tenantQuerySafety.mjs'
       - 'server/tenantQuerySafety.d.mts'
       - 'server/memberPrivacy.mjs'
