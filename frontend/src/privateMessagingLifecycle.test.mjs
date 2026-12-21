@@ -36,3 +36,14 @@ test("delivery, recipient read and party/staff redaction are explicit transition
   assert.equal(redacted.status, "redacted");
   assert.throws(() => transitionPrivateMessage(read, { type: "redact", reasonCode: "OTHER" }, { id: "outsider", tenantId: "tenant-1", role: "member" }, context), /MESSAGE_REDACTION_NOT_ALLOWED/);
 });
+
+test("rejects inherited/accessor-backed lifecycle inputs without executing getters", () => {
+  let getterCalls = 0;
+  const accessorCommand = Object.defineProperty({}, "conversationId", { enumerable: true, get() { getterCalls += 1; return "conversation-1"; } });
+  assert.throws(() => openPrivateConversation(introduction(), accessorCommand, alice, { ...context, bothMembersConsentToMessaging: true, blockExists: false }), /ACCESSOR_COMMAND_REJECTED/);
+  assert.equal(getterCalls, 0);
+  const inheritedActor = Object.create(alice);
+  assert.throws(() => openPrivateConversation(introduction(), { conversationId: "conversation-1" }, inheritedActor, context), /INVALID_ACTOR_RECORD/);
+  const conversation = { ...open(), participantIds: ["member-a", , "member-b"] };
+  assert.throws(() => appendPrivateMessage(conversation, { messageId: "m1", contentRef: "ref", idempotencyKey: "idem-0001" }, alice, { ...context, blockExists: false, senderConsentActive: true, recipientConsentActive: true, rateLimitPassed: true }), /INVALID_PARTICIPANT_IDS/);
+});
