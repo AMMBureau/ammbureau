@@ -241,7 +241,7 @@ Public sources reviewed:
 - Pure Matrimony privacy policy: https://purematrimony.com/privacy-policy
 - Zeegah product overview: https://www.zeegah.com/en
 - Wali Marriage privacy policy: https://walimarriage.com/privacy-policy
-- European Commission GDPR principles: https://commission.europa.eu/law/law-topic/data-protection/information-and-businesses/principles-gdpr_en
+- European Commission GDPR principles: https://commission.europa.eu/law/law-topic/data-protection/information-and-business-organisations/principles-gdpr_en
 - EUR-Lex GDPR text: https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/
 - OWASP Multi-Tenant Application Security Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html
 - OWASP ASVS: https://owasp.org/projects/asvs
