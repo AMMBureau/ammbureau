@@ -203,3 +203,43 @@ AMMB must specifically assess whether religious affiliation, family/Wali informa
 9. Kenya ODPC laws: https://www.odpc.go.ke/data-protection-laws-kenya
 
 **Release status unchanged: PRODUCTION NO-GO.**
+
+
+## Round343 — global Muslim matrimony benchmark refresh (20 December 2026)
+
+This dated refresh records publicly accessible vendor descriptions and store listings. All market-size, member, marriage and verification figures below are **vendor-published claims**, not independently audited data. Store listings can differ by country, storefront and update date; figures must not be added together or treated as comparable market-share estimates.
+
+### Competitor feature and positioning observations
+
+| Platform | Publicly described positioning/features | AMMB design implication |
+|---|---|---|
+| Muzz | Marriage and social product; public website describes family/lifestyle filters and selfie verification. Current Apple listing claims 20 million members and over one million marriages; Google Play listings vary by storefront and describe selfie/ID verification, photo privacy, Wali/chaperone, filters and voice/video. | Benchmark privacy controls, identity assurance and family participation, while preserving AMMB's accountable bureau model. |
+| Salams | Public Google Play listing describes Love and Friends modes, detailed profiles, selfie verification, screenshot protection, filters, messaging and audio/video. | Benchmark distinct intent modes, verification and privacy protections; AMMB should keep marriage workflows clearly separated from social/community use. |
+| Pure Matrimony | Official website describes a marriage-only approach, verified profiles, private profiles, optional Wali chat, mosque/community involvement and search based on deen/lifestyle/family goals. Its website publishes its own membership and marriage totals. | Strong benchmark for mosque/community-led matching, family involvement and non-swipe marriage journeys. |
+| Zauj | Official website describes anonymous-by-default profiles, reveal on mutual consent, family-managed proposals and optional Wali oversight. | Benchmark privacy-preserving proposal workflows, consent gates and family-assisted accounts. |
+| Nikah.com | Public Google Play listing describes a long-running matrimonial service, profile verification/OTP, photo privacy and contact preferences. It publishes its own cumulative usage claims. | Benchmark structured matrimonial discovery, privacy preferences and family-assisted search. |
+
+### Primary vendor references reviewed
+
+1. Muzz official matrimony site: https://muzz.com/us/en/muslim-matrimony/
+2. Muzz Apple App Store: https://apps.apple.com/us/app/muzz-where-muslims-marry/id969997496
+3. Muzz Google Play: https://play.google.com/store/apps/details?id=com.muzmatch.muzmatchapp
+4. Salams Google Play: https://play.google.com/store/apps/details?id=com.minderapps.minder
+5. Pure Matrimony official site: https://purematrimony.com/
+6. Pure Matrimony about page: https://purematrimony.com/about-us
+7. Zauj official site: https://www.getzauj.com/
+8. Nikah.com Google Play: https://play.google.com/store/apps/details?id=com.nikah
+
+### Strategic conclusions for AMMB
+
+- The market is not a single category: products range from swipe-based dating/matrimony hybrids to marriage-only services and private/family-assisted proposal tools.
+- Wali participation, profile privacy, verification and marriage-intent signalling are now visible benchmark themes; AMMB should implement them as explicit permissioned workflows, not superficial labels.
+- Mosque/chapter relationships, bureau staff ownership, human review and traceable case accountability can form a defensible service layer if supported by real operational processes.
+- Do not use competitor-reported user or marriage totals as independently validated market evidence. Conduct regional customer discovery, usability testing and price research before product/market decisions.
+- The regional African watchlist remains Uganda Muslim Marriage Bureau, Noble Marriage Uganda, Barakameet, MyNikahGuide, LoveHabibi and NikahNamah. Public evidence for some is sparse; do not infer active users, feature parity or market share without direct validation.
+
+### Research limitations
+
+No controlled app testing, mystery shopping, security testing, pricing audit, market-share analysis or independent verification of vendor statistics was performed. This is a desk-research snapshot and should be rechecked before launch planning. The Round326/Round333 market and jurisdiction matrices remain the broader research baseline.
+
+**Product release status unchanged: PRODUCTION NO-GO.**
