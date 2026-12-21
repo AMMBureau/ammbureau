@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import { isDataRightsRequestTerminal, transitionDataRightsRequest } from "./dataRightsLifecycle.mjs";
 
 const now = "2026-12-20T12:00:00.000Z";
-const member = { id: "member-1", role: "member" };
-const officer = { id: "privacy-1", role: "privacy-officer" };
-const system = { id: "worker-1", role: "system" };
+const member = { id: "member-1", tenantId: "tenant-1", role: "member" };
+const foreignOfficer = { id: "privacy-foreign", tenantId: "tenant-2", role: "privacy-officer" };
+const officer = { id: "privacy-1", tenantId: "tenant-1", role: "privacy-officer" };
+const system = { id: "worker-1", tenantId: "tenant-1", role: "system" };
 const request = (type = "erasure") => ({ id: "dr-1", tenantId: "tenant-1", subjectId: "member-1", type, status: "requested", attempts: 0 });
 const step = (record, type, actor, command = {}, context = {}) => transitionDataRightsRequest(record, { type, ...command }, actor, { now, ...context });
 
@@ -54,10 +55,22 @@ test("subjects can cancel before processing; terminal requests cannot transition
   const cancelled = step(request("rectification"), "cancel", member);
   assert.equal(cancelled.status, "cancelled");
   assert.throws(() => step(cancelled, "start-review", officer), /REQUEST_TERMINAL/);
-  assert.throws(() => step(request("erasure"), "cancel", { id: "other-member", role: "member" }), /CANCELLATION_NOT_ALLOWED/);
+  assert.throws(() => step(request("erasure"), "cancel", { id: "other-member", tenantId: "tenant-1", role: "member" }), /CANCELLATION_NOT_ALLOWED/);
 });
 
 test("unknown and unsupported operations fail closed", () => {
   assert.throws(() => step(request("unknown"), "start-review", officer), /UNSUPPORTED_REQUEST_TYPE/);
   assert.throws(() => step(request("access"), "do-anything", officer), /UNKNOWN_DATA_RIGHTS_COMMAND/);
+});
+
+test("data-rights staff and system actors cannot cross tenant boundaries", () => {
+  const record = request("erasure");
+  assert.throws(() => step(record, "start-review", foreignOfficer), /TENANT_SCOPE_MISMATCH/);
+  const reviewed = step(record, "start-review", officer);
+  assert.throws(() => step(reviewed, "approve", foreignOfficer, { evidenceId: "evidence-foreign" }), /TENANT_SCOPE_MISMATCH/);
+  assert.throws(() => step(reviewed, "deny", foreignOfficer, { reasonCode: "DENIED" }), /TENANT_SCOPE_MISMATCH/);
+  const approved = step(reviewed, "approve", officer, { evidenceId: "evidence-local" });
+  assert.throws(() => step(approved, "begin-processing", foreignOfficer), /TENANT_SCOPE_MISMATCH/);
+  const processing = step(approved, "begin-processing", officer);
+  assert.throws(() => step(processing, "complete", { ...system, tenantId: "tenant-2" }, { completionEvidenceId: "receipt-foreign" }, { backupPropagationVerified: true }), /TENANT_SCOPE_MISMATCH/);
 });
