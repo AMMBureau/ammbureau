@@ -76,6 +76,6 @@ test("persisted attempts must be safe bounded integers and never silently reset"
 });
 test("lease and retry timestamps remain within the JavaScript date range", () => {
   assert.throws(() => claim(queued(), "worker-a", "+275760-09-13T00:00:00.000Z"), /INVALID_LEASE_EXPIRY/);
-  const leased = { ...queued(), status: "leased", attempts: 1, leaseOwner: "worker-a", leaseUntil: "2026-12-20T12:01:00.000Z" };
+  const leased = { ...queued(), status: "leased", attempts: 1, leaseOwner: "worker-a", leaseUntil: "+275760-09-13T00:00:00.000Z" };
   assert.throws(() => failNotification(leased, "worker-a", "TIMEOUT", { now: "+275760-09-12T23:59:59.999Z", baseDelayMs: 10000, maxDelayMs: 10000 }), /INVALID_RETRY_EXPIRY/);
 });
