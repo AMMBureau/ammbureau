@@ -1,3 +1,7 @@
+# Round353 — Salams and African privacy research (21 December 2026)
+
+- [Round353 Salams and African privacy research](./ROUND353_SALAMS_AND_AFRICA_PRIVACY_RESEARCH_2026-12-21.md) — refreshes the Salams marketplace benchmark, compares Muzz/Salams/AMMB capabilities, records regulator source pointers for Uganda, Nigeria, Kenya, Ghana, South Africa, EU/EEA and UK, and translates findings into acceptance backlog.
+
 # Round352 — AI-agent security and competitor research (21 December 2026)
 
 - [Round352 AI-agent security and competitor research](./ROUND352_AI_AGENT_SECURITY_AND_COMPETITOR_RESEARCH_2026-12-21.md) — adds OWASP AISVS 1.01 as a testable AI security baseline, records the current NIST AI RMF revision status, refreshes Muzz marketplace capability/disclosure evidence and translates findings into agent/member acceptance controls.
