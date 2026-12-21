@@ -47,7 +47,7 @@ test("rejects absolute, protocol-relative, traversal-outside and non-API paths",
 
 test("rejects caller-supplied identity, session and security headers", async () => {
   const client = createApiClient({ fetchImpl: async () => jsonResponse({}) });
-  for (const name of ["Authorization", "Cookie", "X-Tenant-Id", "X-User-Id", "X-CSRF-Token", "Idempotency-Key"]) {
+  for (const name of ["Authorization", "Cookie", "X-Tenant-Id", "X-User-Id", "X-CSRF-Token", "Idempotency-Key", "Content-Type", "Accept"]) {
     await assert.rejects(
       client.request("/api/member/profile", { headers: { [name]: "untrusted" } }),
       (error) => error instanceof ApiError && error.code === "FORBIDDEN_HEADER",
@@ -82,4 +82,11 @@ test("requires JSON responses and rejects malformed JSON", async () => {
 test("does not expose underlying network error details", async () => {
   const client = createApiClient({ fetchImpl: async () => { throw new Error("sensitive transport detail"); } });
   await assert.rejects(client.request("/api/member/profile"), (error) => error instanceof ApiError && error.code === "NETWORK_ERROR" && !error.message.includes("sensitive"));
+});
+
+test("fails closed when an unsafe request has no CSRF token", async () => {
+  let calls = 0;
+  const client = createApiClient({ fetchImpl: async () => { calls += 1; return jsonResponse({}); } });
+  await assert.rejects(client.request("/api/member/profile", { method: "POST", body: {} }), { code: "CSRF_TOKEN_UNAVAILABLE" });
+  assert.equal(calls, 0);
 });
