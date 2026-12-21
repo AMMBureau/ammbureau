@@ -128,3 +128,55 @@ export function hasUnsafeTenantUpdate(update) {
   }
   return false;
 }
+
+
+const PROHIBITED_QUERY_OPERATORS = new Set(['$where']);
+
+/**
+ * Reject malformed/accessor-backed query filters before Mongoose inspects them.
+ * BSON values, Date and RegExp are treated as scalar query values; plain records
+ * and arrays are recursively validated using own data descriptors only.
+ */
+export function hasUnsafeTenantFilter(filter) {
+  const active = new Set();
+  const inspect = (value) => {
+    if (!value || typeof value !== 'object') return false;
+    if (value instanceof Date || value instanceof RegExp) return false;
+    if (active.has(value)) return true;
+    active.add(value);
+    let unsafe = false;
+    if (Array.isArray(value)) {
+      if (Object.getPrototypeOf(value) !== Array.prototype) unsafe = true;
+      else {
+        const keys = Reflect.ownKeys(value);
+        if (keys.some((key) => key !== 'length' &&
+          (typeof key !== 'string' || !/^(0|[1-9]\\d*)$/.test(key)))) unsafe = true;
+        for (let index = 0; !unsafe && index < value.length; index += 1) {
+          const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+          if (!descriptor || !Object.hasOwn(descriptor, 'value') || !descriptor.enumerable || inspect(descriptor.value)) unsafe = true;
+        }
+      }
+    } else if (isPlainRecord(value)) {
+      const entries = ownDataEntries(value);
+      if (!entries) unsafe = true;
+      else {
+        for (const [key, nested] of entries) {
+          if (PROHIBITED_QUERY_OPERATORS.has(key) || inspect(nested)) {
+            unsafe = true;
+            break;
+          }
+        }
+      }
+    } else {
+      // Opaque BSON scalar objects (ObjectId, Decimal128, etc.) are permitted.
+      // Custom class instances are rejected to avoid caller-defined coercion.
+      const prototype = Object.getPrototypeOf(value);
+      const ctor = prototype && Object.getOwnPropertyDescriptor(prototype, 'constructor');
+      const ctorName = ctor && Object.hasOwn(ctor, 'value') ? ctor.value?.name : undefined;
+      if (typeof ctorName !== 'string' || !/^(ObjectId|Decimal128|Long|Binary|Timestamp|UUID|Int32|Double|MinKey|MaxKey|BSONRegExp)$/.test(ctorName)) unsafe = true;
+    }
+    active.delete(value);
+    return unsafe;
+  };
+  return !isPlainRecord(filter) || inspect(filter);
+}
