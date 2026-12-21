@@ -29,6 +29,8 @@ on:
       - 'scripts/tenant-query-safety-tests.mjs'
       - 'scripts/tenant-model-registration-tests.mjs'
       - 'server/activeRequestIndexPreflight.mjs'
+      - 'frontend/src/discoveryEligibilityPolicy.mjs'
+      - 'frontend/src/discoveryEligibilityPolicy.test.mjs'
       - 'scripts/active-request-index-preflight-tests.mjs'
       - '.github/workflows/tenant-query-safety.yml'
 permissions:
