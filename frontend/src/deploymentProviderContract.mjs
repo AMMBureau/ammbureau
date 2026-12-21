@@ -38,7 +38,8 @@ export function createDeploymentPlan(input, adapter, context = {}) {
   if (!/^[A-Za-z0-9_-]+$/.test(input.tenantId)) throw new Error("INVALID_TENANT_SCOPE");
   const references = input.configurationReferences ?? {};
   if (!references || typeof references !== "object" || Array.isArray(references)) throw new TypeError("INVALID_CONFIGURATION_REFERENCES");
-  // A null-prototype map prevents inherited property names from being treated as configuration keys.\n  const safeReferences = Object.create(null);
+  // A null-prototype map prevents inherited property names from being treated as configuration keys.
+  const safeReferences = Object.create(null);
   for (const [key, value] of Object.entries(references)) {
     const scopedPrefix = typeof value === "string"
       ? value.startsWith("secret://") ? `secret://${input.tenantId}/${input.environment}/`
