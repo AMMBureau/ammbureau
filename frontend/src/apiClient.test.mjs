@@ -1,0 +1,92 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { ApiError, createApiClient } from "./apiClient.mjs";
+
+function jsonResponse(payload, { status = 200, contentType = "application/json" } = {}) {
+  return {
+    status,
+    ok: status >= 200 && status < 300,
+    headers: { get: (name) => name.toLowerCase() === "content-type" ? contentType : null },
+    json: async () => payload,
+  };
+}
+
+test("sends same-origin JSON with session credentials and server-derived identity", async () => {
+  let captured;
+  const client = createApiClient({
+    csrfToken: () => "csrf-session-token",
+    fetchImpl: async (url, options) => {
+      captured = { url, options };
+      return jsonResponse({ member: { id: "member-1" } });
+    },
+  });
+  const result = await client.request("/api/member/profile", {
+    method: "PATCH",
+    body: { displayName: "A member" },
+    idempotencyKey: "profile-update-0001",
+  });
+  assert.deepEqual(result, { member: { id: "member-1" } });
+  assert.equal(captured.url, "/api/member/profile");
+  assert.equal(captured.options.credentials, "same-origin");
+  assert.equal(captured.options.cache, "no-store");
+  assert.equal(captured.options.redirect, "error");
+  assert.equal(captured.options.headers["Content-Type"], "application/json");
+  assert.equal(captured.options.headers["X-CSRF-Token"], "csrf-session-token");
+  assert.equal(captured.options.headers["Idempotency-Key"], "profile-update-0001");
+  assert.equal(captured.options.headers["X-Tenant-Id"], undefined);
+  assert.equal(captured.options.headers.Authorization, undefined);
+  assert.equal(captured.options.body, JSON.stringify({ displayName: "A member" }));
+});
+
+test("rejects absolute, protocol-relative, traversal-outside and non-API paths", async () => {
+  const client = createApiClient({ fetchImpl: async () => jsonResponse({}) });
+  for (const path of ["https://evil.example/api/x", "//evil.example/api/x", "/other/resource", "/api/../private", "/api\\private"]) {
+    await assert.rejects(client.request(path), (error) => error instanceof ApiError && error.code === "INVALID_API_PATH");
+  }
+});
+
+test("rejects caller-supplied identity, session and security headers", async () => {
+  const client = createApiClient({ fetchImpl: async () => jsonResponse({}) });
+  for (const name of ["Authorization", "Cookie", "X-Tenant-Id", "X-User-Id", "X-CSRF-Token", "Idempotency-Key", "Content-Type", "Accept"]) {
+    await assert.rejects(
+      client.request("/api/member/profile", { headers: { [name]: "untrusted" } }),
+      (error) => error instanceof ApiError && error.code === "FORBIDDEN_HEADER",
+    );
+  }
+});
+
+test("rejects bodies on GET and malformed idempotency keys before network access", async () => {
+  let calls = 0;
+  const client = createApiClient({ fetchImpl: async () => { calls += 1; return jsonResponse({}); } });
+  await assert.rejects(client.request("/api/member/profile", { body: {} }), { code: "BODY_NOT_ALLOWED" });
+  await assert.rejects(client.request("/api/member/profile", { method: "POST", idempotencyKey: "short" }), { code: "INVALID_IDEMPOTENCY_KEY" });
+  assert.equal(calls, 0);
+});
+
+test("returns null for no-content success and maps structured API errors", async () => {
+  const noContent = createApiClient({ csrfToken: () => "csrf-token-for-delete", fetchImpl: async () => jsonResponse(null, { status: 204 }) });
+  assert.equal(await noContent.request("/api/member/profile", { method: "DELETE" }), null);
+
+  const failing = createApiClient({ fetchImpl: async () => jsonResponse({ message: "Permission denied", code: "FORBIDDEN" }, { status: 403 }) });
+  await assert.rejects(failing.request("/api/member/profile"), (error) => error instanceof ApiError && error.status === 403 && error.code === "FORBIDDEN");
+});
+
+test("requires JSON responses and rejects malformed JSON", async () => {
+  const html = createApiClient({ fetchImpl: async () => jsonResponse({}, { contentType: "text/html" }) });
+  await assert.rejects(html.request("/api/member/profile"), { code: "INVALID_API_RESPONSE" });
+
+  const malformed = createApiClient({ fetchImpl: async () => ({ status: 200, ok: true, headers: { get: () => "application/json" }, json: async () => { throw new Error("bad json"); } }) });
+  await assert.rejects(malformed.request("/api/member/profile"), { code: "INVALID_API_RESPONSE" });
+});
+
+test("does not expose underlying network error details", async () => {
+  const client = createApiClient({ fetchImpl: async () => { throw new Error("sensitive transport detail"); } });
+  await assert.rejects(client.request("/api/member/profile"), (error) => error instanceof ApiError && error.code === "NETWORK_ERROR" && !error.message.includes("sensitive"));
+});
+
+test("fails closed when an unsafe request has no CSRF token", async () => {
+  let calls = 0;
+  const client = createApiClient({ fetchImpl: async () => { calls += 1; return jsonResponse({}); } });
+  await assert.rejects(client.request("/api/member/profile", { method: "POST", body: {} }), { code: "CSRF_TOKEN_UNAVAILABLE" });
+  assert.equal(calls, 0);
+});

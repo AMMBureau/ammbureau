@@ -1,0 +1,173 @@
+/**
+ * Same-origin JSON transport for the AMMB browser application.
+ *
+ * This is a transport boundary, not authentication or authorization. The server
+ * must derive the member, role and tenant from its authenticated session and
+ * must enforce CSRF, object-level permissions and tenant isolation itself.
+ */
+export class ApiError extends Error {
+  constructor(message, { status = 0, code = "API_ERROR", details = null } = {}) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.code = code;
+    this.details = details;
+  }
+}
+
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+const ALLOWED_METHODS = new Set(["GET", "POST", "PUT", "PATCH", "DELETE"]);
+const FORBIDDEN_HEADERS = new Set([
+  "authorization",
+  "accept",
+  "content-type",
+  "cookie",
+  "host",
+  "origin",
+  "referer",
+  "x-tenant-id",
+  "x-user-id",
+  "x-csrf-token",
+  "idempotency-key",
+]);
+
+function validateApiPath(path, basePath) {
+  if (typeof path !== "string" || !path.startsWith("/") || path.startsWith("//") || path.includes("\\")) {
+    throw new ApiError("API requests must use an absolute same-origin path.", { code: "INVALID_API_PATH" });
+  }
+  const base = basePath.endsWith("/") ? basePath.slice(0, -1) : basePath;
+  let parsed;
+  try {
+    parsed = new URL(path, "https://ammb.invalid");
+  } catch {
+    throw new ApiError("Invalid API request path.", { code: "INVALID_API_PATH" });
+  }
+  if (parsed.origin !== "https://ammb.invalid" || !(parsed.pathname === base || parsed.pathname.startsWith(base + "/")) || parsed.pathname === base) {
+    throw new ApiError("API requests must remain inside the configured API path.", { code: "INVALID_API_PATH" });
+  }
+  return path;
+}
+
+function normalizeHeaders(input) {
+  if (input == null) return {};
+  if (typeof input !== "object" || Array.isArray(input)) {
+    throw new ApiError("Request headers must be an object.", { code: "INVALID_HEADERS" });
+  }
+  const result = {};
+  for (const [name, value] of Object.entries(input)) {
+    const normalized = name.toLowerCase();
+    if (FORBIDDEN_HEADERS.has(normalized)) {
+      throw new ApiError(`The ${name} header is controlled by the API client.`, { code: "FORBIDDEN_HEADER" });
+    }
+    if (!/^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/.test(name) || typeof value !== "string") {
+      throw new ApiError("Invalid request header.", { code: "INVALID_HEADERS" });
+    }
+    result[name] = value;
+  }
+  return result;
+}
+
+export function createApiClient({
+  fetchImpl = globalThis.fetch,
+  basePath = "/api",
+  csrfToken = () => null,
+} = {}) {
+  if (typeof fetchImpl !== "function") {
+    throw new ApiError("A Fetch-compatible implementation is required.", { code: "FETCH_UNAVAILABLE" });
+  }
+  if (typeof basePath !== "string" || !basePath.startsWith("/") || basePath.startsWith("//") || basePath.includes("?") || basePath.includes("#")) {
+    throw new ApiError("Invalid API base path.", { code: "INVALID_API_BASE" });
+  }
+  if (typeof csrfToken !== "function") {
+    throw new ApiError("CSRF token provider must be a function.", { code: "INVALID_CSRF_PROVIDER" });
+  }
+
+  return Object.freeze({
+    async request(path, {
+      method = "GET",
+      body,
+      headers,
+      signal,
+      idempotencyKey,
+    } = {}) {
+      const url = validateApiPath(path, basePath);
+      const verb = String(method).toUpperCase();
+      if (!ALLOWED_METHODS.has(verb)) {
+        throw new ApiError("Unsupported API method.", { code: "INVALID_METHOD" });
+      }
+      if (SAFE_METHODS.has(verb) && body !== undefined) {
+        throw new ApiError("Safe API methods cannot include a request body.", { code: "BODY_NOT_ALLOWED" });
+      }
+      if (idempotencyKey !== undefined && (typeof idempotencyKey !== "string" || !/^[A-Za-z0-9._:-]{8,200}$/.test(idempotencyKey))) {
+        throw new ApiError("Invalid idempotency key.", { code: "INVALID_IDEMPOTENCY_KEY" });
+      }
+
+      const requestHeaders = {
+        Accept: "application/json",
+        ...normalizeHeaders(headers),
+      };
+      let serializedBody;
+      if (body !== undefined) {
+        try {
+          serializedBody = JSON.stringify(body);
+        } catch {
+          throw new ApiError("Request body must be JSON serializable.", { code: "INVALID_JSON_BODY" });
+        }
+        if (serializedBody === undefined) {
+          throw new ApiError("Request body must be JSON serializable.", { code: "INVALID_JSON_BODY" });
+        }
+        requestHeaders["Content-Type"] = "application/json";
+      }
+      if (!SAFE_METHODS.has(verb)) {
+        let token;
+        try {
+          token = csrfToken();
+        } catch {
+          throw new ApiError("A CSRF token is required for this operation.", { code: "CSRF_TOKEN_UNAVAILABLE" });
+        }
+        if (typeof token !== "string" || token.length === 0) {
+          throw new ApiError("A CSRF token is required for this operation.", { code: "CSRF_TOKEN_UNAVAILABLE" });
+        }
+        requestHeaders["X-CSRF-Token"] = token;
+      }
+      if (idempotencyKey !== undefined) requestHeaders["Idempotency-Key"] = idempotencyKey;
+
+      let response;
+      try {
+        response = await fetchImpl(url, {
+          method: verb,
+          headers: requestHeaders,
+          body: serializedBody,
+          signal,
+          credentials: "same-origin",
+          cache: "no-store",
+          redirect: "error",
+          referrerPolicy: "same-origin",
+        });
+      } catch (error) {
+        if (error?.name === "AbortError") throw error;
+        throw new ApiError("The API request could not be completed.", { code: "NETWORK_ERROR" });
+      }
+
+      if (response.status === 204) return null;
+      const contentType = response.headers?.get?.("content-type") ?? "";
+      let payload = null;
+      if (contentType.toLowerCase().includes("application/json")) {
+        try {
+          payload = await response.json();
+        } catch {
+          throw new ApiError("The API returned invalid JSON.", { status: response.status, code: "INVALID_API_RESPONSE" });
+        }
+      }
+      if (!response.ok) {
+        const message = typeof payload?.message === "string" ? payload.message : "The API request was rejected.";
+        const code = typeof payload?.code === "string" ? payload.code : "API_ERROR";
+        throw new ApiError(message, { status: response.status, code, details: payload?.details ?? null });
+      }
+      if (!contentType.toLowerCase().includes("application/json")) {
+        throw new ApiError("The API returned an unexpected content type.", { status: response.status, code: "INVALID_API_RESPONSE" });
+      }
+      return payload;
+    },
+  });
+}
