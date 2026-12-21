@@ -102,6 +102,7 @@ export function transitionPrivateMessage(message, command, actor, context = {}) 
       if (actor.id !== message.recipientId || !["delivered", "read"].includes(message.status)) throw new Error("MESSAGE_READ_NOT_ALLOWED");
       next.status = "read"; next.readAt = now; break;
     case "redact":
+      if (message.status === "redacted") throw new Error("MESSAGE_ALREADY_REDACTED");
       if (![message.senderId, message.recipientId].includes(actor.id) && !["safety-officer", "safety-admin"].includes(actor.role)) throw new Error("MESSAGE_REDACTION_NOT_ALLOWED");
       text(command.reasonCode, "reason_code");
       next.status = "redacted"; next.redaction = { actorId: actor.id, reasonCode: command.reasonCode, at: now };
