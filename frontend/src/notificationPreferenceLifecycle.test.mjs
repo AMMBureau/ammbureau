@@ -38,7 +38,7 @@ test("record and nested preference accessors are rejected without invoking gette
   Object.defineProperty(record, "memberId", { enumerable: true, get() { calls += 1; return actor.id; } });
   assert.throws(() => step(record, "marketing", "email", false), /ACCESSOR_NOTIFICATION_PREFERENCES_REJECTED/);
   const nested = base();
-  Object.defineProperty(nested.channelsByCategory.security, "email", { enumerable: true, get() { calls += 1; return true; } });
+  Object.defineProperty(nested.channelsByCategory.marketing, "email", { enumerable: true, get() { calls += 1; return true; } });
   assert.throws(() => step(nested, "marketing", "email", false), /ACCESSOR_NOTIFICATION_CATEGORY_CHANNELS_REJECTED/);
   assert.equal(calls, 0);
 });
