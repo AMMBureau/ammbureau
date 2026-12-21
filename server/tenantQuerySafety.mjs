@@ -69,13 +69,29 @@ export function hasUnsafeTenantAggregation(pipeline) {
 
 const PROTECTED_TENANT_FIELDS = new Set(['tenantId', 'demoBatchId', 'isDemoData']);
 
+function ownArrayDataEntries(value) {
+  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return null;
+  const keys = Reflect.ownKeys(value);
+  if (keys.some((key) => key !== 'length' &&
+    (typeof key !== 'string' || !/^(0|[1-9]\d*)$/.test(key)))) return null;
+  const entries = [];
+  for (let index = 0; index < value.length; index += 1) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+    if (!descriptor || !Object.hasOwn(descriptor, 'value')) return null;
+    entries.push([String(index), descriptor.value]);
+  }
+  return entries;
+}
+
+
 function hasNestedProtectedField(value, allowRootProtectedFields = false, seen = new Set()) {
   if (!value || typeof value !== 'object') return false;
   if (seen.has(value)) return true;
   seen.add(value);
   let entries;
   if (Array.isArray(value)) {
-    entries = value.map((item, index) => [String(index), item]);
+    entries = ownArrayDataEntries(value);
+    if (!entries) return true;
   } else if (isPlainRecord(value)) {
     entries = ownDataEntries(value);
     if (!entries) return true;
