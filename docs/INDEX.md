@@ -1,3 +1,7 @@
+# Round349 — source archive identity revalidation (21 December 2026)
+
+- [Round349 source archive identity revalidation](./ROUND349_SOURCE_ARCHIVE_IDENTITY_REVALIDATION_2026-12-21.md) — distinguishes manifest archive index 68 from the specifically reported missing 322-file Round68 payload and records the exact-hash search and payload-verification boundary.
+
 # Round348 — agent approval/idempotency binding (21 December 2026)
 
 - [Round348 agent approval/idempotency binding](./ROUND348_AGENT_APPROVAL_IDEMPOTENCY_BINDING_2026-12-21.md) — PR #322 approval replay hardening, exact-head CI evidence and remaining authenticated runtime requirements.
