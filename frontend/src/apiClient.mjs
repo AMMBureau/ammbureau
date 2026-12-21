@@ -19,6 +19,8 @@ const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 const ALLOWED_METHODS = new Set(["GET", "POST", "PUT", "PATCH", "DELETE"]);
 const FORBIDDEN_HEADERS = new Set([
   "authorization",
+  "accept",
+  "content-type",
   "cookie",
   "host",
   "origin",
@@ -117,8 +119,16 @@ export function createApiClient({
         requestHeaders["Content-Type"] = "application/json";
       }
       if (!SAFE_METHODS.has(verb)) {
-        const token = csrfToken();
-        if (typeof token === "string" && token.length > 0) requestHeaders["X-CSRF-Token"] = token;
+        let token;
+        try {
+          token = csrfToken();
+        } catch {
+          throw new ApiError("A CSRF token is required for this operation.", { code: "CSRF_TOKEN_UNAVAILABLE" });
+        }
+        if (typeof token !== "string" || token.length === 0) {
+          throw new ApiError("A CSRF token is required for this operation.", { code: "CSRF_TOKEN_UNAVAILABLE" });
+        }
+        requestHeaders["X-CSRF-Token"] = token;
       }
       if (idempotencyKey !== undefined) requestHeaders["Idempotency-Key"] = idempotencyKey;
 
