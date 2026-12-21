@@ -1,3 +1,7 @@
+# Round438 — global market, jurisdiction and product architecture research (21 December 2026)
+
+- [Round438 global market, jurisdiction and product architecture research](./ROUND438_GLOBAL_MARKET_JURISDICTION_AND_PRODUCT_ARCHITECTURE_RESEARCH_2026-12-21.md) — primary-source privacy/regulatory matrix, vendor-described competitor benchmark, security/identity/accessibility/AI assurance baselines, product architecture implications and parallel acceptance criteria.
+
 # Round437 — live whole-ecosystem audit and parallel remediation (21 December 2026)
 
 - [Round437 live whole-ecosystem audit and parallel remediation](./ROUND437_LIVE_WHOLE_ECOSYSTEM_AUDIT_AND_PARALLEL_REMEDIATION_2026-12-21.md) — fresh main/tree/CI/branch-governance inspection, 18-domain/26-workstream research scope, implementation classifications, source-recovery/build blockers and parallel acceptance tracks.
