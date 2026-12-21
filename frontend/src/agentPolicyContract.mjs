@@ -8,21 +8,63 @@ function nonEmpty(value) {
   return typeof value === "string" && value.trim() !== "";
 }
 
+function isPlainDataRecord(value) {
+  try {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) return false;
+    for (const key of Reflect.ownKeys(value)) {
+      if (typeof key !== "string") return false;
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value")) return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isPlainStringArray(value) {
+  try {
+    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return false;
+    const keys = Reflect.ownKeys(value);
+    if (keys.some((key) => key !== "length" &&
+      (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) return false;
+    for (let index = 0; index < value.length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || typeof descriptor.value !== "string") return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function includesString(values, expected) {
+  for (let index = 0; index < values.length; index += 1) {
+    if (values[index] === expected) return true;
+  }
+  return false;
+}
+
 /**
  * Evaluate a proposed agent tool action without executing it.
  * The caller must authenticate identities, verify approval signatures, reserve
  * budget atomically and persist the decision/audit event before tool execution.
  */
 export function evaluateAgentAction(action, policy, context = {}) {
-  if (!action || typeof action !== "object" || Array.isArray(action)) return deny("INVALID_ACTION");
-  if (!policy || typeof policy !== "object" || Array.isArray(policy)) return deny("INVALID_POLICY");
+  if (!isPlainDataRecord(action)) return deny("INVALID_ACTION");
+  if (!isPlainDataRecord(policy)) return deny("INVALID_POLICY");
+  if (!isPlainDataRecord(context)) return deny("INVALID_CONTEXT");
+  if (!isPlainStringArray(policy.allowedTools) ||
+      (policy.approvalRequiredFor !== undefined && !isPlainStringArray(policy.approvalRequiredFor))) return deny("INVALID_POLICY");
   if (policy.killSwitchEnabled !== false) return deny("AGENT_KILL_SWITCH_ACTIVE");
   for (const field of ["tenantId", "actorId", "toolName", "requestId", "risk"]) {
     if (!nonEmpty(action[field])) return deny("MISSING_" + field.toUpperCase());
   }
   if (!nonEmpty(context.auditEventId)) return deny("AUDIT_EVENT_REQUIRED");
   if (action.targetTenantId !== undefined && action.targetTenantId !== action.tenantId) return deny("CROSS_TENANT_ACTION");
-  if (!Array.isArray(policy.allowedTools) || !policy.allowedTools.includes(action.toolName)) return deny("TOOL_NOT_ALLOWLISTED");
+  if (!Array.isArray(policy.allowedTools) || !includesString(policy.allowedTools, action.toolName)) return deny("TOOL_NOT_ALLOWLISTED");
   const riskIndex = RISK.indexOf(action.risk);
   const maxRiskIndex = RISK.indexOf(policy.maxRisk ?? "read");
   if (riskIndex < 0 || maxRiskIndex < 0 || riskIndex > maxRiskIndex) return deny("RISK_EXCEEDS_POLICY");
@@ -33,10 +75,12 @@ export function evaluateAgentAction(action, policy, context = {}) {
   if (action.risk !== "read" && !nonEmpty(action.idempotencyKey)) return deny("IDEMPOTENCY_KEY_REQUIRED");
 
   const approvalRequired = action.requireHumanApproval === true ||
-    (Array.isArray(policy.approvalRequiredFor) && policy.approvalRequiredFor.includes(action.risk));
+    (policy.approvalRequiredFor !== undefined && includesString(policy.approvalRequiredFor, action.risk));
   if (approvalRequired) {
     const approval = context.approval;
-    if (!approval || approval.status !== "approved") return Object.freeze({ decision: "approval_required", reason: "HUMAN_APPROVAL_REQUIRED" });
+    if (!approval) return Object.freeze({ decision: "approval_required", reason: "HUMAN_APPROVAL_REQUIRED" });
+    if (!isPlainDataRecord(approval)) return deny("INVALID_APPROVAL");
+    if (approval.status !== "approved") return Object.freeze({ decision: "approval_required", reason: "HUMAN_APPROVAL_REQUIRED" });
     if (approval.requestId !== action.requestId || approval.tenantId !== action.tenantId ||
         approval.actorId !== action.actorId || approval.toolName !== action.toolName ||
         approval.risk !== action.risk || approval.idempotencyKey !== (action.idempotencyKey ?? null)) return deny("APPROVAL_SCOPE_MISMATCH");

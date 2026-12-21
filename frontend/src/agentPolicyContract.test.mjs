@@ -21,6 +21,55 @@ const action = (overrides = {}) => ({
 });
 const context = { auditEventId: "audit-1", remainingBudget: 10, now };
 
+test("agent policy rejects inherited action, policy and context authority fields", () => {
+  const inheritedAction = Object.assign(Object.create({ tenantId: "tenant-a", actorId: "agent-a", toolName: "member.lookup", requestId: "request-1", risk: "read" }), { estimatedCost: 1 });
+  const inheritedPolicy = Object.assign(Object.create({ allowedTools: ["member.lookup"] }), { killSwitchEnabled: false, maxRisk: "privileged", maxCostPerAction: 5 });
+  const inheritedContext = Object.assign(Object.create({ auditEventId: "audit-1" }), { remainingBudget: 10, now });
+  assert.equal(evaluateAgentAction(inheritedAction, policy(), context).reason, "INVALID_ACTION");
+  assert.equal(evaluateAgentAction(action(), inheritedPolicy, context).reason, "INVALID_POLICY");
+  assert.equal(evaluateAgentAction(action(), policy(), inheritedContext).reason, "INVALID_CONTEXT");
+});
+
+test("agent policy rejects accessor-backed authority without invoking getters", () => {
+  let invoked = false;
+  const accessorAction = action();
+  Object.defineProperty(accessorAction, "risk", { enumerable: true, get() { invoked = true; return "read"; } });
+  assert.equal(evaluateAgentAction(accessorAction, policy(), context).reason, "INVALID_ACTION");
+  assert.equal(invoked, false);
+
+  const accessorPolicy = policy();
+  Object.defineProperty(accessorPolicy, "allowedTools", { enumerable: true, get() { invoked = true; return ["member.lookup"]; } });
+  assert.equal(evaluateAgentAction(action(), accessorPolicy, context).reason, "INVALID_POLICY");
+  assert.equal(invoked, false);
+
+  const accessorContext = { remainingBudget: 10, now };
+  Object.defineProperty(accessorContext, "auditEventId", { enumerable: true, get() { invoked = true; return "audit-1"; } });
+  assert.equal(evaluateAgentAction(action(), policy(), accessorContext).reason, "INVALID_CONTEXT");
+  assert.equal(invoked, false);
+});
+
+test("agent policy rejects malformed allowlist arrays and unsafe approval records", () => {
+  const customArray = Object.assign(["member.lookup"], { extra: true });
+  assert.equal(evaluateAgentAction(action(), { ...policy(), allowedTools: customArray }, context).reason, "INVALID_POLICY");
+  assert.equal(evaluateAgentAction(action(), { ...policy(), allowedTools: new Array(1) }, context).reason, "INVALID_POLICY");
+
+  const proposed = action({ toolName: "introduction.create", risk: "privileged", idempotencyKey: "once" });
+  const inheritedApproval = Object.assign(Object.create({ status: "approved" }), {
+    requestId: "request-1", tenantId: "tenant-a", actorId: "agent-a", toolName: "introduction.create",
+    risk: "privileged", idempotencyKey: "once", approvedBy: "human-reviewer", expiresAt: "2026-12-20T13:00:00.000Z",
+  });
+  assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval: inheritedApproval }).reason, "INVALID_APPROVAL");
+
+  let invoked = false;
+  const accessorApproval = {
+    requestId: "request-1", tenantId: "tenant-a", actorId: "agent-a", toolName: "introduction.create",
+    risk: "privileged", idempotencyKey: "once", approvedBy: "human-reviewer", expiresAt: "2026-12-20T13:00:00.000Z",
+  };
+  Object.defineProperty(accessorApproval, "status", { enumerable: true, get() { invoked = true; return "approved"; } });
+  assert.equal(evaluateAgentAction(proposed, policy(), { ...context, approval: accessorApproval }).reason, "INVALID_APPROVAL");
+  assert.equal(invoked, false);
+});
+
 test("allows a tenant-scoped allowlisted read and dry-run does not authorize execution", () => {
   const result = evaluateAgentAction(action(), policy(), context);
   assert.equal(result.decision, "allow");
