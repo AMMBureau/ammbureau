@@ -1,3 +1,7 @@
+## Round340 — post-merge agent approval and recovery status
+
+[Round340 report](docs/ROUND340_POSTMERGE_AGENT_APPROVAL_AND_RECOVERY_STATUS_2026-12-20.md) records PR #308 (persisted recovery-fence validation, merge `a8ba05f2aa09828962b185e8bcaf33d5942ddf12`) and PR #309 (persisted approval identity validation, merge `eb13cefe3437988b146eb191537fb586370221c7`). All exact PR-head checks passed; PR #309 post-merge governance run #1101 passed. These remain source-level state-machine safeguards, not durable live agent runtime. Production remains **NO-GO**.
+
 ## Round336 — post-merge ecosystem and agent recovery status
 
 [Round336 status report](docs/ROUND336_POSTMERGE_ECOSYSTEM_AND_AGENT_RECOVERY_STATUS_2026-12-20.md) records merged PR #303 (global research) and #304 (expired worker lease recovery), plus PR #305's pending explicit reconciliation change. The 97-requirement register remains UNVERIFIED — NOT ACCEPTED until row-level acceptance evidence exists. Production remains **NO-GO**.
