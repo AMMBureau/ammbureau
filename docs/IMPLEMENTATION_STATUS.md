@@ -1,3 +1,7 @@
+## Round374 — nested tenant update array accessor hardening — 21 December 2026
+
+See [Round374 report](./ROUND374_NESTED_TENANT_UPDATE_ARRAY_ACCESSOR_HARDENING_2026-12-21.md). PR #374 merged at `33a5254bc69bd655a9782179503c67025629e4be`. Nested tenant update arrays are now inspected through own data descriptors; accessor-backed elements, sparse arrays, custom-prototype arrays and malformed keys fail closed without invoking getters. Exact PR-head tenant-safety and recovery-governance passed; post-merge tenant-safety and all recovery-governance jobs passed (runs 50790510286 and 50790510252). This does not establish live authenticated tenant isolation. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
 ## Round372 — tenant query inspection accessor hardening — 21 December 2026
 
 See [Round372 report](./ROUND372_TENANT_QUERY_INSPECTION_ACCESSOR_AND_HIDDEN_KEY_HARDENING_2026-12-21.md). PR #372 merged at `a63f85f80b1327538d01d23592476885ca932632`. Tenant aggregation/update inspection now uses own-property descriptors, rejects accessors without invoking getters, symbol keys, hidden prohibited stages and malformed pipeline arrays. Exact PR-head tenant safety: 61/61 passed; exact-head recovery governance: all three jobs passed. Post-merge tenant safety and recovery governance passed (runs 50790038586 and 50790038628). This is policy-input hardening, not live authenticated tenant isolation. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
