@@ -34,6 +34,8 @@ test("delivery, recipient read and party/staff redaction are explicit transition
   assert.throws(() => transitionPrivateMessage(delivered, { type: "read" }, alice, context), /MESSAGE_READ_NOT_ALLOWED/);
   const redacted = transitionPrivateMessage(read, { type: "redact", reasonCode: "USER_REQUEST" }, alice, context);
   assert.equal(redacted.status, "redacted");
+  assert.throws(() => transitionPrivateMessage(redacted, { type: "redact", reasonCode: "REPLACEMENT_REASON" }, alice, context), /MESSAGE_ALREADY_REDACTED/);
+  assert.equal(redacted.redaction.reasonCode, "USER_REQUEST", "redaction evidence cannot be overwritten by a later command");
   assert.throws(() => transitionPrivateMessage(read, { type: "redact", reasonCode: "OTHER" }, { id: "outsider", tenantId: "tenant-1", role: "member" }, context), /MESSAGE_REDACTION_NOT_ALLOWED/);
 });
 
