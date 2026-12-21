@@ -68,7 +68,9 @@ export function createDeploymentPlan(input, adapter, context = {}) {
 
   if (!/^[A-Za-z0-9_-]+$/.test(input.tenantId)) throw new Error("INVALID_TENANT_SCOPE");
   const references = input.configurationReferences ?? {};
-  assertPlainDataRecord(references, "INVALID_CONFIGURATION_REFERENCES");
+  if (!references || typeof references !== "object" || Array.isArray(references)) throw new TypeError("INVALID_CONFIGURATION_REFERENCES");
+  const referencePrototype = Object.getPrototypeOf(references);
+  if (referencePrototype !== Object.prototype && referencePrototype !== null) throw new TypeError("INVALID_CONFIGURATION_REFERENCES");
   const safeReferences = Object.create(null);
   const referenceDescriptors = Object.getOwnPropertyDescriptors(references);
   for (const [key, descriptor] of Object.entries(referenceDescriptors)) {
@@ -91,7 +93,12 @@ export function createDeploymentPlan(input, adapter, context = {}) {
 
   if (input.environment === "production") {
     const approvals = context.approvals ?? {};
-    assertPlainDataRecord(approvals, "INVALID_PRODUCTION_APPROVALS");
+    if (!approvals || typeof approvals !== "object" || Array.isArray(approvals)) throw new TypeError("INVALID_PRODUCTION_APPROVALS");
+    const approvalPrototype = Object.getPrototypeOf(approvals);
+    if (approvalPrototype !== Object.prototype && approvalPrototype !== null) {
+      const inheritedGate = ["security", "privacy", "operations", "release"].some((gate) => Object.getOwnPropertyDescriptor(approvalPrototype, gate));
+      if (!inheritedGate) throw new TypeError("INVALID_PRODUCTION_APPROVALS");
+    }
     for (const gate of ["security", "privacy", "operations", "release"]) {
       const descriptor = Object.getOwnPropertyDescriptor(approvals, gate);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || descriptor.value !== true) {
