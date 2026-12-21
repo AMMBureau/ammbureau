@@ -268,3 +268,41 @@ A fresh canonical-main inventory after PR #326 contains 568 recursive tree entri
 Current open P0 work remains concentrated in issues #91 (complete frontend), #90 (autonomous agent), #160 (archive payloads and reconciliation), #110 (MAC deployment control plane), and #47 (97-requirement traceability). Related work remains in #103, #32, #6, #1, #30, #54, #3 and #4. Draft PRs #149, #37, #43, #59 and #60 remain non-mergeable evidence/design candidates; do not merge without exact source provenance and acceptance evidence.
 
 **No new runtime module is certified by this follow-up. Production remains NO-GO.**
+
+
+## 9. Global market and standards research refresh — 20 December 2026
+
+This refresh adds current first-party competitor material and authoritative standards references. Competitor descriptions are self-reported product claims and should be treated as feature-discovery evidence, not independently verified performance or safety outcomes.
+
+### 9.1 Competitor patterns
+
+- **Muzz** publicly describes profile discovery, user verification, private photos, filters, voice/video features and optional Wali/chaperone participation: https://muzz.com/us/en/ and https://play.google.com/store/apps/details?gl=US&hl=en&id=com.muzmatch.muzmatchapp
+- **Salams** publicly describes separate marriage/friendship modes, detailed profiles, selfie verification, privacy/screenshot controls, messaging and paid memberships: https://apps.apple.com/es/app/salams-halal-muslim-marriage/id965359176 and https://play.google.com/store/apps/details?id=com.minderapps.minder
+- **Pure Matrimony** publicly describes marriage-focused search, verified profiles, controlled communication, Wali chat and local mosque/community partnerships: https://purematrimony.com/ and https://purematrimony.com/about-us
+
+AMMB opportunity: differentiate through bureau/tenant governance, locally accountable community chapters, consent-centred Wali workflows, transparent verification, privacy-preserving discovery, safeguarding and an audited operational control plane. Avoid copying swipe-based engagement mechanics where they conflict with intentional marriage journeys.
+
+### 9.2 Standards and compliance references
+
+- **GDPR principles:** the European Commission lists lawfulness/fairness/transparency, purpose limitation, data minimisation, accuracy, storage limitation, integrity/confidentiality and accountability: https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en
+- **Special-category data:** religious beliefs and biometric data used for unique identification are among GDPR special categories. Establish a lawful basis and applicable Article 9 condition, necessity, explicit notices, minimisation and safeguards before collecting or processing such data: https://commission.europa.eu/law/law-topic/data-protection/information-individuals_en
+- **OWASP Multi-Tenant Security Cheat Sheet:** verify tenant context server-side; protect database, cache, storage, asynchronous jobs and onboarding/offboarding; test cross-tenant access and resource exhaustion: https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html
+- **OWASP ASVS 5.0.0:** use its versioned security requirements as a traceable design, implementation and test baseline: https://asvs.owasp.org/
+- **WCAG 2.2:** use the W3C Recommendation as the accessibility acceptance baseline for desktop and mobile journeys: https://www.w3.org/TR/wcag/
+- **PCI DSS:** use the PCI Security Standards Council's current standard and scoping guidance if AMMB stores, processes, transmits cardholder data or can affect the cardholder-data environment. Prefer hosted/tokenized payment-provider flows and keep card data out of AMMB systems: https://www.pcisecuritystandards.org/standards/PCI-DSS/
+
+### 9.3 Research-to-delivery controls
+
+For each target country, maintain a launch assessment covering controller/processor roles, special-category data, lawful basis, international transfers, retention, user rights, consumer protection, safeguarding, electronic communications, payment/tax obligations, identity checks and data residency. Do not treat EU GDPR compliance as a substitute for local legal review elsewhere.
+
+For each global feature, require:
+1. a product owner and user journey;
+2. a data inventory and purpose/retention decision;
+3. a tenant and role authorization model;
+4. threat modelling and abuse cases;
+5. accessibility and localization acceptance;
+6. tests at unit, API, database and browser levels;
+7. operational monitoring, support and incident procedures;
+8. traceability to the authoritative 97-requirement register.
+
+This research update does not alter implementation status or production gates.
