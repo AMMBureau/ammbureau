@@ -1,3 +1,7 @@
+# Round361 — account-integrity abuse triage policy (21 December 2026)
+
+- [Round361 account-integrity abuse triage policy](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-21.md) — PR #360, corroborated-signal triage, protected-trait exclusion, human-review-only outcome and exact-head CI evidence.
+
 # Round360 — discovery projection own-property privacy hardening (21 December 2026)
 
 - [Round360 discovery projection own-property privacy hardening](./ROUND360_DISCOVERY_PROJECTION_OWN_PROPERTY_PRIVACY_HARDENING_2026-12-21.md) — PR #358, inherited-property privacy regression coverage, exact-head CI and post-merge verification. Does not certify authenticated discovery runtime or production readiness.
