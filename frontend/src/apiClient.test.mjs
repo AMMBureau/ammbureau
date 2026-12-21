@@ -173,7 +173,7 @@ test("rejects inherited, sparse, accessor-backed, cyclic and non-plain JSON body
 
 test("serializes ordinary nested JSON data and rejects CRLF header injection", async () => {
   let captured;
-  const client = createApiClient({ fetchImpl: async (_url, options) => { captured = options; return jsonResponse({}); } });
+  const client = createApiClient({ csrfToken: () => "csrf-token-for-json-body", fetchImpl: async (_url, options) => { captured = options; return jsonResponse({}); } });
   const body = { profile: { displayName: "AMMB", fields: ["country", "language"] }, active: true };
   await client.request("/api/member/profile", { method: "PATCH", body });
   assert.equal(captured.body, JSON.stringify(body));
