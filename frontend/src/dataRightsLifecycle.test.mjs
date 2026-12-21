@@ -20,7 +20,7 @@ test("access request follows request, review, approval, processing and completio
 });
 
 test("erasure is blocked by legal hold and requires verified backup propagation", () => {
-  const approved = step(step(request(), "start-review", officer), "approve", officer);
+  const approved = step(step(request(), "start-review", officer), "approve", officer, { evidenceId: "approval-evidence-erasure" });
   assert.throws(() => step(approved, "begin-processing", officer, {}, { legalHoldActive: true }), /LEGAL_HOLD_ACTIVE/);
   const processing = step(approved, "begin-processing", officer);
   assert.throws(() => step(processing, "complete", system, { completionEvidenceId: "receipt-1" }), /BACKUP_PROPAGATION_UNVERIFIED/);
