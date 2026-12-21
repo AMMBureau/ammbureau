@@ -1,3 +1,7 @@
+# Round336 — post-merge ecosystem and agent recovery status
+
+- [Round336 status report](./ROUND336_POSTMERGE_ECOSYSTEM_AND_AGENT_RECOVERY_STATUS_2026-12-20.md) — merged Round333 global research and Round334 lease recovery, pending Round335 explicit reconciliation, agent runtime gaps and release decision.
+
 # Round333 — global ecosystem research refresh (20 December 2026)
 
 - [Round333 global ecosystem research refresh](./ROUND333_GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_2026-12-20.md) — global product benchmark, security/accessibility/AI standards, jurisdiction launch matrix, 15-domain ecosystem map, implementation boundaries and prioritized delivery acceptance gates.
