@@ -1,16 +1,21 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
 const FILTERS = new Set(["countryCodes", "regionCodes", "ageRange", "languages", "maritalStatuses", "educationLevels", "occupationCategories"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
-function audit(context) { text(context?.auditEventId, "audit_event_id"); }
+function audit(context) { text(context.auditEventId, "audit_event_id"); }
+function timestamp(value) {
+  if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW");
+  return value;
+}
 function normalizeCriteria(criteria) {
-  if (!criteria || typeof criteria !== "object" || Array.isArray(criteria)) throw new TypeError("INVALID_SEARCH_CRITERIA");
+  assertPlainDataRecord(criteria, "search_criteria");
   const keys = Object.keys(criteria);
   if (!keys.length || keys.some((key) => !FILTERS.has(key))) throw new Error("SEARCH_FILTER_NOT_ALLOWED");
   const normalized = {};
   for (const key of keys) {
     if (key === "ageRange") {
       const range = criteria.ageRange;
-      if (!range || typeof range !== "object" || Array.isArray(range) ||
-          !Number.isInteger(range.min) || !Number.isInteger(range.max) ||
+      assertPlainDataRecord(range, "search_age_range");
+      if (!Number.isInteger(range.min) || !Number.isInteger(range.max) ||
           range.min < 18 || range.max > 100 || range.min > range.max) throw new Error("INVALID_AGE_RANGE");
       normalized.ageRange = { min: range.min, max: range.max };
       continue;
@@ -32,31 +37,35 @@ function normalizeCriteria(criteria) {
  * product approval. The API must persist consent, enforce quota and audit atomically.
  */
 export function createSavedSearch(command, actor, context = {}) {
-  text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
+  assertPlainDataRecord(command, "saved_search_command");
+  assertPlainDataRecord(actor, "saved_search_actor");
+  assertPlainDataRecord(context, "saved_search_context");
+  text(actor.id, "actor_id"); text(actor.tenantId, "actor_tenant_id");
   if (actor.role !== "member" || context.memberStatus !== "active") throw new Error("ACTIVE_MEMBER_REQUIRED");
   if (context.discoveryConsentActive !== true) throw new Error("DISCOVERY_CONSENT_REQUIRED");
   if (!Number.isInteger(context.currentSearchCount) || !Number.isInteger(context.maxSearches) ||
       context.currentSearchCount < 0 || context.maxSearches < 1 || context.currentSearchCount >= context.maxSearches) throw new Error("SAVED_SEARCH_QUOTA_EXCEEDED");
-  text(command?.id, "search_id"); text(command?.name, "search_name"); text(command?.idempotencyKey, "idempotency_key");
+  text(command.id, "search_id"); text(command.name, "search_name"); text(command.idempotencyKey, "idempotency_key");
   audit(context);
-  const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const now = timestamp(context.now ?? new Date().toISOString());
   return { id: command.id, tenantId: actor.tenantId, ownerId: actor.id, name: command.name.trim().slice(0, 80),
     criteria: normalizeCriteria(command.criteria), status: "active", visibility: "private",
     version: 1, idempotencyKey: command.idempotencyKey, createdAt: now, updatedAt: now,
     lastAuditEventId: context.auditEventId };
 }
 export function transitionSavedSearch(record, command, actor, context = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_SAVED_SEARCH");
+  assertPlainDataRecord(record, "saved_search_record");
+  assertPlainDataRecord(command, "saved_search_command");
+  assertPlainDataRecord(actor, "saved_search_actor");
+  assertPlainDataRecord(context, "saved_search_context");
   for (const key of ["id", "tenantId", "ownerId", "status"]) text(record[key], key);
-  text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
+  text(actor.id, "actor_id"); text(actor.tenantId, "actor_tenant_id");
   if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   if (actor.id !== record.ownerId || actor.role !== "member") throw new Error("SAVED_SEARCH_OWNER_REQUIRED");
   audit(context);
-  const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const now = timestamp(context.now ?? new Date().toISOString());
   const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
-  switch (command?.type) {
+  switch (command.type) {
     case "update":
       if (record.status !== "active" && record.status !== "paused") throw new Error("SAVED_SEARCH_NOT_EDITABLE");
       text(command.name, "search_name");

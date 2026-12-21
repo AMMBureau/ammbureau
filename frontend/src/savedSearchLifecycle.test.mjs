@@ -39,3 +39,19 @@ test("tenant, ownership and audit boundaries are mandatory", () => {
   assert.throws(() => transitionSavedSearch(saved, { type: "pause" }, { ...member, id: "other" }, context), /SAVED_SEARCH_OWNER_REQUIRED/);
   assert.throws(() => transitionSavedSearch(saved, { type: "pause" }, member, { now: context.now }), /INVALID_AUDIT_EVENT_ID/);
 });
+test("timestamps reject coercible values without invoking conversion hooks", () => {
+  let calls = 0;
+  const hostile = Object.defineProperty({}, "toString", { enumerable: true, get() { calls += 1; return () => { calls += 1; return context.now; }; } });
+  assert.throws(() => create({ now: hostile }), /INVALID_NOW/);
+  assert.throws(() => create({ now: new String(context.now) }), /INVALID_NOW/);
+  assert.equal(calls, 0);
+});
+test("command and search criteria accessors are rejected without invoking getters", () => {
+  let calls = 0;
+  const command = { id: "s", name: "x", idempotencyKey: "i", criteria: criteria() };
+  Object.defineProperty(command, "name", { enumerable: true, get() { calls += 1; return "x"; } });
+  assert.throws(() => createSavedSearch(command, member, context), /ACCESSOR_SAVED_SEARCH_COMMAND_REJECTED/);
+  const criteriaWithGetter = Object.defineProperty({}, "countryCodes", { enumerable: true, get() { calls += 1; return ["UG"]; } });
+  assert.throws(() => createSavedSearch({ id: "s", name: "x", idempotencyKey: "i", criteria: criteriaWithGetter }, member, context), /ACCESSOR_SEARCH_CRITERIA_REJECTED/);
+  assert.equal(calls, 0);
+});
