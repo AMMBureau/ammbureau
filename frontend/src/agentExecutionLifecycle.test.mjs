@@ -344,3 +344,30 @@ test("persisted agent runs fail closed when idempotency, risk or status integrit
   assert.throws(() => transitionAgentRun({ ...queued, status: "running-unverified" },
     { type: "cancel", reasonCode: "MEMBER_REQUEST" }, requester, ctx), /INVALID_AGENT_STATUS/);
 });
+
+test("worker lease operations reject missing persisted and supplied lease identifiers", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const running = step(queued, "start", worker, {
+    leaseId: "lease-identifier-required",
+    leaseExpiresAt: "2026-12-20T12:10:00.000Z",
+  }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true });
+  const malformedRunning = { ...running, lease: { ...running.lease } };
+  delete malformedRunning.lease.id;
+  const malformedCancelRequested = step(running, "cancel", requester, { reasonCode: "MEMBER_REQUEST" });
+  delete malformedCancelRequested.lease.id;
+
+  assert.throws(() => step(malformedRunning, "renew", worker, {
+    leaseExpiresAt: "2026-12-20T12:20:00.000Z",
+  }), /INVALID_LEASE_ID/);
+  assert.throws(() => step(malformedRunning, "complete", worker, {
+    resultRef: "result-without-lease-id",
+  }), /INVALID_LEASE_ID/);
+  assert.throws(() => step(malformedRunning, "fail", worker, {
+    failureCode: "FAIL_WITHOUT_LEASE_ID",
+  }), /INVALID_LEASE_ID/);
+  assert.throws(() => step(malformedCancelRequested, "acknowledge-cancel", worker), /INVALID_LEASE_ID/);
+
+  assert.throws(() => step(running, "renew", worker, {
+    leaseExpiresAt: "2026-12-20T12:20:00.000Z",
+  }, { leaseId: " " }), /INVALID_LEASE_ID/);
+});
