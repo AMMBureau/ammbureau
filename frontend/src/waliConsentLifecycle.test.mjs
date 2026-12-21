@@ -4,9 +4,9 @@ import { hasWaliConsent, transitionWaliInvitation } from "./waliConsentLifecycle
 
 const now = "2026-12-20T12:00:00.000Z";
 const future = "2026-12-25T12:00:00.000Z";
-const member = { id: "member-1", role: "member" };
-const wali = { id: "wali-1", role: "member" };
-const system = { id: "worker-1", role: "system" };
+const member = { id: "member-1", tenantId: "tenant-1", role: "member" };
+const wali = { id: "wali-1", tenantId: "tenant-1", role: "member" };
+const system = { id: "worker-1", tenantId: "tenant-1", role: "system" };
 const base = () => ({ id: "wali-link-1", tenantId: "tenant-1", memberId: "member-1", inviteeId: "wali-1", status: "draft", expiresAt: future });
 const step = (record, type, actor, command = {}, time = now) => transitionWaliInvitation(record, { type, ...command }, actor, { now: time });
 
@@ -18,13 +18,11 @@ test("member sends an invitation with explicit limited scopes; invitee accepts o
   assert.equal(hasWaliConsent(accepted, "review-introductions"), true);
   assert.equal(hasWaliConsent(accepted, "coordinate-meetings"), false);
 });
-
 test("invitee cannot accept unrequested scopes or act on another person's invitation", () => {
   const pending = step(base(), "send", member, { scopes: ["review-introductions"] });
   assert.throws(() => step(pending, "accept", wali, { scopes: ["coordinate-meetings"] }), /SCOPE_NOT_REQUESTED/);
-  assert.throws(() => step(pending, "accept", { id: "stranger", role: "member" }, { scopes: ["review-introductions"] }), /INVITATION_ACCEPT_NOT_ALLOWED/);
+  assert.throws(() => step(pending, "accept", { id: "stranger", tenantId: "tenant-1", role: "member" }, { scopes: ["review-introductions"] }), /INVITATION_ACCEPT_NOT_ALLOWED/);
 });
-
 test("member can revoke consent and all granted scopes are cleared", () => {
   const pending = step(base(), "send", member, { scopes: ["review-introductions"] });
   const accepted = step(pending, "accept", wali, { scopes: ["review-introductions"] });
@@ -33,19 +31,50 @@ test("member can revoke consent and all granted scopes are cleared", () => {
   assert.deepEqual(revoked.grantedScopes, []);
   assert.equal(hasWaliConsent(revoked, "review-introductions"), false);
 });
-
 test("invitee may decline; system may expire only after the deadline", () => {
   const pending = step(base(), "send", member, { scopes: ["receive-safety-notices"] });
   assert.equal(step(pending, "decline", wali).status, "declined");
   assert.throws(() => step(pending, "expire", system), /INVITATION_NOT_EXPIRED/);
   assert.equal(step(pending, "expire", system, {}, "2026-12-26T00:00:00.000Z").status, "expired");
 });
-
 test("invalid scopes, self-invitations and expired invitations fail closed", () => {
   assert.throws(() => step(base(), "send", member, { scopes: ["all-member-data"] }), /INVALID_CONSENT_SCOPE/);
-  assert.throws(() => step({ ...base(), memberId: "same", inviteeId: "same" }, "send", { id: "same", role: "member" }, { scopes: ["review-introductions"] }), /SELF_INVITATION_NOT_ALLOWED/);
+  assert.throws(() => step({ ...base(), memberId: "same", inviteeId: "same" }, "send", { id: "same", tenantId: "tenant-1", role: "member" }, { scopes: ["review-introductions"] }), /SELF_INVITATION_NOT_ALLOWED/);
   assert.throws(() => step(base(), "send", member, { scopes: ["review-introductions"] }, "2026-12-26T00:00:00.000Z"), /INVITATION_EXPIRY_INVALID/);
   const malformed = { ...base(), status: "pending", requestedScopes: ["review-introductions"], expiresAt: "not-a-date" };
-  assert.throws(() => step(malformed, "accept", wali, { scopes: ["review-introductions"] }), /INVITATION_EXPIRED/);
+  assert.throws(() => step(malformed, "accept", wali, { scopes: ["review-introductions"] }), /INVALID_EXPIRES_AT/);
   assert.equal(hasWaliConsent({ status: "accepted", grantedScopes: ["unknown"] }, "unknown"), false);
+});
+test("tenant mismatch is rejected for every invitation transition", () => {
+  assert.throws(() => step(base(), "send", { ...member, tenantId: "tenant-2" }, { scopes: ["review-introductions"] }), /TENANT_SCOPE_MISMATCH/);
+  const pending = step(base(), "send", member, { scopes: ["review-introductions"] });
+  assert.throws(() => step(pending, "accept", { ...wali, tenantId: "tenant-2" }, { scopes: ["review-introductions"] }), /TENANT_SCOPE_MISMATCH/);
+});
+test("timestamps, records and commands reject hostile accessors and coercible values", () => {
+  let calls = 0;
+  const hostile = Object.defineProperty({}, "toString", { enumerable: true, get() { calls += 1; return () => { calls += 1; return now; }; } });
+  assert.throws(() => step(base(), "send", member, { scopes: ["review-introductions"] }, hostile), /INVALID_NOW/);
+  assert.throws(() => transitionWaliInvitation(base(), { type: "send", scopes: ["review-introductions"] }, member, { now: new String(now) }), /INVALID_NOW/);
+  const record = base();
+  Object.defineProperty(record, "status", { enumerable: true, get() { calls += 1; return "draft"; } });
+  assert.throws(() => step(record, "send", member, { scopes: ["review-introductions"] }), /ACCESSOR_WALI_INVITATION_REJECTED/);
+  const command = Object.defineProperty({ scopes: ["review-introductions"] }, "type", { enumerable: true, get() { calls += 1; return "send"; } });
+  assert.throws(() => transitionWaliInvitation(base(), command, member, { now }), /ACCESSOR_WALI_INVITATION_COMMAND_REJECTED/);
+  assert.equal(calls, 0);
+});
+test("scope arrays reject sparse arrays and accessor-backed elements", () => {
+  const sparse = ["review-introductions"];
+  sparse.length = 2;
+  assert.throws(() => step(base(), "send", member, { scopes: sparse }), /INVALID_WALI_CONSENT_SCOPES/);
+  const accessor = ["review-introductions"];
+  Object.defineProperty(accessor, "0", { enumerable: true, get() { throw new Error("getter must not run"); } });
+  assert.throws(() => step(base(), "send", member, { scopes: accessor }), /INVALID_WALI_CONSENT_SCOPES/);
+});
+test("consent query fails closed for malformed, accessor-backed and sparse grant records", () => {
+  assert.equal(hasWaliConsent({ status: "accepted", grantedScopes: ["review-introductions"] }, "review-introductions"), true);
+  const accessor = Object.defineProperty({ status: "accepted" }, "grantedScopes", { enumerable: true, get() { throw new Error("getter must not run"); } });
+  assert.equal(hasWaliConsent(accessor, "review-introductions"), false);
+  const sparse = ["review-introductions"];
+  sparse.length = 2;
+  assert.equal(hasWaliConsent({ status: "accepted", grantedScopes: sparse }, "review-introductions"), false);
 });

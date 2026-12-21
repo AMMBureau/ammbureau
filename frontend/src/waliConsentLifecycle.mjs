@@ -1,55 +1,85 @@
+import { assertPlainDataRecord, assertDenseDataArray } from "./plainDataContract.mjs";
+
 const ALLOWED_SCOPES = new Set(["review-introductions", "coordinate-meetings", "receive-safety-notices"]);
+const STATUSES = new Set(["draft", "pending", "accepted", "declined", "revoked", "expired"]);
 
 function requireText(value, field) {
   if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
 }
-
+function timestamp(value, field) {
+  if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  return value;
+}
 function normalizeScopes(scopes) {
-  if (!Array.isArray(scopes) || scopes.length === 0) throw new Error("CONSENT_SCOPES_REQUIRED");
-  const unique = [...new Set(scopes)];
-  if (unique.some((scope) => typeof scope !== "string" || !ALLOWED_SCOPES.has(scope))) throw new Error("INVALID_CONSENT_SCOPE");
-  return unique.sort();
+  assertDenseDataArray(scopes, "wali_consent_scopes");
+  if (scopes.length === 0) throw new Error("CONSENT_SCOPES_REQUIRED");
+  const normalized = [];
+  const seen = new Set();
+  for (const scope of scopes) {
+    if (typeof scope !== "string" || !ALLOWED_SCOPES.has(scope)) throw new Error("INVALID_CONSENT_SCOPE");
+    if (!seen.has(scope)) { seen.add(scope); normalized.push(scope); }
+  }
+  return normalized.sort();
+}
+function scope(record, actor) {
+  requireText(record.id, "id");
+  requireText(record.tenantId, "tenant_id");
+  requireText(record.memberId, "member_id");
+  requireText(record.inviteeId, "invitee_id");
+  requireText(record.status, "status");
+  if (!STATUSES.has(record.status)) throw new Error("INVALID_WALI_INVITATION_STATUS");
+  requireText(actor.id, "actor_id");
+  requireText(actor.tenantId, "actor_tenant_id");
+  if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
+  if (record.memberId === record.inviteeId) throw new Error("SELF_INVITATION_NOT_ALLOWED");
+}
+function validateInputs(record, command, actor, context) {
+  assertPlainDataRecord(record, "wali_invitation");
+  assertPlainDataRecord(command, "wali_invitation_command");
+  assertPlainDataRecord(actor, "wali_invitation_actor");
+  assertPlainDataRecord(context, "wali_invitation_context");
+  scope(record, actor);
+  const now = timestamp(context.now ?? new Date().toISOString(), "now");
+  return now;
 }
 
 /**
  * Apply an explicit, revocable Wali/family invitation transition.
  * This records member-selected consent only; it does not verify identity,
  * legal guardianship, relationship or authority. Server authorization and
- * tenant-scoped persistence are required for every transition.
+ * tenant-scoped atomic persistence are required for every transition.
  */
 export function transitionWaliInvitation(record, command, actor, context = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_WALI_INVITATION");
-  for (const field of ["id", "tenantId", "memberId", "inviteeId", "status"]) requireText(record[field], field);
-  if (record.memberId === record.inviteeId) throw new Error("SELF_INVITATION_NOT_ALLOWED");
-  requireText(actor?.id, "actor_id");
-  const now = context.now ?? new Date().toISOString();
-  requireText(now, "now");
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const now = validateInputs(record, command, actor, context);
   const next = { ...record, updatedAt: now };
 
-  switch (command?.type) {
+  switch (command.type) {
     case "send":
       if (record.status !== "draft" || actor.id !== record.memberId) throw new Error("INVITATION_SEND_NOT_ALLOWED");
-      requireText(record.expiresAt, "expires_at");
-      if (!Number.isFinite(Date.parse(record.expiresAt)) || Date.parse(record.expiresAt) <= Date.parse(now)) throw new Error("INVITATION_EXPIRY_INVALID");
+      timestamp(record.expiresAt, "expires_at");
+      if (Date.parse(record.expiresAt) <= Date.parse(now)) throw new Error("INVITATION_EXPIRY_INVALID");
       next.requestedScopes = normalizeScopes(command.scopes);
+      next.grantedScopes = [];
       next.status = "pending";
       next.sentAt = now;
       break;
-    case "accept":
+    case "accept": {
       if (record.status !== "pending" || actor.id !== record.inviteeId) throw new Error("INVITATION_ACCEPT_NOT_ALLOWED");
-      const acceptExpiresAt = Date.parse(record.expiresAt);
-      if (!Number.isFinite(acceptExpiresAt) || acceptExpiresAt <= Date.parse(now)) throw new Error("INVITATION_EXPIRED");
+      const expiry = Date.parse(timestamp(record.expiresAt, "expires_at"));
+      if (expiry <= Date.parse(now)) throw new Error("INVITATION_EXPIRED");
+      const requested = normalizeScopes(record.requestedScopes);
       const granted = normalizeScopes(command.scopes);
-      if (granted.some((scope) => !record.requestedScopes?.includes(scope))) throw new Error("SCOPE_NOT_REQUESTED");
+      if (granted.some((item) => !requested.includes(item))) throw new Error("SCOPE_NOT_REQUESTED");
       next.grantedScopes = granted;
       next.status = "accepted";
       next.acceptedAt = now;
       break;
+    }
     case "decline":
       if (record.status !== "pending" || actor.id !== record.inviteeId) throw new Error("INVITATION_DECLINE_NOT_ALLOWED");
       next.status = "declined";
       next.grantedScopes = [];
+      next.declinedAt = now;
       break;
     case "revoke":
       if (record.status !== "pending" && record.status !== "accepted") throw new Error("INVITATION_REVOKE_NOT_ALLOWED");
@@ -58,20 +88,30 @@ export function transitionWaliInvitation(record, command, actor, context = {}) {
       next.grantedScopes = [];
       next.revokedAt = now;
       break;
-    case "expire":
+    case "expire": {
       if (record.status !== "pending" || actor.role !== "system") throw new Error("INVITATION_EXPIRY_NOT_ALLOWED");
-      const expireAtMs = Date.parse(record.expiresAt);
-      if (!Number.isFinite(expireAtMs)) throw new Error("INVITATION_EXPIRY_INVALID");
-      if (expireAtMs > Date.parse(now)) throw new Error("INVITATION_NOT_EXPIRED");
+      const expiry = Date.parse(timestamp(record.expiresAt, "expires_at"));
+      if (expiry > Date.parse(now)) throw new Error("INVITATION_NOT_EXPIRED");
       next.status = "expired";
       next.grantedScopes = [];
+      next.expiredAt = now;
       break;
+    }
     default:
       throw new Error("UNKNOWN_WALI_INVITATION_COMMAND");
   }
   return next;
 }
 
-export function hasWaliConsent(record, scope) {
-  return Boolean(record && record.status === "accepted" && ALLOWED_SCOPES.has(scope) && Array.isArray(record.grantedScopes) && record.grantedScopes.includes(scope));
+export function hasWaliConsent(record, requestedScope) {
+  try {
+    assertPlainDataRecord(record, "wali_invitation");
+    requireText(requestedScope, "consent_scope");
+    if (!ALLOWED_SCOPES.has(requestedScope) || record.status !== "accepted") return false;
+    assertDenseDataArray(record.grantedScopes, "wali_granted_scopes");
+    return record.grantedScopes.every((item) => typeof item === "string" && ALLOWED_SCOPES.has(item)) &&
+      record.grantedScopes.includes(requestedScope);
+  } catch {
+    return false;
+  }
 }
