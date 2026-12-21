@@ -155,3 +155,29 @@ These tests validate the preview package and governance records, not a complete 
 | Country legal reviews and independent security assessment | Not verified |
 
 **Release decision: PRODUCTION NO-GO.** No production deployment, database migration, secret synchronization or destructive cleanup is authorized by this research checkpoint. Continue through isolated branches, exact-head CI, reviewed PRs and documented acceptance evidence. Never merge incomplete historical fragments simply to increase apparent completion.
+
+
+## 9. Continuation refresh — PRs #381–#383 (21 December 2026)
+
+This section supersedes earlier statements in this checkpoint that listed only PRs #377–#379 as recent remediation. It does not change the 97-requirement acceptance state or the production NO-GO decision.
+
+- **PR #381 — MAC provider contract hardening:** merged commit `4ca14a5a3904161e7d790336382c22f1dbc7e168`. Provider adapter, deployment input, context, capability array and production-approval inputs now reject class instances, inherited/accessor-backed values and sparse arrays at the pure planning-contract boundary. Post-merge frontend build, recovery governance, tenant/privacy and recovery artifact checks passed. This is not a live provider adapter, vault, deployment registry, environment synchronizer, release orchestrator or rollback system. https://github.com/AMMBureau/ammbureau/pull/381
+
+- **PR #382 — Uganda privacy transfer and automated-decision addendum:** merged commit `b857564a1724461c357660a8061c6cac961d1831`. Adds a primary-text-based engineering addendum for Act section 19, Regulations 30(1), 30(2), 30(4), special personal data, retention, automated decision reconsideration, PDPO registration and annual reporting. Post-merge recovery artifact integrity, tenant/privacy contract tests and recovery-documentation invariants all passed. This is research, not legal clearance or evidence that AMMB is registered or has filed a report. https://github.com/AMMBureau/ammbureau/pull/382
+
+- **PR #383 — private messaging and media lifecycle contract boundaries:** merged commit `2eef7a2514043a1f859262060abd0bd9ee1c67b7`. Adds shared plain-data/dense-array validators; rejects inherited, accessor-backed, class-instance and sparse participant inputs before reading lifecycle data. Regression tests prove accessors are not invoked. Exact PR-head checks passed: frontend build/tests, navigation tests, tenant/privacy contracts, recovery artifact integrity and recovery documentation invariants. Post-merge checks are separately tracked and must pass before claiming post-merge verification. This does not create authenticated messaging/media APIs, encrypted/object storage, malware scanning, moderation infrastructure, delivery workers or live end-to-end flows. https://github.com/AMMBureau/ammbureau/pull/383
+
+### Current implementation interpretation
+
+These changes improve security and evidence quality in existing pure lifecycle/provider contracts. They do not promote those contracts to operational services. The preview frontend remains distinct from a complete integrated frontend/backend. All 97 requirements remain unaccepted/unverified for production; no production deployment, live authenticated ecosystem, complete root install/build, database runtime, or country compliance clearance is claimed.
+
+### Parallel work still open
+
+1. Recover and reconcile exact Round20/Round23/Iteration16 source lineage without dropping security controls; missing historical payloads remain a hard gate.
+2. Restore authoritative root package/dependency graph and complete reproducible install/build.
+3. Integrate the complete frontend with authenticated, tenant-scoped APIs and database-backed workflows.
+4. Complete private messaging/media runtime: signed uploads, encryption, malware scanning, moderation, delivery/retries, retention, erasure and browser E2E.
+5. Complete agent orchestration and MAC runtime with durable storage, signed approvals, atomic budgets, worker/lease fencing, sandboxed tools, vault, provider adapters, environment sync and rollback.
+6. Complete transactional audit/outbox, database migration/concurrency tests, backup/restore, accessibility/localization, country launch packs and independent security/privacy review.
+
+**Release gate remains PRODUCTION NO-GO.** Keep historical fragments and incomplete evidence PRs isolated; merge only exact-head, fully verified changes with clean mergeability.
