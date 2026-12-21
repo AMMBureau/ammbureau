@@ -687,3 +687,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round394 — Round31–Round38 patch lineage and replay gate (21 December 2026)
 - [Round394 patch lineage report](./ROUND394_ROUND31_TO_ROUND38_PATCH_LINEAGE_AND_REPLAY_GATE_2026-12-21.md) — verifies eight Round31–Round38 patch ZIPs and records their security scope and exact parent relationships. Round29 and Round30 source patch archives remain missing, so the chain must not be replayed onto another source snapshot.
+
+## Round396 — agent policy approval timestamp hardening (21 December 2026)
+- [PR #396 — agent policy timestamp validation](https://github.com/AMMBureau/ammbureau/pull/396) — rejects non-string/coercible policy-evaluation and approval-expiry timestamps before Date.parse; exact-head frontend build/tests, navigation, tenant/privacy and recovery governance/artifact checks passed.
