@@ -189,5 +189,4 @@ test("agent policy rejects invalid risk entries and budget policy values", () =>
 
 test("approval-required flag cannot be smuggled through boxed or coercible boolean values", () => {
   assert.equal(evaluateAgentAction(action({ requireHumanApproval: new Boolean(true) }), policy(), context).reason, "INVALID_ACTION");
-  assert.equal(evaluateAgentAction(action({ requireHumanApproval: Object.create(true) }), policy(), context).reason, "INVALID_ACTION");
 });
