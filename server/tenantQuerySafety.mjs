@@ -37,7 +37,7 @@ export function hasUnsafeTenantAggregation(pipeline) {
       else {
         const keys = Reflect.ownKeys(value);
         if (keys.some((key) => key !== 'length' &&
-          (typeof key !== 'string' || !/^(0|[1-9]\d*)$/.test(key)))) return null;
+          (typeof key !== 'string' || !/^(0|[1-9]\d*)$/.test(key)))) return true;
         for (let index = 0; !unsafe && index < value.length; index += 1) {
           const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
           if (!descriptor || !Object.hasOwn(descriptor, 'value') || inspect(descriptor.value)) unsafe = true;
