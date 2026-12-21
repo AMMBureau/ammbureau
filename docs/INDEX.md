@@ -1,3 +1,7 @@
+# Round351 — post-merge data-rights retry hardening (21 December 2026)
+
+- [Round351 post-merge data-rights retry hardening](./ROUND351_POSTMERGE_DATA_RIGHTS_RETRY_HARDENING_2026-12-21.md) — records PR #338's retry-limit bypass correction, exact source scope, five pre-merge and four post-merge passing checks, related PR #335–#337 verification and remaining runtime/production gates.
+
 # Round350 — global ecosystem research and parallel hardening (21 December 2026)
 
 - [Round350 global ecosystem status and parallel hardening](./ROUND350_GLOBAL_ECOSYSTEM_STATUS_AND_PARALLEL_HARDENING_2026-12-21.md) — refreshes the 15-domain global ecosystem map, competitor and regulatory research, canonical implementation/runtime boundaries, PR #335 agent persisted-run integrity merge, PR #336 MAC approval prototype hardening merge, exact CI evidence, Library source-payload search and production NO-GO gates.
