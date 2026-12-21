@@ -55,6 +55,19 @@ test("rejects caller-supplied identity, session and security headers", async () 
   }
 });
 
+test("preserves unusual but syntactically valid header names as own data properties", async () => {
+  let captured;
+  const client = createApiClient({
+    fetchImpl: async (_url, options) => {
+      captured = options.headers;
+      return jsonResponse({});
+    },
+  });
+  await client.request("/api/member/profile", { headers: { ["__proto__"]: "literal-header-value" } });
+  assert.equal(Object.hasOwn(captured, "__proto__"), true);
+  assert.equal(captured["__proto__"], "literal-header-value");
+});
+
 test("rejects bodies on GET and malformed idempotency keys before network access", async () => {
   let calls = 0;
   const client = createApiClient({ fetchImpl: async () => { calls += 1; return jsonResponse({}); } });
