@@ -133,3 +133,21 @@ test("unsafe integer attempt counters fail closed", () => {
   assert.throws(() => step({ ...approved, attempts: Number.MAX_SAFE_INTEGER + 1 },
     "begin-processing", officer), /INVALID_ATTEMPTS/);
 });
+
+test("privacy officers cannot review or process their own data-rights requests", () => {
+  const selfOfficer = { id: "member-1", tenantId: "tenant-1", role: "privacy-officer" };
+  assert.throws(() => step(request("access"), "start-review", selfOfficer), /REVIEW_NOT_ALLOWED/);
+
+  const awaitingDecision = { ...request("export"), status: "identity-review", reviewedBy: "another-officer" };
+  assert.throws(() => step(awaitingDecision, "approve", selfOfficer, { evidenceId: "self-approval" }), /APPROVAL_NOT_ALLOWED/);
+  assert.throws(() => step(awaitingDecision, "deny", selfOfficer, { reasonCode: "SELF-DENIAL" }), /DENIAL_NOT_ALLOWED/);
+
+  const approved = { ...request("erasure"), status: "approved", decisionEvidenceId: "prior-independent-approval" };
+  assert.throws(() => step(approved, "begin-processing", selfOfficer), /PROCESSING_NOT_ALLOWED/);
+
+  const failed = { ...request("erasure"), status: "failed", attempts: 1, decisionEvidenceId: "prior-independent-approval", failureReasonCode: "RETRYABLE" };
+  assert.throws(() => step(failed, "retry", selfOfficer), /PROCESSING_NOT_ALLOWED/);
+
+  const processing = { ...request("erasure"), status: "processing", attempts: 1, decisionEvidenceId: "prior-independent-approval" };
+  assert.throws(() => step(processing, "fail", selfOfficer, { reasonCode: "SELF-FAIL" }), /FAILURE_NOT_ALLOWED/);
+});

@@ -25,27 +25,28 @@ export function transitionDataRightsRequest(request, command, actor, context = {
   if (!Number.isSafeInteger(attempts) || attempts < 0) throw new TypeError("INVALID_ATTEMPTS");
   const next = { ...request, updatedAt: now, attempts };
   const staff = STAFF_ROLES.has(actor.role);
+  const independentStaff = staff && actor.id !== request.subjectId;
 
   switch (command?.type) {
     case "start-review":
-      if (request.status !== "requested" || !staff) throw new Error("REVIEW_NOT_ALLOWED");
+      if (request.status !== "requested" || !independentStaff) throw new Error("REVIEW_NOT_ALLOWED");
       next.status = "identity-review";
       next.reviewedBy = actor.id;
       break;
     case "approve":
-      if (request.status !== "identity-review" || !staff) throw new Error("APPROVAL_NOT_ALLOWED");
+      if (request.status !== "identity-review" || !independentStaff) throw new Error("APPROVAL_NOT_ALLOWED");
       requireText(command.evidenceId, "evidence_id");
       next.status = "approved";
       next.decisionEvidenceId = command.evidenceId;
       break;
     case "deny":
-      if (request.status !== "identity-review" || !staff) throw new Error("DENIAL_NOT_ALLOWED");
+      if (request.status !== "identity-review" || !independentStaff) throw new Error("DENIAL_NOT_ALLOWED");
       requireText(command.reasonCode, "reason_code");
       next.status = "denied";
       next.reasonCode = command.reasonCode;
       break;
     case "begin-processing":
-      if (!staff || request.status !== "approved") throw new Error("PROCESSING_NOT_ALLOWED");
+      if (!independentStaff || request.status !== "approved") throw new Error("PROCESSING_NOT_ALLOWED");
       requireText(request.decisionEvidenceId, "decision_evidence_id");
       const maxAttempts = context.maxAttempts ?? 3;
       if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1) throw new TypeError("INVALID_MAX_ATTEMPTS");
@@ -56,7 +57,7 @@ export function transitionDataRightsRequest(request, command, actor, context = {
       next.processingStartedAt = now;
       break;
     case "retry":
-      if (!staff || request.status !== "failed") throw new Error("PROCESSING_NOT_ALLOWED");
+      if (!independentStaff || request.status !== "failed") throw new Error("PROCESSING_NOT_ALLOWED");
       requireText(request.decisionEvidenceId, "decision_evidence_id");
       requireText(request.failureReasonCode, "failure_reason_code");
       const retryLimit = context.maxAttempts ?? 3;
@@ -76,7 +77,7 @@ export function transitionDataRightsRequest(request, command, actor, context = {
       next.completedAt = now;
       break;
     case "fail":
-      if (request.status !== "processing" || !staff) throw new Error("FAILURE_NOT_ALLOWED");
+      if (request.status !== "processing" || !independentStaff) throw new Error("FAILURE_NOT_ALLOWED");
       requireText(command.reasonCode, "reason_code");
       next.status = "failed";
       next.failureReasonCode = command.reasonCode;
