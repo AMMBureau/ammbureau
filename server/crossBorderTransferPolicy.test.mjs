@@ -90,6 +90,9 @@ test("requires valid, scoped and unrevoked consent when consent is the instrumen
   a.consentStatus = "valid";
   a.consentScope = "cross-border-transfer";
   a.consentRevoked = false;
+  a.consentRecordId = "consent-01";
+  a.consentNoticeVersion = "privacy-2026-12";
+  a.consentCapturedAt = "2026-12-01T00:00:00.000Z";
   assert.equal(assertCrossBorderTransferAuthorized(proposal(), a, context()).authorized, true);
   a.consentRevoked = true;
   assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), a, context()), /TRANSFER_CONSENT_INVALID/);
@@ -103,4 +106,20 @@ test("rejects tenant mismatch, missing executor identity and accessor-backed rec
   const p = proposal();
   Object.defineProperty(p, "purpose", { enumerable: true, get() { throw new Error("getter invoked"); } });
   assert.throws(() => assertCrossBorderTransferAuthorized(p, assessment(), context()), /INVALID_TRANSFER_PROPOSAL/);
+});
+
+test("requires explicit consent evidence and own data fields", () => {
+  const a = assessment();
+  a.instrument = "explicit-consent";
+  a.consentStatus = "valid";
+  a.consentScope = "cross-border-transfer";
+  a.consentRevoked = false;
+  a.consentRecordId = "consent-01";
+  a.consentNoticeVersion = "privacy-2026-12";
+  a.consentCapturedAt = "2026-12-01T00:00:00.000Z";
+  delete a.consentRecordId;
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), a, context()), /TRANSFER_CONSENT_EVIDENCE_INVALID/);
+  const pollutedLike = Object.create({ tenantId: "tenant_uganda_01" });
+  Object.assign(pollutedLike, proposal());
+  assert.throws(() => assertCrossBorderTransferAuthorized(pollutedLike, assessment(), context()), /INVALID_TRANSFER_PROPOSAL/);
 });
