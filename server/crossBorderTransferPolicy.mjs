@@ -62,6 +62,12 @@ function uniqueTextArray(value, field) {
     }
     result.push(text(descriptor.value, field, 128));
   }
+  for (const key of Reflect.ownKeys(value)) {
+    if (key === "length") continue;
+    if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= value.length) {
+      throw new TypeError(`INVALID_${field.toUpperCase()}`);
+    }
+  }
   if (new Set(result).size !== result.length) throw new TypeError(`DUPLICATE_${field.toUpperCase()}`);
   return result;
 }
