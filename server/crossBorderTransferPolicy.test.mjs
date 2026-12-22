@@ -1,0 +1,106 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assertCrossBorderTransferAuthorized } from "./crossBorderTransferPolicy.mjs";
+
+const proposal = () => ({
+  tenantId: "tenant_uganda_01",
+  originCountry: "UG",
+  destinationCountry: "KE",
+  recipientId: "processor_mail_01",
+  purpose: "Transactional member notifications",
+  dataCategories: ["contact-details"],
+  processorIds: ["mail-provider-01"],
+});
+const assessment = () => ({
+  id: "transfer-assessment-01",
+  status: "approved",
+  tenantId: "tenant_uganda_01",
+  originCountry: "UG",
+  destinationCountry: "KE",
+  recipientId: "processor_mail_01",
+  purpose: "Transactional member notifications",
+  dataCategories: ["contact-details"],
+  processorIds: ["mail-provider-01"],
+  instrument: "standard-contractual-clauses",
+  legalAssessmentId: "legal-review-01",
+  recipientContractId: "contract-01",
+  securityAssessmentId: "security-review-01",
+  approvedBy: "privacy-officer-01",
+  approvedAt: "2026-12-01T00:00:00.000Z",
+  expiresAt: "2027-12-01T00:00:00.000Z",
+  onwardTransfersApproved: true,
+  securityControlsVerified: true,
+  highRisk: false,
+});
+const context = () => ({
+  actorTenantId: "tenant_uganda_01",
+  authenticatedActorId: "transfer-worker-01",
+  now: "2026-12-22T12:00:00.000Z",
+});
+
+test("authorizes only a currently approved, tenant- and recipient-scoped transfer", () => {
+  const result = assertCrossBorderTransferAuthorized(proposal(), assessment(), context());
+  assert.equal(result.authorized, true);
+  assert.equal(result.destinationCountry, "KE");
+  assert.equal(result.assessmentId, "transfer-assessment-01");
+  assert.equal(Object.isFrozen(result), true);
+});
+
+test("fails closed when assessment is not approved", () => {
+  const a = assessment(); a.status = "pending";
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), a, context()), /TRANSFER_ASSESSMENT_NOT_APPROVED/);
+});
+
+test("rejects cross-tenant or cross-recipient assessment reuse", () => {
+  const a = assessment(); a.recipientId = "another-recipient";
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), a, context()), /TRANSFER_ASSESSMENT_SCOPE_MISMATCH/);
+});
+
+test("rejects categories and processors absent from the assessment", () => {
+  const p = proposal(); p.dataCategories.push("identity-document");
+  assert.throws(() => assertCrossBorderTransferAuthorized(p, assessment(), context()), /TRANSFER_DATA_CATEGORY_NOT_ASSESSED/);
+  const p2 = proposal(); p2.processorIds.push("unreviewed-ai-provider");
+  assert.throws(() => assertCrossBorderTransferAuthorized(p2, assessment(), context()), /TRANSFER_PROCESSOR_NOT_ASSESSED/);
+});
+
+test("rejects expired or future-dated approvals", () => {
+  const a = assessment(); a.expiresAt = "2026-12-20T00:00:00.000Z";
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), a, context()), /TRANSFER_ASSESSMENT_EXPIRED_OR_NOT_YET_VALID/);
+  const future = assessment(); future.approvedAt = "2026-12-23T00:00:00.000Z";
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), future, context()), /TRANSFER_ASSESSMENT_EXPIRED_OR_NOT_YET_VALID/);
+});
+
+test("requires onward-transfer approval and verified security controls", () => {
+  const a = assessment(); a.onwardTransfersApproved = false;
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), a, context()), /ONWARD_TRANSFER_NOT_APPROVED/);
+  const b = assessment(); b.securityControlsVerified = false;
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), b, context()), /TRANSFER_SECURITY_CONTROLS_UNVERIFIED/);
+});
+
+test("requires approved DPIA for high-risk transfers", () => {
+  const a = assessment(); a.highRisk = true; a.dpiaStatus = "draft";
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), a, context()), /TRANSFER_DPIA_NOT_APPROVED/);
+  a.dpiaStatus = "approved";
+  assert.equal(assertCrossBorderTransferAuthorized(proposal(), a, context()).authorized, true);
+});
+
+test("requires valid, scoped and unrevoked consent when consent is the instrument", () => {
+  const a = assessment();
+  a.instrument = "explicit-consent";
+  a.consentStatus = "valid";
+  a.consentScope = "cross-border-transfer";
+  a.consentRevoked = false;
+  assert.equal(assertCrossBorderTransferAuthorized(proposal(), a, context()).authorized, true);
+  a.consentRevoked = true;
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), a, context()), /TRANSFER_CONSENT_INVALID/);
+});
+
+test("rejects tenant mismatch, missing executor identity and accessor-backed records", () => {
+  const c = context(); c.actorTenantId = "other-tenant";
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), assessment(), c), /TRANSFER_ACTOR_TENANT_MISMATCH/);
+  const missingActor = context(); delete missingActor.authenticatedActorId;
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), assessment(), missingActor), /INVALID_AUTHENTICATED_ACTOR_ID/);
+  const p = proposal();
+  Object.defineProperty(p, "purpose", { enumerable: true, get() { throw new Error("getter invoked"); } });
+  assert.throws(() => assertCrossBorderTransferAuthorized(p, assessment(), context()), /INVALID_TRANSFER_PROPOSAL/);
+});
