@@ -1,3 +1,7 @@
+# Round441 — Round20/Iteration16 semantic source triage (21 December 2026)
+
+- [Round20/Iteration16 semantic source triage](./ROUND441_ROUND20_ITERATION16_SEMANTIC_SOURCE_TRIAGE_2026-12-21.md) — high-risk semantic review of server bootstrap, MFA/session security, authorization, tenant context, account/member/data-rights models, API transport, build scripts and environment configuration; records provisional keep/port/reject decisions and parallel acceptance tracks.
+
 # Round440 — exact Round20/Iteration16 source inventory comparison (21 December 2026)
 
 - [Round20/Iteration16 exact source inventory comparison](./ROUND20_ITERATION16_EXACT_SOURCE_INVENTORY_COMPARISON_2026-12-21.md) — independently reproduces the 66 byte-different shared paths, 119 Round20-only paths and 49 Iteration16-only paths, with archive hashes and explicit source-promotion safety boundary.
