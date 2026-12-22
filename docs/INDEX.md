@@ -1,3 +1,7 @@
+# Round442 — live canonical tree and ecosystem delivery status (22 December 2026)
+
+- [Round442 live canonical tree and ecosystem delivery status](./ROUND442_LIVE_CANONICAL_TREE_AND_ECOSYSTEM_DELIVERY_STATUS_2026-12-22.md) — 627-entry canonical tree inventory, current global research map, implementation-versus-runtime boundaries, module acceptance gaps, parallel workstreams and release governance.
+
 # Round441 — Round20/Iteration16 semantic source triage (21 December 2026)
 
 - [Round20/Iteration16 semantic source triage](./ROUND441_ROUND20_ITERATION16_SEMANTIC_SOURCE_TRIAGE_2026-12-21.md) — high-risk semantic review of server bootstrap, MFA/session security, authorization, tenant context, account/member/data-rights models, API transport, build scripts and environment configuration; records provisional keep/port/reject decisions and parallel acceptance tracks.
