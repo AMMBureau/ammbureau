@@ -1,6 +1,7 @@
 name: AMMB frontend build and tests
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
