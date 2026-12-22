@@ -64,7 +64,7 @@ function uniqueTextArray(value, field) {
   }
   for (const key of Reflect.ownKeys(value)) {
     if (key === "length") continue;
-    if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= value.length) {
+    if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length) {
       throw new TypeError(`INVALID_${field.toUpperCase()}`);
     }
   }
