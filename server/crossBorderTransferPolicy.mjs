@@ -25,6 +25,15 @@ function plainRecord(value, code) {
   return value;
 }
 
+function requireOwnFields(record, fields, code) {
+  for (const field of fields) {
+    const descriptor = Object.getOwnPropertyDescriptor(record, field);
+    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+      throw new TypeError(code);
+    }
+  }
+}
+
 function text(value, field, max = 256) {
   if (typeof value !== "string" || value.length === 0 || value.length > max || value.trim() !== value) {
     throw new TypeError(`INVALID_${field.toUpperCase()}`);
@@ -69,6 +78,18 @@ export function assertCrossBorderTransferAuthorized(proposal, assessment, contex
   plainRecord(proposal, "INVALID_TRANSFER_PROPOSAL");
   plainRecord(assessment, "INVALID_TRANSFER_ASSESSMENT");
   plainRecord(context, "INVALID_TRANSFER_CONTEXT");
+  requireOwnFields(proposal, [
+    "tenantId", "originCountry", "destinationCountry", "recipientId",
+    "purpose", "dataCategories", "processorIds",
+  ], "TRANSFER_PROPOSAL_FIELDS_INVALID");
+  requireOwnFields(assessment, [
+    "id", "status", "tenantId", "originCountry", "destinationCountry",
+    "recipientId", "purpose", "dataCategories", "processorIds", "instrument",
+    "legalAssessmentId", "recipientContractId", "securityAssessmentId",
+    "approvedBy", "approvedAt", "expiresAt", "onwardTransfersApproved",
+    "securityControlsVerified", "highRisk",
+  ], "TRANSFER_ASSESSMENT_FIELDS_INVALID");
+  requireOwnFields(context, ["actorTenantId", "authenticatedActorId"], "TRANSFER_CONTEXT_FIELDS_INVALID");
 
   const tenantId = text(proposal.tenantId, "tenant_id", 128);
   const originCountry = text(proposal.originCountry, "origin_country", 3).toUpperCase();
@@ -108,24 +129,30 @@ export function assertCrossBorderTransferAuthorized(proposal, assessment, contex
   if (expiresAt <= approvedAt || now < approvedAt || now >= expiresAt) {
     throw new Error("TRANSFER_ASSESSMENT_EXPIRED_OR_NOT_YET_VALID");
   }
+  if (typeof assessment.highRisk !== "boolean") throw new TypeError("INVALID_HIGH_RISK_FLAG");
   if (assessment.onwardTransfersApproved !== true) throw new Error("ONWARD_TRANSFER_NOT_APPROVED");
   if (assessment.securityControlsVerified !== true) throw new Error("TRANSFER_SECURITY_CONTROLS_UNVERIFIED");
   if (assessment.highRisk === true && assessment.dpiaStatus !== "approved") {
     throw new Error("TRANSFER_DPIA_NOT_APPROVED");
   }
   if (assessment.instrument === "explicit-consent") {
+    requireOwnFields(assessment, [
+      "consentStatus", "consentScope", "consentRevoked",
+      "consentRecordId", "consentNoticeVersion", "consentCapturedAt",
+    ], "TRANSFER_CONSENT_EVIDENCE_INVALID");
     if (assessment.consentStatus !== "valid" ||
         assessment.consentScope !== "cross-border-transfer" ||
-        assessment.consentRevoked === true) {
+        assessment.consentRevoked !== false) {
       throw new Error("TRANSFER_CONSENT_INVALID");
     }
+    text(assessment.consentRecordId, "consent_record_id", 128);
+    text(assessment.consentNoticeVersion, "consent_notice_version", 128);
+    date(assessment.consentCapturedAt, "consent_captured_at");
   }
   if (context.actorTenantId !== tenantId) throw new Error("TRANSFER_ACTOR_TENANT_MISMATCH");
-  if (context.authenticatedActorId !== assessment.approvedBy) {
-    // The actor performing a transfer need not be the approver; the authenticated
-    // executor must be separately identified and the approval must be persisted.
-    text(context.authenticatedActorId, "authenticated_actor_id", 128);
-  }
+  // The actor performing the transfer need not be the approver; the authenticated
+  // executor must still be identified in trusted server context.
+  text(context.authenticatedActorId, "authenticated_actor_id", 128);
 
   return Object.freeze({
     authorized: true,
