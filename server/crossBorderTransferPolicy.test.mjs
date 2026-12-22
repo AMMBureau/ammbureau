@@ -102,7 +102,7 @@ test("rejects tenant mismatch, missing executor identity and accessor-backed rec
   const c = context(); c.actorTenantId = "other-tenant";
   assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), assessment(), c), /TRANSFER_ACTOR_TENANT_MISMATCH/);
   const missingActor = context(); delete missingActor.authenticatedActorId;
-  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), assessment(), missingActor), /INVALID_AUTHENTICATED_ACTOR_ID/);
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), assessment(), missingActor), /TRANSFER_CONTEXT_FIELDS_INVALID/);
   const p = proposal();
   Object.defineProperty(p, "purpose", { enumerable: true, get() { throw new Error("getter invoked"); } });
   assert.throws(() => assertCrossBorderTransferAuthorized(p, assessment(), context()), /INVALID_TRANSFER_PROPOSAL/);
