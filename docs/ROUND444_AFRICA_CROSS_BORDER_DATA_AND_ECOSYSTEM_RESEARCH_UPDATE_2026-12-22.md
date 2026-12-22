@@ -109,3 +109,11 @@ Monitor and alert on:
 3. Add transfer-registry and jurisdiction-policy requirements to the 97-requirement traceability register.
 4. Add tenant tests proving residency/transfer policy is enforced in API, workers, backups, logs and RAG—not only the UI.
 5. Block deployment/release if any active processing path has an unapproved destination or missing safeguard evidence.
+
+## Round444 engineering implementation added on the research branch
+
+A backend-only, fail-closed policy primitive has been added at `server/crossBorderTransferPolicy.mjs`, with focused tests in `server/crossBorderTransferPolicy.test.mjs`. It requires an approved assessment scoped to the exact tenant, origin, destination, recipient and purpose; checks assessed data categories and processor IDs; requires a supported instrument and evidence references; checks approval validity window, onward-transfer approval and security-control verification; requires an approved DPIA for high-risk transfers; and validates consent scope/revocation when explicit consent is the selected instrument.
+
+The frontend package test command has been extended to include both existing frontend test directories and backend policy tests: `node --test src tests ../server`. This is a pure backend policy gate, not a complete route or runtime enforcement claim. A production caller must load the assessment from trusted persistence, derive tenant and actor context from authenticated server middleware, apply it before any egress, and record immutable decision/audit evidence. Jurisdiction-specific legal determinations remain counsel-reviewed configuration, not hard-coded conclusions in this helper.
+
+Acceptance is pending GitHub CI for the pull request. The helper must not be treated as production transfer authorization until it is wired into every outbound path (database, object storage, email/SMS, payment, identity, analytics, logs, backups, support, RAG/AI and subprocessors) and tenant-level integration tests prove enforcement.
