@@ -1,3 +1,7 @@
+# Round444 — Africa cross-border data and ecosystem research update (22 December 2026)
+
+- [Round444 Africa cross-border data and ecosystem research update](./ROUND444_AFRICA_CROSS_BORDER_DATA_AND_ECOSYSTEM_RESEARCH_UPDATE_2026-12-22.md) — late-2026 EAC/IGAD regional developments, Kenya ODPC transfer guidance, Uganda Regulation 30 implications, and MAC/MAD transfer-registry requirements.
+
 # Round443 — live ecosystem checkpoint and parallel delivery (22 December 2026)
 
 - [Round443 live ecosystem checkpoint and parallel delivery](./ROUND443_LIVE_ECOSYSTEM_CHECKPOINT_AND_PARALLEL_DELIVERY_2026-12-22.md) — refreshes the canonical tree to 628 entries, records passing frontend CI on main, distinguishes implementation from runtime acceptance, lists open recovery PRs and defines eight parallel delivery tracks.
