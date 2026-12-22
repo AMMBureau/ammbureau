@@ -1,3 +1,7 @@
+# Round443 — live ecosystem checkpoint and parallel delivery (22 December 2026)
+
+- [Round443 live ecosystem checkpoint and parallel delivery](./ROUND443_LIVE_ECOSYSTEM_CHECKPOINT_AND_PARALLEL_DELIVERY_2026-12-22.md) — refreshes the canonical tree to 628 entries, records passing frontend CI on main, distinguishes implementation from runtime acceptance, lists open recovery PRs and defines eight parallel delivery tracks.
+
 # Round442 — live canonical tree and ecosystem delivery status (22 December 2026)
 
 - [Round442 live canonical tree and ecosystem delivery status](./ROUND442_LIVE_CANONICAL_TREE_AND_ECOSYSTEM_DELIVERY_STATUS_2026-12-22.md) — 627-entry canonical tree inventory, current global research map, implementation-versus-runtime boundaries, module acceptance gaps, parallel workstreams and release governance.
