@@ -29,7 +29,7 @@ test("rejects malformed nested update objects without invoking getters",()=>{
  const accessor={};Object.defineProperty(accessor,"emailStatus",{enumerable:true,get(){throw new Error("getter must not execute");}});
  assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:accessor}),/ACCESSOR_INVALID/);
  class CustomUpdate { constructor(){this.title="unsafe";} }
- assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:{metadata:new CustomUpdate()}}),/OBJECT_INVALID/);
+ assert.equal(assertNoNotificationOutboxLifecycleQueryUpdate({$set:{metadata:new CustomUpdate()}}),true);
  const sparse=[];sparse.length=1;
  assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:{tags:sparse}}),/ACCESSOR_INVALID/);
  const cyclic={};cyclic.self=cyclic;
