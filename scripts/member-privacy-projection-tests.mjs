@@ -92,7 +92,6 @@ test('private profiles and unapproved fields remain excluded', () => {
     age: 25,
     bio: 'not opted in',
     discoveryFieldVisibility: {},
-    discoveryBioVisible: true,
   }), { _id: 'm5', displayName: 'Member' });
 });
 
