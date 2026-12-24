@@ -55,7 +55,7 @@ export function completeMemberMediaScan(asset, scan, actor, context = {}) {
   if (typeof scan.malwareDetected !== "boolean" || typeof scan.mimeVerified !== "boolean" || typeof scan.checksumVerified !== "boolean") throw new Error("INVALID_SCAN_RESULT");
   audit(context);
   const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  canonicalTimestamp(now);
   const next = { ...asset, scannedAt: now, scannerVersion: scan.scannerVersion, lastAuditEventId: context.auditEventId };
   if (scan.malwareDetected || !scan.mimeVerified || !scan.checksumVerified) {
     next.status = "quarantined";
