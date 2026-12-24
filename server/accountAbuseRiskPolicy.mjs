@@ -50,7 +50,7 @@ export function evaluateAccountAbuseRisk(input = {}) {
   }
   for (const key of Reflect.ownKeys(signals)) {
     if (key === 'length') continue;
-    if (typeof key !== 'string' || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= signals.length) {
+    if (typeof key !== 'string' || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= signals.length) {
       throw new TypeError('Account-integrity signals array fields are invalid.');
     }
   }
