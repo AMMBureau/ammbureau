@@ -3,16 +3,16 @@ import { COUNTRIES } from "./countries.mjs";
 export const DISCOVERY_COUNTRY_PREFERENCES_KEY = "ammb.discovery.country-preferences.v1";
 const VALID_CODES = new Set(COUNTRIES.map(({ code }) => code));
 
-function getSessionStorage() {
+function getLocalStorage() {
   try {
-    return globalThis.sessionStorage ?? null;
+    return globalThis.localStorage ?? null;
   } catch {
     return null;
   }
 }
 
-/** Read this tab's preview preferences. Invalid, stale or unavailable storage safely falls back to no restriction. */
-export function readCountryPreferences(storage = getSessionStorage()) {
+/** Read browser-local preview preferences. Invalid, stale or unavailable storage safely falls back to no restriction. */
+export function readCountryPreferences(storage = getLocalStorage()) {
   if (!storage || typeof storage.getItem !== "function") return [];
   try {
     const raw = storage.getItem(DISCOVERY_COUNTRY_PREFERENCES_KEY);
@@ -25,8 +25,8 @@ export function readCountryPreferences(storage = getSessionStorage()) {
   }
 }
 
-/** Persist only recognized ISO alpha-2 codes in session-scoped browser storage. */
-export function writeCountryPreferences(codes, storage = getSessionStorage()) {
+/** Persist only recognized ISO alpha-2 codes in browser-local storage; this is not account or server persistence. */
+export function writeCountryPreferences(codes, storage = getLocalStorage()) {
   if (!storage || typeof storage.setItem !== "function") return false;
   try {
     const normalized = [...new Set((Array.isArray(codes) ? codes : [])
