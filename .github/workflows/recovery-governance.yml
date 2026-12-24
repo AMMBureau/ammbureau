@@ -50,8 +50,8 @@ jobs:
         run: node --test server/dataRightsLifecyclePolicy.test.mjs
       - name: Verify erasure legal-hold release evidence
         run: node --test server/erasureLegalHoldLifecyclePolicy.test.mjs
-      - name: Verify data-rights lifecycle evidence consistency
-        run: node --test server/dataRightsLifecyclePolicy.test.mjs
+      - name: Verify privacy lifecycle query-update bypass guards
+        run: node --test server/lifecycleQueryUpdatePolicy.test.mjs
       - name: Verify transfer consent lifecycle and revocation evidence
         run: node --test server/transferConsentStatePolicy.test.mjs
       - name: Verify onward-transfer edge evidence
