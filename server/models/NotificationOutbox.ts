@@ -46,4 +46,12 @@ NotificationOutboxSchema.index({ tenantId: 1, idempotencyKey: 1 }, { unique: tru
 NotificationOutboxSchema.index({ tenantId: 1, emailStatus: 1, emailNextAttemptAt: 1 });
 NotificationOutboxSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('NotificationOutbox'); });
 NotificationOutboxSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('NotificationOutbox'); });
+for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete'] as const) {
+  NotificationOutboxSchema.pre(operation, function () {
+    throw new Error('NOTIFICATIONOUTBOX_LIFECYCLE_DELETE_FORBIDDEN');
+  });
+}
+NotificationOutboxSchema.pre('deleteOne', { document: true, query: false }, function () {
+  throw new Error('NOTIFICATIONOUTBOX_LIFECYCLE_DELETE_FORBIDDEN');
+});
 export default mongoose.models.NotificationOutbox || mongoose.model('NotificationOutbox', NotificationOutboxSchema);
