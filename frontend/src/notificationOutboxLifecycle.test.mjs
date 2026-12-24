@@ -79,3 +79,15 @@ test("lease and retry timestamps remain within the JavaScript date range", () =>
   const leased = { ...queued(), status: "leased", attempts: 1, leaseOwner: "worker-a", leaseUntil: "+275760-09-13T00:00:00.000Z" };
   assert.throws(() => failNotification(leased, "worker-a", "TIMEOUT", { now: "+275760-09-12T23:59:59.999Z", baseDelayMs: 10000, maxDelayMs: 10000 }), /INVALID_RETRY_EXPIRY/);
 });
+
+
+test("outbox rejects valid-but-noncanonical and impossible calendar timestamps", () => {
+  for (const value of ["2026-02-30T12:00:00.000Z", "2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "2026-12-20", "December 20, 2026"]) {
+    assert.throws(() => claim(queued(), "worker-a", value), /INVALID_NOW/);
+  }
+  const leased = claim(queued());
+  for (const value of ["2026-02-30T12:00:00.000Z", "2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "2026-12-20", "December 20, 2026"]) {
+    assert.throws(() => completeNotification(leased, "worker-a", "provider-1", { now: value }), /INVALID_NOW/);
+    assert.throws(() => failNotification(leased, "worker-a", "TIMEOUT", { now: value }), /INVALID_NOW/);
+  }
+});

@@ -3,6 +3,12 @@ function text(value, field) {
   if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
 }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
+function canonicalTimestamp(value, field = "now") {
+  if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  return value;
+}
 
 /**
  * Pure private-messaging lifecycle contract. Authentication, participant lookup,
@@ -28,13 +34,14 @@ export function openPrivateConversation(introduction, command, actor, context = 
   audit(context);
   const participants = [...new Set([introduction.requesterId, introduction.recipientId])];
   if (participants.length !== 2) throw new Error("INVALID_CONVERSATION_PARTICIPANTS");
+  const createdAt = canonicalTimestamp(context.now ?? new Date().toISOString());
   return {
     id: command.conversationId,
     tenantId: introduction.tenantId,
     introductionId: introduction.id,
     participantIds: participants,
     status: "active",
-    createdAt: context.now ?? new Date().toISOString(),
+    createdAt,
     createdBy: actor.id,
     lastAuditEventId: context.auditEventId,
   };
@@ -63,8 +70,7 @@ export function appendPrivateMessage(conversation, command, actor, context = {})
   text(command?.contentRef, "content_ref");
   text(command?.idempotencyKey, "idempotency_key");
   audit(context);
-  const createdAt = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(createdAt))) throw new TypeError("INVALID_NOW");
+  const createdAt = canonicalTimestamp(context.now ?? new Date().toISOString());
   return {
     id: command.messageId,
     tenantId: conversation.tenantId,
@@ -90,8 +96,7 @@ export function transitionPrivateMessage(message, command, actor, context = {}) 
   text(actor?.role, "actor_role");
   if (actor.tenantId !== message.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   audit(context);
-  const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const now = canonicalTimestamp(context.now ?? new Date().toISOString());
   const next = { ...message, updatedAt: now, lastAuditEventId: context.auditEventId };
   switch (command?.type) {
     case "delivered":

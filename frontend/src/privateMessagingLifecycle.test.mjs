@@ -49,3 +49,15 @@ test("rejects inherited/accessor-backed lifecycle inputs without executing gette
   const conversation = { ...open(), participantIds: ["member-a", , "member-b"] };
   assert.throws(() => appendPrivateMessage(conversation, { messageId: "m1", contentRef: "ref", idempotencyKey: "idem-0001" }, alice, { ...context, blockExists: false, senderConsentActive: true, recipientConsentActive: true, rateLimitPassed: true }), /INVALID_PARTICIPANT_IDS/);
 });
+
+
+test("private messaging rejects noncanonical UTC timestamps at conversation, message and transition boundaries", () => {
+  const invalid = ["2026-02-30T12:00:00.000Z", "2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "2026-12-20", "December 20, 2026"];
+  for (const value of invalid) {
+    assert.throws(() => openPrivateConversation(introduction(), { conversationId: "c-bad" }, alice, { ...context, now: value, bothMembersConsentToMessaging: true, blockExists: false }), /INVALID_NOW/);
+    const conversation = open();
+    assert.throws(() => appendPrivateMessage(conversation, { messageId: "m-bad", contentRef: "ref", idempotencyKey: "idem-bad" }, alice, { ...context, now: value, blockExists: false, senderConsentActive: true, recipientConsentActive: true, rateLimitPassed: true }), /INVALID_NOW/);
+    const message = { id: "m1", tenantId: "tenant-1", senderId: "member-a", recipientId: "member-b", status: "queued" };
+    assert.throws(() => transitionPrivateMessage(message, { type: "delivered", providerReceiptId: "r1" }, { id: "worker", tenantId: "tenant-1", role: "system" }, { ...context, now: value }), /INVALID_NOW/);
+  }
+});

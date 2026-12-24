@@ -51,3 +51,16 @@ test("rejects inherited and accessor-backed media inputs without invoking getter
   const sparseConversation = { ...conversation, participantIds: ["member-1", , "member-2"] };
   assert.throws(() => authorizeMediaAttachment(ready, sparseConversation, member, { ...context, blockExists: false, consentActive: true }), /INVALID_PARTICIPANT_IDS/);
 });
+
+
+test("media lifecycle requires canonical UTC timestamps for upload, scan, authorization and tombstone", () => {
+  const invalid = ["2026-02-30T12:00:00.000Z", "2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "2026-12-20", "December 20, 2026"];
+  for (const value of invalid) {
+    assert.throws(() => requestMemberMediaUpload(command, member, { ...context, now: value, maxBytes: 5000, conversationActive: true, actorIsParticipant: true, signedUploadVerified: true, blockExists: false, consentActive: true }), /INVALID_NOW/);
+    const pending = upload();
+    assert.throws(() => completeMemberMediaScan(pending, { scannerVersion: "scanner-1", malwareDetected: false, mimeVerified: true, checksumVerified: true }, system, { ...context, now: value, scanCompleted: true }), /INVALID_NOW/);
+    const ready = completeMemberMediaScan(pending, { scannerVersion: "scanner-1", malwareDetected: false, mimeVerified: true, checksumVerified: true }, system, { ...context, scanCompleted: true });
+    assert.throws(() => authorizeMediaAttachment(ready, conversation, member, { ...context, now: value, blockExists: false, consentActive: true }), /INVALID_NOW/);
+    assert.throws(() => tombstoneMemberMedia(ready, system, { ...context, now: value, legalHoldActive: false, retentionResolved: true, backupDeletionPlanVerified: true }), /INVALID_NOW/);
+  }
+});
