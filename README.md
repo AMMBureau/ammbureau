@@ -1,3 +1,7 @@
+## Round476 — tenant update and Discover country-list remediation
+
+[Round476 report](docs/ROUND476_TENANT_UPDATE_AND_DISCOVERY_COUNTRY_LIST_REMEDIATION_2026-12-24.md). PR #489 merged after five exact-head and five post-merge checks passed; nested custom tenant-update values are rejected. PR #490 merged after five exact-head checks passed; Discover now exposes the full 249-entry catalogue with a keyboard-scrollable results region. Post-merge frontend, tenant/privacy and recovery-artifact checks passed; the recovery documentation invariant check was still running at report time. These changes do not make discovery live or establish full tenant runtime acceptance. Production remains **NO-GO**.
+
 ## Round475 — tenant query callable/custom value rejection
 
 [Round475 report](docs/ROUND475_TENANT_QUERY_CALLABLE_VALUE_REJECTION_2026-12-24.md). PR #487 merged after all five exact-head checks passed. This is helper-level hardening, not live MongoDB tenant-isolation acceptance. Production remains **NO-GO**.
