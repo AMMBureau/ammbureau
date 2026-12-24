@@ -153,3 +153,17 @@ test("requires explicit consent evidence and own data fields", () => {
   Object.assign(pollutedLike, proposal());
   assert.throws(() => assertCrossBorderTransferAuthorized(pollutedLike, assessment(), context()), /INVALID_TRANSFER_PROPOSAL/);
 });
+
+test("rejects unknown decision-record fields rather than silently ignoring them", () => {
+  const p = proposal();
+  p.unreviewedProcessorOverride = "other-provider";
+  assert.throws(() => assertCrossBorderTransferAuthorized(p, assessment(), context()), /TRANSFER_PROPOSAL_FIELDS_INVALID/);
+
+  const a = assessment();
+  a.unreviewedDestinationOverride = "US";
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), a, context()), /TRANSFER_ASSESSMENT_FIELDS_INVALID/);
+
+  const c = context();
+  c.executorOverride = "client-supplied";
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), assessment(), c), /TRANSFER_CONTEXT_FIELDS_INVALID/);
+});
