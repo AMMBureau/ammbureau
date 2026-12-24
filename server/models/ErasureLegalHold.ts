@@ -1,6 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertErasureLegalHoldLifecycle } from '../erasureLegalHoldLifecyclePolicy.mjs';
+import { assertNoLegalHoldLifecycleQueryUpdate } from '../lifecycleQueryUpdatePolicy.mjs';
 const ErasureLegalHoldSchema = new Schema({
   targetType: { type: String, enum: ['account', 'moderation_case', 'tenant'], required: true },
   targetId: { type: String, required: true, maxlength: 80 },
@@ -29,3 +30,15 @@ ErasureLegalHoldSchema.pre('validate', function (this: any) {
 });
 ErasureLegalHoldSchema.index({ tenantId: 1, targetType: 1, targetId: 1, active: 1 });
 export default mongoose.models.ErasureLegalHold || mongoose.model('ErasureLegalHold', ErasureLegalHoldSchema);
+
+for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
+  ErasureLegalHoldSchema.pre(operation, function (this: any) {
+    try { assertNoLegalHoldLifecycleQueryUpdate(this.getUpdate()); }
+    catch (error) { throw new Error(error instanceof Error ? error.message : 'LEGAL_HOLD_QUERY_UPDATE_FORBIDDEN'); }
+  });
+}
+for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
+  ErasureLegalHoldSchema.pre(operation, function () {
+    throw new Error('LEGAL_HOLD_REPLACEMENT_FORBIDDEN_USE_DOCUMENT_SAVE');
+  });
+}
