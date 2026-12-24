@@ -18,3 +18,10 @@ test("blocks query updates to execution and approval fields",()=>{
  for(const update of [{$set:{executorAvailable:true}},{status:"approved_not_executable"},{"approvals.0.approverId":"x"},{$rename:{note:"executionReceipt"}}])assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(update),/ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN/);
  assert.equal(assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:["hold"]}}),true);
 });
+
+test("rejects accessor-backed and cyclic query update objects",()=>{
+ const accessor={};Object.defineProperty(accessor,"status",{enumerable:true,get(){throw new Error("getter must not execute");}});
+ assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(accessor),/ACCESSOR_INVALID/);
+ const cyclic={};cyclic.self=cyclic;
+ assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(cyclic),/CYCLE/);
+});
