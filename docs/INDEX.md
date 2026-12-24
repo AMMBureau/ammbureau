@@ -1,3 +1,7 @@
+# Round446 — tenant-scoped cross-border transfer assessment registry model (23 December 2026)
+
+- [Round446 transfer assessment registry model](./ROUND446_CROSS_BORDER_TRANSFER_ASSESSMENT_REGISTRY_MODEL_2026-12-23.md) — adds a tenant-isolated Mongoose model for assessment scope, evidence, approval, expiry, consent and revocation; explicitly records that authenticated routes, model tests, egress enforcement and production runtime remain outstanding.
+
 # Round444 — Africa cross-border data and ecosystem research update (22 December 2026)
 
 - [Round444 Africa cross-border data and ecosystem research update](./ROUND444_AFRICA_CROSS_BORDER_DATA_AND_ECOSYSTEM_RESEARCH_UPDATE_2026-12-22.md) — late-2026 EAC/IGAD regional developments, Kenya ODPC transfer guidance, Uganda Regulation 30 implications, and MAC/MAD transfer-registry requirements.
