@@ -813,4 +813,4 @@ See [Round361 report](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-2
 - Mongoose 8.24.14 documentation states `Model.bulkWrite()` does not trigger middleware; the report records the source references and explains why model statics are used.
 - Dependency-free policy tests and a registration-order regression test are included. Direct collection/driver writes, connection-level multi-model bulk writes and database administrators remain outside this boundary.
 - Evidence: [Round488 lifecycle bulk-write bypass protection](./ROUND488_LIFECYCLE_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md).
-- PR #515 is merged; PR #516 outbox query-object hardening and this Round488 candidate await required checks. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+- PR #515 and PR #516 are merged; PR #517 (this candidate) awaits required checks. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
