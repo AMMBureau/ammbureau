@@ -203,3 +203,43 @@ test('erasure plan request, subject and preview actor identities cannot be reass
     assert.match(declaration, /immutable:\s*true/, field + ' must be immutable');
   }
 });
+
+test('report reporter and subject identities cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'Report.ts'), 'utf8');
+  for (const field of ['reporterId', 'reportedAccountId', 'caseId']) {
+    assert.match(source, new RegExp(field + ':\\s*\\{[^}]*immutable:\\s*true'));
+  }
+});
+
+test('verification case subject identity cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'VerificationCase.ts'), 'utf8');
+  assert.match(source, /accountId:\s*\{[^}]*immutable:\s*true/);
+});
+
+test('moderation case number, source report, reporter and subject identities cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'ModerationCase.ts'), 'utf8');
+  for (const field of ['caseNumber', 'sourceReportId', 'reporterId', 'subjectAccountId']) {
+    assert.match(source, new RegExp(field + ':\\s*\\{[^}]*immutable:\\s*true'));
+  }
+});
+
+test('appeal case and appellant identities cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'ModerationAppeal.ts'), 'utf8');
+  for (const field of ['caseId', 'appellantId']) {
+    assert.match(source, new RegExp(field + ':\\s*\\{[^}]*immutable:\\s*true'));
+  }
+});
+
+test('notification outbox recipient and idempotency identity cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'NotificationOutbox.ts'), 'utf8');
+  for (const field of ['recipientAccountId', 'idempotencyKey']) {
+    assert.match(source, new RegExp(field + ':\\s*\\{[^}]*immutable:\\s*true'));
+  }
+});
+
+test('audit event actor and target identities cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'AuditLog.ts'), 'utf8');
+  for (const field of ['actorId', 'targetType', 'targetId']) {
+    assert.match(source, new RegExp(field + ':\\s*\\{[^}]*immutable:\\s*true'));
+  }
+});
