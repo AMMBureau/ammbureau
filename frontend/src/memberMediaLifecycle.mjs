@@ -2,6 +2,12 @@ import { assertPlainDataRecord, assertDenseDataArray } from "./plainDataContract
 const MEDIA_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
+function canonicalTimestamp(value, field = "now") {
+  if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  return value;
+}
 
 /**
  * Pure media asset lifecycle. Signed upload URLs, object storage, malware scanning,
@@ -25,7 +31,7 @@ export function requestMemberMediaUpload(command, actor, context = {}) {
   if (context.blockExists !== false || context.consentActive !== true) throw new Error("MEDIA_SHARING_NOT_ALLOWED");
   audit(context);
   const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  canonicalTimestamp(now);
   return {
     id: command.assetId, tenantId: actor.tenantId, ownerId: actor.id,
     conversationId: command.conversationId, mimeType: command.mimeType,
@@ -73,7 +79,8 @@ export function authorizeMediaAttachment(asset, conversation, actor, context = {
   if (!conversation.participantIds?.includes(actor.id) || asset.ownerId !== actor.id) throw new Error("MEDIA_OWNER_REQUIRED");
   if (context.blockExists !== false || context.consentActive !== true) throw new Error("MEDIA_SHARING_NOT_ALLOWED");
   audit(context);
-  return { assetId: asset.id, conversationId: conversation.id, tenantId: conversation.tenantId, ownerId: actor.id, authorizedAt: context.now ?? new Date().toISOString(), auditEventId: context.auditEventId };
+  const authorizedAt = canonicalTimestamp(context.now ?? new Date().toISOString());
+  return { assetId: asset.id, conversationId: conversation.id, tenantId: conversation.tenantId, ownerId: actor.id, authorizedAt, auditEventId: context.auditEventId };
 }
 
 export function tombstoneMemberMedia(asset, actor, context = {}) {
