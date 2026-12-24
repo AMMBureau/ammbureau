@@ -1,3 +1,7 @@
+## Round471 — account-risk input-integrity hardening — 24 December 2026
+
+[Round471 report](./ROUND471_ACCOUNT_RISK_INPUT_INTEGRITY_2026-12-24.md). The account-integrity triage helper now validates the top-level context and signal array without invoking caller getters or custom iterators. Existing human-review-only behavior remains. This does not authenticate evidence producers or authorize account action.
+
 ## Round470 — Wali future-consent-time hardening — 24 December 2026
 
 [Round470 report](./ROUND470_WALI_FUTURE_CONSENT_TIME_2026-12-24.md). The backend Wali consent helper now rejects consent activation timestamps later than the validated evaluation clock, with a regression assertion. This does not implement authenticated route authorization, database transaction enforcement, migration or expiry/revocation workers. Production remains **NO-GO**.
