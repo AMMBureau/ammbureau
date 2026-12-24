@@ -890,3 +890,12 @@ See [Round361 report](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-2
 ## Round511 — tenant and privacy ownership integrity — 24 December 2026
 
 PR #545 merged at `94f0fbb325968288c04983e2e1a2bd26413ca7cb` after all five exact-head checks passed. Tenant-owned schemas now mark tenantId immutable through tenantIsolationPlugin; Tenant.createdByPlatformAccountId, DataRightsRequest.accountId and ErasurePlan request/subject/preview-actor identities are immutable. See [Round511 checkpoint](./ROUND511_TENANT_PRIVACY_OWNERSHIP_INTEGRITY_CHECKPOINT_2026-12-24.md). These are persistence controls, not route authorization, direct-driver controls, live tenant isolation or complete privacy execution. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
+
+
+## Round518 — persisted bilateral member-block policy and post-merge verification — 24 December 2026
+
+- PR #556 merged at `83b43d3ed23487f36a427dded640d2b919007166` after all three exact-head required workflow jobs passed: Round118/Round123 artifact integrity, tenant isolation/privacy contract tests and recovery documentation invariants.
+- Added `server/memberBlockPolicy.mjs` and dependency-free regression tests. The policy accepts normalized tenant/account identifiers and persisted Block records; a matching blocker/blocked pair in either direction denies interaction. Malformed arguments, sparse or malformed records, inherited/accessor-backed fields and tenant mismatches fail closed. Unrelated valid same-tenant records do not deny the pair.
+- The contract requires callers to load records through authenticated tenant scope and normalize BSON ObjectIds to canonical strings. This PR adds a tested domain policy only; it does not add routes or prove invocation by discovery, introductions, messaging, media, search or notification workers.
+- Main is now `83b43d3ed23487f36a427dded640d2b919007166`. Production remains **NO-GO**. All 97 requirements remain **UNVERIFIED — NOT ACCEPTED** until row-level acceptance evidence exists.
+- Next: connect the policy to recovered authenticated route/service boundaries only after source provenance reconciliation; add disposable multi-tenant MongoDB negative tests for both block directions, tenant mismatch, revocation/deletion semantics and worker paths. Do not treat this policy as operational block enforcement until those gates pass.
