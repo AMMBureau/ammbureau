@@ -1,3 +1,4 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
 const PLATFORM_ROLES = new Set(["platform-admin", "system"]);
 
 function requireText(value, field) {
@@ -18,7 +19,10 @@ function requireAudit(context) {
  * all flags/evidence must be verified by trusted server-side services.
  */
 export function transitionTenant(record, command, actor, context = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_TENANT");
+  assertPlainDataRecord(record, "tenant");
+  assertPlainDataRecord(command, "tenant_command");
+  assertPlainDataRecord(actor, "tenant_actor");
+  assertPlainDataRecord(context, "tenant_context");
   for (const field of ["id", "status"]) requireText(record[field], field);
   requireText(actor?.id, "actor_id");
   requireAudit(context);
@@ -32,6 +36,7 @@ export function transitionTenant(record, command, actor, context = {}) {
       requirePlatformRole(actor);
       if (record.status !== "provisioning") throw new Error("TENANT_ACTIVATION_NOT_ALLOWED");
       const checks = context.readiness ?? {};
+      assertPlainDataRecord(checks, "tenant_readiness");
       for (const gate of ["ownerAssigned", "policyConfigured", "domainVerified", "backupConfigured", "tenantIsolationVerified"]) {
         if (checks[gate] !== true) throw new Error("TENANT_READINESS_MISSING:" + gate);
       }
