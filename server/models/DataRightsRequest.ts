@@ -5,13 +5,20 @@ const DataRightsRequestSchema = new Schema({
   requestType: { type: String, enum: ['access_export', 'account_deletion'], required: true },
   status: { type: String, enum: ['pending', 'in_review', 'approved', 'rejected', 'completed', 'cancelled'], default: 'pending', index: true },
   reason: { type: String, maxlength: 1000 }, resolutionNote: { type: String, maxlength: 1000 },
-  reviewedBy: { type: Schema.Types.ObjectId, ref: 'Account' }, reviewedAt: Date, completedAt: Date,
+  reviewedBy: { type: Schema.Types.ObjectId, ref: 'Account' }, reviewedAt: Date,
+  approvedBy: { type: Schema.Types.ObjectId, ref: 'Account' }, approvedAt: Date, completedAt: Date,
 }, { timestamps: true });
 DataRightsRequestSchema.plugin(tenantIsolationPlugin);
 DataRightsRequestSchema.pre('validate', function (this: any) {
-  // Defence in depth: a request subject cannot be recorded as its own reviewer.
+  // Defence in depth: the subject cannot review or approve their own request.
   if (this.accountId && this.reviewedBy && String(this.accountId) === String(this.reviewedBy)) {
     this.invalidate('reviewedBy', 'A data-rights request subject cannot review their own request.');
+  }
+  if (this.accountId && this.approvedBy && String(this.accountId) === String(this.approvedBy)) {
+    this.invalidate('approvedBy', 'A data-rights request subject cannot approve their own request.');
+  }
+  if (this.reviewedBy && this.approvedBy && String(this.reviewedBy) === String(this.approvedBy)) {
+    this.invalidate('approvedBy', 'The data-rights reviewer and approver must be different accounts.');
   }
 });
 DataRightsRequestSchema.index({ tenantId: 1, accountId: 1, requestType: 1, status: 1 });
