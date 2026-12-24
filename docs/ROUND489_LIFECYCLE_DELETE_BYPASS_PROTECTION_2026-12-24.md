@@ -7,9 +7,9 @@
 
 The six protected lifecycle models had append-only or state-transition protections, but the live-source audit showed that five of them did not explicitly block query and document deletion operations. An authorized caller could therefore potentially remove lifecycle evidence through Mongoose deletion APIs even when update and replacement middleware was protected.
 
-## Candidate remediation
+## Merged remediation
 
-The candidate adds fail-closed Mongoose middleware for:
+Merged PR #518 adds fail-closed Mongoose middleware for:
 - `deleteOne`
 - `deleteMany`
 - `findOneAndDelete`
@@ -31,4 +31,4 @@ These are Mongoose model middleware protections. They do not prevent direct Mong
 
 ## Release posture
 
-This is a candidate PR, not yet merged. It does not create an operational erasure workflow; protected records are not meant to be removed through ordinary CRUD. Legal retention and approved erasure must be handled through a separately designed, auditable and authorized process. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.
+PR #518 is merged at `14f5e7b684f23895c6c46f73b39e0dc6a4cd92d6`; all five exact-head checks passed. It does not create an operational erasure workflow; protected records are not meant to be removed through ordinary CRUD. Legal retention and approved erasure must be handled through a separately designed, auditable and authorized process. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.

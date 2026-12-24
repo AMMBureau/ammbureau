@@ -843,3 +843,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round489 — lifecycle deletion bypass protection (24 December 2026)
 - [Round489 lifecycle deletion bypass protection](./ROUND489_LIFECYCLE_DELETE_BYPASS_PROTECTION_2026-12-24.md) — documents the deletion-path audit, Mongoose query/document delete guards across six lifecycle-protected models, registration-order tests and remaining direct-driver/runtime boundaries.
+
+
+## Round490 — append-only consent and erasure evidence (24 December 2026)
+- [Round490 append-only consent and erasure evidence](./ROUND490_APPEND_ONLY_CONSENT_AND_ERASURE_EVIDENCE_2026-12-24.md) — documents candidate append-only Mongoose controls for ConsentRecord and ErasureReceipt, regression coverage and outstanding runtime/retention boundaries.

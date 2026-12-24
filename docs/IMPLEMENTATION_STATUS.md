@@ -813,13 +813,22 @@ See [Round361 report](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-2
 - Mongoose 8.24.14 documentation states `Model.bulkWrite()` does not trigger middleware; the report records the source references and explains why model statics are used.
 - Dependency-free policy tests and a registration-order regression test are included. Direct collection/driver writes, connection-level multi-model bulk writes and database administrators remain outside this boundary.
 - Evidence: [Round488 lifecycle bulk-write bypass protection](./ROUND488_LIFECYCLE_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md).
-- PR #515 and PR #516 are merged; PR #517 (this candidate) awaits required checks. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+- PR #515, PR #516 and PR #517 are merged; PR #517 passed all five exact-head checks. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
 
 
 ## Round489 — lifecycle deletion bypass protection — 24 December 2026
 
-- PR #517 merged at `f247d095d36085647065a3b0cf125b25afe88925`; its frontend, tenant query-safety and recovery-governance checks are running on the new main commit at this checkpoint.
-- A follow-up audit found that five of six lifecycle-protected models did not explicitly reject query and document deletion APIs. Candidate PR #518 adds query and document delete guards for NotificationOutbox, DataRightsRequest, ErasureLegalHold, ErasurePlan and CrossBorderTransferAssessment; AuditLog already had those protections.
+- PR #517 merged at `f247d095d36085647065a3b0cf125b25afe88925`; all five exact-head checks passed.
+- A follow-up audit found that five of six lifecycle-protected models did not explicitly reject query and document deletion APIs. Merged PR #518 adds query and document delete guards for NotificationOutbox, DataRightsRequest, ErasureLegalHold, ErasurePlan and CrossBorderTransferAssessment; AuditLog already had those protections.
 - Recovery governance checks guard registration order. Direct driver/collection writes and live MongoDB integration remain outside this protection boundary.
 - Evidence: [Round489 lifecycle deletion bypass protection](./ROUND489_LIFECYCLE_DELETE_BYPASS_PROTECTION_2026-12-24.md).
+- All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
+
+## Round490 — append-only consent and erasure evidence — 24 December 2026
+
+- Candidate PR adds fail-closed append-only controls to ConsentRecord and ErasureReceipt: only new document creation is allowed; existing saves, query updates/replacements, query/document deletion and Mongoose bulkWrite/bulkSave are rejected.
+- Tenant-isolation plugins and schema indexes are retained. Dependency-free policy tests and pre-compilation registration checks are added to recovery governance.
+- This is model-level integrity only. Direct database-driver writes, admin access, alternate connections, authenticated consent capture/revocation, retention governance and actual erasure remain outstanding.
+- Evidence: [Round490 append-only consent and erasure evidence](./ROUND490_APPEND_ONLY_CONSENT_AND_ERASURE_EVIDENCE_2026-12-24.md).
 - All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
