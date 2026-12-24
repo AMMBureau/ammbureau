@@ -95,6 +95,6 @@ export function tombstoneMemberMedia(asset, actor, context = {}) {
   if (context.retentionResolved !== true || context.backupDeletionPlanVerified !== true) throw new Error("MEDIA_ERASURE_GATES_INCOMPLETE");
   audit(context);
   const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  canonicalTimestamp(now);
   return { ...asset, status: "tombstoned", tombstonedAt: now, tombstonedBy: actor.id, lastAuditEventId: context.auditEventId };
 }
