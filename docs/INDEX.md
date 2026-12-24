@@ -1,3 +1,5 @@
+- [Round471 account-risk input-integrity hardening](./ROUND471_ACCOUNT_RISK_INPUT_INTEGRITY_2026-12-24.md) — rejects accessor-backed, inherited, sparse and customized account-risk input containers.
+
 - [Round470 Wali future-consent-time hardening](./ROUND470_WALI_FUTURE_CONSENT_TIME_2026-12-24.md) — rejects Wali consent activation timestamps later than the evaluation clock; model-level contract only.
 
 - [Round469 cross-border consent capture-time hardening](./ROUND469_CROSS_BORDER_CONSENT_CAPTURE_TIME_2026-12-24.md) — rejects explicit-consent evidence whose capture timestamp is later than the policy evaluation time; pure-policy test only.

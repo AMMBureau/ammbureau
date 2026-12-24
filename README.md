@@ -1,3 +1,7 @@
+## Round471 — account-risk input-integrity hardening
+
+[Round471 report](docs/ROUND471_ACCOUNT_RISK_INPUT_INTEGRITY_2026-12-24.md). Rejects hostile top-level contexts and signal arrays while preserving human-review-only triage. Evidence authentication and reviewer operations remain separate requirements.
+
 ## Round470 — Wali future-consent-time hardening
 
 [Round470 report](docs/ROUND470_WALI_FUTURE_CONSENT_TIME_2026-12-24.md). Rejects Wali consent activation dates later than the evaluation clock; authenticated enforcement and lifecycle workers remain outstanding. Production remains **NO-GO**.
