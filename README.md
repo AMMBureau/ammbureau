@@ -1,3 +1,7 @@
+## Round469 — cross-border consent capture-time hardening
+
+[Round469 report](docs/ROUND469_CROSS_BORDER_CONSENT_CAPTURE_TIME_2026-12-24.md). Rejects future-dated consent capture evidence in the transfer policy helper; route/every-egress enforcement and legal review remain required. Production remains **NO-GO**.
+
 ## Round468 — live whole-ecosystem research and implementation audit
 
 [Round468 report](docs/ROUND468_LIVE_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_2026-12-24.md). Current main has 656 entries at `25fba2caef7499d2f2c8d36addbca36a1de574ab`; PRs #472, #474, #475 and #476 merged with exact-head CI passing, and #476 post-merge checks passed. The report includes 18 global research domains, implementation/runtime status and 16 parallel workstreams. Main remains unprotected; all 97 requirements are unverified/not accepted; production remains **NO-GO**.
