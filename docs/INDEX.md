@@ -1,3 +1,5 @@
+- [Round466 independent data-rights reviewer and approver enforcement](./ROUND466_INDEPENDENT_DATA_RIGHTS_REVIEWER_APPROVER_2026-12-24.md) — backend model and frontend lifecycle now require separate reviewer/approver identities with approval evidence metadata.
+
 - [Round465 jurisdiction-versioned cross-border transfer assessment registry](./ROUND465_JURISDICTION_VERSIONED_TRANSFER_ASSESSMENT_2026-12-24.md) — tenant-scoped transfer registry, governing-regime/rule-set provenance, strict policy adapter, separation-of-duties and consent/security/DPIA evidence gates.
 
 - [Round463 account-integrity triage policy tests](./ROUND463_ACCOUNT_INTEGRITY_POLICY_TESTS_2026-12-24.md) — backend regression coverage for evidence validation, deduplication, thresholds and human-review-only recommendations.
