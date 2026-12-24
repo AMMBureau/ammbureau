@@ -1,3 +1,7 @@
+## Round463 — account-integrity triage policy regression coverage — 24 December 2026
+
+[Round463 report](./ROUND463_ACCOUNT_INTEGRITY_POLICY_TESTS_2026-12-24.md). Adds direct tests for the existing server account-abuse triage helper, including protected-trait signal rejection, corroboration, evidence validation, deduplication, thresholds and no-automated-enforcement behavior. The policy is a pure triage helper, not a live abuse-detection or moderation system. Production remains **NO-GO**.
+
 ## Round462 — backend independent data-rights reviewer policy regression coverage — 24 December 2026
 
 [Round462 report](./ROUND462_BACKEND_DATA_RIGHTS_REVIEW_POLICY_TESTS_2026-12-24.md). Based on main `762565c155cbf59756376a79f6ba8d328fd39cfc`. Adds direct Node tests for the backend reviewer identity guard and expands frontend build/test workflow path filters to include `server/**`, because the existing test command already includes backend `*.test.mjs` files. This is test coverage and CI-trigger alignment only; it does not add authenticated route authorization, persisted reviewer-role enforcement, transactional audit, or complete data-rights execution. Production remains **NO-GO**.
