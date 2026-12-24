@@ -22,6 +22,8 @@ const CrossBorderTransferAssessmentSchema = new Schema({
   dataCategories: { type: [{ type: String, trim: true, minlength: 1, maxlength: 128 }], required: true, validate: [(values: string[]) => Array.isArray(values) && values.length > 0 && new Set(values).size === values.length, 'Data categories must be non-empty and unique.'] },
   processorIds: { type: [{ type: String, trim: true, minlength: 1, maxlength: 128 }], required: true, validate: [(values: string[]) => Array.isArray(values) && values.length > 0 && new Set(values).size === values.length, 'Processor IDs must be non-empty and unique.'] },
   instrument: { type: String, enum: ['adequacy', 'standard-contractual-clauses', 'binding-corporate-rules', 'approved-transfer-instrument', 'statutory-condition', 'explicit-consent'] },
+  governingRegime: { type: String, required: true, trim: true, minlength: 2, maxlength: 96, match: /^[A-Z][A-Z0-9._:-]*$/ },
+  legalRuleSetVersion: { type: String, required: true, trim: true, minlength: 1, maxlength: 64 },
   legalAssessmentId: { type: String, trim: true, maxlength: 128 },
   recipientContractId: { type: String, trim: true, maxlength: 128 },
   securityAssessmentId: { type: String, trim: true, maxlength: 128 },
