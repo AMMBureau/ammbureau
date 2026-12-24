@@ -1,0 +1,20 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {assertErasurePlanPreviewOnly,assertNoErasurePlanExecutionQueryUpdate} from "./erasurePlanPreviewPolicy.mjs";
+const safe={status:"preview_only",executorAvailable:false,retentionAutomationAvailable:false,backupPropagationAvailable:false,receiptGenerationAvailable:false,policyApproved:false,executedAt:null,executionReceipt:null,approvals:[]};
+test("accepts preview-only erasure plan with execution disabled",()=>assert.equal(assertErasurePlanPreviewOnly(safe),true));
+test("rejects any claim that execution capabilities are available",()=>{
+ for(const key of ["executorAvailable","retentionAutomationAvailable","backupPropagationAvailable","receiptGenerationAvailable","policyApproved"])assert.throws(()=>assertErasurePlanPreviewOnly({...safe,[key]:true}),/EXECUTION_NOT_IMPLEMENTED/);
+});
+test("rejects execution timestamps and receipts",()=>{
+ assert.throws(()=>assertErasurePlanPreviewOnly({...safe,executedAt:new Date()}),/EXECUTION_EVIDENCE_FORBIDDEN/);
+ assert.throws(()=>assertErasurePlanPreviewOnly({...safe,executionReceipt:{verified:true}}),/EXECUTION_EVIDENCE_FORBIDDEN/);
+});
+test("requires complete approval evidence",()=>{
+ assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:[{approverId:"actor"}]}),/APPROVAL_EVIDENCE_INVALID/);
+ assert.equal(assertErasurePlanPreviewOnly({...safe,approvals:[{approverId:"actor",approvedAt:new Date()}]}),true);
+});
+test("blocks query updates to execution and approval fields",()=>{
+ for(const update of [{$set:{executorAvailable:true}},{status:"approved_not_executable"},{"approvals.0.approverId":"x"},{$rename:{note:"executionReceipt"}}])assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(update),/ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN/);
+ assert.equal(assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:["hold"]}}),true);
+});
