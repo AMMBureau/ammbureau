@@ -1,3 +1,7 @@
+## Round464 — backend Wali consent expiry and scope persistence
+
+[Round464 report](docs/ROUND464_BACKEND_WALI_CONSENT_EXPIRY_2026-12-24.md). Adds persisted Wali consent scopes/expiry and source-contract CI coverage. Route/worker enforcement, migration and runtime verification remain open; production remains **NO-GO**.
+
 # Round463 — account-integrity policy regression coverage (24 December 2026)
 
 [Round463 report](docs/ROUND463_ACCOUNT_INTEGRITY_POLICY_TESTS_2026-12-24.md). Adds server-side triage policy tests; this is not live abuse detection or automated enforcement. Production remains **NO-GO**.
