@@ -24,3 +24,18 @@ test("blocks direct, dotted, operator and rename lifecycle query updates",()=>{
  }
  assert.equal(assertNoNotificationOutboxLifecycleQueryUpdate({$set:{title:"updated"}}),true);
 });
+
+test("rejects malformed nested update objects without invoking getters",()=>{
+ const accessor={};Object.defineProperty(accessor,"emailStatus",{enumerable:true,get(){throw new Error("getter must not execute");}});
+ assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:accessor}),/ACCESSOR_INVALID/);
+ class CustomUpdate { constructor(){this.title="unsafe";} }
+ assert.equal(assertNoNotificationOutboxLifecycleQueryUpdate({$set:{metadata:new CustomUpdate()}}),true);
+ const sparse=[];sparse.length=1;
+ assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:{tags:sparse}}),/ACCESSOR_INVALID/);
+ const cyclic={};cyclic.self=cyclic;
+ assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:cyclic}),/CYCLE_INVALID/);
+});
+test("accepts valid Date values in ordinary query updates",()=>{
+ assert.equal(assertNoNotificationOutboxLifecycleQueryUpdate({$set:{displayedAt:new Date("2026-01-01T00:00:00.000Z")}}),true);
+ assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:{displayedAt:new Date("invalid")}}),/DATE_INVALID/);
+});
