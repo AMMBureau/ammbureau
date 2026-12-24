@@ -58,6 +58,10 @@ jobs:
         run: node --test server/notificationOutboxLifecyclePolicy.test.mjs
       - name: Verify erasure plan preview-only policy
         run: node --test server/erasurePlanPreviewPolicy.test.mjs
+      - name: Verify lifecycle bulk-write denial policy
+        run: node --test server/lifecycleBulkWritePolicy.test.mjs
+      - name: Verify lifecycle bulk-write guard registration
+        run: node --test scripts/lifecycle-bulk-write-registration-tests.mjs
       - name: Verify erasure plan middleware registration order
         run: node --test scripts/erasure-plan-registration-tests.mjs
       - name: Verify notification outbox middleware registration order
