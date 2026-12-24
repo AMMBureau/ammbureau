@@ -1,3 +1,11 @@
+# Current canonical status — Round457 (24 December 2026)
+
+The latest live whole-ecosystem research and implementation audit is [Round457](docs/ROUND457_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AUDIT_2026-12-24.md), based on main commit `83f6add1221f353160fb85931446abf714d761e9`. It refreshes the 18-domain research map, 639-entry repository tree, implemented-versus-preview boundaries, current open PRs, branch governance and parallel execution plan.
+
+**Production remains NO-GO; 0/97 requirements are production-certified.** Main is currently unprotected. The React/Vite workspace remains a preview, with selected server models and policy/lifecycle foundations but no verified complete authenticated runtime or full-stack build. PR #463's country preference persistence is browser-local only; PRs #452, #455 and #458 remain unmerged candidates; recovery/design PRs #37, #43, #59, #60 and #149 remain held. Do not treat source-contract CI as live service acceptance.
+
+---
+
 # Current canonical status — Round456 (24 December 2026)
 
 The latest whole-ecosystem audit is [Round455](docs/ROUND455_LIVE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AND_FRONTEND_AUDIT_2026-12-24.md). The latest implementation update is [Round456](docs/ROUND456_DISCOVERY_COUNTRY_PREFERENCE_PERSISTENCE_2026-12-24.md): PR #463 merged browser-local persistence for Discover country preferences, with frontend navigation, frontend build/tests and Recovery Governance all passing on the PR head. Main is now at `43a58e983c78f0350432266103428215ff4dd929`.
