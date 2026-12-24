@@ -1,4 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
+import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertErasureLegalHoldLifecycle } from '../erasureLegalHoldLifecyclePolicy.mjs';
 import { assertNoLegalHoldLifecycleQueryUpdate } from '../lifecycleQueryUpdatePolicy.mjs';
@@ -42,4 +43,6 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
   });
 }
 
+ErasureLegalHoldSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('ErasureLegalHold'); });
+ErasureLegalHoldSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('ErasureLegalHold'); });
 export default mongoose.models.ErasureLegalHold || mongoose.model('ErasureLegalHold', ErasureLegalHoldSchema);
