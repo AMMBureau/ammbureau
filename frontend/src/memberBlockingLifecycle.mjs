@@ -61,6 +61,9 @@ export function areMembersBlocked(blocks, tenantId, memberA, memberB) {
       if (!descriptor || !Object.hasOwn(descriptor, "value") || typeof descriptor.value !== "string" || descriptor.value.trim() === "") return true;
       values[field] = descriptor.value;
     }
+    // Only the two documented lifecycle states can establish a clear result.
+    // Unknown/future states require an explicit policy update, not implicit clearance.
+    if (values.status !== "active" && values.status !== "revoked") return true;
     if (values.status === "active" && values.tenantId === tenantId &&
       ((values.blockerMemberId === memberA && values.blockedMemberId === memberB) ||
        (values.blockerMemberId === memberB && values.blockedMemberId === memberA))) return true;
