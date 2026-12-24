@@ -1,3 +1,7 @@
+## Round478 — live ecosystem recheck and cross-border transfer record-shape hardening
+
+[Round478 report](docs/ROUND478_LIVE_ECOSYSTEM_AND_CROSS_BORDER_TRANSFER_HARDENING_2026-12-24.md). PR #494 merged at `12bc821c778a89980a78e8a0dc2961dcfc322808`; explicit field allowlists now reject unknown transfer proposal, assessment, executor-context, persisted-snapshot and nested-consent fields. All five exact-head and four post-merge checks passed. This is policy/adapter hardening only; authenticated transfer registry and universal egress enforcement remain open under #453. All 97 production requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
+
 ## Round477 — global research refresh and account-integrity signal hardening
 
 [Round477 report](docs/ROUND477_GLOBAL_RESEARCH_IMPLEMENTATION_AND_ACCOUNT_INTEGRITY_2026-12-24.md). PR #492 merged at `955d2c422e11ab10c77772301b34e6baf5df4db7`: account-integrity signal records now reject hidden/accessor-backed and unexpected properties; the policy remains human-review-only. All five exact-head checks passed. The report refreshes Uganda/Kenya cross-border transfer controls, the EU AI Act timeline and identity/security assurance references. Post-merge checks were pending at report creation. All 97 production requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
