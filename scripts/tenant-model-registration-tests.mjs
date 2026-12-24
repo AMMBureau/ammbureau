@@ -81,3 +81,12 @@ test('tenant isolation plugin registers Model.bulkWrite and Model.bulkSave overr
     assert.ok(pluginAt >= 0 && compileAt > pluginAt, name + ' must apply tenant bulk guards before model compilation');
   }
 });
+
+test('auth token ownership, secret hash, purpose and expiry are immutable after issuance', async () => {
+  const source = await readFile(path.join(modelsDir, 'AuthToken.ts'), 'utf8');
+  for (const field of ['accountId', 'tokenHash', 'purpose', 'expiresAt']) {
+    const declaration = new RegExp(field + ':\\s*\\{[^}]*immutable:\\s*true');
+    assert.match(source, declaration, field + ' must be immutable after token issuance');
+  }
+  assert.match(source, /consumedAt: \\{ type: Date \\}/, 'one-time consumption remains mutable');
+});
