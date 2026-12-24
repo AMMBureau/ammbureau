@@ -8,14 +8,14 @@
 
 ## Change
 
-The canonical `server/models/DataRightsRequest.ts` model now rejects a persisted reviewer identity equal to the request subject account identity. This protects the model's existing `accountId` / `reviewedBy` fields from recording a subject as their own reviewer.
+The canonical `server/models/DataRightsRequest.ts` model now records `reviewedBy` and `approvedBy` separately. Validation rejects a request subject reviewing or approving their own request, and rejects the same account acting as both reviewer and approver. The frontend lifecycle contract now mirrors the independent approval requirement and records approval actor/time metadata.
 
 A dependency-free governance test asserts the model guard is present. The existing `server/dataRightsReviewPolicy.mjs` separately rejects self-review and cross-tenant reviewer context using a strict plain-object identity contract.
 
 ## Security boundary
 
 This is not a complete backend data-rights workflow. The repository still lacks a verified authenticated route/service/worker graph that derives actor, tenant and subject identities from trusted server state. This schema guard does not independently enforce:
-- reviewer role authorization or separate reviewer-versus-approver identity;
+- reviewer role authorization and server-derived reviewer/approver identities;
 - self-processing by workers or service actors;
 - durable transactional audit/outbox;
 - legal holds, expiry, retry orchestration or backup propagation;
