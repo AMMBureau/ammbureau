@@ -1,3 +1,6 @@
+## Round493 — East African regional data-flow research and consent revocation ordering (24 December 2026)
+- [Round493 report](./ROUND493_EAST_AFRICAN_DATA_FLOWS_AND_CONSENT_REVOCATION_2026-12-24.md) — EAC proposed regional Bill and IGAD regional transfer/SCC discussions; PR #524 consent revocation timestamp-order invariant and exact-head CI evidence.
+
 ## Round492 — cross-border transfer regulatory refresh (24 December 2026)
 - [Round492 report](./ROUND492_CROSS_BORDER_TRANSFER_REGULATORY_REFRESH_2026-12-24.md) — Uganda Regulation 30, Kenya ODPC September 2026 guidance, Nigeria NDPA/GAID 2025, engineering implications and remaining runtime gaps.
 
