@@ -56,6 +56,10 @@ jobs:
         run: node --test server/auditLogIntegrityPolicy.test.mjs
       - name: Verify notification outbox lifecycle policy
         run: node --test server/notificationOutboxLifecyclePolicy.test.mjs
+      - name: Verify erasure plan preview-only policy
+        run: node --test server/erasurePlanPreviewPolicy.test.mjs
+      - name: Verify erasure plan middleware registration order
+        run: node --test scripts/erasure-plan-registration-tests.mjs
       - name: Verify notification outbox middleware registration order
         run: node --test scripts/notification-outbox-registration-tests.mjs
       - name: Verify audit log middleware registration order

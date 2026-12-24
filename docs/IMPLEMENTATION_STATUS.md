@@ -797,3 +797,11 @@ See [Round360 report](./ROUND360_DISCOVERY_PROJECTION_OWN_PROPERTY_PRIVACY_HARDE
 ## Round361 — account-integrity abuse triage policy — 21 December 2026
 
 See [Round361 report](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-21.md). PR #360 merged at `6a69f95ecb3e6b4db522bf87ada0c218c2d0e01f`. Added an allowlisted, corroborated-signal account-integrity triage policy, duplicate-signal suppression, opaque evidence references, protected-characteristic exclusion, human-review-only recommendations, dependency-free tests and Node 22 CI. Exact PR-head dedicated policy workflow and recovery governance passed, including the policy test step. Post-merge workflow evidence was pending when this entry was drafted. This is not a live fraud-detection API or automated enforcement. Integration into authenticated safety/account-security workflows remains outstanding. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
+
+## Round487 — notification outbox and erasure plan lifecycle — 24 December 2026
+
+- PR #514 merged at `1c0dbc02e89074629a180dc51e99079d4eb9d38f`. Notification outbox model validation now requires state-consistent lease, attempt, sent timestamp and failure evidence; query lifecycle updates/replacements are blocked. Exact-head and post-merge frontend, tenant query-safety and recovery-governance workflows passed. This is not a worker, atomic lease/retry protocol, provider integration or transactional outbox.
+- PR #515 adds fail-closed preview-only erasure plan validation. Execution capability flags must remain false; execution timestamps/receipts are prohibited; lifecycle query updates/replacements are blocked; approval evidence is checked. Policy and registration-order regression tests are included. No erasure executor, complete data inventory, legal-hold runtime, external deletion or backup propagation is claimed.
+- New evidence report: [Round487 notification outbox and erasure plan lifecycle](./ROUND487_NOTIFICATION_OUTBOX_AND_ERASURE_PLAN_LIFECYCLE_2026-12-24.md).
+- These are targeted model-level safeguards. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.

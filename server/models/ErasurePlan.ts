@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
+import { assertErasurePlanPreviewOnly, assertNoErasurePlanExecutionQueryUpdate } from '../erasurePlanPreviewPolicy.mjs';
 const CategorySchema = new Schema({
   key: { type: String, required: true }, label: { type: String, maxlength: 160 },
   count: { type: Number, min: 0, default: null },
@@ -25,5 +26,36 @@ const ErasurePlanSchema = new Schema({
   executedAt: Date, executionReceipt: { type: Schema.Types.Mixed },
 }, { timestamps: true });
 ErasurePlanSchema.plugin(tenantIsolationPlugin);
+ErasurePlanSchema.pre('validate', function (this: any) {
+  try {
+    assertErasurePlanPreviewOnly({
+      status: this.status,
+      executorAvailable: this.executorAvailable,
+      retentionAutomationAvailable: this.retentionAutomationAvailable,
+      backupPropagationAvailable: this.backupPropagationAvailable,
+      receiptGenerationAvailable: this.receiptGenerationAvailable,
+      policyApproved: this.policyApproved,
+      executedAt: this.executedAt,
+      executionReceipt: this.executionReceipt,
+      approvals: (this.approvals || []).map((item: any) => ({
+        approverId: item.approverId ? String(item.approverId) : undefined,
+        approvedAt: item.approvedAt,
+      })),
+    });
+  } catch (error) {
+    this.invalidate('status', error instanceof Error ? error.message : 'Erasure plan must remain preview-only.');
+  }
+});
+for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
+  ErasurePlanSchema.pre(operation, function (this: any) {
+    try { assertNoErasurePlanExecutionQueryUpdate(this.getUpdate()); }
+    catch (error) { throw new Error(error instanceof Error ? error.message : 'ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN'); }
+  });
+}
+for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
+  ErasurePlanSchema.pre(operation, function () {
+    throw new Error('ERASURE_PLAN_REPLACEMENT_FORBIDDEN_USE_DOCUMENT_SAVE');
+  });
+}
 ErasurePlanSchema.index({ tenantId: 1, requestId: 1, createdAt: -1 });
 export default mongoose.models.ErasurePlan || mongoose.model('ErasurePlan', ErasurePlanSchema);
