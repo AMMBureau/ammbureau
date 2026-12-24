@@ -1,3 +1,7 @@
+## Round464 — backend Wali consent expiry and scope persistence — 24 December 2026
+
+[Round464 report](./ROUND464_BACKEND_WALI_CONSENT_EXPIRY_2026-12-24.md). The backend Wali model now records requested/granted scope allowlists and explicit consent expiry with a tenant-aware fail-closed helper. Source-contract CI coverage is added. This does not establish route/worker enforcement, data migration, MongoDB runtime acceptance or end-to-end revocation propagation. Production remains **NO-GO**.
+
 ## Round463 — account-integrity triage policy regression coverage — 24 December 2026
 
 [Round463 report](./ROUND463_ACCOUNT_INTEGRITY_POLICY_TESTS_2026-12-24.md). Adds direct tests for the existing server account-abuse triage helper, including protected-trait signal rejection, corroboration, evidence validation, deduplication, thresholds and no-automated-enforcement behavior. The policy is a pure triage helper, not a live abuse-detection or moderation system. Production remains **NO-GO**.
