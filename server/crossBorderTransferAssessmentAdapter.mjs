@@ -1,0 +1,110 @@
+const REQUIRED = Object.freeze([
+  "id", "status", "tenantId", "originCountry", "destinationCountry",
+  "recipientId", "purpose", "dataCategories", "processorIds", "instrument",
+  "governingRegime", "legalRuleSetVersion", "legalAssessmentId", "recipientContractId", "securityAssessmentId",
+  "approvedBy", "approvedAt", "expiresAt", "onwardTransfersApproved",
+  "securityControlsVerified", "highRisk",
+]);
+
+function plainRecord(value, code) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
+  const prototype = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
+  for (const key of Reflect.ownKeys(value)) {
+    if (typeof key !== "string") throw new TypeError(code);
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+  }
+  return value;
+}
+
+function own(value, key, code) {
+  const descriptor = Object.getOwnPropertyDescriptor(value, key);
+  if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+  return descriptor.value;
+}
+
+function optional(value, key) {
+  const descriptor = Object.getOwnPropertyDescriptor(value, key);
+  if (!descriptor) return undefined;
+  if (!Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("INVALID_OPTIONAL_" + key.toUpperCase());
+  return descriptor.value;
+}
+
+function requiredText(value, field, max = 256) {
+  if (typeof value !== "string" || value.length === 0 || value.length > max || value.trim() !== value) {
+    throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  }
+  return value;
+}
+
+function dateString(value, field) {
+  if (typeof value !== "string" || !Number.isFinite(Date.parse(value)) || new Date(Date.parse(value)).toISOString() !== value) {
+    throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  }
+  return value;
+}
+
+function uniqueStrings(value, field) {
+  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype || value.length === 0) {
+    throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  }
+  const output = [];
+  for (let index = 0; index < value.length; index += 1) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(`INVALID_${field.toUpperCase()}`);
+    output.push(requiredText(descriptor.value, field, 128));
+  }
+  if (new Set(output).size !== output.length) throw new TypeError(`DUPLICATE_${field.toUpperCase()}`);
+  return output;
+}
+
+/**
+ * Convert a trusted, normalized assessment snapshot into the flat contract
+ * consumed by assertCrossBorderTransferAuthorized. Callers must obtain the
+ * snapshot from a tenant-scoped Mongoose query and normalize BSON IDs and Dates
+ * before calling this adapter. This function performs no database access.
+ */
+export function toCrossBorderTransferPolicyAssessment(snapshot) {
+  plainRecord(snapshot, "INVALID_TRANSFER_ASSESSMENT_SNAPSHOT");
+  for (const field of REQUIRED) own(snapshot, field, "TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID");
+
+  const output = {
+    id: requiredText(own(snapshot, "id", "INVALID_ID"), "id", 128),
+    status: requiredText(own(snapshot, "status", "INVALID_STATUS"), "status", 32),
+    tenantId: requiredText(own(snapshot, "tenantId", "INVALID_TENANT_ID"), "tenant_id", 128),
+    originCountry: requiredText(own(snapshot, "originCountry", "INVALID_ORIGIN_COUNTRY"), "origin_country", 3).toUpperCase(),
+    destinationCountry: requiredText(own(snapshot, "destinationCountry", "INVALID_DESTINATION_COUNTRY"), "destination_country", 3).toUpperCase(),
+    recipientId: requiredText(own(snapshot, "recipientId", "INVALID_RECIPIENT_ID"), "recipient_id"),
+    purpose: requiredText(own(snapshot, "purpose", "INVALID_PURPOSE"), "purpose", 512),
+    dataCategories: uniqueStrings(own(snapshot, "dataCategories", "INVALID_DATA_CATEGORIES"), "data_category"),
+    processorIds: uniqueStrings(own(snapshot, "processorIds", "INVALID_PROCESSOR_IDS"), "processor_id"),
+    instrument: own(snapshot, "instrument", "INVALID_INSTRUMENT"),
+    governingRegime: requiredText(own(snapshot, "governingRegime", "INVALID_GOVERNING_REGIME"), "governing_regime", 96),
+    legalRuleSetVersion: requiredText(own(snapshot, "legalRuleSetVersion", "INVALID_LEGAL_RULE_SET_VERSION"), "legal_rule_set_version", 64),
+    legalAssessmentId: requiredText(own(snapshot, "legalAssessmentId", "INVALID_LEGAL_ASSESSMENT_ID"), "legal_assessment_id"),
+    recipientContractId: requiredText(own(snapshot, "recipientContractId", "INVALID_RECIPIENT_CONTRACT_ID"), "recipient_contract_id"),
+    securityAssessmentId: requiredText(own(snapshot, "securityAssessmentId", "INVALID_SECURITY_ASSESSMENT_ID"), "security_assessment_id"),
+    approvedBy: requiredText(own(snapshot, "approvedBy", "INVALID_APPROVED_BY"), "approved_by", 128),
+    approvedAt: dateString(own(snapshot, "approvedAt", "INVALID_APPROVED_AT"), "approved_at"),
+    expiresAt: dateString(own(snapshot, "expiresAt", "INVALID_EXPIRES_AT"), "expires_at"),
+    onwardTransfersApproved: own(snapshot, "onwardTransfersApproved", "INVALID_ONWARD_TRANSFER_APPROVAL"),
+    securityControlsVerified: own(snapshot, "securityControlsVerified", "INVALID_SECURITY_CONTROLS"),
+    highRisk: own(snapshot, "highRisk", "INVALID_HIGH_RISK"),
+  };
+
+  const dpiaStatus = optional(snapshot, "dpiaStatus");
+  if (dpiaStatus !== undefined) output.dpiaStatus = dpiaStatus;
+
+  const consent = optional(snapshot, "consent");
+  if (consent !== undefined) {
+    plainRecord(consent, "INVALID_CONSENT");
+    output.consentStatus = requiredText(own(consent, "status", "INVALID_CONSENT_STATUS"), "consent_status", 32);
+    output.consentScope = requiredText(own(consent, "scope", "INVALID_CONSENT_SCOPE"), "consent_scope", 64);
+    output.consentRevoked = output.consentStatus === "revoked";
+    output.consentRecordId = requiredText(own(consent, "recordId", "INVALID_CONSENT_RECORD_ID"), "consent_record_id", 128);
+    output.consentNoticeVersion = requiredText(own(consent, "noticeVersion", "INVALID_CONSENT_NOTICE_VERSION"), "consent_notice_version", 128);
+    output.consentCapturedAt = dateString(own(consent, "capturedAt", "INVALID_CONSENT_CAPTURED_AT"), "consent_captured_at");
+  }
+  return Object.freeze(output);
+}

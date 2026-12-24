@@ -1,3 +1,7 @@
+## Round465 — jurisdiction-versioned cross-border transfer assessment registry
+
+[Round465 report](docs/ROUND465_JURISDICTION_VERSIONED_TRANSFER_ASSESSMENT_2026-12-24.md). Adds the transfer registry model and policy adapter foundations. Authenticated workflow and universal egress enforcement remain open; production remains **NO-GO**.
+
 # Round463 — account-integrity policy regression coverage (24 December 2026)
 
 [Round463 report](docs/ROUND463_ACCOUNT_INTEGRITY_POLICY_TESTS_2026-12-24.md). Adds server-side triage policy tests; this is not live abuse detection or automated enforcement. Production remains **NO-GO**.

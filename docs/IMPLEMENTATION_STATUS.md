@@ -1,3 +1,7 @@
+## Round465 — jurisdiction-versioned cross-border transfer assessment registry — 24 December 2026
+
+[Round465 report](./ROUND465_JURISDICTION_VERSIONED_TRANSFER_ASSESSMENT_2026-12-24.md). Adds a tenant-isolated transfer-assessment model, strict policy adapter, governing regime/rule-set version provenance and model/adapter/policy tests in tenant-query-safety CI. No authenticated approval route, transactional audit, expiry worker or universal outbound-transfer enforcement is established. Production remains **NO-GO**.
+
 ## Round463 — account-integrity triage policy regression coverage — 24 December 2026
 
 [Round463 report](./ROUND463_ACCOUNT_INTEGRITY_POLICY_TESTS_2026-12-24.md). Adds direct tests for the existing server account-abuse triage helper, including protected-trait signal rejection, corroboration, evidence validation, deduplication, thresholds and no-automated-enforcement behavior. The policy is a pure triage helper, not a live abuse-detection or moderation system. Production remains **NO-GO**.
