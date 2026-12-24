@@ -907,3 +907,8 @@ PR #545 merged at `94f0fbb325968288c04983e2e1a2bd26413ca7cb` after all five exac
 - A 19 November 2026 legal-sector update reports Kenya–EU adequacy technical discussions concluded but formal adoption steps still pending. No adequacy route is treated as effective without official adoption and effective-date verification.
 - Engineering consequences: retain country/route/recipient/instrument/effective-date evidence, distinguish initial processing from onward transfer, and enforce egress across APIs, workers, storage, analytics, AI/RAG, support, backups and integrations. See [Round519 research](./ROUND519_EAST_AFRICAN_REGIONAL_TRANSFER_STATUS_REFRESH_2026-12-24.md).
 - This is research, not legal clearance or runtime implementation. Transfer registry and universal egress enforcement remain open (#453); production remains **NO-GO**.
+
+
+## Round520 — frontend operational boundary audit — 24 December 2026
+
+See [Round520 frontend operational boundary audit](./ROUND520_FRONTEND_OPERATIONAL_BOUNDARY_AUDIT_2026-12-24.md). Inspection of the integrated `frontend/src/App.tsx` confirms the current application is a preview shell: tenant context and live APIs are disconnected, role selection is preview-only, Discover country choices are browser-local and preview-only, and non-Discover module destinations render generic pending-integration panels. Lifecycle contract modules/tests exist for many planned domains, but their presence does not prove authenticated UI/API/worker integration. The report separates navigation/contract foundations from operational features and defines the next safe integration sequence. No production data or configuration was changed. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
