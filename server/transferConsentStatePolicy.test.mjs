@@ -31,6 +31,26 @@ test("requires both revocation timestamp and actor for revoked consent", () => {
   }), /TRANSFER_CONSENT_REVOCATION_EVIDENCE_INCOMPLETE/);
 });
 
+test("rejects revocation timestamps earlier than consent capture", () => {
+  assert.throws(() => assertTransferConsentLifecycle({
+    ...valid(),
+    status: "revoked",
+    revokedAt: "2026-11-30T23:59:59.999Z",
+    revokedBy: "privacy-officer-1",
+    assessmentStatus: "revoked",
+  }), /TRANSFER_CONSENT_REVOCATION_PRECEDES_CAPTURE/);
+});
+
+test("accepts revocation at the same instant as consent capture", () => {
+  assert.equal(assertTransferConsentLifecycle({
+    ...valid(),
+    status: "revoked",
+    revokedAt: "2026-12-01T00:00:00.000Z",
+    revokedBy: "privacy-officer-1",
+    assessmentStatus: "revoked",
+  }), true);
+});
+
 test("rejects stale revocation metadata when consent is marked valid or expired", () => {
   for (const status of ["valid", "expired"]) {
     assert.throws(() => assertTransferConsentLifecycle({
