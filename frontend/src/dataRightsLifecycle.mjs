@@ -1,3 +1,5 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
+
 const TERMINAL = new Set(["completed", "denied", "cancelled"]);
 const STAFF_ROLES = new Set(["privacy-officer"]);
 
@@ -11,7 +13,10 @@ function requireText(value, field) {
  * Tenant authorization, identity proofing and legal decisions remain server duties.
  */
 export function transitionDataRightsRequest(request, command, actor, context = {}) {
-  if (!request || typeof request !== "object" || Array.isArray(request)) throw new TypeError("INVALID_REQUEST");
+  assertPlainDataRecord(request, "request");
+  assertPlainDataRecord(command, "command");
+  assertPlainDataRecord(actor, "actor");
+  assertPlainDataRecord(context, "context");
   for (const field of ["id", "tenantId", "subjectId", "type", "status"]) requireText(request[field], field);
   if (!["access", "export", "rectification", "erasure"].includes(request.type)) throw new Error("UNSUPPORTED_REQUEST_TYPE");
   requireText(actor?.id, "actor_id");
