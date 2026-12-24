@@ -867,3 +867,8 @@ See [Round361 report](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-2
 - These are selected persistence-level controls, not proof of route authorization, direct-driver protection, live tenant isolation or complete lifecycle operation.
 - The frontend workspace has a package manifest and lockfile, but the repository root still lacks a root package manifest; full root/server build and live deployment remain outstanding.
 - All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
+
+## Round511 — tenant and privacy ownership integrity — 24 December 2026
+
+PR #545 merged at `94f0fbb325968288c04983e2e1a2bd26413ca7cb` after all five exact-head checks passed. Tenant-owned schemas now mark tenantId immutable through tenantIsolationPlugin; Tenant.createdByPlatformAccountId, DataRightsRequest.accountId and ErasurePlan request/subject/preview-actor identities are immutable. See [Round511 checkpoint](./ROUND511_TENANT_PRIVACY_OWNERSHIP_INTEGRITY_CHECKPOINT_2026-12-24.md). These are persistence controls, not route authorization, direct-driver controls, live tenant isolation or complete privacy execution. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
