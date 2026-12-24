@@ -64,7 +64,15 @@ const CrossBorderTransferAssessmentSchema = new Schema({
 CrossBorderTransferAssessmentSchema.plugin(tenantIsolationPlugin);
 CrossBorderTransferAssessmentSchema.pre('validate', function (this: any) {
   try {
-    assertOnwardTransferEvidence(this.onwardTransfers ?? [], this.originCountry);
+    const onwardTransferEdges = Array.from(this.onwardTransfers ?? []).map((edge: any) => {
+      const plain = edge && typeof edge.toObject === 'function'
+        ? edge.toObject({ depopulate: true, getters: false, virtuals: false })
+        : edge;
+      return plain && typeof plain === 'object'
+        ? { ...plain, approvedBy: plain.approvedBy ? String(plain.approvedBy) : plain.approvedBy }
+        : plain;
+    });
+    assertOnwardTransferEvidence(onwardTransferEdges, this.originCountry);
     if (Array.isArray(this.onwardTransfers) && this.onwardTransfers.length > 0 && this.onwardTransfersApproved !== true) {
       this.invalidate('onwardTransfersApproved', 'Every recorded onward-transfer edge requires assessment-level authorization.');
     }
