@@ -25,6 +25,23 @@ test('cross-border transfer approvals enforce separation of duties and evidence 
   assert.match(source, /this\.expiresAt <= this\.approvedAt/);
 });
 
+test('data-rights request model enforces independent reviewer and approver identities', async () => {
+  const source = await readFile(path.join(modelsDir, 'DataRightsRequest.ts'), 'utf8');
+  assert.match(source, /approvedBy: \{ type: Schema\.Types\.ObjectId/);
+  assert.match(source, /this\.accountId && this\.reviewedBy/);
+  assert.match(source, /String\(this\.accountId\) === String\(this\.reviewedBy\)/);
+  assert.match(source, /request subject cannot review their own request/);
+  assert.match(source, /this\.accountId && this\.approvedBy/);
+  assert.match(source, /String\(this\.accountId\) === String\(this\.approvedBy\)/);
+  assert.match(source, /request subject cannot approve their own request/);
+  assert.match(source, /this\.approvedBy && !this\.reviewedBy/);
+  assert.match(source, /approval requires a recorded independent reviewer/);
+  assert.match(source, /this\.status === 'approved' && \(!this\.approvedBy \|\| !this\.approvedAt\)/);
+  assert.match(source, /require approver identity and timestamp/);
+  assert.match(source, /String\(this\.reviewedBy\) === String\(this\.approvedBy\)/);
+  assert.match(source, /reviewer and approver must be different accounts/);
+});
+
 test('global Tenant registry is intentionally excluded from tenant-owned model plugin registration', async () => {
   const source = await readFile(path.join(modelsDir, 'Tenant.ts'), 'utf8');
   assert.doesNotMatch(source, /tenantIsolationPlugin/);
