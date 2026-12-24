@@ -1,0 +1,40 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { accountAbuseRiskSignalCodes, evaluateAccountAbuseRisk } from "./accountAbuseRiskPolicy.mjs";
+const signal = (code, evidenceRef = "evidence-0001") => ({ code, corroborated: true, evidenceRef });
+test("empty evidence remains routine with no automated action", () => {
+ const r = evaluateAccountAbuseRisk();
+ assert.equal(r.score, 0); assert.equal(r.level, "routine"); assert.equal(r.action, "no_automated_action");
+ assert.equal(r.automatedEnforcement, false); assert.deepEqual(r.evidence, []); assert.equal(Object.isFrozen(r), true);
+});
+test("only documented non-protected-trait signal codes are accepted", () => {
+ assert.deepEqual(accountAbuseRiskSignalCodes, ["credential_stuffing_pattern","repeated_signup_fingerprint","identity_check_inconsistency","known_automation_signature","high_velocity_account_actions","duplicate_profile_content","repeated_contact_verification_failure","disposable_email_domain"]);
+ assert.throws(() => evaluateAccountAbuseRisk({ signals: [signal("religion_or_ethnicity")] }), /Unknown account-integrity signal code/);
+});
+test("requires corroborated evidence and opaque evidence references", () => {
+ assert.throws(() => evaluateAccountAbuseRisk({ signals: [{ ...signal("credential_stuffing_pattern"), corroborated: false }] }), /Only corroborated server-side signals/);
+ for (const ref of ["short", "has spaces", "x".repeat(129), 42]) assert.throws(() => evaluateAccountAbuseRisk({ signals: [signal("credential_stuffing_pattern", ref)] }), /opaque evidence reference/);
+});
+test("deduplicates signal families to prevent score inflation", () => {
+ const r = evaluateAccountAbuseRisk({ signals: [signal("credential_stuffing_pattern","evidence-0001"),signal("credential_stuffing_pattern","evidence-0002")] });
+ assert.equal(r.score, 35); assert.equal(r.level, "human_review"); assert.equal(r.evidence.length, 1); assert.equal(r.evidence[0].evidenceRef, "evidence-0001");
+});
+test("applies review thresholds and caps score at 100", () => {
+ assert.equal(evaluateAccountAbuseRisk({signals:[signal("disposable_email_domain")]}).level, "routine");
+ assert.equal(evaluateAccountAbuseRisk({signals:[signal("high_velocity_account_actions")]}).level, "human_review");
+ assert.equal(evaluateAccountAbuseRisk({signals:[signal("credential_stuffing_pattern"),signal("repeated_signup_fingerprint","evidence-0002")]}).level, "expedited_human_review");
+ const all = accountAbuseRiskSignalCodes.map((code, i) => signal(code, "evidence-" + String(i).padStart(4,"0")));
+ const r = evaluateAccountAbuseRisk({signals:all}); assert.equal(r.score,100); assert.equal(r.automatedEnforcement,false);
+});
+test("rejects malformed, inherited and accessor-backed records without executing getters", () => {
+ assert.throws(() => evaluateAccountAbuseRisk({signals:"not-an-array"}), /must be an array/);
+ assert.throws(() => evaluateAccountAbuseRisk({signals:[null]}), /must be an object/);
+ const inherited = Object.assign(Object.create({code:"credential_stuffing_pattern"}),{corroborated:true,evidenceRef:"evidence-0001"});
+ assert.throws(() => evaluateAccountAbuseRisk({signals:[inherited]}), /plain record/);
+ let calls=0; const hostile=signal("credential_stuffing_pattern"); Object.defineProperty(hostile,"corroborated",{enumerable:true,get(){calls++;return true;}});
+ assert.throws(() => evaluateAccountAbuseRisk({signals:[hostile]}), /own data property/); assert.equal(calls,0);
+});
+test("keeps evidence immutable and recommendations human-reviewed only", () => {
+ const r=evaluateAccountAbuseRisk({signals:[signal("credential_stuffing_pattern")]});
+ assert.equal(Object.isFrozen(r.evidence[0]),true); assert.equal(r.automatedEnforcement,false); assert.equal(r.action,"human_review_only");
+});
