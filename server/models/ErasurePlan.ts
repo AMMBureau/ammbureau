@@ -1,4 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
+import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertErasurePlanPreviewOnly, assertNoErasurePlanExecutionQueryUpdate } from '../erasurePlanPreviewPolicy.mjs';
 const CategorySchema = new Schema({
@@ -58,4 +59,6 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
   });
 }
 ErasurePlanSchema.index({ tenantId: 1, requestId: 1, createdAt: -1 });
+ErasurePlanSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('ErasurePlan'); });
+ErasurePlanSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('ErasurePlan'); });
 export default mongoose.models.ErasurePlan || mongoose.model('ErasurePlan', ErasurePlanSchema);
