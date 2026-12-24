@@ -27,8 +27,14 @@ function inspect(value, protectedFields, seen) {
     if (!d || !Object.hasOwn(d,"value") || !d.enumerable) throw new TypeError("LIFECYCLE_UPDATE_ACCESSOR_INVALID");
     const path=key.split(".");
     if (path.some(part=>protectedFields.has(part))) throw new Error("LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE");
-    if (key === "$rename" && typeof d.value === "string" && d.value.split(".").some(part=>protectedFields.has(part))) {
-      throw new Error("LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE");
+    if (key === "$rename" && isPlain(d.value)) {
+      for (const destinationKey of Reflect.ownKeys(d.value)) {
+        const destination = Object.getOwnPropertyDescriptor(d.value, destinationKey);
+        if (!destination || !Object.hasOwn(destination, "value") || !destination.enumerable) throw new TypeError("LIFECYCLE_UPDATE_ACCESSOR_INVALID");
+        if (typeof destination.value === "string" && destination.value.split(".").some(part => protectedFields.has(part))) {
+          throw new Error("LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE");
+        }
+      }
     }
     inspect(d.value,protectedFields,seen);
   }
