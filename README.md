@@ -1,3 +1,7 @@
+## Round493 — East African regional data-flow research and consent revocation ordering (24 December 2026)
+
+[Round493 report](docs/ROUND493_EAST_AFRICAN_DATA_FLOWS_AND_CONSENT_REVOCATION_2026-12-24.md) — records EAC proposed regional cross-border data-flow Bill development and IGAD regional transfer/SCC discussions; neither is an enacted transfer permission. PR #524 merged at `cad89050c48854aa245508ebbbd4611e2750a630` after exact-head frontend and recovery-governance checks passed. Authenticated consent workflows and universal transfer egress enforcement remain outstanding; production remains **NO-GO**.
+
 ## Round492 — cross-border transfer regulatory refresh (24 December 2026)
 
 [Round492 report](docs/ROUND492_CROSS_BORDER_TRANSFER_REGULATORY_REFRESH_2026-12-24.md) — refreshed Uganda, Kenya and Nigeria transfer requirements and engineering implications. Authenticated transfer registry, universal egress enforcement and legal acceptance remain outstanding; production remains **NO-GO**.
