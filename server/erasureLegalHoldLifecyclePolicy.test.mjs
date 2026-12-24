@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assertErasureLegalHoldLifecycle } from "./erasureLegalHoldLifecyclePolicy.mjs";
+const createdAt=new Date("2026-12-20T09:00:00.000Z");
+const active=()=>({active:true,createdAt});
+const released=()=>({active:false,createdAt,releasedBy:"privacy-officer-2",releasedAt:new Date("2026-12-21T09:00:00.000Z"),releaseReason:"Legal hold review completed"});
+test("accepts active hold without release evidence",()=>assert.equal(assertErasureLegalHoldLifecycle(active()),true));
+test("requires complete release evidence",()=>{assert.throws(()=>assertErasureLegalHoldLifecycle({active:false,createdAt}),/ERASURE_HOLD_RELEASED_ERASURE_HOLD_REQUIRES_COMPLETE_EVIDENCE/);assert.equal(assertErasureLegalHoldLifecycle(released()),true);});
+test("rejects release evidence on active hold",()=>assert.throws(()=>assertErasureLegalHoldLifecycle({...active(),releasedBy:"privacy-officer-2"}),/ACTIVE_ERASURE_HOLD_CANNOT_HAVE_RELEASE_EVIDENCE/));
+test("rejects release or expiry before creation",()=>{assert.throws(()=>assertErasureLegalHoldLifecycle({...released(),releasedAt:new Date("2026-12-19T09:00:00.000Z")}),/ERASURE_HOLD_RELEASE_PRECEDES_CREATION/);assert.throws(()=>assertErasureLegalHoldLifecycle({...active(),expiresAt:new Date("2026-12-19T09:00:00.000Z")}),/ERASURE_HOLD_EXPIRY_PRECEDES_CREATION/);});
+test("rejects malformed release reason and actor",()=>{assert.throws(()=>assertErasureLegalHoldLifecycle({...released(),releaseReason:"bad"}),/ERASURE_HOLD_RELEASE_REASON_INVALID/);assert.throws(()=>assertErasureLegalHoldLifecycle({...released(),releasedBy:" "}),/ERASURE_HOLD_RELEASE_ACTOR_INVALID/);});
+test("rejects unknown, inherited and accessor-backed records",()=>{assert.throws(()=>assertErasureLegalHoldLifecycle({...active(),admin:true}),/ERASURE_HOLD_FIELDS_INVALID/);const inherited=Object.assign(Object.create({active:true}),{createdAt});assert.throws(()=>assertErasureLegalHoldLifecycle(inherited),/ERASURE_HOLD_RECORD_MUST_BE_PLAIN/);const hostile=active();Object.defineProperty(hostile,"active",{enumerable:true,get(){throw new Error("getter executed");}});assert.throws(()=>assertErasureLegalHoldLifecycle(hostile),/ERASURE_HOLD_FIELD_INVALID:active/);});
