@@ -1,3 +1,5 @@
+- [Round451 whole ecosystem global research and live implementation audit](./ROUND451_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-23.md) — 18-domain research map, jurisdiction baseline, live implementation/runtime distinctions, PR/CI snapshot, new Wali consent-expiry finding and parallel delivery tracks.
+
 - [Round450 Wali consent expiry enforcement](./ROUND450_WALI_CONSENT_EXPIRY_ENFORCEMENT_2026-12-23.md) — ensures accepted Wali/family scopes stop authorizing actions at the invitation expiry and fail closed on missing/malformed expiry evidence; backend propagation remains required.
 
 # Round444 — Africa cross-border data and ecosystem research update (22 December 2026)
