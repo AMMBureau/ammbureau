@@ -13,7 +13,10 @@ export const runWithTenant = <T>(scope: TenantScope, fn: () => T): T => {
 
 /** Apply to tenant-owned collections only. Tenant registry remains global. */
 export const tenantIsolationPlugin = (schema: Schema) => {
-  if (!schema.path('tenantId')) schema.add({ tenantId: { type: Schema.Types.ObjectId, ref: 'Tenant', required: true, index: true } });
+  if (!schema.path('tenantId')) schema.add({ tenantId: { type: Schema.Types.ObjectId, ref: 'Tenant', required: true, index: true, immutable: true } });
+  // Tenant ownership is a creation-time identity. Query middleware already rejects
+  // tenantId updates; immutable schema metadata also protects document saves.
+  schema.path('tenantId')?.immutable(true);
   if (!schema.path('demoBatchId')) schema.add({ demoBatchId: { type: String, index: true } });
   if (!schema.path('isDemoData')) schema.add({ isDemoData: { type: Boolean, default: false, index: true } });
   // Mongoose Model.bulkWrite() does not execute schema middleware. Override

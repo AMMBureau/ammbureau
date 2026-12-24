@@ -174,3 +174,32 @@ test('nikah checklist ownership cannot be reassigned', async () => {
   assert.ok(declaration);
   assert.ok(declaration.includes('immutable:true'));
 });
+
+test('tenant-owned schemas make tenantId immutable at plugin registration', async () => {
+  const source = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
+  assert.match(source, /tenantId:\s*\{[^}]*immutable:\s*true/);
+  assert.match(source, /schema\.path\('tenantId'\)\?\.immutable\(true\)/);
+});
+
+test('tenant creator identity cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'Tenant.ts'), 'utf8');
+  const declaration = source.split('\n').find((line) => line.includes('createdByPlatformAccountId:'));
+  assert.ok(declaration);
+  assert.match(declaration, /immutable:\s*true/);
+});
+
+test('data-rights request subject identity cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'DataRightsRequest.ts'), 'utf8');
+  const declaration = source.split('\n').find((line) => line.includes('accountId:'));
+  assert.ok(declaration);
+  assert.match(declaration, /immutable:\s*true/);
+});
+
+test('erasure plan request, subject and preview actor identities cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'ErasurePlan.ts'), 'utf8');
+  for (const field of ['requestId', 'accountId', 'previewedBy']) {
+    const declaration = source.split('\n').find((line) => line.includes(field + ':'));
+    assert.ok(declaration, field + ' declaration must exist');
+    assert.match(declaration, /immutable:\s*true/, field + ' must be immutable');
+  }
+});

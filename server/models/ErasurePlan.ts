@@ -12,8 +12,8 @@ const CategorySchema = new Schema({
   policyBasis: { type: String, default: 'Policy not approved; action is pending legal/privacy review.' },
 }, { _id: false });
 const ErasurePlanSchema = new Schema({
-  requestId: { type: Schema.Types.ObjectId, ref: 'DataRightsRequest', required: true, index: true },
-  accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true },
+  requestId: { type: Schema.Types.ObjectId, ref: 'DataRightsRequest', required: true, index: true, immutable: true },
+  accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true, immutable: true },
   status: { type: String, enum: ['preview_only', 'blocked_by_hold', 'policy_blocked', 'approved_not_executable'], default: 'preview_only', index: true },
   categories: { type: [CategorySchema], default: [] }, holdIds: { type: [Schema.Types.ObjectId], default: [] },
   blockers: { type: [String], default: [] }, policyVersion: { type: String, default: 'unapproved' },
@@ -21,7 +21,7 @@ const ErasurePlanSchema = new Schema({
   executorAvailable: { type: Boolean, default: false }, retentionAutomationAvailable: { type: Boolean, default: false },
   backupPropagationAvailable: { type: Boolean, default: false }, receiptGenerationAvailable: { type: Boolean, default: false },
   policyApproved: { type: Boolean, default: false },
-  previewedBy: { type: Schema.Types.ObjectId, ref: 'Account', required: true },
+  previewedBy: { type: Schema.Types.ObjectId, ref: 'Account', required: true, immutable: true },
   previewedAt: { type: Date, default: Date.now },
   approvals: [{ approverId: { type: Schema.Types.ObjectId, ref: 'Account' }, approvedAt: Date, note: String }],
   executedAt: Date, executionReceipt: { type: Schema.Types.Mixed },
