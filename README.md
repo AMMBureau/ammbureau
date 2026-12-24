@@ -1,3 +1,7 @@
+## Round474 — tenant query hidden-property rejection
+
+[Round474 report](docs/ROUND474_TENANT_QUERY_HIDDEN_PROPERTY_REJECTION_2026-12-24.md). PR #485 merged after all five exact-head checks passed. This is query-safety helper hardening, not live MongoDB tenant-isolation acceptance. Production remains **NO-GO**.
+
 ## Round473 — backend data-rights reviewer identity hardening
 
 [Round473 report](docs/ROUND473_BACKEND_DATA_RIGHTS_REVIEWER_IDENTITY_HARDENING_2026-12-24.md). PR #482 merged at `45e9c460307929b9aafada61d7c2c1f97d27f9a0` after all five exact-head checks passed. The backend reviewer policy rejects non-enumerable identity fields. Authenticated workflow, transactional audit and live MongoDB acceptance remain outstanding; all 97 requirements remain unverified/not accepted and production remains **NO-GO**.
