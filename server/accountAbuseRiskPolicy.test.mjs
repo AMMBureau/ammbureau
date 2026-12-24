@@ -34,6 +34,28 @@ test("rejects malformed, inherited and accessor-backed records without executing
  let calls=0; const hostile=signal("credential_stuffing_pattern"); Object.defineProperty(hostile,"corroborated",{enumerable:true,get(){calls++;return true;}});
  assert.throws(() => evaluateAccountAbuseRisk({signals:[hostile]}), /own data property/); assert.equal(calls,0);
 });
+test("rejects hidden and unexpected signal fields without reading hidden accessors", () => {
+ const hidden = signal("credential_stuffing_pattern");
+ Object.defineProperty(hidden, "evidenceRef", { value: "evidence-0001", enumerable: false });
+ assert.throws(() => evaluateAccountAbuseRisk({ signals: [hidden] }), /own enumerable data property/);
+
+ const extra = { ...signal("credential_stuffing_pattern"), tenantOverride: "tenant-2" };
+ assert.throws(() => evaluateAccountAbuseRisk({ signals: [extra] }), /unknown fields/);
+
+ const symbol = signal("credential_stuffing_pattern");
+ symbol[Symbol("trusted")] = true;
+ assert.throws(() => evaluateAccountAbuseRisk({ signals: [symbol] }), /unknown fields/);
+
+ let calls = 0;
+ const hiddenGetter = signal("credential_stuffing_pattern");
+ Object.defineProperty(hiddenGetter, "evidenceRef", {
+   enumerable: false,
+   get() { calls += 1; return "evidence-0001"; },
+ });
+ assert.throws(() => evaluateAccountAbuseRisk({ signals: [hiddenGetter] }), /unknown fields|own enumerable data property/);
+ assert.equal(calls, 0);
+});
+
 test("keeps evidence immutable and recommendations human-reviewed only", () => {
  const r=evaluateAccountAbuseRisk({signals:[signal("credential_stuffing_pattern")]});
  assert.equal(Object.isFrozen(r.evidence[0]),true); assert.equal(r.automatedEnforcement,false); assert.equal(r.action,"human_review_only");
