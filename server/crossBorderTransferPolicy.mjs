@@ -35,7 +35,13 @@ function plainRecord(value, code) {
   return value;
 }
 
-function rejectUnknownFields(record, allowed, code) {\n  for (const key of Reflect.ownKeys(record)) {\n    if (typeof key !== "string" || !allowed.has(key)) throw new TypeError(code);\n  }\n}\n\nfunction requireOwnFields(record, fields, code) {
+function rejectUnknownFields(record, allowed, code) {
+  for (const key of Reflect.ownKeys(record)) {
+    if (typeof key !== "string" || !allowed.has(key)) throw new TypeError(code);
+  }
+}
+
+function requireOwnFields(record, fields, code) {
   for (const field of fields) {
     const descriptor = Object.getOwnPropertyDescriptor(record, field);
     if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
