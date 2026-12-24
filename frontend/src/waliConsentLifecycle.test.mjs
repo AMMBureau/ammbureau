@@ -86,3 +86,20 @@ test("consent query fails closed for malformed, accessor-backed and sparse grant
   sparse.length = 2;
   assert.equal(hasWaliConsent({ status: "accepted", expiresAt: future, grantedScopes: sparse }, "review-introductions", now), false);
 });
+
+test("consent lifecycle accepts only canonical UTC timestamps", () => {
+  for (const invalid of [
+    "2026-02-30T12:00:00.000Z",
+    "2026-12-25T12:00:00Z",
+    "2026-12-25T12:00:00+00:00",
+    "2026-12-25",
+    "December 25, 2026",
+  ]) {
+    assert.throws(() => step(base(), "send", member, { scopes: ["review-introductions"] }, invalid), /INVALID_NOW/);
+  }
+  assert.equal(step(base(), "send", member, { scopes: ["review-introductions"] }, now).status, "pending");
+  const pending = step(base(), "send", member, { scopes: ["review-introductions"] });
+  const malformedExpiry = { ...pending, expiresAt: "2026-12-25T12:00:00+00:00" };
+  assert.throws(() => step(malformedExpiry, "accept", wali, { scopes: ["review-introductions"] }), /INVALID_EXPIRES_AT/);
+  assert.equal(hasWaliConsent({ status: "accepted", expiresAt: "2026-12-25", grantedScopes: ["review-introductions"] }, "review-introductions", now), false);
+});
