@@ -1,3 +1,7 @@
+## Round484 — late-2026 cross-border transfer regulatory delta — 24 December 2026
+
+[Round484 regulatory delta](./ROUND482_GLOBAL_MARKET_COMPETITOR_AND_REGULATORY_RESEARCH_2026-12-24.md#round484-regulatory-delta--24-december-2026) records Kenya ODPC September 2026 transfer-instrument/DPIA details, the Kenya–EU adequacy technical-talks status (not yet formal adoption on reviewed evidence), UK ICO November 2026 transfer-risk terminology updates, EU onward-transfer safeguard commentary and African regional developments. Engineering follow-ups include jurisdiction-versioned legal rule sources, explicit recipient/onward-transfer graph edges, evidence-backed adequacy status and fail-closed stale/missing instrument handling. This is research, not legal clearance.
+
 ## Round483 — ecosystem audit and consent-revocation integrity — 24 December 2026
 
 [Round483 report](./ROUND483_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AND_CONSENT_REVOCATION_REMEDIATION_2026-12-24.md). PR #502 merged at `499063343a862ff42acf71148e40dc8c50a94328`. Cross-border consent lifecycle validation now requires paired revocation actor/timestamp evidence, rejects contradictory revocation state and rejects explicit-consent approval when consent was captured after approval. All three PR-head workflows and all three post-merge main workflows passed. This is model-level persistence validation, not authenticated consent capture/revocation, durable audit or universal egress enforcement. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.

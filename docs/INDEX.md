@@ -1,3 +1,6 @@
+## Round484 — late-2026 cross-border transfer regulatory delta (24 December 2026)
+- [Round482 research addendum — Round484 regulatory delta](./ROUND482_GLOBAL_MARKET_COMPETITOR_AND_REGULATORY_RESEARCH_2026-12-24.md#round484-regulatory-delta--24-december-2026) — Kenya ODPC 2026 transfer instrument and DPIA details, Kenya–EU adequacy process status, UK ICO data protection test terminology, EU onward-transfer safeguards and African regional research leads.
+
 ## Round483 — whole-ecosystem research, implementation and consent-revocation remediation (24 December 2026)
 - [Round483 report](./ROUND483_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AND_CONSENT_REVOCATION_REMEDIATION_2026-12-24.md) — PR #502 merged with all three PR-head and all three post-merge workflows passing; records the consent lifecycle invariant, 18 research domains, implementation/runtime boundaries and remaining release gates. Production remains **NO-GO**.
 
