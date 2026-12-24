@@ -30,7 +30,7 @@ const OnwardTransferSchema = new Schema({
 }, { _id: false, strict: 'throw' });
 
 const CrossBorderTransferAssessmentSchema = new Schema({
-  assessmentKey: { type: String, required: true, trim: true, minlength: 1, maxlength: 128, match: /^[A-Za-z0-9][A-Za-z0-9._:-]*$/ },
+  assessmentKey: { type: String, required: true, trim: true, minlength: 1, maxlength: 128, match: /^[A-Za-z0-9][A-Za-z0-9._:-]*$/, immutable: true },
   status: { type: String, enum: ['draft', 'pending_review', 'approved', 'suspended', 'revoked', 'expired'], default: 'draft', required: true, index: true },
   originCountry: { type: String, required: true, uppercase: true, match: /^[A-Z]{2,3}$/ },
   destinationCountry: { type: String, required: true, uppercase: true, match: /^[A-Z]{2,3}$/ },
@@ -58,7 +58,7 @@ const CrossBorderTransferAssessmentSchema = new Schema({
   revokedBy: { type: Schema.Types.ObjectId, ref: 'Account' },
   revocationReason: { type: String, trim: true, maxlength: 1000 },
   reviewDueAt: Date,
-  createdBy: { type: Schema.Types.ObjectId, ref: 'Account', required: true },
+  createdBy: { type: Schema.Types.ObjectId, ref: 'Account', required: true, immutable: true },
   updatedBy: { type: Schema.Types.ObjectId, ref: 'Account', required: true },
 }, { timestamps: true, strict: 'throw', minimize: false });
 
