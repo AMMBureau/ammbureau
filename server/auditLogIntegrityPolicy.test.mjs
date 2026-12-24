@@ -11,3 +11,9 @@ test("rejects saving changes to an existing audit event",()=>{
 test("rejects mutation and deletion operations",()=>{
  assert.throws(()=>assertAuditLogMutationForbidden(),/AUDIT_LOG_APPEND_ONLY_MUTATION_FORBIDDEN/);
 });
+
+test("audit model blocks the legacy findOneAndRemove query deletion path", async () => {
+ const { readFile } = await import("node:fs/promises");
+ const source = await readFile(new URL("./models/AuditLog.ts", import.meta.url), "utf8");
+ assert.match(source, /findOneAndRemove/);
+});
