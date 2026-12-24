@@ -5,8 +5,6 @@ on:
       - 'server/tenantContext.ts'
       - 'server/memberBlockPolicy.mjs'
       - 'server/memberBlockPolicy.test.mjs'
-      - 'server/memberBlockPolicy.mjs'
-      - 'server/memberBlockPolicy.test.mjs'
       - 'server/tenantScope.mjs'
       - 'server/tenantScope.d.mts'
       - 'scripts/tenant-scope-tests.mjs'
@@ -36,6 +34,8 @@ on:
       - 'backend/**'
     paths:
       - 'server/tenantContext.ts'
+      - 'server/memberBlockPolicy.mjs'
+      - 'server/memberBlockPolicy.test.mjs'
       - 'server/tenantScope.mjs'
       - 'server/tenantScope.d.mts'
       - 'scripts/tenant-scope-tests.mjs'
