@@ -1,3 +1,5 @@
+- [Round452 backend Wali relationship consent expiry model](./ROUND452_BACKEND_WALI_RELATIONSHIP_CONSENT_EXPIRY_MODEL_2026-12-23.md) — adds persisted requested/granted scopes, explicit consent expiry and a tenant-aware fail-closed Mongoose helper; route/worker integration and migration remain required.
+
 - [Round450 Wali consent expiry enforcement](./ROUND450_WALI_CONSENT_EXPIRY_ENFORCEMENT_2026-12-23.md) — ensures accepted Wali/family scopes stop authorizing actions at the invitation expiry and fail closed on missing/malformed expiry evidence; backend propagation remains required.
 
 # Round444 — Africa cross-border data and ecosystem research update (22 December 2026)
