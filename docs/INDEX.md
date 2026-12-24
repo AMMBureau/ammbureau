@@ -1,3 +1,4 @@
+- [Round448 regulatory and competitor research refresh](./ROUND448_REGULATORY_AND_COMPETITOR_RESEARCH_REFRESH_2026-12-24.md) — UK Data (Use and Access) Act 2025 transfer-law changes effective February 2026, distinct EU/African transfer rules and current competitor product disclosures.
 - [Round447 whole-ecosystem audit and cross-border CI correction](./ROUND447_WHOLE_ECOSYSTEM_AUDIT_AND_CROSS_BORDER_CI_CORRECTION_2026-12-24.md) — current research/implementation evidence, latest successful CI runs, issue tracking and production limitations.
 # Round446 — tenant-scoped cross-border transfer assessment registry model (23 December 2026)
 
