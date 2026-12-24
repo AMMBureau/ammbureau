@@ -846,4 +846,4 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 
 ## Round490 — append-only consent and erasure evidence (24 December 2026)
-- [Round490 append-only consent and erasure evidence](./ROUND490_APPEND_ONLY_CONSENT_AND_ERASURE_EVIDENCE_2026-12-24.md) — documents candidate append-only Mongoose controls for ConsentRecord and ErasureReceipt, regression coverage and outstanding runtime/retention boundaries.
+- [Round490 append-only consent and erasure evidence](./ROUND490_APPEND_ONLY_CONSENT_AND_ERASURE_EVIDENCE_2026-12-24.md) — documents merged append-only Mongoose controls for ConsentRecord and ErasureReceipt, regression coverage and outstanding runtime/retention boundaries.
