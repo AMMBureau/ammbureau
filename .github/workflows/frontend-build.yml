@@ -8,12 +8,14 @@ on:
       - "frontend/*"
     paths:
       - "frontend/**"
+      - "server/**"
       - ".github/workflows/frontend-build.yml"
   pull_request:
     branches:
       - main
     paths:
       - "frontend/**"
+      - "server/**"
       - ".github/workflows/frontend-build.yml"
 
 permissions:
