@@ -14,7 +14,14 @@ function assertPlainDataRecord(value, code) {
     if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
   }
 }
-function isTimestamp(value) { return typeof value === "string" && Number.isFinite(Date.parse(value)); }
+// Persisted authority deadlines use one canonical UTC representation. Date.parse
+// alone normalizes impossible calendar dates (for example, February 30) and
+// accepts locale/offset variants, making audit comparisons ambiguous.
+function isTimestamp(value) {
+  if (typeof value !== "string") return false;
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) && new Date(parsed).toISOString() === value;
+}
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
 function now(context) { const value = context.now ?? new Date().toISOString(); if (!isTimestamp(value)) throw new TypeError("INVALID_NOW"); return value; }
