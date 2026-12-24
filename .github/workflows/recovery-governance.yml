@@ -48,6 +48,8 @@ jobs:
         run: node --test server/dataRightsReviewPolicy.test.mjs
       - name: Verify transfer consent lifecycle and revocation evidence
         run: node --test server/transferConsentStatePolicy.test.mjs
+      - name: Verify onward-transfer edge evidence
+        run: node --test server/onwardTransferEvidencePolicy.test.mjs
 
   recovery-artifact-integrity:
     name: Round118 and Round123 recovery artifact integrity
