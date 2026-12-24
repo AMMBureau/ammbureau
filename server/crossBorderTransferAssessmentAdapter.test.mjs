@@ -1,0 +1,94 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assertCrossBorderTransferAuthorized } from "./crossBorderTransferPolicy.mjs";
+import { toCrossBorderTransferPolicyAssessment } from "./crossBorderTransferAssessmentAdapter.mjs";
+
+const snapshot = () => ({
+  id: "assessment-01",
+  status: "approved",
+  tenantId: "tenant-01",
+  originCountry: "UG",
+  destinationCountry: "KE",
+  recipientId: "mail-processor-01",
+  purpose: "Transactional member notifications",
+  dataCategories: ["contact-details"],
+  processorIds: ["mail-provider-01"],
+  instrument: "standard-contractual-clauses",
+  legalAssessmentId: "legal-01",
+  recipientContractId: "contract-01",
+  securityAssessmentId: "security-01",
+  approvedBy: "privacy-officer-01",
+  approvedAt: "2026-12-01T00:00:00.000Z",
+  expiresAt: "2027-12-01T00:00:00.000Z",
+  onwardTransfersApproved: true,
+  securityControlsVerified: true,
+  highRisk: false,
+});
+const proposal = () => ({
+  tenantId: "tenant-01",
+  originCountry: "UG",
+  destinationCountry: "KE",
+  recipientId: "mail-processor-01",
+  purpose: "Transactional member notifications",
+  dataCategories: ["contact-details"],
+  processorIds: ["mail-provider-01"],
+});
+const context = () => ({
+  actorTenantId: "tenant-01",
+  authenticatedActorId: "worker-01",
+  now: "2026-12-22T12:00:00.000Z",
+});
+
+test("maps the persisted assessment shape into the existing fail-closed policy contract", () => {
+  const mapped = toCrossBorderTransferPolicyAssessment(snapshot());
+  assert.equal(assertCrossBorderTransferAuthorized(proposal(), mapped, context()).authorized, true);
+  assert.equal(Object.isFrozen(mapped), true);
+});
+
+test("maps nested consent evidence and revocation into the policy contract", () => {
+  const value = snapshot();
+  value.instrument = "explicit-consent";
+  value.consent = {
+    status: "valid",
+    scope: "cross-border-transfer",
+    recordId: "consent-01",
+    noticeVersion: "notice-2026-12",
+    capturedAt: "2026-12-01T00:00:00.000Z",
+  };
+  const mapped = toCrossBorderTransferPolicyAssessment(value);
+  assert.equal(assertCrossBorderTransferAuthorized(proposal(), mapped, context()).authorized, true);
+  value.consent.status = "revoked";
+  assert.throws(
+    () => assertCrossBorderTransferAuthorized(proposal(), toCrossBorderTransferPolicyAssessment(value), context()),
+    /TRANSFER_CONSENT_INVALID/,
+  );
+});
+
+test("rejects malformed, accessor-backed and incomplete persisted snapshots", () => {
+  const accessor = snapshot();
+  Object.defineProperty(accessor, "tenantId", { enumerable: true, get() { throw new Error("must not execute"); } });
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(accessor), /INVALID_TRANSFER_ASSESSMENT_SNAPSHOT/);
+  const incomplete = snapshot();
+  delete incomplete.securityAssessmentId;
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(incomplete), /TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID/);
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(Object.create(snapshot())), /INVALID_TRANSFER_ASSESSMENT_SNAPSHOT/);
+});
+
+test("rejects duplicate or malformed processor and data-category arrays", () => {
+  const duplicate = snapshot();
+  duplicate.dataCategories = ["contact-details", "contact-details"];
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(duplicate), /DUPLICATE_DATA_CATEGORY/);
+  const malformed = snapshot();
+  malformed.processorIds = ["mail-provider-01", " "];
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(malformed), /INVALID_PROCESSOR_ID/);
+});
+
+test("requires approved DPIA for high-risk assessments through the policy gate", () => {
+  const value = snapshot();
+  value.highRisk = true;
+  value.dpiaStatus = "draft";
+  assert.throws(
+    () => assertCrossBorderTransferAuthorized(proposal(), toCrossBorderTransferPolicyAssessment(value), context()),
+    /TRANSFER_DPIA_NOT_APPROVED/,
+  );
+});
