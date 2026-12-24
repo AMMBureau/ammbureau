@@ -1,0 +1,67 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assertIndependentDataRightsReviewer } from "./dataRightsReviewPolicy.mjs";
+
+const valid = () => ({
+  actorAccountId: "reviewer-1",
+  subjectAccountId: "subject-1",
+  actorTenantId: "tenant-1",
+  requestTenantId: "tenant-1",
+});
+
+test("accepts a distinct reviewer in the same tenant and returns a frozen identity snapshot", () => {
+  const result = assertIndependentDataRightsReviewer(valid());
+  assert.deepEqual(result, { reviewerAccountId: "reviewer-1", tenantId: "tenant-1" });
+  assert.equal(Object.isFrozen(result), true);
+});
+
+test("rejects self-review and cross-tenant review", () => {
+  assert.throws(() => assertIndependentDataRightsReviewer({
+    ...valid(), actorAccountId: "subject-1",
+  }), /DATA_RIGHTS_REVIEW_SELF_REVIEW_FORBIDDEN/);
+  assert.throws(() => assertIndependentDataRightsReviewer({
+    ...valid(), actorTenantId: "tenant-2",
+  }), /DATA_RIGHTS_REVIEW_TENANT_MISMATCH/);
+});
+
+test("requires every identity field and rejects unknown fields", () => {
+  const missing = valid();
+  delete missing.requestTenantId;
+  assert.throws(() => assertIndependentDataRightsReviewer(missing), /DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID/);
+  assert.throws(() => assertIndependentDataRightsReviewer({
+    ...valid(), isAdmin: true,
+  }), /DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID/);
+});
+
+test("rejects inherited and non-plain identity records", () => {
+  const inherited = Object.assign(Object.create({ actorAccountId: "reviewer-1" }), {
+    subjectAccountId: "subject-1",
+    actorTenantId: "tenant-1",
+    requestTenantId: "tenant-1",
+  });
+  assert.throws(() => assertIndependentDataRightsReviewer(inherited), /DATA_RIGHTS_REVIEW_CONTEXT_MUST_BE_PLAIN/);
+  class Context {
+    constructor() { Object.assign(this, valid()); }
+  }
+  assert.throws(() => assertIndependentDataRightsReviewer(new Context()), /DATA_RIGHTS_REVIEW_CONTEXT_MUST_BE_PLAIN/);
+  assert.throws(() => assertIndependentDataRightsReviewer([]), /DATA_RIGHTS_REVIEW_CONTEXT_REQUIRED/);
+});
+
+test("rejects accessor-backed identity fields without invoking hostile getters", () => {
+  let getterCalls = 0;
+  const context = valid();
+  Object.defineProperty(context, "actorAccountId", {
+    enumerable: true,
+    get() { getterCalls += 1; return "attacker"; },
+  });
+  assert.throws(() => assertIndependentDataRightsReviewer(context), /DATA_RIGHTS_REVIEW_CONTEXT_INVALID:actorAccountId/);
+  assert.equal(getterCalls, 0);
+});
+
+test("rejects malformed, empty, padded and overlong identifiers", () => {
+  for (const actorAccountId of ["", " reviewer-1", "reviewer-1 ", 42, null, "x".repeat(129)]) {
+    assert.throws(() => assertIndependentDataRightsReviewer({
+      ...valid(), actorAccountId,
+    }));
+  }
+});
