@@ -27,6 +27,12 @@ This model does **not** create authenticated routes, authorization middleware, a
 
 The existing tenant plugin protects tenant-owned Mongoose operations only when the caller uses its tenant context and supported query patterns. Every route, worker and service must be reviewed; raw collection access or unscoped external calls remain outside this model's guarantee.
 
+## Policy-contract adapter
+
+Added `server/crossBorderTransferAssessmentAdapter.mjs` and focused tests. The adapter converts a caller-supplied normalized plain snapshot into the exact flat assessment contract consumed by `assertCrossBorderTransferAuthorized`. It maps the model's nested consent evidence into the policy helper's consent fields, rejects missing/accessor-backed/malformed data and freezes the result.
+
+The adapter intentionally performs no database access and does not establish trust in its input. The caller must first load the record through a tenant-scoped authenticated query and normalize MongoDB ObjectIds and Date values into strings. The adapter is not yet wired to an API, worker or provider egress call site; it closes a data-contract mismatch, not the live enforcement gap.
+
 ## Validation boundary
 
 The current repository has no root package manifest or complete backend runtime dependency installation. The existing frontend CI runs JavaScript policy tests and the Vite frontend build, but it does not compile or execute this TypeScript Mongoose model. Therefore this PR must not be described as having passed model compilation, MongoDB integration, transaction, tenant-isolation runtime or egress tests.
