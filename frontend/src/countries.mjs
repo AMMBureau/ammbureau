@@ -261,6 +261,33 @@ function normalizeSearchText(value) {
     .trim();
 }
 
+// Common member-entered names and abbreviations map to canonical ISO entries.
+// Keep aliases separate from display names so stored values remain ISO alpha-2 codes.
+const COUNTRY_SEARCH_ALIASES = Object.freeze({
+  "britain": ["GB"],
+  "great britain": ["GB"],
+  "uk": ["GB"],
+  "united states of america": ["US"],
+  "usa": ["US"],
+  "america": ["US"],
+  "uae": ["AE"],
+  "ivory coast": ["CI"],
+  "cote divoire": ["CI"],
+  "dr congo": ["CD"],
+  "drc": ["CD"],
+  "congo kinshasa": ["CD"],
+  "congo brazzaville": ["CG"],
+  "republic of the congo": ["CG"],
+  "czech republic": ["CZ"],
+  "swaziland": ["SZ"],
+  "burma": ["MM"],
+  "cape verde": ["CV"],
+  "east timor": ["TL"],
+  "macau": ["MO"],
+  "reunion island": ["RE"],
+  "palestinian territories": ["PS"],
+});
+
 export function searchCountries(query) {
   const normalized = normalizeSearchText(query);
   const alphabetical = (entries) => entries.sort((a, b) =>
@@ -268,6 +295,8 @@ export function searchCountries(query) {
   );
   if (!normalized) return alphabetical([...COUNTRIES]);
   const exactCodeMatch = COUNTRIES.find(({ code }) => code.toLowerCase() === normalized);
+  const aliasCodes = COUNTRY_SEARCH_ALIASES[normalized];
+  if (aliasCodes) return aliasCodes.map((code) => COUNTRIES.find((country) => country.code === code)).filter(Boolean);
   if (exactCodeMatch) return [exactCodeMatch];
   return alphabetical(COUNTRIES.filter(({ code, name }) =>
     normalizeSearchText(name).includes(normalized) || code.toLowerCase().startsWith(normalized)
