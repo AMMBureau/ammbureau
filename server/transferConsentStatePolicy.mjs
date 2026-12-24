@@ -29,7 +29,7 @@ function time(value, field, optional = false) {
 }
 
 /**
- * Validate consistency between consent revocation metadata and its lifecycle.
+ * Validate consistency between consent capture, revocation and assessment approval.
  * This is a persistence invariant, not a substitute for authenticated consent
  * capture, revocation authorization, or a durable audit event.
  */
@@ -48,6 +48,7 @@ export function assertTransferConsentLifecycle(input) {
 
   if (value.status === "revoked") {
     if (revokedAt === null || !hasRevoker) throw new Error("TRANSFER_CONSENT_REVOCATION_EVIDENCE_INCOMPLETE");
+    if (revokedAt < capturedAt) throw new Error("TRANSFER_CONSENT_REVOCATION_PRECEDES_CAPTURE");
   } else if (revokedAt !== null || hasRevoker) {
     throw new Error("TRANSFER_CONSENT_REVOCATION_STATE_MISMATCH");
   }
