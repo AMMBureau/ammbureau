@@ -22,7 +22,7 @@ test("access request follows request, review, approval, processing and completio
 });
 
 test("erasure is blocked by legal hold and requires verified backup propagation", () => {
-  const approved = step(step(request(), "start-review", officer), "approve", officer, { evidenceId: "approval-evidence-erasure" });
+  const approved = step(step(request(), "start-review", officer), "approve", approver, { evidenceId: "approval-evidence-erasure" });
   assert.throws(() => step(approved, "begin-processing", officer, {}, { legalHoldActive: true }), /LEGAL_HOLD_ACTIVE/);
   const processing = step(approved, "begin-processing", officer);
   assert.throws(() => step(processing, "complete", system, { completionEvidenceId: "receipt-1" }), /BACKUP_PROPAGATION_UNVERIFIED/);
@@ -32,7 +32,7 @@ test("erasure is blocked by legal hold and requires verified backup propagation"
 
 test("approval requires a different privacy officer from the original reviewer", () => {
   const reviewed = step(request("export"), "start-review", officer);
-  assert.throws(() => step(reviewed, "approve", officer, { evidenceId: "same-officer" }), /APPROVAL_NOT_ALLOWED/);
+  assert.throws(() => step(reviewed, "approve", approver, { evidenceId: "same-officer" }), /APPROVAL_NOT_ALLOWED/);
   const approved = step(reviewed, "approve", approver, { evidenceId: "independent-approval" });
   assert.equal(approved.approvedBy, approver.id);
   assert.equal(approved.approvedAt, now);
@@ -48,7 +48,7 @@ test("only privacy staff can review, approve or deny, and approval requires evid
 });
 
 test("failed requests can retry within a bounded attempt count", () => {
-  const approved = step(step(request("export"), "start-review", officer), "approve", officer, { evidenceId: "approval-evidence-2" });
+  const approved = step(step(request("export"), "start-review", officer), "approve", approver, { evidenceId: "approval-evidence-2" });
   const processing = step(approved, "begin-processing", officer);
   const failed = step(processing, "fail", officer, { reasonCode: "PROVIDER_UNAVAILABLE" });
   const retried = step(failed, "retry", officer, {}, { maxAttempts: 3 });
@@ -78,7 +78,7 @@ test("data-rights staff and system actors cannot cross tenant boundaries", () =>
   const reviewed = step(record, "start-review", officer);
   assert.throws(() => step(reviewed, "approve", foreignOfficer, { evidenceId: "evidence-foreign" }), /TENANT_SCOPE_MISMATCH/);
   assert.throws(() => step(reviewed, "deny", foreignOfficer, { reasonCode: "DENIED" }), /TENANT_SCOPE_MISMATCH/);
-  const approved = step(reviewed, "approve", officer, { evidenceId: "evidence-local" });
+  const approved = step(reviewed, "approve", approver, { evidenceId: "evidence-local" });
   assert.throws(() => step(approved, "begin-processing", foreignOfficer), /TENANT_SCOPE_MISMATCH/);
   const processing = step(approved, "begin-processing", officer);
   assert.throws(() => step(processing, "complete", { ...system, tenantId: "tenant-2" }, { completionEvidenceId: "receipt-foreign" }, { backupPropagationVerified: true }), /TENANT_SCOPE_MISMATCH/);
@@ -89,14 +89,14 @@ test("data-rights staff and system actors cannot cross tenant boundaries", () =>
 test("every actor must carry a tenant scope, including the subject and system worker", () => {
   assert.throws(() => step(request("access"), "start-review", { id: "privacy-unscoped", role: "privacy-officer" }), /INVALID_ACTOR_TENANT_ID/);
   const reviewed = step(request("access"), "start-review", officer);
-  const approved = step(reviewed, "approve", officer, { evidenceId: "approval-evidence" });
+  const approved = step(reviewed, "approve", approver, { evidenceId: "approval-evidence" });
   const processing = step(approved, "begin-processing", officer);
   assert.throws(() => step(processing, "complete", { id: system.id, role: "system" }, { completionEvidenceId: "receipt-unscoped" }), /INVALID_ACTOR_TENANT_ID/);
 });
 
 test("processing can begin only from an evidence-backed approval and retry only from a failed request", () => {
   const reviewed = step(request("export"), "start-review", officer);
-  const approved = step(reviewed, "approve", officer, { evidenceId: "approval-evidence" });
+  const approved = step(reviewed, "approve", approver, { evidenceId: "approval-evidence" });
   const missingApprovalEvidence = { ...approved };
   delete missingApprovalEvidence.decisionEvidenceId;
   assert.throws(() => step(missingApprovalEvidence, "begin-processing", officer), /INVALID_DECISION_EVIDENCE_ID/);
@@ -111,14 +111,14 @@ test("processing can begin only from an evidence-backed approval and retry only 
 });
 
 test("malformed persisted attempt counters fail closed instead of resetting retry limits", () => {
-  const approved = step(step(request("export"), "start-review", officer), "approve", officer, { evidenceId: "approval-evidence-attempts" });
+  const approved = step(step(request("export"), "start-review", officer), "approve", approver, { evidenceId: "approval-evidence-attempts" });
   for (const attempts of [-1, 1.5, "2", Number.NaN]) {
     assert.throws(() => step({ ...approved, attempts }, "begin-processing", officer), /INVALID_ATTEMPTS/);
   }
 });
 
 test("initial processing and retries share a validated safe-integer attempt ceiling", () => {
-  const approved = step(step(request("export"), "start-review", officer), "approve", officer, {
+  const approved = step(step(request("export"), "start-review", officer), "approve", approver, {
     evidenceId: "approval-evidence-attempt-ceiling",
   });
   for (const maxAttempts of [0, -1, 1.5, "3", Number.NaN, Number.POSITIVE_INFINITY]) {
@@ -136,7 +136,7 @@ test("initial processing and retries share a validated safe-integer attempt ceil
 });
 
 test("unsafe integer attempt counters fail closed", () => {
-  const approved = step(step(request("export"), "start-review", officer), "approve", officer, {
+  const approved = step(step(request("export"), "start-review", officer), "approve", approver, {
     evidenceId: "approval-evidence-unsafe-attempts",
   });
   assert.throws(() => step({ ...approved, attempts: Number.MAX_SAFE_INTEGER + 1 },
