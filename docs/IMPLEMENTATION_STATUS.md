@@ -805,3 +805,12 @@ See [Round361 report](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-2
 - PR #515 adds fail-closed preview-only erasure plan validation. Execution capability flags must remain false; execution timestamps/receipts are prohibited; lifecycle query updates/replacements are blocked; approval evidence is checked. Policy and registration-order regression tests are included. No erasure executor, complete data inventory, legal-hold runtime, external deletion or backup propagation is claimed.
 - New evidence report: [Round487 notification outbox and erasure plan lifecycle](./ROUND487_NOTIFICATION_OUTBOX_AND_ERASURE_PLAN_LIFECYCLE_2026-12-24.md).
 - These are targeted model-level safeguards. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
+
+## Round488 — lifecycle bulk-write bypass protection — 24 December 2026
+
+- Candidate PR adds fail-closed `bulkWrite` and `bulkSave` schema-static overrides to AuditLog, NotificationOutbox, DataRightsRequest, ErasureLegalHold, ErasurePlan and CrossBorderTransferAssessment. This closes an application-model batch-write path that query middleware does not cover.
+- Mongoose 8.24.14 documentation states `Model.bulkWrite()` does not trigger middleware; the report records the source references and explains why model statics are used.
+- Dependency-free policy tests and a registration-order regression test are included. Direct collection/driver writes, connection-level multi-model bulk writes and database administrators remain outside this boundary.
+- Evidence: [Round488 lifecycle bulk-write bypass protection](./ROUND488_LIFECYCLE_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md).
+- PR #515 is merged; PR #516 outbox query-object hardening and this Round488 candidate await required checks. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
