@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assertOnwardTransferEvidence } from "./onwardTransferEvidencePolicy.mjs";
+
+const edge = () => ({
+  destinationCountry: "GB",
+  recipientId: "cloud-processor-uk",
+  instrument: "standard-contractual-clauses",
+  legalBasis: "approved-transfer-mechanism",
+  legalRuleSetVersion: "UK-2026.11",
+  safeguardEvidenceId: "safeguard-001",
+  approvedBy: "privacy-reviewer-2",
+  approvedAt: "2026-12-10T12:00:00.000Z",
+  requiresExplicitConsent: false,
+});
+
+test("accepts an independently evidenced onward transfer edge", () => {
+  assert.equal(assertOnwardTransferEvidence([edge()], "UG"), true);
+});
+
+test("requires explicit consent evidence when the reviewed rule evaluation requires it", () => {
+  assert.throws(() => assertOnwardTransferEvidence([{ ...edge(), requiresExplicitConsent: true }], "UG"), /ONWARD_TRANSFER_EXPLICIT_CONSENT_EVIDENCE_REQUIRED/);
+  assert.equal(assertOnwardTransferEvidence([{
+    ...edge(),
+    requiresExplicitConsent: true,
+    consentRecordId: "consent-002",
+    consentNoticeVersion: "notice-4",
+    consentCapturedAt: "2026-12-09T12:00:00.000Z",
+  }], "UG"), true);
+});
+
+test("rejects consent captured after the onward transfer approval", () => {
+  assert.throws(() => assertOnwardTransferEvidence([{
+    ...edge(),
+    requiresExplicitConsent: true,
+    consentRecordId: "consent-002",
+    consentNoticeVersion: "notice-4",
+    consentCapturedAt: "2026-12-11T12:00:00.000Z",
+  }], "UG"), /ONWARD_TRANSFER_CONSENT_AFTER_APPROVAL/);
+});
+
+test("rejects same-country destinations and duplicate recipient edges", () => {
+  assert.throws(() => assertOnwardTransferEvidence([edge()], "GB"), /ONWARD_TRANSFER_DESTINATION_INVALID/);
+  assert.throws(() => assertOnwardTransferEvidence([edge(), edge()], "UG"), /ONWARD_TRANSFER_EDGE_DUPLICATE/);
+});
+
+test("rejects missing evidence, unexpected consent and unknown fields", () => {
+  const incomplete = edge();
+  delete incomplete.safeguardEvidenceId;
+  assert.throws(() => assertOnwardTransferEvidence([incomplete], "UG"), /ONWARD_TRANSFER_EDGE_EVIDENCE_INCOMPLETE/);
+  assert.throws(() => assertOnwardTransferEvidence([{ ...edge(), consentRecordId: "unexpected" }], "UG"), /ONWARD_TRANSFER_UNEXPECTED_CONSENT_EVIDENCE/);
+  assert.throws(() => assertOnwardTransferEvidence([{ ...edge(), ignored: true }], "UG"), /ONWARD_TRANSFER_EDGE_INVALID/);
+});
+
+test("rejects sparse, accessor-backed and oversized edge collections", () => {
+  const sparse = [];
+  sparse.length = 1;
+  assert.throws(() => assertOnwardTransferEvidence(sparse, "UG"), /ONWARD_TRANSFER_EDGES_INVALID/);
+  const accessor = edge();
+  Object.defineProperty(accessor, "recipientId", { enumerable: true, get() { throw new Error("getter must not execute"); } });
+  assert.throws(() => assertOnwardTransferEvidence([accessor], "UG"), /ONWARD_TRANSFER_EDGE_INVALID/);
+  assert.throws(() => assertOnwardTransferEvidence(Array(51).fill(edge()), "UG"), /ONWARD_TRANSFER_EDGES_INVALID/);
+});
