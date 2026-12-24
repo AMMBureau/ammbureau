@@ -48,6 +48,20 @@ test("dynamic preview notices are announced politely to assistive technology", (
   assert.match(appSource, /className="notice" role="status" aria-live="polite"/);
 });
 
+test("country search recognizes common member-entered aliases without changing canonical ISO codes", () => {
+  const aliases = new Map([
+    ["UK", "GB"], ["USA", "US"], ["UAE", "AE"], ["Ivory Coast", "CI"],
+    ["DR Congo", "CD"], ["DRC", "CD"], ["Congo Kinshasa", "CD"],
+    ["Republic of the Congo", "CG"], ["Czech Republic", "CZ"],
+    ["Swaziland", "SZ"], ["Burma", "MM"], ["Cape Verde", "CV"],
+    ["East Timor", "TL"], ["Macau", "MO"], ["Reunion Island", "RE"],
+  ]);
+  for (const [query, code] of aliases) {
+    assert.deepEqual(searchCountries(query).map(({ code: result }) => result), [code], query);
+  }
+  assert.equal(searchCountries("Ivory Coast")[0].name, "Côte d’Ivoire");
+});
+
 test("country matching is locale-independent for ASCII names and ISO codes", () => {
   assert.deepEqual(searchCountries("iceland").map(({ code }) => code), ["IS"]);
   assert.deepEqual(searchCountries("ICELAND").map(({ code }) => code), ["IS"]);
