@@ -123,3 +123,24 @@ test('account tenant ownership cannot be reassigned after provisioning', async (
   assert.ok(declaration);
   assert.ok(declaration.includes('immutable: true'));
 });
+
+test('Wali relationship member ownership cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'WaliRelationship.ts'), 'utf8');
+  const declaration = source.split('\n').find((line) => line.trimStart().startsWith('memberId:'));
+  assert.ok(declaration);
+  assert.ok(declaration.includes('immutable: true'));
+});
+
+test('notification preference ownership cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'NotificationPreference.ts'), 'utf8');
+  const declaration = source.split('\n').find((line) => line.trimStart().startsWith('accountId:'));
+  assert.ok(declaration);
+  assert.ok(declaration.includes('immutable: true'));
+});
+
+test('saved search ownership cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'SavedSearch.ts'), 'utf8');
+  const declaration = source.split('\n').find((line) => line.trimStart().startsWith('accountId:'));
+  assert.ok(declaration);
+  assert.ok(declaration.includes('immutable: true'));
+});
