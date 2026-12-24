@@ -1,3 +1,7 @@
+## Round473 — backend data-rights reviewer identity hardening
+
+[Round473 report](docs/ROUND473_BACKEND_DATA_RIGHTS_REVIEWER_IDENTITY_HARDENING_2026-12-24.md). PR #482 merged at `45e9c460307929b9aafada61d7c2c1f97d27f9a0` after all five exact-head checks passed. The backend reviewer policy rejects non-enumerable identity fields. Authenticated workflow, transactional audit and live MongoDB acceptance remain outstanding; all 97 requirements remain unverified/not accepted and production remains **NO-GO**.
+
 ## Round472 — live whole-ecosystem continuation
 
 [Round472 report](docs/ROUND472_LIVE_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md). PRs #478–#480 merged; PR #480 exact-head and post-merge checks passed. The 18-domain global research map and 16 parallel workstreams remain active. All 97 production requirements remain unverified/not accepted; production remains **NO-GO**.
