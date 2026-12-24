@@ -53,6 +53,7 @@ CrossBorderTransferAssessmentSchema.pre('validate', function (this: any) {
       if (!this.get(field)) this.invalidate(field, 'Approved assessments require complete legal, contract, security and approval evidence.');
     }
     if (this.approvedAt && this.expiresAt && this.expiresAt <= this.approvedAt) this.invalidate('expiresAt', 'Assessment expiry must be later than approval.');
+    if (this.createdBy && this.approvedBy && String(this.createdBy) === String(this.approvedBy)) this.invalidate('approvedBy', 'The assessment creator cannot approve their own transfer assessment.');
     if (this.onwardTransfersApproved !== true) this.invalidate('onwardTransfersApproved', 'Onward transfer approval is required.');
     if (this.securityControlsVerified !== true) this.invalidate('securityControlsVerified', 'Security controls must be verified.');
     if (this.highRisk === true && this.dpiaStatus !== 'approved') this.invalidate('dpiaStatus', 'High-risk transfers require an approved DPIA.');
