@@ -1,7 +1,7 @@
 const REQUIRED = Object.freeze([
   "id", "status", "tenantId", "originCountry", "destinationCountry",
   "recipientId", "purpose", "dataCategories", "processorIds", "instrument",
-  "legalAssessmentId", "recipientContractId", "securityAssessmentId",
+  "governingRegime", "legalRuleSetVersion", "legalAssessmentId", "recipientContractId", "securityAssessmentId",
   "approvedBy", "approvedAt", "expiresAt", "onwardTransfersApproved",
   "securityControlsVerified", "highRisk",
 ]);
@@ -80,6 +80,8 @@ export function toCrossBorderTransferPolicyAssessment(snapshot) {
     dataCategories: uniqueStrings(own(snapshot, "dataCategories", "INVALID_DATA_CATEGORIES"), "data_category"),
     processorIds: uniqueStrings(own(snapshot, "processorIds", "INVALID_PROCESSOR_IDS"), "processor_id"),
     instrument: own(snapshot, "instrument", "INVALID_INSTRUMENT"),
+    governingRegime: requiredText(own(snapshot, "governingRegime", "INVALID_GOVERNING_REGIME"), "governing_regime", 96),
+    legalRuleSetVersion: requiredText(own(snapshot, "legalRuleSetVersion", "INVALID_LEGAL_RULE_SET_VERSION"), "legal_rule_set_version", 64),
     legalAssessmentId: requiredText(own(snapshot, "legalAssessmentId", "INVALID_LEGAL_ASSESSMENT_ID"), "legal_assessment_id"),
     recipientContractId: requiredText(own(snapshot, "recipientContractId", "INVALID_RECIPIENT_CONTRACT_ID"), "recipient_contract_id"),
     securityAssessmentId: requiredText(own(snapshot, "securityAssessmentId", "INVALID_SECURITY_ASSESSMENT_ID"), "security_assessment_id"),
