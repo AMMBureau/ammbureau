@@ -37,7 +37,7 @@ test("rejects malformed, inherited and accessor-backed records without executing
 test("rejects hidden and unexpected signal fields without reading hidden accessors", () => {
  const hidden = signal("credential_stuffing_pattern");
  Object.defineProperty(hidden, "evidenceRef", { value: "evidence-0001", enumerable: false });
- assert.throws(() => evaluateAccountAbuseRisk({ signals: [hidden] }), /own enumerable data property/);
+ assert.throws(() => evaluateAccountAbuseRisk({ signals: [hidden] }), /own data property.*enumerable/);
 
  const extra = { ...signal("credential_stuffing_pattern"), tenantOverride: "tenant-2" };
  assert.throws(() => evaluateAccountAbuseRisk({ signals: [extra] }), /unknown fields/);
@@ -52,7 +52,7 @@ test("rejects hidden and unexpected signal fields without reading hidden accesso
    enumerable: false,
    get() { calls += 1; return "evidence-0001"; },
  });
- assert.throws(() => evaluateAccountAbuseRisk({ signals: [hiddenGetter] }), /unknown fields|own enumerable data property/);
+ assert.throws(() => evaluateAccountAbuseRisk({ signals: [hiddenGetter] }), /unknown fields|own data property.*enumerable/);
  assert.equal(calls, 0);
 });
 
