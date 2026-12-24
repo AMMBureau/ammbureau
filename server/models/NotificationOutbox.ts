@@ -1,4 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
+import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertNotificationOutboxLifecycle, assertNoNotificationOutboxLifecycleQueryUpdate } from '../notificationOutboxLifecyclePolicy.mjs';
 const NotificationOutboxSchema = new Schema({
@@ -43,4 +44,6 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
 NotificationOutboxSchema.index({ tenantId: 1, recipientAccountId: 1, createdAt: -1 });
 NotificationOutboxSchema.index({ tenantId: 1, idempotencyKey: 1 }, { unique: true });
 NotificationOutboxSchema.index({ tenantId: 1, emailStatus: 1, emailNextAttemptAt: 1 });
+NotificationOutboxSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('NotificationOutbox'); });
+NotificationOutboxSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('NotificationOutbox'); });
 export default mongoose.models.NotificationOutbox || mongoose.model('NotificationOutbox', NotificationOutboxSchema);
