@@ -2,7 +2,7 @@ import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertAppendOnlyRecordMutationAllowed, assertAppendOnlyRecordMutationForbidden } from '../appendOnlyRecordPolicy.mjs';
 const ConsentRecordSchema = new Schema({
-  accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true },
+  accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true, immutable: true },
   purpose: { type: String, enum: ['photo_sharing', 'marketing_communications', 'product_analytics'], required: true },
   decision: { type: String, enum: ['granted', 'withdrawn'], required: true },
   policyVersion: { type: String, trim: true, maxlength: 40, required: true },
