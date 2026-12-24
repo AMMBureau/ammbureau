@@ -32,7 +32,7 @@ test("erasure is blocked by legal hold and requires verified backup propagation"
 
 test("approval requires a different privacy officer from the original reviewer", () => {
   const reviewed = step(request("export"), "start-review", officer);
-  assert.throws(() => step(reviewed, "approve", approver, { evidenceId: "same-officer" }), /APPROVAL_NOT_ALLOWED/);
+  assert.throws(() => step(reviewed, "approve", officer, { evidenceId: "same-officer" }), /APPROVAL_NOT_ALLOWED/);
   const approved = step(reviewed, "approve", approver, { evidenceId: "independent-approval" });
   assert.equal(approved.approvedBy, approver.id);
   assert.equal(approved.approvedAt, now);
