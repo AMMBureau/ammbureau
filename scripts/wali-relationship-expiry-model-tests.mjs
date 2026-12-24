@@ -28,6 +28,6 @@ test('backend Wali consent query fails closed for tenant, state, expiry and scop
 test('Wali relationship remains tenant-isolated and explicitly documents the authorization boundary', () => {
   assert.match(source, /tenantIsolationPlugin/);
   assert.match(source, /WaliRelationshipSchema\.plugin\(tenantIsolationPlugin\)/);
-  assert.match(source, /authenticated server context/);
+  assert.match(source, /authenticated\\s+server\\s+context/);
   assert.match(source, /not a substitute for route authorization/);
 });
