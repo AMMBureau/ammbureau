@@ -491,3 +491,13 @@ test('tenant query validation rejects non-enumerable hidden properties without i
   });
   assert.equal(hasUnsafeTenantAggregation([hiddenStage]), true);
 });
+
+test('tenant aggregation and filters reject functions and custom class instances but permit BSON/date scalars', () => {
+  class CallerValue { constructor() { this.value = 'untrusted'; } }
+  assert.equal(hasUnsafeTenantAggregation([{ $match: { value: new CallerValue() } }]), true);
+  assert.equal(hasUnsafeTenantAggregation([{ $match: { value: () => true } }]), true);
+  assert.equal(hasUnsafeTenantAggregation([{ $match: { createdAt: new Date('2026-12-01T00:00:00.000Z') } }]), false);
+  assert.equal(hasUnsafeTenantFilter({ value: new CallerValue() }), true);
+  assert.equal(hasUnsafeTenantFilter({ value: () => true }), true);
+  assert.equal(hasUnsafeTenantFilter({ createdAt: new Date('2026-12-01T00:00:00.000Z') }), false);
+});

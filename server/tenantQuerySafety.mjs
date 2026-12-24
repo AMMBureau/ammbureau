@@ -28,6 +28,8 @@ function ownDataEntries(value) {
 export function hasUnsafeTenantAggregation(pipeline) {
   const active = new Set();
   const inspect = (value) => {
+    if (typeof value === 'function') return true;
+    if (typeof value === 'function') return true;
     if (!value || typeof value !== 'object') return false;
     if (active.has(value)) return true;
     active.add(value);
@@ -54,6 +56,12 @@ export function hasUnsafeTenantAggregation(pipeline) {
           }
         }
       }
+    } else {
+      const prototype = Object.getPrototypeOf(value);
+      const ctor = prototype && Object.getOwnPropertyDescriptor(prototype, 'constructor');
+      const ctorName = ctor && Object.hasOwn(ctor, 'value') ? ctor.value?.name : undefined;
+      if (!(value instanceof Date) &&
+          (typeof ctorName !== 'string' || !/^(ObjectId|Decimal128|Long|Binary|Timestamp|UUID|Int32|Double|MinKey|MaxKey|BSONRegExp)$/.test(ctorName))) unsafe = true;
     }
     // BSON ObjectId and Date values are scalar expression values, not pipelines.
     active.delete(value);
@@ -140,6 +148,7 @@ const PROHIBITED_QUERY_OPERATORS = new Set(['$where']);
 export function hasUnsafeTenantFilter(filter) {
   const active = new Set();
   const inspect = (value) => {
+    if (typeof value === 'function') return true;
     if (!value || typeof value !== 'object') return false;
     if (value instanceof Date || value instanceof RegExp) return false;
     if (active.has(value)) return true;
