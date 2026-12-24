@@ -212,9 +212,8 @@ test('consent record subject identity cannot be reassigned', async () => {
 test('erasure receipt provenance and digest identities cannot be reassigned', async () => {
   const source = await readFile(path.join(modelsDir, 'ErasureReceipt.ts'), 'utf8');
   for (const field of ['requestId', 'planId', 'subjectPseudonym', 'digest', 'issuedAt', 'issuedBy']) {
-    const declaration = source.split(',').find((part) => part.includes(field + ':'));
-    assert.ok(declaration, field + ' declaration must exist');
-    assert.match(declaration, /immutable:true/, field + ' must be immutable');
+    const declaration = source.match(new RegExp(field + ':\\s*\\{[^}]*immutable:\\s*true'));
+    assert.ok(declaration, field + ' must be declared immutable');
   }
 });
 
