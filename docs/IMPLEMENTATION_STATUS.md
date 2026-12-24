@@ -814,3 +814,12 @@ See [Round361 report](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-2
 - Dependency-free policy tests and a registration-order regression test are included. Direct collection/driver writes, connection-level multi-model bulk writes and database administrators remain outside this boundary.
 - Evidence: [Round488 lifecycle bulk-write bypass protection](./ROUND488_LIFECYCLE_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md).
 - PR #515 and PR #516 are merged; PR #517 (this candidate) awaits required checks. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
+
+## Round489 — lifecycle deletion bypass protection — 24 December 2026
+
+- PR #517 merged at `f247d095d36085647065a3b0cf125b25afe88925`; its frontend, tenant query-safety and recovery-governance checks are running on the new main commit at this checkpoint.
+- A follow-up audit found that five of six lifecycle-protected models did not explicitly reject query and document deletion APIs. Candidate PR #518 adds query and document delete guards for NotificationOutbox, DataRightsRequest, ErasureLegalHold, ErasurePlan and CrossBorderTransferAssessment; AuditLog already had those protections.
+- Recovery governance checks guard registration order. Direct driver/collection writes and live MongoDB integration remain outside this protection boundary.
+- Evidence: [Round489 lifecycle deletion bypass protection](./ROUND489_LIFECYCLE_DELETE_BYPASS_PROTECTION_2026-12-24.md).
+- All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
