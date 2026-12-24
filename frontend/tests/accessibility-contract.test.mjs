@@ -37,8 +37,8 @@ test('mobile drawer moves focus inside, contains Tab navigation, and restores tr
 
 test('country preferences clearly disclose that they are preview-only and not applied to live discovery',()=>{
  assert.match(app,/preview as discovery preferences/);
- assert.match(app,/Preview only: selections are saved in this browser tab session and restored on reload/);
- assert.match(app,/not saved to your member profile or applied to live discovery/);
+ assert.match(app,/Preview only: selections are saved in this browser and restored after reopening/);
+ assert.match(app,/not synced to your member profile or applied to live discovery/);
 });
 
 test('preview role selector explicitly cannot grant permissions',()=>{
