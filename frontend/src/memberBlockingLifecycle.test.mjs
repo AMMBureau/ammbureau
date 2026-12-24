@@ -25,7 +25,6 @@ test("bilateral lookup ignores revoked and cross-tenant blocks", () => {
   assert.equal(areMembersBlocked([active], "tenant-2", "member-1", "member-2"), false);
   assert.equal(areMembersBlocked([{ ...active, status: "revoked" }], "tenant-1", "member-1", "member-2"), false);
 });
-
 test("block lookup fails closed when evidence is missing or malformed", () => {
   const active = block();
   assert.equal(areMembersBlocked(null, "tenant-1", "member-1", "member-2"), true);
@@ -34,7 +33,6 @@ test("block lookup fails closed when evidence is missing or malformed", () => {
   assert.equal(areMembersBlocked([active], "", "member-1", "member-2"), true);
   assert.equal(areMembersBlocked([active], "tenant-1", "member-1", ""), true);
 });
-
 test("block lookup rejects inherited and accessor-backed block evidence", () => {
   const active = block();
   const inherited = Object.assign(Object.create({ status: "active" }), {
@@ -52,4 +50,14 @@ test("block lookup rejects inherited and accessor-backed block evidence", () => 
   };
   assert.equal(areMembersBlocked([accessor], "tenant-1", "member-1", "member-2"), true);
   assert.equal(getterCalls, 0);
+});
+test("unknown block lifecycle states never establish clearance", () => {
+  const active = block();
+  for (const status of ["pending", "deleted", "expired", "suspended", "ACTIVE", ""]) {
+    assert.equal(
+      areMembersBlocked([{ ...active, status }], "tenant-1", "member-1", "member-2"),
+      true,
+      `status ${JSON.stringify(status)} must fail closed`,
+    );
+  }
 });
