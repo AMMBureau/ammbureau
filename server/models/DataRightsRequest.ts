@@ -43,7 +43,6 @@ DataRightsRequestSchema.pre('validate', function (this: any) {
   }
 });
 DataRightsRequestSchema.index({ tenantId: 1, accountId: 1, requestType: 1, status: 1 });
-export default mongoose.models.DataRightsRequest || mongoose.model('DataRightsRequest', DataRightsRequestSchema);
 
 for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
   DataRightsRequestSchema.pre(operation, function (this: any) {
@@ -56,3 +55,5 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
     throw new Error('DATA_RIGHTS_REPLACEMENT_FORBIDDEN_USE_DOCUMENT_SAVE');
   });
 }
+
+export default mongoose.models.DataRightsRequest || mongoose.model('DataRightsRequest', DataRightsRequestSchema);
