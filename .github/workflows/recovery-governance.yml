@@ -46,6 +46,8 @@ jobs:
         run: node --test server/crossBorderTransferPolicy.test.mjs server/crossBorderTransferAssessmentAdapter.test.mjs
       - name: Verify independent data-rights reviewer policy
         run: node --test server/dataRightsReviewPolicy.test.mjs
+      - name: Verify data-rights lifecycle evidence consistency
+        run: node --test server/dataRightsLifecyclePolicy.test.mjs
       - name: Verify transfer consent lifecycle and revocation evidence
         run: node --test server/transferConsentStatePolicy.test.mjs
       - name: Verify onward-transfer edge evidence

@@ -1,0 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assertDataRightsLifecycle } from "./dataRightsLifecyclePolicy.mjs";
+
+const base = () => ({ status: "pending", accountId: "subject-1" });
+const review = () => ({ reviewedBy: "reviewer-1", reviewedAt: new Date("2026-12-20T10:00:00.000Z") });
+const approval = () => ({ approvedBy: "approver-1", approvedAt: new Date("2026-12-20T11:00:00.000Z") });
+
+test("accepts a pending request without decision evidence", () => {
+  assert.equal(assertDataRightsLifecycle(base()), true);
+});
+
+test("requires reviewer identity and timestamp as a pair", () => {
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), reviewedBy: "reviewer-1" }), /DATA_RIGHTS_REVIEWER_TIMESTAMP_PAIR_REQUIRED/);
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), reviewedAt: new Date() }), /DATA_RIGHTS_REVIEWER_TIMESTAMP_PAIR_REQUIRED/);
+});
+
+test("requires independent review and approval evidence for approved requests", () => {
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), status: "approved", ...approval() }), /DATA_RIGHTS_APPROVAL_REQUIRES_INDEPENDENT_REVIEW/);
+  assert.equal(assertDataRightsLifecycle({ ...base(), status: "approved", ...review(), ...approval() }), true);
+});
+
+test("prevents subject self-review, self-approval and reviewer self-approval", () => {
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), ...review(), reviewedBy: "subject-1" }), /DATA_RIGHTS_SELF_REVIEW_FORBIDDEN/);
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), ...review(), ...approval(), approvedBy: "subject-1" }), /DATA_RIGHTS_SELF_APPROVAL_FORBIDDEN/);
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), ...review(), ...approval(), approvedBy: "reviewer-1" }), /DATA_RIGHTS_REVIEWER_APPROVER_MUST_DIFFER/);
+});
+
+test("requires review evidence for in-review and rejected states", () => {
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), status: "in_review" }), /DATA_RIGHTS_STATUS_REQUIRES_REVIEW_EVIDENCE/);
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), status: "rejected" }), /DATA_RIGHTS_STATUS_REQUIRES_REVIEW_EVIDENCE/);
+  assert.equal(assertDataRightsLifecycle({ ...base(), status: "rejected", ...review() }), true);
+});
+
+test("requires approval evidence and completion timestamp for completed state", () => {
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), status: "completed", ...review(), completedAt: new Date() }), /DATA_RIGHTS_STATUS_REQUIRES_APPROVAL_EVIDENCE/);
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), status: "completed", ...review(), ...approval() }), /DATA_RIGHTS_COMPLETION_TIMESTAMP_REQUIRED/);
+  assert.equal(assertDataRightsLifecycle({ ...base(), status: "completed", ...review(), ...approval(), completedAt: new Date("2026-12-21T12:00:00.000Z") }), true);
+});
+
+test("rejects completion evidence on non-completed states and approval on rejected state", () => {
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), completedAt: new Date() }), /DATA_RIGHTS_COMPLETION_TIMESTAMP_STATUS_MISMATCH/);
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), status: "rejected", ...review(), ...approval() }), /DATA_RIGHTS_REJECTED_REQUEST_CANNOT_HAVE_APPROVAL/);
+});
+
+test("rejects malformed, inherited and accessor-backed lifecycle records", () => {
+  assert.throws(() => assertDataRightsLifecycle({ ...base(), status: "unknown" }), /DATA_RIGHTS_LIFECYCLE_STATUS_INVALID/);
+  const inherited = Object.assign(Object.create({ status: "pending" }), { accountId: "subject-1" });
+  assert.throws(() => assertDataRightsLifecycle(inherited), /DATA_RIGHTS_LIFECYCLE_RECORD_MUST_BE_PLAIN/);
+  const hostile = base();
+  Object.defineProperty(hostile, "status", { enumerable: true, get() { throw new Error("getter executed"); } });
+  assert.throws(() => assertDataRightsLifecycle(hostile), /DATA_RIGHTS_LIFECYCLE_FIELD_INVALID:status/);
+});
