@@ -1,3 +1,7 @@
+## Round470 — Wali future-consent-time hardening — 24 December 2026
+
+[Round470 report](./ROUND470_WALI_FUTURE_CONSENT_TIME_2026-12-24.md). The backend Wali consent helper now rejects consent activation timestamps later than the validated evaluation clock, with a regression assertion. This does not implement authenticated route authorization, database transaction enforcement, migration or expiry/revocation workers. Production remains **NO-GO**.
+
 ## Round469 — cross-border consent capture-time hardening — 24 December 2026
 
 [Round469 report](./ROUND469_CROSS_BORDER_CONSENT_CAPTURE_TIME_2026-12-24.md). The cross-border transfer policy now rejects future-dated explicit-consent capture evidence relative to the policy evaluation clock, with a regression test. This remains a pure policy helper: trusted assessment loading, authenticated executor binding, universal egress enforcement and legal approval remain outstanding. Production remains **NO-GO**.

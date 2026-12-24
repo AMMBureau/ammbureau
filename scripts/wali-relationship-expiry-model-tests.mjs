@@ -20,6 +20,7 @@ test('backend Wali consent query fails closed for tenant, state, expiry and scop
   assert.match(source, /this\.status !== 'connected'/);
   assert.match(source, /this\.consentExpiresAt instanceof Date/);
   assert.match(source, /this\.consentExpiresAt\.getTime\(\) <= now\.getTime\(\)/);
+  assert.match(source, /this\.consentAt\.getTime\(\) > now\.getTime\(\)/);
   assert.match(source, /this\.consentExpiresAt\.getTime\(\) <= this\.consentAt\.getTime\(\)/);
   assert.match(source, /!this\.grantedScopes\.includes\(requestedScope\)/);
   assert.match(source, /!this\.requestedScopes\.includes\(requestedScope\)/);

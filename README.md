@@ -1,3 +1,7 @@
+## Round470 — Wali future-consent-time hardening
+
+[Round470 report](docs/ROUND470_WALI_FUTURE_CONSENT_TIME_2026-12-24.md). Rejects Wali consent activation dates later than the evaluation clock; authenticated enforcement and lifecycle workers remain outstanding. Production remains **NO-GO**.
+
 ## Round469 — cross-border consent capture-time hardening
 
 [Round469 report](docs/ROUND469_CROSS_BORDER_CONSENT_CAPTURE_TIME_2026-12-24.md). Rejects future-dated consent capture evidence in the transfer policy helper; route/every-egress enforcement and legal review remain required. Production remains **NO-GO**.
