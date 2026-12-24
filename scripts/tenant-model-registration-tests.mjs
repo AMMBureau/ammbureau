@@ -16,6 +16,13 @@ test('every tenant-owned model imports and registers tenantIsolationPlugin', asy
   }
   assert.deepEqual(missing, [], `tenant-owned models missing plugin registration: ${missing.join(', ')}`);
 });
+test('data-rights request model rejects subject self-review', async () => {
+  const source = await readFile(path.join(modelsDir, 'DataRightsRequest.ts'), 'utf8');
+  assert.match(source, /this\.accountId && this\.reviewedBy/);
+  assert.match(source, /String\(this\.accountId\) === String\(this\.reviewedBy\)/);
+  assert.match(source, /request subject cannot review their own request/);
+});
+
 test('global Tenant registry is intentionally excluded from tenant-owned model plugin registration', async () => {
   const source = await readFile(path.join(modelsDir, 'Tenant.ts'), 'utf8');
   assert.doesNotMatch(source, /tenantIsolationPlugin/);
