@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
+import { assertNotificationOutboxLifecycle, assertNoNotificationOutboxLifecycleQueryUpdate } from '../notificationOutboxLifecyclePolicy.mjs';
 const NotificationOutboxSchema = new Schema({
   recipientAccountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true },
   category: { type: String, enum: ['introduction', 'wali', 'counseling', 'event', 'security', 'system'], required: true, index: true },
@@ -15,6 +16,30 @@ const NotificationOutboxSchema = new Schema({
   isDemoData: { type: Boolean, default: false, index: true }, demoBatchId: { type: String, index: true },
 }, { timestamps: true });
 NotificationOutboxSchema.plugin(tenantIsolationPlugin);
+NotificationOutboxSchema.pre('validate', function (this: any) {
+  try {
+    assertNotificationOutboxLifecycle({
+      emailStatus: this.emailStatus,
+      emailAttempts: this.emailAttempts,
+      emailLeaseToken: this.emailLeaseToken,
+      emailSentAt: this.emailSentAt,
+      emailErrorCode: this.emailErrorCode,
+    });
+  } catch (error) {
+    this.invalidate('emailStatus', error instanceof Error ? error.message : 'Notification outbox lifecycle evidence is invalid.');
+  }
+});
+for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
+  NotificationOutboxSchema.pre(operation, function (this: any) {
+    try { assertNoNotificationOutboxLifecycleQueryUpdate(this.getUpdate()); }
+    catch (error) { throw new Error(error instanceof Error ? error.message : 'NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN'); }
+  });
+}
+for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
+  NotificationOutboxSchema.pre(operation, function () {
+    throw new Error('NOTIFICATION_OUTBOX_REPLACEMENT_FORBIDDEN_USE_DOCUMENT_SAVE');
+  });
+}
 NotificationOutboxSchema.index({ tenantId: 1, recipientAccountId: 1, createdAt: -1 });
 NotificationOutboxSchema.index({ tenantId: 1, idempotencyKey: 1 }, { unique: true });
 NotificationOutboxSchema.index({ tenantId: 1, emailStatus: 1, emailNextAttemptAt: 1 });
