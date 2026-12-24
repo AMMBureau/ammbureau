@@ -100,3 +100,26 @@ test('block relationship actor and target cannot be reassigned after creation', 
     assert.ok(declaration.includes('immutable: true'), field + ' must be immutable');
   }
 });
+
+test('introduction participant identities cannot be reassigned after creation', async () => {
+  const source = await readFile(path.join(modelsDir, 'Introduction.ts'), 'utf8');
+  for (const field of ['requesterId', 'recipientId']) {
+    const declaration = source.split('\n').find((line) => line.includes(field + ':'));
+    assert.ok(declaration, field + ' declaration must exist');
+    assert.ok(declaration.includes('immutable:true'), field + ' must be immutable');
+  }
+});
+
+test('member ownership cannot be reassigned to another account', async () => {
+  const source = await readFile(path.join(modelsDir, 'Member.ts'), 'utf8');
+  const declaration = source.split('\n').find((line) => line.trimStart().startsWith('accountId:'));
+  assert.ok(declaration);
+  assert.ok(declaration.includes('immutable: true'));
+});
+
+test('account tenant ownership cannot be reassigned after provisioning', async () => {
+  const source = await readFile(path.join(modelsDir, 'Account.ts'), 'utf8');
+  const declaration = source.split('\n').find((line) => line.trimStart().startsWith('tenantId:'));
+  assert.ok(declaration);
+  assert.ok(declaration.includes('immutable: true'));
+});
