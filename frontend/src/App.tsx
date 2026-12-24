@@ -49,6 +49,7 @@ function readAreaFromHash():Area{
 }
 function DiscoverCountryFilters({selectedCountries,setSelectedCountries}:{selectedCountries:string[];setSelectedCountries:React.Dispatch<React.SetStateAction<string[]>>}){
  const [countryQuery,setCountryQuery]=useState("");
+ const [showAllCountries,setShowAllCountries]=useState(false);
  const visibleCountries=useMemo(()=>searchCountries(countryQuery),[countryQuery]);
  const toggleCountry=(code:string)=>{
   setSelectedCountries(current=>current.includes(code)?current.filter(item=>item!==code):[...current,code].sort());
@@ -58,12 +59,13 @@ function DiscoverCountryFilters({selectedCountries,setSelectedCountries}:{select
   <div className="country-toolbar">
    <label className="country-search"><Search size={16}/><input type="search" value={countryQuery} onChange={event=>setCountryQuery(event.target.value)} placeholder="Search countries or ISO code…" aria-label="Search countries"/></label>
    <button type="button" className="secondary-btn" onClick={()=>setSelectedCountries([])} disabled={selectedCountries.length===0}>Any country / Clear</button>
+   <button type="button" className="secondary-btn" onClick={()=>setShowAllCountries(value=>!value)} aria-expanded={showAllCountries} aria-controls="discover-country-results">{showAllCountries?"Show compact list":"Show all countries"}</button>
   </div>
   <p className="country-preview-note" role="note">Preview only: selections are saved in this browser and restored after reopening. They are not synced to your member profile or applied to live discovery.</p>
   <p className="country-selection" aria-live="polite">{selectedCountries.length===0?"Any country selected — no country restriction.":selectedCountries.length+" selected: "+selectedCountries.map(code=>COUNTRIES.find(country=>country.code===code)?.name??code).join(", ")}</p>
   {selectedCountries.length>0&&<div className="selected-country-list" role="group" aria-label="Selected countries and territories">{selectedCountries.map(code=><button type="button" className="selected-country-chip" key={code} onClick={()=>toggleCountry(code)} aria-label={"Remove "+(COUNTRIES.find(country=>country.code===code)?.name??code)}>{COUNTRIES.find(country=>country.code===code)?.name??code}<span aria-hidden="true"> ×</span></button>)}</div>}
   <p className="country-results-count" role="status" aria-live="polite">{visibleCountries.length} results out of {COUNTRIES.length} countries and territories. Scroll within the list to browse every result.</p>
-  <div className="country-list" role="region" aria-label="Country and territory results — scroll to browse" aria-describedby="country-list-help" tabIndex={0}>
+  <div id="discover-country-results" className={showAllCountries?"country-list expanded":"country-list"} role="region" aria-label="Country and territory results — scroll to browse" aria-describedby="country-list-help" tabIndex={0}>
    {visibleCountries.map(country=><label className="country-option" key={country.code}><input type="checkbox" checked={selectedCountries.includes(country.code)} onChange={()=>toggleCountry(country.code)}/><span>{country.name}</span><small>{country.code}</small></label>)}
    {visibleCountries.length===0&&<p className="country-empty" role="status">No countries or territories match that search.</p>}
   </div>
