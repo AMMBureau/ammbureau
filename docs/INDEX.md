@@ -1,3 +1,6 @@
+## Round486 — privacy lifecycle model integrity and implementation checkpoint (24 December 2026)
+- [Round486 report](./ROUND486_PRIVACY_LIFECYCLE_IMPLEMENTATION_AND_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md) — PR #507/#509 merged; data-rights lifecycle and legal-hold release evidence invariants, CI evidence and remaining runtime gaps.
+
 ## Round485 — onward-transfer evidence graph and implementation checkpoint (24 December 2026)
 - [Round485 report](./ROUND485_ONWARD_TRANSFER_EVIDENCE_AND_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md) — PR #505 merged; per-recipient onward-transfer evidence graph and model validation, exact-head CI evidence, post-merge checks pending, regulatory research delta and remaining runtime gaps.
 

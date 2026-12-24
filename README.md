@@ -1,3 +1,7 @@
+## Round486 — privacy lifecycle model integrity (24 December 2026)
+
+[Round486 whole-ecosystem report](docs/ROUND486_PRIVACY_LIFECYCLE_IMPLEMENTATION_AND_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md) — PR #507 and #509 merged; data-rights and legal-hold lifecycle evidence validation added with exact-head CI passing. Authenticated privacy workflows, transactional audit/outbox and erasure execution remain outstanding. Production remains **NO-GO**.
+
 ## Round485 — onward-transfer evidence graph (24 December 2026)
 
 [Round485 implementation and ecosystem report](docs/ROUND485_ONWARD_TRANSFER_EVIDENCE_AND_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md) — PR #505 merged; per-onward-transfer recipient evidence is now validated in the assessment model. All three PR-head workflows passed; post-merge verification was queued at report time. Authenticated transfer execution and universal egress enforcement remain outstanding. Production remains **NO-GO**.
