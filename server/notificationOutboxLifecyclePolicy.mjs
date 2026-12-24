@@ -1,11 +1,46 @@
 const PROTECTED = new Set(["emailStatus","emailAttempts","emailLastAttemptAt","emailLeaseToken","emailSentAt","emailNextAttemptAt","emailErrorCode"]);
 const STATUSES = new Set(["pending","processing","sent","skipped","failed"]);
-function plain(value){if(!value||typeof value!=="object"||Array.isArray(value))return false;const p=Object.getPrototypeOf(value);return p===Object.prototype||p===null;}
+function plain(value){
+ if(!value||typeof value!=="object"||Array.isArray(value))return false;
+ const proto=Object.getPrototypeOf(value);
+ return proto===Object.prototype||proto===null;
+}
 function inspect(value,seen){
- if(Array.isArray(value)){if(seen.has(value))throw new TypeError("OUTBOX_UPDATE_CYCLE_INVALID");seen.add(value);for(let i=0;i<value.length;i++){const d=Object.getOwnPropertyDescriptor(value,String(i));if(!d||!Object.hasOwn(d,"value")||!d.enumerable)throw new TypeError("OUTBOX_UPDATE_ACCESSOR_INVALID");inspect(d.value,seen);}seen.delete(value);return;}
- if(!plain(value))return;
- if(seen.has(value))throw new TypeError("OUTBOX_UPDATE_CYCLE_INVALID");seen.add(value);
- for(const key of Reflect.ownKeys(value)){if(typeof key!=="string")throw new TypeError("OUTBOX_UPDATE_SYMBOL_KEY_INVALID");const d=Object.getOwnPropertyDescriptor(value,key);if(!d||!Object.hasOwn(d,"value")||!d.enumerable)throw new TypeError("OUTBOX_UPDATE_ACCESSOR_INVALID");if(key.split(".").some(part=>PROTECTED.has(part)))throw new Error("NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN");if(key==="$rename"&&plain(d.value)){for(const dest of Reflect.ownKeys(d.value)){const dd=Object.getOwnPropertyDescriptor(d.value,dest);if(!dd||!Object.hasOwn(dd,"value")||!dd.enumerable)throw new TypeError("OUTBOX_UPDATE_ACCESSOR_INVALID");if(typeof dd.value==="string"&&dd.value.split(".").some(part=>PROTECTED.has(part)))throw new Error("NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN");}}inspect(d.value,seen);}
+ if(value===null||typeof value!=="object")return;
+ if(value instanceof Date){
+  if(Number.isNaN(value.getTime()))throw new TypeError("OUTBOX_UPDATE_DATE_INVALID");
+  return;
+ }
+ if(seen.has(value))throw new TypeError("OUTBOX_UPDATE_CYCLE_INVALID");
+ seen.add(value);
+ if(Array.isArray(value)){
+  if(Object.getPrototypeOf(value)!==Array.prototype)throw new TypeError("OUTBOX_UPDATE_ARRAY_INVALID");
+  for(const key of Reflect.ownKeys(value)){
+   if(key==="length")continue;
+   if(typeof key!=="string"||!/^(0|[1-9]\\d*)$/.test(key))throw new TypeError("OUTBOX_UPDATE_ARRAY_INVALID");
+  }
+  for(let i=0;i<value.length;i++){
+   const descriptor=Object.getOwnPropertyDescriptor(value,String(i));
+   if(!descriptor||!Object.hasOwn(descriptor,"value")||!descriptor.enumerable)throw new TypeError("OUTBOX_UPDATE_ACCESSOR_INVALID");
+   inspect(descriptor.value,seen);
+  }
+  seen.delete(value);return;
+ }
+ if(!plain(value))throw new TypeError("OUTBOX_UPDATE_OBJECT_INVALID");
+ for(const key of Reflect.ownKeys(value)){
+  if(typeof key!=="string")throw new TypeError("OUTBOX_UPDATE_SYMBOL_KEY_INVALID");
+  const descriptor=Object.getOwnPropertyDescriptor(value,key);
+  if(!descriptor||!Object.hasOwn(descriptor,"value")||!descriptor.enumerable)throw new TypeError("OUTBOX_UPDATE_ACCESSOR_INVALID");
+  if(key.split(".").some(part=>PROTECTED.has(part)))throw new Error("NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN");
+  if(key==="$rename"&&plain(descriptor.value)){
+   for(const destination of Reflect.ownKeys(descriptor.value)){
+    const target=Object.getOwnPropertyDescriptor(descriptor.value,destination);
+    if(!target||!Object.hasOwn(target,"value")||!target.enumerable)throw new TypeError("OUTBOX_UPDATE_ACCESSOR_INVALID");
+    if(typeof target.value==="string"&&target.value.split(".").some(part=>PROTECTED.has(part)))throw new Error("NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN");
+   }
+  }
+  inspect(descriptor.value,seen);
+ }
  seen.delete(value);
 }
 export function assertNotificationOutboxLifecycle(record){
@@ -22,4 +57,7 @@ export function assertNotificationOutboxLifecycle(record){
  if(status!=="failed"&&record.emailErrorCode!=null)throw new Error("NOTIFICATION_OUTBOX_ERROR_CODE_CONTRADICTS_STATUS");
  return true;
 }
-export function assertNoNotificationOutboxLifecycleQueryUpdate(update){if(!plain(update))throw new TypeError("NOTIFICATION_OUTBOX_QUERY_UPDATE_INVALID");inspect(update,new WeakSet());return true;}
+export function assertNoNotificationOutboxLifecycleQueryUpdate(update){
+ if(!plain(update))throw new TypeError("NOTIFICATION_OUTBOX_QUERY_UPDATE_INVALID");
+ inspect(update,new WeakSet());return true;
+}
