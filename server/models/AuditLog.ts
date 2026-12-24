@@ -2,7 +2,7 @@ import mongoose, { Schema } from 'mongoose';
 import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertAuditLogMutationForbidden, assertAuditLogSaveAllowed } from '../auditLogIntegrityPolicy.mjs';
-const AuditLogSchema = new Schema({ actorId:{type:Schema.Types.ObjectId,ref:'Account'}, action:{type:String,required:true}, targetType:String, targetId:String, metadata:{type:Schema.Types.Mixed}, ip:String },{timestamps:true});
+const AuditLogSchema = new Schema({ actorId:{type:Schema.Types.ObjectId,ref:'Account',immutable:true}, action:{type:String,required:true}, targetType:{type:String,immutable:true}, targetId:{type:String,immutable:true}, metadata:{type:Schema.Types.Mixed}, ip:String },{timestamps:true});
 AuditLogSchema.plugin(tenantIsolationPlugin);
 
 // Audit events are append-only. Correcting a mistake requires a compensating
