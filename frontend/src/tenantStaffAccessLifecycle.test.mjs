@@ -42,3 +42,32 @@ test("tenant and audit scope are mandatory and permissions are role-scoped", () 
   assert.equal(hasTenantPermission(active, "deployment.manage"), false);
   assert.equal(hasTenantPermission({ ...active, status: "suspended" }, "verification.review"), false);
 });
+
+
+test("tenant staff lifecycle rejects inherited and accessor-backed trust-boundary records before reading them", () => {
+  let getterCalls = 0;
+  const inheritedActor = Object.assign(Object.create({ role: "tenant_owner" }), { id: owner.id, tenantId: owner.tenantId });
+  const accessorCommand = Object.defineProperty({ membershipId: "m", userId: "u", role: "support_agent", expiresAt: "2026-12-21T12:00:00.000Z" }, "userId", {
+    enumerable: true, get() { getterCalls += 1; return "u"; },
+  });
+  assert.throws(() => createTenantStaffInvite(tenant, accessorCommand, owner, ctx), /ACCESSOR_TENANT_STAFF_COMMAND_REJECTED/);
+  const accessorActor = Object.defineProperty({ tenantId: owner.tenantId, role: owner.role }, "id", {
+    enumerable: true, get() { getterCalls += 1; return owner.id; },
+  });
+  assert.throws(() => createTenantStaffInvite(tenant, { membershipId: "m", userId: "u", role: "support_agent", expiresAt: "2026-12-21T12:00:00.000Z" }, accessorActor, ctx), /ACCESSOR_TENANT_STAFF_ACTOR_REJECTED/);
+  assert.throws(() => createTenantStaffInvite(tenant, { membershipId: "m", userId: "u", role: "support_agent", expiresAt: "2026-12-21T12:00:00.000Z" }, inheritedActor, ctx), /INVALID_TENANT_STAFF_ACTOR_RECORD/);
+  const accessorContext = Object.defineProperty({ ...ctx }, "inviteeEligible", {
+    enumerable: true, get() { getterCalls += 1; return true; },
+  });
+  assert.throws(() => createTenantStaffInvite(tenant, { membershipId: "m", userId: "u", role: "support_agent", expiresAt: "2026-12-21T12:00:00.000Z" }, owner, accessorContext), /ACCESSOR_TENANT_STAFF_CONTEXT_REJECTED/);
+  assert.equal(getterCalls, 0);
+});
+
+test("tenant permission checks fail closed for inherited or accessor-backed memberships", () => {
+  let calls = 0;
+  const inherited = Object.assign(Object.create({ status: "active", role: "tenant_owner" }), {});
+  const accessor = Object.defineProperty({}, "status", { enumerable: true, get() { calls += 1; return "active"; } });
+  assert.equal(hasTenantPermission(inherited, "tenant.read"), false);
+  assert.equal(hasTenantPermission(accessor, "tenant.read"), false);
+  assert.equal(calls, 0);
+});
