@@ -156,7 +156,8 @@ export function assertCrossBorderTransferAuthorized(proposal, assessment, contex
     }
     text(assessment.consentRecordId, "consent_record_id", 128);
     text(assessment.consentNoticeVersion, "consent_notice_version", 128);
-    date(assessment.consentCapturedAt, "consent_captured_at");
+    const consentCapturedAt = date(assessment.consentCapturedAt, "consent_captured_at");
+    if (consentCapturedAt > now) throw new Error("TRANSFER_CONSENT_NOT_YET_CAPTURED");
   }
   if (context.actorTenantId !== tenantId) throw new Error("TRANSFER_ACTOR_TENANT_MISMATCH");
   // The actor performing the transfer need not be the approver; the authenticated
