@@ -1,3 +1,5 @@
+- [Round463 account-integrity triage policy tests](./ROUND463_ACCOUNT_INTEGRITY_POLICY_TESTS_2026-12-24.md) — backend regression coverage for evidence validation, deduplication, thresholds and human-review-only recommendations.
+
 - [Round462 backend data-rights reviewer policy tests](./ROUND462_BACKEND_DATA_RIGHTS_REVIEW_POLICY_TESTS_2026-12-24.md) — adds direct backend regression tests for independent reviewer identity boundaries and ensures server-only changes trigger the existing build/test workflow.
 
 - [Round461 whole-ecosystem global research, implementation and parallel delivery](./ROUND461_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_IMPLEMENTATION_AND_PARALLEL_DELIVERY_2026-12-24.md) — current 644-entry main tree, 18-domain research map, fresh regulatory/security delta, implementation-versus-runtime boundaries, PR disposition, 16 parallel delivery tracks and production NO-GO decision.
