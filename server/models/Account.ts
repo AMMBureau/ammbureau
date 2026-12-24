@@ -3,7 +3,7 @@ import { tenantIsolationPlugin } from '../tenantContext.js';
 export type AMMBRole = 'master_admin' | 'admin' | 'chapter_admin' | 'candidate' | 'wali' | 'matchmaker' | 'counselor' | 'event_organizer';
 const AccountSchema = new Schema({
   email: { type: String, required: true, lowercase: true, trim: true },
-  tenantId: { type: Schema.Types.ObjectId, ref: 'Tenant', required: true, index: true },
+  tenantId: { type: Schema.Types.ObjectId, ref: 'Tenant', required: true, index: true, immutable: true },
   demoBatchId: { type: String, index: true },
   isDemoData: { type: Boolean, default: false, index: true },
   platformRole: { type: String, enum: ['none','platform_admin'], default: 'none', index: true },
