@@ -1,3 +1,7 @@
+## Round466 — independent data-rights reviewer and approver enforcement — 24 December 2026
+
+[Round466 report](./ROUND466_INDEPENDENT_DATA_RIGHTS_REVIEWER_APPROVER_2026-12-24.md). Adds separate reviewer/approver persistence, model guards, frontend lifecycle enforcement and regression tests. Authenticated staff-role enforcement, route/worker authorization, transactional audit/outbox, MongoDB runtime and actual export/erasure execution remain outstanding. Production remains **NO-GO**.
+
 ## Round465 — jurisdiction-versioned cross-border transfer assessment registry — 24 December 2026
 
 [Round465 report](./ROUND465_JURISDICTION_VERSIONED_TRANSFER_ASSESSMENT_2026-12-24.md). Adds a tenant-isolated transfer-assessment model, strict policy adapter, governing regime/rule-set version provenance and model/adapter/policy tests in tenant-query-safety CI. No authenticated approval route, transactional audit, expiry worker or universal outbound-transfer enforcement is established. Production remains **NO-GO**.
