@@ -534,4 +534,4 @@ The current recovered backlog has **97 requirement rows**, not 97 independently 
 
 ## Round491 — tenant-wide model bulk-write bypass protection (24 December 2026)
 
-Candidate PR extends explicit Mongoose Model.bulkWrite/Model.bulkSave denial from six lifecycle models to every tenant-owned model using the shared tenant-isolation plugin. The ineffective bulkWrite middleware hook is no longer treated as enforcement. Direct driver/collection writes and live MongoDB acceptance remain outstanding. See [Round491 report](docs/ROUND491_TENANT_WIDE_MODEL_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md).
+Merged PR #521 extends explicit Mongoose Model.bulkWrite/Model.bulkSave denial from six lifecycle models to every tenant-owned model using the shared tenant-isolation plugin. The ineffective bulkWrite middleware hook is no longer treated as enforcement. Direct driver/collection writes and live MongoDB acceptance remain outstanding. See [Round491 report](docs/ROUND491_TENANT_WIDE_MODEL_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md).
