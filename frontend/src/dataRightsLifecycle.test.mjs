@@ -213,3 +213,28 @@ test("data-rights lifecycle rejects custom-prototype actors and contexts", () =>
     /INVALID_CONTEXT_RECORD/,
   );
 });
+
+
+test("explicit null, undefined and malformed evaluation clocks fail closed", () => {
+  for (const suppliedNow of [null, undefined, "", "not-a-date", 0, "2026-12-20"]) {
+    assert.throws(
+      () => transitionDataRightsRequest(
+        request("access"),
+        { type: "start-review" },
+        officer,
+        { now: suppliedNow },
+      ),
+      /INVALID_NOW/,
+    );
+  }
+});
+
+test("an omitted evaluation clock uses a canonical server timestamp", () => {
+  const result = transitionDataRightsRequest(
+    request("access"),
+    { type: "start-review" },
+    officer,
+  );
+  assert.equal(new Date(result.updatedAt).toISOString(), result.updatedAt);
+  assert.equal(Number.isFinite(Date.parse(result.updatedAt)), true);
+});

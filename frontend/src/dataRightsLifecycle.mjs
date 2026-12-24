@@ -22,9 +22,15 @@ export function transitionDataRightsRequest(request, command, actor, context = {
   requireText(actor?.id, "actor_id");
   requireText(actor?.tenantId, "actor_tenant_id");
   if (actor.tenantId !== request.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
-  const now = context.now ?? new Date().toISOString();
+  // Use wall time only when the optional field is absent. Explicit null/undefined
+  // and malformed timestamps are invalid inputs, not an instruction to use now.
+  const nowDescriptor = Object.getOwnPropertyDescriptor(context, "now");
+  const now = nowDescriptor ? nowDescriptor.value : new Date().toISOString();
   requireText(now, "now");
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const nowMillis = Date.parse(now);
+  if (!Number.isFinite(nowMillis) || new Date(nowMillis).toISOString() !== now) {
+    throw new TypeError("INVALID_NOW");
+  }
   if (TERMINAL.has(request.status)) throw new Error("REQUEST_TERMINAL");
   const attempts = request.attempts === undefined ? 0 : request.attempts;
   if (!Number.isSafeInteger(attempts) || attempts < 0) throw new TypeError("INVALID_ATTEMPTS");
