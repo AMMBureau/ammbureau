@@ -41,7 +41,7 @@ export function assertTransferConsentLifecycle(input) {
   const capturedAt = time(value.capturedAt, "captured_at");
   const revokedAt = time(value.revokedAt, "revoked_at", true);
   const approvedAt = time(value.approvedAt, "approved_at", true);
-  const hasRevoker = typeof value.revokedBy === "string" && value.revokedBy.length > 0;
+  const hasRevoker = typeof value.revokedBy === "string" && value.revokedBy.trim().length > 0;
   if (value.revokedBy !== null && value.revokedBy !== undefined && !hasRevoker) {
     throw new TypeError("TRANSFER_CONSENT_REVOKER_INVALID");
   }
