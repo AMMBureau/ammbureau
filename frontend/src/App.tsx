@@ -62,10 +62,12 @@ function DiscoverCountryFilters({selectedCountries,setSelectedCountries}:{select
   <p className="country-preview-note" role="note">Preview only: selections are saved in this browser and restored after reopening. They are not synced to your member profile or applied to live discovery.</p>
   <p className="country-selection" aria-live="polite">{selectedCountries.length===0?"Any country selected — no country restriction.":selectedCountries.length+" selected: "+selectedCountries.map(code=>COUNTRIES.find(country=>country.code===code)?.name??code).join(", ")}</p>
   {selectedCountries.length>0&&<div className="selected-country-list" role="group" aria-label="Selected countries and territories">{selectedCountries.map(code=><button type="button" className="selected-country-chip" key={code} onClick={()=>toggleCountry(code)} aria-label={"Remove "+(COUNTRIES.find(country=>country.code===code)?.name??code)}>{COUNTRIES.find(country=>country.code===code)?.name??code}<span aria-hidden="true"> ×</span></button>)}</div>}
-  <div className="country-list" role="group" aria-label="Select countries and territories">
+  <p className="country-results-count" role="status" aria-live="polite">{visibleCountries.length} results out of {COUNTRIES.length} countries and territories. Scroll within the list to browse every result.</p>
+  <div className="country-list" role="region" aria-label="Country and territory results — scroll to browse" aria-describedby="country-list-help" tabIndex={0}>
    {visibleCountries.map(country=><label className="country-option" key={country.code}><input type="checkbox" checked={selectedCountries.includes(country.code)} onChange={()=>toggleCountry(country.code)}/><span>{country.name}</span><small>{country.code}</small></label>)}
    {visibleCountries.length===0&&<p className="country-empty" role="status">No countries or territories match that search.</p>}
   </div>
+  <p id="country-list-help" className="country-list-help">The results panel is independently scrollable. You can also focus it and use the arrow or Page Up/Page Down keys to browse.</p>
   <p className="country-footnote">Country and territory values use assigned ISO 3166-1 alpha-2 codes. The list includes 195 sovereign-state baseline entries and additional territories, dependencies and special areas; politically sensitive designations follow the ISO code labels.</p>
  </section>;
 }
