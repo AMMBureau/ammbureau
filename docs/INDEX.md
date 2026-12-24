@@ -1,3 +1,5 @@
+- [Round457 whole-ecosystem global research and implementation audit](./ROUND457_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AUDIT_2026-12-24.md) — refreshes the 18-domain global research map, live 639-entry tree, implementation/runtime boundaries, current PR disposition, unprotected-main governance risk and 16 parallel delivery tracks.
+
 - [Round456 Discover country preference persistence](./ROUND456_DISCOVERY_COUNTRY_PREFERENCE_PERSISTENCE_2026-12-24.md) — records PR #463, browser-local persistence, the three passing PR-head workflows and the explicit account/live-discovery integration boundary.
 
 - [Round455 live ecosystem research, implementation and frontend audit](./ROUND455_LIVE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AND_FRONTEND_AUDIT_2026-12-24.md) — refreshes the 18-domain research map and inspects the live React/Vite preview, 249-entry country catalogue, session-only discovery preferences, API transport contract, open implementation PRs and production gates.
