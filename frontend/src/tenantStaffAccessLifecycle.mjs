@@ -1,3 +1,4 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
 const ROLES = new Set(["tenant_owner", "tenant_admin", "chapter_admin", "moderator", "verification_reviewer", "support_agent", "billing_manager", "read_only"]);
 const PRIVILEGED = new Set(["tenant_owner", "tenant_admin", "chapter_admin", "moderator", "verification_reviewer", "billing_manager"]);
 const OWNER_ADMIN = new Set(["tenant_owner", "tenant_admin"]);
@@ -26,7 +27,10 @@ function requireOwner(actor) { if (!isOwner(actor)) throw new Error("TENANT_OWNE
  * never authorization evidence.
  */
 export function createTenantStaffInvite(tenant, command, actor, context = {}) {
-  if (!tenant || typeof tenant !== "object" || Array.isArray(tenant)) throw new TypeError("INVALID_TENANT");
+  assertPlainDataRecord(tenant, "tenant");
+  assertPlainDataRecord(command, "tenant_staff_command");
+  assertPlainDataRecord(actor, "tenant_staff_actor");
+  assertPlainDataRecord(context, "tenant_staff_context");
   text(tenant.id, "tenant_id"); scope(tenant.id, actor);
   if (!canManageStaff(actor)) throw new Error("STAFF_INVITE_NOT_ALLOWED");
   text(command?.membershipId, "membership_id"); text(command?.userId, "user_id");
@@ -46,7 +50,10 @@ export function createTenantStaffInvite(tenant, command, actor, context = {}) {
     updatedAt: createdAt, lastAuditEventId: context.auditEventId };
 }
 export function transitionTenantStaffMembership(record, command, actor, context = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_TENANT_STAFF_MEMBERSHIP");
+  assertPlainDataRecord(record, "tenant_staff_membership");
+  assertPlainDataRecord(command, "tenant_staff_command");
+  assertPlainDataRecord(actor, "tenant_staff_actor");
+  assertPlainDataRecord(context, "tenant_staff_context");
   for (const key of ["id", "tenantId", "userId", "role", "status"]) text(record[key], key);
   if (!ROLES.has(record.role)) throw new Error("INVALID_TENANT_STAFF_ROLE");
   scope(record.tenantId, actor); audit(context);
@@ -93,6 +100,7 @@ export function transitionTenantStaffMembership(record, command, actor, context 
   return next;
 }
 export function hasTenantPermission(membership, permission) {
-  if (!membership || membership.status !== "active" || !ROLES.has(membership.role) || typeof permission !== "string") return false;
+  try { assertPlainDataRecord(membership, "tenant_staff_membership"); } catch { return false; }
+  if (membership.status !== "active" || !ROLES.has(membership.role) || typeof permission !== "string") return false;
   return PERMISSIONS[membership.role].has(permission);
 }
