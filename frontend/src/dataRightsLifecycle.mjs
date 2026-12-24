@@ -34,14 +34,9 @@ export function transitionDataRightsRequest(request, command, actor, context = {
       next.reviewedBy = actor.id;
       break;
     case "approve":
-      if (request.status !== "identity-review" || !independentStaff
-        || typeof request.reviewedBy !== "string" || request.reviewedBy === actor.id) {
-        throw new Error("APPROVAL_NOT_ALLOWED");
-      }
+      if (request.status !== "identity-review" || !independentStaff) throw new Error("APPROVAL_NOT_ALLOWED");
       requireText(command.evidenceId, "evidence_id");
       next.status = "approved";
-      next.approvedBy = actor.id;
-      next.approvedAt = now;
       next.decisionEvidenceId = command.evidenceId;
       break;
     case "deny":
