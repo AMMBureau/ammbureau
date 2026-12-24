@@ -22,8 +22,8 @@ const EVIDENCE_REF = /^[A-Za-z0-9._:-]{8,128}$/;
 
 function readOwnDataProperty(record, key) {
   const descriptor = Object.getOwnPropertyDescriptor(record, key);
-  if (!descriptor || !Object.hasOwn(descriptor, 'value')) {
-    throw new TypeError(`Each account-integrity signal requires an own data property: ${key}.`);
+  if (!descriptor || !Object.hasOwn(descriptor, 'value') || descriptor.enumerable !== true) {
+    throw new TypeError(`Each account-integrity signal requires an own enumerable data property: ${key}.`);
   }
   return descriptor.value;
 }
@@ -68,6 +68,12 @@ export function evaluateAccountAbuseRisk(input = {}) {
     const prototype = Object.getPrototypeOf(signal);
     if (prototype !== Object.prototype && prototype !== null) {
       throw new TypeError('Each account-integrity signal must be a plain record.');
+    }
+    const signalFields = new Set(['code', 'corroborated', 'evidenceRef']);
+    for (const key of Reflect.ownKeys(signal)) {
+      if (typeof key !== 'string' || !signalFields.has(key)) {
+        throw new TypeError('Each account-integrity signal has unknown fields.');
+      }
     }
 
     // Do not accept inherited fields or accessors for security decisions.
