@@ -25,6 +25,10 @@ test('data-rights request model enforces independent reviewer and approver ident
   assert.match(source, /this\.accountId && this\.approvedBy/);
   assert.match(source, /String\(this\.accountId\) === String\(this\.approvedBy\)/);
   assert.match(source, /request subject cannot approve their own request/);
+  assert.match(source, /this\.approvedBy && !this\.reviewedBy/);
+  assert.match(source, /approval requires a recorded independent reviewer/);
+  assert.match(source, /this\.status === 'approved' && \(!this\.approvedBy \|\| !this\.approvedAt\)/);
+  assert.match(source, /require approver identity and timestamp/);
   assert.match(source, /String\(this\.reviewedBy\) === String\(this\.approvedBy\)/);
   assert.match(source, /reviewer and approver must be different accounts/);
 });
