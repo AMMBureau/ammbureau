@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
+import { assertErasureLegalHoldLifecycle } from '../erasureLegalHoldLifecyclePolicy.mjs';
 const ErasureLegalHoldSchema = new Schema({
   targetType: { type: String, enum: ['account', 'moderation_case', 'tenant'], required: true },
   targetId: { type: String, required: true, maxlength: 80 },
@@ -12,5 +13,19 @@ const ErasureLegalHoldSchema = new Schema({
   releaseReason: { type: String, trim: true, maxlength: 1000 },
 }, { timestamps: true });
 ErasureLegalHoldSchema.plugin(tenantIsolationPlugin);
+ErasureLegalHoldSchema.pre('validate', function (this: any) {
+  try {
+    assertErasureLegalHoldLifecycle({
+      active: this.active,
+      createdAt: this.createdAt,
+      expiresAt: this.expiresAt,
+      releasedBy: this.releasedBy ? String(this.releasedBy) : undefined,
+      releasedAt: this.releasedAt,
+      releaseReason: this.releaseReason,
+    });
+  } catch (error) {
+    this.invalidate('active', error instanceof Error ? error.message : 'Legal-hold lifecycle evidence is invalid.');
+  }
+});
 ErasureLegalHoldSchema.index({ tenantId: 1, targetType: 1, targetId: 1, active: 1 });
 export default mongoose.models.ErasureLegalHold || mongoose.model('ErasureLegalHold', ErasureLegalHoldSchema);
