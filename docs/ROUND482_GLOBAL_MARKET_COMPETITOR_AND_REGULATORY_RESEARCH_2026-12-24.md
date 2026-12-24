@@ -113,3 +113,40 @@ No legal approval, full application operational status, production readiness or 
 - SingleMuslim privacy/security: https://singlemuslim.com/page/privacy_security
 
 Research note: competitor feature statements are self-published claims; no independent account testing was performed. Legal summaries require local counsel review before product rules or transfer decisions are finalized.
+
+## Round484 regulatory delta — 24 December 2026
+
+This dated delta adds developments published after or not fully captured in the initial Round482 review. It does not replace the underlying legislation or a formal legal opinion.
+
+### Kenya — September 2026 ODPC guidance and EU adequacy process
+
+The ODPC's September 2026 *Guidance Notes for Cross-border Data Transfers* gives more detailed operational content to the transfer pathways. In particular, legal instruments containing appropriate safeguards should identify the recipient country or countries, define roles and obligations, address onward-transfer restrictions, rights, audits, breach notification, deletion/return and dispute resolution. The guidance also identifies DPIAs as a critical part of high-risk transfer assessment. See the [official ODPC September 2026 guidance](https://odpc.go.ke/wp-content/uploads/2026/09/ODPC-%E2%80%93-Guidance-Notes-for-Cross-border-Data-Transfers.pdf).
+
+On 16 November 2026, legal reporting described the conclusion of technical talks on a Kenya–EU mutual adequacy arrangement, with formal adoption steps still to follow. This is **not an adopted adequacy decision** on the evidence reviewed here. AMMB must not treat Kenya or the EU as adequacy-approved for the other until the competent authorities formally adopt and publish the relevant decisions. Even after adoption, adequacy would not remove other GDPR/Kenya DPA obligations or onward-transfer controls. See [Bowmans, 16 November 2026](https://bowmanslaw.com/insights/kenya-personal-data-without-borders-what-the-kenya-eu-adequacy-deal-means-for-your-business/).
+
+### United Kingdom — transfer-risk terminology and guidance update
+
+The UK ICO's international-transfer guidance was updated on 5 November 2026 to reflect terminology introduced by the Data (Use and Access) Act: the transfer risk assessment is referred to in UK legislation as a **data protection test**. AMMB's UK rule set should version the applicable statutory terminology, assessment criteria, guidance date and transfer mechanism instead of hard-coding older labels. See [ICO — Completing a transfer risk assessment](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/completing-a-transfer-risk-assessment/).
+
+### EU — onward-transfer safeguard interoperability
+
+A November 2026 legal update reports EDPB Statement 3/2026 on additional contractual safeguards for onward transfers under EU Standard Contractual Clauses, including specified Council of Europe and Ibero-American model clauses, subject to their applicability and conditions. AMMB should represent the actual transfer instrument, recipient roles, onward-transfer chain, jurisdictional applicability and version rather than assuming all model clauses are interchangeable. See [Stephenson Harwood, November 2026](https://www.shlegal.com/insights/data-and-cyber-update-november-2026/). Confirm the primary EDPB/Commission text before encoding a legal rule.
+
+### African regional developments
+
+A November 2026 regional privacy update reports adoption by the ECOWAS Authority of a Revised Supplementary Act on Personal Data Protection on 19 July 2026 and reports related cloud/data-governance initiatives in several African states. These developments require country-by-country and instrument-status verification before they are treated as binding rules for an AMMB deployment. See [TechHive Advisory — Bimonthly Update on Privacy in Africa](https://www.techhiveadvisory.africa/insights/bimonthly-update-on-privacy-in-africa-july-august-2026).
+
+### Engineering changes required
+
+1. Transfer rules need jurisdiction-specific effective dates and source provenance.
+2. Transfer records must include source country, destination country, recipient legal identity, controller/processor role, data categories and sensitivity, purpose, legal basis, necessity, safeguards, instrument version, onward recipients, DPIA/data protection test, expiry and evidence references.
+3. Onward transfer is a separate edge in the transfer graph, not a boolean attribute on the initial transfer.
+4. Consent must be scoped to the specific transfer and recipient where required, with capture, withdrawal and supersession evidence.
+5. The registry must fail closed when recipient, jurisdiction, applicable rule version or safeguard evidence is missing or stale.
+6. Adequacy status must be sourced from a formal, current authority decision; announcements or completed technical talks are not adoption.
+7. Audit events must record policy version and evidence identifiers without storing raw identity documents, secrets or unnecessary sensitive payloads.
+
+### Source status and limitations
+
+The Kenya ODPC document is an official regulator publication. The UK ICO page is official regulator guidance. The Kenya–EU adequacy process and EU onward-transfer interpretation are described in legal-sector commentary and should be checked against final official decisions/statements before implementation as binding rules. The ECOWAS and wider Africa update is secondary reporting and is a research lead, not a substitute for the adopted instrument text.
+
