@@ -1,3 +1,7 @@
+## Round472 — live whole-ecosystem continuation and post-merge verification — 24 December 2026
+
+[Round472 report](./ROUND472_LIVE_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md). PRs #478, #479 and #480 are merged. PR #480 exact-head checks and all five post-merge checks passed on `b608b29e8716c62a87d361404e5744e16056d99f`. The report reaffirms the 18-domain global research baseline, 16 parallel delivery tracks, focused implementation boundaries, 0/97 production-certified requirements and production NO-GO.
+
 ## Round471 — account-risk input-integrity hardening — 24 December 2026
 
 [Round471 report](./ROUND471_ACCOUNT_RISK_INPUT_INTEGRITY_2026-12-24.md). The account-integrity triage helper now validates the top-level context and signal array without invoking caller getters or custom iterators. Existing human-review-only behavior remains. This does not authenticate evidence producers or authorize account action.
