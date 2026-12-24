@@ -97,3 +97,15 @@ test("requires approved DPIA for high-risk assessments through the policy gate",
     /TRANSFER_DPIA_NOT_APPROVED/,
   );
 });
+
+test("rejects custom and symbol properties on assessment arrays", () => {
+  const custom = snapshot();
+  custom.dataCategories = ["contact-details"];
+  custom.dataCategories.extra = "identity-document";
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(custom), /INVALID_DATA_CATEGORY/);
+
+  const symbol = snapshot();
+  symbol.processorIds = ["mail-provider-01"];
+  symbol.processorIds[Symbol("untrusted")] = "other-provider";
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(symbol), /INVALID_PROCESSOR_ID/);
+});
