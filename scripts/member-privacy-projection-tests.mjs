@@ -73,7 +73,6 @@ test('legacy field flags remain supported only when structured visibility is abs
     bio: 'opted in biography',
     country: 'Kenya',
     discoveryBioVisible: true,
-    discoveryFieldVisibility: undefined,
   });
   assert.deepEqual(result, { _id: 'm3', displayName: 'Member', bio: 'opted in biography' });
 });
