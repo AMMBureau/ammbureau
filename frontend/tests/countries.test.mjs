@@ -5,7 +5,7 @@ import { COUNTRIES, searchCountries } from "../src/countries.mjs";
 test("Discover exposes the full country result count and a keyboard-scrollable results region", () => {
   const appSource = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
   const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
-  assert.match(appSource, /visibleCountries\.length out of \{COUNTRIES\.length\} countries and territories/);
+  assert.match(appSource, /\\{visibleCountries\\.length\\} results out of \\{COUNTRIES\\.length\\} countries and territories/);
   assert.match(appSource, /role="region" aria-label="Country and territory results — scroll to browse"[^>]*tabIndex=\{0\}/);
   assert.match(appSource, /country-list-help/);
   assert.match(styles, /max-height:min\(60vh,640px\)/);
