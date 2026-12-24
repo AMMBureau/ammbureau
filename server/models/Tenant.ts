@@ -10,6 +10,6 @@ const TenantSchema = new Schema({
   featureFlags: { type: Map, of: Boolean, default: {} },
   subscriptionPlan: { type: String, enum: ['free','community','growth','enterprise'], default: 'free' },
   dataRegion: { type: String, default: 'global' },
-  createdByPlatformAccountId: { type: Schema.Types.ObjectId, ref: 'Account' },
+  createdByPlatformAccountId: { type: Schema.Types.ObjectId, ref: 'Account', immutable: true },
 }, { timestamps: true });
 export default mongoose.models.Tenant || mongoose.model('Tenant', TenantSchema);
