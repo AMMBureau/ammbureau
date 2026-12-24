@@ -3,12 +3,12 @@ import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.m
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertNotificationOutboxLifecycle, assertNoNotificationOutboxLifecycleQueryUpdate } from '../notificationOutboxLifecyclePolicy.mjs';
 const NotificationOutboxSchema = new Schema({
-  recipientAccountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true },
+  recipientAccountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true, immutable: true },
   category: { type: String, enum: ['introduction', 'wali', 'counseling', 'event', 'security', 'system'], required: true, index: true },
   title: { type: String, trim: true, maxlength: 140, required: true },
   body: { type: String, trim: true, maxlength: 2000, required: true },
   actionUrl: { type: String, trim: true, maxlength: 300 },
-  idempotencyKey: { type: String, trim: true, maxlength: 180, required: true },
+  idempotencyKey: { type: String, trim: true, maxlength: 180, required: true, immutable: true },
   readAt: Date,
   emailStatus: { type: String, enum: ['pending', 'processing', 'sent', 'skipped', 'failed'], default: 'pending', index: true },
   emailAttempts: { type: Number, default: 0 }, emailLastAttemptAt: Date,
