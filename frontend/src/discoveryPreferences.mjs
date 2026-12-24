@@ -13,8 +13,9 @@ function getLocalStorage() {
 
 /** Read browser-local preview preferences. Invalid, stale or unavailable storage safely falls back to no restriction. */
 export function readCountryPreferences(storage = getLocalStorage()) {
-  if (!storage || typeof storage.getItem !== "function") return [];
+  if (!storage) return [];
   try {
+    if (typeof storage.getItem !== "function") return [];
     const raw = storage.getItem(DISCOVERY_COUNTRY_PREFERENCES_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
@@ -27,8 +28,9 @@ export function readCountryPreferences(storage = getLocalStorage()) {
 
 /** Persist only recognized ISO alpha-2 codes in browser-local storage; this is not account or server persistence. */
 export function writeCountryPreferences(codes, storage = getLocalStorage()) {
-  if (!storage || typeof storage.setItem !== "function") return false;
+  if (!storage) return false;
   try {
+    if (typeof storage.setItem !== "function") return false;
     const normalized = [...new Set((Array.isArray(codes) ? codes : [])
       .filter((code) => typeof code === "string" && VALID_CODES.has(code)))].sort();
     storage.setItem(DISCOVERY_COUNTRY_PREFERENCES_KEY, JSON.stringify(normalized));
