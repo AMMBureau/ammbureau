@@ -29,7 +29,6 @@ export function hasUnsafeTenantAggregation(pipeline) {
   const active = new Set();
   const inspect = (value) => {
     if (typeof value === 'function') return true;
-    if (typeof value === 'function') return true;
     if (!value || typeof value !== 'object') return false;
     if (active.has(value)) return true;
     active.add(value);
@@ -77,6 +76,15 @@ export function hasUnsafeTenantAggregation(pipeline) {
 
 const PROTECTED_TENANT_FIELDS = new Set(['tenantId', 'demoBatchId', 'isDemoData']);
 
+function isSafeTenantUpdateScalar(value) {
+  if (value instanceof Date || value instanceof RegExp) return true;
+  const prototype = Object.getPrototypeOf(value);
+  const ctor = prototype && Object.getOwnPropertyDescriptor(prototype, 'constructor');
+  const ctorName = ctor && Object.hasOwn(ctor, 'value') ? ctor.value?.name : undefined;
+  return typeof ctorName === 'string' &&
+    /^(ObjectId|Decimal128|Long|Binary|Timestamp|UUID|Int32|Double|MinKey|MaxKey|BSONRegExp)$/.test(ctorName);
+}
+
 function ownArrayDataEntries(value) {
   if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return null;
   const keys = Reflect.ownKeys(value);
@@ -104,8 +112,9 @@ function hasNestedProtectedField(value, allowRootProtectedFields = false, seen =
     entries = ownDataEntries(value);
     if (!entries) return true;
   } else {
+    const safeScalar = isSafeTenantUpdateScalar(value);
     seen.delete(value);
-    return false;
+    return !safeScalar;
   }
   for (const [field, nested] of entries) {
     const pathParts = String(field).split('.');
