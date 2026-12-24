@@ -26,7 +26,7 @@ function inspect(value,seen){
   }
   seen.delete(value);return;
  }
- if(!plain(value))throw new TypeError("OUTBOX_UPDATE_OBJECT_INVALID");
+ if(!plain(value)){seen.delete(value);return;}
  for(const key of Reflect.ownKeys(value)){
   if(typeof key!=="string")throw new TypeError("OUTBOX_UPDATE_SYMBOL_KEY_INVALID");
   const descriptor=Object.getOwnPropertyDescriptor(value,key);
