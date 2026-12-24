@@ -1,3 +1,7 @@
+## Round477 — global research refresh and account-integrity signal hardening
+
+[Round477 report](docs/ROUND477_GLOBAL_RESEARCH_IMPLEMENTATION_AND_ACCOUNT_INTEGRITY_2026-12-24.md). PR #492 merged at `955d2c422e11ab10c77772301b34e6baf5df4db7`: account-integrity signal records now reject hidden/accessor-backed and unexpected properties; the policy remains human-review-only. All five exact-head checks passed. The report refreshes Uganda/Kenya cross-border transfer controls, the EU AI Act timeline and identity/security assurance references. Post-merge checks were pending at report creation. All 97 production requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
+
 ## Round476 — tenant update and Discover country-list remediation
 
 [Round476 report](docs/ROUND476_TENANT_UPDATE_AND_DISCOVERY_COUNTRY_LIST_REMEDIATION_2026-12-24.md). PR #489 merged after five exact-head and five post-merge checks passed; nested custom tenant-update values are rejected. PR #490 merged after five exact-head checks passed; Discover now exposes the full 249-entry catalogue with a keyboard-scrollable results region. Post-merge frontend, tenant/privacy and recovery-artifact checks passed; the recovery documentation invariant check was still running at report time. These changes do not make discovery live or establish full tenant runtime acceptance. Production remains **NO-GO**.

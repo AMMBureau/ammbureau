@@ -1,3 +1,7 @@
+## Round477 — global research and account-integrity signal hardening (24 December 2026)
+
+[Round477 report](./ROUND477_GLOBAL_RESEARCH_IMPLEMENTATION_AND_ACCOUNT_INTEGRITY_2026-12-24.md) — refreshed Uganda/Kenya transfer guidance, EU AI Act application timeline and assurance references; PR #492 merged after five exact-head checks passed. Account-integrity signal inputs now reject hidden and unexpected properties; the helper remains human-review-only. Post-merge checks were pending at report creation. Production remains **NO-GO**.
+
 ## Round476 — tenant update and Discover country-list remediation (24 December 2026)
 
 [Round476 report](./ROUND476_TENANT_UPDATE_AND_DISCOVERY_COUNTRY_LIST_REMEDIATION_2026-12-24.md) — PR #489 merged after five exact-head and five post-merge checks passed; custom nested update objects now fail closed. PR #490 merged after five final exact-head checks passed; Discover country results have an explicit count, scroll affordance and keyboard-focusable region. The selector remains preview-only and live discovery remains unintegrated. Production remains **NO-GO**.
