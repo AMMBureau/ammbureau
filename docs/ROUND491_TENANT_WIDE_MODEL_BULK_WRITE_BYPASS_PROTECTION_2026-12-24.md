@@ -2,7 +2,7 @@
 
 **Date:** 24 December 2026  
 **Repository:** AMMBureau/ammbureau  
-**Status:** Candidate PR pending CI; no production data changed.
+**Status:** Merged in PR #521; no production data changed.
 
 ## Finding
 
@@ -10,7 +10,7 @@ The tenant-isolation plugin registered `schema.pre('bulkWrite')` and described t
 
 ## Remediation candidate
 
-This candidate extends fail-closed model-static overrides to every schema that applies `tenantIsolationPlugin`:
+Merged PR #521 extends fail-closed model-static overrides to every schema that applies `tenantIsolationPlugin`:
 - `bulkWrite`
 - `bulkSave`
 
@@ -29,4 +29,4 @@ The plugin is the common tenant boundary for tenant-owned models, while the glob
 
 ## Verification and release
 
-Required CI must pass on the exact PR head, followed by post-merge main workflows. Live MongoDB replica-set tests and a source-wide direct-driver access audit remain necessary. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+All three exact-head required workflows passed: frontend build/tests, tenant query safety and recovery governance. Post-merge main workflows were queued at the time of this report update and must be checked separately. Live MongoDB replica-set tests and a source-wide direct-driver access audit remain necessary. PR #521 merged as `782df0cc72eafe83fa5f63e680310eb7304bafae`. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
