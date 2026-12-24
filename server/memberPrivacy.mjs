@@ -70,11 +70,13 @@ export function projectDiscoverableMember(member) {
   // If a field-visibility setting is present but malformed, deny all optional
   // disclosure. Legacy flags are a compatibility fallback only when the
   // structured visibility setting is genuinely absent, never when corrupted.
-  const visibility = visibilityEntry.present
-    ? (visibilityEntry.valid && isRecordObject(visibilityEntry.value)
+  const visibilityInvalid = visibilityEntry.present
+    && (!visibilityEntry.valid || !isRecordObject(visibilityEntry.value));
+  const visibility = visibilityInvalid
+    ? Object.create(null)
+    : (visibilityEntry.valid && isRecordObject(visibilityEntry.value)
       ? visibilityEntry.value
-      : Object.create(null))
-    : null;
+      : null);
   const legacy = {
     bio: ownBoolean(source, 'discoveryBioVisible'),
     deenValues: ownBoolean(source, 'discoveryDeenVisible'),
@@ -95,9 +97,11 @@ export function projectDiscoverableMember(member) {
     // A present but malformed field-level setting is an explicit denial.
     // Inherited and accessor-backed values never establish member consent.
     const setting = visibility ? readOwnData(visibility, field) : { present: false, valid: false };
-    const optedIn = visibility !== null
-      ? setting.present && setting.valid && setting.value === true
-      : legacy[field] === true;
+    const optedIn = visibilityInvalid
+      ? false
+      : setting.present
+        ? setting.valid && setting.value === true
+        : legacy[field] === true;
     if (!optedIn) continue;
 
     const value = readOwnData(source, field);
