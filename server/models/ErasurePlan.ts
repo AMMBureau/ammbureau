@@ -61,7 +61,7 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
 ErasurePlanSchema.index({ tenantId: 1, requestId: 1, createdAt: -1 });
 ErasurePlanSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('ErasurePlan'); });
 ErasurePlanSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('ErasurePlan'); });
-for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete'] as const) {
+for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
   ErasurePlanSchema.pre(operation, function () {
     throw new Error('ERASUREPLAN_LIFECYCLE_DELETE_FORBIDDEN');
   });
