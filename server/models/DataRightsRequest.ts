@@ -1,4 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
+import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertDataRightsLifecycle } from '../dataRightsLifecyclePolicy.mjs';
 import { assertNoDataRightsLifecycleQueryUpdate } from '../lifecycleQueryUpdatePolicy.mjs';
@@ -56,4 +57,6 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
   });
 }
 
+DataRightsRequestSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('DataRightsRequest'); });
+DataRightsRequestSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('DataRightsRequest'); });
 export default mongoose.models.DataRightsRequest || mongoose.model('DataRightsRequest', DataRightsRequestSchema);
