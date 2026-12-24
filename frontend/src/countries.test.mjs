@@ -69,3 +69,16 @@ test("country matching is locale-independent for ASCII names and ISO codes", () 
   const source = readFileSync(new URL("./countries.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(source, /toLocaleLowerCase/);
 });
+
+
+test("Discover lets members expand the full country and territory catalogue without an inner scroll limit", () => {
+  const appSource = readFileSync(new URL("./App.tsx", import.meta.url), "utf8");
+  const cssSource = readFileSync(new URL("./styles.css", import.meta.url), "utf8");
+  assert.match(appSource, /showAllCountries/);
+  assert.match(appSource, /Show all countries/);
+  assert.match(appSource, /aria-expanded=\{showAllCountries\}/);
+  assert.match(appSource, /aria-controls="discover-country-results"/);
+  assert.match(appSource, /className=\{showAllCountries\?"country-list expanded":"country-list"\}/);
+  assert.match(cssSource, /\.country-list\.expanded\{max-height:none;overflow:visible\}/);
+  assert.equal(COUNTRIES.length, 249);
+});
