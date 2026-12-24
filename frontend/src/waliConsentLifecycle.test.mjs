@@ -70,11 +70,19 @@ test("scope arrays reject sparse arrays and accessor-backed elements", () => {
   Object.defineProperty(accessor, "0", { enumerable: true, get() { throw new Error("getter must not run"); } });
   assert.throws(() => step(base(), "send", member, { scopes: accessor }), /INVALID_WALI_CONSENT_SCOPES/);
 });
+test("accepted Wali consent expires at its invitation deadline and missing expiry fails closed", () => {
+  const accepted = { status: "accepted", expiresAt: future, grantedScopes: ["review-introductions"] };
+  assert.equal(hasWaliConsent(accepted, "review-introductions", now), true);
+  assert.equal(hasWaliConsent(accepted, "review-introductions", "2026-12-26T00:00:00.000Z"), false);
+  assert.equal(hasWaliConsent({ ...accepted, expiresAt: "invalid" }, "review-introductions", now), false);
+  assert.equal(hasWaliConsent({ status: "accepted", grantedScopes: ["review-introductions"] }, "review-introductions", now), false);
+});
+
 test("consent query fails closed for malformed, accessor-backed and sparse grant records", () => {
-  assert.equal(hasWaliConsent({ status: "accepted", grantedScopes: ["review-introductions"] }, "review-introductions"), true);
+  assert.equal(hasWaliConsent({ status: "accepted", expiresAt: future, grantedScopes: ["review-introductions"] }, "review-introductions", now), true);
   const accessor = Object.defineProperty({ status: "accepted" }, "grantedScopes", { enumerable: true, get() { throw new Error("getter must not run"); } });
-  assert.equal(hasWaliConsent(accessor, "review-introductions"), false);
+  assert.equal(hasWaliConsent(accessor, "review-introductions", now), false);
   const sparse = ["review-introductions"];
   sparse.length = 2;
-  assert.equal(hasWaliConsent({ status: "accepted", grantedScopes: sparse }, "review-introductions"), false);
+  assert.equal(hasWaliConsent({ status: "accepted", expiresAt: future, grantedScopes: sparse }, "review-introductions", now), false);
 });
