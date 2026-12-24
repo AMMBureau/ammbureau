@@ -1,3 +1,5 @@
+- [Round451 whole ecosystem global research and live implementation audit](./ROUND451_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-23.md) — 18-domain research map, jurisdiction baseline, live implementation/runtime distinctions, PR/CI snapshot, new Wali consent-expiry finding and parallel delivery tracks.
+
 # Round444 — Africa cross-border data and ecosystem research update (22 December 2026)
 
 - [Round444 Africa cross-border data and ecosystem research update](./ROUND444_AFRICA_CROSS_BORDER_DATA_AND_ECOSYSTEM_RESEARCH_UPDATE_2026-12-22.md) — late-2026 EAC/IGAD regional developments, Kenya ODPC transfer guidance, Uganda Regulation 30 implications, and MAC/MAD transfer-registry requirements.
