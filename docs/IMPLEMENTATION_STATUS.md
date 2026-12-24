@@ -72,7 +72,7 @@
 
 ## Round468 — live whole-ecosystem global research and implementation audit — 24 December 2026
 
-[Round468 report](./ROUND468_LIVE_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_2026-12-24.md). Live main baseline `25fba2caef7499d2f2c8d36addbca36a1de574ab`; 656-entry recursive tree. PRs #472, #474, #475 and #476 merged with exact-head checks passing; PR #476 post-merge frontend build, tenant-query-safety, tenant/privacy contracts, recovery documentation and Round118/123 integrity all passed. PRs #452/#455/#458 and conflicted intermediate #473 closed as superseded. The report refreshes all 18 global research domains, current module implementation/runtime boundaries and 16 parallel tracks. Main remains unprotected. PR #519 merged at `9903a42187aae7a6009e55e8a3bfc666b09daca3`; all five exact-head checks passed. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+[Round468 report](./ROUND468_LIVE_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_2026-12-24.md). Live main baseline `25fba2caef7499d2f2c8d36addbca36a1de574ab`; 656-entry recursive tree. PRs #472, #474, #475 and #476 merged with exact-head checks passing; PR #476 post-merge frontend build, tenant-query-safety, tenant/privacy contracts, recovery documentation and Round118/123 integrity all passed. PRs #452/#455/#458 and conflicted intermediate #473 closed as superseded. The report refreshes all 18 global research domains, current module implementation/runtime boundaries and 16 parallel tracks. Main remains unprotected. PR #519 merged at `9903a42187aae7a6009e55e8a3bfc666b09daca3`; all five exact-head checks passed. PR #521 merged as `782df0cc72eafe83fa5f63e680310eb7304bafae`. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
 
 ## Round467 — backend Wali consent expiry and scope persistence — 24 December 2026
 
@@ -836,9 +836,9 @@ See [Round361 report](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-2
 
 ## Round491 — tenant-wide model bulk-write bypass protection — 24 December 2026
 
-- Candidate PR adds explicit Mongoose model-static `bulkWrite` and `bulkSave` denials inside the shared tenant-isolation plugin, covering every tenant-owned model that applies the plugin rather than only the six lifecycle models previously guarded.
+- Merged PR #521 adds explicit Mongoose model-static `bulkWrite` and `bulkSave` denials inside the shared tenant-isolation plugin, covering every tenant-owned model that applies the plugin rather than only the six lifecycle models previously guarded.
 - The previous `schema.pre('bulkWrite')` hook is not relied on because Mongoose Model.bulkWrite does not execute ordinary middleware.
-- Shared policy tests and tenant-model registration checks are added to recovery governance.
+- Shared policy tests and tenant-model registration checks are included in recovery governance. All three exact-head required workflows passed; post-merge main workflows were queued at report time.
 - Direct collection/driver writes, connection-level operations, administrator access, alternate connections and live MongoDB acceptance remain outside this boundary.
 - Evidence: [Round491 tenant-wide model bulk-write bypass protection](./ROUND491_TENANT_WIDE_MODEL_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md).
 - All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.

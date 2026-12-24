@@ -850,4 +850,4 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 
 ## Round491 — tenant-wide model bulk-write bypass protection (24 December 2026)
-- [Round491 tenant-wide model bulk-write bypass protection](./ROUND491_TENANT_WIDE_MODEL_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md) — documents explicit model-static bulkWrite/bulkSave denials in the shared tenant plugin, policy tests, model registration coverage and direct-driver/runtime limitations.
+- [Round491 tenant-wide model bulk-write bypass protection](./ROUND491_TENANT_WIDE_MODEL_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md) — records merged PR #521's explicit model-static bulkWrite/bulkSave denials in the shared tenant plugin, policy tests, model registration coverage and direct-driver/runtime limitations.
