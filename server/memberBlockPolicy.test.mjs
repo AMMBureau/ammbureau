@@ -24,6 +24,17 @@ test("a persisted block denies access in either direction", () => {
   );
 });
 
+test("multiple valid same-tenant records are evaluated without treating numeric indices as malformed", () => {
+  const unrelated = record({ blockerId: "account-c", blockedAccountId: "account-d" });
+  const unrelatedAgain = record({ blockerId: "account-e", blockedAccountId: "account-f" });
+  assert.equal(areAccountsBlockedByRecords([unrelated, unrelatedAgain], tenantId, accountAId, accountBId), false);
+  assert.equal(areAccountsBlockedByRecords([unrelated, record()], tenantId, accountAId, accountBId), true);
+  assert.equal(
+    areAccountsBlockedByRecords([unrelated, record({ blockerId: accountBId, blockedAccountId: accountAId })], tenantId, accountAId, accountBId),
+    true,
+  );
+});
+
 test("unrelated records in the same tenant do not block this pair", () => {
   assert.equal(
     areAccountsBlockedByRecords([record({ blockerId: "account-c", blockedAccountId: "account-d" })], tenantId, accountAId, accountBId),
