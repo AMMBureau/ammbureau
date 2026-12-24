@@ -1,3 +1,9 @@
+# Round463 — account-integrity policy regression coverage (24 December 2026)
+
+[Round463 report](docs/ROUND463_ACCOUNT_INTEGRITY_POLICY_TESTS_2026-12-24.md). Adds server-side triage policy tests; this is not live abuse detection or automated enforcement. Production remains **NO-GO**.
+
+---
+
 # Round462 — backend privacy reviewer regression coverage (24 December 2026)
 
 [Round462 report](docs/ROUND462_BACKEND_DATA_RIGHTS_REVIEW_POLICY_TESTS_2026-12-24.md). Adds backend policy tests and makes server-only changes trigger the existing build/test workflow. The policy remains a pure guard; authenticated route and durable workflow enforcement are still outstanding. Production remains **NO-GO**.
