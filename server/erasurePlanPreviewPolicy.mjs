@@ -21,10 +21,17 @@ export function assertNoErasurePlanExecutionQueryUpdate(update){
  const seen=new WeakSet();
  function inspect(v){
   if(!v||typeof v!=="object")return;
+  if(v instanceof Date)return;
   if(seen.has(v))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_CYCLE");
   seen.add(v);
-  if(Array.isArray(v)){for(const item of v)inspect(item);seen.delete(v);return;}
-  if(!plain(v)){seen.delete(v);return;}
+  if(Array.isArray(v)){
+   if(Object.getPrototypeOf(v)!==Array.prototype)throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID");
+   const keys=Reflect.ownKeys(v);
+   if(keys.some(k=>k!=="length"&&(typeof k!=="string"||!/^(0|[1-9]\\d*)$/.test(k))))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID");
+   for(let i=0;i<v.length;i++){const d=Object.getOwnPropertyDescriptor(v,String(i));if(!d||!Object.hasOwn(d,"value")||!d.enumerable)throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");inspect(d.value);}
+   seen.delete(v);return;
+  }
+  if(!plain(v))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_OBJECT_INVALID");
   for(const key of Reflect.ownKeys(v)){
    if(typeof key!=="string")throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_KEY_INVALID");
    const d=Object.getOwnPropertyDescriptor(v,key);
