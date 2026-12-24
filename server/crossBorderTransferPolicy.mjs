@@ -100,6 +100,9 @@ export function assertCrossBorderTransferAuthorized(proposal, assessment, contex
   plainRecord(proposal, "INVALID_TRANSFER_PROPOSAL");
   plainRecord(assessment, "INVALID_TRANSFER_ASSESSMENT");
   plainRecord(context, "INVALID_TRANSFER_CONTEXT");
+  rejectUnknownFields(proposal, PROPOSAL_FIELDS, "TRANSFER_PROPOSAL_FIELDS_INVALID");
+  rejectUnknownFields(assessment, ASSESSMENT_FIELDS, "TRANSFER_ASSESSMENT_FIELDS_INVALID");
+  rejectUnknownFields(context, CONTEXT_FIELDS, "TRANSFER_CONTEXT_FIELDS_INVALID");
   requireOwnFields(proposal, [
     "tenantId", "originCountry", "destinationCountry", "recipientId",
     "purpose", "dataCategories", "processorIds",
