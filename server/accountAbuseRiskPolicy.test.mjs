@@ -38,3 +38,29 @@ test("keeps evidence immutable and recommendations human-reviewed only", () => {
  const r=evaluateAccountAbuseRisk({signals:[signal("credential_stuffing_pattern")]});
  assert.equal(Object.isFrozen(r.evidence[0]),true); assert.equal(r.automatedEnforcement,false); assert.equal(r.action,"human_review_only");
 });
+
+
+test("rejects accessor-backed and inherited top-level input without invoking getters", () => {
+ let calls = 0;
+ const accessor = {};
+ Object.defineProperty(accessor, "signals", { enumerable: true, get() { calls += 1; return []; } });
+ assert.throws(() => evaluateAccountAbuseRisk(accessor), /context fields are invalid/);
+ assert.equal(calls, 0);
+ const inherited = Object.create({ signals: [] });
+ assert.throws(() => evaluateAccountAbuseRisk(inherited), /context must be a plain record/);
+ assert.throws(() => evaluateAccountAbuseRisk({ extra: true }), /context fields are invalid/);
+});
+
+test("rejects sparse, accessor-backed and overridden signal arrays", () => {
+ const sparse = [];
+ sparse.length = 1;
+ assert.throws(() => evaluateAccountAbuseRisk({ signals: sparse }), /own data element/);
+ let calls = 0;
+ const accessor = [signal("credential_stuffing_pattern")];
+ Object.defineProperty(accessor, "0", { enumerable: true, get() { calls += 1; return signal("credential_stuffing_pattern"); } });
+ assert.throws(() => evaluateAccountAbuseRisk({ signals: accessor }), /own data element/);
+ assert.equal(calls, 0);
+ const custom = [];
+ Object.setPrototypeOf(custom, { [Symbol.iterator]: function* () { yield signal("credential_stuffing_pattern"); } });
+ assert.throws(() => evaluateAccountAbuseRisk({ signals: custom }), /plain array/);
+});
