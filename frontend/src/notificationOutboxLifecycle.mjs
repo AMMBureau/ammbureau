@@ -9,7 +9,7 @@ function requireText(value, field) {
 function parseTime(value, field) {
   if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
   const parsed = Date.parse(value);
-  if (!Number.isFinite(parsed)) throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError(`INVALID_${field.toUpperCase()}`);
   return parsed;
 }
 function attemptCount(value, field = "attempts", minimum = 0) {
