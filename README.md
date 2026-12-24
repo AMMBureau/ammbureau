@@ -1,3 +1,9 @@
+# Round462 — backend privacy reviewer regression coverage (24 December 2026)
+
+[Round462 report](docs/ROUND462_BACKEND_DATA_RIGHTS_REVIEW_POLICY_TESTS_2026-12-24.md). Adds backend policy tests and makes server-only changes trigger the existing build/test workflow. The policy remains a pure guard; authenticated route and durable workflow enforcement are still outstanding. Production remains **NO-GO**.
+
+---
+
 # Current canonical status — Round461 (24 December 2026)
 
 The latest live whole-ecosystem research and implementation audit is [Round461](docs/ROUND461_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_IMPLEMENTATION_AND_PARALLEL_DELIVERY_2026-12-24.md), based on main commit `de8a6d3e4fa63e277d01d996d8259acc2ddbc8c5` and a 644-entry recursive tree. PR #469 merged; post-merge recovery-governance run #51571588469 passed. The report refreshes the 18-domain global research map, implementation/runtime distinctions, current open-PR disposition, 16 parallel tracks and release gates.
