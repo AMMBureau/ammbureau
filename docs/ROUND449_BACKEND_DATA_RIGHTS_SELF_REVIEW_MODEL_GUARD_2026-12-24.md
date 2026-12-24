@@ -8,7 +8,7 @@
 
 ## Change
 
-The canonical `server/models/DataRightsRequest.ts` model now records `reviewedBy` and `approvedBy` separately. Validation rejects a request subject reviewing or approving their own request, and rejects the same account acting as both reviewer and approver. The frontend lifecycle contract now mirrors the independent approval requirement and records approval actor/time metadata.
+The canonical `server/models/DataRightsRequest.ts` model now records `reviewedBy` and `approvedBy` separately. Validation rejects a request subject reviewing or approving their own request, rejects the same account acting as both reviewer and approver, requires a recorded reviewer when an approver is present, and requires approver identity plus timestamp whenever status is `approved`. The frontend lifecycle contract now mirrors the independent approval requirement and records approval actor/time metadata.
 
 A dependency-free governance test asserts the model guard is present. The existing `server/dataRightsReviewPolicy.mjs` separately rejects self-review and cross-tenant reviewer context using a strict plain-object identity contract.
 
