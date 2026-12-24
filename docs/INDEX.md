@@ -1,3 +1,5 @@
+- [Round465 jurisdiction-versioned cross-border transfer assessment registry](./ROUND465_JURISDICTION_VERSIONED_TRANSFER_ASSESSMENT_2026-12-24.md) — tenant-scoped transfer registry, governing-regime/rule-set provenance, strict policy adapter, separation-of-duties and consent/security/DPIA evidence gates.
+
 - [Round463 account-integrity triage policy tests](./ROUND463_ACCOUNT_INTEGRITY_POLICY_TESTS_2026-12-24.md) — backend regression coverage for evidence validation, deduplication, thresholds and human-review-only recommendations.
 
 - [Round462 backend data-rights reviewer policy tests](./ROUND462_BACKEND_DATA_RIGHTS_REVIEW_POLICY_TESTS_2026-12-24.md) — adds direct backend regression tests for independent reviewer identity boundaries and ensures server-only changes trigger the existing build/test workflow.
