@@ -1,5 +1,6 @@
 const ALLOWED_INSTRUMENTS = new Set([
   "adequacy",
+  "approved-transfer-regulations",
   "standard-contractual-clauses",
   "binding-corporate-rules",
   "approved-transfer-instrument",
