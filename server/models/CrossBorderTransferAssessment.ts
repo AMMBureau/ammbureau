@@ -133,7 +133,7 @@ for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate', 'replace
 }
 CrossBorderTransferAssessmentSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('CrossBorderTransferAssessment'); });
 CrossBorderTransferAssessmentSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('CrossBorderTransferAssessment'); });
-for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete'] as const) {
+for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
   CrossBorderTransferAssessmentSchema.pre(operation, function () {
     throw new Error('CROSSBORDERTRANSFERASSESSMENT_LIFECYCLE_DELETE_FORBIDDEN');
   });
