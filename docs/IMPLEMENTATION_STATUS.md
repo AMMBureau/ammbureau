@@ -832,3 +832,13 @@ See [Round361 report](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-2
 - This is model-level integrity only. Direct database-driver writes, admin access, alternate connections, authenticated consent capture/revocation, retention governance and actual erasure remain outstanding.
 - Evidence: [Round490 append-only consent and erasure evidence](./ROUND490_APPEND_ONLY_CONSENT_AND_ERASURE_EVIDENCE_2026-12-24.md).
 - All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
+
+## Round491 — tenant-wide model bulk-write bypass protection — 24 December 2026
+
+- Candidate PR adds explicit Mongoose model-static `bulkWrite` and `bulkSave` denials inside the shared tenant-isolation plugin, covering every tenant-owned model that applies the plugin rather than only the six lifecycle models previously guarded.
+- The previous `schema.pre('bulkWrite')` hook is not relied on because Mongoose Model.bulkWrite does not execute ordinary middleware.
+- Shared policy tests and tenant-model registration checks are added to recovery governance.
+- Direct collection/driver writes, connection-level operations, administrator access, alternate connections and live MongoDB acceptance remain outside this boundary.
+- Evidence: [Round491 tenant-wide model bulk-write bypass protection](./ROUND491_TENANT_WIDE_MODEL_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md).
+- All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
