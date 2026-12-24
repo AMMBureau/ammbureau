@@ -15,7 +15,7 @@ function memoryStorage(initial = {}) {
   };
 }
 
-test("country preferences round-trip within the supplied session storage", () => {
+test("country preferences round-trip within the supplied browser storage", () => {
   const storage = memoryStorage();
   assert.equal(writeCountryPreferences(["UG", "ES"], storage), true);
   assert.deepEqual(readCountryPreferences(storage), ["ES", "UG"]);
@@ -53,6 +53,13 @@ test("Discover restores saved preferences and writes updates without claiming li
   const appSource = readFileSync(new URL("./App.tsx", import.meta.url), "utf8");
   assert.match(appSource, /useState<string\[]>\(\(\)=>readCountryPreferences\(\)\)/);
   assert.match(appSource, /writeCountryPreferences\(selectedCountries\)/);
-  assert.match(appSource, /saved in this browser tab session and restored on reload/);
+  assert.match(appSource, /saved in this browser and restored after reopening/);
   assert.match(appSource, /not saved to your member profile or applied to live discovery/);
+});
+
+test("browser-local preference storage survives a fresh reader instance", () => {
+  const browserStorage = memoryStorage();
+  assert.equal(writeCountryPreferences(["NG", "GB"], browserStorage), true);
+  const reloadedReader = readCountryPreferences(browserStorage);
+  assert.deepEqual(reloadedReader, ["GB", "NG"]);
 });
