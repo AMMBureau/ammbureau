@@ -22,6 +22,8 @@ const assessment = () => ({
   dataCategories: ["contact-details"],
   processorIds: ["mail-provider-01"],
   instrument: "standard-contractual-clauses",
+  governingRegime: "UG_DPPA_2019_REG_2021",
+  legalRuleSetVersion: "2021-REG-30",
   legalAssessmentId: "legal-review-01",
   recipientContractId: "contract-01",
   securityAssessmentId: "security-review-01",
@@ -43,7 +45,26 @@ test("authorizes only a currently approved, tenant- and recipient-scoped transfe
   assert.equal(result.authorized, true);
   assert.equal(result.destinationCountry, "KE");
   assert.equal(result.assessmentId, "transfer-assessment-01");
+  assert.equal(result.governingRegime, "UG_DPPA_2019_REG_2021");
+  assert.equal(result.legalRuleSetVersion, "2021-REG-30");
   assert.equal(Object.isFrozen(result), true);
+});
+
+test("requires explicit governing regime and legal rule-set version provenance", () => {
+  const missingRegime = assessment(); delete missingRegime.governingRegime;
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), missingRegime, context()), /TRANSFER_ASSESSMENT_FIELDS_INVALID/);
+  const missingVersion = assessment(); delete missingVersion.legalRuleSetVersion;
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), missingVersion, context()), /TRANSFER_ASSESSMENT_FIELDS_INVALID/);
+  const malformed = assessment(); malformed.governingRegime = " ";
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), malformed, context()), /INVALID_GOVERNING_REGIME/);
+});
+
+test("accepts a separately recorded regulations-based approval instrument", () => {
+  const value = assessment();
+  value.instrument = "approved-transfer-regulations";
+  const result = assertCrossBorderTransferAuthorized(proposal(), value, context());
+  assert.equal(result.authorized, true);
+  assert.equal(result.instrument, "approved-transfer-regulations");
 });
 
 test("fails closed when assessment is not approved", () => {
