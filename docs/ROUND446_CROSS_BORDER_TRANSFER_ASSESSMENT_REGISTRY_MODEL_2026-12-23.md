@@ -13,6 +13,7 @@ Adds a Mongoose model for a tenant-owned cross-border transfer assessment. The m
 - Origin/destination country, recipient identity/type, processing purpose, data categories and processor IDs.
 - Explicit lifecycle states: draft, pending review, approved, suspended, revoked and expired.
 - Transfer instrument and legal, recipient-contract, security and approver evidence references.
+- Governing jurisdictional legal regime and rule-set version, preserved through the adapter and returned with the authorization decision. This is provenance metadata, not an automated legal interpretation.
 - Approval and expiry timestamps, onward-transfer approval, security-control verification and risk/DPIA state.
 - Explicit-consent evidence including scope, notice version, capture time and revocation metadata.
 - Revocation actor, timestamp and reason, plus review-due metadata.
@@ -32,6 +33,10 @@ The existing tenant plugin protects tenant-owned Mongoose operations only when t
 Added `server/crossBorderTransferAssessmentAdapter.mjs` and focused tests. The adapter converts a caller-supplied normalized plain snapshot into the exact flat assessment contract consumed by `assertCrossBorderTransferAuthorized`. It maps the model's nested consent evidence into the policy helper's consent fields, rejects missing/accessor-backed/malformed data and freezes the result.
 
 The adapter intentionally performs no database access and does not establish trust in its input. The caller must first load the record through a tenant-scoped authenticated query and normalize MongoDB ObjectIds and Date values into strings. The adapter is not yet wired to an API, worker or provider egress call site; it closes a data-contract mismatch, not the live enforcement gap.
+
+## Updated jurisdictional research
+
+Round448 records the UK Data (Use and Access) Act 2025 Schedule 7 amendments to UK GDPR transfer provisions effective 5 February 2026, and the distinct EU GDPR Chapter V and African transfer frameworks. The assessment now requires `governingRegime` and `legalRuleSetVersion`; counsel-reviewed configuration must still determine which instruments and conditions are valid for the actual route. See [Round448](./ROUND448_REGULATORY_AND_COMPETITOR_RESEARCH_REFRESH_2026-12-24.md).
 
 ## Validation boundary
 
