@@ -7,6 +7,15 @@ const ALLOWED_INSTRUMENTS = new Set([
   "statutory-condition",
   "explicit-consent",
 ]);
+const PROPOSAL_FIELDS = new Set(["tenantId", "originCountry", "destinationCountry", "recipientId", "purpose", "dataCategories", "processorIds"]);
+const ASSESSMENT_FIELDS = new Set([
+  "id", "status", "tenantId", "originCountry", "destinationCountry", "recipientId", "purpose",
+  "dataCategories", "processorIds", "instrument", "governingRegime", "legalRuleSetVersion",
+  "legalAssessmentId", "recipientContractId", "securityAssessmentId", "approvedBy", "approvedAt",
+  "expiresAt", "onwardTransfersApproved", "securityControlsVerified", "highRisk", "dpiaStatus",
+  "consentStatus", "consentScope", "consentRevoked", "consentRecordId", "consentNoticeVersion", "consentCapturedAt",
+]);
+const CONTEXT_FIELDS = new Set(["actorTenantId", "authenticatedActorId", "now"]);
 const REQUIRED_EVIDENCE = Object.freeze([
   "legalAssessmentId",
   "recipientContractId",
@@ -26,7 +35,7 @@ function plainRecord(value, code) {
   return value;
 }
 
-function requireOwnFields(record, fields, code) {
+function rejectUnknownFields(record, allowed, code) {\n  for (const key of Reflect.ownKeys(record)) {\n    if (typeof key !== "string" || !allowed.has(key)) throw new TypeError(code);\n  }\n}\n\nfunction requireOwnFields(record, fields, code) {
   for (const field of fields) {
     const descriptor = Object.getOwnPropertyDescriptor(record, field);
     if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
