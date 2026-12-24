@@ -71,7 +71,7 @@ export function projectDiscoverableMember(member) {
   // disclosure. Legacy flags are a compatibility fallback only when the
   // structured visibility setting is genuinely absent, never when corrupted.
   const visibilityInvalid = visibilityEntry.present
-    && (!visibilityEntry.valid || !isRecordObject(visibilityEntry.value));
+    && (!visibilityEntry.valid || !isPlainRecord(visibilityEntry.value));
   const visibility = visibilityInvalid
     ? Object.create(null)
     : (visibilityEntry.valid && isRecordObject(visibilityEntry.value)
