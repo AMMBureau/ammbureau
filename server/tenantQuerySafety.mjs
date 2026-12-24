@@ -29,6 +29,7 @@ export function hasUnsafeTenantAggregation(pipeline) {
   const active = new Set();
   const inspect = (value) => {
     if (typeof value === 'function') return true;
+    if (typeof value === 'function') return true;
     if (!value || typeof value !== 'object') return false;
     if (active.has(value)) return true;
     active.add(value);
@@ -147,6 +148,7 @@ const PROHIBITED_QUERY_OPERATORS = new Set(['$where']);
 export function hasUnsafeTenantFilter(filter) {
   const active = new Set();
   const inspect = (value) => {
+    if (typeof value === 'function') return true;
     if (!value || typeof value !== 'object') return false;
     if (value instanceof Date || value instanceof RegExp) return false;
     if (active.has(value)) return true;
