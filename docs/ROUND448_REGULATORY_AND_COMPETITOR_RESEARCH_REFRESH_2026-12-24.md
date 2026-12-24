@@ -70,6 +70,10 @@ Public product sources:
 5. Maintain country-specific legal configuration and processor/recipient registers; do not infer legal adequacy from hosting region or vendor marketing.
 6. Ensure product claims and launch messaging distinguish preview/development functionality from live operational services.
 
+## Additional assessment governance control
+
+The transfer assessment model now rejects approval where `createdBy` and `approvedBy` identify the same account. This is a defence-in-depth schema validation rule, not a substitute for service-level role checks, step-up authentication, reviewer independence policy, immutable audit events or transactional approval.
+
 ## Implementation boundary
 
 This research updates the legal/product requirements only. It does not certify AMMB's compliance or make PR #452 an operational registry. PR #452 still needs a pinned backend compile path, MongoDB-backed model/index/tenant tests, authenticated services, atomic approvals/audit, expiry/revocation propagation and enforcement at all outbound processing boundaries. Production remains NO-GO.
