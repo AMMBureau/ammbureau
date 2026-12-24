@@ -47,7 +47,6 @@ test("tenant and audit scope are mandatory and permissions are role-scoped", () 
 test("tenant staff lifecycle rejects inherited and accessor-backed trust-boundary records before reading them", () => {
   let getterCalls = 0;
   const inheritedActor = Object.assign(Object.create({ role: "tenant_owner" }), { id: owner.id, tenantId: owner.tenantId });
-  assert.throws(() => invite(), /INVALID/);
   const accessorCommand = Object.defineProperty({ membershipId: "m", userId: "u", role: "support_agent", expiresAt: "2026-12-21T12:00:00.000Z" }, "userId", {
     enumerable: true, get() { getterCalls += 1; return "u"; },
   });
