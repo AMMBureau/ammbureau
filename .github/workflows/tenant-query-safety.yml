@@ -10,6 +10,7 @@ on:
       - 'server/tenantQuerySafety.d.mts'
       - 'server/memberPrivacy.mjs'
       - 'server/memberPrivacy.d.mts'
+      - 'scripts/member-privacy-projection-tests.mjs'
       - 'server/models/**'
       - 'scripts/tenant-query-safety-tests.mjs'
       - 'scripts/tenant-model-registration-tests.mjs'
@@ -57,4 +58,4 @@ jobs:
         with:
           node-version: 22
       - name: Run dependency-free tenant safety and model registration tests
-        run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-model-registration-tests.mjs scripts/active-request-index-preflight-tests.mjs scripts/tenant-scope-tests.mjs scripts/data-rights-review-policy-tests.mjs frontend/src/discoveryEligibilityPolicy.test.mjs
+        run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-model-registration-tests.mjs scripts/active-request-index-preflight-tests.mjs scripts/tenant-scope-tests.mjs scripts/data-rights-review-policy-tests.mjs scripts/member-privacy-projection-tests.mjs frontend/src/discoveryEligibilityPolicy.test.mjs
