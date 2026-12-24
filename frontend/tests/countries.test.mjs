@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { COUNTRIES, searchCountries } from "../src/countries.mjs";
 
 test("Discover exposes the full country result count and a keyboard-scrollable results region", () => {
