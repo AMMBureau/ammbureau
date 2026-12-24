@@ -91,3 +91,12 @@ test('auth token ownership, secret hash, purpose and expiry are immutable after 
   }
   assert.ok(source.includes('consumedAt: { type: Date }'), 'one-time consumption remains mutable');
 });
+
+test('block relationship actor and target cannot be reassigned after creation', async () => {
+  const source = await readFile(path.join(modelsDir, 'Block.ts'), 'utf8');
+  for (const field of ['blockerId', 'blockedAccountId']) {
+    const declaration = source.split('\n').find((line) => line.trimStart().startsWith(field + ':'));
+    assert.ok(declaration, field + ' declaration must exist');
+    assert.ok(declaration.includes('immutable: true'), field + ' must be immutable');
+  }
+});
