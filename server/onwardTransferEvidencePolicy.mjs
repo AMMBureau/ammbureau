@@ -82,7 +82,7 @@ export function assertOnwardTransferEvidence(edges, originCountry) {
   }
   for (const key of Reflect.ownKeys(edges)) {
     if (key === "length") continue;
-    if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= edges.length) {
+    if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= edges.length) {
       throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
     }
   }
