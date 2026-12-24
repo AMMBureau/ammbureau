@@ -1,8 +1,8 @@
-# Current canonical status — Round455 (24 December 2026)
+# Current canonical status — Round456 (24 December 2026)
 
-The latest live whole-ecosystem audit is [Round455](docs/ROUND455_LIVE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AND_FRONTEND_AUDIT_2026-12-24.md). It inspected `main` at `f8f9e1f4af93a736d0865784a272b45e5dbfddc9`, confirmed the branch remains unprotected, and inspected the React/Vite preview, country catalogue, session-only discovery preferences and API transport contract. The 18-domain research map, implemented/partial/planned inventory and release gates are recorded in that report.
+The latest whole-ecosystem audit is [Round455](docs/ROUND455_LIVE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AND_FRONTEND_AUDIT_2026-12-24.md). The latest implementation update is [Round456](docs/ROUND456_DISCOVERY_COUNTRY_PREFERENCE_PERSISTENCE_2026-12-24.md): PR #463 merged browser-local persistence for Discover country preferences, with frontend navigation, frontend build/tests and Recovery Governance all passing on the PR head. Main is now at `43a58e983c78f0350432266103428215ff4dd929`.
 
-**Production remains NO-GO; 0/97 requirements are production-certified.** The frontend is a preview, not a connected authenticated product. PRs #452, #455 and #458 remain open pending backend compilation and live integration acceptance; recovery/design PRs #37, #43, #59, #60 and #149 remain held. Historical entries below are dated checkpoints and must not override newer audit snapshots.
+**Production remains NO-GO; 0/97 requirements are production-certified.** Discover preferences are still local preview state: no authenticated member-account synchronization or live server-side discovery filter is integrated. The frontend remains a preview, not a connected authenticated product. PRs #452, #455 and #458 remain open pending backend compilation and live integration acceptance; recovery/design PRs #37, #43, #59, #60 and #149 remain held. Historical entries below are dated checkpoints and must not override newer audit snapshots.
 
 ---
 
