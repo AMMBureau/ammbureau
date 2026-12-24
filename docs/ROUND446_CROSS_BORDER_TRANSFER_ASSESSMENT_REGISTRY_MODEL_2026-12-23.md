@@ -19,6 +19,7 @@ Adds a Mongoose model for a tenant-owned cross-border transfer assessment. The m
 - Revocation actor, timestamp and reason, plus review-due metadata.
 - Tenant/status/expiry and tenant/route/recipient lookup indexes.
 - Strict schema handling and validation preventing same-country transfers, incomplete approvals, expired-order dates, missing onward-transfer/security approvals, unapproved high-risk DPIAs, incomplete consent evidence and incomplete revocation records.
+- Separation-of-duties validation: the assessment creator cannot approve their own transfer assessment. This is a schema-level guard; authenticated service authorization and independent reviewer verification are still required.
 
 No secret values, personal member records or credential material are stored in this model. Evidence references are identifiers only.
 
