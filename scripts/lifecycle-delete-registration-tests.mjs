@@ -8,6 +8,11 @@ const models=[
  ["ErasureLegalHold","ErasureLegalHoldSchema"],
  ["ErasurePlan","ErasurePlanSchema"],
  ["CrossBorderTransferAssessment","CrossBorderTransferAssessmentSchema"],
+ ["ModerationAppeal","ModerationAppealSchema"],
+ ["ModerationCase","ModerationCaseSchema"],
+ ["ModerationEvidence","ModerationEvidenceSchema"],
+ ["Report","ReportSchema"],
+ ["VerificationCase","VerificationCaseSchema"],
 ];
 test("lifecycle models deny query and document deletion before model compilation",async()=>{
  for(const [model,schema] of models){
