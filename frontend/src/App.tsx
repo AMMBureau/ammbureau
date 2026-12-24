@@ -59,7 +59,7 @@ function DiscoverCountryFilters({selectedCountries,setSelectedCountries}:{select
    <label className="country-search"><Search size={16}/><input type="search" value={countryQuery} onChange={event=>setCountryQuery(event.target.value)} placeholder="Search countries or ISO code…" aria-label="Search countries"/></label>
    <button type="button" className="secondary-btn" onClick={()=>setSelectedCountries([])} disabled={selectedCountries.length===0}>Any country / Clear</button>
   </div>
-  <p className="country-preview-note" role="note">Preview only: selections are saved in this browser tab session and restored on reload. They are not saved to your member profile or applied to live discovery.</p>
+  <p className="country-preview-note" role="note">Preview only: selections are saved in this browser and restored after reopening. They are not synced to your member profile or applied to live discovery.</p>
   <p className="country-selection" aria-live="polite">{selectedCountries.length===0?"Any country selected — no country restriction.":selectedCountries.length+" selected: "+selectedCountries.map(code=>COUNTRIES.find(country=>country.code===code)?.name??code).join(", ")}</p>
   {selectedCountries.length>0&&<div className="selected-country-list" role="group" aria-label="Selected countries and territories">{selectedCountries.map(code=><button type="button" className="selected-country-chip" key={code} onClick={()=>toggleCountry(code)} aria-label={"Remove "+(COUNTRIES.find(country=>country.code===code)?.name??code)}>{COUNTRIES.find(country=>country.code===code)?.name??code}<span aria-hidden="true"> ×</span></button>)}</div>}
   <div className="country-list" role="group" aria-label="Select countries and territories">
