@@ -45,6 +45,8 @@ test("authorizes only a currently approved, tenant- and recipient-scoped transfe
   assert.equal(result.authorized, true);
   assert.equal(result.destinationCountry, "KE");
   assert.equal(result.assessmentId, "transfer-assessment-01");
+  assert.equal(result.governingRegime, "UG_DPPA_2019_REG_2021");
+  assert.equal(result.legalRuleSetVersion, "2021-REG-30");
   assert.equal(Object.isFrozen(result), true);
 });
 
