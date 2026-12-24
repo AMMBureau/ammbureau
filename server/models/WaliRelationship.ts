@@ -39,6 +39,7 @@ WaliRelationshipSchema.methods.hasActiveConsent = function (
     !(this.consentAt instanceof Date) || !Number.isFinite(this.consentAt.getTime()) ||
     !(this.consentExpiresAt instanceof Date) || !Number.isFinite(this.consentExpiresAt.getTime()) ||
     !(now instanceof Date) || !Number.isFinite(now.getTime()) ||
+    this.consentAt.getTime() > now.getTime() ||
     this.consentExpiresAt.getTime() <= now.getTime() ||
     this.consentExpiresAt.getTime() <= this.consentAt.getTime() ||
     !Array.isArray(this.grantedScopes) || !Array.isArray(this.requestedScopes) ||
