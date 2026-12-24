@@ -29,7 +29,6 @@ ErasureLegalHoldSchema.pre('validate', function (this: any) {
   }
 });
 ErasureLegalHoldSchema.index({ tenantId: 1, targetType: 1, targetId: 1, active: 1 });
-export default mongoose.models.ErasureLegalHold || mongoose.model('ErasureLegalHold', ErasureLegalHoldSchema);
 
 for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
   ErasureLegalHoldSchema.pre(operation, function (this: any) {
@@ -42,3 +41,5 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
     throw new Error('LEGAL_HOLD_REPLACEMENT_FORBIDDEN_USE_DOCUMENT_SAVE');
   });
 }
+
+export default mongoose.models.ErasureLegalHold || mongoose.model('ErasureLegalHold', ErasureLegalHoldSchema);
