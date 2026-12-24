@@ -1,3 +1,6 @@
+## Round483 — whole-ecosystem research, implementation and consent-revocation remediation (24 December 2026)
+- [Round483 report](./ROUND483_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AND_CONSENT_REVOCATION_REMEDIATION_2026-12-24.md) — PR #502 merged with all three PR-head and all three post-merge workflows passing; records the consent lifecycle invariant, 18 research domains, implementation/runtime boundaries and remaining release gates. Production remains **NO-GO**.
+
 ## Round482 — global market, competitor and regulatory research refresh (24 December 2026)
 - [Round482 research addendum](./ROUND482_GLOBAL_MARKET_COMPETITOR_AND_REGULATORY_RESEARCH_2026-12-24.md) — Uganda and Kenya cross-border transfer research, competitor-owned feature benchmark, engineering implications and active follow-ups.
 
