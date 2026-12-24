@@ -12,17 +12,13 @@ for (const [path, schema, guard, model] of cases) {
     const source = await readFile(new URL(`../${path}`, import.meta.url), "utf8");
     const exportAt = source.indexOf(`export default mongoose.models.${model} || mongoose.model('${model}', ${schema});`);
     assert.notEqual(exportAt, -1, "model export/compilation statement exists");
-    const operations = ["updateOne", "updateMany", "findOneAndUpdate"];
-    for (const operation of operations) {
-      const hookAt = source.indexOf(`${schema}.pre('${operation}'`);
-      assert.notEqual(hookAt, -1, `${operation} guard exists`);
-      assert.ok(hookAt < exportAt, `${operation} guard must be registered before mongoose.model compiles schema`);
-    }
-    for (const operation of ["replaceOne", "findOneAndReplace"]) {
-      const hookAt = source.indexOf(`${schema}.pre('${operation}'`);
-      assert.notEqual(hookAt, -1, `${operation} replacement guard exists`);
-      assert.ok(hookAt < exportAt, `${operation} guard must be registered before mongoose.model compiles schema`);
-    }
+    const hookRegistrationAt = source.indexOf(`for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {`);
+    const replacementRegistrationAt = source.indexOf(`for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {`);
+    assert.notEqual(hookRegistrationAt, -1, "query middleware registration loop exists");
+    assert.notEqual(replacementRegistrationAt, -1, "replacement middleware registration loop exists");
+    assert.ok(hookRegistrationAt < exportAt, "query guards must register before mongoose.model compiles schema");
+    assert.ok(replacementRegistrationAt < exportAt, "replacement guards must register before mongoose.model compiles schema");
+    assert.ok(source.includes(`${schema}.pre(operation`), "query middleware is attached to schema");
     assert.ok(source.includes(guard), "lifecycle query guard is imported and used");
   });
 }
