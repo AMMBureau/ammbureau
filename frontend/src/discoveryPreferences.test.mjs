@@ -63,3 +63,26 @@ test("browser-local preference storage survives a fresh reader instance", () => 
   const reloadedReader = readCountryPreferences(browserStorage);
   assert.deepEqual(reloadedReader, ["GB", "NG"]);
 });
+
+
+test("throwing storage method accessors fail closed without breaking Discover", () => {
+  const readAccessor = {};
+  Object.defineProperty(readAccessor, "getItem", {
+    get() { throw new Error("storage getter denied"); },
+  });
+  assert.deepEqual(readCountryPreferences(readAccessor), []);
+
+  const writeAccessor = {};
+  Object.defineProperty(writeAccessor, "setItem", {
+    get() { throw new Error("storage getter denied"); },
+  });
+  assert.equal(writeCountryPreferences(["UG"], writeAccessor), false);
+});
+
+test("storage proxies that reject method inspection fail closed", () => {
+  const denied = new Proxy({}, {
+    get() { throw new Error("storage access denied"); },
+  });
+  assert.deepEqual(readCountryPreferences(denied), []);
+  assert.equal(writeCountryPreferences(["UG"], denied), false);
+});
