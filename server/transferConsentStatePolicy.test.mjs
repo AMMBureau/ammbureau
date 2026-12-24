@@ -31,6 +31,18 @@ test("requires both revocation timestamp and actor for revoked consent", () => {
   }), /TRANSFER_CONSENT_REVOCATION_EVIDENCE_INCOMPLETE/);
 });
 
+test("rejects blank and whitespace-only revocation actors", () => {
+  for (const revokedBy of ["", " ", "\t\n"]) {
+    assert.throws(() => assertTransferConsentLifecycle({
+      ...valid(),
+      status: "revoked",
+      revokedAt: "2026-12-04T00:00:00.000Z",
+      revokedBy,
+      assessmentStatus: "revoked",
+    }), /TRANSFER_CONSENT_REVOKER_INVALID/);
+  }
+});
+
 test("rejects revocation timestamps earlier than consent capture", () => {
   assert.throws(() => assertTransferConsentLifecycle({
     ...valid(),
