@@ -858,3 +858,12 @@ See [Round361 report](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-2
 - Direct collection/driver writes, connection-level operations, administrator access, alternate connections and live MongoDB acceptance remain outside this boundary.
 - Evidence: [Round491 tenant-wide model bulk-write bypass protection](./ROUND491_TENANT_WIDE_MODEL_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md).
 - All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
+
+## Round510 — identity integrity and whole-ecosystem checkpoint — 24 December 2026
+
+- PRs #540–#543 merged with all five exact-head checks passing on each PR. New model-level identity protections cover Account, Member, Introduction, WaliRelationship, NotificationPreference, SavedSearch, Event organizer/registrant, Appointment member, MahrAgreement and NikahChecklist ownership.
+- PR #541 adds primary-source cross-border transfer research for Kenya, Uganda, UK and EU; see [Round510 checkpoint](./ROUND510_IDENTITY_INTEGRITY_AND_ECOSYSTEM_CHECKPOINT_2026-12-24.md) and [Round506 research](./ROUND506_KENYA_UGANDA_UK_EU_CROSS_BORDER_TRANSFER_RESEARCH_2026-12-24.md).
+- These are selected persistence-level controls, not proof of route authorization, direct-driver protection, live tenant isolation or complete lifecycle operation.
+- The frontend workspace has a package manifest and lockfile, but the repository root still lacks a root package manifest; full root/server build and live deployment remain outstanding.
+- All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
