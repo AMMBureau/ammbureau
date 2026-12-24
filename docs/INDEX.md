@@ -1,3 +1,5 @@
+- [Round455 live ecosystem research, implementation and frontend audit](./ROUND455_LIVE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AND_FRONTEND_AUDIT_2026-12-24.md) — refreshes the 18-domain research map and inspects the live React/Vite preview, 249-entry country catalogue, session-only discovery preferences, API transport contract, open implementation PRs and production gates.
+
 - [Round454 live whole-ecosystem research, implementation and parallel remediation audit](./ROUND454_LIVE_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AUDIT_2026-12-23.md) — refreshes main to commit `faa41e3`, 637 tree entries, current CI and branch-protection state; consolidates the 18-domain research map, implementation/runtime boundaries, open PR disposition and nine parallel delivery tracks.
 
 - [Round453 fail-closed member discovery field visibility](./ROUND453_FAIL_CLOSED_MEMBER_DISCOVERY_FIELD_VISIBILITY_2026-12-24.md) — prevents malformed structured visibility/consent settings from falling back to legacy field disclosure flags; route-level authorization remains required.
