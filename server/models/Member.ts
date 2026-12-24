@@ -2,7 +2,7 @@ import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 const DiscoveryFieldVisibilitySchema = new Schema({ age: { type: Boolean, default: false }, gender: { type: Boolean, default: false }, country: { type: Boolean, default: false }, region: { type: Boolean, default: false }, language: { type: Boolean, default: false }, bio: { type: Boolean, default: false }, deenValues: { type: Boolean, default: false }, familyBackground: { type: Boolean, default: false }, marriageGoals: { type: Boolean, default: false } }, { _id: false, strict: 'throw' });
 const MemberSchema = new Schema({
-  accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true },
+  accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true, immutable: true },
   displayName: { type: String, trim: true, maxlength: 80, required: true },
   age: { type: Number, min: 18, max: 100 }, gender: { type: String, enum: ['female','male','other','prefer_not_to_say'] },
   country: { type: String, trim: true, maxlength: 80 }, region: { type: String, trim: true, maxlength: 80 },
