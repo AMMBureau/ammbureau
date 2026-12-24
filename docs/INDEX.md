@@ -1,3 +1,6 @@
+## Round485 — onward-transfer evidence graph and implementation checkpoint (24 December 2026)
+- [Round485 report](./ROUND485_ONWARD_TRANSFER_EVIDENCE_AND_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md) — PR #505 merged; per-recipient onward-transfer evidence graph and model validation, exact-head CI evidence, post-merge checks pending, regulatory research delta and remaining runtime gaps.
+
 ## Round484 — late-2026 cross-border transfer regulatory delta (24 December 2026)
 - [Round482 research addendum — Round484 regulatory delta](./ROUND482_GLOBAL_MARKET_COMPETITOR_AND_REGULATORY_RESEARCH_2026-12-24.md#round484-regulatory-delta--24-december-2026) — Kenya ODPC 2026 transfer instrument and DPIA details, Kenya–EU adequacy process status, UK ICO data protection test terminology, EU onward-transfer safeguards and African regional research leads.
 
