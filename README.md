@@ -530,3 +530,8 @@ The current recovered backlog has **97 requirement rows**, not 97 independently 
 - PR #516 merged: stricter notification outbox query-object inspection. PR #517 merged: lifecycle bulkWrite/bulkSave denial across six protected models. PR #518 merged: query/document deletion guards across six lifecycle-protected models. PR #519 merged: append-only ConsentRecord and ErasureReceipt safeguards.
 - See [Round487 lifecycle report](docs/ROUND487_NOTIFICATION_OUTBOX_AND_ERASURE_PLAN_LIFECYCLE_2026-12-24.md), [Round488 lifecycle bulk-write report](docs/ROUND488_LIFECYCLE_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md), [Round489 lifecycle deletion report](docs/ROUND489_LIFECYCLE_DELETE_BYPASS_PROTECTION_2026-12-24.md), [Round490 append-only evidence report](docs/ROUND490_APPEND_ONLY_CONSENT_AND_ERASURE_EVIDENCE_2026-12-24.md), [implementation status](docs/IMPLEMENTATION_STATUS.md), and [documentation index](docs/INDEX.md).
 - The 18-domain ecosystem scope remains active. Model-level safeguards are not equivalent to authenticated workflows or production runtime acceptance. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
+
+
+## Round491 — tenant-wide model bulk-write bypass protection (24 December 2026)
+
+Candidate PR extends explicit Mongoose Model.bulkWrite/Model.bulkSave denial from six lifecycle models to every tenant-owned model using the shared tenant-isolation plugin. The ineffective bulkWrite middleware hook is no longer treated as enforcement. Direct driver/collection writes and live MongoDB acceptance remain outstanding. See [Round491 report](docs/ROUND491_TENANT_WIDE_MODEL_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md).

@@ -2,6 +2,7 @@ import mongoose, { Schema } from 'mongoose';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { hasUnsafeTenantAggregation, hasUnsafeTenantFilter, hasUnsafeTenantUpdate } from './tenantQuerySafety.mjs';
 import { normalizeTenantScope } from './tenantScope.mjs';
+import { assertTenantBulkWriteForbidden } from './tenantBulkWritePolicy.mjs';
 export type TenantScope = Readonly<{ tenantId: string; tenantSlug: string; demoBatchId?: string }>;
 const tenantStorage = new AsyncLocalStorage<TenantScope>();
 export const currentTenant = () => tenantStorage.getStore();
@@ -15,6 +16,14 @@ export const tenantIsolationPlugin = (schema: Schema) => {
   if (!schema.path('tenantId')) schema.add({ tenantId: { type: Schema.Types.ObjectId, ref: 'Tenant', required: true, index: true } });
   if (!schema.path('demoBatchId')) schema.add({ demoBatchId: { type: String, index: true } });
   if (!schema.path('isDemoData')) schema.add({ isDemoData: { type: Boolean, default: false, index: true } });
+  // Mongoose Model.bulkWrite() does not execute schema middleware. Override
+  // the model statics so every tenant-owned model fails closed at this API.
+  schema.static('bulkWrite', function () {
+    assertTenantBulkWriteForbidden('bulkWrite', (this as any).modelName);
+  });
+  schema.static('bulkSave', function () {
+    assertTenantBulkWriteForbidden('bulkSave', (this as any).modelName);
+  });
   schema.pre('save', function (next) {
     const scope = currentTenant();
     if (!scope) return next(new Error('Tenant context is required for tenant-owned writes.'));

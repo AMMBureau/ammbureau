@@ -847,3 +847,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round490 — append-only consent and erasure evidence (24 December 2026)
 - [Round490 append-only consent and erasure evidence](./ROUND490_APPEND_ONLY_CONSENT_AND_ERASURE_EVIDENCE_2026-12-24.md) — documents merged append-only Mongoose controls for ConsentRecord and ErasureReceipt, regression coverage and outstanding runtime/retention boundaries.
+
+
+## Round491 — tenant-wide model bulk-write bypass protection (24 December 2026)
+- [Round491 tenant-wide model bulk-write bypass protection](./ROUND491_TENANT_WIDE_MODEL_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md) — documents explicit model-static bulkWrite/bulkSave denials in the shared tenant plugin, policy tests, model registration coverage and direct-driver/runtime limitations.

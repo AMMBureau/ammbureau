@@ -69,3 +69,15 @@ test('tenant query updates reject caller attempts to forge demo provenance', asy
   assert.match(source, /setOnInsert\.isDemoData = Boolean\(scope\.demoBatchId\);/);
   assert.match(source, /if \(this\.getOptions\(\)\.upsert\)\s*\{[\s\S]*?demoBatchId: scope\.demoBatchId \|\| undefined,[\s\S]*?isDemoData: Boolean\(scope\.demoBatchId\)/);
 });
+
+test('tenant isolation plugin registers Model.bulkWrite and Model.bulkSave overrides before tenant model compilation', async () => {
+  const plugin = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
+  assert.match(plugin, /schema\.static\('bulkWrite',[\s\S]*?assertTenantBulkWriteForbidden\('bulkWrite'/);
+  assert.match(plugin, /schema\.static\('bulkSave',[\s\S]*?assertTenantBulkWriteForbidden\('bulkSave'/);
+  for (const name of files) {
+    const source = await readFile(path.join(modelsDir, name), 'utf8');
+    const pluginAt = source.indexOf('.plugin(tenantIsolationPlugin)');
+    const compileAt = source.indexOf('mongoose.model(');
+    assert.ok(pluginAt >= 0 && compileAt > pluginAt, name + ' must apply tenant bulk guards before model compilation');
+  }
+});

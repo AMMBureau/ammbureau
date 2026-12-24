@@ -38,6 +38,8 @@ jobs:
         run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-scope-tests.mjs
       - name: Verify tenant model plugin coverage
         run: node --test scripts/tenant-model-registration-tests.mjs
+      - name: Verify tenant model bulk-write denial policy
+        run: node --test server/tenantBulkWritePolicy.test.mjs
       - name: Verify active-request index migration preflight
         run: node --test scripts/active-request-index-preflight-tests.mjs
       - name: Verify account-abuse risk triage policy
