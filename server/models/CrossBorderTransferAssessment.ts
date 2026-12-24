@@ -1,4 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
+import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertTransferConsentLifecycle } from '../transferConsentStatePolicy.mjs';
 import { assertOnwardTransferEvidence } from '../onwardTransferEvidencePolicy.mjs';
@@ -121,5 +122,7 @@ CrossBorderTransferAssessmentSchema.index({ tenantId: 1, assessmentKey: 1 }, { u
 CrossBorderTransferAssessmentSchema.index({ tenantId: 1, status: 1, expiresAt: 1 });
 CrossBorderTransferAssessmentSchema.index({ tenantId: 1, originCountry: 1, destinationCountry: 1, recipientId: 1 });
 
+CrossBorderTransferAssessmentSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('CrossBorderTransferAssessment'); });
+CrossBorderTransferAssessmentSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('CrossBorderTransferAssessment'); });
 export default mongoose.models.CrossBorderTransferAssessment ||
   mongoose.model('CrossBorderTransferAssessment', CrossBorderTransferAssessmentSchema);

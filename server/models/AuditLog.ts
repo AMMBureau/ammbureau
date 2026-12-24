@@ -1,4 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
+import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertAuditLogMutationForbidden, assertAuditLogSaveAllowed } from '../auditLogIntegrityPolicy.mjs';
 const AuditLogSchema = new Schema({ actorId:{type:Schema.Types.ObjectId,ref:'Account'}, action:{type:String,required:true}, targetType:String, targetId:String, metadata:{type:Schema.Types.Mixed}, ip:String },{timestamps:true});
@@ -17,4 +18,6 @@ for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate', 'replace
 AuditLogSchema.pre('deleteOne', { document: true, query: false }, function () {
   assertAuditLogMutationForbidden();
 });
+AuditLogSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('AuditLog'); });
+AuditLogSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('AuditLog'); });
 export default mongoose.models.AuditLog || mongoose.model('AuditLog',AuditLogSchema);

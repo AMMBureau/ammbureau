@@ -526,6 +526,7 @@ The current recovered backlog has **97 requirement rows**, not 97 independently 
 ## Latest verified engineering checkpoint — 24 December 2026
 
 - PR #514 merged: notification outbox lifecycle evidence and query-update guards. Exact-head and post-merge frontend, tenant query-safety and recovery-governance workflows passed.
-- PR #515 is the current erasure-plan preview-only safeguard candidate; it is not merged until all required checks pass.
-- See [Round487 lifecycle report](docs/ROUND487_NOTIFICATION_OUTBOX_AND_ERASURE_PLAN_LIFECYCLE_2026-12-24.md), [implementation status](docs/IMPLEMENTATION_STATUS.md), and [documentation index](docs/INDEX.md).
+- PR #515 is merged: erasure-plan preview-only lifecycle safeguards. Post-merge frontend, tenant query-safety and recovery-governance workflows passed.
+- PR #516 merged: stricter notification outbox query-object inspection. PR #517 proposes bulk-write denial for six lifecycle-protected models and awaits required checks.
+- See [Round487 lifecycle report](docs/ROUND487_NOTIFICATION_OUTBOX_AND_ERASURE_PLAN_LIFECYCLE_2026-12-24.md), [Round488 lifecycle bulk-write report](docs/ROUND488_LIFECYCLE_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md), [implementation status](docs/IMPLEMENTATION_STATUS.md), and [documentation index](docs/INDEX.md).
 - The 18-domain ecosystem scope remains active. Model-level safeguards are not equivalent to authenticated workflows or production runtime acceptance. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.

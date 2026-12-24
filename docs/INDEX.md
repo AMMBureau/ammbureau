@@ -835,3 +835,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round487 — notification outbox and erasure plan lifecycle (24 December 2026)
 - [Round487 lifecycle report](./ROUND487_NOTIFICATION_OUTBOX_AND_ERASURE_PLAN_LIFECYCLE_2026-12-24.md) — records PR #514 notification outbox model safeguards and passing PR-head/post-merge checks, plus PR #515 fail-closed erasure-plan preview-only policy, tests, limitations and remaining operational work.
+
+
+## Round488 — lifecycle bulk-write bypass protection (24 December 2026)
+- [Round488 lifecycle bulk-write bypass protection](./ROUND488_LIFECYCLE_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md) — documents model-level bulkWrite/bulkSave denial across six lifecycle-protected models, Mongoose behavior references, regression coverage and remaining direct-driver boundaries.
