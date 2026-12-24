@@ -1,3 +1,5 @@
+- [Round464 backend Wali consent expiry and scope persistence](./ROUND464_BACKEND_WALI_CONSENT_EXPIRY_2026-12-24.md) — current-main reconciliation of persisted Wali scopes/expiry and fail-closed tenant-aware consent helper; route/worker integration and migration remain required.
+
 - [Round463 account-integrity triage policy tests](./ROUND463_ACCOUNT_INTEGRITY_POLICY_TESTS_2026-12-24.md) — backend regression coverage for evidence validation, deduplication, thresholds and human-review-only recommendations.
 
 - [Round462 backend data-rights reviewer policy tests](./ROUND462_BACKEND_DATA_RIGHTS_REVIEW_POLICY_TESTS_2026-12-24.md) — adds direct backend regression tests for independent reviewer identity boundaries and ensures server-only changes trigger the existing build/test workflow.
