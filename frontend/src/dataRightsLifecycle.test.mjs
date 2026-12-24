@@ -151,3 +151,63 @@ test("privacy officers cannot review or process their own data-rights requests",
   const processing = { ...request("erasure"), status: "processing", attempts: 1, decisionEvidenceId: "prior-independent-approval" };
   assert.throws(() => step(processing, "fail", selfOfficer, { reasonCode: "SELF-FAIL" }), /FAILURE_NOT_ALLOWED/);
 });
+
+
+test("data-rights lifecycle rejects inherited records and accessor-backed trust-boundary fields without invoking getters", () => {
+  let getterCalls = 0;
+  const inheritedRequest = Object.create({ status: "requested" });
+  Object.assign(inheritedRequest, request("access"));
+  assert.throws(() => step(inheritedRequest, "start-review", officer), /INVALID_REQUEST_RECORD/);
+
+  const accessorRequest = request("access");
+  Object.defineProperty(accessorRequest, "status", {
+    enumerable: true,
+    get() { getterCalls += 1; return "requested"; },
+  });
+  assert.throws(() => step(accessorRequest, "start-review", officer), /ACCESSOR_REQUEST_REJECTED/);
+
+  const accessorCommand = Object.defineProperty({}, "type", {
+    enumerable: true,
+    get() { getterCalls += 1; return "start-review"; },
+  });
+  assert.throws(
+    () => transitionDataRightsRequest(request("access"), accessorCommand, officer, { now }),
+    /ACCESSOR_COMMAND_REJECTED/,
+  );
+
+  const accessorActor = Object.defineProperty({ tenantId: "tenant-1", role: "privacy-officer" }, "id", {
+    enumerable: true,
+    get() { getterCalls += 1; return "privacy-1"; },
+  });
+  assert.throws(
+    () => transitionDataRightsRequest(request("access"), { type: "start-review" }, accessorActor, { now }),
+    /ACCESSOR_ACTOR_REJECTED/,
+  );
+
+  const accessorContext = Object.defineProperty({}, "now", {
+    enumerable: true,
+    get() { getterCalls += 1; return now; },
+  });
+  assert.throws(
+    () => transitionDataRightsRequest(request("access"), { type: "start-review" }, officer, accessorContext),
+    /ACCESSOR_CONTEXT_REJECTED/,
+  );
+  assert.equal(getterCalls, 0);
+});
+
+test("data-rights lifecycle rejects custom-prototype actors and contexts", () => {
+  const customActor = Object.assign(Object.create({ role: "privacy-officer" }), {
+    id: "privacy-1",
+    tenantId: "tenant-1",
+  });
+  assert.throws(
+    () => transitionDataRightsRequest(request("access"), { type: "start-review" }, customActor, { now }),
+    /INVALID_ACTOR_RECORD/,
+  );
+
+  const customContext = Object.assign(Object.create({ maxAttempts: 99 }), { now });
+  assert.throws(
+    () => transitionDataRightsRequest(request("access"), { type: "start-review" }, officer, customContext),
+    /INVALID_CONTEXT_RECORD/,
+  );
+});
