@@ -1,6 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertTransferConsentLifecycle } from '../transferConsentStatePolicy.mjs';
+import { assertOnwardTransferEvidence } from '../onwardTransferEvidencePolicy.mjs';
 
 const TransferConsentSchema = new Schema({
   status: { type: String, enum: ['valid', 'revoked', 'expired'], required: true },
@@ -10,6 +11,21 @@ const TransferConsentSchema = new Schema({
   capturedAt: { type: Date, required: true },
   revokedAt: Date,
   revokedBy: { type: Schema.Types.ObjectId, ref: 'Account' },
+}, { _id: false, strict: 'throw' });
+
+const OnwardTransferSchema = new Schema({
+  destinationCountry: { type: String, required: true, uppercase: true, match: /^[A-Z]{2,3}$/ },
+  recipientId: { type: String, required: true, trim: true, maxlength: 256 },
+  instrument: { type: String, required: true, trim: true, maxlength: 96 },
+  legalBasis: { type: String, required: true, trim: true, maxlength: 256 },
+  legalRuleSetVersion: { type: String, required: true, trim: true, maxlength: 64 },
+  safeguardEvidenceId: { type: String, required: true, trim: true, maxlength: 128 },
+  approvedBy: { type: Schema.Types.ObjectId, ref: 'Account', required: true },
+  approvedAt: { type: Date, required: true },
+  requiresExplicitConsent: { type: Boolean, required: true },
+  consentRecordId: { type: String, trim: true, maxlength: 128 },
+  consentNoticeVersion: { type: String, trim: true, maxlength: 128 },
+  consentCapturedAt: Date,
 }, { _id: false, strict: 'throw' });
 
 const CrossBorderTransferAssessmentSchema = new Schema({
@@ -32,6 +48,7 @@ const CrossBorderTransferAssessmentSchema = new Schema({
   approvedAt: Date,
   expiresAt: Date,
   onwardTransfersApproved: { type: Boolean, default: false },
+  onwardTransfers: { type: [OnwardTransferSchema], default: [] },
   securityControlsVerified: { type: Boolean, default: false },
   highRisk: { type: Boolean, default: false },
   dpiaStatus: { type: String, enum: ['not_required', 'draft', 'in_review', 'approved', 'rejected'] },
@@ -46,6 +63,22 @@ const CrossBorderTransferAssessmentSchema = new Schema({
 
 CrossBorderTransferAssessmentSchema.plugin(tenantIsolationPlugin);
 CrossBorderTransferAssessmentSchema.pre('validate', function (this: any) {
+  try {
+    const onwardTransferEdges = Array.from(this.onwardTransfers ?? []).map((edge: any) => {
+      const plain = edge && typeof edge.toObject === 'function'
+        ? edge.toObject({ depopulate: true, getters: false, virtuals: false })
+        : edge;
+      return plain && typeof plain === 'object'
+        ? { ...plain, approvedBy: plain.approvedBy ? String(plain.approvedBy) : plain.approvedBy }
+        : plain;
+    });
+    assertOnwardTransferEvidence(onwardTransferEdges, this.originCountry);
+    if (Array.isArray(this.onwardTransfers) && this.onwardTransfers.length > 0 && this.onwardTransfersApproved !== true) {
+      this.invalidate('onwardTransfersApproved', 'Every recorded onward-transfer edge requires assessment-level authorization.');
+    }
+  } catch (error) {
+    this.invalidate('onwardTransfers', error instanceof Error ? error.message : 'Onward-transfer evidence is invalid.');
+  }
   if (this.originCountry && this.destinationCountry && this.originCountry === this.destinationCountry) {
     this.invalidate('destinationCountry', 'Origin and destination must differ for a cross-border assessment.');
   }
