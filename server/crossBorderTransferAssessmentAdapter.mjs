@@ -24,6 +24,13 @@ function own(value, key, code) {
   return descriptor.value;
 }
 
+function optional(value, key) {
+  const descriptor = Object.getOwnPropertyDescriptor(value, key);
+  if (!descriptor) return undefined;
+  if (!Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("INVALID_OPTIONAL_" + key.toUpperCase());
+  return descriptor.value;
+}
+
 function requiredText(value, field, max = 256) {
   if (typeof value !== "string" || value.length === 0 || value.length > max || value.trim() !== value) {
     throw new TypeError(`INVALID_${field.toUpperCase()}`);
@@ -84,10 +91,10 @@ export function toCrossBorderTransferPolicyAssessment(snapshot) {
     highRisk: own(snapshot, "highRisk", "INVALID_HIGH_RISK"),
   };
 
-  const dpiaStatus = own(snapshot, "dpiaStatus", "INVALID_DPIA_STATUS");
+  const dpiaStatus = optional(snapshot, "dpiaStatus");
   if (dpiaStatus !== undefined) output.dpiaStatus = dpiaStatus;
 
-  const consent = own(snapshot, "consent", "INVALID_CONSENT");
+  const consent = optional(snapshot, "consent");
   if (consent !== undefined) {
     plainRecord(consent, "INVALID_CONSENT");
     output.consentStatus = requiredText(own(consent, "status", "INVALID_CONSENT_STATUS"), "consent_status", 32);
