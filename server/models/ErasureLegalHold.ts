@@ -45,7 +45,7 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
 
 ErasureLegalHoldSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('ErasureLegalHold'); });
 ErasureLegalHoldSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('ErasureLegalHold'); });
-for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete'] as const) {
+for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
   ErasureLegalHoldSchema.pre(operation, function () {
     throw new Error('ERASURELEGALHOLD_LIFECYCLE_DELETE_FORBIDDEN');
   });

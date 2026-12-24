@@ -59,7 +59,7 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
 
 DataRightsRequestSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('DataRightsRequest'); });
 DataRightsRequestSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('DataRightsRequest'); });
-for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete'] as const) {
+for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
   DataRightsRequestSchema.pre(operation, function () {
     throw new Error('DATARIGHTSREQUEST_LIFECYCLE_DELETE_FORBIDDEN');
   });
