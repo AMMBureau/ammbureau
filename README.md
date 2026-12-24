@@ -1,3 +1,7 @@
+## Round466 — independent data-rights reviewer and approver enforcement
+
+[Round466 report](docs/ROUND466_INDEPENDENT_DATA_RIGHTS_REVIEWER_APPROVER_2026-12-24.md). Adds separate reviewer/approver guards and regression tests; authenticated workflow and runtime enforcement remain open. Production remains **NO-GO**.
+
 ## Round465 — jurisdiction-versioned cross-border transfer assessment registry
 
 [Round465 report](docs/ROUND465_JURISDICTION_VERSIONED_TRANSFER_ASSESSMENT_2026-12-24.md). Adds the transfer registry model and policy adapter foundations. Authenticated workflow and universal egress enforcement remain open; production remains **NO-GO**.
