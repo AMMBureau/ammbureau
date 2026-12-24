@@ -124,5 +124,13 @@ CrossBorderTransferAssessmentSchema.index({ tenantId: 1, originCountry: 1, desti
 
 CrossBorderTransferAssessmentSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('CrossBorderTransferAssessment'); });
 CrossBorderTransferAssessmentSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('CrossBorderTransferAssessment'); });
+for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete'] as const) {
+  CrossBorderTransferAssessmentSchema.pre(operation, function () {
+    throw new Error('CROSSBORDERTRANSFERASSESSMENT_LIFECYCLE_DELETE_FORBIDDEN');
+  });
+}
+CrossBorderTransferAssessmentSchema.pre('deleteOne', { document: true, query: false }, function () {
+  throw new Error('CROSSBORDERTRANSFERASSESSMENT_LIFECYCLE_DELETE_FORBIDDEN');
+});
 export default mongoose.models.CrossBorderTransferAssessment ||
   mongoose.model('CrossBorderTransferAssessment', CrossBorderTransferAssessmentSchema);
