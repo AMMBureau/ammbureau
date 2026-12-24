@@ -1,3 +1,5 @@
+- [Round450 Wali consent expiry enforcement](./ROUND450_WALI_CONSENT_EXPIRY_ENFORCEMENT_2026-12-23.md) — ensures accepted Wali/family scopes stop authorizing actions at the invitation expiry and fail closed on missing/malformed expiry evidence; backend propagation remains required.
+
 # Round444 — Africa cross-border data and ecosystem research update (22 December 2026)
 
 - [Round444 Africa cross-border data and ecosystem research update](./ROUND444_AFRICA_CROSS_BORDER_DATA_AND_ECOSYSTEM_RESEARCH_UPDATE_2026-12-22.md) — late-2026 EAC/IGAD regional developments, Kenya ODPC transfer guidance, Uganda Regulation 30 implications, and MAC/MAD transfer-registry requirements.
