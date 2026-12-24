@@ -109,3 +109,21 @@ test("rejects custom and symbol properties on assessment arrays", () => {
   symbol.processorIds[Symbol("untrusted")] = "other-provider";
   assert.throws(() => toCrossBorderTransferPolicyAssessment(symbol), /INVALID_PROCESSOR_ID/);
 });
+
+test("rejects unknown top-level and nested consent fields in persisted snapshots", () => {
+  const extraTopLevel = snapshot();
+  extraTopLevel.unreviewedDestinationOverride = "US";
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(extraTopLevel), /TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID/);
+
+  const extraConsent = snapshot();
+  extraConsent.instrument = "explicit-consent";
+  extraConsent.consent = {
+    status: "valid",
+    scope: "cross-border-transfer",
+    recordId: "consent-01",
+    noticeVersion: "notice-2026-12",
+    capturedAt: "2026-12-01T00:00:00.000Z",
+    approvedByClient: "spoofed-reviewer",
+  };
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(extraConsent), /INVALID_CONSENT/);
+});
