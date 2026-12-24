@@ -52,6 +52,18 @@ test('tenant updates fail closed for mixed operator and replacement documents bu
   assert.equal(hasUnsafeTenantUpdate({ tenantId: 'same-tenant', displayName: 'Updated' }), false);
 });
 
+test('tenant updates reject custom nested objects while preserving recognized scalar values', () => {
+  class CustomPayload {
+    constructor() { this.tenantId = 'attacker-controlled'; }
+  }
+  class CustomValue {
+    constructor() { this.value = 'untrusted'; }
+  }
+  assert.equal(hasUnsafeTenantUpdate({ $set: { profile: new CustomPayload() } }), true);
+  assert.equal(hasUnsafeTenantUpdate({ $set: { profile: new CustomValue() } }), true);
+  assert.equal(hasUnsafeTenantUpdate({ $set: { createdAt: new Date('2026-01-01T00:00:00.000Z'), pattern: /member/i } }), false);
+});
+
 test('tenant updates protect tenant and demo metadata through direct, dotted and nested paths', () => {
   for (const field of ['tenantId', 'demoBatchId', 'isDemoData']) {
     assert.equal(hasUnsafeTenantUpdate({ $set: { [field]: 'caller-value' } }), true, field);
