@@ -1,3 +1,7 @@
+## Round473 — backend data-rights reviewer identity hardening (24 December 2026)
+
+[Round473 report](./ROUND473_BACKEND_DATA_RIGHTS_REVIEWER_IDENTITY_HARDENING_2026-12-24.md) — PR #482 merged after all five exact-head checks passed; rejects non-enumerable reviewer identity fields. Authenticated workflow and runtime acceptance remain open.
+
 ## Round472 — live whole-ecosystem continuation and post-merge verification (24 December 2026)
 
 [Round472 continuation report](./ROUND472_LIVE_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md) — records PRs #478–#480, five passing PR #480 exact-head checks and five passing post-merge checks, the 18-domain global research baseline, 16 parallel tracks and outstanding production gates.
