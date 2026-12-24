@@ -1,3 +1,7 @@
+## Round472 — live whole-ecosystem continuation
+
+[Round472 report](docs/ROUND472_LIVE_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md). PRs #478–#480 merged; PR #480 exact-head and post-merge checks passed. The 18-domain global research map and 16 parallel workstreams remain active. All 97 production requirements remain unverified/not accepted; production remains **NO-GO**.
+
 ## Round471 — account-risk input-integrity hardening
 
 [Round471 report](docs/ROUND471_ACCOUNT_RISK_INPUT_INTEGRITY_2026-12-24.md). Rejects hostile top-level contexts and signal arrays while preserving human-review-only triage. Evidence authentication and reviewer operations remain separate requirements.

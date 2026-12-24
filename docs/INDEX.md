@@ -1,3 +1,7 @@
+## Round472 — live whole-ecosystem continuation and post-merge verification (24 December 2026)
+
+[Round472 continuation report](./ROUND472_LIVE_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md) — records PRs #478–#480, five passing PR #480 exact-head checks and five passing post-merge checks, the 18-domain global research baseline, 16 parallel tracks and outstanding production gates.
+
 - [Round471 account-risk input-integrity hardening](./ROUND471_ACCOUNT_RISK_INPUT_INTEGRITY_2026-12-24.md) — rejects accessor-backed, inherited, sparse and customized account-risk input containers.
 
 - [Round470 Wali future-consent-time hardening](./ROUND470_WALI_FUTURE_CONSENT_TIME_2026-12-24.md) — rejects Wali consent activation timestamps later than the evaluation clock; model-level contract only.
