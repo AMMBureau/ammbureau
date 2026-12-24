@@ -1,3 +1,11 @@
+# Current canonical status — Round454 (23 December 2026)
+
+The latest live whole-ecosystem audit is [Round454](docs/ROUND454_LIVE_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AUDIT_2026-12-23.md). It inspected `main` at `faa41e3c8449008dc8fa20bc2f7d9bde15c956a0` (637 recursive tree entries), verified the latest Tenant Query Safety and Recovery Governance push workflows as passing, and confirmed that `main` is still unprotected. The 18-domain research map, implemented/partial/planned inventory, open PR dispositions and parallel delivery tracks are recorded in that report.
+
+**Production remains NO-GO; 0/97 requirements are production-certified.** The React/Vite workspace and server policy/model foundations do not establish a complete authenticated full-stack runtime. Current implementation PRs #452, #455 and #458 remain open pending backend compilation and live integration acceptance; recovery/design PRs #37, #43, #59, #60 and #149 remain held. Historical entries below are dated checkpoints and must not override newer audit snapshots.
+
+---
+
 ## Round426 — whole-ecosystem global research refresh (21 December 2026)
 
 [Round426 research](docs/ROUND426_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_REFRESH_2026-12-21.md) expands the ecosystem map, refreshes competitor and NIST/OWASP evidence, records the AISVS upstream version discrepancy, and maps legal, identity, agent, tenant, MAC/MAD and operational research to implementation actions.
