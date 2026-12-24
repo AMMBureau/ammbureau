@@ -42,7 +42,7 @@ const CrossBorderTransferAssessmentSchema = new Schema({
 }, { timestamps: true, strict: 'throw', minimize: false });
 
 CrossBorderTransferAssessmentSchema.plugin(tenantIsolationPlugin);
-CrossBorderTransferAssessmentSchema.pre('validate', function () {
+CrossBorderTransferAssessmentSchema.pre('validate', function (this: any) {
   if (this.originCountry && this.destinationCountry && this.originCountry === this.destinationCountry) {
     this.invalidate('destinationCountry', 'Origin and destination must differ for a cross-border assessment.');
   }
