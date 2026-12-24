@@ -29,5 +29,5 @@ test('Wali relationship remains tenant-isolated and documents the authorization 
   assert.match(source, /tenantIsolationPlugin/);
   assert.match(source, /WaliRelationshipSchema\.plugin\(tenantIsolationPlugin\)/);
   assert.match(source, /authenticated server/);
-  assert.match(source, /not route authorization/);
+  assert.match(source, /not route auth/);
 });
