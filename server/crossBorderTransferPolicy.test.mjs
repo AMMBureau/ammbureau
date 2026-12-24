@@ -59,6 +59,14 @@ test("requires explicit governing regime and legal rule-set version provenance",
   assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), malformed, context()), /INVALID_GOVERNING_REGIME/);
 });
 
+test("accepts a separately recorded regulations-based approval instrument", () => {
+  const value = assessment();
+  value.instrument = "approved-transfer-regulations";
+  const result = assertCrossBorderTransferAuthorized(proposal(), value, context());
+  assert.equal(result.authorized, true);
+  assert.equal(result.instrument, "approved-transfer-regulations");
+});
+
 test("fails closed when assessment is not approved", () => {
   const a = assessment(); a.status = "pending";
   assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), a, context()), /TRANSFER_ASSESSMENT_NOT_APPROVED/);
