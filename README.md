@@ -1,3 +1,7 @@
+## Round481 — global ecosystem checkpoint and transfer-clock remediation (24 December 2026)
+
+[Round481 report](docs/ROUND481_GLOBAL_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AND_TRANSFER_CLOCK_REMEDIATION_2026-12-24.md) — PR #498 merged at `159a2d0aa76a1d22c1f01e02e909e48200e7922c` after all three exact-head workflows passed. Explicit malformed transfer clocks now fail closed; backend transfer and data-rights policy suites were added to recovery/security CI. Post-merge checks were still running at report creation. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
+
 ## Round480 — live global ecosystem research and implementation-status refresh (24 December 2026)
 
 [Round480 report](docs/ROUND480_LIVE_GLOBAL_ECOSYSTEM_RESEARCH_IMPLEMENTATION_STATUS_2026-12-24.md) — main `c7695c05801dd2e1b1b8075387c64e184f2c09fe`, 668-entry tree, five held/draft PRs, branch protection disabled, PR #496 merged with successful exact-head and post-merge recovery governance. Consolidates 18 research domains, 16 parallel delivery tracks, implemented preview/backend foundations and unverified operational gaps. 0/97 production-certified; release **NO-GO**.
