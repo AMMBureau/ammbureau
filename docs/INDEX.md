@@ -1,3 +1,7 @@
+# Round449 — backend data-rights self-review model guard (24 December 2026)
+
+- [Backend data-rights self-review model guard](./ROUND449_BACKEND_DATA_RIGHTS_SELF_REVIEW_MODEL_GUARD_2026-12-24.md) — records the Mongoose request-subject/reviewer identity guard, dependency-free governance assertion and the remaining authenticated service, worker, audit and MongoDB acceptance boundary.
+
 # Round444 — Africa cross-border data and ecosystem research update (22 December 2026)
 
 - [Round444 Africa cross-border data and ecosystem research update](./ROUND444_AFRICA_CROSS_BORDER_DATA_AND_ECOSYSTEM_RESEARCH_UPDATE_2026-12-22.md) — late-2026 EAC/IGAD regional developments, Kenya ODPC transfer guidance, Uganda Regulation 30 implications, and MAC/MAD transfer-registry requirements.
