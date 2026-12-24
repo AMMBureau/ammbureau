@@ -6,13 +6,14 @@ const now = "2026-12-20T12:00:00.000Z";
 const member = { id: "member-1", tenantId: "tenant-1", role: "member" };
 const foreignOfficer = { id: "privacy-foreign", tenantId: "tenant-2", role: "privacy-officer" };
 const officer = { id: "privacy-1", tenantId: "tenant-1", role: "privacy-officer" };
+const approver = { id: "privacy-2", tenantId: "tenant-1", role: "privacy-officer" };
 const system = { id: "worker-1", tenantId: "tenant-1", role: "system" };
 const request = (type = "erasure") => ({ id: "dr-1", tenantId: "tenant-1", subjectId: "member-1", type, status: "requested", attempts: 0 });
 const step = (record, type, actor, command = {}, context = {}) => transitionDataRightsRequest(record, { type, ...command }, actor, { now, ...context });
 
 test("access request follows request, review, approval, processing and completion", () => {
   const reviewed = step(request("access"), "start-review", officer);
-  const approved = step(reviewed, "approve", officer, { evidenceId: "evidence-1" });
+  const approved = step(reviewed, "approve", approver, { evidenceId: "evidence-1" });
   const processing = step(approved, "begin-processing", officer);
   const completed = step(processing, "complete", system, { completionEvidenceId: "receipt-1" });
   assert.equal(completed.status, "completed");
@@ -29,11 +30,19 @@ test("erasure is blocked by legal hold and requires verified backup propagation"
   assert.equal(completed.status, "completed");
 });
 
+test("approval requires a different privacy officer from the original reviewer", () => {
+  const reviewed = step(request("export"), "start-review", officer);
+  assert.throws(() => step(reviewed, "approve", officer, { evidenceId: "same-officer" }), /APPROVAL_NOT_ALLOWED/);
+  const approved = step(reviewed, "approve", approver, { evidenceId: "independent-approval" });
+  assert.equal(approved.approvedBy, approver.id);
+  assert.equal(approved.approvedAt, now);
+});
+
 test("only privacy staff can review, approve or deny, and approval requires evidence", () => {
   assert.throws(() => step(request("export"), "start-review", member), /REVIEW_NOT_ALLOWED/);
   assert.throws(() => step(request("export"), "start-review", system), /REVIEW_NOT_ALLOWED/);
   const reviewed = step(request("export"), "start-review", officer);
-  assert.throws(() => step(reviewed, "approve", officer), /INVALID_EVIDENCE_ID/);
+  assert.throws(() => step(reviewed, "approve", approver), /INVALID_EVIDENCE_ID/);
   assert.throws(() => step(reviewed, "approve", member, { evidenceId: "evidence-1" }), /APPROVAL_NOT_ALLOWED/);
   assert.equal(step(reviewed, "deny", officer, { reasonCode: "INSUFFICIENT_PROOF" }).status, "denied");
 });
