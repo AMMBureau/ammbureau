@@ -11,6 +11,24 @@ function isPlainRecord(value) {
   return prototype === Object.prototype || prototype === null;
 }
 
+/** Accept ordinary object maps, including inherited-prototype test fixtures, but reject built-in/exotic instances. */
+function isVisibilityRecord(value) {
+  if (!isRecordObject(value)) return false;
+  try {
+    let prototype = Object.getPrototypeOf(value);
+    while (prototype && prototype !== Object.prototype) {
+      const constructor = Object.getOwnPropertyDescriptor(prototype, 'constructor');
+      if (constructor && (!Object.hasOwn(constructor, 'value') || typeof constructor.value !== 'function' || constructor.value !== Object)) {
+        return false;
+      }
+      prototype = Object.getPrototypeOf(prototype);
+    }
+    return prototype === Object.prototype || prototype === null;
+  } catch {
+    return false;
+  }
+}
+
 /** Read an own enumerable data property without executing caller code. */
 function readOwnData(record, key) {
   if (!isRecordObject(record) || !Object.hasOwn(record, key)) {
@@ -67,9 +85,16 @@ export function projectDiscoverableMember(member) {
   if (!profileVisibility.valid || profileVisibility.value !== 'members') return null;
 
   const visibilityEntry = readOwnData(source, 'discoveryFieldVisibility');
-  const visibility = visibilityEntry.valid && isRecordObject(visibilityEntry.value)
-    ? visibilityEntry.value
-    : null;
+  // If a field-visibility setting is present but malformed, deny all optional
+  // disclosure. Legacy flags are a compatibility fallback only when the
+  // structured visibility setting is genuinely absent, never when corrupted.
+  const visibilityInvalid = visibilityEntry.present
+    && (!visibilityEntry.valid || !isVisibilityRecord(visibilityEntry.value));
+  const visibility = visibilityInvalid
+    ? Object.create(null)
+    : (visibilityEntry.valid && isVisibilityRecord(visibilityEntry.value)
+      ? visibilityEntry.value
+      : null);
   const legacy = {
     bio: ownBoolean(source, 'discoveryBioVisible'),
     deenValues: ownBoolean(source, 'discoveryDeenVisible'),
@@ -90,9 +115,11 @@ export function projectDiscoverableMember(member) {
     // A present but malformed field-level setting is an explicit denial.
     // Inherited and accessor-backed values never establish member consent.
     const setting = visibility ? readOwnData(visibility, field) : { present: false, valid: false };
-    const optedIn = setting.present
-      ? setting.valid && setting.value === true
-      : legacy[field] === true;
+    const optedIn = visibilityInvalid
+      ? false
+      : setting.present
+        ? setting.valid && setting.value === true
+        : legacy[field] === true;
     if (!optedIn) continue;
 
     const value = readOwnData(source, field);
