@@ -59,4 +59,12 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
 
 DataRightsRequestSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('DataRightsRequest'); });
 DataRightsRequestSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('DataRightsRequest'); });
+for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete'] as const) {
+  DataRightsRequestSchema.pre(operation, function () {
+    throw new Error('DATARIGHTSREQUEST_LIFECYCLE_DELETE_FORBIDDEN');
+  });
+}
+DataRightsRequestSchema.pre('deleteOne', { document: true, query: false }, function () {
+  throw new Error('DATARIGHTSREQUEST_LIFECYCLE_DELETE_FORBIDDEN');
+});
 export default mongoose.models.DataRightsRequest || mongoose.model('DataRightsRequest', DataRightsRequestSchema);

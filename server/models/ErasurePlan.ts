@@ -61,4 +61,12 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
 ErasurePlanSchema.index({ tenantId: 1, requestId: 1, createdAt: -1 });
 ErasurePlanSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('ErasurePlan'); });
 ErasurePlanSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('ErasurePlan'); });
+for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete'] as const) {
+  ErasurePlanSchema.pre(operation, function () {
+    throw new Error('ERASUREPLAN_LIFECYCLE_DELETE_FORBIDDEN');
+  });
+}
+ErasurePlanSchema.pre('deleteOne', { document: true, query: false }, function () {
+  throw new Error('ERASUREPLAN_LIFECYCLE_DELETE_FORBIDDEN');
+});
 export default mongoose.models.ErasurePlan || mongoose.model('ErasurePlan', ErasurePlanSchema);

@@ -45,4 +45,12 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
 
 ErasureLegalHoldSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('ErasureLegalHold'); });
 ErasureLegalHoldSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('ErasureLegalHold'); });
+for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete'] as const) {
+  ErasureLegalHoldSchema.pre(operation, function () {
+    throw new Error('ERASURELEGALHOLD_LIFECYCLE_DELETE_FORBIDDEN');
+  });
+}
+ErasureLegalHoldSchema.pre('deleteOne', { document: true, query: false }, function () {
+  throw new Error('ERASURELEGALHOLD_LIFECYCLE_DELETE_FORBIDDEN');
+});
 export default mongoose.models.ErasureLegalHold || mongoose.model('ErasureLegalHold', ErasureLegalHoldSchema);
