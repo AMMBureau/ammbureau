@@ -1,3 +1,5 @@
+- [Round454 live whole-ecosystem research, implementation and parallel remediation audit](./ROUND454_LIVE_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AUDIT_2026-12-23.md) — refreshes main to commit `faa41e3`, 637 tree entries, current CI and branch-protection state; consolidates the 18-domain research map, implementation/runtime boundaries, open PR disposition and nine parallel delivery tracks.
+
 - [Round453 fail-closed member discovery field visibility](./ROUND453_FAIL_CLOSED_MEMBER_DISCOVERY_FIELD_VISIBILITY_2026-12-24.md) — prevents malformed structured visibility/consent settings from falling back to legacy field disclosure flags; route-level authorization remains required.
 
 - [Round451 whole ecosystem global research and live implementation audit](./ROUND451_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_IMPLEMENTATION_AUDIT_2026-12-23.md) — 18-domain research map, jurisdiction baseline, live implementation/runtime distinctions, PR/CI snapshot, new Wali consent-expiry finding and parallel delivery tracks.
