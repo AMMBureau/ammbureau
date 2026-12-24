@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
+import { assertDataRightsLifecycle } from '../dataRightsLifecyclePolicy.mjs';
 const DataRightsRequestSchema = new Schema({
   accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true },
   requestType: { type: String, enum: ['access_export', 'account_deletion'], required: true },
@@ -10,6 +11,19 @@ const DataRightsRequestSchema = new Schema({
 }, { timestamps: true });
 DataRightsRequestSchema.plugin(tenantIsolationPlugin);
 DataRightsRequestSchema.pre('validate', function (this: any) {
+  try {
+    assertDataRightsLifecycle({
+      status: this.status,
+      accountId: this.accountId ? String(this.accountId) : undefined,
+      reviewedBy: this.reviewedBy ? String(this.reviewedBy) : undefined,
+      reviewedAt: this.reviewedAt,
+      approvedBy: this.approvedBy ? String(this.approvedBy) : undefined,
+      approvedAt: this.approvedAt,
+      completedAt: this.completedAt,
+    });
+  } catch (error) {
+    this.invalidate('status', error instanceof Error ? error.message : 'Data-rights lifecycle evidence is invalid.');
+  }
   // Defence in depth: the subject cannot review or approve their own request.
   if (this.accountId && this.reviewedBy && String(this.accountId) === String(this.reviewedBy)) {
     this.invalidate('reviewedBy', 'A data-rights request subject cannot review their own request.');
