@@ -19,7 +19,7 @@ function ownDataEntries(value) {
   const entries = [];
   for (const key of keys) {
     const descriptor = Object.getOwnPropertyDescriptor(value, key);
-    if (!descriptor || !Object.hasOwn(descriptor, 'value')) return null;
+    if (!descriptor || !Object.hasOwn(descriptor, 'value') || !descriptor.enumerable) return null;
     entries.push([key, descriptor.value]);
   }
   return entries;
