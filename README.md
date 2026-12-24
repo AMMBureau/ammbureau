@@ -1,8 +1,8 @@
-# Current canonical status — Round454 (23 December 2026)
+# Current canonical status — Round455 (24 December 2026)
 
-The latest live whole-ecosystem audit is [Round454](docs/ROUND454_LIVE_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AUDIT_2026-12-23.md). It inspected `main` at `faa41e3c8449008dc8fa20bc2f7d9bde15c956a0` (637 recursive tree entries), verified the latest Tenant Query Safety and Recovery Governance push workflows as passing, and confirmed that `main` is still unprotected. The 18-domain research map, implemented/partial/planned inventory, open PR dispositions and parallel delivery tracks are recorded in that report.
+The latest live whole-ecosystem audit is [Round455](docs/ROUND455_LIVE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AND_FRONTEND_AUDIT_2026-12-24.md). It inspected `main` at `f8f9e1f4af93a736d0865784a272b45e5dbfddc9`, confirmed the branch remains unprotected, and inspected the React/Vite preview, country catalogue, session-only discovery preferences and API transport contract. The 18-domain research map, implemented/partial/planned inventory and release gates are recorded in that report.
 
-**Production remains NO-GO; 0/97 requirements are production-certified.** The React/Vite workspace and server policy/model foundations do not establish a complete authenticated full-stack runtime. Current implementation PRs #452, #455 and #458 remain open pending backend compilation and live integration acceptance; recovery/design PRs #37, #43, #59, #60 and #149 remain held. Historical entries below are dated checkpoints and must not override newer audit snapshots.
+**Production remains NO-GO; 0/97 requirements are production-certified.** The frontend is a preview, not a connected authenticated product. PRs #452, #455 and #458 remain open pending backend compilation and live integration acceptance; recovery/design PRs #37, #43, #59, #60 and #149 remain held. Historical entries below are dated checkpoints and must not override newer audit snapshots.
 
 ---
 
