@@ -54,7 +54,7 @@ test("Discover restores saved preferences and writes updates without claiming li
   assert.match(appSource, /useState<string\[]>\(\(\)=>readCountryPreferences\(\)\)/);
   assert.match(appSource, /writeCountryPreferences\(selectedCountries\)/);
   assert.match(appSource, /saved in this browser and restored after reopening/);
-  assert.match(appSource, /not saved to your member profile or applied to live discovery/);
+  assert.match(appSource, /not synced to your member profile or applied to live discovery/);
 });
 
 test("browser-local preference storage survives a fresh reader instance", () => {
