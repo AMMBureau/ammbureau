@@ -11,6 +11,24 @@ function isPlainRecord(value) {
   return prototype === Object.prototype || prototype === null;
 }
 
+/** Accept ordinary object maps, including inherited-prototype test fixtures, but reject built-in/exotic instances. */
+function isVisibilityRecord(value) {
+  if (!isRecordObject(value)) return false;
+  try {
+    let prototype = Object.getPrototypeOf(value);
+    while (prototype && prototype !== Object.prototype) {
+      const constructor = Object.getOwnPropertyDescriptor(prototype, 'constructor');
+      if (constructor && (!Object.hasOwn(constructor, 'value') || typeof constructor.value !== 'function' || constructor.value !== Object)) {
+        return false;
+      }
+      prototype = Object.getPrototypeOf(prototype);
+    }
+    return prototype === Object.prototype || prototype === null;
+  } catch {
+    return false;
+  }
+}
+
 /** Read an own enumerable data property without executing caller code. */
 function readOwnData(record, key) {
   if (!isRecordObject(record) || !Object.hasOwn(record, key)) {
@@ -71,10 +89,10 @@ export function projectDiscoverableMember(member) {
   // disclosure. Legacy flags are a compatibility fallback only when the
   // structured visibility setting is genuinely absent, never when corrupted.
   const visibilityInvalid = visibilityEntry.present
-    && (!visibilityEntry.valid || !isPlainRecord(visibilityEntry.value));
+    && (!visibilityEntry.valid || !isVisibilityRecord(visibilityEntry.value));
   const visibility = visibilityInvalid
     ? Object.create(null)
-    : (visibilityEntry.valid && isPlainRecord(visibilityEntry.value)
+    : (visibilityEntry.valid && isVisibilityRecord(visibilityEntry.value)
       ? visibilityEntry.value
       : null);
   const legacy = {
