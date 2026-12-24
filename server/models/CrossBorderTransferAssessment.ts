@@ -32,16 +32,16 @@ const OnwardTransferSchema = new Schema({
 const CrossBorderTransferAssessmentSchema = new Schema({
   assessmentKey: { type: String, required: true, trim: true, minlength: 1, maxlength: 128, match: /^[A-Za-z0-9][A-Za-z0-9._:-]*$/, immutable: true },
   status: { type: String, enum: ['draft', 'pending_review', 'approved', 'suspended', 'revoked', 'expired'], default: 'draft', required: true, index: true },
-  originCountry: { type: String, required: true, uppercase: true, match: /^[A-Z]{2,3}$/ },
-  destinationCountry: { type: String, required: true, uppercase: true, match: /^[A-Z]{2,3}$/ },
-  recipientId: { type: String, required: true, trim: true, maxlength: 256 },
-  recipientType: { type: String, enum: ['processor', 'subprocessor', 'controller', 'support-provider', 'hosting-provider', 'other'], required: true },
-  purpose: { type: String, required: true, trim: true, maxlength: 512 },
-  dataCategories: { type: [{ type: String, trim: true, minlength: 1, maxlength: 128 }], required: true, validate: [(values: string[]) => Array.isArray(values) && values.length > 0 && new Set(values).size === values.length, 'Data categories must be non-empty and unique.'] },
-  processorIds: { type: [{ type: String, trim: true, minlength: 1, maxlength: 128 }], required: true, validate: [(values: string[]) => Array.isArray(values) && values.length > 0 && new Set(values).size === values.length, 'Processor IDs must be non-empty and unique.'] },
+  originCountry: { type: String, required: true, uppercase: true, match: /^[A-Z]{2,3}$/, immutable: true },
+  destinationCountry: { type: String, required: true, uppercase: true, match: /^[A-Z]{2,3}$/, immutable: true },
+  recipientId: { type: String, required: true, trim: true, maxlength: 256, immutable: true },
+  recipientType: { type: String, enum: ['processor', 'subprocessor', 'controller', 'support-provider', 'hosting-provider', 'other'], required: true, immutable: true },
+  purpose: { type: String, required: true, trim: true, maxlength: 512, immutable: true },
+  dataCategories: { type: [{ type: String, trim: true, minlength: 1, maxlength: 128 }], required: true, validate: [(values: string[]) => Array.isArray(values) && values.length > 0 && new Set(values).size === values.length, 'Data categories must be non-empty and unique.'], immutable: true },
+  processorIds: { type: [{ type: String, trim: true, minlength: 1, maxlength: 128 }], required: true, validate: [(values: string[]) => Array.isArray(values) && values.length > 0 && new Set(values).size === values.length, 'Processor IDs must be non-empty and unique.'], immutable: true },
   instrument: { type: String, enum: ['adequacy', 'approved-transfer-regulations', 'standard-contractual-clauses', 'binding-corporate-rules', 'approved-transfer-instrument', 'statutory-condition', 'explicit-consent'] },
-  governingRegime: { type: String, required: true, trim: true, minlength: 2, maxlength: 96, match: /^[A-Z][A-Z0-9._:-]*$/ },
-  legalRuleSetVersion: { type: String, required: true, trim: true, minlength: 1, maxlength: 64 },
+  governingRegime: { type: String, required: true, trim: true, minlength: 2, maxlength: 96, match: /^[A-Z][A-Z0-9._:-]*$/, immutable: true },
+  legalRuleSetVersion: { type: String, required: true, trim: true, minlength: 1, maxlength: 64, immutable: true },
   legalAssessmentId: { type: String, trim: true, maxlength: 128 },
   recipientContractId: { type: String, trim: true, maxlength: 128 },
   securityAssessmentId: { type: String, trim: true, maxlength: 128 },
@@ -62,7 +62,7 @@ const CrossBorderTransferAssessmentSchema = new Schema({
   updatedBy: { type: Schema.Types.ObjectId, ref: 'Account', required: true },
 }, { timestamps: true, strict: 'throw', minimize: false });
 
-CrossBorderTransferAssessmentSchema.plugin(tenantIsolationPlugin);
+// Transfer endpoint and legal-scope identity is immutable: corrections require a new versioned assessment.\nCrossBorderTransferAssessmentSchema.plugin(tenantIsolationPlugin);
 CrossBorderTransferAssessmentSchema.pre('validate', function (this: any) {
   try {
     const onwardTransferEdges = Array.from(this.onwardTransfers ?? []).map((edge: any) => {
