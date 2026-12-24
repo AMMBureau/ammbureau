@@ -9,4 +9,13 @@ ModerationCaseSchema.index({tenantId:1,suspensionExpiryClaimedAt:1,suspensionExp
 ModerationCaseSchema.index({tenantId:1,status:1,priority:1,createdAt:-1});
 ModerationCaseSchema.index({tenantId:1,status:1,slaDueAt:1,slaBreachedAt:1});
 ModerationCaseSchema.plugin(tenantIsolationPlugin);
+// Preserve moderation, reporting, verification and evidence records for accountability.
+for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
+  ModerationCaseSchema.pre(operation, function () {
+    throw new Error('MODERATIONCASE_LIFECYCLE_DELETE_FORBIDDEN');
+  });
+}
+ModerationCaseSchema.pre('deleteOne', { document: true, query: false }, function () {
+  throw new Error('MODERATIONCASE_LIFECYCLE_DELETE_FORBIDDEN');
+});
 export default mongoose.models.ModerationCase || mongoose.model('ModerationCase',ModerationCaseSchema);

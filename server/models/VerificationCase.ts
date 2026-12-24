@@ -2,4 +2,13 @@ import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 const VerificationCaseSchema = new Schema({ accountId:{type:Schema.Types.ObjectId,ref:'Account',required:true},type:{type:String,enum:['identity','community_reference'],required:true},status:{type:String,enum:['pending','in_review','verified','rejected'],default:'pending'},submittedNote:{type:String,maxlength:1200},reviewerId:{type:Schema.Types.ObjectId,ref:'Account'},reviewNote:{type:String,maxlength:1000},reviewedAt:Date },{timestamps:true});
 VerificationCaseSchema.plugin(tenantIsolationPlugin);
+// Preserve moderation, reporting, verification and evidence records for accountability.
+for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
+  VerificationCaseSchema.pre(operation, function () {
+    throw new Error('VERIFICATIONCASE_LIFECYCLE_DELETE_FORBIDDEN');
+  });
+}
+VerificationCaseSchema.pre('deleteOne', { document: true, query: false }, function () {
+  throw new Error('VERIFICATIONCASE_LIFECYCLE_DELETE_FORBIDDEN');
+});
 export default mongoose.models.VerificationCase || mongoose.model('VerificationCase',VerificationCaseSchema);
