@@ -4,7 +4,15 @@ const REQUIRED = Object.freeze([
   "governingRegime", "legalRuleSetVersion", "legalAssessmentId", "recipientContractId", "securityAssessmentId",
   "approvedBy", "approvedAt", "expiresAt", "onwardTransfersApproved",
   "securityControlsVerified", "highRisk",
-]);
+]); 
+const SNAPSHOT_FIELDS = new Set([...REQUIRED, "dpiaStatus", "consent"]);
+const CONSENT_FIELDS = new Set(["status", "scope", "recordId", "noticeVersion", "capturedAt"]);
+
+function rejectUnknownFields(value, allowed, code) {
+  for (const key of Reflect.ownKeys(value)) {
+    if (typeof key !== "string" || !allowed.has(key)) throw new TypeError(code);
+  }
+}
 
 function plainRecord(value, code) {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
@@ -74,6 +82,7 @@ function uniqueStrings(value, field) {
  */
 export function toCrossBorderTransferPolicyAssessment(snapshot) {
   plainRecord(snapshot, "INVALID_TRANSFER_ASSESSMENT_SNAPSHOT");
+  rejectUnknownFields(snapshot, SNAPSHOT_FIELDS, "TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID");
   for (const field of REQUIRED) own(snapshot, field, "TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID");
 
   const output = {
@@ -106,6 +115,7 @@ export function toCrossBorderTransferPolicyAssessment(snapshot) {
   const consent = optional(snapshot, "consent");
   if (consent !== undefined) {
     plainRecord(consent, "INVALID_CONSENT");
+    rejectUnknownFields(consent, CONSENT_FIELDS, "INVALID_CONSENT");
     output.consentStatus = requiredText(own(consent, "status", "INVALID_CONSENT_STATUS"), "consent_status", 32);
     output.consentScope = requiredText(own(consent, "scope", "INVALID_CONSENT_SCOPE"), "consent_scope", 64);
     output.consentRevoked = output.consentStatus === "revoked";

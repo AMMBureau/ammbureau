@@ -7,6 +7,15 @@ const ALLOWED_INSTRUMENTS = new Set([
   "statutory-condition",
   "explicit-consent",
 ]);
+const PROPOSAL_FIELDS = new Set(["tenantId", "originCountry", "destinationCountry", "recipientId", "purpose", "dataCategories", "processorIds"]);
+const ASSESSMENT_FIELDS = new Set([
+  "id", "status", "tenantId", "originCountry", "destinationCountry", "recipientId", "purpose",
+  "dataCategories", "processorIds", "instrument", "governingRegime", "legalRuleSetVersion",
+  "legalAssessmentId", "recipientContractId", "securityAssessmentId", "approvedBy", "approvedAt",
+  "expiresAt", "onwardTransfersApproved", "securityControlsVerified", "highRisk", "dpiaStatus",
+  "consentStatus", "consentScope", "consentRevoked", "consentRecordId", "consentNoticeVersion", "consentCapturedAt",
+]);
+const CONTEXT_FIELDS = new Set(["actorTenantId", "authenticatedActorId", "now"]);
 const REQUIRED_EVIDENCE = Object.freeze([
   "legalAssessmentId",
   "recipientContractId",
@@ -24,6 +33,12 @@ function plainRecord(value, code) {
     if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
   }
   return value;
+}
+
+function rejectUnknownFields(record, allowed, code) {
+  for (const key of Reflect.ownKeys(record)) {
+    if (typeof key !== "string" || !allowed.has(key)) throw new TypeError(code);
+  }
 }
 
 function requireOwnFields(record, fields, code) {
@@ -85,6 +100,9 @@ export function assertCrossBorderTransferAuthorized(proposal, assessment, contex
   plainRecord(proposal, "INVALID_TRANSFER_PROPOSAL");
   plainRecord(assessment, "INVALID_TRANSFER_ASSESSMENT");
   plainRecord(context, "INVALID_TRANSFER_CONTEXT");
+  rejectUnknownFields(proposal, PROPOSAL_FIELDS, "TRANSFER_PROPOSAL_FIELDS_INVALID");
+  rejectUnknownFields(assessment, ASSESSMENT_FIELDS, "TRANSFER_ASSESSMENT_FIELDS_INVALID");
+  rejectUnknownFields(context, CONTEXT_FIELDS, "TRANSFER_CONTEXT_FIELDS_INVALID");
   requireOwnFields(proposal, [
     "tenantId", "originCountry", "destinationCountry", "recipientId",
     "purpose", "dataCategories", "processorIds",
