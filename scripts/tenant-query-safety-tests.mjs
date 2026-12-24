@@ -462,3 +462,32 @@ test("tenant middleware has one authoritative plugin and enforces query-filter v
   assert.match(source, /if \(hasUnsafeTenantFilter\(current\)\) return next\(new Error\('Malformed or unsafe tenant query filter is disabled\.'\)\)/);
   assert.match(source, /const current = this\.getFilter\(\);/);
 });
+
+test('tenant query validation rejects non-enumerable hidden properties without invoking accessors', () => {
+  const hiddenFilter = { status: 'active' };
+  Object.defineProperty(hiddenFilter, 'tenantId', { value: 'tenant-other', enumerable: false });
+  assert.equal(hasUnsafeTenantFilter(hiddenFilter), true);
+
+  const accessorFilter = { status: 'active' };
+  let getterCalls = 0;
+  Object.defineProperty(accessorFilter, 'hidden', {
+    enumerable: false,
+    get() { getterCalls += 1; throw new Error('must not execute'); },
+  });
+  assert.equal(hasUnsafeTenantFilter(accessorFilter), true);
+  assert.equal(getterCalls, 0);
+
+  const hiddenUpdate = {};
+  Object.defineProperty(hiddenUpdate, '$set', {
+    value: { displayName: 'Updated' },
+    enumerable: false,
+  });
+  assert.equal(hasUnsafeTenantUpdate(hiddenUpdate), true);
+
+  const hiddenStage = {};
+  Object.defineProperty(hiddenStage, '$match', {
+    value: { active: true },
+    enumerable: false,
+  });
+  assert.equal(hasUnsafeTenantAggregation([hiddenStage]), true);
+});
