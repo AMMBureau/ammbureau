@@ -50,6 +50,13 @@ function uniqueStrings(value, field) {
     throw new TypeError(`INVALID_${field.toUpperCase()}`);
   }
   const output = [];
+  const ownKeys = Reflect.ownKeys(value);
+  for (const key of ownKeys) {
+    if (key === "length") continue;
+    if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length) {
+      throw new TypeError(`INVALID_${field.toUpperCase()}`);
+    }
+  }
   for (let index = 0; index < value.length; index += 1) {
     const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
     if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(`INVALID_${field.toUpperCase()}`);
