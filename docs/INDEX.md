@@ -1,3 +1,7 @@
+## Round476 — tenant update and Discover country-list remediation (24 December 2026)
+
+[Round476 report](./ROUND476_TENANT_UPDATE_AND_DISCOVERY_COUNTRY_LIST_REMEDIATION_2026-12-24.md) — PR #489 merged after five exact-head and five post-merge checks passed; custom nested update objects now fail closed. PR #490 merged after five final exact-head checks passed; Discover country results have an explicit count, scroll affordance and keyboard-focusable region. The selector remains preview-only and live discovery remains unintegrated. Production remains **NO-GO**.
+
 ## Round475 — tenant query callable/custom value rejection (24 December 2026)
 
 [Round475 report](./ROUND475_TENANT_QUERY_CALLABLE_VALUE_REJECTION_2026-12-24.md) — PR #487 merged after all five exact-head checks passed; function and custom class query values are rejected. Runtime tenant-isolation acceptance remains open.
