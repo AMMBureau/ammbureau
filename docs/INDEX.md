@@ -1,3 +1,9 @@
+- [Round460 tenant lifecycle trust-boundary hardening](./ROUND460_TENANT_LIFECYCLE_TRUST_BOUNDARY_HARDENING_2026-12-24.md) — rejects inherited/custom-prototype and accessor-backed tenant, tenant-staff, command, actor, context and readiness records; exact-head CI passed and PR #468 merged.
+
+- [Round459 data-rights lifecycle input-boundary hardening](./ROUND459_DATA_RIGHTS_LIFECYCLE_INPUT_HARDENING_2026-12-24.md) — rejects inherited/custom-prototype and accessor-backed data-rights request, command, actor and context records; exact-head CI passed and PR #467 merged.
+
+- [Round458 live ecosystem recheck and parallel delivery](./ROUND458_LIVE_ECOSYSTEM_RECHECK_AND_PARALLEL_DELIVERY_2026-12-24.md) — live repository/CI/PR recheck, 18-domain research map, 16 parallel delivery tracks, open PR holds and production NO-GO decision.
+
 - [Round457 whole-ecosystem global research and implementation audit](./ROUND457_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_AUDIT_2026-12-24.md) — refreshes the 18-domain global research map, live 639-entry tree, implementation/runtime boundaries, current PR disposition, unprotected-main governance risk and 16 parallel delivery tracks.
 
 - [Round456 Discover country preference persistence](./ROUND456_DISCOVERY_COUNTRY_PREFERENCE_PERSISTENCE_2026-12-24.md) — records PR #463, browser-local persistence, the three passing PR-head workflows and the explicit account/live-discovery integration boundary.
