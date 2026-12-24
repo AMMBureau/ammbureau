@@ -1,3 +1,7 @@
+## Round469 — cross-border consent capture-time hardening — 24 December 2026
+
+[Round469 report](./ROUND469_CROSS_BORDER_CONSENT_CAPTURE_TIME_2026-12-24.md). The cross-border transfer policy now rejects future-dated explicit-consent capture evidence relative to the policy evaluation clock, with a regression test. This remains a pure policy helper: trusted assessment loading, authenticated executor binding, universal egress enforcement and legal approval remain outstanding. Production remains **NO-GO**.
+
 ## Round468 — live whole-ecosystem global research and implementation audit — 24 December 2026
 
 [Round468 report](./ROUND468_LIVE_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_2026-12-24.md). Live main baseline `25fba2caef7499d2f2c8d36addbca36a1de574ab`; 656-entry recursive tree. PRs #472, #474, #475 and #476 merged with exact-head checks passing; PR #476 post-merge frontend build, tenant-query-safety, tenant/privacy contracts, recovery documentation and Round118/123 integrity all passed. PRs #452/#455/#458 and conflicted intermediate #473 closed as superseded. The report refreshes all 18 global research domains, current module implementation/runtime boundaries and 16 parallel tracks. Main remains unprotected. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.

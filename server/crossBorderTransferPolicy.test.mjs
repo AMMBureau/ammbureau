@@ -117,6 +117,15 @@ test("requires valid, scoped and unrevoked consent when consent is the instrumen
   assert.equal(assertCrossBorderTransferAuthorized(proposal(), a, context()).authorized, true);
   a.consentRevoked = true;
   assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), a, context()), /TRANSFER_CONSENT_INVALID/);
+  const futureConsent = assessment();
+  futureConsent.instrument = "explicit-consent";
+  futureConsent.consentStatus = "valid";
+  futureConsent.consentScope = "cross-border-transfer";
+  futureConsent.consentRevoked = false;
+  futureConsent.consentRecordId = "consent-future";
+  futureConsent.consentNoticeVersion = "privacy-2026-12";
+  futureConsent.consentCapturedAt = "2026-12-23T00:00:00.000Z";
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), futureConsent, context()), /TRANSFER_CONSENT_NOT_YET_CAPTURED/);
 });
 
 test("rejects tenant mismatch, missing executor identity and accessor-backed records", () => {
