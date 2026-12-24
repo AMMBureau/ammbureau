@@ -39,10 +39,17 @@ test("rejects stale revocation metadata when consent is marked valid or expired"
   }
 });
 
-test("accepts a complete revoked consent record", () => {
+test("accepts a complete revoked consent record only after the assessment is no longer approved", () => {
   assert.equal(assertTransferConsentLifecycle({
-    ...valid(), status: "revoked", revokedAt: "2026-12-04T00:00:00.000Z", revokedBy: "privacy-officer-1",
+    ...valid(),
+    status: "revoked",
+    revokedAt: "2026-12-04T00:00:00.000Z",
+    revokedBy: "privacy-officer-1",
+    assessmentStatus: "revoked",
   }), true);
+  assert.throws(() => assertTransferConsentLifecycle({
+    ...valid(), status: "revoked", revokedAt: "2026-12-04T00:00:00.000Z", revokedBy: "privacy-officer-1",
+  }), /TRANSFER_CONSENT_NOT_VALID_FOR_APPROVAL/);
 });
 
 test("rejects malformed, inherited and accessor-backed consent state", () => {
