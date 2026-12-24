@@ -217,12 +217,13 @@ test('erasure receipt provenance and digest identities cannot be reassigned', as
   }
 });
 
-test('transfer assessment key and creator identity cannot be reassigned', async () => {
+test('transfer assessment key, subject and legal-scope identities cannot be reassigned', async () => {
   const source = await readFile(path.join(modelsDir, 'CrossBorderTransferAssessment.ts'), 'utf8');
-  for (const field of ['assessmentKey', 'createdBy']) {
-    const declaration = source.split('\n').find((line) => line.trimStart().startsWith(field + ':'));
+  const assessmentSchema = source.slice(source.indexOf('const CrossBorderTransferAssessmentSchema ='));
+  for (const field of ['assessmentKey', 'originCountry', 'destinationCountry', 'recipientId', 'recipientType', 'purpose', 'dataCategories', 'processorIds', 'governingRegime', 'legalRuleSetVersion', 'createdBy']) {
+    const declaration = assessmentSchema.split('\n').find((line) => line.trimStart().startsWith(field + ':'));
     assert.ok(declaration, field + ' declaration must exist');
-    assert.match(declaration, /immutable:\s*true/);
+    assert.match(declaration, /immutable:\s*true/, field + ' must be immutable on the assessment');
   }
 });
 
