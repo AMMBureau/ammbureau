@@ -122,6 +122,15 @@ CrossBorderTransferAssessmentSchema.index({ tenantId: 1, assessmentKey: 1 }, { u
 CrossBorderTransferAssessmentSchema.index({ tenantId: 1, status: 1, expiresAt: 1 });
 CrossBorderTransferAssessmentSchema.index({ tenantId: 1, originCountry: 1, destinationCountry: 1, recipientId: 1 });
 
+// Lifecycle state must pass document validation and the consent/onward-transfer
+// invariants above. Query updates bypass document validation by default, so deny
+// every query-level mutation and require callers to load, authorize and save a
+// tenant-scoped document instead.
+for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace'] as const) {
+  CrossBorderTransferAssessmentSchema.pre(operation, function () {
+    throw new Error('CROSSBORDERTRANSFERASSESSMENT_LIFECYCLE_QUERY_MUTATION_FORBIDDEN');
+  });
+}
 CrossBorderTransferAssessmentSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('CrossBorderTransferAssessment'); });
 CrossBorderTransferAssessmentSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('CrossBorderTransferAssessment'); });
 for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete'] as const) {
