@@ -8,5 +8,11 @@ const DataRightsRequestSchema = new Schema({
   reviewedBy: { type: Schema.Types.ObjectId, ref: 'Account' }, reviewedAt: Date, completedAt: Date,
 }, { timestamps: true });
 DataRightsRequestSchema.plugin(tenantIsolationPlugin);
+DataRightsRequestSchema.pre('validate', function (this: any) {
+  // Defence in depth: a request subject cannot be recorded as its own reviewer.
+  if (this.accountId && this.reviewedBy && String(this.accountId) === String(this.reviewedBy)) {
+    this.invalidate('reviewedBy', 'A data-rights request subject cannot review their own request.');
+  }
+});
 DataRightsRequestSchema.index({ tenantId: 1, accountId: 1, requestType: 1, status: 1 });
 export default mongoose.models.DataRightsRequest || mongoose.model('DataRightsRequest', DataRightsRequestSchema);
