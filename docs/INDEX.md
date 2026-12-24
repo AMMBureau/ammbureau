@@ -1,3 +1,4 @@
+- [Round447 whole-ecosystem audit and cross-border CI correction](./ROUND447_WHOLE_ECOSYSTEM_AUDIT_AND_CROSS_BORDER_CI_CORRECTION_2026-12-24.md) — current research/implementation evidence, latest successful CI runs, issue tracking and production limitations.
 # Round446 — tenant-scoped cross-border transfer assessment registry model (23 December 2026)
 
 - [Round446 transfer assessment registry model](./ROUND446_CROSS_BORDER_TRANSFER_ASSESSMENT_REGISTRY_MODEL_2026-12-23.md) — adds a tenant-isolated Mongoose model for assessment scope, evidence, approval, expiry, consent and revocation; explicitly records that authenticated routes, model tests, egress enforcement and production runtime remain outstanding.
