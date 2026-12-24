@@ -65,3 +65,16 @@ test("rejects malformed, empty, padded and overlong identifiers", () => {
     }));
   }
 });
+
+test("rejects non-enumerable identity fields rather than accepting hidden authority", () => {
+  const hidden = valid();
+  Object.defineProperty(hidden, "actorAccountId", {
+    value: "reviewer-1",
+    enumerable: false,
+    configurable: true,
+  });
+  assert.throws(
+    () => assertIndependentDataRightsReviewer(hidden),
+    /DATA_RIGHTS_REVIEW_CONTEXT_INVALID:actorAccountId/,
+  );
+});
