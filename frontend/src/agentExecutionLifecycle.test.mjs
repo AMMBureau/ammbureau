@@ -487,3 +487,31 @@ test("agent lifecycle rejects non-enumerable authority fields in request, actor 
   assert.throws(() => createAgentRun(request(), requester, hiddenContext),
     /INVALID_AGENT_CONTEXT/);
 });
+
+
+test("agent lifecycle accepts only canonical UTC ISO timestamps for authority deadlines", () => {
+  const invalidTimes = [
+    "2026-02-30T12:00:00.000Z",
+    "2026-12-20T12:00:00Z",
+    "2026-12-20T13:00:00.000+01:00",
+    "12/20/2026 12:00:00",
+    "2026-12-20",
+  ];
+  for (const invalid of invalidTimes) {
+    assert.throws(() => createAgentRun(request(), requester, {
+      now: invalid, auditEventId: "audit-invalid-time", policyDecision: "allow",
+    }), /INVALID_NOW/);
+  }
+
+  const pending = createAgentRun({ ...request(), risk: "deployment" }, requester, {
+    ...ctx, policyDecision: "approval_required",
+  });
+  assert.throws(() => step(pending, "approve", approver, {
+    approvalId: "approval-noncanonical", expiresAt: "2026-02-30T12:20:00.000Z",
+  }), /INVALID_APPROVAL_EXPIRY/);
+
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  assert.throws(() => step(queued, "start", worker, {
+    leaseId: "lease-noncanonical", leaseExpiresAt: "2026-02-30T12:10:00.000Z",
+  }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true }), /INVALID_AGENT_LEASE/);
+});
