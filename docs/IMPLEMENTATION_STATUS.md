@@ -1,3 +1,7 @@
+## Round475 — tenant query callable/custom value rejection — 24 December 2026
+
+[Round475 report](./ROUND475_TENANT_QUERY_CALLABLE_VALUE_REJECTION_2026-12-24.md). PR #487 merged at `ac1d48c84239404035b4c626121dbcbcdfac9345` after all five exact-head checks passed. Tenant filter and aggregation scanners now reject function values and untrusted custom class instances, retaining Date and known BSON scalar values. This is helper-level hardening, not live MongoDB tenant-isolation acceptance. All 97 production requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
+
 ## Round474 — tenant query hidden-property rejection — 24 December 2026
 
 [Round474 report](./ROUND474_TENANT_QUERY_HIDDEN_PROPERTY_REJECTION_2026-12-24.md). PR #485 merged at `81683a6f4efbe9f940f10d4e1c449c284b01399f` after all five exact-head checks passed. Tenant query scanners now reject non-enumerable own properties and accessor-backed hidden fields without invoking getters. This is helper-level hardening, not live MongoDB tenant-isolation acceptance. All 97 production requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.

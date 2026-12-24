@@ -1,3 +1,7 @@
+## Round475 — tenant query callable/custom value rejection
+
+[Round475 report](docs/ROUND475_TENANT_QUERY_CALLABLE_VALUE_REJECTION_2026-12-24.md). PR #487 merged after all five exact-head checks passed. This is helper-level hardening, not live MongoDB tenant-isolation acceptance. Production remains **NO-GO**.
+
 ## Round474 — tenant query hidden-property rejection
 
 [Round474 report](docs/ROUND474_TENANT_QUERY_HIDDEN_PROPERTY_REJECTION_2026-12-24.md). PR #485 merged after all five exact-head checks passed. This is query-safety helper hardening, not live MongoDB tenant-isolation acceptance. Production remains **NO-GO**.
