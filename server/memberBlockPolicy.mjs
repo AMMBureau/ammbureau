@@ -34,7 +34,7 @@ export function areAccountsBlockedByRecords(records, tenantId, accountAId, accou
   if (Object.getPrototypeOf(records) !== Array.prototype) return true;
   const keys = Reflect.ownKeys(records);
   if (keys.some((key) => key !== "length" &&
-      (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key)))) {
+      (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) {
     return true;
   }
 
