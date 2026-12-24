@@ -1,3 +1,7 @@
+## Round475 — tenant query callable/custom value rejection (24 December 2026)
+
+[Round475 report](./ROUND475_TENANT_QUERY_CALLABLE_VALUE_REJECTION_2026-12-24.md) — PR #487 merged after all five exact-head checks passed; function and custom class query values are rejected. Runtime tenant-isolation acceptance remains open.
+
 ## Round474 — tenant query hidden-property rejection (24 December 2026)
 
 [Round474 report](./ROUND474_TENANT_QUERY_HIDDEN_PROPERTY_REJECTION_2026-12-24.md) — PR #485 merged after all five exact-head checks passed; hidden/non-enumerable query properties are rejected. Runtime tenant-isolation acceptance remains open.
