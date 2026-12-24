@@ -1,3 +1,7 @@
+## Round467 — backend Wali consent expiry and scope persistence
+
+[Round467 report](docs/ROUND467_BACKEND_WALI_CONSENT_EXPIRY_2026-12-24.md). Adds persisted Wali consent scopes/expiry and source-contract CI coverage. Route/worker enforcement, migration and runtime verification remain open; production remains **NO-GO**.
+
 ## Round466 — independent data-rights reviewer and approver enforcement
 
 [Round466 report](docs/ROUND466_INDEPENDENT_DATA_RIGHTS_REVIEWER_APPROVER_2026-12-24.md). Adds separate reviewer/approver guards and regression tests; authenticated workflow and runtime enforcement remain open. Production remains **NO-GO**.
