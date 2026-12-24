@@ -1,3 +1,7 @@
+## Round474 — tenant query hidden-property rejection (24 December 2026)
+
+[Round474 report](./ROUND474_TENANT_QUERY_HIDDEN_PROPERTY_REJECTION_2026-12-24.md) — PR #485 merged after all five exact-head checks passed; hidden/non-enumerable query properties are rejected. Runtime tenant-isolation acceptance remains open.
+
 ## Round473 — backend data-rights reviewer identity hardening (24 December 2026)
 
 [Round473 report](./ROUND473_BACKEND_DATA_RIGHTS_REVIEWER_IDENTITY_HARDENING_2026-12-24.md) — PR #482 merged after all five exact-head checks passed; rejects non-enumerable reviewer identity fields. Authenticated workflow and runtime acceptance remain open.
