@@ -167,3 +167,15 @@ test("rejects unknown decision-record fields rather than silently ignoring them"
   c.executorOverride = "client-supplied";
   assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), assessment(), c), /TRANSFER_CONTEXT_FIELDS_INVALID/);
 });
+
+
+test("rejects an explicitly supplied null, undefined or malformed clock instead of falling back", () => {
+  for (const now of [null, undefined, "", "not-a-date", 0]) {
+    assert.throws(
+      () => assertCrossBorderTransferAuthorized(proposal(), assessment(), { ...context(), now }),
+      /INVALID_NOW/,
+    );
+  }
+  const omitted = { actorTenantId: "tenant_uganda_01", authenticatedActorId: "transfer-worker-01" };
+  assert.equal(assertCrossBorderTransferAuthorized(proposal(), assessment(), omitted).authorized, true);
+});

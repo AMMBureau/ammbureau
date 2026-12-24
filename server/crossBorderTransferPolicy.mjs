@@ -151,7 +151,10 @@ export function assertCrossBorderTransferAuthorized(proposal, assessment, contex
   for (const field of REQUIRED_EVIDENCE) text(assessment[field], field);
   const approvedAt = date(assessment.approvedAt, "approved_at");
   const expiresAt = date(assessment.expiresAt, "expires_at");
-  const nowValue = context.now ?? new Date().toISOString();
+  // An omitted clock uses wall time; an explicitly supplied null/undefined or
+  // malformed value is rejected rather than silently falling back to wall time.
+  const nowDescriptor = Object.getOwnPropertyDescriptor(context, "now");
+  const nowValue = nowDescriptor ? nowDescriptor.value : new Date().toISOString();
   const now = date(nowValue, "now");
   if (expiresAt <= approvedAt || now < approvedAt || now >= expiresAt) {
     throw new Error("TRANSFER_ASSESSMENT_EXPIRED_OR_NOT_YET_VALID");
