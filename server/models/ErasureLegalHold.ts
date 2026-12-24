@@ -4,11 +4,11 @@ import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertErasureLegalHoldLifecycle } from '../erasureLegalHoldLifecyclePolicy.mjs';
 import { assertNoLegalHoldLifecycleQueryUpdate } from '../lifecycleQueryUpdatePolicy.mjs';
 const ErasureLegalHoldSchema = new Schema({
-  targetType: { type: String, enum: ['account', 'moderation_case', 'tenant'], required: true },
-  targetId: { type: String, required: true, maxlength: 80 },
+  targetType: { type: String, enum: ['account', 'moderation_case', 'tenant'], required: true, immutable: true },
+  targetId: { type: String, required: true, maxlength: 80, immutable: true },
   reason: { type: String, required: true, trim: true, minlength: 10, maxlength: 2000 },
   authorityReference: { type: String, trim: true, maxlength: 300 },
-  createdBy: { type: Schema.Types.ObjectId, ref: 'Account', required: true },
+  createdBy: { type: Schema.Types.ObjectId, ref: 'Account', required: true, immutable: true },
   createdAt: { type: Date, default: Date.now }, expiresAt: Date,
   active: { type: Boolean, default: true, index: true },
   releasedBy: { type: Schema.Types.ObjectId, ref: 'Account' }, releasedAt: Date,
