@@ -8,7 +8,7 @@ export const WALI_CONSENT_SCOPES = [
 ] as const;
 
 const WaliRelationshipSchema = new Schema({
-  memberId: { type: Schema.Types.ObjectId, ref: 'Account', required: true },
+  memberId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, immutable: true },
   waliAccountId: { type: Schema.Types.ObjectId, ref: 'Account' },
   waliEmail: { type: String, lowercase: true, trim: true },
   waliName: { type: String, trim: true },
