@@ -25,3 +25,31 @@ test("bilateral lookup ignores revoked and cross-tenant blocks", () => {
   assert.equal(areMembersBlocked([active], "tenant-2", "member-1", "member-2"), false);
   assert.equal(areMembersBlocked([{ ...active, status: "revoked" }], "tenant-1", "member-1", "member-2"), false);
 });
+
+test("block lookup fails closed when evidence is missing or malformed", () => {
+  const active = block();
+  assert.equal(areMembersBlocked(null, "tenant-1", "member-1", "member-2"), true);
+  assert.equal(areMembersBlocked([active, null], "tenant-1", "member-1", "member-2"), true);
+  assert.equal(areMembersBlocked([{ ...active, blockedMemberId: undefined }], "tenant-1", "member-1", "member-2"), true);
+  assert.equal(areMembersBlocked([active], "", "member-1", "member-2"), true);
+  assert.equal(areMembersBlocked([active], "tenant-1", "member-1", ""), true);
+});
+
+test("block lookup rejects inherited and accessor-backed block evidence", () => {
+  const active = block();
+  const inherited = Object.assign(Object.create({ status: "active" }), {
+    tenantId: active.tenantId,
+    blockerMemberId: active.blockerMemberId,
+    blockedMemberId: active.blockedMemberId,
+  });
+  assert.equal(areMembersBlocked([inherited], "tenant-1", "member-1", "member-2"), true);
+  let getterCalls = 0;
+  const accessor = {
+    tenantId: active.tenantId,
+    blockerMemberId: active.blockerMemberId,
+    blockedMemberId: active.blockedMemberId,
+    get status() { getterCalls += 1; return "revoked"; },
+  };
+  assert.equal(areMembersBlocked([accessor], "tenant-1", "member-1", "member-2"), true);
+  assert.equal(getterCalls, 0);
+});

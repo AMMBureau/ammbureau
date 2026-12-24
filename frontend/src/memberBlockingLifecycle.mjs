@@ -47,8 +47,23 @@ export function revokeMemberBlock(block, actor, context = {}) {
 function commandReason(context) { return context?.reasonCode; }
 
 export function areMembersBlocked(blocks, tenantId, memberA, memberB) {
-  if (!Array.isArray(blocks) || ![tenantId, memberA, memberB].every((v) => typeof v === "string" && v.trim())) return false;
-  return blocks.some((block) => block?.status === "active" && block.tenantId === tenantId &&
-    ((block.blockerMemberId === memberA && block.blockedMemberId === memberB) ||
-     (block.blockerMemberId === memberB && block.blockedMemberId === memberA)));
+  // This helper is a deny gate: malformed or incomplete evidence must never
+  // be interpreted as proof that no block exists.
+  if (!Array.isArray(blocks) || ![tenantId, memberA, memberB].every((v) => typeof v === "string" && v.trim())) return true;
+  for (let index = 0; index < blocks.length; index += 1) {
+    const item = Object.getOwnPropertyDescriptor(blocks, String(index));
+    if (!item || !Object.hasOwn(item, "value")) return true;
+    const block = item.value;
+    if (!block || typeof block !== "object" || Array.isArray(block)) return true;
+    const values = Object.create(null);
+    for (const field of ["status", "tenantId", "blockerMemberId", "blockedMemberId"]) {
+      const descriptor = Object.getOwnPropertyDescriptor(block, field);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || typeof descriptor.value !== "string" || descriptor.value.trim() === "") return true;
+      values[field] = descriptor.value;
+    }
+    if (values.status === "active" && values.tenantId === tenantId &&
+      ((values.blockerMemberId === memberA && values.blockedMemberId === memberB) ||
+       (values.blockerMemberId === memberB && values.blockedMemberId === memberA))) return true;
+  }
+  return false;
 }
