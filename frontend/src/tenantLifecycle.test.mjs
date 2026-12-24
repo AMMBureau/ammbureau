@@ -48,3 +48,17 @@ test("all tenant transitions require an audit event and unknown states fail clos
   assert.throws(() => step({ ...base(), status: "deleted" }, "suspend", admin, { reasonCode: "RISK" }), /TENANT_SUSPENSION_NOT_ALLOWED/);
   assert.throws(() => step(base(), "unknown", admin), /UNKNOWN_TENANT_COMMAND/);
 });
+
+
+test("tenant lifecycle rejects inherited and accessor-backed decision records before reading them", () => {
+  let getterCalls = 0;
+  const inheritedActor = Object.assign(Object.create({ role: "platform-admin" }), { id: "platform-admin-1" });
+  assert.throws(() => transitionTenant(base(), { type: "activate" }, inheritedActor, { ...context, readiness }), /INVALID_TENANT_ACTOR_RECORD/);
+  const accessorCommand = Object.defineProperty({}, "type", { enumerable: true, get() { getterCalls += 1; return "activate"; } });
+  assert.throws(() => transitionTenant(base(), accessorCommand, admin, { ...context, readiness }), /ACCESSOR_TENANT_COMMAND_REJECTED/);
+  const accessorContext = Object.defineProperty({ ...context }, "now", { enumerable: true, get() { getterCalls += 1; return now; } });
+  assert.throws(() => transitionTenant(base(), { type: "activate" }, admin, accessorContext), /ACCESSOR_TENANT_CONTEXT_REJECTED/);
+  const accessorReadiness = Object.defineProperty({ ...readiness }, "tenantIsolationVerified", { enumerable: true, get() { getterCalls += 1; return true; } });
+  assert.throws(() => transitionTenant(base(), { type: "activate" }, admin, { ...context, readiness: accessorReadiness }), /ACCESSOR_TENANT_READINESS_REJECTED/);
+  assert.equal(getterCalls, 0);
+});
