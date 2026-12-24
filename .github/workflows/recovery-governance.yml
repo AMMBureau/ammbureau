@@ -54,6 +54,10 @@ jobs:
         run: node --test server/lifecycleQueryUpdatePolicy.test.mjs
       - name: Verify append-only audit log integrity policy
         run: node --test server/auditLogIntegrityPolicy.test.mjs
+      - name: Verify append-only evidence record policy
+        run: node --test server/appendOnlyRecordPolicy.test.mjs
+      - name: Verify append-only evidence model registration
+        run: node --test scripts/append-only-evidence-registration-tests.mjs
       - name: Verify notification outbox lifecycle policy
         run: node --test server/notificationOutboxLifecyclePolicy.test.mjs
       - name: Verify erasure plan preview-only policy
