@@ -95,8 +95,8 @@ export function projectDiscoverableMember(member) {
     // A present but malformed field-level setting is an explicit denial.
     // Inherited and accessor-backed values never establish member consent.
     const setting = visibility ? readOwnData(visibility, field) : { present: false, valid: false };
-    const optedIn = setting.present
-      ? setting.valid && setting.value === true
+    const optedIn = visibility !== null
+      ? setting.present && setting.valid && setting.value === true
       : legacy[field] === true;
     if (!optedIn) continue;
 
