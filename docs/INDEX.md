@@ -1,3 +1,7 @@
+## Round479 — live whole-ecosystem global research and execution checkpoint (24 December 2026)
+
+[Round479 report](./ROUND479_LIVE_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_2026-12-24.md) — fresh live audit of main at `852cc2279d379c123a067db210c9f6de0e1e9bf2`, 667 tree entries, 5 open held PRs, 15 priority issues, successful latest recovery-governance run, 18 research domains and 16 parallel workstreams. Main protection remains disabled; 0/97 requirements are production-certified; production remains **NO-GO**.
+
 ## Round478 — live ecosystem and cross-border transfer record-shape hardening (24 December 2026)
 
 [Round478 report](./ROUND478_LIVE_ECOSYSTEM_AND_CROSS_BORDER_TRANSFER_HARDENING_2026-12-24.md) — PR #494 merged after five exact-head and four post-merge checks passed; strict allowlists now reject unknown transfer policy and persisted-assessment fields. Authenticated transfer registry and universal egress enforcement remain outstanding. Production remains **NO-GO**.
