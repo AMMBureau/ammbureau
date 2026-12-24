@@ -1,6 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertDataRightsLifecycle } from '../dataRightsLifecyclePolicy.mjs';
+import { assertNoDataRightsLifecycleQueryUpdate } from '../lifecycleQueryUpdatePolicy.mjs';
 const DataRightsRequestSchema = new Schema({
   accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true },
   requestType: { type: String, enum: ['access_export', 'account_deletion'], required: true },
@@ -43,3 +44,15 @@ DataRightsRequestSchema.pre('validate', function (this: any) {
 });
 DataRightsRequestSchema.index({ tenantId: 1, accountId: 1, requestType: 1, status: 1 });
 export default mongoose.models.DataRightsRequest || mongoose.model('DataRightsRequest', DataRightsRequestSchema);
+
+for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
+  DataRightsRequestSchema.pre(operation, function (this: any) {
+    try { assertNoDataRightsLifecycleQueryUpdate(this.getUpdate()); }
+    catch (error) { throw new Error(error instanceof Error ? error.message : 'DATA_RIGHTS_QUERY_UPDATE_FORBIDDEN'); }
+  });
+}
+for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
+  DataRightsRequestSchema.pre(operation, function () {
+    throw new Error('DATA_RIGHTS_REPLACEMENT_FORBIDDEN_USE_DOCUMENT_SAVE');
+  });
+}
