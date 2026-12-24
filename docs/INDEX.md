@@ -1,3 +1,5 @@
+- [Round468 live whole-ecosystem global research and implementation audit](./ROUND468_LIVE_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_2026-12-24.md) — 18 research domains, jurisdiction/assurance baseline, 656-entry live tree, four merged security increments, implementation/runtime boundaries and 16 parallel workstreams.
+
 - [Round467 backend Wali consent expiry and scope persistence](./ROUND467_BACKEND_WALI_CONSENT_EXPIRY_2026-12-24.md) — current-main reconciliation of persisted Wali scopes/expiry and fail-closed tenant-aware consent helper; route/worker integration and migration remain required.
 
 - [Round466 independent data-rights reviewer and approver enforcement](./ROUND466_INDEPENDENT_DATA_RIGHTS_REVIEWER_APPROVER_2026-12-24.md) — backend model and frontend lifecycle now require separate reviewer/approver identities with approval evidence metadata.
