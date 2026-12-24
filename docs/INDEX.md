@@ -1,3 +1,5 @@
+- [Round462 backend data-rights reviewer policy tests](./ROUND462_BACKEND_DATA_RIGHTS_REVIEW_POLICY_TESTS_2026-12-24.md) — adds direct backend regression tests for independent reviewer identity boundaries and ensures server-only changes trigger the existing build/test workflow.
+
 - [Round461 whole-ecosystem global research, implementation and parallel delivery](./ROUND461_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_IMPLEMENTATION_AND_PARALLEL_DELIVERY_2026-12-24.md) — current 644-entry main tree, 18-domain research map, fresh regulatory/security delta, implementation-versus-runtime boundaries, PR disposition, 16 parallel delivery tracks and production NO-GO decision.
 
 - [Round460 tenant lifecycle trust-boundary hardening](./ROUND460_TENANT_LIFECYCLE_TRUST_BOUNDARY_HARDENING_2026-12-24.md) — rejects inherited/custom-prototype and accessor-backed tenant, tenant-staff, command, actor, context and readiness records; exact-head CI passed and PR #468 merged.
