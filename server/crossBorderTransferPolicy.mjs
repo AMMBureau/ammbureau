@@ -170,6 +170,8 @@ export function assertCrossBorderTransferAuthorized(proposal, assessment, contex
     recipientId,
     assessmentId: text(assessment.id, "assessment_id", 128),
     instrument: assessment.instrument,
+    governingRegime: assessment.governingRegime,
+    legalRuleSetVersion: assessment.legalRuleSetVersion,
     expiresAt: new Date(expiresAt).toISOString(),
   });
 }
