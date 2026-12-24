@@ -11,6 +11,14 @@ on:
       - 'server/memberPrivacy.mjs'
       - 'server/memberPrivacy.d.mts'
       - 'server/models/**'
+      - 'server/crossBorderTransferPolicy.mjs'
+      - 'server/crossBorderTransferPolicy.test.mjs'
+      - 'server/crossBorderTransferAssessmentAdapter.mjs'
+      - 'server/crossBorderTransferAssessmentAdapter.test.mjs'
+      - 'server/crossBorderTransferPolicy.mjs'
+      - 'server/crossBorderTransferPolicy.test.mjs'
+      - 'server/crossBorderTransferAssessmentAdapter.mjs'
+      - 'server/crossBorderTransferAssessmentAdapter.test.mjs'
       - 'scripts/tenant-query-safety-tests.mjs'
       - 'scripts/tenant-model-registration-tests.mjs'
       - 'server/activeRequestIndexPreflight.mjs'
@@ -57,4 +65,4 @@ jobs:
         with:
           node-version: 22
       - name: Run dependency-free tenant safety and model registration tests
-        run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-model-registration-tests.mjs scripts/active-request-index-preflight-tests.mjs scripts/tenant-scope-tests.mjs scripts/data-rights-review-policy-tests.mjs frontend/src/discoveryEligibilityPolicy.test.mjs
+        run: node --test scripts/tenant-query-safety-tests.mjs scripts/tenant-model-registration-tests.mjs scripts/active-request-index-preflight-tests.mjs scripts/tenant-scope-tests.mjs scripts/data-rights-review-policy-tests.mjs frontend/src/discoveryEligibilityPolicy.test.mjs server/crossBorderTransferPolicy.test.mjs server/crossBorderTransferAssessmentAdapter.test.mjs
