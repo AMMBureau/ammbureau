@@ -1,3 +1,7 @@
+## Round492 — cross-border transfer regulatory refresh — 24 December 2026
+
+[Round492 research report](./ROUND492_CROSS_BORDER_TRANSFER_REGULATORY_REFRESH_2026-12-24.md) adds primary-source review of Uganda Regulation 30, Kenya ODPC September 2026 transfer guidance and Nigeria NDPA/NDPC GAID 2025. It translates distinct legal routes into engineering requirements for versioned transfer assessments, onward-recipient evidence, consent withdrawal and egress enforcement. Research only; authenticated registry and universal egress enforcement remain open. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
+
 ## Round486 — privacy lifecycle model integrity and implementation checkpoint — 24 December 2026
 
 [Round486 report](./ROUND486_PRIVACY_LIFECYCLE_IMPLEMENTATION_AND_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md). PR #507 merged at `35d803365238ed4f49a1663343e1136760db8782` with data-rights reviewer/approver/completion evidence invariants. PR #509 merged at `aba74a657d75c008f8f3ce725cd870c2f82f2365` with legal-hold release actor/time/reason and timestamp-order invariants. All five exact-head checks for #509 passed. These are persistence/model controls only, not authenticated privacy workflows, audit/outbox, export/erasure execution or live MongoDB acceptance. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.

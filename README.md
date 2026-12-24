@@ -1,3 +1,7 @@
+## Round492 — cross-border transfer regulatory refresh (24 December 2026)
+
+[Round492 report](docs/ROUND492_CROSS_BORDER_TRANSFER_REGULATORY_REFRESH_2026-12-24.md) — refreshed Uganda, Kenya and Nigeria transfer requirements and engineering implications. Authenticated transfer registry, universal egress enforcement and legal acceptance remain outstanding; production remains **NO-GO**.
+
 ## Round486 — privacy lifecycle model integrity (24 December 2026)
 
 [Round486 whole-ecosystem report](docs/ROUND486_PRIVACY_LIFECYCLE_IMPLEMENTATION_AND_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md) — PR #507 and #509 merged; data-rights and legal-hold lifecycle evidence validation added with exact-head CI passing. Authenticated privacy workflows, transactional audit/outbox and erasure execution remain outstanding. Production remains **NO-GO**.

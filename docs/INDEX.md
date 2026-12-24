@@ -1,3 +1,6 @@
+## Round492 — cross-border transfer regulatory refresh (24 December 2026)
+- [Round492 report](./ROUND492_CROSS_BORDER_TRANSFER_REGULATORY_REFRESH_2026-12-24.md) — Uganda Regulation 30, Kenya ODPC September 2026 guidance, Nigeria NDPA/GAID 2025, engineering implications and remaining runtime gaps.
+
 ## Round486 — privacy lifecycle model integrity and implementation checkpoint (24 December 2026)
 - [Round486 report](./ROUND486_PRIVACY_LIFECYCLE_IMPLEMENTATION_AND_WHOLE_ECOSYSTEM_CONTINUATION_2026-12-24.md) — PR #507/#509 merged; data-rights lifecycle and legal-hold release evidence invariants, CI evidence and remaining runtime gaps.
 
