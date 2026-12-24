@@ -144,3 +144,33 @@ test('saved search ownership cannot be reassigned', async () => {
   assert.ok(declaration);
   assert.ok(declaration.includes('immutable: true'));
 });
+
+test('event organizer and registration account identities cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'Event.ts'), 'utf8');
+  for (const field of ['organizerId', 'accountId']) {
+    const declaration = source.split('\n').find((line) => line.includes(field + ':'));
+    assert.ok(declaration, field + ' declaration must exist');
+    assert.ok(declaration.includes('immutable:true'), field + ' must be immutable');
+  }
+});
+
+test('appointment member ownership cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'Appointment.ts'), 'utf8');
+  const declaration = source.split('\n').find((line) => line.includes('memberId:'));
+  assert.ok(declaration);
+  assert.ok(declaration.includes('immutable:true'));
+});
+
+test('mahr agreement ownership cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'MahrAgreement.ts'), 'utf8');
+  const declaration = source.split('\n').find((line) => line.includes('accountId:'));
+  assert.ok(declaration);
+  assert.ok(declaration.includes('immutable:true'));
+});
+
+test('nikah checklist ownership cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'NikahChecklist.ts'), 'utf8');
+  const declaration = source.split('\n').find((line) => line.includes('accountId:'));
+  assert.ok(declaration);
+  assert.ok(declaration.includes('immutable:true'));
+});
