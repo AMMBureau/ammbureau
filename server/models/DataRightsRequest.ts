@@ -17,6 +17,12 @@ DataRightsRequestSchema.pre('validate', function (this: any) {
   if (this.accountId && this.approvedBy && String(this.accountId) === String(this.approvedBy)) {
     this.invalidate('approvedBy', 'A data-rights request subject cannot approve their own request.');
   }
+  if (this.approvedBy && !this.reviewedBy) {
+    this.invalidate('approvedBy', 'A data-rights approval requires a recorded independent reviewer.');
+  }
+  if (this.status === 'approved' && (!this.approvedBy || !this.approvedAt)) {
+    this.invalidate('approvedBy', 'Approved data-rights requests require approver identity and timestamp.');
+  }
   if (this.reviewedBy && this.approvedBy && String(this.reviewedBy) === String(this.approvedBy)) {
     this.invalidate('approvedBy', 'The data-rights reviewer and approver must be different accounts.');
   }
