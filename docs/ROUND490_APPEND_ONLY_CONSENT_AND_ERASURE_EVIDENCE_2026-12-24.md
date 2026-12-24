@@ -7,9 +7,9 @@
 
 The repository contained tenant-scoped ConsentRecord history and ErasureReceipt evidence models. The source definitions did not explicitly prevent updates, replacement, deletion, or batch-write mutation of those records. Consent history and issued erasure receipts should not be silently rewritten after creation.
 
-## Candidate remediation
+## Merged remediation
 
-This candidate introduces a small fail-closed append-only policy and dependency-free tests. It applies the policy to:
+Merged PR #519 introduces a small fail-closed append-only policy and dependency-free tests. It applies the policy to:
 - `ConsentRecord`
 - `ErasureReceipt`
 
@@ -32,4 +32,4 @@ Consent history and erasure receipts may contain personal or pseudonymous data. 
 
 ## Release posture
 
-This is a candidate PR pending required CI. No production data was changed. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.
+PR #519 merged at `9903a42187aae7a6009e55e8a3bfc666b09daca3`; all five exact-head checks passed. No production data was changed. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.

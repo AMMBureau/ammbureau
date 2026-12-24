@@ -72,7 +72,7 @@
 
 ## Round468 — live whole-ecosystem global research and implementation audit — 24 December 2026
 
-[Round468 report](./ROUND468_LIVE_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_2026-12-24.md). Live main baseline `25fba2caef7499d2f2c8d36addbca36a1de574ab`; 656-entry recursive tree. PRs #472, #474, #475 and #476 merged with exact-head checks passing; PR #476 post-merge frontend build, tenant-query-safety, tenant/privacy contracts, recovery documentation and Round118/123 integrity all passed. PRs #452/#455/#458 and conflicted intermediate #473 closed as superseded. The report refreshes all 18 global research domains, current module implementation/runtime boundaries and 16 parallel tracks. Main remains unprotected. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+[Round468 report](./ROUND468_LIVE_WHOLE_ECOSYSTEM_RESEARCH_IMPLEMENTATION_2026-12-24.md). Live main baseline `25fba2caef7499d2f2c8d36addbca36a1de574ab`; 656-entry recursive tree. PRs #472, #474, #475 and #476 merged with exact-head checks passing; PR #476 post-merge frontend build, tenant-query-safety, tenant/privacy contracts, recovery documentation and Round118/123 integrity all passed. PRs #452/#455/#458 and conflicted intermediate #473 closed as superseded. The report refreshes all 18 global research domains, current module implementation/runtime boundaries and 16 parallel tracks. Main remains unprotected. PR #519 merged at `9903a42187aae7a6009e55e8a3bfc666b09daca3`; all five exact-head checks passed. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
 
 ## Round467 — backend Wali consent expiry and scope persistence — 24 December 2026
 
@@ -827,7 +827,7 @@ See [Round361 report](./ROUND361_ACCOUNT_INTEGRITY_ABUSE_TRIAGE_POLICY_2026-12-2
 
 ## Round490 — append-only consent and erasure evidence — 24 December 2026
 
-- Candidate PR adds fail-closed append-only controls to ConsentRecord and ErasureReceipt: only new document creation is allowed; existing saves, query updates/replacements, query/document deletion and Mongoose bulkWrite/bulkSave are rejected.
+- Merged PR #519 adds fail-closed append-only controls to ConsentRecord and ErasureReceipt: only new document creation is allowed; existing saves, query updates/replacements, query/document deletion and Mongoose bulkWrite/bulkSave are rejected.
 - Tenant-isolation plugins and schema indexes are retained. Dependency-free policy tests and pre-compilation registration checks are added to recovery governance.
 - This is model-level integrity only. Direct database-driver writes, admin access, alternate connections, authenticated consent capture/revocation, retention governance and actual erasure remain outstanding.
 - Evidence: [Round490 append-only consent and erasure evidence](./ROUND490_APPEND_ONLY_CONSENT_AND_ERASURE_EVIDENCE_2026-12-24.md).
