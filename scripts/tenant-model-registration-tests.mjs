@@ -16,6 +16,15 @@ test('every tenant-owned model imports and registers tenantIsolationPlugin', asy
   }
   assert.deepEqual(missing, [], `tenant-owned models missing plugin registration: ${missing.join(', ')}`);
 });
+test('cross-border transfer approvals enforce separation of duties and evidence lifecycle', async () => {
+  const source = await readFile(path.join(modelsDir, 'CrossBorderTransferAssessment.ts'), 'utf8');
+  assert.match(source, /String\(this\.createdBy\) === String\(this\.approvedBy\)/);
+  assert.match(source, /creator cannot approve their own transfer assessment/);
+  assert.match(source, /this\.status === 'revoked'[\s\S]*?this\.revokedAt[\s\S]*?this\.revokedBy[\s\S]*?this\.revocationReason/);
+  assert.match(source, /this\.highRisk === true && this\.dpiaStatus !== 'approved'/);
+  assert.match(source, /this\.expiresAt <= this\.approvedAt/);
+});
+
 test('global Tenant registry is intentionally excluded from tenant-owned model plugin registration', async () => {
   const source = await readFile(path.join(modelsDir, 'Tenant.ts'), 'utf8');
   assert.doesNotMatch(source, /tenantIsolationPlugin/);
