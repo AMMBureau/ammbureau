@@ -521,3 +521,11 @@ The current recovered backlog has **97 requirement rows**, not 97 independently 
 - Never commit real credentials, production environment files, tokens, database passwords, private keys or personal data. Use synthetic test data only.
 
 **Production status: NO-GO.** Offline candidate tests and documentation CI do not waive source integration, clean build, runtime, security, privacy, tenant-isolation or operational release gates.
+
+
+## Latest verified engineering checkpoint — 24 December 2026
+
+- PR #514 merged: notification outbox lifecycle evidence and query-update guards. Exact-head and post-merge frontend, tenant query-safety and recovery-governance workflows passed.
+- PR #515 is the current erasure-plan preview-only safeguard candidate; it is not merged until all required checks pass.
+- See [Round487 lifecycle report](docs/ROUND487_NOTIFICATION_OUTBOX_AND_ERASURE_PLAN_LIFECYCLE_2026-12-24.md), [implementation status](docs/IMPLEMENTATION_STATUS.md), and [documentation index](docs/INDEX.md).
+- The 18-domain ecosystem scope remains active. Model-level safeguards are not equivalent to authenticated workflows or production runtime acceptance. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
