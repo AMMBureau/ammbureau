@@ -14,6 +14,8 @@ const snapshot = () => ({
   dataCategories: ["contact-details"],
   processorIds: ["mail-provider-01"],
   instrument: "standard-contractual-clauses",
+  governingRegime: "UG_DPPA_2019_REG_2021",
+  legalRuleSetVersion: "2021-REG-30",
   legalAssessmentId: "legal-01",
   recipientContractId: "contract-01",
   securityAssessmentId: "security-01",
@@ -68,6 +70,9 @@ test("rejects malformed, accessor-backed and incomplete persisted snapshots", ()
   const accessor = snapshot();
   Object.defineProperty(accessor, "tenantId", { enumerable: true, get() { throw new Error("must not execute"); } });
   assert.throws(() => toCrossBorderTransferPolicyAssessment(accessor), /INVALID_TRANSFER_ASSESSMENT_SNAPSHOT/);
+  const missingRegime = snapshot();
+  delete missingRegime.governingRegime;
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(missingRegime), /TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID/);
   const incomplete = snapshot();
   delete incomplete.securityAssessmentId;
   assert.throws(() => toCrossBorderTransferPolicyAssessment(incomplete), /TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID/);
