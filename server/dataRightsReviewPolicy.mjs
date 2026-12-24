@@ -14,7 +14,7 @@ const REQUIRED_FIELDS = Object.freeze([
 
 function ownDataValue(record, key) {
   const descriptor = Object.getOwnPropertyDescriptor(record, key);
-  if (!descriptor || !Object.hasOwn(descriptor, 'value')) {
+  if (!descriptor || !Object.hasOwn(descriptor, 'value') || !descriptor.enumerable) {
     throw new TypeError(`DATA_RIGHTS_REVIEW_CONTEXT_INVALID:${key}`);
   }
   return descriptor.value;
