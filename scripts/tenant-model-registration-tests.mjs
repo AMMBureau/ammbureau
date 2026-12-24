@@ -203,3 +203,35 @@ test('erasure plan request, subject and preview actor identities cannot be reass
     assert.match(declaration, /immutable:\s*true/, field + ' must be immutable');
   }
 });
+
+test('consent record subject identity cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'ConsentRecord.ts'), 'utf8');
+  assert.match(source, /accountId:\s*\{[^}]*immutable:\s*true/);
+});
+
+test('erasure receipt provenance and digest identities cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'ErasureReceipt.ts'), 'utf8');
+  for (const field of ['requestId', 'planId', 'subjectPseudonym', 'digest', 'issuedAt', 'issuedBy']) {
+    const declaration = source.split(',').find((part) => part.includes(field + ':'));
+    assert.ok(declaration, field + ' declaration must exist');
+    assert.match(declaration, /immutable:true/, field + ' must be immutable');
+  }
+});
+
+test('transfer assessment key and creator identity cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'CrossBorderTransferAssessment.ts'), 'utf8');
+  for (const field of ['assessmentKey', 'createdBy']) {
+    const declaration = source.split('\n').find((line) => line.trimStart().startsWith(field + ':'));
+    assert.ok(declaration, field + ' declaration must exist');
+    assert.match(declaration, /immutable:\s*true/);
+  }
+});
+
+test('legal hold target and creator identities cannot be reassigned', async () => {
+  const source = await readFile(path.join(modelsDir, 'ErasureLegalHold.ts'), 'utf8');
+  for (const field of ['targetType', 'targetId', 'createdBy']) {
+    const declaration = source.split('\n').find((line) => line.trimStart().startsWith(field + ':'));
+    assert.ok(declaration, field + ' declaration must exist');
+    assert.match(declaration, /immutable:\s*true/);
+  }
+});
