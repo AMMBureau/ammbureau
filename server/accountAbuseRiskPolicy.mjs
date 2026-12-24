@@ -23,7 +23,7 @@ const EVIDENCE_REF = /^[A-Za-z0-9._:-]{8,128}$/;
 function readOwnDataProperty(record, key) {
   const descriptor = Object.getOwnPropertyDescriptor(record, key);
   if (!descriptor || !Object.hasOwn(descriptor, 'value') || descriptor.enumerable !== true) {
-    throw new TypeError(`Each account-integrity signal requires an own enumerable data property: ${key}.`);
+    throw new TypeError(`Each account-integrity signal requires an own data property: ${key} (enumerable required).`);
   }
   return descriptor.value;
 }
