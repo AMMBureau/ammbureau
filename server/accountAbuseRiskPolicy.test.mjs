@@ -27,7 +27,7 @@ test("applies review thresholds and caps score at 100", () => {
  const r = evaluateAccountAbuseRisk({signals:all}); assert.equal(r.score,100); assert.equal(r.automatedEnforcement,false);
 });
 test("rejects malformed, inherited and accessor-backed records without executing getters", () => {
- assert.throws(() => evaluateAccountAbuseRisk({signals:"not-an-array"}), /must be an array/);
+ assert.throws(() => evaluateAccountAbuseRisk({signals:"not-an-array"}), /must be a plain array/);
  assert.throws(() => evaluateAccountAbuseRisk({signals:[null]}), /must be an object/);
  const inherited = Object.assign(Object.create({code:"credential_stuffing_pattern"}),{corroborated:true,evidenceRef:"evidence-0001"});
  assert.throws(() => evaluateAccountAbuseRisk({signals:[inherited]}), /plain record/);
