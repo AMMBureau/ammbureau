@@ -67,8 +67,13 @@ export function projectDiscoverableMember(member) {
   if (!profileVisibility.valid || profileVisibility.value !== 'members') return null;
 
   const visibilityEntry = readOwnData(source, 'discoveryFieldVisibility');
-  const visibility = visibilityEntry.valid && isRecordObject(visibilityEntry.value)
-    ? visibilityEntry.value
+  // If a field-visibility setting is present but malformed, deny all optional
+  // disclosure. Legacy flags are a compatibility fallback only when the
+  // structured visibility setting is genuinely absent, never when corrupted.
+  const visibility = visibilityEntry.present
+    ? (visibilityEntry.valid && isRecordObject(visibilityEntry.value)
+      ? visibilityEntry.value
+      : Object.create(null))
     : null;
   const legacy = {
     bio: ownBoolean(source, 'discoveryBioVisible'),
