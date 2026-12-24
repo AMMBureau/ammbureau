@@ -899,3 +899,11 @@ PR #545 merged at `94f0fbb325968288c04983e2e1a2bd26413ca7cb` after all five exac
 - The contract requires callers to load records through authenticated tenant scope and normalize BSON ObjectIds to canonical strings. This PR adds a tested domain policy only; it does not add routes or prove invocation by discovery, introductions, messaging, media, search or notification workers.
 - Main is now `83b43d3ed23487f36a427dded640d2b919007166`. Production remains **NO-GO**. All 97 requirements remain **UNVERIFIED — NOT ACCEPTED** until row-level acceptance evidence exists.
 - Next: connect the policy to recovered authenticated route/service boundaries only after source provenance reconciliation; add disposable multi-tenant MongoDB negative tests for both block directions, tenant mismatch, revocation/deletion semantics and worker paths. Do not treat this policy as operational block enforcement until those gates pass.
+
+
+## Round519 — East African regional transfer developments — 24 December 2026
+
+- Refreshed primary-source status from EAC (23 November 2026), IGAD (13 and 16 December 2026) and Kenya ODPC's 2026 transfer guidance. The EAC Bill remains proposed/drafting toward a reported 15 February 2027 consolidation target; IGAD's SCC mechanism remains a proposal/pilot pathway, not a universal operative instrument.
+- A 19 November 2026 legal-sector update reports Kenya–EU adequacy technical discussions concluded but formal adoption steps still pending. No adequacy route is treated as effective without official adoption and effective-date verification.
+- Engineering consequences: retain country/route/recipient/instrument/effective-date evidence, distinguish initial processing from onward transfer, and enforce egress across APIs, workers, storage, analytics, AI/RAG, support, backups and integrations. See [Round519 research](./ROUND519_EAST_AFRICAN_REGIONAL_TRANSFER_STATUS_REFRESH_2026-12-24.md).
+- This is research, not legal clearance or runtime implementation. Transfer registry and universal egress enforcement remain open (#453); production remains **NO-GO**.
