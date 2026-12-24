@@ -10,7 +10,7 @@ AuditLogSchema.plugin(tenantIsolationPlugin);
 AuditLogSchema.pre('save', function () {
   assertAuditLogSaveAllowed(this.isNew);
 });
-for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace', 'deleteOne', 'deleteMany', 'findOneAndDelete'] as const) {
+for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace', 'deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
   AuditLogSchema.pre(operation, function () {
     assertAuditLogMutationForbidden();
   });
