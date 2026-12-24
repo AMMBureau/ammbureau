@@ -74,7 +74,7 @@ export function projectDiscoverableMember(member) {
     && (!visibilityEntry.valid || !isPlainRecord(visibilityEntry.value));
   const visibility = visibilityInvalid
     ? Object.create(null)
-    : (visibilityEntry.valid && isRecordObject(visibilityEntry.value)
+    : (visibilityEntry.valid && isPlainRecord(visibilityEntry.value)
       ? visibilityEntry.value
       : null);
   const legacy = {
