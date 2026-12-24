@@ -91,7 +91,7 @@ export function assertCrossBorderTransferAuthorized(proposal, assessment, contex
   requireOwnFields(assessment, [
     "id", "status", "tenantId", "originCountry", "destinationCountry",
     "recipientId", "purpose", "dataCategories", "processorIds", "instrument",
-    "legalAssessmentId", "recipientContractId", "securityAssessmentId",
+    "governingRegime", "legalRuleSetVersion", "legalAssessmentId", "recipientContractId", "securityAssessmentId",
     "approvedBy", "approvedAt", "expiresAt", "onwardTransfersApproved",
     "securityControlsVerified", "highRisk",
   ], "TRANSFER_ASSESSMENT_FIELDS_INVALID");
@@ -127,6 +127,8 @@ export function assertCrossBorderTransferAuthorized(proposal, assessment, contex
   }
 
   if (!ALLOWED_INSTRUMENTS.has(assessment.instrument)) throw new Error("TRANSFER_INSTRUMENT_INVALID");
+  text(assessment.governingRegime, "governing_regime", 96);
+  text(assessment.legalRuleSetVersion, "legal_rule_set_version", 64);
   for (const field of REQUIRED_EVIDENCE) text(assessment[field], field);
   const approvedAt = date(assessment.approvedAt, "approved_at");
   const expiresAt = date(assessment.expiresAt, "expires_at");
