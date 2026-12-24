@@ -1,3 +1,7 @@
+## Round474 — tenant query hidden-property rejection — 24 December 2026
+
+[Round474 report](./ROUND474_TENANT_QUERY_HIDDEN_PROPERTY_REJECTION_2026-12-24.md). PR #485 merged at `81683a6f4efbe9f940f10d4e1c449c284b01399f` after all five exact-head checks passed. Tenant query scanners now reject non-enumerable own properties and accessor-backed hidden fields without invoking getters. This is helper-level hardening, not live MongoDB tenant-isolation acceptance. All 97 production requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
+
 ## Round473 — backend data-rights reviewer identity hardening — 24 December 2026
 
 [Round473 report](./ROUND473_BACKEND_DATA_RIGHTS_REVIEWER_IDENTITY_HARDENING_2026-12-24.md). PR #482 merged at `45e9c460307929b9aafada61d7c2c1f97d27f9a0`; all five exact-head checks passed. Required reviewer identity fields must be own enumerable data properties; non-enumerable identity is rejected. This is a pure policy primitive, not authenticated route/worker enforcement, transactional audit/outbox, or live MongoDB workflow acceptance. Issue #420 remains open. All 97 production requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
