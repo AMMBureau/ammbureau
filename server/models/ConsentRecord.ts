@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
+import { assertAppendOnlyRecordMutationAllowed, assertAppendOnlyRecordMutationForbidden } from '../appendOnlyRecordPolicy.mjs';
 const ConsentRecordSchema = new Schema({
   accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true },
   purpose: { type: String, enum: ['photo_sharing', 'marketing_communications', 'product_analytics'], required: true },
@@ -10,4 +11,22 @@ const ConsentRecordSchema = new Schema({
 }, { timestamps: true });
 ConsentRecordSchema.plugin(tenantIsolationPlugin);
 ConsentRecordSchema.index({ tenantId: 1, accountId: 1, purpose: 1, changedAt: -1 });
+
+ConsentRecordSchema.pre('save', function () {
+  assertAppendOnlyRecordMutationAllowed(this.isNew);
+});
+for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace', 'deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
+  ConsentRecordSchema.pre(operation, function () {
+    assertAppendOnlyRecordMutationForbidden();
+  });
+}
+ConsentRecordSchema.pre('deleteOne', { document: true, query: false }, function () {
+  assertAppendOnlyRecordMutationForbidden();
+});
+ConsentRecordSchema.static('bulkWrite', function () {
+  assertAppendOnlyRecordMutationForbidden();
+});
+ConsentRecordSchema.static('bulkSave', function () {
+  assertAppendOnlyRecordMutationForbidden();
+});
 export default mongoose.models.ConsentRecord || mongoose.model('ConsentRecord', ConsentRecordSchema);
