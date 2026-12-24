@@ -1,3 +1,7 @@
+## Round467 — backend Wali consent expiry and scope persistence — 24 December 2026
+
+[Round467 report](./ROUND467_BACKEND_WALI_CONSENT_EXPIRY_2026-12-24.md). The backend Wali model records requested/granted scope allowlists and explicit consent expiry with a tenant-aware fail-closed helper. Source-contract CI coverage is added. Route/worker enforcement, data migration, MongoDB runtime acceptance and end-to-end revocation propagation remain outstanding. Production remains **NO-GO**.
+
 ## Round466 — independent data-rights reviewer and approver enforcement — 24 December 2026
 
 [Round466 report](./ROUND466_INDEPENDENT_DATA_RIGHTS_REVIEWER_APPROVER_2026-12-24.md). Adds separate reviewer/approver persistence, model guards, frontend lifecycle enforcement and regression tests. Authenticated staff-role enforcement, route/worker authorization, transactional audit/outbox, MongoDB runtime and actual export/erasure execution remain outstanding. Production remains **NO-GO**.
