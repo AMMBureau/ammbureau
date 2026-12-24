@@ -46,6 +46,8 @@ jobs:
         run: node --test server/crossBorderTransferPolicy.test.mjs server/crossBorderTransferAssessmentAdapter.test.mjs
       - name: Verify independent data-rights reviewer policy
         run: node --test server/dataRightsReviewPolicy.test.mjs
+      - name: Verify transfer consent lifecycle and revocation evidence
+        run: node --test server/transferConsentStatePolicy.test.mjs
 
   recovery-artifact-integrity:
     name: Round118 and Round123 recovery artifact integrity
