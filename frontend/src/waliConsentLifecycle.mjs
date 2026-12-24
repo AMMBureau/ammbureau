@@ -7,7 +7,11 @@ function requireText(value, field) {
   if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
 }
 function timestamp(value, field) {
-  if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) {
+    throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  }
   return value;
 }
 function normalizeScopes(scopes) {
