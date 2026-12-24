@@ -1,0 +1,74 @@
+import mongoose, { Schema } from 'mongoose';
+import { tenantIsolationPlugin } from '../tenantContext.js';
+
+const TransferConsentSchema = new Schema({
+  status: { type: String, enum: ['valid', 'revoked', 'expired'], required: true },
+  scope: { type: String, enum: ['cross-border-transfer'], required: true },
+  recordId: { type: String, trim: true, maxlength: 128, required: true },
+  noticeVersion: { type: String, trim: true, maxlength: 128, required: true },
+  capturedAt: { type: Date, required: true },
+  revokedAt: Date,
+  revokedBy: { type: Schema.Types.ObjectId, ref: 'Account' },
+}, { _id: false, strict: 'throw' });
+
+const CrossBorderTransferAssessmentSchema = new Schema({
+  assessmentKey: { type: String, required: true, trim: true, minlength: 1, maxlength: 128, match: /^[A-Za-z0-9][A-Za-z0-9._:-]*$/ },
+  status: { type: String, enum: ['draft', 'pending_review', 'approved', 'suspended', 'revoked', 'expired'], default: 'draft', required: true, index: true },
+  originCountry: { type: String, required: true, uppercase: true, match: /^[A-Z]{2,3}$/ },
+  destinationCountry: { type: String, required: true, uppercase: true, match: /^[A-Z]{2,3}$/ },
+  recipientId: { type: String, required: true, trim: true, maxlength: 256 },
+  recipientType: { type: String, enum: ['processor', 'subprocessor', 'controller', 'support-provider', 'hosting-provider', 'other'], required: true },
+  purpose: { type: String, required: true, trim: true, maxlength: 512 },
+  dataCategories: { type: [{ type: String, trim: true, minlength: 1, maxlength: 128 }], required: true, validate: [(values: string[]) => Array.isArray(values) && values.length > 0 && new Set(values).size === values.length, 'Data categories must be non-empty and unique.'] },
+  processorIds: { type: [{ type: String, trim: true, minlength: 1, maxlength: 128 }], required: true, validate: [(values: string[]) => Array.isArray(values) && values.length > 0 && new Set(values).size === values.length, 'Processor IDs must be non-empty and unique.'] },
+  instrument: { type: String, enum: ['adequacy', 'standard-contractual-clauses', 'binding-corporate-rules', 'approved-transfer-instrument', 'statutory-condition', 'explicit-consent'] },
+  legalAssessmentId: { type: String, trim: true, maxlength: 128 },
+  recipientContractId: { type: String, trim: true, maxlength: 128 },
+  securityAssessmentId: { type: String, trim: true, maxlength: 128 },
+  approvedBy: { type: Schema.Types.ObjectId, ref: 'Account' },
+  approvedAt: Date,
+  expiresAt: Date,
+  onwardTransfersApproved: { type: Boolean, default: false },
+  securityControlsVerified: { type: Boolean, default: false },
+  highRisk: { type: Boolean, default: false },
+  dpiaStatus: { type: String, enum: ['not_required', 'draft', 'in_review', 'approved', 'rejected'] },
+  consent: { type: TransferConsentSchema, default: undefined },
+  revokedAt: Date,
+  revokedBy: { type: Schema.Types.ObjectId, ref: 'Account' },
+  revocationReason: { type: String, trim: true, maxlength: 1000 },
+  reviewDueAt: Date,
+  createdBy: { type: Schema.Types.ObjectId, ref: 'Account', required: true },
+  updatedBy: { type: Schema.Types.ObjectId, ref: 'Account', required: true },
+}, { timestamps: true, strict: 'throw', minimize: false });
+
+CrossBorderTransferAssessmentSchema.plugin(tenantIsolationPlugin);
+CrossBorderTransferAssessmentSchema.pre('validate', function () {
+  if (this.originCountry && this.destinationCountry && this.originCountry === this.destinationCountry) {
+    this.invalidate('destinationCountry', 'Origin and destination must differ for a cross-border assessment.');
+  }
+  if (this.status === 'approved') {
+    for (const field of ['instrument', 'legalAssessmentId', 'recipientContractId', 'securityAssessmentId', 'approvedBy', 'approvedAt', 'expiresAt']) {
+      if (!this.get(field)) this.invalidate(field, 'Approved assessments require complete legal, contract, security and approval evidence.');
+    }
+    if (this.approvedAt && this.expiresAt && this.expiresAt <= this.approvedAt) this.invalidate('expiresAt', 'Assessment expiry must be later than approval.');
+    if (this.onwardTransfersApproved !== true) this.invalidate('onwardTransfersApproved', 'Onward transfer approval is required.');
+    if (this.securityControlsVerified !== true) this.invalidate('securityControlsVerified', 'Security controls must be verified.');
+    if (this.highRisk === true && this.dpiaStatus !== 'approved') this.invalidate('dpiaStatus', 'High-risk transfers require an approved DPIA.');
+    if (this.instrument === 'explicit-consent') {
+      const consent = this.consent;
+      if (!consent || consent.status !== 'valid' || consent.scope !== 'cross-border-transfer' || !consent.recordId || !consent.noticeVersion || !consent.capturedAt) {
+        this.invalidate('consent', 'Explicit-consent assessments require current, scoped consent evidence.');
+      }
+    }
+  }
+  if (this.status === 'revoked' && (!this.revokedAt || !this.revokedBy || !this.revocationReason)) {
+    this.invalidate('revokedAt', 'Revoked assessments require actor, timestamp and reason.');
+  }
+  if (this.consent?.status === 'revoked' && !this.consent.revokedAt) this.invalidate('consent.revokedAt', 'Revoked consent requires a revocation timestamp.');
+});
+CrossBorderTransferAssessmentSchema.index({ tenantId: 1, assessmentKey: 1 }, { unique: true });
+CrossBorderTransferAssessmentSchema.index({ tenantId: 1, status: 1, expiresAt: 1 });
+CrossBorderTransferAssessmentSchema.index({ tenantId: 1, originCountry: 1, destinationCountry: 1, recipientId: 1 });
+
+export default mongoose.models.CrossBorderTransferAssessment ||
+  mongoose.model('CrossBorderTransferAssessment', CrossBorderTransferAssessmentSchema);
