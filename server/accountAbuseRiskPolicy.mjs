@@ -28,13 +28,40 @@ function readOwnDataProperty(record, key) {
   return descriptor.value;
 }
 
-export function evaluateAccountAbuseRisk({ signals = [] } = {}) {
-  if (!Array.isArray(signals)) {
-    throw new TypeError('Account-integrity signals must be an array.');
+export function evaluateAccountAbuseRisk(input = {}) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    throw new TypeError('Account-integrity context must be a plain record.');
+  }
+  const inputPrototype = Object.getPrototypeOf(input);
+  if (inputPrototype !== Object.prototype && inputPrototype !== null) {
+    throw new TypeError('Account-integrity context must be a plain record.');
+  }
+  for (const key of Reflect.ownKeys(input)) {
+    const descriptor = Object.getOwnPropertyDescriptor(input, key);
+    if (key !== 'signals' || typeof key !== 'string' || !descriptor
+      || !Object.hasOwn(descriptor, 'value') || !descriptor.enumerable) {
+      throw new TypeError('Account-integrity context fields are invalid.');
+    }
+  }
+  const signalsDescriptor = Object.getOwnPropertyDescriptor(input, 'signals');
+  const signals = signalsDescriptor ? signalsDescriptor.value : [];
+  if (!Array.isArray(signals) || Object.getPrototypeOf(signals) !== Array.prototype) {
+    throw new TypeError('Account-integrity signals must be a plain array.');
+  }
+  for (const key of Reflect.ownKeys(signals)) {
+    if (key === 'length') continue;
+    if (typeof key !== 'string' || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= signals.length) {
+      throw new TypeError('Account-integrity signals array fields are invalid.');
+    }
   }
 
   const accepted = new Map();
-  for (const signal of signals) {
+  for (let index = 0; index < signals.length; index += 1) {
+    const signalDescriptor = Object.getOwnPropertyDescriptor(signals, String(index));
+    if (!signalDescriptor || !Object.hasOwn(signalDescriptor, 'value') || !signalDescriptor.enumerable) {
+      throw new TypeError('Each account-integrity signal must be an own data element.');
+    }
+    const signal = signalDescriptor.value;
     if (!signal || typeof signal !== 'object' || Array.isArray(signal)) {
       throw new TypeError('Each account-integrity signal must be an object.');
     }
