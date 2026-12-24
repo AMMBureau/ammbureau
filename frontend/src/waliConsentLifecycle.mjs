@@ -103,11 +103,16 @@ export function transitionWaliInvitation(record, command, actor, context = {}) {
   return next;
 }
 
-export function hasWaliConsent(record, requestedScope) {
+export function hasWaliConsent(record, requestedScope, now = new Date().toISOString()) {
   try {
     assertPlainDataRecord(record, "wali_invitation");
     requireText(requestedScope, "consent_scope");
     if (!ALLOWED_SCOPES.has(requestedScope) || record.status !== "accepted") return false;
+    // Accepted consent is valid only for the lifetime of the original invitation.
+    // Missing or malformed expiry evidence must never create indefinite authority.
+    const expiry = Date.parse(timestamp(record.expiresAt, "expires_at"));
+    const current = Date.parse(timestamp(now, "now"));
+    if (expiry <= current) return false;
     assertDenseDataArray(record.grantedScopes, "wali_granted_scopes");
     return record.grantedScopes.every((item) => typeof item === "string" && ALLOWED_SCOPES.has(item)) &&
       record.grantedScopes.includes(requestedScope);
