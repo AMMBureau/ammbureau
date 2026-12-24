@@ -14,7 +14,7 @@ test("allows unrelated legal-hold metadata updates",()=>{
  assert.equal(assertNoLegalHoldLifecycleQueryUpdate({$set:{authorityReference:"court-order-123"}}),true);
 });
 test("blocks legal-hold activation and release mutations",()=>{
- for(const update of [{$set:{active:false}},{$set:{releasedBy:"staff"}},{$unset:{releasedAt:1}},{$set:{"release.reason":"approved"}}]){
+ for(const update of [{$set:{active:false}},{$set:{releasedBy:"staff"}},{$unset:{releasedAt:1}},{$set:{"releaseReason.text":"approved"}}]){
   assert.throws(()=>assertNoLegalHoldLifecycleQueryUpdate(update),/LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE/);
  }
 });
