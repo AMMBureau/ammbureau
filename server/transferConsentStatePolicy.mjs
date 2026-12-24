@@ -1,0 +1,62 @@
+const FIELDS = Object.freeze(["status", "capturedAt", "revokedAt", "revokedBy", "assessmentStatus", "instrument", "approvedAt"]);
+
+function record(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
+  const prototype = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
+  const keys = Reflect.ownKeys(value);
+  if (keys.length !== FIELDS.length || keys.some((key) => typeof key !== "string" || !FIELDS.includes(key))) {
+    throw new TypeError("TRANSFER_CONSENT_STATE_FIELDS_INVALID");
+  }
+  for (const key of FIELDS) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+      throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
+    }
+  }
+  return value;
+}
+
+function time(value, field, optional = false) {
+  if (optional && (value === null || value === undefined)) return null;
+  const milliseconds = value instanceof Date
+    ? value.getTime()
+    : typeof value === "string" && Number.isFinite(Date.parse(value)) && new Date(Date.parse(value)).toISOString() === value
+      ? Date.parse(value)
+      : Number.NaN;
+  if (!Number.isFinite(milliseconds)) throw new TypeError(`TRANSFER_CONSENT_${field.toUpperCase()}_INVALID`);
+  return milliseconds;
+}
+
+/**
+ * Validate consistency between consent revocation metadata and its lifecycle.
+ * This is a persistence invariant, not a substitute for authenticated consent
+ * capture, revocation authorization, or a durable audit event.
+ */
+export function assertTransferConsentLifecycle(input) {
+  const value = record(input);
+  if (!["valid", "revoked", "expired"].includes(value.status)) {
+    throw new TypeError("TRANSFER_CONSENT_STATUS_INVALID");
+  }
+  const capturedAt = time(value.capturedAt, "captured_at");
+  const revokedAt = time(value.revokedAt, "revoked_at", true);
+  const approvedAt = time(value.approvedAt, "approved_at", true);
+  const hasRevoker = typeof value.revokedBy === "string" && value.revokedBy.length > 0;
+  if (value.revokedBy !== null && value.revokedBy !== undefined && !hasRevoker) {
+    throw new TypeError("TRANSFER_CONSENT_REVOKER_INVALID");
+  }
+
+  if (value.status === "revoked") {
+    if (revokedAt === null || !hasRevoker) throw new Error("TRANSFER_CONSENT_REVOCATION_EVIDENCE_INCOMPLETE");
+  } else if (revokedAt !== null || hasRevoker) {
+    throw new Error("TRANSFER_CONSENT_REVOCATION_STATE_MISMATCH");
+  }
+
+  if (value.assessmentStatus === "approved" && value.instrument === "explicit-consent") {
+    if (value.status !== "valid") throw new Error("TRANSFER_CONSENT_NOT_VALID_FOR_APPROVAL");
+    if (approvedAt === null || capturedAt > approvedAt) {
+      throw new Error("TRANSFER_CONSENT_CAPTURED_AFTER_APPROVAL");
+    }
+  }
+  return true;
+}

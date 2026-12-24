@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
+import { assertTransferConsentLifecycle } from '../transferConsentStatePolicy.mjs';
 
 const TransferConsentSchema = new Schema({
   status: { type: String, enum: ['valid', 'revoked', 'expired'], required: true },
@@ -67,7 +68,21 @@ CrossBorderTransferAssessmentSchema.pre('validate', function (this: any) {
   if (this.status === 'revoked' && (!this.revokedAt || !this.revokedBy || !this.revocationReason)) {
     this.invalidate('revokedAt', 'Revoked assessments require actor, timestamp and reason.');
   }
-  if (this.consent?.status === 'revoked' && !this.consent.revokedAt) this.invalidate('consent.revokedAt', 'Revoked consent requires a revocation timestamp.');
+  if (this.consent) {
+    try {
+      assertTransferConsentLifecycle({
+        status: this.consent.status,
+        capturedAt: this.consent.capturedAt,
+        revokedAt: this.consent.revokedAt ?? null,
+        revokedBy: this.consent.revokedBy ? String(this.consent.revokedBy) : null,
+        assessmentStatus: this.status,
+        instrument: this.instrument ?? null,
+        approvedAt: this.approvedAt ?? null,
+      });
+    } catch (error) {
+      this.invalidate('consent', error instanceof Error ? error.message : 'Consent lifecycle evidence is inconsistent.');
+    }
+  }
 });
 CrossBorderTransferAssessmentSchema.index({ tenantId: 1, assessmentKey: 1 }, { unique: true });
 CrossBorderTransferAssessmentSchema.index({ tenantId: 1, status: 1, expiresAt: 1 });

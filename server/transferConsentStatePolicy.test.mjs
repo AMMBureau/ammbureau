@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assertTransferConsentLifecycle } from "./transferConsentStatePolicy.mjs";
+
+const valid = () => ({
+  status: "valid",
+  capturedAt: "2026-12-01T00:00:00.000Z",
+  revokedAt: null,
+  revokedBy: null,
+  assessmentStatus: "approved",
+  instrument: "explicit-consent",
+  approvedAt: "2026-12-02T00:00:00.000Z",
+});
+
+test("accepts valid consent captured before transfer approval", () => {
+  assert.equal(assertTransferConsentLifecycle(valid()), true);
+});
+
+test("rejects consent captured after the assessment was approved", () => {
+  assert.throws(() => assertTransferConsentLifecycle({
+    ...valid(), capturedAt: "2026-12-03T00:00:00.000Z",
+  }), /TRANSFER_CONSENT_CAPTURED_AFTER_APPROVAL/);
+});
+
+test("requires both revocation timestamp and actor for revoked consent", () => {
+  assert.throws(() => assertTransferConsentLifecycle({
+    ...valid(), status: "revoked", revokedAt: "2026-12-04T00:00:00.000Z",
+  }), /TRANSFER_CONSENT_REVOCATION_EVIDENCE_INCOMPLETE/);
+  assert.throws(() => assertTransferConsentLifecycle({
+    ...valid(), status: "revoked", revokedBy: "privacy-officer-1",
+  }), /TRANSFER_CONSENT_REVOCATION_EVIDENCE_INCOMPLETE/);
+});
+
+test("rejects stale revocation metadata when consent is marked valid or expired", () => {
+  for (const status of ["valid", "expired"]) {
+    assert.throws(() => assertTransferConsentLifecycle({
+      ...valid(), status, revokedAt: "2026-12-04T00:00:00.000Z", revokedBy: "privacy-officer-1",
+    }), /TRANSFER_CONSENT_REVOCATION_STATE_MISMATCH/);
+  }
+});
+
+test("accepts a complete revoked consent record only after the assessment is no longer approved", () => {
+  assert.equal(assertTransferConsentLifecycle({
+    ...valid(),
+    status: "revoked",
+    revokedAt: "2026-12-04T00:00:00.000Z",
+    revokedBy: "privacy-officer-1",
+    assessmentStatus: "revoked",
+  }), true);
+  assert.throws(() => assertTransferConsentLifecycle({
+    ...valid(), status: "revoked", revokedAt: "2026-12-04T00:00:00.000Z", revokedBy: "privacy-officer-1",
+  }), /TRANSFER_CONSENT_NOT_VALID_FOR_APPROVAL/);
+});
+
+test("rejects malformed, inherited and accessor-backed consent state", () => {
+  assert.throws(() => assertTransferConsentLifecycle({ ...valid(), capturedAt: "not-a-date" }), /TRANSFER_CONSENT_CAPTURED_AT_INVALID/);
+  assert.throws(() => assertTransferConsentLifecycle(Object.assign(Object.create({ status: "valid" }), valid())), /TRANSFER_CONSENT_STATE_INVALID/);
+  let calls = 0;
+  const accessor = valid();
+  Object.defineProperty(accessor, "status", { enumerable: true, get() { calls += 1; return "valid"; } });
+  assert.throws(() => assertTransferConsentLifecycle(accessor), /TRANSFER_CONSENT_STATE_INVALID/);
+  assert.equal(calls, 0);
+});
