@@ -179,3 +179,44 @@ test("rejects an explicitly supplied null, undefined or malformed clock instead 
   const omitted = { actorTenantId: "tenant_uganda_01", authenticatedActorId: "transfer-worker-01" };
   assert.equal(assertCrossBorderTransferAuthorized(proposal(), assessment(), omitted).authorized, true);
 });
+
+
+test("rejects sparse arrays and arrays with unreviewed own properties", () => {
+  const sparseProposal = proposal();
+  sparseProposal.dataCategories = new Array(1);
+  assert.throws(
+    () => assertCrossBorderTransferAuthorized(sparseProposal, assessment(), context()),
+    /INVALID_DATA_CATEGORY/,
+  );
+
+  const customPropertyProposal = proposal();
+  customPropertyProposal.processorIds.extra = "unreviewed-processor";
+  assert.throws(
+    () => assertCrossBorderTransferAuthorized(customPropertyProposal, assessment(), context()),
+    /INVALID_PROCESSOR_ID/,
+  );
+
+  const symbolPropertyProposal = proposal();
+  symbolPropertyProposal.dataCategories = ["contact-details"];
+  symbolPropertyProposal.dataCategories[Symbol("unreviewed")] = "identity-document";
+  assert.throws(
+    () => assertCrossBorderTransferAuthorized(symbolPropertyProposal, assessment(), context()),
+    /INVALID_DATA_CATEGORY/,
+  );
+});
+
+test("rejects duplicate category and processor identifiers", () => {
+  const duplicateCategory = proposal();
+  duplicateCategory.dataCategories = ["contact-details", "contact-details"];
+  assert.throws(
+    () => assertCrossBorderTransferAuthorized(duplicateCategory, assessment(), context()),
+    /DUPLICATE_DATA_CATEGORY/,
+  );
+
+  const duplicateProcessor = proposal();
+  duplicateProcessor.processorIds = ["mail-provider-01", "mail-provider-01"];
+  assert.throws(
+    () => assertCrossBorderTransferAuthorized(duplicateProcessor, assessment(), context()),
+    /DUPLICATE_PROCESSOR_ID/,
+  );
+});
