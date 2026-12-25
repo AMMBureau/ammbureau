@@ -561,3 +561,8 @@ PR #587 merged at `7909a35cefa8c1c0d7a4b8127af8e5ae3743a2a4` after exact-head CI
 ## Round589 — notification outbox Date-integrity hardening (24 December 2026)
 
 PR #589 merged at `b299bbbcd9abc5dc4ef79728a3f7307884119afb` after all four exact-head workflows passed. Nested Date validation in notification-outbox query-update inspection now uses intrinsic Date operations and rejects invalid Date values; focused tests passed 11/11. This is not a notification worker or transactional delivery implementation. See [Round589 report](docs/ROUND589_WHOLE_ECOSYSTEM_STATUS_AND_NOTIFICATION_OUTBOX_DATE_AUDIT_2026-12-24.md).
+
+
+## Round592 — whole-ecosystem global research and tenant-query audit (24 December 2026)
+
+PR #591 merged at `a8782410abc18d814dc41369645703eab7f124bf` after all five exact-head workflows passed. Tenant query safety now validates Date scalars intrinsically and rejects invalid Date values/proxies. The current repository still has an isolated frontend preview package and no root application package manifest. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO. See [Round592 report](docs/ROUND592_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_TENANT_QUERY_AUDIT_2026-12-24.md), [global research register](docs/AMMB_GLOBAL_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_REGISTER.md) and [implementation status](docs/IMPLEMENTATION_STATUS.md).

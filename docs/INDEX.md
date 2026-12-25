@@ -862,3 +862,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 ## Round588–589 — lifecycle Date-integrity hardening (24 December 2026)
 - [Round588 whole-ecosystem continuation and data-rights Date-integrity audit](./ROUND588_WHOLE_ECOSYSTEM_CONTINUATION_AND_DATA_RIGHTS_DATE_INTEGRITY_AUDIT_2026-12-24.md) — records PR #587/#588 and data-rights lifecycle intrinsic Date validation.
 - [Round589 whole-ecosystem status and notification outbox Date audit](./ROUND589_WHOLE_ECOSYSTEM_STATUS_AND_NOTIFICATION_OUTBOX_DATE_AUDIT_2026-12-24.md) — records PR #589, exact-head CI, nested notification-outbox Date hardening and remaining operational boundaries.
+
+
+## Round592 — whole-ecosystem research and tenant-query audit
+- [Round592 report](./ROUND592_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_TENANT_QUERY_AUDIT_2026-12-24.md) — 18 research domains, current implementation/build boundary, archive recovery caveats, 97-requirement evidence, open parallel work and PR #591 verification.

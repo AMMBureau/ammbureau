@@ -958,3 +958,13 @@ PR #570 (`fix/frontend-member-block-tenant-mismatch-deny`) adds frontend bilater
 - All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
 
 - PR #589 merged at `b299bbbcd9abc5dc4ef79728a3f7307884119afb` after all four exact-head workflows passed. Recursive notification-outbox query-update inspection now validates nested Date values intrinsically; focused suite: 11 passed. Notification delivery workers, atomic leases/retries, provider integration and transactional outbox remain outstanding.
+
+
+## Round592 — tenant query Date integrity and global status — 24 December 2026
+
+- PR #591 merged at `a8782410abc18d814dc41369645703eab7f124bf` after five exact-head checks passed. Shared tenant query safety now uses intrinsic Date validation for filters, aggregation and updates; invalid Date instances and Date proxies are rejected, and hostile instance conversion overrides are not invoked.
+- Main recursive tree: 735 entries. `frontend/package.json` exists; root `package.json` does not. Preview CI is not full application/server build acceptance.
+- Issue #160 records recovery of the COMPLETE handoff, 85 embedded source ZIPs, Round20/Round23 and Iteration16 checksum evidence; the distinct Round68 322-file archive and other individually identified payloads remain recovery caveats.
+- The 97-requirement traceability register remains UNVERIFIED — NOT ACCEPTED; structural QA previously identified 45 rows without dedicated acceptance tests.
+- Main branch protection is reported disabled; connected GitHub integration cannot configure it. Issue #1 requires repository administrator action.
+- Production remains **NO-GO**. See Round592 report for 18 research domains, 16 tracks, open blockers and acceptance requirements.
