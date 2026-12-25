@@ -69,3 +69,36 @@ test("rejects invalid Date values even when instance overrides claim validity",(
  }
  assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:{displayedAt:invalid}}),/OUTBOX_UPDATE_DATE_INVALID/);
 });
+
+
+test("validates optional outbox attempt timestamps as valid Date values", () => {
+  const validLastAttempt = new Date("2026-12-24T10:00:00.000Z");
+  const validNextAttempt = new Date("2026-12-24T10:05:00.000Z");
+  assert.equal(assertNotificationOutboxLifecycle({
+    ...base, emailLastAttemptAt: validLastAttempt, emailNextAttemptAt: validNextAttempt,
+  }), true);
+  assert.equal(assertNotificationOutboxLifecycle({
+    ...base, emailLastAttemptAt: null, emailNextAttemptAt: undefined,
+  }), true);
+
+  for (const invalid of ["2026-12-24T10:00:00.000Z", 1766570400000, {}, new Date(Number.NaN)]) {
+    assert.throws(() => assertNotificationOutboxLifecycle({
+      ...base, emailLastAttemptAt: invalid,
+    }), /NOTIFICATION_OUTBOX_LAST_ATTEMPT_DATE_INVALID/);
+    assert.throws(() => assertNotificationOutboxLifecycle({
+      ...base, emailNextAttemptAt: invalid,
+    }), /NOTIFICATION_OUTBOX_NEXT_ATTEMPT_DATE_INVALID/);
+  }
+});
+
+test("rejects accessor-backed optional outbox timestamps without invoking getters", () => {
+  let getterCalls = 0;
+  const record = { ...base };
+  Object.defineProperty(record, "emailNextAttemptAt", {
+    enumerable: true,
+    get() { getterCalls += 1; return new Date(); },
+  });
+  assert.throws(() => assertNotificationOutboxLifecycle(record),
+    /NOTIFICATION_OUTBOX_LIFECYCLE_FIELD_INVALID:emailNextAttemptAt/);
+  assert.equal(getterCalls, 0);
+});
