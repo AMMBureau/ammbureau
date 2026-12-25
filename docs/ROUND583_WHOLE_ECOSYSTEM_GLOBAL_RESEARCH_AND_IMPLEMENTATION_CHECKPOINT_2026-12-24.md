@@ -111,7 +111,7 @@ Work can progress in parallel at the policy, evidence, UI and isolated-module le
 
 - PR #580 merged at `f1ab8cbc0c603d83aa80dffdfe3ded90b7b00578`: MAC test/preview environments added; five exact-head checks passed.
 - PR #581 merged at `a90a0e9cd319c5b988a594ddc231645b19bbb1f9`: persisted transfer-consent revocation identity must be a real bounded string; malicious object coercion is rejected without invoking its `toString` hook. Five exact-head checks passed.
-- PR #582 is in validation: data-rights lifecycle subject/reviewer/approver identities are validated as bounded strings; coercive `String(...)` identity comparisons are removed; hostile conversion-hook regression tests are included. Do not mark merged until all exact-head checks pass.
+- PR #582 merged at `e2d37e91f623095c0fc3d13b75a724c516d6d078` after all four exact-head checks passed: data-rights lifecycle subject/reviewer/approver identities are validated as bounded strings; coercive `String(...)` identity comparisons are removed; hostile conversion-hook regression tests are included.
 
 ## 8. Outstanding blockers and release gates
 
