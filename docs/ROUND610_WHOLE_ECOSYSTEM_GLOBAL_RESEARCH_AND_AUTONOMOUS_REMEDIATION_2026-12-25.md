@@ -248,3 +248,25 @@ AMMB has verified and useful source-level foundations, and recent focused CI is 
 
 **Current decision: CONTINUE DEVELOPMENT; PRODUCTION NO-GO.**  
 **Requirement status: 0/97 production-certified; 97/97 remain UNVERIFIED — NOT ACCEPTED.**
+
+
+## Round624 research refresh — 25 December 2026
+
+This dated addendum supplements the original research baseline. It does not replace country-specific legal review or convert research into launch approval.
+
+### New primary-source and standards findings
+
+1. **Kenya cross-border transfers:** The ODPC's September 2026 Guidance Notes describe the legal bases for transfers under the Data Protection Act and General Regulations, including appropriate safeguards, adequacy, necessity and consent. The guidance discusses standard contractual clauses for controller-to-controller and controller-to-processor transfers, recipient-country legal frameworks, sensitivity of data, onward transfers, remedies and security safeguards. AMMB's transfer register must therefore record exporter/importer roles, purpose, categories, destination, onward recipients, legal basis, safeguard instrument, risk assessment, data-subject transparency and deletion/return terms. Sources: https://odpc.go.ke/wp-content/uploads/2026/09/ODPC-%E2%80%93-Guidance-Notes-for-Cross-border-Data-Transfers.pdf
+2. **EU–Kenya adequacy is not yet a completed decision:** The European Commission's 2026 digital-dialogue update says technical negotiations concluded positively and formal adoption processes are to begin. Do not treat this as an adopted adequacy decision or a blanket authorization for AMMB transfers. Source: https://digital-strategy.ec.europa.eu/en/news/eu-and-kenya-hold-successful-digital-dialogue
+3. **Eastern Africa regional transfer work:** IGAD reports a proposed regional common framework and standard contractual clause approach being assessed by authorities in Djibouti, Ethiopia, Kenya, Somalia, South Sudan, Sudan and Uganda. It is a developing regional initiative, not a substitute for each country's effective national law or a currently operational regional transfer permission. Source: https://igad.int/igad-convenes-regional-data-protection-authorities-to-advance-a-common-framework-for-cross-border-data-transfers/
+4. **UK dating/social-discovery safety:** Ofcom's 18 May 2026 guidance explicitly addresses dating and social-discovery services under the Online Safety Act. AMMB's UK readiness assessment must map actual service features (user-to-user messaging, image/video uploads, comments and other user-generated content) to applicability and risk duties, including fraud, harassment, intimate-image abuse and grooming risks. Source: https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/dating-and-social-discovery-know-the-online-safety-risks-rules-and-how-to-comply
+5. **AI agent security:** OWASP AISVS 1.0 (June 2026) provides 191 testable requirements across 12 chapters. Use it alongside NIST AI RMF, not as a substitute for application security controls. Map agent orchestration, tool permissions, data access, prompt injection, retrieval isolation, logging, monitoring and retirement to explicit tests. Source: https://owasp.github.io/www-project-artificial-intelligence-security-verification-standard-aisvs-docs/
+6. **Uganda transfer posture:** Secondary legal tracking last modified 13 February 2026 describes adequacy/equivalence or consent bases and notes the regulator's country list was not yet published at that time. Treat as a verification lead only; confirm the latest primary law, regulations and regulator position before any Uganda data transfer. Source: https://www.dlapiperdataprotection.com/?t=transfer
+
+### Engineering consequences
+
+- MAC must expose a provider-independent data-location and transfer register and block deployment/configuration combinations lacking a documented lawful transfer basis and safeguards.
+- Sensitive marital, family, identity and verification data must have explicit data classification, least-privilege access, purpose limitation, retention and deletion controls.
+- UK user-to-user features require a feature-by-feature Online Safety Act applicability and risk assessment before launch.
+- AI/RAG and autonomous-agent modules require an explicit AISVS/NIST control crosswalk, adversarial testing and human escalation/approval for privileged or irreversible actions.
+- Research status remains distinct from implementation, independent verification and legal sign-off.
