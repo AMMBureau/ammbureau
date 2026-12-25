@@ -103,4 +103,11 @@ This checkpoint records the inspected repository state and open dependencies. It
 
 PR #599 was merged after all three exact-head checks passed on `51569f44943e14a77574a4303a68b69ad424405c`: frontend build/tests, tenant query safety and recovery governance. The change validates optional `emailLastAttemptAt` and `emailNextAttemptAt` as absent/null or valid Date values, rejects malformed/accessor-backed values without invoking getters, and wires both fields into the Mongoose `pre('validate')` hook. This closes a model-hook integration gap identified during review.
 
-The merge commit's post-merge workflows were queued when this note was prepared; their completion is not yet asserted here. This remains a lifecycle validation improvement only. It does not deliver a transactional outbox, dispatcher, worker lease/retry execution, provider integration, or end-to-end notification delivery. Issue #32 remains open.
+The merge commit's post-merge workflows subsequently completed successfully: frontend build/tests (run 51743883399), tenant query safety (51743883388), and recovery governance (51743883428). This remains a lifecycle validation improvement only. It does not deliver a transactional outbox, dispatcher, worker lease/retry execution, provider integration, or end-to-end notification delivery. Issue #32 remains open.
+
+
+## 8. Round601 follow-up — documentation merge and post-merge verification
+
+PR #600, which records the Round600 outbox integrity change in this audit, was merged as `4210c620dab7bfb9e55fed99d5851ff1517968f4`. Its recovery-governance PR check (run 51743933298) passed. This documentation update also corrects the Round600 post-merge workflow statement using the completed run results above. PR #600 is documentation-only; it does not change application runtime behavior.
+
+The repository's production decision remains **NO-GO**. No full application build, authenticated runtime acceptance, MongoDB replica-set transaction test, or global audit/outbox integration is claimed by these documentation checks.
