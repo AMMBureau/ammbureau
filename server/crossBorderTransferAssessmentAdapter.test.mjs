@@ -187,3 +187,37 @@ test("rejects accessor-backed and custom-property onward-transfer edge arrays", 
   custom.onwardTransfers.extra = "unreviewed";
   assert.throws(() => toCrossBorderTransferPolicyAssessment(custom), /ONWARD_TRANSFER_EDGES_INVALID/);
 });
+
+
+test("rejects consent captured after assessment approval at the persisted adapter boundary", () => {
+  const value = snapshot();
+  value.instrument = "explicit-consent";
+  value.consent = {
+    status: "valid",
+    scope: "cross-border-transfer",
+    recordId: "consent-late",
+    noticeVersion: "notice-2026-12",
+    capturedAt: "2026-12-03T00:00:00.000Z",
+  };
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(value), /TRANSFER_CONSENT_CAPTURED_AFTER_APPROVAL/);
+});
+
+test("requires complete revocation evidence in persisted consent snapshots", () => {
+  const value = snapshot();
+  value.instrument = "explicit-consent";
+  value.consent = {
+    status: "revoked",
+    scope: "cross-border-transfer",
+    recordId: "consent-revoked",
+    noticeVersion: "notice-2026-12",
+    capturedAt: "2026-12-01T00:00:00.000Z",
+  };
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(value), /TRANSFER_CONSENT_REVOCATION_EVIDENCE_INCOMPLETE/);
+
+  value.consent.revokedAt = "2026-12-04T00:00:00.000Z";
+  value.consent.revokedBy = "privacy-officer-01";
+  value.status = "revoked";
+  const mapped = toCrossBorderTransferPolicyAssessment(value);
+  assert.equal(mapped.consentStatus, "revoked");
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), mapped, context()), /TRANSFER_ASSESSMENT_NOT_APPROVED/);
+});
