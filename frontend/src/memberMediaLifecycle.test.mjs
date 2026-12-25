@@ -64,3 +64,17 @@ test("media lifecycle requires canonical UTC timestamps for upload, scan, author
     assert.throws(() => tombstoneMemberMedia(ready, system, { ...context, now: value, legalHoldActive: false, retentionResolved: true, backupDeletionPlanVerified: true }), /INVALID_NOW/);
   }
 });
+
+test("media attachment requires a complete member identity and valid participant identities", () => {
+  const ready = completeMemberMediaScan(upload(), { scannerVersion: "scanner-1", malwareDetected: false, mimeVerified: true, checksumVerified: true }, system, { ...context, scanCompleted: true });
+  assert.throws(() => authorizeMediaAttachment(ready, conversation, { tenantId: "tenant-1", role: "member" }, { ...context, blockExists: false, consentActive: true }), /INVALID_ACTOR_ID/);
+  assert.throws(() => authorizeMediaAttachment(ready, conversation, { ...member, role: "support-agent" }, { ...context, blockExists: false, consentActive: true }), /MEMBER_ROLE_REQUIRED/);
+  assert.throws(() => authorizeMediaAttachment(ready, { ...conversation, participantIds: ["member-1", ""] }, member, { ...context, blockExists: false, consentActive: true }), /INVALID_PARTICIPANT_ID/);
+  assert.throws(() => authorizeMediaAttachment({ ...ready, ownerId: undefined }, conversation, member, { ...context, blockExists: false, consentActive: true }), /INVALID_OWNERID/);
+});
+
+test("media tombstone requires persisted asset and actor tenant identities", () => {
+  const ready = completeMemberMediaScan(upload(), { scannerVersion: "scanner-1", malwareDetected: false, mimeVerified: true, checksumVerified: true }, system, { ...context, scanCompleted: true });
+  assert.throws(() => tombstoneMemberMedia({ ...ready, tenantId: undefined }, system, { ...context, legalHoldActive: false, retentionResolved: true, backupDeletionPlanVerified: true }), /INVALID_ASSET_TENANT_ID/);
+  assert.throws(() => tombstoneMemberMedia(ready, { id: "worker", role: "system" }, { ...context, legalHoldActive: false, retentionResolved: true, backupDeletionPlanVerified: true }), /INVALID_ACTOR_TENANT_ID/);
+});
