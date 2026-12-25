@@ -22,6 +22,8 @@ NotificationOutboxSchema.pre('validate', function (this: any) {
     assertNotificationOutboxLifecycle({
       emailStatus: this.emailStatus,
       emailAttempts: this.emailAttempts,
+      emailLastAttemptAt: this.emailLastAttemptAt,
+      emailNextAttemptAt: this.emailNextAttemptAt,
       emailLeaseToken: this.emailLeaseToken,
       emailSentAt: this.emailSentAt,
       emailErrorCode: this.emailErrorCode,
