@@ -75,3 +75,19 @@ test("rejects protected lifecycle fields hidden in nested array elements", () =>
     /LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE/,
   );
 });
+
+
+test("allows dense multi-element arrays in unrelated lifecycle metadata updates", () => {
+  assert.equal(
+    assertNoDataRightsLifecycleQueryUpdate({
+      $set: { tags: ["member-request", "privacy-review", "export"] },
+    }),
+    true,
+  );
+  assert.equal(
+    assertNoLegalHoldLifecycleQueryUpdate({
+      $set: { evidenceReferences: ["case-1", "case-2", "case-3"] },
+    }),
+    true,
+  );
+});

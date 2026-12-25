@@ -29,6 +29,8 @@ on:
       - 'scripts/data-rights-review-policy-tests.mjs'
       - 'server/dataRightsLifecyclePolicy.mjs'
       - 'server/dataRightsLifecyclePolicy.test.mjs'
+      - 'server/lifecycleQueryUpdatePolicy.mjs'
+      - 'server/lifecycleQueryUpdatePolicy.test.mjs'
       - 'server/notificationOutboxLifecyclePolicy.mjs'
       - 'server/notificationOutboxLifecyclePolicy.test.mjs'
       - 'scripts/wali-relationship-expiry-model-tests.mjs'
@@ -65,6 +67,8 @@ on:
       - 'scripts/data-rights-review-policy-tests.mjs'
       - 'server/dataRightsLifecyclePolicy.mjs'
       - 'server/dataRightsLifecyclePolicy.test.mjs'
+      - 'server/lifecycleQueryUpdatePolicy.mjs'
+      - 'server/lifecycleQueryUpdatePolicy.test.mjs'
       - 'server/notificationOutboxLifecyclePolicy.mjs'
       - 'server/notificationOutboxLifecyclePolicy.test.mjs'
       - 'scripts/wali-relationship-expiry-model-tests.mjs'
@@ -97,5 +101,6 @@ jobs:
           server/crossBorderTransferAssessmentAdapter.test.mjs
           server/dataRightsReviewPolicy.test.mjs
           server/dataRightsLifecyclePolicy.test.mjs
+          server/lifecycleQueryUpdatePolicy.test.mjs
           server/notificationOutboxLifecyclePolicy.test.mjs
           frontend/src/discoveryEligibilityPolicy.test.mjs
