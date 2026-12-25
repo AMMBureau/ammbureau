@@ -1,4 +1,5 @@
 import { assertOnwardTransferEvidence } from "./onwardTransferEvidencePolicy.mjs";
+import { assertTransferConsentLifecycle } from "./transferConsentStatePolicy.mjs";
 
 const REQUIRED = Object.freeze([
   "id", "status", "tenantId", "originCountry", "destinationCountry",
@@ -8,7 +9,7 @@ const REQUIRED = Object.freeze([
   "securityControlsVerified", "highRisk",
 ]); 
 const SNAPSHOT_FIELDS = new Set([...REQUIRED, "dpiaStatus", "consent"]);
-const CONSENT_FIELDS = new Set(["status", "scope", "recordId", "noticeVersion", "capturedAt"]);
+const CONSENT_FIELDS = new Set(["status", "scope", "recordId", "noticeVersion", "capturedAt", "revokedAt", "revokedBy"]);
 
 function rejectUnknownFields(value, allowed, code) {
   for (const key of Reflect.ownKeys(value)) {
@@ -124,12 +125,27 @@ export function toCrossBorderTransferPolicyAssessment(snapshot) {
   if (consent !== undefined) {
     plainRecord(consent, "INVALID_CONSENT");
     rejectUnknownFields(consent, CONSENT_FIELDS, "INVALID_CONSENT");
-    output.consentStatus = requiredText(own(consent, "status", "INVALID_CONSENT_STATUS"), "consent_status", 32);
+    const consentStatus = requiredText(own(consent, "status", "INVALID_CONSENT_STATUS"), "consent_status", 32);
+    const consentCapturedAt = dateString(own(consent, "capturedAt", "INVALID_CONSENT_CAPTURED_AT"), "consent_captured_at");
+    const revokedAtValue = optional(consent, "revokedAt");
+    const revokedByValue = optional(consent, "revokedBy");
+    const revokedAt = revokedAtValue == null ? null : dateString(revokedAtValue, "consent_revoked_at");
+    const revokedBy = revokedByValue == null ? null : requiredText(String(revokedByValue), "consent_revoked_by", 128);
+    assertTransferConsentLifecycle({
+      status: consentStatus,
+      capturedAt: consentCapturedAt,
+      revokedAt,
+      revokedBy,
+      assessmentStatus: output.status,
+      instrument: output.instrument,
+      approvedAt: output.approvedAt,
+    });
+    output.consentStatus = consentStatus;
     output.consentScope = requiredText(own(consent, "scope", "INVALID_CONSENT_SCOPE"), "consent_scope", 64);
     output.consentRevoked = output.consentStatus === "revoked";
     output.consentRecordId = requiredText(own(consent, "recordId", "INVALID_CONSENT_RECORD_ID"), "consent_record_id", 128);
     output.consentNoticeVersion = requiredText(own(consent, "noticeVersion", "INVALID_CONSENT_NOTICE_VERSION"), "consent_notice_version", 128);
-    output.consentCapturedAt = dateString(own(consent, "capturedAt", "INVALID_CONSENT_CAPTURED_AT"), "consent_captured_at");
+    output.consentCapturedAt = consentCapturedAt;
   }
   return Object.freeze(output);
 }
