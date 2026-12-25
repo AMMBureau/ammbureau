@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { projectDiscoverableMember } from '../server/memberPrivacy.mjs';
 
 test('discovery projection exposes only explicitly opted-in fields', () => {
@@ -114,4 +115,54 @@ test('Mongoose-like inherited toObject conversion is supported without trusting 
     displayName: 'Member',
     age: 28,
   });
+});
+
+
+test('discovery projection rejects malformed stored values even when field consent is true', () => {
+  const result = projectDiscoverableMember({
+    _id: 'm7',
+    displayName: 'Member',
+    profileVisibility: 'members',
+    discoveryFieldVisibility: {
+      age: true, gender: true, country: true, region: true,
+      language: true, bio: true, deenValues: true,
+      familyBackground: true, marriageGoals: true,
+    },
+    age: 17,
+    gender: 'unknown',
+    country: { name: 'Uganda' },
+    region: 'R'.repeat(81),
+    language: 'L'.repeat(61),
+    bio: 42,
+    deenValues: 'D'.repeat(1001),
+    familyBackground: null,
+    marriageGoals: 'G'.repeat(1001),
+  });
+  assert.deepEqual(result, { _id: 'm7', displayName: 'Member' });
+});
+
+test('discovery projection accepts values within the member schema domain', () => {
+  const result = projectDiscoverableMember({
+    _id: 'm8',
+    displayName: 'Member',
+    profileVisibility: 'members',
+    discoveryFieldVisibility: { age: true, gender: true, country: true, language: true, bio: true },
+    age: 18,
+    gender: 'prefer_not_to_say',
+    country: 'Kenya',
+    language: 'Swahili',
+    bio: '',
+  });
+  assert.deepEqual(result, {
+    _id: 'm8', displayName: 'Member', age: 18,
+    gender: 'prefer_not_to_say', country: 'Kenya', language: 'Swahili', bio: '',
+  });
+});
+
+
+test('Member persistence schema rejects fractional ages to match registration and profile validation', () => {
+  const model = fs.readFileSync(new URL('../server/models/Member.ts', import.meta.url), 'utf8');
+  assert.match(model, /age:\s*\{[^}]*min:\s*18[^}]*max:\s*100[^}]*validator:\s*Number\.isInteger/);
+  const validation = fs.readFileSync(new URL('../server/validation.ts', import.meta.url), 'utf8');
+  assert.match(validation, /age:z\.number\(\)\.int\(\)\.min\(18\)\.max\(100\)/);
 });

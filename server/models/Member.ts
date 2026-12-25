@@ -4,7 +4,7 @@ const DiscoveryFieldVisibilitySchema = new Schema({ age: { type: Boolean, defaul
 const MemberSchema = new Schema({
   accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true, immutable: true },
   displayName: { type: String, trim: true, maxlength: 80, required: true },
-  age: { type: Number, min: 18, max: 100 }, gender: { type: String, enum: ['female','male','other','prefer_not_to_say'] },
+  age: { type: Number, min: 18, max: 100, validate: { validator: Number.isInteger, message: 'age must be a whole number of years' } }, gender: { type: String, enum: ['female','male','other','prefer_not_to_say'] },
   country: { type: String, trim: true, maxlength: 80 }, region: { type: String, trim: true, maxlength: 80 },
   language: { type: String, trim: true, maxlength: 60 }, bio: { type: String, maxlength: 2000, default: '' },
   deenValues: { type: String, maxlength: 1000, default: '' }, familyBackground: { type: String, maxlength: 1000, default: '' },
