@@ -53,7 +53,7 @@ export function areMembersBlocked(blocks, tenantId, memberA, memberB) {
   if (Object.getPrototypeOf(blocks) !== Array.prototype) return true;
   const arrayKeys = Reflect.ownKeys(blocks);
   if (arrayKeys.some((key) => key !== "length" &&
-      (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key)))) return true;
+      (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) return true;
   for (let index = 0; index < blocks.length; index += 1) {
     const item = Object.getOwnPropertyDescriptor(blocks, String(index));
     if (!item || !Object.hasOwn(item, "value") || !item.enumerable) return true;
