@@ -50,3 +50,23 @@ test("every transition requires an audit event identifier and invalid states fai
   assert.throws(() => step({ ...base(), status: "closed" }, "triage", officer), /INVALID_CASE_TRANSITION/);
   assert.throws(() => step(base(), "unknown", officer), /UNKNOWN_SAFETY_CASE_COMMAND/);
 });
+
+
+test("safety case lifecycle rejects inherited and accessor-backed inputs without invoking getters", () => {
+  let calls = 0;
+  const inherited = Object.assign(Object.create({ tenantId: "tenant-1" }), { id: "case-1", reporterId: "member-a", subjectId: "member-b", status: "submitted" });
+  assert.throws(() => step(inherited, "triage", officer), /INVALID_SAFETY_CASE_RECORD/);
+  const hostile = Object.defineProperty({ id: "case-1", tenantId: "tenant-1", reporterId: "member-a", subjectId: "member-b", status: "submitted" }, "status", { enumerable: true, get() { calls += 1; return "submitted"; } });
+  assert.throws(() => step(hostile, "triage", officer), /ACCESSOR_SAFETY_CASE_REJECTED/);
+  assert.equal(calls, 0);
+});
+
+test("safety case lifecycle rejects noncanonical UTC timestamps and hostile commands", () => {
+  for (const value of ["2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "December 20, 2026"]) {
+    assert.throws(() => transitionSafetyCase(base(), { type: "triage" }, officer, { ...context, now: value }), /INVALID_NOW/);
+  }
+  let calls = 0;
+  const command = Object.defineProperty({ type: "triage" }, "type", { enumerable: true, get() { calls += 1; return "triage"; } });
+  assert.throws(() => transitionSafetyCase(base(), command, officer, context), /ACCESSOR_SAFETY_CASE_COMMAND_REJECTED/);
+  assert.equal(calls, 0);
+});
