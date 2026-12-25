@@ -174,3 +174,41 @@ Updated [issue #91](https://github.com/AMMBureau/ammbureau/issues/91) to correct
 Added a Round604 evidence note to [issue #47](https://github.com/AMMBureau/ammbureau/issues/47): the 84-entry frontend workspace and 70-entry server foundation must be mapped separately from historical Round20/Round23/Iteration16 candidates. File presence or contract tests do not satisfy full requirement acceptance. All 97 requirements remain UNVERIFIED — NOT ACCEPTED.
 
 No product capability is marked production-ready by this documentation update. Root `package.json` remains absent; the complete authenticated server, full recovered frontend reconciliation, browser/runtime integration and production gates remain open.
+
+
+## 13. Round605 follow-up — data-rights, notification-outbox and tenant-isolation source inspection
+
+**Date:** 25 December 2026  
+**Base:** canonical `main` after PR #604 merge `8747e439ac4351379e2769e383931941902e199e`
+
+This checkpoint records direct source inspection; it does not claim new runtime test execution.
+
+### Data-rights lifecycle
+
+- `server/dataRightsReviewPolicy.mjs` blob `2cc8832fbde634b50245e832f09903292d675f87`: accepts only the expected own enumerable data fields, rejects accessors/unknown fields/malformed IDs, cross-tenant reviewer context and subject self-review; returns a frozen reviewer identity snapshot.
+- `server/dataRightsLifecyclePolicy.mjs` blob `5d0a264e6c2babcd4242545cd41cb056cb8d151c`: validates lifecycle status, identity/timestamp pairing, chronological review/approval/completion, subject self-review/self-approval, distinct reviewer/approver and state-specific evidence.
+- `server/dataRightsLifecyclePolicy.test.mjs` blob `fbc7fbc12e226fa2a15a55e1326fe3226e5090a0`: includes adversarial coverage for malformed/inherited/accessor-backed records, hostile identity conversion, hostile Date overrides and chronology.
+- `server/models/DataRightsRequest.ts` blob `4c65d116c4658bb9664bb0ac459cb7dc3d4d6fda`: invokes lifecycle validation in document pre-validation, uses tenant isolation, and blocks selected lifecycle query updates, replacements, bulk operations and deletes.
+
+This confirms model-level wiring of the lifecycle guard, beyond a standalone helper. It does not prove authenticated route/service/worker wiring, trusted identity derivation at every entry point, transaction/audit integration, legal-hold enforcement or live MongoDB/API acceptance. Issue #420 remains open.
+
+### Notification outbox lifecycle
+
+- `server/notificationOutboxLifecyclePolicy.mjs` blob `c5ae09b607e5a28b300c9ba27c559f21118def98` validates pending/processing/sent/skipped/failed state evidence, lease presence, attempt counts, sent/error evidence, optional attempt timestamps and protected lifecycle updates.
+- `server/notificationOutboxLifecyclePolicy.test.mjs` blob `c6fa7a7d1d79ed4d540d23e95265e48f84c5986b` includes tests for protected update paths, malformed/accessor-backed values, invalid dates, sparse arrays, cycles and timestamp validation.
+- `server/models/NotificationOutbox.ts` blob `45fa4aec13a461293c369dc4fe8d7341f51fd811` invokes lifecycle validation in document pre-validation, uses tenant isolation, protects lifecycle query updates/replacements/bulk/delete operations and defines tenant-scoped recipient/idempotency/retry indexes.
+
+These are record/model safeguards, not a transactional dispatcher. A complete worker, lease acquisition/renewal, delivery adapter, bounded retry execution, durable terminal-failure reconciliation, mutation-plus-outbox transaction propagation and live MongoDB replica-set test were not established by this inspection. Issue #32 remains open.
+
+### Tenant-isolation boundary
+
+- `server/tenantContext.ts` blob `6c5ffc1778ebbe85bef98371a08394d25ddff445` uses AsyncLocalStorage and a normalized tenant-scope snapshot; the plugin applies tenant ownership metadata, tenant-scoped query/aggregate middleware, write checks, demo-provenance controls and model bulk-write restrictions.
+- `server/tenantQuerySafety.mjs` blob `eb46e4553b8a6efb8651b58de5908587c2050e83` validates own data properties, rejects malformed/accessor-backed filters and updates, blocks selected aggregation stages and protects tenant/demo ownership fields in updates.
+- `server/tenantScope.mjs` blob `bceb95f9eaebebd2215a14fe2ad2889f01d84b40` snapshots only allowed tenant scope fields and freezes the result.
+- `server/tenantBulkWritePolicy.mjs` blob `aba64c4aefd8f1b098c89dd9f18cc999b56262aa` denies tenant-owned model bulkWrite/bulkSave calls.
+
+This establishes significant shared model/query policy foundations. It does not establish that every authenticated route, service, worker, raw collection access, storage object or external integration is scoped correctly. The source inspection did not execute the tenant test suite or a multi-tenant database. Keep tenant isolation runtime acceptance open.
+
+### Follow-up and status
+
+The findings were added to issues [#420](https://github.com/AMMBureau/ammbureau/issues/420) and [#32](https://github.com/AMMBureau/ammbureau/issues/32). They refine evidence; neither issue is closed. No code change or test run is claimed in this checkpoint. The root manifest/build, full authenticated server graph, all 97 requirement acceptance records, live integration and production release gates remain outstanding. Production remains **NO-GO**.
