@@ -1,0 +1,186 @@
+# AMMB Global Ecosystem Research and Implementation Register
+
+**Status:** living research and delivery register  
+**Canonical repository:** `AMMBureau/ammbureau`  
+**Purpose:** keep the ecosystem-wide research scope, implementation evidence, unresolved questions, and release gates in version control.
+
+This register is a programme baseline, not a declaration that every market has been researched, every legal question has been answered, or every feature is production-ready. Update the evidence, jurisdiction, owner, source date, review date, and implementation status as work progresses.
+
+## 1. Global research scope
+
+Research and product assurance span African markets and international diaspora markets. Geographic work must be country-specific; regional instruments and policy announcements must not be treated as automatically operative in every country.
+
+### 1.1 Markets and jurisdiction groups
+
+- **East Africa:** Uganda, Kenya, Tanzania, Rwanda, Burundi.
+- **West Africa:** Nigeria, Ghana, Senegal, Côte d'Ivoire and neighbouring markets.
+- **North Africa:** country-specific privacy, consumer, online-safety, identity and payment regimes.
+- **Southern Africa:** country-specific privacy, consumer, online-safety, identity and payment regimes.
+- **Wider Africa:** expand market coverage only with country-level evidence.
+- **Diaspora markets:** UK, EU/EEA, US, Canada and Gulf states.
+
+For each country, maintain a legal and operational dossier covering applicable laws, regulator guidance, commencement and amendment dates, regulator registration, controller/processor roles, lawful bases, special-category data, international transfers, retention, data-subject rights, breach response, consumer rules, payment constraints, safeguarding and local partner requirements. Record uncertainty and obtain qualified local counsel review before launch.
+
+### 1.2 Eighteen research domains
+
+1. **Market and operating model:** market sizing, member segments, diaspora demand, marriage-bureau economics, pricing, acquisition channels, trust and launch sequencing.
+2. **Competitors:** Muzz, Pure Matrimony, SingleMuslim and regional alternatives; feature parity, verification, privacy, Wali/chaperone support, moderation, pricing and trust signals. Revalidate claims against current primary product evidence.
+3. **Country legal framework:** privacy, marriage-related service obligations, consumer protection, online safety, payments, marketing, regulator guidance and effective dates.
+4. **Safeguarding:** adult eligibility, informed consent, non-coercion, family participation boundaries, reporting, escalation and referral procedures.
+5. **Identity and account security:** identity proofing, MFA, passkeys, recovery, session/device security, account integrity, abuse detection and secure support.
+6. **Member privacy:** sensitive profile data, privacy by default, visibility controls, data minimisation, image/media privacy, retention and deletion.
+7. **Discovery and matching:** matching quality, fairness, explainability, abuse resistance, filters, saved searches, block enforcement and ranking evaluation.
+8. **Introductions and Wali/family:** delegated authority, granular scopes, verification, expiry, consent capture, revocation, supervised communication and audit evidence.
+9. **Verification and moderation:** evidence collection, reviewer separation, moderation queues, independent appeals, evidence access, safety cases and reviewer accountability.
+10. **Messaging and media:** private communication, media/voice/video lifecycle, reporting, encryption, retention, notification safety and abuse response.
+11. **Payments and subscriptions:** provider-verified payments, invoices, refunds, disputes, chargebacks, entitlements, tax and financial controls.
+12. **Chapters and tenants:** country chapters, regional operations, staff access, matchmakers, counselors, service providers, tenant provisioning and tenant closure.
+13. **Data rights:** access, export, correction, erasure, retention, legal holds, backup propagation, evidence receipts and independent review.
+14. **AI agent:** human oversight, least-privilege tools, approvals, prompt-injection resistance, usage/cost limits, observability, escalation and safe handoff.
+15. **Knowledge and RAG:** tenant-isolated retrieval, source provenance, permission filtering, citation, deletion propagation, freshness and evaluation.
+16. **MAC deployment control plane:** provider-independent deployment registry, secret vault, provider adapters, environment sync, secret rotation, release orchestration and rollback.
+17. **MAD operations:** demo-data ownership, enable/disable/hide/delete, complete cleanup, audit, support and safeguards against production-data contamination.
+18. **Quality and operations:** accessibility, localisation, RTL, responsive design, observability, incident response, backup/restore, disaster recovery, performance and release assurance.
+
+## 2. Research findings currently recorded
+
+### 2.1 International data transfers
+
+- Kenya ODPC transfer guidance published in 2026 requires structured analysis of transfer destinations, recipient roles, safeguards, rights, onward transfers, security, auditability and return/deletion obligations. Treat the official guidance and applicable Kenyan legislation/regulations as primary evidence.
+- UK international-transfer analysis must account for the applicable UK GDPR / Data (Use and Access) Act changes and the ICO's current guidance. Assess the transfer mechanism, parties, onward transfers and required risk assessment for the actual arrangement.
+- Uganda's overseas processing/storage and onward-transfer requirements need country-specific verification against current legislation, regulations and regulator positions. Secondary commentary is a lead, not legal sign-off.
+- AfCFTA, EAC and IGAD initiatives must be tracked for adoption, ratification, commencement, implementing instruments and country applicability. A protocol, draft bill, workshop or announced negotiation is not blanket transfer permission.
+- Transfer approvals must be edge-specific: identify each origin, destination, recipient, purpose, legal rule-set version, instrument, safeguard evidence, onward recipient and any consent requirement. A single assessment for a cloud provider is not enough if subprocessors, support access or onward transfers differ.
+
+### 2.2 Research evidence discipline
+
+Every substantive legal, market or competitor claim should carry:
+- source title and URL;
+- issuing authority / publisher and source type;
+- publication and effective dates, where applicable;
+- country and scope;
+- date last checked;
+- evidence excerpt or concise summary;
+- confidence and unresolved interpretation;
+- named reviewer / counsel status;
+- product control and acceptance test affected.
+
+Distinguish legislation, regulator guidance, regulator announcements, court decisions, secondary commentary, draft instruments, industry reports and informal community observations. Do not silently promote secondary commentary or draft proposals to binding law.
+
+### 2.3 Research not yet complete
+
+This register does not certify complete market sizing, a current competitor feature audit, or legal clearance for all countries listed. Build and maintain individual country dossiers and primary-source competitor evidence before country launch decisions.
+
+## 3. Implementation evidence snapshot
+
+This section deliberately distinguishes policy/helper implementation from end-to-end operation.
+
+### 3.1 Foundations present in the repository
+
+- React/Vite frontend workspace, application shell and navigation.
+- Country/territory catalogue containing 249 entries.
+- Frontend lifecycle contracts and tests.
+- API transport/client foundation.
+- Agent execution lifecycle and policy contracts.
+- Tenant query/write safety policy foundations.
+- Selected Mongoose models and ownership-immutability protections.
+- Privacy/data-rights policy helpers and lifecycle evidence validation.
+- Cross-border transfer assessment, consent-state and onward-transfer evidence policies.
+- Audit-integrity and outbox-related policy foundations.
+- Regression tests and GitHub Actions for frontend build/tests and recovery governance.
+
+### 3.2 Partial product implementation
+
+- Authentication and account lifecycle: partial.
+- Dashboard: basic.
+- Member profiles: partial.
+- Match discovery: partial.
+- Introductions: partial.
+- Wali and family: partial.
+- Verification: partial.
+- Safety reports: partial.
+- Moderation workspace: partial.
+
+### 3.3 Incomplete or not operational end-to-end
+
+- Complete recovered frontend and backend product integration.
+- Authenticated API/server/worker lifecycle and complete server bootstrap.
+- Live tenant/role/chapter/consent authorization across every route and worker.
+- Private messaging, media and notification delivery.
+- Chapters, events and service-provider ecosystem.
+- Provider-verified billing, subscriptions and entitlements.
+- Complete data export and erasure execution, legal holds and backup propagation.
+- Durable transactional audit/outbox with failure injection and recovery acceptance.
+- MAC deployment control plane and connected secret vault.
+- MAD demo-data lifecycle and complete cleanup.
+- Autonomous AI agent runtime, tenant-isolated RAG and secure Telegram provisioning.
+- Full browser E2E, accessibility, localisation, performance and disaster-recovery acceptance.
+
+The current frontend application shell is a preview, not proof of a complete operational matchmaking product. Passing frontend workflows does not prove root/server build, live API integration or production acceptance.
+
+## 4. Parallel delivery tracks
+
+1. Historical source recovery and frontend reconciliation.
+2. Root dependency installation, build, type-checking and CI.
+3. Authentication and account security.
+4. Tenant isolation and authorization.
+5. Profiles, discovery and matching.
+6. Introductions and Wali/family.
+7. Verification, moderation, safety and appeals.
+8. Messaging, media and notifications.
+9. Chapters, events and services.
+10. Billing and entitlements.
+11. Privacy and data rights.
+12. Audit, outbox and observability.
+13. MAC deployment control plane.
+14. MAD demo-data lifecycle.
+15. Autonomous AI agent, RAG and Telegram.
+16. Global research, accessibility, security and operations assurance.
+
+Tracks may progress in parallel, but source recovery, authorization, privacy, audit and deployment dependencies must be respected. Do not create duplicate implementations where a shared contract or canonical service is required.
+
+## 5. Current high-priority repository backlog
+
+The following open issues are known programme blockers and must be rechecked before each release decision:
+
+- #91 — recover, reconcile and operationalise the complete frontend.
+- #1 — protect `main` before canonical application source integration.
+- #6 — restore reproducible dependency installation and production build.
+- #47 — map all 97 original requirements to candidate source paths, hashes and acceptance evidence.
+- #453 — authenticated cross-border transfer assessment registry and universal egress enforcement.
+- #420 — independent privacy review in canonical backend data-rights workflows.
+- #110 — MAC provider-independent deployment control plane.
+- #103 — Telegram bot integration with the shared autonomous agent.
+- #90 — operationalise the autonomous AI chat agent.
+- #160 — recover and SHA-256 verify historical source archives.
+- #30 — preserve and independently replay Round72–Round76 candidate patches.
+- #54 — reconcile Iteration16 concurrency/security controls with the Round20-derived candidate.
+- #32 — fail-closed security audit logging or transactional outbox.
+- #3 and #4 — complete demo-data controls and cleanup guarantees.
+
+## 6. Production release gates
+
+Production remains **NO-GO** until all applicable gates are evidenced:
+
+1. Source provenance and path-level candidate reconciliation are complete.
+2. Root install, build, type-check and CI are reproducible.
+3. Authenticated API/server/worker integration enforces tenant, role, chapter and consent boundaries server-side.
+4. Disposable multi-tenant database and private object-store tests prove positive and negative isolation.
+5. Security-sensitive mutations have durable transactional audit/outbox evidence, idempotent retry and crash recovery.
+6. Data rights, legal holds, erasure and backup propagation have complete tested execution and durable receipts.
+7. Transfer registry and universal egress enforcement are deployed with country-specific legal review.
+8. Payments, messaging, verification and notification integrations are tested with real provider sandboxes and operational controls.
+9. MAC vault, provider provisioning, deployment and rollback are tested.
+10. Agent, Telegram and RAG enforce tenant isolation, least privilege and human approval.
+11. Browser E2E, accessibility, localisation, security, performance and operational runbooks pass.
+12. All 97 requirements have row-level implementation and acceptance evidence.
+
+## 7. Operating rules for this register
+
+- Keep GitHub as the canonical project record.
+- Update this register when evidence materially changes; do not replace evidence with optimistic status language.
+- Mark a feature operational only after runtime integration and acceptance tests.
+- Keep secrets out of source, issues, logs and documentation. Record secret names, ownership and handling procedures only.
+- Preserve historical source archives and hashes; never invent missing artifacts.
+- Do not merge unverified source overlays into `main`.
+- Never describe AMMB as a live matchmaking service until production gates are passed.
