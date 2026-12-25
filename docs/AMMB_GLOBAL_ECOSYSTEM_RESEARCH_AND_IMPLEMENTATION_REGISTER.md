@@ -184,3 +184,47 @@ Production remains **NO-GO** until all applicable gates are evidenced:
 - Preserve historical source archives and hashes; never invent missing artifacts.
 - Do not merge unverified source overlays into `main`.
 - Never describe AMMB as a live matchmaking service until production gates are passed.
+
+
+## 8. Research update — cross-border transfers and AI egress (24 December 2026)
+
+This update records primary-source regulatory material located during the current research pass. It supplements, rather than replaces, country-by-country legal review.
+
+### Kenya — ODPC 2026 cross-border transfer guidance
+
+The ODPC's September 2026 Guidance Notes for Cross-border Data Transfers include standard contractual clauses and operational requirements covering sensitive personal data, recipient access, security, breach cooperation, onward transfers and return/deletion. In particular, the onward-transfer clauses require the onward transfer to be permitted under Kenyan law, tied to the specified purpose or another lawful authorisation, supported by enforceable obligations at least as protective as the original clauses, and subject to prior written authorisation following assessment unless the legal instrument expressly provides otherwise.
+
+The guidance also provides a transfer compliance checklist addressing legal basis, necessity, safeguards, data-processing agreements, recipient-system access and technical/organisational security measures.
+
+**AMMB engineering consequence:** the transfer registry must model each transfer edge, not merely a country-level flag. Required evidence should include source tenant/controller, exporter, recipient and subprocessor identities, destination jurisdiction, data categories/sensitivity, purpose, legal basis, instrument/version, safeguards, onward recipient and authorisation, assessment/review dates, breach contact, retention/return/deletion terms, and suspension/revocation state. Sensitive profile, identity, Wali/family, verification, moderation and safety records require stronger access and minimisation controls.
+
+### Kenya — AI processing and model-provider egress
+
+The ODPC's 2026 AI guidance addresses cross-border data flows arising from overseas model training and cloud inference. It calls for assessment of destination jurisdictions and safeguards, documentation of transfer risks, scrutiny of whether data may be used for model training, and recording destination jurisdictions. The guidance expressly treats routing an inference request to an overseas-hosted AI model as a transfer requiring assessment, including transient processing.
+
+**AMMB engineering consequence:** every agent, embedding, moderation, translation, analytics and inference connector must declare its processing location and data categories. The egress gateway must block unregistered destinations and prevent sensitive member content from being sent to model providers unless an approved purpose, legal basis, contract, transfer assessment, minimisation policy and tenant/user permission are present. Provider retention/training settings and deletion/rights support must be captured as versioned evidence. A provider's claim that prompts are not used for training is not, by itself, a transfer legal basis.
+
+### Uganda — overseas processing and onward transfer
+
+Uganda's Data Protection and Privacy Regulations, 2021, regulation 30, state that personal data may not be processed or stored outside Uganda unless the responsible party demonstrates adequate protection at least equivalent to the Act or obtains the data subject's consent. It separately states that data processed abroad under that provision must not be further transferred to, or processed in, a third country without express consent. The Data Protection and Privacy Act, section 19, also addresses overseas processing/storage.
+
+**AMMB engineering consequence:** Uganda-origin transfers need an explicit jurisdiction-specific decision and onward-transfer control. A provider's primary hosting region is insufficient if support access, backups, subprocessors, AI inference or telemetry route the data to another country. Counsel should confirm current interpretation and any Gazette adequacy notices before a Uganda launch.
+
+### United Kingdom — transfer test and safeguards
+
+The ICO's international-transfer guidance updated 15 January 2026 uses a three-step test to identify restricted transfers and explains the required adequacy regulation, appropriate safeguard or statutory exception. Its transfer-risk-assessment guidance, updated in November 2026, reflects the Data (Use and Access) Act 2025 terminology: a "data protection test". Where appropriate safeguards are relied upon, the assessment and any supplementary measures must be completed and made legally effective.
+
+**AMMB engineering consequence:** UK-origin transfers must be assessed based on the actual transfer chain and initiating organisation, not only the vendor's registered office. Maintain the selected safeguard, assessment, supplementary measures, contract execution, recipients and reassessment triggers.
+
+### Source register
+
+1. Kenya ODPC, *Guidance Notes for Cross-border Data Transfers* (2026): https://odpc.go.ke/wp-content/uploads/2026/09/ODPC-%E2%80%93-Guidance-Notes-for-Cross-border-Data-Transfers.pdf
+2. Kenya ODPC, *Guidance Note on Artificial Intelligence* (2026): https://www.odpc.go.ke/wp-content/uploads/2026/11/GUIDANCE-NOTE-ON-ARTIFICIAL-INTELLIGENCE-.pdf
+3. Uganda, *Data Protection and Privacy Regulations, 2021*, regulation 30: https://pdpo.go.ug/media/2022/03/Data_Protection_and_Privacy_Regulations-2021.pdf
+4. Uganda Legal Reform Commission, *Data Protection and Privacy Act*, section 19: https://publications.ulrc.go.ug/laws-of-uganda/19/acts/218
+5. UK ICO, *A guide to international transfers*, updated 15 January 2026: https://ico.org.uk/for-organisations/uk-gdPR-guidance-and-resources/international-transfers/a-guide-to-international-transfers/
+6. UK ICO, *Completing a transfer risk assessment*, updated November 2026: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/completing-a-transfer-risk-assessment/
+
+### Scope and review caveat
+
+These sources establish specific research findings for Kenya, Uganda and the UK; they do not establish that every AMMB data flow is lawful or that every country in the target geography has been reviewed. The EU/EEA, Tanzania, Rwanda, Burundi, Nigeria, Ghana, Senegal, Côte d'Ivoire, North/Southern Africa, US, Canada and Gulf jurisdictions remain separate country-by-country work items. Legal status, regulator decisions, commencement and adequacy notices must be rechecked immediately before each launch and material processing change.
