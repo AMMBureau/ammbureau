@@ -6,6 +6,12 @@ function requireText(value, field) {
   if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
 }
 
+function isCanonicalUtcTimestamp(value) {
+  if (typeof value !== "string") return false;
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) && new Date(parsed).toISOString() === value;
+}
+
 // Treat adapter, plan and context values as untrusted data. Reading an accessor
 // can execute caller code, while inherited fields can counterfeit authority.
 function assertPlainDataRecord(value, code) {
@@ -110,7 +116,7 @@ export function createDeploymentPlan(input, adapter, context = {}) {
   }
 
   const createdAt = context.now ?? new Date().toISOString();
-  if (typeof createdAt !== "string" || !Number.isFinite(Date.parse(createdAt))) throw new TypeError("INVALID_CREATED_AT");
+  if (!isCanonicalUtcTimestamp(createdAt)) throw new TypeError("INVALID_CREATED_AT");
 
   return Object.freeze({
     id: input.id,
