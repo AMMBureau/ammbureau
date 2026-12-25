@@ -36,8 +36,8 @@ test("rejects sparse, accessor-backed and custom-property query-update arrays", 
   assert.throws(() => assertNoErasurePlanExecutionQueryUpdate({ $set: { blockers: sparse } }), /ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID/);
   const accessor = ["safe"];
   Object.defineProperty(accessor, "0", { enumerable: true, get() { throw new Error("getter must not execute"); } });
-  assert.throws(() => assertNoErasurePlanQueryUpdate({ $set: { blockers: accessor } }), /ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID/);
+  assert.throws(() => assertNoErasurePlanExecutionQueryUpdate({ $set: { blockers: accessor } }), /ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID/);
   const custom = ["safe"];
   custom.extra = true;
-  assert.throws(() => assertNoErasurePlanQueryUpdate({ $set: { blockers: custom } }), /ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID/);
+  assert.throws(() => assertNoErasurePlanExecutionQueryUpdate({ $set: { blockers: custom } }), /ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID/);
 });
