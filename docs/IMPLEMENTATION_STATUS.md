@@ -948,3 +948,11 @@ PR #570 (`fix/frontend-member-block-tenant-mismatch-deny`) adds frontend bilater
 ## Round567 — Kenya AI governance, Uganda offshore processing and EU–Kenya adequacy — 24 December 2026
 
 [Round567 research addendum](./ROUND567_KENYA_AI_UGANDA_OFFSHORE_PROCESSING_AND_EU_ADEQUACY_RESEARCH_2026-12-24.md) adds primary-source review of the Kenya ODPC AI Guidance Note and cross-border transfer guidance, Uganda Act section 19 / Regulation 30 and secondary reporting of the 2025 PDPO offshore-entity decision, and the European Commission's 16 November 2026 statement that the EU–Kenya adequacy adoption process is to be launched. No Kenya–EU adequacy decision is treated as effective. Engineering actions include AI-provider inventory, transient inference egress assessment, provider training-use controls, destination/recipient evidence, onward-transfer review, human review and blocked-provider tests. This is research only; universal egress enforcement remains open under #453 and production remains NO-GO.
+
+
+## Round588 — data-rights lifecycle intrinsic Date validation — 24 December 2026
+
+- PR #587 merged at `7909a35cefa8c1c0d7a4b8127af8e5ae3743a2a4` after exact-head frontend build/tests and recovery governance workflows passed; transfer-consent and onward-transfer evidence now use intrinsic Date validation.
+- PR #588 adds intrinsic Date validation and numeric chronology comparisons to `server/dataRightsLifecyclePolicy.mjs`, with hostile Date override and invalid-Date regression tests. Local focused suite: 13 passed, 0 failed. Do not mark merged until exact-head CI passes.
+- This is model/policy-level evidence only. Authenticated data-rights routes/services/workers, independent reviewer authorization, transactional audit/outbox, MongoDB integration and erasure execution remain outstanding. Issue #420 remains open.
+- All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
