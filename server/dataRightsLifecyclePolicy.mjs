@@ -15,6 +15,13 @@ function present(value) {
   return value !== undefined && value !== null;
 }
 
+function requireIdentity(value, field) {
+  if (typeof value !== "string" || value.length === 0 || value.length > 128 || value.trim() !== value) {
+    throw new TypeError(`DATA_RIGHTS_IDENTITY_INVALID:${field}`);
+  }
+  return value;
+}
+
 function validDate(value) {
   return value instanceof Date && Number.isFinite(value.getTime());
 }
@@ -39,7 +46,10 @@ export function assertDataRightsLifecycle(record) {
   for (const field of FIELDS) {
     values[field] = Object.hasOwn(record, field) ? read(record, field) : undefined;
   }
-  const { status, accountId, reviewedBy, reviewedAt, approvedBy, approvedAt, completedAt } = values;
+  const { status, reviewedBy, reviewedAt, approvedBy, approvedAt, completedAt } = values;
+  const accountId = requireIdentity(values.accountId, "accountId");
+  if (present(reviewedBy)) requireIdentity(reviewedBy, "reviewedBy");
+  if (present(approvedBy)) requireIdentity(approvedBy, "approvedBy");
   if (!["pending", "in_review", "approved", "rejected", "completed", "cancelled"].includes(status)) {
     throw new TypeError("DATA_RIGHTS_LIFECYCLE_STATUS_INVALID");
   }
@@ -65,16 +75,16 @@ export function assertDataRightsLifecycle(record) {
   if (hasApprover && hasCompletedAt && completedAt < approvedAt) {
     throw new Error("DATA_RIGHTS_COMPLETION_PRECEDES_APPROVAL");
   }
-  if (hasReviewer && String(reviewedBy) === String(accountId)) {
+  if (hasReviewer && reviewedBy === accountId) {
     throw new Error("DATA_RIGHTS_SELF_REVIEW_FORBIDDEN");
   }
-  if (hasApprover && String(approvedBy) === String(accountId)) {
+  if (hasApprover && approvedBy === accountId) {
     throw new Error("DATA_RIGHTS_SELF_APPROVAL_FORBIDDEN");
   }
   if (hasApprover && !hasReviewer) {
     throw new Error("DATA_RIGHTS_APPROVAL_REQUIRES_INDEPENDENT_REVIEW");
   }
-  if (hasApprover && String(reviewedBy) === String(approvedBy)) {
+  if (hasApprover && reviewedBy === approvedBy) {
     throw new Error("DATA_RIGHTS_REVIEWER_APPROVER_MUST_DIFFER");
   }
   if (["in_review", "approved", "rejected", "completed"].includes(status) && !hasReviewer) {
