@@ -14,6 +14,8 @@ on:
       - 'server/memberPrivacy.d.mts'
       - 'scripts/member-privacy-projection-tests.mjs'
       - 'server/models/**'
+      - 'server/auditLogIntegrityPolicy.mjs'
+      - 'server/auditLogIntegrityPolicy.test.mjs'
       - 'server/crossBorderTransferPolicy.mjs'
       - 'server/crossBorderTransferPolicy.test.mjs'
       - 'server/crossBorderTransferAssessmentAdapter.mjs'
@@ -89,6 +91,7 @@ jobs:
       - name: Run dependency-free tenant, privacy, data-rights, outbox and model tests
         run: >-
           node --test
+          server/auditLogIntegrityPolicy.test.mjs
           server/memberBlockPolicy.test.mjs
           scripts/tenant-query-safety-tests.mjs
           scripts/tenant-model-registration-tests.mjs
