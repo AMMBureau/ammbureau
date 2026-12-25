@@ -38,8 +38,8 @@ export function assertErasurePlanPreviewOnly(record){
  if(status==="approved_not_executable"&&readData(record,"policyApproved")!==false)throw new Error("ERASURE_PLAN_APPROVAL_CANNOT_ENABLE_EXECUTION");
  const approvals=readData(record,"approvals");
  if(approvals!=null&&!isArray(approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_INVALID");
- if(Array.isArray(approvals)){
-  if(!safeDenseArray(approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_INVALID");
+ if(isArray(approvals)){
+  if(!safeArrayShape(approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_INVALID");
   for(let index=0;index<approvals.length;index++){
    const entry=Object.getOwnPropertyDescriptor(approvals,String(index));
    const approval=entry.value;
@@ -59,13 +59,13 @@ export function assertNoErasurePlanExecutionQueryUpdate(update){
   if(v instanceof Date)return;
   if(seen.has(v))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_CYCLE");
   seen.add(v);
-  if(Array.isArray(v)){
-   if(!safeDenseArray(v))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID");
+  if(isArray(v)){
+   if(!safeArrayShape(v))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID");
    for(let i=0;i<v.length;i++){const d=Object.getOwnPropertyDescriptor(v,String(i));inspect(d.value);}
    seen.delete(v);return;
   }
   if(!plain(v))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_OBJECT_INVALID");
-  for(const key of Reflect.ownKeys(v)){
+  for(const key of ownKeys(v,"ERASURE_PLAN_QUERY_UPDATE_OBJECT_INVALID")){
    if(typeof key!=="string")throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_KEY_INVALID");
    const d=Object.getOwnPropertyDescriptor(v,key);
    if(!d||!Object.hasOwn(d,"value")||!d.enumerable)throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");
