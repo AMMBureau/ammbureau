@@ -73,3 +73,22 @@ test("rejects custom approval array prototypes and iterators",()=>{
  });
  assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:custom}),/APPROVALS_ARRAY_INVALID/);
 });
+
+
+test("erasure preview rejects hostile and revoked Proxy records without leaking trap errors",()=>{
+ const traps=[
+  {getPrototypeOf(){throw new Error("trap");}},
+  {ownKeys(){throw new Error("trap");}},
+  {getOwnPropertyDescriptor(){throw new Error("trap");}},
+ ];
+ for(const handler of traps){
+  assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(new Proxy({$set:{blockers:["hold"]}},handler)),/ERASURE_PLAN_QUERY_UPDATE_(INVALID|OBJECT_INVALID)/);
+ }
+ for(const handler of [traps[0],traps[2]]){
+  assert.throws(()=>assertErasurePlanPreviewOnly(new Proxy({...safe},handler)),/ERASURE_PLAN_RECORD_INVALID/);
+ }
+ const revoked=Proxy.revocable([...safe.approvals],{});revoked.revoke();
+ assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:revoked.proxy}),/ERASURE_PLAN_APPROVALS_INVALID/);
+ const nested=Proxy.revocable(["hold"],{});nested.revoke();
+ assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:nested.proxy}}),/ERASURE_PLAN_QUERY_UPDATE_OBJECT_INVALID/);
+});
