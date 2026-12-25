@@ -91,3 +91,13 @@ test("outbox rejects valid-but-noncanonical and impossible calendar timestamps",
     assert.throws(() => failNotification(leased, "worker-a", "TIMEOUT", { now: value }), /INVALID_NOW/);
   }
 });
+
+test("failed notifications require a valid persisted retry deadline before reclaim", () => {
+  const failed = failNotification(claim(queued()), "worker-a", "TIMEOUT", { now, baseDelayMs: 1000, maxDelayMs: 1000 });
+  for (const nextAttemptAt of [undefined, null, "", "not-a-date", "2026-02-30T12:00:00.000Z", "2026-12-20T12:00:01Z"]) {
+    const corrupt = { ...failed, nextAttemptAt };
+    assert.throws(() => claim(corrupt, "worker-b", "2026-12-20T12:00:02.000Z"),
+      nextAttemptAt === undefined || nextAttemptAt === null ? /INVALID_NEXT_ATTEMPT_AT/ : /INVALID_NEXT_ATTEMPT_AT/);
+  }
+  assert.equal(claim(failed, "worker-b", "2026-12-20T12:00:02.000Z").status, "leased");
+});
