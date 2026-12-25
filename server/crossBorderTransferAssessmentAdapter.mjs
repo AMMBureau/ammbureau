@@ -130,7 +130,7 @@ export function toCrossBorderTransferPolicyAssessment(snapshot) {
     const revokedAtValue = optional(consent, "revokedAt");
     const revokedByValue = optional(consent, "revokedBy");
     const revokedAt = revokedAtValue == null ? null : dateString(revokedAtValue, "consent_revoked_at");
-    const revokedBy = revokedByValue == null ? null : requiredText(String(revokedByValue), "consent_revoked_by", 128);
+    const revokedBy = revokedByValue == null ? null : requiredText(revokedByValue, "consent_revoked_by", 128);
     assertTransferConsentLifecycle({
       status: consentStatus,
       capturedAt: consentCapturedAt,
