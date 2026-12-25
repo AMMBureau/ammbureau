@@ -142,12 +142,11 @@ test("requires persisted onward-transfer edges and validates their independent e
     instrument: "adequacy",
     legalBasis: "unverified",
     legalRuleSetVersion: "2026-01",
-    safeguardEvidenceId: "safeguard-01",
     approvedBy: "privacy-officer-01",
     approvedAt: "2026-12-01T00:00:00.000Z",
     requiresExplicitConsent: false,
   }];
-  assert.throws(() => toCrossBorderTransferPolicyAssessment(invalidEdge), /ONWARD_TRANSFER/);
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(invalidEdge), /ONWARD_TRANSFER_EDGE_EVIDENCE_INCOMPLETE/);
 
   const validEdge = snapshot();
   validEdge.onwardTransfers = [{
