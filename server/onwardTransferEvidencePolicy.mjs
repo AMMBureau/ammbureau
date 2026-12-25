@@ -24,10 +24,14 @@ function text(value, field, max = 256) {
 }
 
 function canonicalTime(value, field) {
-  const time = typeof value === "string" ? Date.parse(value) : value instanceof Date ? value.getTime() : Number.NaN;
-  if (!Number.isFinite(time) || (typeof value === "string" && new Date(time).toISOString() !== value)) {
-    throw new TypeError(`ONWARD_TRANSFER_${field.toUpperCase()}_INVALID`);
+  let time = Number.NaN;
+  if (typeof value === "string") {
+    time = Date.parse(value);
+    if (Number.isFinite(time) && new Date(time).toISOString() !== value) time = Number.NaN;
+  } else if (value instanceof Date) {
+    try { time = Date.prototype.getTime.call(value); } catch { time = Number.NaN; }
   }
+  if (!Number.isFinite(time)) throw new TypeError(`ONWARD_TRANSFER_${field.toUpperCase()}_INVALID`);
   return time;
 }
 
