@@ -93,6 +93,7 @@ test("allows dense multi-element arrays in unrelated lifecycle metadata updates"
 });
 
 
+// Malformed rename maps must fail before query middleware or MongoDB can interpret them.
 test("rejects malformed lifecycle $rename maps and invalid destinations", () => {
   const customPrototypeMap = Object.assign(Object.create({ inherited: "approvedAt" }), { note: "safe" });
   assert.throws(
