@@ -26,3 +26,26 @@ test("pause, resume, cancel and verified expiry transitions", () => {
   assert.throws(() => step(canceled, "expire"), /EXPIRY_NOT_VERIFIED/);
   assert.equal(step(canceled, "expire", { expiryVerified: true }).status, "expired");
 });
+
+
+test("membership lifecycle rejects inherited and accessor-backed inputs without invoking getters", () => {
+  let calls = 0;
+  const inherited = Object.assign(Object.create({ tenantId: "tenant-1" }), base());
+  assert.throws(() => transitionMembership(inherited, { id: "evt-1", type: "payment-succeeded", invoiceId: "inv-1" }, context), /INVALID_MEMBERSHIP_RECORD/);
+  const hostile = Object.defineProperty(base(), "status", { enumerable: true, get() { calls += 1; return "active"; } });
+  assert.throws(() => transitionMembership(hostile, { id: "evt-1", type: "payment-succeeded", invoiceId: "inv-1" }, context), /ACCESSOR_MEMBERSHIP_REJECTED/);
+  assert.equal(calls, 0);
+  const hostileEvent = Object.defineProperty({ id: "evt-1", type: "payment-succeeded", invoiceId: "inv-1" }, "type", { enumerable: true, get() { calls += 1; return "payment-succeeded"; } });
+  assert.throws(() => transitionMembership(base(), hostileEvent, context), /ACCESSOR_MEMBERSHIP_EVENT_REJECTED/);
+  assert.equal(calls, 0);
+});
+
+test("membership lifecycle rejects hostile context and noncanonical UTC timestamps", () => {
+  let calls = 0;
+  const hostileContext = Object.defineProperty({ ...context }, "providerVerified", { enumerable: true, get() { calls += 1; return true; } });
+  assert.throws(() => transitionMembership(base(), { id: "evt-1", type: "payment-succeeded", invoiceId: "inv-1" }, hostileContext), /ACCESSOR_MEMBERSHIP_CONTEXT_REJECTED/);
+  assert.equal(calls, 0);
+  for (const now of ["2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "December 20, 2026"]) {
+    assert.throws(() => transitionMembership(base(), { id: "evt-1", type: "payment-succeeded", invoiceId: "inv-1" }, { ...context, now }), /INVALID_NOW/);
+  }
+});
