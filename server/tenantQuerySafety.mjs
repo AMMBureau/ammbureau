@@ -14,6 +14,16 @@ function isValidDateScalar(value) {
   }
 }
 
+function isValidRegExpScalar(value) {
+  if (!(value instanceof RegExp)) return false;
+  try {
+    const sourceGetter = Object.getOwnPropertyDescriptor(RegExp.prototype, 'source')?.get;
+    return typeof sourceGetter === 'function' && typeof sourceGetter.call(value) === 'string';
+  } catch {
+    return false;
+  }
+}
+
 function isPlainRecord(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const prototype = Object.getPrototypeOf(value);
@@ -64,6 +74,8 @@ export function hasUnsafeTenantAggregation(pipeline) {
           }
         }
       }
+    } else if (value instanceof RegExp) {
+      if (!isValidRegExpScalar(value)) unsafe = true;
     } else if (value instanceof Date) {
       if (!isValidDateScalar(value)) unsafe = true;
     } else {
@@ -89,7 +101,7 @@ const PROTECTED_TENANT_FIELDS = new Set(['tenantId', 'demoBatchId', 'isDemoData'
 
 function isSafeTenantUpdateScalar(value) {
   if (value instanceof Date) return isValidDateScalar(value);
-  if (value instanceof RegExp) return true;
+  if (value instanceof RegExp) return isValidRegExpScalar(value);
   const prototype = Object.getPrototypeOf(value);
   const ctor = prototype && Object.getOwnPropertyDescriptor(prototype, 'constructor');
   const ctorName = ctor && Object.hasOwn(ctor, 'value') ? ctor.value?.name : undefined;
@@ -172,7 +184,7 @@ export function hasUnsafeTenantFilter(filter) {
     if (typeof value === 'function') return true;
     if (!value || typeof value !== 'object') return false;
     if (value instanceof Date) return !isValidDateScalar(value);
-    if (value instanceof RegExp) return false;
+    if (value instanceof RegExp) return !isValidRegExpScalar(value);
     if (active.has(value)) return true;
     active.add(value);
     let unsafe = false;

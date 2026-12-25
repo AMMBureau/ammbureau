@@ -551,3 +551,17 @@ test('tenant query safety rejects invalid Date scalars and Date proxies', () => 
   assert.equal(hasUnsafeTenantAggregation([{ $match: { createdAt: proxy } }]), true);
   assert.equal(hasUnsafeTenantUpdate({ $set: { createdAt: proxy } }), true);
 });
+
+
+test('tenant query filters and updates reject RegExp proxies without invoking instance overrides', () => {
+  const valid = /member/i;
+  Object.defineProperty(valid, 'source', { configurable: true, get() { throw new Error('hostile source getter must not run'); } });
+  assert.equal(hasUnsafeTenantFilter({ displayName: valid }), false);
+  assert.equal(hasUnsafeTenantUpdate({ $set: { pattern: valid } }), false);
+  assert.equal(hasUnsafeTenantAggregation([{ $match: { displayName: valid } }]), false);
+
+  const proxied = new Proxy(/member/i, {});
+  assert.equal(hasUnsafeTenantFilter({ displayName: proxied }), true);
+  assert.equal(hasUnsafeTenantUpdate({ $set: { pattern: proxied } }), true);
+  assert.equal(hasUnsafeTenantAggregation([{ $match: { displayName: proxied } }]), true);
+});
