@@ -1,3 +1,15 @@
+## Round625 — whole-ecosystem global research and autonomous implementation checkpoint — 25 December 2026
+
+[Round610 global research baseline](docs/ROUND610_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_AUTONOMOUS_REMEDIATION_2026-12-25.md) now includes the Round624 regulatory/AI-security research addendum. The scope remains 18 research domains and parallel delivery tracks spanning product, jurisdictions, safeguarding, identity, privacy, matching, family participation, trust operations, communications, commerce, chapters/tenants, data rights, AI/RAG, MAC, MAD and operations.
+
+PR #622 (safety-case lifecycle), #623 (verification-case lifecycle) and #624 (membership-entitlement lifecycle) merged after all three required PR-head workflows passed. Their changes harden pure lifecycle contracts; they do not establish authenticated server routes, provider signature verification, transactional persistence, live tenant enforcement or runtime acceptance. PR #625 (provider-webhook nested lease and canonical timestamp hardening) is open; its three required CI workflows were queued at the last inspection.
+
+Current canonical-main evidence: the frontend is explicitly a preview/navigation/accessibility workspace. Account/tenant/role selectors are not authentication or authorization; preview buttons do not create real records. The workspace has a committed lockfile and build/test CI, and selected server policy/model foundations exist. The complete recovered application, root dependency/build graph, server bootstrap/routes/workers, live authenticated runtime, MongoDB tenant-isolation acceptance, MAC vault/provider execution and production deployment remain unverified or incomplete.
+
+The requirement register remains 97 requirements, none production-certified. Production remains **NO-GO**. See [Issue #91](https://github.com/AMMBureau/ammbureau/issues/91) and [Issue #47](https://github.com/AMMBureau/ammbureau/issues/47) for active recovery and evidence tracking.
+
+---
+
 ## Round583 — whole-ecosystem global research and implementation checkpoint — 24 December 2026
 
 [Round583 report](./ROUND583_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_IMPLEMENTATION_CHECKPOINT_2026-12-24.md) consolidates the 18 research domains, Africa/diaspora jurisdiction groups, competitor benchmark, cross-border/AI research implications, 16 delivery tracks, implementation evidence and release blockers. PR #580 merged at `f1ab8cbc0c603d83aa80dffdfe3ded90b7b00578` (MAC test/preview environment contract; five exact-head checks passed). PR #581 merged at `a90a0e9cd319c5b988a594ddc231645b19bbb1f9` (strict persisted transfer-consent revocation identity validation; five exact-head checks passed). PR #582 merged at `e2d37e91f623095c0fc3d13b75a724c516d6d078` after all four exact-head checks passed; it adds strict string validation for data-rights subject/reviewer/approver identities and regression tests against hostile coercion. These are isolated contract/policy changes, not complete route/service/worker or runtime acceptance. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
