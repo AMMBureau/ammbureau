@@ -34,7 +34,8 @@ export function transitionChapterMembership(record, command, actor, context = {}
   for (const key of ["id", "tenantId", "chapterId", "memberId", "status"]) text(record[key], key);
   scope(record, actor); audit(context);
   const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const parsedNow = Date.parse(now);
+  if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
   const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
   switch(command.type) {
     case "accept":
