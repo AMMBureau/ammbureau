@@ -87,10 +87,13 @@ export function transitionWaliInvitation(record, command, actor, context = {}) {
       break;
     case "revoke":
       if (record.status !== "pending" && record.status !== "accepted") throw new Error("INVITATION_REVOKE_NOT_ALLOWED");
-      if (actor.id !== record.memberId) throw new Error("MEMBER_CONTROL_REQUIRED");
+      if (actor.id !== record.memberId && actor.id !== record.inviteeId) {
+        throw new Error("CONSENT_PARTICIPANT_REQUIRED");
+      }
       next.status = "revoked";
       next.grantedScopes = [];
       next.revokedAt = now;
+      next.revokedBy = actor.id;
       break;
     case "expire": {
       if (record.status !== "pending" || actor.role !== "system") throw new Error("INVITATION_EXPIRY_NOT_ALLOWED");
