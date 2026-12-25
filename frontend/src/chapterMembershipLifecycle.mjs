@@ -1,3 +1,5 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
+
 const STAFF = new Set(["chapter-admin", "chapter-organizer"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
@@ -9,7 +11,10 @@ function staff(actor) { if (!STAFF.has(actor.role)) throw new Error("CHAPTER_STA
 
 /** Pure chapter membership transitions; authorization, invitations and writes remain server-side. */
 export function createChapterMembership(chapter, command, actor, context = {}) {
-  if (!chapter || typeof chapter !== "object" || Array.isArray(chapter)) throw new TypeError("INVALID_CHAPTER");
+  assertPlainDataRecord(chapter, "chapter");
+  assertPlainDataRecord(command, "chapter_membership_command");
+  assertPlainDataRecord(actor, "chapter_actor");
+  assertPlainDataRecord(context, "chapter_context");
   for (const key of ["tenantId", "chapterId"]) text(chapter[key], key);
   scope(chapter, actor); staff(actor); audit(context);
   text(command?.membershipId, "membership_id"); text(command?.memberId, "member_id");
@@ -17,17 +22,22 @@ export function createChapterMembership(chapter, command, actor, context = {}) {
   if (context.memberTenantId !== chapter.tenantId || context.memberEligible !== true) throw new Error("MEMBER_NOT_ELIGIBLE_FOR_CHAPTER");
   if (context.existingMembership === true) throw new Error("CHAPTER_MEMBERSHIP_EXISTS");
   const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const parsedNow = Date.parse(now);
+  if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
   return { id: command.membershipId, tenantId: chapter.tenantId, chapterId: chapter.chapterId, memberId: command.memberId, role: "member", status: "invited", invitedBy: actor.id, invitedAt: now, updatedAt: now, lastAuditEventId: context.auditEventId };
 }
 export function transitionChapterMembership(record, command, actor, context = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_CHAPTER_MEMBERSHIP");
+  assertPlainDataRecord(record, "chapter_membership");
+  assertPlainDataRecord(command, "chapter_membership_command");
+  assertPlainDataRecord(actor, "chapter_actor");
+  assertPlainDataRecord(context, "chapter_context");
   for (const key of ["id", "tenantId", "chapterId", "memberId", "status"]) text(record[key], key);
   scope(record, actor); audit(context);
   const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const parsedNow = Date.parse(now);
+  if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
   const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
-  switch(command?.type) {
+  switch(command.type) {
     case "accept":
       if (record.status !== "invited" || actor.id !== record.memberId) throw new Error("CHAPTER_INVITEE_REQUIRED");
       if (context.explicitConsent !== true) throw new Error("CHAPTER_MEMBERSHIP_CONSENT_REQUIRED");

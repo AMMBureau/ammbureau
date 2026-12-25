@@ -30,3 +30,24 @@ test("only invited member can accept or decline; audit is mandatory", () => {
   assert.throws(() => step(invited, "accept", admin, {}, { explicitConsent: true }), /CHAPTER_INVITEE_REQUIRED/);
   assert.throws(() => transitionChapterMembership(invited, { type: "decline" }, member, { now: context.now }), /INVALID_AUDIT_EVENT_ID/);
 });
+
+
+test("chapter membership lifecycle rejects inherited and accessor-backed inputs without invoking getters", () => {
+  let calls = 0;
+  const inheritedChapter = Object.assign(Object.create({ tenantId: "tenant-1" }), { chapterId: "chapter-1" });
+  assert.throws(() => createChapterMembership(inheritedChapter, { membershipId: "m", memberId: "member-1" }, admin, { ...context, memberTenantId: "tenant-1", memberEligible: true }), /INVALID_CHAPTER_RECORD/);
+  const hostileCommand = Object.defineProperty({ membershipId: "m", memberId: "member-1" }, "membershipId", { enumerable: true, get() { calls += 1; return "m"; } });
+  assert.throws(() => createChapterMembership(chapter, hostileCommand, admin, { ...context, memberTenantId: "tenant-1", memberEligible: true }), /ACCESSOR_CHAPTER_MEMBERSHIP_COMMAND_REJECTED/);
+  const hostileActor = Object.defineProperty({ id: "admin-1", tenantId: "tenant-1", chapterId: "chapter-1" }, "role", { enumerable: true, get() { calls += 1; return "chapter-admin"; } });
+  assert.throws(() => createChapterMembership(chapter, { membershipId: "m", memberId: "member-1" }, hostileActor, { ...context, memberTenantId: "tenant-1", memberEligible: true }), /ACCESSOR_CHAPTER_ACTOR_REJECTED/);
+  assert.equal(calls, 0);
+});
+
+test("chapter membership transitions reject hostile records and non-canonical timestamps", () => {
+  const invited = create();
+  const hostileRecord = Object.assign(Object.create({ status: "invited" }), { id: invited.id, tenantId: invited.tenantId, chapterId: invited.chapterId, memberId: invited.memberId });
+  assert.throws(() => step(hostileRecord, "accept", member, {}, { explicitConsent: true }), /INVALID_CHAPTER_MEMBERSHIP_RECORD/);
+  for (const now of ["2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "December 20, 2026"]) {
+    assert.throws(() => transitionChapterMembership(invited, { type: "accept" }, member, { ...context, now, explicitConsent: true }), /INVALID_NOW/);
+  }
+});
