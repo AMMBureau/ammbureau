@@ -12,6 +12,30 @@ test("member creates and revokes own block with audit lineage", () => {
   assert.equal(areMembersBlocked([revoked], "tenant-1", "member-1", "member-2"), false);
   assert.equal(revoked.lastAuditEventId, "audit-1");
 });
+test("block creation rejects accessor-backed inputs without invoking getters", () => {
+  let getterCalls = 0;
+  const command = {
+    id: "block-1",
+    tenantId: "tenant-1",
+    blockedMemberId: "member-2",
+    get reasonCode() { getterCalls += 1; return "REQUEST"; },
+  };
+  assert.throws(() => createMemberBlock(command, member, context), /INVALID_RECORD/);
+  const actor = {
+    id: "member-1",
+    get tenantId() { getterCalls += 1; return "tenant-1"; },
+  };
+  assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-2" }, actor, context), /INVALID_RECORD/);
+  assert.equal(getterCalls, 0);
+});
+test("block creation rejects custom-prototype command, actor and context records", () => {
+  const command = Object.assign(Object.create({ id: "b" }), { tenantId: "tenant-1", blockedMemberId: "member-2" });
+  assert.throws(() => createMemberBlock(command, member, context), /INVALID_RECORD/);
+  const actor = Object.assign(Object.create({ id: "member-1" }), { tenantId: "tenant-1" });
+  assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-2" }, actor, context), /INVALID_RECORD/);
+  const unsafeContext = Object.assign(Object.create({ blockedMemberTenantId: "tenant-1" }), context);
+  assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-2" }, member, unsafeContext), /INVALID_RECORD/);
+});
 test("blocks reject self, cross-tenant and duplicate records", () => {
   assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-1" }, member, context), /SELF_BLOCK_NOT_ALLOWED/);
   assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-2" }, member, { ...context, blockedMemberTenantId: "tenant-2" }), /BLOCK_TARGET_TENANT_MISMATCH/);
