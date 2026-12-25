@@ -51,3 +51,20 @@ test("rejects malformed, inherited and accessor-backed lifecycle records", () =>
   Object.defineProperty(hostile, "status", { enumerable: true, get() { throw new Error("getter executed"); } });
   assert.throws(() => assertDataRightsLifecycle(hostile), /DATA_RIGHTS_LIFECYCLE_FIELD_INVALID:status/);
 });
+
+test("requires review, approval and completion evidence to be chronological", () => {
+  const validReview = { reviewedBy: "reviewer-1", reviewedAt: new Date("2026-12-20T10:00:00.000Z") };
+  const validApproval = { approvedBy: "approver-1", approvedAt: new Date("2026-12-20T11:00:00.000Z") };
+  assert.throws(
+    () => assertDataRightsLifecycle({ ...base(), status: "approved", ...validReview, ...validApproval, approvedAt: new Date("2026-12-20T09:00:00.000Z") }),
+    /DATA_RIGHTS_APPROVAL_PRECEDES_REVIEW/
+  );
+  assert.throws(
+    () => assertDataRightsLifecycle({ ...base(), status: "completed", ...validReview, ...validApproval, completedAt: new Date("2026-12-20T10:30:00.000Z") }),
+    /DATA_RIGHTS_COMPLETION_PRECEDES_APPROVAL/
+  );
+  assert.equal(
+    assertDataRightsLifecycle({ ...base(), status: "completed", ...validReview, ...validApproval, completedAt: new Date("2026-12-20T12:00:00.000Z") }),
+    true
+  );
+});
