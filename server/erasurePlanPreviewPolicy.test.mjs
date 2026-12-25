@@ -25,3 +25,19 @@ test("rejects accessor-backed and cyclic query update objects",()=>{
  const cyclic={};cyclic.self=cyclic;
  assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(cyclic),/CYCLE/);
 });
+
+test("accepts dense ordinary arrays in unrelated query-update fields", () => {
+  assert.equal(assertNoErasurePlanExecutionQueryUpdate({ $set: { blockers: ["hold"], metadata: [{ label: "review" }] } }), true);
+});
+
+test("rejects sparse, accessor-backed and custom-property query-update arrays", () => {
+  const sparse = [];
+  sparse.length = 1;
+  assert.throws(() => assertNoErasurePlanExecutionQueryUpdate({ $set: { blockers: sparse } }), /ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID/);
+  const accessor = ["safe"];
+  Object.defineProperty(accessor, "0", { enumerable: true, get() { throw new Error("getter must not execute"); } });
+  assert.throws(() => assertNoErasurePlanQueryUpdate({ $set: { blockers: accessor } }), /ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID/);
+  const custom = ["safe"];
+  custom.extra = true;
+  assert.throws(() => assertNoErasurePlanQueryUpdate({ $set: { blockers: custom } }), /ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID/);
+});
