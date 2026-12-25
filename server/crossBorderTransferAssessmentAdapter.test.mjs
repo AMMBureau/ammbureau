@@ -223,3 +223,28 @@ test("requires complete revocation evidence in persisted consent snapshots", () 
   assert.equal(mapped.consentStatus, "revoked");
   assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), mapped, context()), /TRANSFER_ASSESSMENT_NOT_APPROVED/);
 });
+
+test("rejects object-coerced revocation identities without invoking conversion hooks", () => {
+  const value = snapshot();
+  value.instrument = "explicit-consent";
+  let conversionInvoked = false;
+  value.consent = {
+    status: "revoked",
+    scope: "cross-border-transfer",
+    recordId: "consent-coercion",
+    noticeVersion: "notice-2026-12",
+    capturedAt: "2026-12-01T00:00:00.000Z",
+    revokedAt: "2026-12-04T00:00:00.000Z",
+    revokedBy: {
+      toString() {
+        conversionInvoked = true;
+        return "privacy-officer-01";
+      },
+    },
+  };
+  assert.throws(
+    () => toCrossBorderTransferPolicyAssessment(value),
+    /INVALID_CONSENT_REVOKED_BY/,
+  );
+  assert.equal(conversionInvoked, false);
+});
