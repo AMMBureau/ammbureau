@@ -19,11 +19,13 @@ function record(value) {
 
 function time(value, field, optional = false) {
   if (optional && (value === null || value === undefined)) return null;
-  const milliseconds = value instanceof Date
-    ? value.getTime()
-    : typeof value === "string" && Number.isFinite(Date.parse(value)) && new Date(Date.parse(value)).toISOString() === value
-      ? Date.parse(value)
-      : Number.NaN;
+  let milliseconds = Number.NaN;
+  if (value instanceof Date) {
+    try { milliseconds = Date.prototype.getTime.call(value); } catch { milliseconds = Number.NaN; }
+  } else if (typeof value === "string") {
+    const parsed = Date.parse(value);
+    if (Number.isFinite(parsed) && new Date(parsed).toISOString() === value) milliseconds = parsed;
+  }
   if (!Number.isFinite(milliseconds)) throw new TypeError(`TRANSFER_CONSENT_${field.toUpperCase()}_INVALID`);
   return milliseconds;
 }
