@@ -29,3 +29,30 @@ test("only requester or support staff can reopen a resolved case", () => {
   assert.throws(() => step(resolved, "reopen", { id: "outsider", tenantId: "tenant-1", role: "member" }, { reasonCode: "STILL_UNRESOLVED" }), /SUPPORT_PARTY_REQUIRED/);
   assert.equal(step(resolved, "reopen", member, { reasonCode: "STILL_UNRESOLVED" }).status, "open");
 });
+
+
+test("support lifecycle rejects inherited records and accessor-backed commands without invoking getters", () => {
+  let calls = 0;
+  const inherited = Object.assign(Object.create({ id: "case-1" }), { tenantId: "tenant-1", requesterId: "member-1", status: "submitted" });
+  assert.throws(() => step(inherited, "triage", agent), /INVALID_SUPPORT_CASE_RECORD/);
+  const hostile = Object.defineProperty({ type: "triage" }, "type", { enumerable: true, get() { calls += 1; return "triage"; } });
+  assert.throws(() => transitionSupportCase(base(), hostile, agent, context), /ACCESSOR_SUPPORT_COMMAND_REJECTED/);
+  const hostileActor = Object.defineProperty({ id: "agent-1", tenantId: "tenant-1" }, "role", { enumerable: true, get() { calls += 1; return "support-agent"; } });
+  assert.throws(() => transitionSupportCase(base(), { type: "triage" }, hostileActor, context), /ACCESSOR_SUPPORT_ACTOR_REJECTED/);
+  assert.equal(calls, 0);
+});
+
+test("support lifecycle rejects accessor-backed context and non-canonical timestamps", () => {
+  let calls = 0;
+  const hostileContext = Object.defineProperty({ auditEventId: "audit-1" }, "now", { enumerable: true, get() { calls += 1; return context.now; } });
+  assert.throws(() => transitionSupportCase(base(), { type: "triage" }, agent, hostileContext), /ACCESSOR_SUPPORT_CONTEXT_REJECTED/);
+  for (const now of ["2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "December 20, 2026"]) {
+    assert.throws(() => transitionSupportCase(base(), { type: "triage" }, agent, { ...context, now }), /INVALID_NOW/);
+  }
+  assert.equal(calls, 0);
+});
+
+test("support terminal predicate rejects boxed and non-string values", () => {
+  assert.equal(isSupportCaseTerminal(new String("closed")), false);
+  assert.equal(isSupportCaseTerminal({ toString: () => "closed" }), false);
+});
