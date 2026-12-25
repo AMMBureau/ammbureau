@@ -56,3 +56,20 @@ test("rejects accessor-backed nested approval evidence without invoking getters"
   Object.defineProperty(timestamp, "approvedAt", { enumerable: true, get() { throw new Error("timestamp getter executed"); } });
   assert.throws(() => assertErasurePlanPreviewOnly({ ...safe, approvals: [timestamp] }), /ERASURE_PLAN_APPROVAL_FIELD_INVALID:approvedAt/);
 });
+
+test("rejects sparse and accessor-backed approval arrays without iteration",()=>{
+ const sparse=[];sparse.length=1;
+ assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:sparse}),/APPROVALS_ARRAY_ENTRY_INVALID/);
+ const accessor=[{approverId:"actor",approvedAt:new Date()}];
+ let getterCalls=0;
+ Object.defineProperty(accessor,"0",{enumerable:true,get(){getterCalls+=1;throw new Error("array getter executed");}});
+ assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:accessor}),/APPROVALS_ARRAY_ENTRY_INVALID/);
+ assert.equal(getterCalls,0);
+});
+
+test("rejects custom approval array prototypes and iterators",()=>{
+ const custom=Object.setPrototypeOf([{approverId:"actor",approvedAt:new Date()}],{
+  [Symbol.iterator](){throw new Error("custom iterator executed");}
+ });
+ assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:custom}),/APPROVALS_ARRAY_INVALID/);
+});
