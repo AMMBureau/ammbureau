@@ -6,14 +6,26 @@ function isPlain(value) {
   const prototype = Object.getPrototypeOf(value);
   return prototype === Object.prototype || prototype === null;
 }
+
 function inspect(value, protectedFields, seen) {
   if (Array.isArray(value)) {
+    if (Object.getPrototypeOf(value) !== Array.prototype) {
+      throw new TypeError("LIFECYCLE_UPDATE_ARRAY_PROTOTYPE_INVALID");
+    }
     if (seen.has(value)) throw new TypeError("LIFECYCLE_UPDATE_CYCLE_INVALID");
     seen.add(value);
-    for (let i=0;i<value.length;i+=1) {
-      const d=Object.getOwnPropertyDescriptor(value,String(i));
-      if (!d || !Object.hasOwn(d,"value") || !d.enumerable) throw new TypeError("LIFECYCLE_UPDATE_ACCESSOR_INVALID");
-      inspect(d.value,protectedFields,seen);
+    for (let i = 0; i < value.length; i += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(i));
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+        throw new TypeError("LIFECYCLE_UPDATE_ACCESSOR_INVALID");
+      }
+      inspect(descriptor.value, protectedFields, seen);
+    }
+    for (const key of Reflect.ownKeys(value)) {
+      if (key === "length") continue;
+      if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= value.length) {
+        throw new TypeError("LIFECYCLE_UPDATE_ARRAY_FIELDS_INVALID");
+      }
     }
     seen.delete(value);
     return;
@@ -23,20 +35,27 @@ function inspect(value, protectedFields, seen) {
   seen.add(value);
   for (const key of Reflect.ownKeys(value)) {
     if (typeof key !== "string") throw new TypeError("LIFECYCLE_UPDATE_SYMBOL_KEY_INVALID");
-    const d=Object.getOwnPropertyDescriptor(value,key);
-    if (!d || !Object.hasOwn(d,"value") || !d.enumerable) throw new TypeError("LIFECYCLE_UPDATE_ACCESSOR_INVALID");
-    const path=key.split(".");
-    if (path.some(part=>protectedFields.has(part))) throw new Error("LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE");
-    if (key === "$rename" && isPlain(d.value)) {
-      for (const destinationKey of Reflect.ownKeys(d.value)) {
-        const destination = Object.getOwnPropertyDescriptor(d.value, destinationKey);
-        if (!destination || !Object.hasOwn(destination, "value") || !destination.enumerable) throw new TypeError("LIFECYCLE_UPDATE_ACCESSOR_INVALID");
-        if (typeof destination.value === "string" && destination.value.split(".").some(part => protectedFields.has(part))) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+      throw new TypeError("LIFECYCLE_UPDATE_ACCESSOR_INVALID");
+    }
+    const path = key.split(".");
+    if (path.some(part => protectedFields.has(part))) {
+      throw new Error("LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE");
+    }
+    if (key === "$rename" && isPlain(descriptor.value)) {
+      for (const destinationKey of Reflect.ownKeys(descriptor.value)) {
+        const destination = Object.getOwnPropertyDescriptor(descriptor.value, destinationKey);
+        if (!destination || !Object.hasOwn(destination, "value") || !destination.enumerable) {
+          throw new TypeError("LIFECYCLE_UPDATE_ACCESSOR_INVALID");
+        }
+        if (typeof destination.value === "string" &&
+            destination.value.split(".").some(part => protectedFields.has(part))) {
           throw new Error("LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE");
         }
       }
     }
-    inspect(d.value,protectedFields,seen);
+    inspect(descriptor.value, protectedFields, seen);
   }
   seen.delete(value);
 }
@@ -48,11 +67,12 @@ function inspect(value, protectedFields, seen) {
  */
 export function assertNoDataRightsLifecycleQueryUpdate(update) {
   if (!isPlain(update)) throw new TypeError("DATA_RIGHTS_QUERY_UPDATE_INVALID");
-  inspect(update,DATA_RIGHTS_FIELDS,new WeakSet());
+  inspect(update, DATA_RIGHTS_FIELDS, new WeakSet());
   return true;
 }
+
 export function assertNoLegalHoldLifecycleQueryUpdate(update) {
   if (!isPlain(update)) throw new TypeError("LEGAL_HOLD_QUERY_UPDATE_INVALID");
-  inspect(update,LEGAL_HOLD_FIELDS,new WeakSet());
+  inspect(update, LEGAL_HOLD_FIELDS, new WeakSet());
   return true;
 }
