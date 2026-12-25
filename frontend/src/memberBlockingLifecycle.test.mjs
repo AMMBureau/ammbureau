@@ -20,10 +20,21 @@ test("blocks reject self, cross-tenant and duplicate records", () => {
 test("only block owner can revoke; other party cannot remove a block", () => {
   assert.throws(() => revokeMemberBlock(block(), { id: "member-2", tenantId: "tenant-1" }, { ...context, reasonCode: "REQUEST" }), /BLOCK_OWNER_REQUIRED/);
 });
-test("bilateral lookup ignores revoked and cross-tenant blocks", () => {
+test("bilateral lookup denies cross-tenant evidence and ignores only same-tenant revoked blocks", () => {
   const active = block();
-  assert.equal(areMembersBlocked([active], "tenant-2", "member-1", "member-2"), false);
+  assert.equal(areMembersBlocked([active], "tenant-2", "member-1", "member-2"), true);
+  assert.equal(areMembersBlocked([{ ...active, tenantId: "tenant-2" }], "tenant-1", "member-1", "member-2"), true);
   assert.equal(areMembersBlocked([{ ...active, status: "revoked" }], "tenant-1", "member-1", "member-2"), false);
+});
+test("bilateral lookup rejects sparse/custom arrays and custom-prototype records", () => {
+  const sparse = [];
+  sparse.length = 1;
+  assert.equal(areMembersBlocked(sparse, "tenant-1", "member-1", "member-2"), true);
+  const customArray = [block()];
+  customArray.extra = "unexpected";
+  assert.equal(areMembersBlocked(customArray, "tenant-1", "member-1", "member-2"), true);
+  const customRecord = Object.assign(Object.create({ inherited: true }), block());
+  assert.equal(areMembersBlocked([customRecord], "tenant-1", "member-1", "member-2"), true);
 });
 test("block lookup fails closed when evidence is missing or malformed", () => {
   const active = block();
