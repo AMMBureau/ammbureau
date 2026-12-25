@@ -1,30 +1,24 @@
 const EXECUTION_FIELDS = new Set(["status","executorAvailable","retentionAutomationAvailable","backupPropagationAvailable","receiptGenerationAvailable","policyApproved","executedAt","executionReceipt","approvals"]);
+function isArray(value){try{return Array.isArray(value);}catch{return false;}}
 function plain(v){
  try{
-  if(!v||typeof v!=="object"||Array.isArray(v))return false;
+  if(!v||typeof v!=="object"||isArray(v))return false;
   const p=Object.getPrototypeOf(v);
-  if(p!==Object.prototype&&p!==null)return false;
-  for(const key of Reflect.ownKeys(v)){
-   const d=Object.getOwnPropertyDescriptor(v,key);
-   if(!d||!Object.hasOwn(d,"value")||!d.enumerable)return false;
-  }
-  return true;
+  return p===Object.prototype||p===null;
  }catch{return false;}
 }
-function safeDenseArray(value){
+function safeArrayShape(value){
  try{
-  if(!Array.isArray(value)||Object.getPrototypeOf(value)!==Array.prototype)return false;
+  if(!isArray(value)||Object.getPrototypeOf(value)!==Array.prototype)return false;
   const keys=Reflect.ownKeys(value);
-  if(keys.length!==value.length+1||!keys.includes("length"))return false;
-  for(let i=0;i<value.length;i++){
-   const d=Object.getOwnPropertyDescriptor(value,String(i));
-   if(!d||!Object.hasOwn(d,"value")||!d.enumerable)return false;
-  }
-  return true;
+  return keys.includes("length")&&keys.every(key=>key==="length"||(typeof key==="string"&&/^(0|[1-9]\\d*)$/.test(key)));
  }catch{return false;}
+}
+function ownKeys(value,code){
+ try{return Reflect.ownKeys(value);}catch{throw new TypeError(code);}
 }
 function readData(record,key,errorCode="ERASURE_PLAN_FIELD_INVALID"){
- const descriptor=Object.getOwnPropertyDescriptor(record,key);
+ let descriptor;try{descriptor=Object.getOwnPropertyDescriptor(record,key);}catch{throw new TypeError(`${errorCode}:${key}`);}
  if(!descriptor)return undefined;
  if(!Object.hasOwn(descriptor,"value")||!descriptor.enumerable)throw new TypeError(`${errorCode}:${key}`);
  return descriptor.value;
@@ -43,7 +37,7 @@ export function assertErasurePlanPreviewOnly(record){
  if(!["preview_only","blocked_by_hold","policy_blocked","approved_not_executable"].includes(status))throw new Error("ERASURE_PLAN_STATUS_INVALID");
  if(status==="approved_not_executable"&&readData(record,"policyApproved")!==false)throw new Error("ERASURE_PLAN_APPROVAL_CANNOT_ENABLE_EXECUTION");
  const approvals=readData(record,"approvals");
- if(approvals!=null&&!Array.isArray(approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_INVALID");
+ if(approvals!=null&&!isArray(approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_INVALID");
  if(Array.isArray(approvals)){
   if(!safeDenseArray(approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_INVALID");
   for(let index=0;index<approvals.length;index++){
