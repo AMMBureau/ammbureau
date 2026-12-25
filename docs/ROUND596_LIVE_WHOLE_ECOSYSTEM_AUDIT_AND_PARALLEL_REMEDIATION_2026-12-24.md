@@ -93,3 +93,14 @@ Critical issue dependencies include #1, #6, #32, #47, #90, #91, #103, #110, #160
 All 97 original requirements remain **UNVERIFIED — NOT ACCEPTED**. Preview CI and isolated policy tests are not full-stack acceptance. Production remains **NO-GO** until authentic source reconciliation, reproducible full build, authenticated route/worker integration, live multi-tenant database/storage acceptance, privacy and audit workflows, transfer egress enforcement, MAC/MAD, agent/Telegram staging, accessibility, backup/restore and rollback gates pass.
 
 This checkpoint records the inspected repository state and open dependencies. It does not claim that work continues in the background after this session.
+
+
+## 7. Round600 follow-up — notification outbox lifecycle validation
+
+**Date:** 24 December 2026  
+**PR:** [#599](https://github.com/AMMBureau/ammbureau/pull/599)  
+**Merge commit:** `1180293ec83b2101d262f06573af3e4e580edc7c`
+
+PR #599 was merged after all three exact-head checks passed on `51569f44943e14a77574a4303a68b69ad424405c`: frontend build/tests, tenant query safety and recovery governance. The change validates optional `emailLastAttemptAt` and `emailNextAttemptAt` as absent/null or valid Date values, rejects malformed/accessor-backed values without invoking getters, and wires both fields into the Mongoose `pre('validate')` hook. This closes a model-hook integration gap identified during review.
+
+The merge commit's post-merge workflows were queued when this note was prepared; their completion is not yet asserted here. This remains a lifecycle validation improvement only. It does not deliver a transactional outbox, dispatcher, worker lease/retry execution, provider integration, or end-to-end notification delivery. Issue #32 remains open.
