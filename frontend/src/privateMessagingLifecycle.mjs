@@ -93,6 +93,7 @@ export function transitionPrivateMessage(message, command, actor, context = {}) 
   if (!message || typeof message !== "object" || Array.isArray(message)) throw new TypeError("INVALID_MESSAGE");
   for (const key of ["id", "tenantId", "senderId", "recipientId", "status"]) text(message[key], key);
   text(actor?.id, "actor_id");
+  text(actor?.tenantId, "actor_tenant_id");
   text(actor?.role, "actor_role");
   if (actor.tenantId !== message.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   audit(context);

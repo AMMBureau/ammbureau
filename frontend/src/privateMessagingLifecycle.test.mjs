@@ -61,3 +61,12 @@ test("private messaging rejects noncanonical UTC timestamps at conversation, mes
     assert.throws(() => transitionPrivateMessage(message, { type: "delivered", providerReceiptId: "r1" }, { id: "worker", tenantId: "tenant-1", role: "system" }, { ...context, now: value }), /INVALID_NOW/);
   }
 });
+
+
+test("message transitions require a fully identified same-tenant actor", () => {
+  const message = { id: "m-actor", tenantId: "tenant-1", senderId: "member-a", recipientId: "member-b", status: "queued" };
+  const command = { type: "delivered", providerReceiptId: "receipt-actor" };
+  assert.throws(() => transitionPrivateMessage(message, command, { tenantId: "tenant-1", role: "system" }, context), /INVALID_ACTOR_ID/);
+  assert.throws(() => transitionPrivateMessage(message, command, { id: "worker", role: "system" }, context), /INVALID_ACTOR_TENANT_ID/);
+  assert.throws(() => transitionPrivateMessage(message, command, { id: "worker", tenantId: "tenant-2", role: "system" }, context), /TENANT_SCOPE_MISMATCH/);
+});
