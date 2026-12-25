@@ -6,12 +6,18 @@ const RISKS = new Set(["read", "write", "privileged", "destructive", "deployment
 const STATUSES = new Set(["awaiting_approval", "queued", "running", "cancel_requested", "recovery_required", ...TERMINAL]);
 
 function assertPlainDataRecord(value, code) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
-  const prototype = Object.getPrototypeOf(value);
-  if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
-  for (const key of Reflect.ownKeys(value)) {
-    const descriptor = Object.getOwnPropertyDescriptor(value, key);
-    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+  try {
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
+    for (const key of Reflect.ownKeys(value)) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+    }
+  } catch {
+    // Hostile/revoked proxies must produce the same fail-closed contract as
+    // malformed records; do not leak arbitrary exceptions from inspection.
+    throw new TypeError(code);
   }
 }
 // Persisted authority deadlines use one canonical UTC representation. Date.parse
