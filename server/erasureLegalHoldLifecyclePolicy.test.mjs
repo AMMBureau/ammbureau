@@ -10,3 +10,22 @@ test("rejects release evidence on active hold",()=>assert.throws(()=>assertErasu
 test("rejects release or expiry before creation",()=>{assert.throws(()=>assertErasureLegalHoldLifecycle({...released(),releasedAt:new Date("2026-12-19T09:00:00.000Z")}),/ERASURE_HOLD_RELEASE_PRECEDES_CREATION/);assert.throws(()=>assertErasureLegalHoldLifecycle({...active(),expiresAt:new Date("2026-12-19T09:00:00.000Z")}),/ERASURE_HOLD_EXPIRY_PRECEDES_CREATION/);});
 test("rejects malformed release reason and actor",()=>{assert.throws(()=>assertErasureLegalHoldLifecycle({...released(),releaseReason:"bad"}),/ERASURE_HOLD_RELEASE_REASON_INVALID/);assert.throws(()=>assertErasureLegalHoldLifecycle({...released(),releasedBy:" "}),/ERASURE_HOLD_RELEASE_ACTOR_INVALID/);});
 test("rejects unknown, inherited and accessor-backed records",()=>{assert.throws(()=>assertErasureLegalHoldLifecycle({...active(),admin:true}),/ERASURE_HOLD_FIELDS_INVALID/);const inherited=Object.assign(Object.create({active:true}),{createdAt});assert.throws(()=>assertErasureLegalHoldLifecycle(inherited),/ERASURE_HOLD_RECORD_MUST_BE_PLAIN/);const hostile=active();Object.defineProperty(hostile,"active",{enumerable:true,get(){throw new Error("getter executed");}});assert.throws(()=>assertErasureLegalHoldLifecycle(hostile),/ERASURE_HOLD_FIELD_INVALID:active/);});
+
+test("uses intrinsic Date timestamps without invoking overridden conversion methods",()=>{
+ const value=released();
+ let conversions=0;
+ for(const date of [value.createdAt,value.releasedAt]){
+  Object.defineProperty(date,"getTime",{value(){conversions+=1;throw new Error("overridden getTime invoked");}});
+  Object.defineProperty(date,"valueOf",{value(){conversions+=1;throw new Error("overridden valueOf invoked");}});
+  Object.defineProperty(date,Symbol.toPrimitive,{value(){conversions+=1;throw new Error("overridden primitive conversion invoked");}});
+ }
+ assert.equal(assertErasureLegalHoldLifecycle(value),true);
+ assert.equal(conversions,0);
+});
+
+test("rejects invalid Date instances using the intrinsic timestamp operation",()=>{
+ const value=active();
+ value.createdAt=new Date(Number.NaN);
+ Object.defineProperty(value.createdAt,"getTime",{value(){throw new Error("must not invoke override");}});
+ assert.throws(()=>assertErasureLegalHoldLifecycle(value),/ERASURE_HOLD_CREATED_AT_INVALID/);
+});
