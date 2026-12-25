@@ -13,7 +13,9 @@ function readLifecycleValue(record,key){
 function inspect(value,seen){
  if(value===null||typeof value!=="object")return;
  if(value instanceof Date){
-  if(Number.isNaN(value.getTime()))throw new TypeError("OUTBOX_UPDATE_DATE_INVALID");
+  let milliseconds=Number.NaN;
+  try{milliseconds=Date.prototype.getTime.call(value);}catch{milliseconds=Number.NaN;}
+  if(!Number.isFinite(milliseconds))throw new TypeError("OUTBOX_UPDATE_DATE_INVALID");
   return;
  }
  if(seen.has(value))throw new TypeError("OUTBOX_UPDATE_CYCLE_INVALID");
