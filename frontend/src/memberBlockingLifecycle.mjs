@@ -1,8 +1,30 @@
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
-function audit(context) { text(context?.auditEventId, "audit_event_id"); }
+function isPlainRecord(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+function ownDataValue(record, key) {
+  if (!isPlainRecord(record)) throw new TypeError("INVALID_RECORD");
+  const descriptor = Object.getOwnPropertyDescriptor(record, key);
+  if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+    throw new TypeError("INVALID_RECORD");
+  }
+  return descriptor.value;
+}
+function ownOptionalDataValue(record, key) {
+  if (!isPlainRecord(record)) throw new TypeError("INVALID_RECORD");
+  const descriptor = Object.getOwnPropertyDescriptor(record, key);
+  if (!descriptor) return undefined;
+  if (!Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("INVALID_RECORD");
+  return descriptor.value;
+}
+function audit(context) { text(ownDataValue(context, "auditEventId"), "audit_event_id"); }
 function actorScope(actor, tenantId) {
-  text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
-  if (actor.tenantId !== tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
+  text(ownDataValue(actor, "id"), "actor_id");
+  const actorTenantId = ownDataValue(actor, "tenantId");
+  text(actorTenantId, "actor_tenant_id");
+  if (actorTenantId !== tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
 }
 
 /**
@@ -11,24 +33,30 @@ function actorScope(actor, tenantId) {
  * media access, search and notification fanout on both sides of a relationship.
  */
 export function createMemberBlock(command, actor, context = {}) {
-  text(command?.id, "block_id"); text(command?.tenantId, "tenant_id");
-  text(command?.blockedMemberId, "blocked_member_id");
-  actorScope(actor, command.tenantId);
-  if (actor.id === command.blockedMemberId) throw new Error("SELF_BLOCK_NOT_ALLOWED");
-  if (context.blockedMemberTenantId !== command.tenantId) throw new Error("BLOCK_TARGET_TENANT_MISMATCH");
-  if (context.activeBlockAlreadyExists === true) throw new Error("ACTIVE_BLOCK_ALREADY_EXISTS");
+  const id = ownDataValue(command, "id");
+  const tenantId = ownDataValue(command, "tenantId");
+  const blockedMemberId = ownDataValue(command, "blockedMemberId");
+  const actorId = ownDataValue(actor, "id");
+  text(id, "block_id"); text(tenantId, "tenant_id");
+  text(blockedMemberId, "blocked_member_id");
+  actorScope(actor, tenantId);
+  if (actorId === blockedMemberId) throw new Error("SELF_BLOCK_NOT_ALLOWED");
+  if (ownDataValue(context, "blockedMemberTenantId") !== tenantId) throw new Error("BLOCK_TARGET_TENANT_MISMATCH");
+  if (ownOptionalDataValue(context, "activeBlockAlreadyExists") === true) throw new Error("ACTIVE_BLOCK_ALREADY_EXISTS");
   audit(context);
-  const createdAt = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(createdAt))) throw new TypeError("INVALID_NOW");
+  const now = ownOptionalDataValue(context, "now");
+  const createdAt = now ?? new Date().toISOString();
+  if (typeof createdAt !== "string" || !Number.isFinite(Date.parse(createdAt))) throw new TypeError("INVALID_NOW");
+  const reasonCode = ownOptionalDataValue(command, "reasonCode");
   return {
-    id: command.id,
-    tenantId: command.tenantId,
-    blockerMemberId: actor.id,
-    blockedMemberId: command.blockedMemberId,
+    id,
+    tenantId,
+    blockerMemberId: actorId,
+    blockedMemberId,
     status: "active",
-    reasonCode: command.reasonCode ?? "MEMBER_SAFETY_CHOICE",
+    reasonCode: reasonCode ?? "MEMBER_SAFETY_CHOICE",
     createdAt,
-    lastAuditEventId: context.auditEventId,
+    lastAuditEventId: ownDataValue(context, "auditEventId"),
   };
 }
 
