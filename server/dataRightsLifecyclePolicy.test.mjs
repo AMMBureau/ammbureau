@@ -68,3 +68,36 @@ test("requires review, approval and completion evidence to be chronological", ()
     true
   );
 });
+
+test("rejects object-coerced reviewer and approver identities without invoking conversion hooks", () => {
+  for (const field of ["reviewedBy", "approvedBy"]) {
+    let conversionInvoked = false;
+    const hostileIdentity = {
+      toString() {
+        conversionInvoked = true;
+        return "subject-1";
+      },
+    };
+    const record = {
+      ...base(),
+      status: "approved",
+      ...review(),
+      ...approval(),
+      [field]: hostileIdentity,
+    };
+    assert.throws(
+      () => assertDataRightsLifecycle(record),
+      new RegExp(`DATA_RIGHTS_IDENTITY_INVALID:${field}`),
+    );
+    assert.equal(conversionInvoked, false);
+  }
+});
+
+test("rejects malformed subject identity values before lifecycle comparison", () => {
+  for (const accountId of [null, 42, "", " subject-1", "subject-1 "]) {
+    assert.throws(
+      () => assertDataRightsLifecycle({ ...base(), accountId }),
+      /DATA_RIGHTS_IDENTITY_INVALID:accountId/,
+    );
+  }
+});
