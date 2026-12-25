@@ -977,3 +977,8 @@ PR #570 (`fix/frontend-member-block-tenant-mismatch-deny`) adds frontend bilater
 ## Round595 — global research and active engineering status — 24 December 2026
 
 [Round595 report](./ROUND595_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_REFRESH_2026-12-24.md) records current primary-source legal/AI-transfer research and competitor snapshots. PR #593 merged at `ddae008afe59cc1ba778a4ec572fd79006479299` after exact-head tenant-query safety, frontend build and tenant-isolation/privacy/recovery-governance workflows passed. It hardens the shared query policy but does not establish route/worker coverage or live multi-tenant runtime acceptance. The frontend remains preview-level; all 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
+
+
+## Round610 — live whole-ecosystem implementation boundary — 25 December 2026
+
+See [Round610 whole-ecosystem report](./ROUND610_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_AUTONOMOUS_REMEDIATION_2026-12-25.md). It updates the 18-domain research scope, 16 parallel delivery tracks, module-by-module source/runtime classifications, latest observed PR #609 change and successful post-merge workflows. Frontend preview, selected server policy/model foundations and focused CI are verified; complete authenticated application, root/server build, live database, universal egress, MAC/MAD and production runtime remain unaccepted. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.

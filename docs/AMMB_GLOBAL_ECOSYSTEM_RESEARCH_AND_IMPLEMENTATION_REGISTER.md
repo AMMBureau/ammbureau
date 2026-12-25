@@ -348,3 +348,8 @@ A commercial market-research publisher estimates the global online-dating market
 ## Round595 — whole-ecosystem global research refresh — 24 December 2026
 
 [Round595 report](./ROUND595_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_REFRESH_2026-12-24.md) adds primary-source research on Kenya's 2026 AI, cross-border transfer and privacy-enhancing technology guidance; Uganda Regulation 30; UK ICO transfer-risk assessments; EU/EEA transfer mechanisms; and a dated public competitor snapshot. It records that provider-aware transfer controls must cover AI inference, telemetry, backups, support access, keys, model updates and onward processing. PR #593 merged at `ddae008afe59cc1ba778a4ec572fd79006479299` after exact-head tenant-query, frontend-build and tenant-isolation/privacy/recovery-governance workflows passed. This remains helper-level hardening, not live tenant runtime acceptance.
+
+
+## Round610 continuation — 25 December 2026
+
+The latest checkpoint is [Round610](./ROUND610_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_AUTONOMOUS_REMEDIATION_2026-12-25.md). It preserves the 18-domain research and 16-track delivery baseline, records the latest observed PR #609 lifecycle `$rename` hardening and successful post-merge recovery-governance, tenant-query-safety and frontend build/test workflows, and reaffirms that focused source/CI evidence is not end-to-end acceptance. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
