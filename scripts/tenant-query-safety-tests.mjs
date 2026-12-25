@@ -558,6 +558,7 @@ test('tenant query filters and updates reject RegExp proxies without invoking in
   Object.defineProperty(valid, 'source', { configurable: true, get() { throw new Error('hostile source getter must not run'); } });
   assert.equal(hasUnsafeTenantFilter({ displayName: valid }), false);
   assert.equal(hasUnsafeTenantUpdate({ $set: { pattern: valid } }), false);
+  assert.equal(hasUnsafeTenantAggregation([{ $match: { displayName: valid } }]), false);
 
   const proxied = new Proxy(/member/i, {});
   assert.equal(hasUnsafeTenantFilter({ displayName: proxied }), true);
