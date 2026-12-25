@@ -97,7 +97,7 @@ test("webhook lifecycle requires canonical UTC timestamps for intake and transit
   }
   const queued = receive();
   for (const nextAttemptAt of ["2026-12-20T12:02:00Z", "2026-12-20T12:02:00+00:00", "December 20, 2026"]) {
-    assert.throws(() => step(queued, "claim", { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { nextAttemptAt, maxAttempts: 3 }), /INVALID_NEXT_ATTEMPT_AT/);
+    assert.throws(() => step({ ...queued, nextAttemptAt }, "claim", { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { maxAttempts: 3 }), /INVALID_NEXT_ATTEMPT_AT/);
   }
   assert.throws(() => step(queued, "claim", { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:05:00Z" }, { maxAttempts: 3 }), /INVALID_LEASE_EXPIRES_AT/);
 });
