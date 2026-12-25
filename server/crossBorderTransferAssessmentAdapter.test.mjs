@@ -61,9 +61,11 @@ test("maps nested consent evidence and revocation into the policy contract", () 
   const mapped = toCrossBorderTransferPolicyAssessment(value);
   assert.equal(assertCrossBorderTransferAuthorized(proposal(), mapped, context()).authorized, true);
   value.consent.status = "revoked";
+  value.consent.revokedAt = "2026-12-02T00:00:00.000Z";
+  value.consent.revokedBy = "privacy-officer-01";
   assert.throws(
     () => assertCrossBorderTransferAuthorized(proposal(), toCrossBorderTransferPolicyAssessment(value), context()),
-    /TRANSFER_CONSENT_INVALID/,
+    /TRANSFER_CONSENT_NOT_VALID_FOR_APPROVAL/,
   );
 });
 
