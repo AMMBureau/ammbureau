@@ -12,6 +12,13 @@ function ownDataValue(record, key) {
   }
   return descriptor.value;
 }
+function ownOptionalDataValue(record, key) {
+  if (!isPlainRecord(record)) throw new TypeError("INVALID_RECORD");
+  const descriptor = Object.getOwnPropertyDescriptor(record, key);
+  if (!descriptor) return undefined;
+  if (!Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("INVALID_RECORD");
+  return descriptor.value;
+}
 function audit(context) { text(ownDataValue(context, "auditEventId"), "audit_event_id"); }
 function actorScope(actor, tenantId) {
   text(ownDataValue(actor, "id"), "actor_id");
@@ -35,12 +42,12 @@ export function createMemberBlock(command, actor, context = {}) {
   actorScope(actor, tenantId);
   if (actorId === blockedMemberId) throw new Error("SELF_BLOCK_NOT_ALLOWED");
   if (ownDataValue(context, "blockedMemberTenantId") !== tenantId) throw new Error("BLOCK_TARGET_TENANT_MISMATCH");
-  if (ownDataValue(context, "activeBlockAlreadyExists") === true) throw new Error("ACTIVE_BLOCK_ALREADY_EXISTS");
+  if (ownOptionalDataValue(context, "activeBlockAlreadyExists") === true) throw new Error("ACTIVE_BLOCK_ALREADY_EXISTS");
   audit(context);
-  const now = ownDataValue(context, "now");
+  const now = ownOptionalDataValue(context, "now");
   const createdAt = now ?? new Date().toISOString();
   if (typeof createdAt !== "string" || !Number.isFinite(Date.parse(createdAt))) throw new TypeError("INVALID_NOW");
-  const reasonCode = ownDataValue(command, "reasonCode");
+  const reasonCode = ownOptionalDataValue(command, "reasonCode");
   return {
     id,
     tenantId,
