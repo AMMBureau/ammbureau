@@ -23,6 +23,7 @@ const snapshot = () => ({
   approvedAt: "2026-12-01T00:00:00.000Z",
   expiresAt: "2027-12-01T00:00:00.000Z",
   onwardTransfersApproved: true,
+  onwardTransfers: [],
   securityControlsVerified: true,
   highRisk: false,
 });
@@ -126,4 +127,64 @@ test("rejects unknown top-level and nested consent fields in persisted snapshots
     approvedByClient: "spoofed-reviewer",
   };
   assert.throws(() => toCrossBorderTransferPolicyAssessment(extraConsent), /INVALID_CONSENT/);
+});
+
+
+test("requires persisted onward-transfer edges and validates their independent evidence", () => {
+  const missing = snapshot();
+  delete missing.onwardTransfers;
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(missing), /TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID/);
+
+  const invalidEdge = snapshot();
+  invalidEdge.onwardTransfers = [{
+    destinationCountry: "US",
+    recipientId: "ai-subprocessor-01",
+    instrument: "adequacy",
+    legalBasis: "unverified",
+    legalRuleSetVersion: "2026-01",
+    safeguardEvidenceId: "safeguard-01",
+    approvedBy: "privacy-officer-01",
+    approvedAt: "2026-12-01T00:00:00.000Z",
+    requiresExplicitConsent: false,
+  }];
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(invalidEdge), /ONWARD_TRANSFER/);
+
+  const validEdge = snapshot();
+  validEdge.onwardTransfers = [{
+    destinationCountry: "US",
+    recipientId: "ai-subprocessor-01",
+    instrument: "approved-transfer-instrument",
+    legalBasis: "documented statutory transfer route",
+    legalRuleSetVersion: "2026-12",
+    safeguardEvidenceId: "safeguard-01",
+    approvedBy: "privacy-officer-02",
+    approvedAt: "2026-12-01T00:00:00.000Z",
+    requiresExplicitConsent: false,
+  }];
+  const mapped = toCrossBorderTransferPolicyAssessment(validEdge);
+  assert.equal(mapped.onwardTransfersApproved, true);
+  assert.equal(assertCrossBorderTransferAuthorized(proposal(), mapped, context()).authorized, true);
+});
+
+test("rejects accessor-backed and custom-property onward-transfer edge arrays", () => {
+  const accessor = snapshot();
+  const edge = {
+    destinationCountry: "US",
+    recipientId: "ai-subprocessor-01",
+    instrument: "approved-transfer-instrument",
+    legalBasis: "documented statutory transfer route",
+    legalRuleSetVersion: "2026-12",
+    safeguardEvidenceId: "safeguard-01",
+    approvedBy: "privacy-officer-02",
+    approvedAt: "2026-12-01T00:00:00.000Z",
+    requiresExplicitConsent: false,
+  };
+  Object.defineProperty(edge, "recipientId", { enumerable: true, get() { throw new Error("getter invoked"); } });
+  accessor.onwardTransfers = [edge];
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(accessor), /ONWARD_TRANSFER/);
+
+  const custom = snapshot();
+  custom.onwardTransfers = [];
+  custom.onwardTransfers.extra = "unreviewed";
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(custom), /ONWARD_TRANSFER_EDGES_INVALID/);
 });
