@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { projectDiscoverableMember } from '../server/memberPrivacy.mjs';
 
 test('discovery projection exposes only explicitly opted-in fields', () => {
