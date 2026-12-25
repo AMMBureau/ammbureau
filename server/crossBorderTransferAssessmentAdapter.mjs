@@ -1,8 +1,10 @@
+import { assertOnwardTransferEvidence } from "./onwardTransferEvidencePolicy.mjs";
+
 const REQUIRED = Object.freeze([
   "id", "status", "tenantId", "originCountry", "destinationCountry",
   "recipientId", "purpose", "dataCategories", "processorIds", "instrument",
   "governingRegime", "legalRuleSetVersion", "legalAssessmentId", "recipientContractId", "securityAssessmentId",
-  "approvedBy", "approvedAt", "expiresAt", "onwardTransfersApproved",
+  "approvedBy", "approvedAt", "expiresAt", "onwardTransfersApproved", "onwardTransfers",
   "securityControlsVerified", "highRisk",
 ]); 
 const SNAPSHOT_FIELDS = new Set([...REQUIRED, "dpiaStatus", "consent"]);
@@ -84,6 +86,12 @@ export function toCrossBorderTransferPolicyAssessment(snapshot) {
   plainRecord(snapshot, "INVALID_TRANSFER_ASSESSMENT_SNAPSHOT");
   rejectUnknownFields(snapshot, SNAPSHOT_FIELDS, "TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID");
   for (const field of REQUIRED) own(snapshot, field, "TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID");
+
+  const onwardTransfers = own(snapshot, "onwardTransfers", "INVALID_ONWARD_TRANSFERS");
+  assertOnwardTransferEvidence(onwardTransfers, own(snapshot, "originCountry", "INVALID_ORIGIN_COUNTRY"));
+  if (onwardTransfers.length > 0 && own(snapshot, "onwardTransfersApproved", "INVALID_ONWARD_TRANSFER_APPROVAL") !== true) {
+    throw new TypeError("ONWARD_TRANSFER_APPROVAL_REQUIRED");
+  }
 
   const output = {
     id: requiredText(own(snapshot, "id", "INVALID_ID"), "id", 128),
