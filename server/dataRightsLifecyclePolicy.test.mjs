@@ -101,3 +101,44 @@ test("rejects malformed subject identity values before lifecycle comparison", ()
     );
   }
 });
+
+test("uses intrinsic Date validation and chronology without invoking instance overrides", () => {
+  let overrideInvoked = false;
+  const hostileDate = (value) => {
+    const date = new Date(value);
+    for (const key of ["getTime", "valueOf", Symbol.toPrimitive]) {
+      Object.defineProperty(date, key, {
+        configurable: true,
+        value() {
+          overrideInvoked = true;
+          throw new Error("hostile Date override executed");
+        },
+      });
+    }
+    return date;
+  };
+  const record = {
+    ...base(),
+    status: "approved",
+    reviewedBy: "reviewer-1",
+    reviewedAt: hostileDate("2026-12-20T10:00:00.000Z"),
+    approvedBy: "approver-1",
+    approvedAt: hostileDate("2026-12-20T11:00:00.000Z"),
+  };
+  assert.equal(assertDataRightsLifecycle(record), true);
+  assert.equal(overrideInvoked, false);
+});
+
+test("rejects invalid Date instances even when conversion overrides claim validity", () => {
+  const invalid = new Date(Number.NaN);
+  for (const key of ["getTime", "valueOf", Symbol.toPrimitive]) {
+    Object.defineProperty(invalid, key, {
+      configurable: true,
+      value() { return 0; },
+    });
+  }
+  assert.throws(
+    () => assertDataRightsLifecycle({ ...base(), ...review(), reviewedAt: invalid }),
+    /DATA_RIGHTS_REVIEWER_TIMESTAMP_PAIR_REQUIRED/,
+  );
+});
