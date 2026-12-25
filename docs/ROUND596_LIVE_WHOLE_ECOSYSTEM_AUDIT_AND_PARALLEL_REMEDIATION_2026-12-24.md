@@ -147,3 +147,30 @@ A fresh GitHub Contents/Git Trees inspection corrects and sharpens the source in
 This inventory means it would be inaccurate to say the repository has no frontend or no server files. The accurate status is: substantial isolated frontend preview and selected backend security/model foundations exist; the full integrated authenticated product and reproducible root build remain outstanding. Tree presence is not runtime acceptance. PR #602 post-merge recovery-governance run 51746509769 passed; this verifies the recovery-governance workflow only, not the application build or runtime.
 
 Production remains **NO-GO**. All 97 requirements remain UNVERIFIED — NOT ACCEPTED pending requirement-specific source, test, integration and operational evidence.
+
+
+## 12. Round604 follow-up — country discovery evidence and issue-truth correction
+
+**Date:** 24 December 2026  
+**PR #603:** merged at `68cbbb9a994751f3731613c995dcee9045f30558` after exact-head recovery-governance run 51746641725 passed. The post-merge recovery-governance run 51746861729 was in progress at this checkpoint; no post-merge pass is claimed yet.
+
+### Discover country catalogue verification
+
+A direct source inspection confirms:
+- `frontend/src/countries.mjs` defines 249 assigned ISO 3166-1 alpha-2 country/territory entries, frozen as immutable records.
+- `searchCountries()` returns all 249 entries for an empty query, supports case/diacritic-insensitive name matching, exact ISO codes, partial code prefixes and explicit common-name aliases.
+- `frontend/src/countries.test.mjs` and `frontend/tests/countries.test.mjs` cover uniqueness, all-entry exact-code lookup, territory inclusion, sorting, aliases and the full result count.
+- `frontend/src/App.tsx` renders the shared search result list and reports the visible result count against the 249-entry catalogue. The list is independently scrollable and offers a “Show all countries” expanded state.
+- `frontend/src/discoveryPreferences.mjs` persists only recognized ISO codes in browser local storage. This is browser-local preview persistence only: it is not account/server persistence and is not applied to live member discovery.
+
+This source evidence does not establish that the user's original missing-country report is resolved in a live authenticated discovery journey. It establishes that the current preview catalogue contains all 249 assigned ISO entries and has searchable/scrollable presentation. Browser-level visual testing and live API integration remain outstanding.
+
+### Issue #91 correction
+
+Updated [issue #91](https://github.com/AMMBureau/ammbureau/issues/91) to correct stale wording that called the preview country preferences “session-local, not persisted.” Current code writes to browser local storage and restores the preferences after reopening the browser. The issue now accurately says they are browser-local, not synced to a member profile and not applied to live discovery.
+
+### Requirement traceability
+
+Added a Round604 evidence note to [issue #47](https://github.com/AMMBureau/ammbureau/issues/47): the 84-entry frontend workspace and 70-entry server foundation must be mapped separately from historical Round20/Round23/Iteration16 candidates. File presence or contract tests do not satisfy full requirement acceptance. All 97 requirements remain UNVERIFIED — NOT ACCEPTED.
+
+No product capability is marked production-ready by this documentation update. Root `package.json` remains absent; the complete authenticated server, full recovered frontend reconciliation, browser/runtime integration and production gates remain open.
