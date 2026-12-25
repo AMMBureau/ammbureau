@@ -270,3 +270,18 @@ This dated addendum supplements the original research baseline. It does not repl
 - UK user-to-user features require a feature-by-feature Online Safety Act applicability and risk assessment before launch.
 - AI/RAG and autonomous-agent modules require an explicit AISVS/NIST control crosswalk, adversarial testing and human escalation/approval for privileged or irreversible actions.
 - Research status remains distinct from implementation, independent verification and legal sign-off.
+
+
+## Round628 — autonomous global search requirement and architecture — 25 December 2026
+
+AMMB Search is a **global autonomous search and discovery capability**, not a country selector. The product default is discovery across all eligible AMMB markets and countries, subject to country-specific legal/residency constraints and member visibility/consent. Country and region filters narrow that scope; the UI must not silently restrict search to the member's home country.
+
+The 249-entry ISO country catalogue is reference/filter data only. Existing `savedSearchLifecycle.mjs` is a private saved-search lifecycle contract (consent, quota, tenant ownership, audit reference and allowlisted filters), not a live global profile search engine. Existing browser-local country preferences are preview-only and do not query or rank live profiles.
+
+A dedicated specification is now recorded in [AMMB Global Search and Discovery](GLOBAL_SEARCH_AND_DISCOVERY_SPEC_2026-12-25.md). It defines the global default, multilingual/Unicode/typo/transliteration support, explicit safe filters, hard eligibility/consent/visibility/block pre-filters, explainable ranking, provider-neutral search adapters, region-aware/federated indexing, deletion/revocation propagation, evaluation metrics and acceptance gates. Sensitive attributes and private content are excluded from search/ranking by default.
+
+Search architecture must keep the primary database as source of truth and use a minimal, rebuildable search projection. Query-time authorization remains mandatory even with index filters. Regional routing must happen before retrieval where transfer/residency rules require it. Optional semantic/AI reranking must never receive candidates before eligibility and authorization filters.
+
+Current evidence remains: no global profile index/indexer, authenticated global query endpoint, regional query router, multilingual analyzer pipeline, ranking/fairness benchmark, deletion propagation worker or live search UI integration has been established. Global search is therefore **specified, not implemented**.
+
+The same remediation adds canonical UTC validation to the saved-search lifecycle clock, rejecting parseable but noncanonical timestamps. This is helper-level input hardening; it does not add live search functionality.

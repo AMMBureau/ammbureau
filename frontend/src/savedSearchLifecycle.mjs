@@ -3,7 +3,9 @@ const FILTERS = new Set(["countryCodes", "regionCodes", "ageRange", "languages",
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context.auditEventId, "audit_event_id"); }
 function timestamp(value) {
-  if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW");
+  if (typeof value !== "string") throw new TypeError("INVALID_NOW");
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError("INVALID_NOW");
   return value;
 }
 function normalizeCriteria(criteria) {
