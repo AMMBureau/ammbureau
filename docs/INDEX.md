@@ -1,3 +1,6 @@
+## Round596 — live whole-ecosystem audit and parallel remediation checkpoint (24 December 2026)
+- [Round596 report](./ROUND596_LIVE_WHOLE_ECOSYSTEM_AUDIT_AND_PARALLEL_REMEDIATION_2026-12-24.md) — current PR #593/#595 merge evidence, 18-domain research baseline, 16 delivery tracks, preview/full-app implementation boundary, open recovery holds, critical issue dependencies and production NO-GO gate.
+
 ## Round493 — East African regional data-flow research and consent revocation ordering (24 December 2026)
 - [Round493 report](./ROUND493_EAST_AFRICAN_DATA_FLOWS_AND_CONSENT_REVOCATION_2026-12-24.md) — EAC proposed regional Bill and IGAD regional transfer/SCC discussions; PR #524 consent revocation timestamp-order invariant and exact-head CI evidence.
 
