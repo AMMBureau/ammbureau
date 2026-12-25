@@ -59,6 +59,12 @@ export function assertDataRightsLifecycle(record) {
   if (hasCompletedAt && !validDate(completedAt)) {
     throw new Error("DATA_RIGHTS_COMPLETION_TIMESTAMP_INVALID");
   }
+  if (hasReviewer && hasApprover && approvedAt < reviewedAt) {
+    throw new Error("DATA_RIGHTS_APPROVAL_PRECEDES_REVIEW");
+  }
+  if (hasApprover && hasCompletedAt && completedAt < approvedAt) {
+    throw new Error("DATA_RIGHTS_COMPLETION_PRECEDES_APPROVAL");
+  }
   if (hasReviewer && String(reviewedBy) === String(accountId)) {
     throw new Error("DATA_RIGHTS_SELF_REVIEW_FORBIDDEN");
   }
