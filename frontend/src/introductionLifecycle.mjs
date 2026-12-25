@@ -82,7 +82,7 @@ export function transitionIntroduction(record, command, actorId, options = {}) {
       const startsAt = command.startsAt;
       requireText(startsAt, "meeting_start");
       const parsedStart = Date.parse(startsAt);
-      if (!Number.isFinite(parsedStart) || !/(Z|[+-]\\d{2}:?\\d{2})$/i.test(startsAt)) {
+      if (!Number.isFinite(parsedStart) || !/(?:Z|[+-]\\d{2}:\\d{2})$/i.test(startsAt.trim())) {
         throw new TypeError("MEETING_TIMEZONE_REQUIRED");
       }
       if (parsedStart <= nowMs) throw new Error("MEETING_MUST_BE_FUTURE");
