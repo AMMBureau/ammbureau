@@ -74,6 +74,8 @@ export function hasUnsafeTenantAggregation(pipeline) {
           }
         }
       }
+    } else if (value instanceof RegExp) {
+      if (!isValidRegExpScalar(value)) unsafe = true;
     } else if (value instanceof Date) {
       if (!isValidDateScalar(value)) unsafe = true;
     } else {
@@ -99,7 +101,7 @@ const PROTECTED_TENANT_FIELDS = new Set(['tenantId', 'demoBatchId', 'isDemoData'
 
 function isSafeTenantUpdateScalar(value) {
   if (value instanceof Date) return isValidDateScalar(value);
-  if (value instanceof RegExp) return !isValidRegExpScalar(value);
+  if (value instanceof RegExp) return isValidRegExpScalar(value);
   const prototype = Object.getPrototypeOf(value);
   const ctor = prototype && Object.getOwnPropertyDescriptor(prototype, 'constructor');
   const ctorName = ctor && Object.hasOwn(ctor, 'value') ? ctor.value?.name : undefined;
