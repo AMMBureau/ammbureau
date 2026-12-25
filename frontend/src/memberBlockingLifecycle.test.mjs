@@ -17,6 +17,17 @@ test("blocks reject self, cross-tenant and duplicate records", () => {
   assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-2" }, member, { ...context, blockedMemberTenantId: "tenant-2" }), /BLOCK_TARGET_TENANT_MISMATCH/);
   assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-2" }, member, { ...context, activeBlockAlreadyExists: true }), /ACTIVE_BLOCK_ALREADY_EXISTS/);
 });
+
+test("block revocation rejects accessor-backed and custom-prototype records without invoking getters", () => {
+  const active = block();
+  let getterCalls = 0;
+  const accessor = { ...active };
+  Object.defineProperty(accessor, "status", { enumerable: true, get() { getterCalls += 1; return "active"; } });
+  assert.throws(() => revokeMemberBlock(accessor, member, { ...context, reasonCode: "REQUEST" }), /INVALID_BLOCK/);
+  assert.equal(getterCalls, 0);
+  const inherited = Object.assign(Object.create({ extra: true }), active);
+  assert.throws(() => revokeMemberBlock(inherited, member, { ...context, reasonCode: "REQUEST" }), /INVALID_BLOCK/);
+});
 test("only block owner can revoke; other party cannot remove a block", () => {
   assert.throws(() => revokeMemberBlock(block(), { id: "member-2", tenantId: "tenant-1" }, { ...context, reasonCode: "REQUEST" }), /BLOCK_OWNER_REQUIRED/);
 });

@@ -34,10 +34,25 @@ export function createMemberBlock(command, actor, context = {}) {
 
 export function revokeMemberBlock(block, actor, context = {}) {
   if (!block || typeof block !== "object" || Array.isArray(block)) throw new TypeError("INVALID_BLOCK");
-  for (const key of ["id", "tenantId", "blockerMemberId", "blockedMemberId", "status"]) text(block[key], key);
-  actorScope(actor, block.tenantId);
-  if (actor.id !== block.blockerMemberId) throw new Error("BLOCK_OWNER_REQUIRED");
-  if (block.status !== "active") throw new Error("BLOCK_NOT_ACTIVE");
+  const prototype = Object.getPrototypeOf(block);
+  if (prototype !== Object.prototype && prototype !== null) throw new TypeError("INVALID_BLOCK");
+  const keys = Reflect.ownKeys(block);
+  for (const key of keys) {
+    const descriptor = Object.getOwnPropertyDescriptor(block, key);
+    if (typeof key !== "string" || !descriptor?.enumerable || !Object.hasOwn(descriptor, "value")) {
+      throw new TypeError("INVALID_BLOCK");
+    }
+  }
+  const values = Object.create(null);
+  for (const key of ["id", "tenantId", "blockerMemberId", "blockedMemberId", "status"]) {
+    const descriptor = Object.getOwnPropertyDescriptor(block, key);
+    if (!descriptor || !Object.hasOwn(descriptor, "value")) throw new TypeError("INVALID_BLOCK");
+    text(descriptor.value, key);
+    values[key] = descriptor.value;
+  }
+  actorScope(actor, values.tenantId);
+  if (actor.id !== values.blockerMemberId) throw new Error("BLOCK_OWNER_REQUIRED");
+  if (values.status !== "active") throw new Error("BLOCK_NOT_ACTIVE");
   text(commandReason(context), "reason_code");
   audit(context);
   const revokedAt = context.now ?? new Date().toISOString();
