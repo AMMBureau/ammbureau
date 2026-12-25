@@ -343,3 +343,8 @@ A commercial market-research publisher estimates the global online-dating market
 ## Round592 — global research and tenant-query safety update — 24 December 2026
 
 [Round592 report](./ROUND592_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_TENANT_QUERY_AUDIT_2026-12-24.md) records PR #591 merged at `a8782410abc18d814dc41369645703eab7f124bf` after all five exact-head workflows passed. Tenant query filter, aggregation and update validation now checks Date scalars with intrinsic Date operations and rejects invalid Date instances and Date proxies. The report refreshes the 18-domain research map, current source/build boundary, archive-recovery caveats, 97-requirement crosswalk status, open parallel work and the branch-protection/production gates. No full-stack or runtime acceptance is claimed.
+
+
+## Round594 — global research refresh — 24 December 2026
+
+[Round594 report](./ROUND594_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_REFRESH_2026-12-24.md) adds current primary-source research on Kenya's 2026 AI, cross-border transfer and privacy-enhancing technology guidance; Uganda Regulation 30; UK ICO transfer-risk assessments; EU/EEA transfer mechanisms; and a dated public competitor snapshot for Connect-Nikah, Spouse.ng, Muzz and Pure Matrimony. It records the engineering consequence that transfer controls must cover inference, telemetry, backups, support access, keys and onward processing. PR #593 remains unverified pending exact-head CI or reproducible local test execution; no merge or production acceptance is claimed.
