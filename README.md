@@ -1,3 +1,7 @@
+## Round566 — whole-ecosystem global research and live implementation audit (24 December 2026)
+
+[Round566 report](docs/ROUND566_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-24.md) — fresh audit at main `480fe223be70cf6cf5bb9a685bcfeee151e4672b`, 729 recursive entries. Reconfirms 18 research domains and 16 parallel delivery tracks, preview-only frontend, selected server policy/model foundations, merged PRs #570–#573 and PR #574 pending validation. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
+
 ## Round493 — East African regional data-flow research and consent revocation ordering (24 December 2026)
 
 [Round493 report](docs/ROUND493_EAST_AFRICAN_DATA_FLOWS_AND_CONSENT_REVOCATION_2026-12-24.md) — records EAC proposed regional cross-border data-flow Bill development and IGAD regional transfer/SCC discussions; neither is an enacted transfer permission. PR #524 merged at `cad89050c48854aa245508ebbbd4611e2750a630` after exact-head frontend and recovery-governance checks passed. Authenticated consent workflows and universal transfer egress enforcement remain outstanding; production remains **NO-GO**.

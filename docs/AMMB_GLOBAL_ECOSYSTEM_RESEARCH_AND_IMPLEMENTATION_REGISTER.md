@@ -256,3 +256,8 @@ The EAC's 25 June 2026 announcement had described a proposed regional Cross-Bord
 ### Evidence boundary
 
 This is a research status update based on EAC Secretariat announcements. It is not a legal opinion, proof of enactment, commencement, ratification or national implementation. Recheck the EAC Gazette, national gazettes and regulator notices before relying on any future regional framework.
+
+
+## Round566 — global research and live implementation audit — 24 December 2026
+
+See [Round566 whole-ecosystem global research and live audit](./ROUND566_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-24.md). This checkpoint revalidates the 18 research domains and 16 delivery tracks; distinguishes the preview frontend and selected server policy/model foundations from integrated operations; records the latest merged PRs #570–#573 and PR #574 pending exact-head validation; and documents the current root build, authenticated API, live tenant, MAC/MAD, privacy, egress and agent blockers. The GitHub branch-protection API was inaccessible to the connected integration (403), so current protection could not be certified. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
