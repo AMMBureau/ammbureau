@@ -1,0 +1,95 @@
+# Round596 — live whole-ecosystem audit and parallel remediation checkpoint
+
+**Date:** 24 December 2026  
+**Base:** canonical `main` after PR #595 merge `67066a7f2fb1bcd29699175bb923bb9e5214dd8b`  
+**Previous code/security merge:** PR #593, merge commit `ddae008afe59cc1ba778a4ec572fd79006479299`  
+**Production decision:** **NO-GO**  
+**Evidence rule:** distinguish source presence, automated tests, live runtime verification and production approval.
+
+## 1. Research baseline
+
+The canonical research register covers 18 domains: market/operating model; competitors; country law; safeguarding; identity/account security; member privacy; discovery/matching/fairness; introductions/Wali/family; verification/moderation; messaging/media; payments/subscriptions; chapters/tenants; data rights; autonomous AI; knowledge/RAG; MAC; MAD; and quality/operations.
+
+Geographic programme: East Africa (Uganda, Kenya, Tanzania, Rwanda, Burundi); West Africa (Nigeria, Ghana, Senegal, Côte d'Ivoire and neighbours); North Africa; Southern Africa; wider African expansion; and diaspora markets (UK, EU/EEA, US, Canada and Gulf states). This is a research framework, not blanket regional legal clearance.
+
+Round595 adds primary-source research on Kenya ODPC's 2026 AI, cross-border-transfer and privacy-enhancing-technology guidance; Uganda Regulation 30; UK ICO transfer-risk assessment; EU/EEA transfer mechanisms; and a dated public competitor snapshot (Connect-Nikah, Spouse.ng, Muzz and Pure Matrimony). Engineering implications include tracking provider inference, telemetry, backups, support access, key custody, model updates and onward processing—not only primary database hosting. Competitor claims and prices are public vendor statements, not independent audits or validated market demand.
+
+Official/source references are recorded in [Round595](./ROUND595_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_REFRESH_2026-12-24.md) and the [canonical research register](./AMMB_GLOBAL_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_REGISTER.md). The research is not legal advice, country launch clearance, certification or a validated TAM study.
+
+## 2. Live repository evidence inspected for this checkpoint
+
+- PR #593 merged: tenant-query RegExp scalar/proxy validation in filters, updates and aggregation expressions; merge commit `ddae008afe59cc1ba778a4ec572fd79006479299`. The three reported exact-head workflows passed (tenant-query safety, frontend build/TypeScript/contracts, tenant isolation/privacy/recovery governance). This is shared-policy hardening, not proof every route/worker invokes it.
+- PR #595 merged: Round595 research/status report and register/status/index updates; merge commit `67066a7f2fb1bcd29699175bb923bb9e5214dd8b`. The docs-only merge had no exact-head code workflow evidence supplied in the inspected result; do not describe it as a code-tested change.
+- Current open held/draft recovery candidates observed: #37, #43, #59, #60 and #149. Their own descriptions retain provenance/completeness holds. Do not merge or promote them as executable source without their stated prerequisites.
+- Current frontend manifest: `frontend/package.json` declares React 19, Vite 6 and TypeScript 5.7; frontend has its own lockfile/workflow per issues #6 and #91. Root `package.json` remains absent in the previously documented canonical tree; full application/server dependency graph is not established.
+- `frontend/tsconfig.json` includes `src` and uses strict TypeScript; `frontend/vite.config.ts` configures React/Vite. The preview workspace is not the recovered full application candidate.
+- Issue #6 remains open: restore reproducible full-application dependency installation/build. Its body explicitly distinguishes isolated preview CI from authentic root app/client/server build.
+- Issue #91 remains open: recover/reconcile/operationalise the complete frontend. The 249-entry country/territory catalogue and preview shell do not constitute authenticated discovery or integrated product journeys.
+- A push workflow lookup for PR #595's merge commit returned a recovery-governance run only. It is not evidence of full-stack build or runtime acceptance.
+
+## 3. Implemented versus partial versus not accepted
+
+### Source-level foundations / preview implementation
+- React 19/Vite/TypeScript frontend preview workspace, navigation shell, dashboard/discover foundation and 249-entry country/territory catalogue.
+- Browser-local preview preferences and API transport foundation; these are not account-persisted or live discovery.
+- Selected authentication and lifecycle UI contracts; selected profile, introduction, Wali/family, verification, safety and moderation flows.
+- Selected Mongoose models and server policy helpers for tenant context/query/write safety, member privacy/blocking, data-rights, erasure/legal-hold, cross-border transfer assessment, audit/outbox, notification and agent-related contracts.
+- PR #593 hardens one shared tenant-query policy boundary against RegExp proxy/scalar bypasses.
+
+### Partial / preview-level product modules
+- Authentication: login, registration, email verification, password reset, MFA enrollment/recovery-code flows and appeal submission are represented in partial UI/contracts; QR rendering, full passkey journey, delivery and authenticated server lifecycle are not accepted.
+- Dashboard: basic preview.
+- Member profile, match discovery, introductions, Wali/family, verification, safety reports and moderation workspace: partial/preview-level.
+- Chapters, events, Nikah/services, billing, subscriptions/entitlements, full audit operations, tenant administration, MAC, MAD and autonomous agent workspace: incomplete or foundational only.
+
+### Not end-to-end implemented or accepted
+- Complete authenticated server bootstrap/routes/services/workers and full product API integration.
+- Reconciled full frontend from Round20/Iteration16 with path-level provenance and route/API/permission mapping.
+- Root reproducible application dependency graph and full client/server production build.
+- Private member messaging/media/realtime/calls and operational notification delivery.
+- Authenticated chapter/service-provider and billing/payment/refund/entitlement lifecycle.
+- Operational MAC vault, provider adapters, environment sync and release orchestration.
+- Operational MAD demo-data generation/visibility/disable/delete lifecycle.
+- Live autonomous agent, tenant-isolated RAG, guarded tool execution and Telegram webhook integration.
+- Universal transfer egress enforcement, full privacy export/erasure execution and transactional audit/outbox across all critical mutations.
+- Live MongoDB/API/browser E2E, accessibility/localization acceptance, backup/restore/rollback and production monitoring.
+
+## 4. Sixteen parallel delivery tracks
+
+1. Historical source recovery, hashes, provenance and sequential replay.
+2. Root dependency installation, typecheck, client/server build and CI.
+3. Authentication, MFA, passkeys, recovery and session lifecycle.
+4. Tenant isolation and authorization across every route, service and worker.
+5. Profiles, discovery, matching, fairness and block enforcement.
+6. Introductions and Wali/family consent, delegation and revocation.
+7. Verification, moderation, safeguarding, evidence and appeals.
+8. Messaging, media, realtime and notification delivery.
+9. Chapters, events, matchmakers, counselors and services.
+10. Billing, subscriptions, provider webhooks and entitlements.
+11. Privacy, export, erasure, legal holds and backup propagation.
+12. Transactional audit/outbox, observability and incident response.
+13. MAC deployment registry, write-only vault and provider adapters.
+14. MAD demo-data lifecycle and cleanup.
+15. Autonomous agent, tenant-isolated RAG, tool approvals and Telegram.
+16. Global jurisdiction/market research, accessibility, localization, performance and disaster recovery.
+
+Critical issue dependencies include #1, #6, #32, #47, #90, #91, #103, #110, #160, #420 and #453. Work can proceed in parallel where dependencies permit; integration must remain gated by authentic source lineage and exact-head verification.
+
+## 5. Immediate execution priorities and safety holds
+
+- **#91 / #160:** continue file-level inventory and Round20/Round23/Iteration16 semantic reconciliation. Preserve source snapshots; no blind overlay.
+- **#6:** restore the authentic root manifest/lockfile and complete build graph. Do not invent a root package manifest or lockfile from the preview package.
+- **#47:** close the acceptance-test gaps in the 97-requirement traceability register; keep every requirement UNVERIFIED until its own evidence is satisfied.
+- **#32:** transactional audit/outbox design is not global implementation. Require atomic business mutation + durable intent, idempotency, crash recovery and failure-injection tests.
+- **#420:** frontend/domain safeguards do not establish independent privacy review in authenticated backend routes/workers.
+- **#453:** assessment model/policy adapter do not establish authenticated registry loading or universal egress enforcement.
+- **#110 / MAC:** no live vault or secure provisioning capability was verified in this session. Never place secret values in GitHub or chat.
+- **#103 / Telegram:** bot token and webhook secret must remain in a secure vault; do not register or activate an unverified webhook.
+- **#1:** branch protection was reported disabled in prior live audits. The connected GitHub action set does not expose branch-protection/ruleset mutation; this checkpoint did not freshly verify or change it.
+- Keep #37/#43/#59/#60/#149 held until their exact artifact and lineage conditions are met.
+
+## 6. Release gate
+
+All 97 original requirements remain **UNVERIFIED — NOT ACCEPTED**. Preview CI and isolated policy tests are not full-stack acceptance. Production remains **NO-GO** until authentic source reconciliation, reproducible full build, authenticated route/worker integration, live multi-tenant database/storage acceptance, privacy and audit workflows, transfer egress enforcement, MAC/MAD, agent/Telegram staging, accessibility, backup/restore and rollback gates pass.
+
+This checkpoint records the inspected repository state and open dependencies. It does not claim that work continues in the background after this session.
