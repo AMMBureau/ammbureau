@@ -953,6 +953,8 @@ PR #570 (`fix/frontend-member-block-tenant-mismatch-deny`) adds frontend bilater
 ## Round588 — data-rights lifecycle intrinsic Date validation — 24 December 2026
 
 - PR #587 merged at `7909a35cefa8c1c0d7a4b8127af8e5ae3743a2a4` after exact-head frontend build/tests and recovery governance workflows passed; transfer-consent and onward-transfer evidence now use intrinsic Date validation.
-- PR #588 adds intrinsic Date validation and numeric chronology comparisons to `server/dataRightsLifecyclePolicy.mjs`, with hostile Date override and invalid-Date regression tests. Local focused suite: 13 passed, 0 failed. Do not mark merged until exact-head CI passes.
+- PR #588 merged at `b2080652c7dbd39efd775d39b476f2113a96067e` after four exact-head checks passed. It adds intrinsic Date validation and numeric chronology comparisons to `server/dataRightsLifecyclePolicy.mjs`; focused suite: 13 passed.
 - This is model/policy-level evidence only. Authenticated data-rights routes/services/workers, independent reviewer authorization, transactional audit/outbox, MongoDB integration and erasure execution remain outstanding. Issue #420 remains open.
 - All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
+- PR #589 merged at `b299bbbcd9abc5dc4ef79728a3f7307884119afb` after all four exact-head workflows passed. Recursive notification-outbox query-update inspection now validates nested Date values intrinsically; focused suite: 11 passed. Notification delivery workers, atomic leases/retries, provider integration and transactional outbox remain outstanding.
