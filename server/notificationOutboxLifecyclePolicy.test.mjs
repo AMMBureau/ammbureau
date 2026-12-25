@@ -51,3 +51,21 @@ test("rejects lifecycle record accessors without invoking getters",()=>{
 test("accepts dense multi-item arrays in ordinary nested query updates",()=>{
  assert.equal(assertNoNotificationOutboxLifecycleQueryUpdate({$set:{tags:["one","two","three"]}}),true);
 });
+
+test("validates nested Date values intrinsically without invoking instance overrides",()=>{
+ let overrideInvoked=false;
+ const hostile=new Date("2026-01-01T00:00:00.000Z");
+ for(const key of ["getTime","valueOf",Symbol.toPrimitive]){
+  Object.defineProperty(hostile,key,{configurable:true,value(){overrideInvoked=true;throw new Error("hostile Date override executed");}});
+ }
+ assert.equal(assertNoNotificationOutboxLifecycleQueryUpdate({$set:{displayedAt:hostile}}),true);
+ assert.equal(overrideInvoked,false);
+});
+
+test("rejects invalid Date values even when instance overrides claim validity",()=>{
+ const invalid=new Date(Number.NaN);
+ for(const key of ["getTime","valueOf",Symbol.toPrimitive]){
+  Object.defineProperty(invalid,key,{configurable:true,value(){return 0;}});
+ }
+ assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:{displayedAt:invalid}}),/OUTBOX_UPDATE_DATE_INVALID/);
+});
