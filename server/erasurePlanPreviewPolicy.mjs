@@ -17,11 +17,12 @@ function safeArrayShape(value){
 function ownKeys(value,code){
  try{return Reflect.ownKeys(value);}catch{throw new TypeError(code);}
 }
-function descriptor(record,key,code){try{return Object.getOwnPropertyDescriptor(record,key);}catch{throw new TypeError(code);}}\nfunction readData(record,key,errorCode="ERASURE_PLAN_FIELD_INVALID"){
+function descriptor(record,key,code){try{return Object.getOwnPropertyDescriptor(record,key);}catch{throw new TypeError(code);}}
+function readData(record,key,errorCode="ERASURE_PLAN_FIELD_INVALID"){
  const descriptorValue=descriptor(record,key,`${errorCode}:${key}`);
- if(!descriptor)return undefined;
- if(!Object.hasOwn(descriptor,"value")||!descriptor.enumerable)throw new TypeError(`${errorCode}:${key}`);
- return descriptor.value;
+ if(!descriptorValue)return undefined;
+ if(!Object.hasOwn(descriptorValue,"value")||!descriptorValue.enumerable)throw new TypeError(`${errorCode}:${key}`);
+ return descriptorValue.value;
 }
 function validDate(value){
  if(!(value instanceof Date))return false;
