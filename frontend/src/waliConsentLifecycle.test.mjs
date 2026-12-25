@@ -15,8 +15,8 @@ test("member sends an invitation with explicit limited scopes; invitee accepts o
   assert.equal(pending.status, "pending");
   const accepted = step(pending, "accept", wali, { scopes: ["review-introductions"] });
   assert.equal(accepted.status, "accepted");
-  assert.equal(hasWaliConsent(accepted, "review-introductions"), true);
-  assert.equal(hasWaliConsent(accepted, "coordinate-meetings"), false);
+  assert.equal(hasWaliConsent(accepted, "review-introductions", now), true);
+  assert.equal(hasWaliConsent(accepted, "coordinate-meetings", now), false);
 });
 test("invitee cannot accept unrequested scopes or act on another person's invitation", () => {
   const pending = step(base(), "send", member, { scopes: ["review-introductions"] });
