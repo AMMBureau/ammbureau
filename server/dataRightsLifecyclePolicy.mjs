@@ -22,8 +22,18 @@ function requireIdentity(value, field) {
   return value;
 }
 
+function dateTime(value) {
+  if (!(value instanceof Date)) return Number.NaN;
+  try {
+    const milliseconds = Date.prototype.getTime.call(value);
+    return Number.isFinite(milliseconds) ? milliseconds : Number.NaN;
+  } catch {
+    return Number.NaN;
+  }
+}
+
 function validDate(value) {
-  return value instanceof Date && Number.isFinite(value.getTime());
+  return Number.isFinite(dateTime(value));
 }
 
 /**
@@ -59,20 +69,23 @@ export function assertDataRightsLifecycle(record) {
   const hasApprover = present(approvedBy);
   const hasApprovedAt = present(approvedAt);
   const hasCompletedAt = present(completedAt);
+  const reviewedTime = hasReviewedAt ? dateTime(reviewedAt) : Number.NaN;
+  const approvedTime = hasApprovedAt ? dateTime(approvedAt) : Number.NaN;
+  const completedTime = hasCompletedAt ? dateTime(completedAt) : Number.NaN;
 
-  if (hasReviewer !== hasReviewedAt || (hasReviewedAt && !validDate(reviewedAt))) {
+  if (hasReviewer !== hasReviewedAt || (hasReviewedAt && !Number.isFinite(reviewedTime))) {
     throw new Error("DATA_RIGHTS_REVIEWER_TIMESTAMP_PAIR_REQUIRED");
   }
-  if (hasApprover !== hasApprovedAt || (hasApprovedAt && !validDate(approvedAt))) {
+  if (hasApprover !== hasApprovedAt || (hasApprovedAt && !Number.isFinite(approvedTime))) {
     throw new Error("DATA_RIGHTS_APPROVER_TIMESTAMP_PAIR_REQUIRED");
   }
-  if (hasCompletedAt && !validDate(completedAt)) {
+  if (hasCompletedAt && !Number.isFinite(completedTime)) {
     throw new Error("DATA_RIGHTS_COMPLETION_TIMESTAMP_INVALID");
   }
-  if (hasReviewer && hasApprover && approvedAt < reviewedAt) {
+  if (hasReviewer && hasApprover && approvedTime < reviewedTime) {
     throw new Error("DATA_RIGHTS_APPROVAL_PRECEDES_REVIEW");
   }
-  if (hasApprover && hasCompletedAt && completedAt < approvedAt) {
+  if (hasApprover && hasCompletedAt && completedTime < approvedTime) {
     throw new Error("DATA_RIGHTS_COMPLETION_PRECEDES_APPROVAL");
   }
   if (hasReviewer && reviewedBy === accountId) {
