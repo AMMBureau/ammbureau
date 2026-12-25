@@ -55,3 +55,15 @@ test("command and search criteria accessors are rejected without invoking getter
   assert.throws(() => createSavedSearch({ id: "s", name: "x", idempotencyKey: "i", criteria: criteriaWithGetter }, member, context), /ACCESSOR_SEARCH_CRITERIA_REJECTED/);
   assert.equal(calls, 0);
 });
+
+test("saved-search lifecycle timestamps require canonical UTC ISO representation", () => {
+  for (const now of [
+    "2026-12-20T12:00:00Z",
+    "2026-12-20T13:00:00.000+01:00",
+    "2026-02-30T12:00:00.000Z",
+    "December 20, 2026 12:00 UTC",
+  ]) {
+    assert.throws(() => create({ now }), /INVALID_NOW/);
+  }
+  assert.equal(create({ now: "2026-12-20T12:00:00.000Z" }).createdAt, "2026-12-20T12:00:00.000Z");
+});
