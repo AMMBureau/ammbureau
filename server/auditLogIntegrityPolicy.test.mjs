@@ -17,3 +17,30 @@ test("audit model blocks the legacy findOneAndRemove query deletion path", async
  const source = await readFile(new URL("./models/AuditLog.ts", import.meta.url), "utf8");
  assert.match(source, /findOneAndRemove/);
 });
+
+test("audit model registers append-only middleware for every query mutation and deletion path", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./models/AuditLog.ts", import.meta.url), "utf8");
+  for (const operation of [
+    "updateOne",
+    "updateMany",
+    "findOneAndUpdate",
+    "replaceOne",
+    "findOneAndReplace",
+    "deleteOne",
+    "deleteMany",
+    "findOneAndDelete",
+    "findOneAndRemove",
+  ]) {
+    assert.match(source, new RegExp(operation));
+  }
+  assert.match(source, /AuditLogSchema\.pre\('deleteOne',\s*\{\s*document:\s*true,\s*query:\s*false\s*\}/);
+});
+
+test("audit model blocks bulkWrite and bulkSave bypass paths", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./models/AuditLog.ts", import.meta.url), "utf8");
+  assert.match(source, /AuditLogSchema\.static\('bulkWrite'/);
+  assert.match(source, /AuditLogSchema\.static\('bulkSave'/);
+  assert.match(source, /assertLifecycleBulkWriteForbidden\('AuditLog'\)/);
+});
