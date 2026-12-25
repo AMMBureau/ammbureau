@@ -102,3 +102,36 @@ test("rejects accessor-backed optional outbox timestamps without invoking getter
     /NOTIFICATION_OUTBOX_LIFECYCLE_FIELD_INVALID:emailNextAttemptAt/);
   assert.equal(getterCalls, 0);
 });
+
+
+test("rejects malformed custom-prototype and non-string notification outbox rename maps", () => {
+  class RenameMap {
+    constructor() { this.title = "emailStatus"; }
+  }
+  assert.throws(
+    () => assertNoNotificationOutboxLifecycleQueryUpdate({ $rename: new RenameMap() }),
+    /OUTBOX_RENAME_MAP_INVALID/,
+  );
+  assert.throws(
+    () => assertNoNotificationOutboxLifecycleQueryUpdate({ $rename: { title: 42 } }),
+    /OUTBOX_RENAME_DESTINATION_INVALID/,
+  );
+  assert.throws(
+    () => assertNoNotificationOutboxLifecycleQueryUpdate({ $rename: { title: "emailStatus" } }),
+    /NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN/,
+  );
+});
+
+test("rejects accessor-backed notification outbox rename maps without invoking getters", () => {
+  let getterCalls = 0;
+  const rename = {};
+  Object.defineProperty(rename, "title", {
+    enumerable: true,
+    get() { getterCalls += 1; return "emailStatus"; },
+  });
+  assert.throws(
+    () => assertNoNotificationOutboxLifecycleQueryUpdate({ $rename: rename }),
+    /OUTBOX_UPDATE_ACCESSOR_INVALID/,
+  );
+  assert.equal(getterCalls, 0);
+});
