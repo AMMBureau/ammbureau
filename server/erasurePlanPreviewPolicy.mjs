@@ -1,17 +1,32 @@
 const EXECUTION_FIELDS = new Set(["status","executorAvailable","retentionAutomationAvailable","backupPropagationAvailable","receiptGenerationAvailable","policyApproved","executedAt","executionReceipt","approvals"]);
 function plain(v){if(!v||typeof v!=="object"||Array.isArray(v))return false;const p=Object.getPrototypeOf(v);return p===Object.prototype||p===null;}
+function readData(record,key,errorCode="ERASURE_PLAN_FIELD_INVALID"){
+ const descriptor=Object.getOwnPropertyDescriptor(record,key);
+ if(!descriptor)return undefined;
+ if(!Object.hasOwn(descriptor,"value")||!descriptor.enumerable)throw new TypeError(`${errorCode}:${key}`);
+ return descriptor.value;
+}
+function validDate(value){
+ if(!(value instanceof Date))return false;
+ try{return Number.isFinite(Date.prototype.getTime.call(value));}catch{return false;}
+}
 export function assertErasurePlanPreviewOnly(record){
  if(!plain(record))throw new TypeError("ERASURE_PLAN_RECORD_INVALID");
+ const status=readData(record,"status");
  for(const key of ["executorAvailable","retentionAutomationAvailable","backupPropagationAvailable","receiptGenerationAvailable","policyApproved"]){
-  if(record[key]!==false)throw new Error("ERASURE_PLAN_EXECUTION_NOT_IMPLEMENTED");
+  if(readData(record,key)!==false)throw new Error("ERASURE_PLAN_EXECUTION_NOT_IMPLEMENTED");
  }
- if(record.executedAt!=null||record.executionReceipt!=null)throw new Error("ERASURE_PLAN_EXECUTION_EVIDENCE_FORBIDDEN");
- if(!["preview_only","blocked_by_hold","policy_blocked","approved_not_executable"].includes(record.status))throw new Error("ERASURE_PLAN_STATUS_INVALID");
- if(record.status==="approved_not_executable"&&record.policyApproved!==false)throw new Error("ERASURE_PLAN_APPROVAL_CANNOT_ENABLE_EXECUTION");
- if(record.approvals!=null&&!Array.isArray(record.approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_INVALID");
- if(Array.isArray(record.approvals)){
-  for(const approval of record.approvals){
-   if(!plain(approval)||typeof approval.approverId!=="string"||!approval.approverId.trim()||!(approval.approvedAt instanceof Date)||Number.isNaN(approval.approvedAt.getTime()))throw new Error("ERASURE_PLAN_APPROVAL_EVIDENCE_INVALID");
+ if(readData(record,"executedAt")!=null||readData(record,"executionReceipt")!=null)throw new Error("ERASURE_PLAN_EXECUTION_EVIDENCE_FORBIDDEN");
+ if(!["preview_only","blocked_by_hold","policy_blocked","approved_not_executable"].includes(status))throw new Error("ERASURE_PLAN_STATUS_INVALID");
+ if(status==="approved_not_executable"&&readData(record,"policyApproved")!==false)throw new Error("ERASURE_PLAN_APPROVAL_CANNOT_ENABLE_EXECUTION");
+ const approvals=readData(record,"approvals");
+ if(approvals!=null&&!Array.isArray(approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_INVALID");
+ if(Array.isArray(approvals)){
+  for(const approval of approvals){
+   if(!plain(approval))throw new Error("ERASURE_PLAN_APPROVAL_EVIDENCE_INVALID");
+   const approverId=readData(approval,"approverId","ERASURE_PLAN_APPROVAL_FIELD_INVALID");
+   const approvedAt=readData(approval,"approvedAt","ERASURE_PLAN_APPROVAL_FIELD_INVALID");
+   if(typeof approverId!=="string"||!approverId.trim()||!validDate(approvedAt))throw new Error("ERASURE_PLAN_APPROVAL_EVIDENCE_INVALID");
   }
  }
  return true;
