@@ -1,3 +1,5 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
+
 const PARTICIPANT_STATUSES = new Set(["requested", "accepted", "meeting-proposed", "meeting-confirmed"]);
 const TERMINAL_STATUSES = new Set(["declined", "withdrawn", "cancelled", "completed"]);
 
@@ -20,15 +22,26 @@ function requireStatus(record, expected) {
   }
 }
 
+function canonicalTimestamp(value, field) {
+  requireText(value, field);
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) {
+    throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  }
+  return parsed;
+}
+
 /**
  * Apply one deterministic member-introduction transition.
  * This is a domain contract helper, not an authorization boundary: callers must
  * authenticate the actor and load the record within the authorized tenant.
+ * Records, commands, options and nested meeting proposals must be plain data;
+ * inherited properties and accessors are rejected before any field is read.
  */
 export function transitionIntroduction(record, command, actorId, options = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) {
-    throw new TypeError("INVALID_INTRODUCTION");
-  }
+  assertPlainDataRecord(record, "introduction");
+  assertPlainDataRecord(command, "introduction_command");
+  assertPlainDataRecord(options, "introduction_options");
   for (const field of ["id", "tenantId", "requesterId", "recipientId", "status"]) {
     requireText(record[field], field);
   }
@@ -40,12 +53,11 @@ export function transitionIntroduction(record, command, actorId, options = {}) {
   }
   requireText(actorId, "actor_id");
   const now = options.now ?? new Date().toISOString();
-  requireText(now, "now");
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const nowMs = canonicalTimestamp(now, "now");
 
   const next = { ...record, updatedAt: now };
 
-  switch (command?.type) {
+  switch (command.type) {
     case "submit":
       requireStatus(record, ["draft"]);
       if (actorId !== record.requesterId) throw new Error("REQUESTER_REQUIRED");
@@ -66,13 +78,14 @@ export function transitionIntroduction(record, command, actorId, options = {}) {
     case "propose-meeting": {
       requireStatus(record, ["accepted"]);
       requireParticipant(record, actorId);
+      assertPlainDataRecord(command, "introduction_command");
       const startsAt = command.startsAt;
       requireText(startsAt, "meeting_start");
       const parsedStart = Date.parse(startsAt);
-      if (!Number.isFinite(parsedStart) || !/(Z|[+-]\d{2}:?\d{2})$/i.test(startsAt)) {
+      if (!Number.isFinite(parsedStart) || !/(?:Z|[+-][0-9]{2}:[0-9]{2})$/i.test(startsAt.trim())) {
         throw new TypeError("MEETING_TIMEZONE_REQUIRED");
       }
-      if (parsedStart <= Date.parse(now)) throw new Error("MEETING_MUST_BE_FUTURE");
+      if (parsedStart <= nowMs) throw new Error("MEETING_MUST_BE_FUTURE");
       const note = command.note ?? "";
       if (typeof note !== "string" || note.length > 500) throw new TypeError("INVALID_MEETING_NOTE");
       next.status = "meeting-proposed";
@@ -82,7 +95,9 @@ export function transitionIntroduction(record, command, actorId, options = {}) {
     case "confirm-meeting":
       requireStatus(record, ["meeting-proposed"]);
       requireParticipant(record, actorId);
-      if (record.meetingProposal?.proposedBy === actorId) {
+      assertPlainDataRecord(record.meetingProposal, "meeting_proposal");
+      requireText(record.meetingProposal.proposedBy, "meeting_proposer");
+      if (record.meetingProposal.proposedBy === actorId) {
         throw new Error("PROPOSER_CANNOT_CONFIRM_OWN_PROPOSAL");
       }
       next.status = "meeting-confirmed";
@@ -105,9 +120,14 @@ export function transitionIntroduction(record, command, actorId, options = {}) {
 }
 
 export function isIntroductionTerminal(status) {
-  return TERMINAL_STATUSES.has(status);
+  return typeof status === "string" && TERMINAL_STATUSES.has(status);
 }
 
 export function isIntroductionParticipant(record, actorId) {
-  return Boolean(record && (actorId === record.requesterId || actorId === record.recipientId));
+  try {
+    assertPlainDataRecord(record, "introduction");
+    return typeof actorId === "string" && (actorId === record.requesterId || actorId === record.recipientId);
+  } catch {
+    return false;
+  }
 }
