@@ -343,3 +343,8 @@ A commercial market-research publisher estimates the global online-dating market
 ## Round592 — global research and tenant-query safety update — 24 December 2026
 
 [Round592 report](./ROUND592_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_TENANT_QUERY_AUDIT_2026-12-24.md) records PR #591 merged at `a8782410abc18d814dc41369645703eab7f124bf` after all five exact-head workflows passed. Tenant query filter, aggregation and update validation now checks Date scalars with intrinsic Date operations and rejects invalid Date instances and Date proxies. The report refreshes the 18-domain research map, current source/build boundary, archive-recovery caveats, 97-requirement crosswalk status, open parallel work and the branch-protection/production gates. No full-stack or runtime acceptance is claimed.
+
+
+## Round595 — whole-ecosystem global research refresh — 24 December 2026
+
+[Round595 report](./ROUND595_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_REFRESH_2026-12-24.md) adds primary-source research on Kenya's 2026 AI, cross-border transfer and privacy-enhancing technology guidance; Uganda Regulation 30; UK ICO transfer-risk assessments; EU/EEA transfer mechanisms; and a dated public competitor snapshot. It records that provider-aware transfer controls must cover AI inference, telemetry, backups, support access, keys, model updates and onward processing. PR #593 merged at `ddae008afe59cc1ba778a4ec572fd79006479299` after exact-head tenant-query, frontend-build and tenant-isolation/privacy/recovery-governance workflows passed. This remains helper-level hardening, not live tenant runtime acceptance.
