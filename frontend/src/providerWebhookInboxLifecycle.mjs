@@ -7,7 +7,7 @@ function system(actor) { if (!actor || !SYSTEM.has(actor.role)) throw new Error(
 function timestamp(value, field) {
   if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
   const parsed = Date.parse(value);
-  if (!Number.isFinite(parsed)) throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError(`INVALID_${field.toUpperCase()}`);
   return parsed;
 }
 function time(context) { const value = context.now ?? new Date().toISOString(); timestamp(value, "now"); return value; }
@@ -42,6 +42,7 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
   assertPlainDataRecord(actor, "actor");
   assertPlainDataRecord(context, "context");
   for (const key of ["id", "provider", "providerEventId", "tenantId", "eventType", "status", "idempotencyKey"]) text(record[key], key);
+  if (record.lease !== null && record.lease !== undefined) assertPlainDataRecord(record.lease, "webhook_lease");
   text(actor?.tenantId, "actor_tenant_id");
   if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   audit(context);
