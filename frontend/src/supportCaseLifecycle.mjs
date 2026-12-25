@@ -1,3 +1,5 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
+
 const STAFF = new Set(["support-agent", "support-admin"]);
 const TERMINAL = new Set(["closed"]);
 
@@ -14,7 +16,10 @@ function state(record, allowed) { if (!allowed.includes(record.status)) throw ne
  * and store private content in access-controlled storage.
  */
 export function transitionSupportCase(record, command, actor, context = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_SUPPORT_CASE");
+  assertPlainDataRecord(record, "support_case");
+  assertPlainDataRecord(command, "support_command");
+  assertPlainDataRecord(actor, "support_actor");
+  assertPlainDataRecord(context, "support_context");
   for (const key of ["id", "tenantId", "requesterId", "status"]) text(record[key], key);
   text(actor?.id, "actor_id");
   text(actor?.tenantId, "actor_tenant_id");
@@ -22,9 +27,10 @@ export function transitionSupportCase(record, command, actor, context = {}) {
   audit(context);
   const now = context.now ?? new Date().toISOString();
   text(now, "now");
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const parsedNow = Date.parse(now);
+  if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
   const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
-  switch (command?.type) {
+  switch (command.type) {
     case "triage":
       state(record, ["submitted"]); staff(actor);
       next.status = "triaged"; next.triagedBy = actor.id; break;
@@ -66,4 +72,4 @@ export function transitionSupportCase(record, command, actor, context = {}) {
   }
   return next;
 }
-export function isSupportCaseTerminal(status) { return TERMINAL.has(status); }
+export function isSupportCaseTerminal(status) { return typeof status === "string" && TERMINAL.has(status); }
