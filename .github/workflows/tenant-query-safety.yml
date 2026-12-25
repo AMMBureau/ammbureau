@@ -25,7 +25,12 @@ on:
       - 'frontend/src/discoveryEligibilityPolicy.test.mjs'
       - 'scripts/active-request-index-preflight-tests.mjs'
       - 'server/dataRightsReviewPolicy.mjs'
+      - 'server/dataRightsReviewPolicy.test.mjs'
       - 'scripts/data-rights-review-policy-tests.mjs'
+      - 'server/dataRightsLifecyclePolicy.mjs'
+      - 'server/dataRightsLifecyclePolicy.test.mjs'
+      - 'server/notificationOutboxLifecyclePolicy.mjs'
+      - 'server/notificationOutboxLifecyclePolicy.test.mjs'
       - 'scripts/wali-relationship-expiry-model-tests.mjs'
       - '.github/workflows/tenant-query-safety.yml'
   push:
@@ -43,7 +48,12 @@ on:
       - 'server/tenantQuerySafety.d.mts'
       - 'server/memberPrivacy.mjs'
       - 'server/memberPrivacy.d.mts'
+      - 'scripts/member-privacy-projection-tests.mjs'
       - 'server/models/**'
+      - 'server/crossBorderTransferPolicy.mjs'
+      - 'server/crossBorderTransferPolicy.test.mjs'
+      - 'server/crossBorderTransferAssessmentAdapter.mjs'
+      - 'server/crossBorderTransferAssessmentAdapter.test.mjs'
       - 'scripts/tenant-query-safety-tests.mjs'
       - 'scripts/tenant-model-registration-tests.mjs'
       - 'server/activeRequestIndexPreflight.mjs'
@@ -51,7 +61,12 @@ on:
       - 'frontend/src/discoveryEligibilityPolicy.test.mjs'
       - 'scripts/active-request-index-preflight-tests.mjs'
       - 'server/dataRightsReviewPolicy.mjs'
+      - 'server/dataRightsReviewPolicy.test.mjs'
       - 'scripts/data-rights-review-policy-tests.mjs'
+      - 'server/dataRightsLifecyclePolicy.mjs'
+      - 'server/dataRightsLifecyclePolicy.test.mjs'
+      - 'server/notificationOutboxLifecyclePolicy.mjs'
+      - 'server/notificationOutboxLifecyclePolicy.test.mjs'
       - 'scripts/wali-relationship-expiry-model-tests.mjs'
       - '.github/workflows/tenant-query-safety.yml'
 permissions:
@@ -67,5 +82,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run dependency-free tenant safety and model registration tests
-        run: node --test server/memberBlockPolicy.test.mjs scripts/tenant-query-safety-tests.mjs scripts/tenant-model-registration-tests.mjs scripts/active-request-index-preflight-tests.mjs scripts/tenant-scope-tests.mjs scripts/data-rights-review-policy-tests.mjs scripts/member-privacy-projection-tests.mjs scripts/wali-relationship-expiry-model-tests.mjs server/crossBorderTransferPolicy.test.mjs server/crossBorderTransferAssessmentAdapter.test.mjs frontend/src/discoveryEligibilityPolicy.test.mjs
+      - name: Run dependency-free tenant, privacy, data-rights, outbox and model tests
+        run: >-
+          node --test
+          server/memberBlockPolicy.test.mjs
+          scripts/tenant-query-safety-tests.mjs
+          scripts/tenant-model-registration-tests.mjs
+          scripts/active-request-index-preflight-tests.mjs
+          scripts/tenant-scope-tests.mjs
+          scripts/data-rights-review-policy-tests.mjs
+          scripts/member-privacy-projection-tests.mjs
+          scripts/wali-relationship-expiry-model-tests.mjs
+          server/crossBorderTransferPolicy.test.mjs
+          server/crossBorderTransferAssessmentAdapter.test.mjs
+          server/dataRightsReviewPolicy.test.mjs
+          server/dataRightsLifecyclePolicy.test.mjs
+          server/notificationOutboxLifecyclePolicy.test.mjs
+          frontend/src/discoveryEligibilityPolicy.test.mjs
