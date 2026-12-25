@@ -857,3 +857,8 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round491 — tenant-wide model bulk-write bypass protection (24 December 2026)
 - [Round491 tenant-wide model bulk-write bypass protection](./ROUND491_TENANT_WIDE_MODEL_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md) — records merged PR #521's explicit model-static bulkWrite/bulkSave denials in the shared tenant plugin, policy tests, model registration coverage and direct-driver/runtime limitations.
+
+
+## Round588–589 — lifecycle Date-integrity hardening (24 December 2026)
+- [Round588 whole-ecosystem continuation and data-rights Date-integrity audit](./ROUND588_WHOLE_ECOSYSTEM_CONTINUATION_AND_DATA_RIGHTS_DATE_INTEGRITY_AUDIT_2026-12-24.md) — records PR #587/#588 and data-rights lifecycle intrinsic Date validation.
+- [Round589 whole-ecosystem status and notification outbox Date audit](./ROUND589_WHOLE_ECOSYSTEM_STATUS_AND_NOTIFICATION_OUTBOX_DATE_AUDIT_2026-12-24.md) — records PR #589, exact-head CI, nested notification-outbox Date hardening and remaining operational boundaries.
