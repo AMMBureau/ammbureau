@@ -73,10 +73,15 @@ export function authorizeMediaAttachment(asset, conversation, actor, context = {
   assertPlainDataRecord(context, "context");
   assertDenseDataArray(conversation.participantIds, "participant_ids");
   if (!asset || !conversation || typeof asset !== "object" || typeof conversation !== "object") throw new TypeError("INVALID_MEDIA_ATTACHMENT");
+  for (const key of ["id", "tenantId", "ownerId", "conversationId", "status"]) text(asset[key], key);
+  for (const key of ["id", "tenantId", "status"]) text(conversation[key], key);
+  text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id"); text(actor?.role, "actor_role");
+  if (actor.role !== "member") throw new Error("MEMBER_ROLE_REQUIRED");
+  for (const participantId of conversation.participantIds) text(participantId, "participant_id");
   if (asset.status !== "ready") throw new Error("MEDIA_NOT_READY");
-  if (asset.tenantId !== conversation.tenantId || actor?.tenantId !== conversation.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
+  if (asset.tenantId !== conversation.tenantId || actor.tenantId !== conversation.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   if (conversation.status !== "active" || asset.conversationId !== conversation.id) throw new Error("MEDIA_CONVERSATION_MISMATCH");
-  if (!conversation.participantIds?.includes(actor.id) || asset.ownerId !== actor.id) throw new Error("MEDIA_OWNER_REQUIRED");
+  if (!conversation.participantIds.includes(actor.id) || asset.ownerId !== actor.id) throw new Error("MEDIA_OWNER_REQUIRED");
   if (context.blockExists !== false || context.consentActive !== true) throw new Error("MEDIA_SHARING_NOT_ALLOWED");
   audit(context);
   const authorizedAt = canonicalTimestamp(context.now ?? new Date().toISOString());
@@ -88,7 +93,8 @@ export function tombstoneMemberMedia(asset, actor, context = {}) {
   assertPlainDataRecord(actor, "actor");
   assertPlainDataRecord(context, "context");
   if (!asset || typeof asset !== "object" || Array.isArray(asset)) throw new TypeError("INVALID_MEDIA_ASSET");
-  text(actor?.id, "actor_id"); text(actor?.role, "actor_role");
+  text(asset.id, "asset_id"); text(asset.tenantId, "asset_tenant_id"); text(asset.status, "asset_status");
+  text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id"); text(actor?.role, "actor_role");
   if (actor.role !== "system" && actor.role !== "privacy-admin") throw new Error("MEDIA_ERASURE_ROLE_REQUIRED");
   if (actor.tenantId !== asset.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   if (context.legalHoldActive !== false) throw new Error("MEDIA_LEGAL_HOLD_ACTIVE");
