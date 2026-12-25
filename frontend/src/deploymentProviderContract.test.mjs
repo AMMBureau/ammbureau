@@ -264,3 +264,21 @@ test("deployment environment catalogue includes development, test, staging, prev
   }
   assert.throws(() => createDeploymentPlan(input({ environment: "qa" }), adapter), /INVALID_ENVIRONMENT/);
 });
+
+
+test("deployment plan creation timestamps require canonical UTC ISO and reject normalized dates", () => {
+  for (const now of [
+    "2026-12-20T12:00:00+00:00",
+    "2026-12-20T14:00:00.000+02:00",
+    "2026-02-30T12:00:00.000Z",
+    "2026-12-20",
+    "not-a-date",
+  ]) {
+    assert.throws(
+      () => createDeploymentPlan(input(), adapter, { now }),
+      /INVALID_CREATED_AT/,
+    );
+  }
+  const plan = createDeploymentPlan(input(), adapter, { now: "2026-12-20T12:00:00.000Z" });
+  assert.equal(plan.createdAt, "2026-12-20T12:00:00.000Z");
+});
