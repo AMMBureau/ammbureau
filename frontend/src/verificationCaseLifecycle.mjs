@@ -1,3 +1,5 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
+
 const REVIEWERS = new Set(["verification-reviewer", "verification-admin"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
@@ -10,14 +12,18 @@ function state(record, allowed) { if (!allowed.includes(record.status)) throw ne
  * authorization and transactional audit are responsibilities of server services.
  */
 export function transitionVerificationCase(record, command, actor, context = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_VERIFICATION_CASE");
+  assertPlainDataRecord(record, "verification_case");
+  assertPlainDataRecord(command, "verification_command");
+  assertPlainDataRecord(actor, "verification_actor");
+  assertPlainDataRecord(context, "verification_context");
   for (const key of ["id", "tenantId", "memberId", "verificationType", "status"]) text(record[key], key);
   text(actor?.id, "actor_id");
   text(actor?.tenantId, "actor_tenant_id");
   if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   audit(context);
   const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const parsedNow = Date.parse(now);
+  if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
   const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
   switch (command?.type) {
     case "start-review":
