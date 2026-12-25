@@ -36,3 +36,23 @@ test("member pause/resume and staff hide preserve private visibility", () => {
   const hidden = step(published, "hide", { reasonCode: "SAFETY_REVIEW" }, { id: "safety-1", tenantId: "tenant-1", role: "safety-admin" });
   assert.equal(hidden.visibility, "private");
 });
+
+
+test("member profile lifecycle rejects inherited and accessor-backed inputs without invoking getters", () => {
+  let calls = 0;
+  const inherited = Object.assign(Object.create({ tenantId: "tenant-1" }), { id: "profile-1", memberId: "member-1", status: "draft", visibility: "private" });
+  assert.throws(() => step(inherited, "save-draft", { changedFields: ["biography"] }), /INVALID_MEMBER_PROFILE_RECORD/);
+  const hostile = Object.defineProperty({ id: "profile-1", tenantId: "tenant-1", memberId: "member-1", status: "draft", visibility: "private" }, "status", { enumerable: true, get() { calls += 1; return "draft"; } });
+  assert.throws(() => step(hostile, "save-draft", { changedFields: ["biography"] }), /ACCESSOR_MEMBER_PROFILE_RECORD_REJECTED/);
+  assert.equal(calls, 0);
+});
+
+test("member profile lifecycle rejects non-canonical UTC timestamps and hostile commands", () => {
+  for (const now of ["2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "December 20, 2026"]) {
+    assert.throws(() => transitionMemberProfile(base(), { type: "save-draft", changedFields: ["biography"] }, member, { ...context, now }), /INVALID_NOW/);
+  }
+  let calls = 0;
+  const command = Object.defineProperty({ type: "save-draft", changedFields: ["biography"] }, "type", { enumerable: true, get() { calls += 1; return "save-draft"; } });
+  assert.throws(() => transitionMemberProfile(base(), command, member, context), /ACCESSOR_MEMBER_PROFILE_COMMAND_REJECTED/);
+  assert.equal(calls, 0);
+});
