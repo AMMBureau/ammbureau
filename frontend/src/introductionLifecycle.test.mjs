@@ -52,3 +52,57 @@ test("rejects cross-tenant-unaware, self, terminal and unknown transitions", () 
   assert.equal(isIntroductionParticipant(base(), "member-b"), true);
   assert.equal(isIntroductionParticipant(base(), "stranger"), false);
 });
+
+
+test("lifecycle rejects inherited records and accessor-backed commands without invoking getters", () => {
+  let calls = 0;
+  const inherited = Object.assign(Object.create({ id: "intro-1" }), {
+    tenantId: "tenant-1", requesterId: "member-a", recipientId: "member-b", status: "draft",
+  });
+  assert.throws(() => transitionIntroduction(inherited, { type: "submit" }, "member-a", { now }), /INVALID_INTRODUCTION_RECORD/);
+
+  const accessorRecord = Object.defineProperty({ ...base() }, "status", {
+    enumerable: true, get() { calls += 1; return "draft"; },
+  });
+  assert.throws(() => transitionIntroduction(accessorRecord, { type: "submit" }, "member-a", { now }), /ACCESSOR_INTRODUCTION_REJECTED/);
+
+  const accessorCommand = Object.defineProperty({}, "type", {
+    enumerable: true, get() { calls += 1; return "submit"; },
+  });
+  assert.throws(() => transitionIntroduction(base(), accessorCommand, "member-a", { now }), /ACCESSOR_INTRODUCTION_COMMAND_REJECTED/);
+  assert.equal(calls, 0);
+});
+
+test("lifecycle rejects accessor-backed options and non-canonical timestamps", () => {
+  let calls = 0;
+  const accessorOptions = Object.defineProperty({}, "now", {
+    enumerable: true, get() { calls += 1; return now; },
+  });
+  assert.throws(() => transitionIntroduction(base(), { type: "submit" }, "member-a", accessorOptions), /ACCESSOR_INTRODUCTION_OPTIONS_REJECTED/);
+  for (const invalid of ["2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "December 20, 2026"]) {
+    assert.throws(() => transitionIntroduction(base(), { type: "submit" }, "member-a", { now: invalid }), /INVALID_NOW/);
+  }
+  assert.equal(calls, 0);
+});
+
+test("meeting confirmation rejects malformed or accessor-backed proposal records", () => {
+  const malformed = { ...base(), status: "meeting-proposed", meetingProposal: Object.create({ proposedBy: "member-a" }) };
+  assert.throws(() => transitionIntroduction(malformed, { type: "confirm-meeting" }, "member-b", { now }), /INVALID_MEETING_PROPOSAL_RECORD/);
+  let calls = 0;
+  const accessorProposal = Object.defineProperty({}, "proposedBy", {
+    enumerable: true, get() { calls += 1; return "member-a"; },
+  });
+  assert.throws(() => transitionIntroduction({ ...base(), status: "meeting-proposed", meetingProposal: accessorProposal }, { type: "confirm-meeting" }, "member-b", { now }), /ACCESSOR_MEETING_PROPOSAL_REJECTED/);
+  assert.equal(calls, 0);
+});
+
+test("participant and terminal predicates fail closed for hostile inputs", () => {
+  let calls = 0;
+  const hostile = Object.defineProperty({}, "requesterId", {
+    enumerable: true, get() { calls += 1; return "member-a"; },
+  });
+  assert.equal(isIntroductionParticipant(hostile, "member-a"), false);
+  assert.equal(isIntroductionParticipant(base(), new String("member-a")), false);
+  assert.equal(isIntroductionTerminal(new String("declined")), false);
+  assert.equal(calls, 0);
+});
