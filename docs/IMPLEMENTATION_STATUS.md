@@ -939,3 +939,8 @@ PR #570 (`fix/frontend-member-block-tenant-mismatch-deny`) adds frontend bilater
 ## Round566 — whole-ecosystem global research and live implementation audit — 24 December 2026
 
 [Round566 report](./ROUND566_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-24.md) records the fresh main audit at `480fe223be70cf6cf5bb9a685bcfeee151e4672b` (729 recursive tree entries), 18 research domains and 16 delivery tracks. It documents the directly inspected preview-only `App.tsx`, frontend-only package manifest/no root `package.json`, selected server policy/model foundations, merged PRs #570–#573, and open PR #574 as pending validation at audit time. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO. Branch-protection status could not be freshly read because the GitHub integration returned 403.
+
+
+## Round567 — Kenya AI governance, Uganda offshore processing and EU–Kenya adequacy — 24 December 2026
+
+[Round567 research addendum](./ROUND567_KENYA_AI_UGANDA_OFFSHORE_PROCESSING_AND_EU_ADEQUACY_RESEARCH_2026-12-24.md) adds primary-source review of the Kenya ODPC AI Guidance Note and cross-border transfer guidance, Uganda Act section 19 / Regulation 30 and secondary reporting of the 2025 PDPO offshore-entity decision, and the European Commission's 16 November 2026 statement that the EU–Kenya adequacy adoption process is to be launched. No Kenya–EU adequacy decision is treated as effective. Engineering actions include AI-provider inventory, transient inference egress assessment, provider training-use controls, destination/recipient evidence, onward-transfer review, human review and blocked-provider tests. This is research only; universal egress enforcement remains open under #453 and production remains NO-GO.

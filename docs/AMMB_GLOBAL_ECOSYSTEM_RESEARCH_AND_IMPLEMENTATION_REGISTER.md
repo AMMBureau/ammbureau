@@ -261,3 +261,8 @@ This is a research status update based on EAC Secretariat announcements. It is n
 ## Round566 — global research and live implementation audit — 24 December 2026
 
 See [Round566 whole-ecosystem global research and live audit](./ROUND566_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-24.md). This checkpoint revalidates the 18 research domains and 16 delivery tracks; distinguishes the preview frontend and selected server policy/model foundations from integrated operations; records the latest merged PRs #570–#573 and PR #574 pending exact-head validation; and documents the current root build, authenticated API, live tenant, MAC/MAD, privacy, egress and agent blockers. The GitHub branch-protection API was inaccessible to the connected integration (403), so current protection could not be certified. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
+
+
+## Round567 — Kenya AI governance, Uganda offshore processing and EU–Kenya adequacy — 24 December 2026
+
+See [Round567 research addendum](./ROUND567_KENYA_AI_UGANDA_OFFSHORE_PROCESSING_AND_EU_ADEQUACY_RESEARCH_2026-12-24.md). The ODPC AI Guidance Note treats transient offshore inference as a transfer and calls for provider, destination, training-use, safeguards and rights assessments. Uganda regulation 30 includes onward-third-country restrictions; 2025 reporting of the PDPO decision indicates foreign entities handling Ugandan citizens' data remain in scope and transfer records are expected. The EU–Kenya Commission statement of 16 November 2026 announces an adequacy adoption process, not an effective adequacy decision. Universal egress enforcement remains open under #453.
