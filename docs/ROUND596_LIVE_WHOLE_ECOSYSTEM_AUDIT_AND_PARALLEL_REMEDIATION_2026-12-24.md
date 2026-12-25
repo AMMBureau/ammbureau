@@ -111,3 +111,21 @@ The merge commit's post-merge workflows subsequently completed successfully: fro
 PR #600, which records the Round600 outbox integrity change in this audit, was merged as `4210c620dab7bfb9e55fed99d5851ff1517968f4`. Its recovery-governance PR check (run 51743933298) passed. This documentation update also corrects the Round600 post-merge workflow statement using the completed run results above. PR #600 is documentation-only; it does not change application runtime behavior.
 
 The repository's production decision remains **NO-GO**. No full application build, authenticated runtime acceptance, MongoDB replica-set transaction test, or global audit/outbox integration is claimed by these documentation checks.
+
+
+## 9. Round602 follow-up — PR #601 governance verification and merge
+
+**Date:** 24 December 2026  
+**PR:** [#601](https://github.com/AMMBureau/ammbureau/pull/601)  
+**Head:** `aab75ed722574c7a48bf47e5fbd1662875d13bc9`  
+**Merge commit:** `f6be0255e54a483e26dc1dbba93d43119aaf7569`
+
+PR #601 updated this audit with the completed PR #599 post-merge workflow results and PR #600's documentation merge. Its recovery-governance workflow (run 51744219771) completed successfully on the exact PR head before the PR was squash-merged. The merge was performed with the expected head SHA, preventing an unnoticed head change.
+
+A post-merge push-workflow lookup for the merge commit returned no runs at the time of this checkpoint. Do not interpret that empty result as a passing post-merge workflow. PR #601 is documentation-only and does not establish application build, runtime, privacy, security or production acceptance. The production decision remains **NO-GO**.
+
+## 10. Next parallel remediation queue — current issue evidence
+
+The open issue queue still includes the root build blocker (#6), complete frontend recovery (#91), 97-requirement acceptance mapping (#47), transactional audit/outbox (#32), authenticated transfer registry and egress enforcement (#453), privacy review integration (#420), MAC (#110), MAD cleanup (#4), agent (#90) and Telegram (#103). These remain separate workstreams; a documentation merge does not close or downgrade them.
+
+Execution order within the parallel programme: (a) preserve and reconcile authentic source and requirement provenance; (b) recover the complete root dependency/build graph without fabricating manifests; (c) continue independently testable security/lifecycle changes with exact-head checks; (d) add integration tests for database, storage, routes and workers as authentic source becomes available; and (e) keep deployment, secret provisioning, member-data processing and production activation behind explicit security and acceptance gates. All requirement statuses remain UNVERIFIED until requirement-specific evidence is recorded.
