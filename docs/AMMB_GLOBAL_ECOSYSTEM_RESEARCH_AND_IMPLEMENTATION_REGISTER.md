@@ -266,3 +266,61 @@ See [Round566 whole-ecosystem global research and live audit](./ROUND566_WHOLE_E
 ## Round567 — Kenya AI governance, Uganda offshore processing and EU–Kenya adequacy — 24 December 2026
 
 See [Round567 research addendum](./ROUND567_KENYA_AI_UGANDA_OFFSHORE_PROCESSING_AND_EU_ADEQUACY_RESEARCH_2026-12-24.md). The ODPC AI Guidance Note treats transient offshore inference as a transfer and calls for provider, destination, training-use, safeguards and rights assessments. Uganda regulation 30 includes onward-third-country restrictions; 2025 reporting of the PDPO decision indicates foreign entities handling Ugandan citizens' data remain in scope and transfer records are expected. The EU–Kenya Commission statement of 16 November 2026 announces an adequacy adoption process, not an effective adequacy decision. Universal egress enforcement remains open under #453.
+
+
+## Round579 — Africa and diaspora Muslim-matrimony competitor research refresh — 25 December 2026
+
+**Evidence boundary:** public product pages and store listings were reviewed on 25 December 2026. Feature and price statements below are vendor-published claims, not independently tested functionality, verified conversion data, or legal compliance certification. Prices are snapshots and must be rechecked before commercial decisions.
+
+### Competitor landscape observed
+
+- **Muzz:** its public matrimony page reports a worldwide Muslim audience and highlights religiosity/family/lifestyle filters and an Islamic etiquette screen. Its app-store listing describes selfie and ID verification, photo visibility controls, chaperone/Wali participation, voice/video and safety support. These are vendor descriptions; AMMB should benchmark the actual member journey, regional availability and current plan gates.
+- **Pure Matrimony:** public feature material emphasizes detailed profiles, intentional search rather than swiping, structured membership-based messaging and optional Wali participation. Its terms describe 18+ eligibility, verified Wali accounts, member permission and the ability to restrict/remove Wali access. This is a useful benchmark for delegated access and consent revocation, not proof of a universal best practice.
+- **SingleMuslim:** retain as a major competitor in the global benchmark set. Current public pricing/features were not independently established in this research pass; do not copy historical prices or infer current plan entitlements.
+- **Spouse.ng (Nigeria):** public pricing page shows free registration/discoverability and one-time NGN plans, including Standard (NGN 10,500 / 30 days / 15 profiles), Premium (NGN 22,500 / 30 days / 35 profiles), Unlimited (NGN 185,000 / 180 days or NGN 275,000 / 365 days) and ELITE (NGN 550,000 / 365 days). It markets Wali/family review, privacy/discretion and genotype-aware matching. The site explicitly says genotype safeguards are based on declared information, not medical verification; AMMB must not describe such self-declaration as clinical screening.
+- **Connect-Nikah (South Africa):** public page advertises free and R99/30-day Premium tiers, Wali dashboard, optional chaperone mode, structured first contact, multi-dimensional matching and optional ID verification. These claims require independent usability, security and safeguarding checks before using as feature-parity evidence.
+- **Linking Hearts (South Africa):** public page describes private, human-guided matchmaking without public profiles or member photographs, with technology-assisted compatibility shortlisting and human review. It represents a concierge/private-bureau model distinct from self-service apps.
+- **Nikah.com South Africa:** public page advertises mobile-verified profiles, search, direct communication and notifications. Independently validate active regional operations, support and current pricing.
+- **JoDate:** public page markets African and diaspora matchmaking, profile verification, family-assisted introductions, search filters and post-match wedding services. Its visible directory includes multiple faith categories, so it is a broader African matrimony competitor rather than a Muslim-only service.
+- **LoveHabibi:** public African Muslim marriage pages show pan-African discovery and diaspora reach. It is a broader cross-community discovery competitor; verify current safety controls and whether its experience is marriage-first or mixed-intent in each market.
+
+### Market sizing evidence and caution
+
+A commercial market-research publisher estimates the global online-dating market at USD 12.1 billion in 2025 and USD 13.0 billion in 2026, projecting USD 21.4 billion by 2033. This is a third-party estimate of the broad online-dating category, not the Muslim marriage segment, Africa-only addressable market, or AMMB serviceable obtainable market. Do not use it as AMMB's TAM without independent methodology, country-level smartphone/connectivity, adult Muslim population, willingness-to-pay and competitive penetration research.
+
+### AMMB product differentiation hypotheses to test
+
+1. **Pan-African and diaspora chapter network:** country-level trust, local language/cultural context, and cross-border matching with explicit jurisdiction controls.
+2. **Consent-governed Wali/family participation:** granular roles, time-limited scopes, member-controlled visibility, audit history and reliable revocation.
+3. **Human-led safety and moderation:** transparent evidence review, independent appeals, safeguarding escalation and no automated final adverse decisions.
+4. **Privacy-first discovery:** private-by-default photos and profile fields, controlled disclosure and safe structured introductions.
+5. **Verified, explainable matching:** distinguish declared attributes from independently verified evidence; publish understandable match factors and fairness checks.
+6. **Community and service ecosystem:** chapters, events, counselors and vetted service providers, without allowing commercial partners to access member data by default.
+7. **Transparent local pricing:** country-specific payment methods, taxes/refunds and no deceptive auto-renewal; validate willingness to pay before setting prices.
+
+### Research gaps and next validation
+
+- Obtain dated screenshots or archived evidence for competitor price/plan changes; test logged-out and sandbox member journeys where lawful.
+- Interview members, families, Walis, imams, matchmakers and safeguarding practitioners in representative East, West, North and Southern African markets and diaspora communities.
+- Estimate addressable demand bottom-up by country and acquisition channel; separate Muslim marriage intent from general dating-app usage.
+- Validate competitor claims for identity proofing, moderation response, privacy controls, accessibility and Wali revocation.
+- Conduct local counsel review of pricing, refunds, subscriptions, consumer disclosures, privacy, profiling and international transfers before country launch.
+- Keep market claims, vendor claims, measured outcomes and legal conclusions in separate evidence fields.
+
+### Sources checked
+
+1. Muzz, Muslim matrimony: https://muzz.com/us/en/muslim-matrimony/
+2. Muzz Google Play listing: https://play.google.com/store/apps/details?id=com.muzmatch.muzmatchapp
+3. Pure Matrimony feature comparison: https://purematrimony.com/blog/feature-by-feature-where-pure-matrimony-takes-a-different-approach
+4. Pure Matrimony terms: https://purematrimony.com/terms-and-conditions
+5. Pure Matrimony privacy policy: https://purematrimony.com/privacy-policy
+6. Spouse.ng pricing: https://spouse.ng/pricing
+7. Spouse.ng about: https://spouse.ng/about
+8. Connect-Nikah South Africa: https://connect-nikah.co.za/
+9. Linking Hearts South Africa: https://linkinghearts.co.za/
+10. Nikah.com South Africa: https://za.nikah.com/
+11. JoDate: https://www.jodate.com/
+12. LoveHabibi African Muslim marriage: https://www.lovehabibi.com/marriage/african-muslim-marriage/
+13. Grand View Research, online dating market report: https://www.grandviewresearch.com/industry-analysis/online-dating-market-report
+
+**Research status:** competitor landscape refresh added; not a complete competitor audit, user research programme, verified pricing database, market sizing study or legal clearance.
