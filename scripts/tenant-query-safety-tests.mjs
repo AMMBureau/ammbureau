@@ -513,3 +513,41 @@ test('tenant aggregation and filters reject functions and custom class instances
   assert.equal(hasUnsafeTenantFilter({ value: () => true }), true);
   assert.equal(hasUnsafeTenantFilter({ createdAt: new Date('2026-12-01T00:00:00.000Z') }), false);
 });
+
+
+test('tenant query safety accepts valid Date scalars using intrinsic brand validation only', () => {
+  let overrideInvoked = false;
+  const hostile = new Date('2026-12-01T00:00:00.000Z');
+  for (const key of ['getTime', 'valueOf', Symbol.toPrimitive]) {
+    Object.defineProperty(hostile, key, {
+      configurable: true,
+      value() {
+        overrideInvoked = true;
+        throw new Error('hostile Date conversion executed');
+      },
+    });
+  }
+
+  assert.equal(hasUnsafeTenantFilter({ createdAt: hostile }), false);
+  assert.equal(hasUnsafeTenantAggregation([{ $match: { createdAt: hostile } }]), false);
+  assert.equal(hasUnsafeTenantUpdate({ $set: { createdAt: hostile } }), false);
+  assert.equal(overrideInvoked, false);
+});
+
+test('tenant query safety rejects invalid Date scalars and Date proxies', () => {
+  const invalid = new Date(Number.NaN);
+  for (const key of ['getTime', 'valueOf', Symbol.toPrimitive]) {
+    Object.defineProperty(invalid, key, {
+      configurable: true,
+      value() { return 0; },
+    });
+  }
+  const proxy = new Proxy(new Date('2026-12-01T00:00:00.000Z'), {});
+
+  assert.equal(hasUnsafeTenantFilter({ createdAt: invalid }), true);
+  assert.equal(hasUnsafeTenantAggregation([{ $match: { createdAt: invalid } }]), true);
+  assert.equal(hasUnsafeTenantUpdate({ $set: { createdAt: invalid } }), true);
+  assert.equal(hasUnsafeTenantFilter({ createdAt: proxy }), true);
+  assert.equal(hasUnsafeTenantAggregation([{ $match: { createdAt: proxy } }]), true);
+  assert.equal(hasUnsafeTenantUpdate({ $set: { createdAt: proxy } }), true);
+});
