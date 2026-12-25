@@ -551,3 +551,8 @@ The current recovered backlog has **97 requirement rows**, not 97 independently 
 ## Round491 — tenant-wide model bulk-write bypass protection (24 December 2026)
 
 Merged PR #521 extends explicit Mongoose Model.bulkWrite/Model.bulkSave denial from six lifecycle models to every tenant-owned model using the shared tenant-isolation plugin. The ineffective bulkWrite middleware hook is no longer treated as enforcement. Direct driver/collection writes and live MongoDB acceptance remain outstanding. See [Round491 report](docs/ROUND491_TENANT_WIDE_MODEL_BULK_WRITE_BYPASS_PROTECTION_2026-12-24.md).
+
+
+## Round588 — data-rights lifecycle date-integrity hardening (24 December 2026)
+
+PR #587 merged at `7909a35cefa8c1c0d7a4b8127af8e5ae3743a2a4` after exact-head CI passed. PR #588 proposes intrinsic Date validation and numeric chronology comparisons for data-rights lifecycle evidence; its focused local suite passed 13/13 and exact-head CI is pending. These policy safeguards do not establish complete authenticated workflows or live runtime acceptance. See [Round588 report](docs/ROUND588_WHOLE_ECOSYSTEM_CONTINUATION_AND_DATA_RIGHTS_DATE_INTEGRITY_AUDIT_2026-12-24.md), [global research register](docs/AMMB_GLOBAL_ECOSYSTEM_RESEARCH_AND_IMPLEMENTATION_REGISTER.md) and [implementation status](docs/IMPLEMENTATION_STATUS.md). All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
