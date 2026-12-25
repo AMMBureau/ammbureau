@@ -28,7 +28,8 @@ export function transitionTenant(record, command, actor, context = {}) {
   requireAudit(context);
   const now = context.now ?? new Date().toISOString();
   requireText(now, "now");
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const parsedNow = Date.parse(now);
+  if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
   const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
 
   switch (command?.type) {
