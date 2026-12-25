@@ -1,3 +1,5 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
+
 const STAFF = new Set(["safety-officer", "safety-admin"]);
 const ACTIONS = new Set(["warning", "temporary-restriction", "content-removal", "account-suspension", "no-action"]);
 
@@ -23,13 +25,17 @@ function requireStatus(record, allowed) {
  * Authentication, tenant scoping, evidence storage and independent review are server duties.
  */
 export function transitionSafetyCase(record, command, actor, context = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_SAFETY_CASE");
+  assertPlainDataRecord(record, "safety_case");
+  assertPlainDataRecord(command, "safety_case_command");
+  assertPlainDataRecord(actor, "safety_case_actor");
+  assertPlainDataRecord(context, "safety_case_context");
   for (const field of ["id", "tenantId", "reporterId", "subjectId", "status"]) requireText(record[field], field);
   requireText(actor?.id, "actor_id");
   requireAudit(context);
   const now = context.now ?? new Date().toISOString();
   requireText(now, "now");
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const parsedNow = Date.parse(now);
+  if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
   const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
 
   switch (command?.type) {
