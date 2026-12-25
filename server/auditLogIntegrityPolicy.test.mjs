@@ -12,6 +12,16 @@ test("rejects mutation and deletion operations",()=>{
  assert.throws(()=>assertAuditLogMutationForbidden(),/AUDIT_LOG_APPEND_ONLY_MUTATION_FORBIDDEN/);
 });
 
+test("accepts only the literal new-document state for audit event creation", () => {
+  for (const isNew of [false, undefined, null, 0, 1, "true", {}, []]) {
+    assert.throws(
+      () => assertAuditLogSaveAllowed(isNew),
+      /AUDIT_LOG_APPEND_ONLY_MUTATION_FORBIDDEN/,
+    );
+  }
+  assert.equal(assertAuditLogSaveAllowed(true), true);
+});
+
 test("audit model blocks the legacy findOneAndRemove query deletion path", async () => {
  const { readFile } = await import("node:fs/promises");
  const source = await readFile(new URL("./models/AuditLog.ts", import.meta.url), "utf8");
