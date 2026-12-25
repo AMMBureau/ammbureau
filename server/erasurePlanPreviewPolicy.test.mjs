@@ -86,7 +86,7 @@ test("erasure preview rejects hostile and revoked Proxy records without leaking 
   assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(new Proxy({$set:{blockers:["hold"]}},handler)),/ERASURE_PLAN_QUERY_UPDATE_INVALID/);
  }
  const revoked=Proxy.revocable([...safe.approvals],{});revoked.revoke();
- assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:revoked.proxy}),/ERASURE_PLAN_APPROVALS_ARRAY_INVALID/);
+ assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:revoked.proxy}),/ERASURE_PLAN_APPROVALS_INVALID/);
  const nested=Proxy.revocable(["hold"],{});nested.revoke();
- assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:nested.proxy}}),/ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID/);
+ assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:nested.proxy}}),/ERASURE_PLAN_QUERY_UPDATE_OBJECT_INVALID/);
 });
