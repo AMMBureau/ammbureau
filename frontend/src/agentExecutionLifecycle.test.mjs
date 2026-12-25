@@ -546,3 +546,23 @@ test("agent run approval state must be explicit and consistent with its lifecycl
     reasonCode: "MEMBER_REQUEST",
   }), /AGENT_APPROVAL_STATE_INVALID/);
 });
+
+
+test("agent execution input boundary normalizes hostile and revoked Proxy inspection failures", () => {
+  const handlers = [
+    { getPrototypeOf() { throw new Error("trap"); } },
+    { ownKeys() { throw new Error("trap"); } },
+    { getOwnPropertyDescriptor() { throw new Error("trap"); } },
+  ];
+  for (const handler of handlers) {
+    const hostile = new Proxy({ ...request() }, handler);
+    assert.throws(() => createAgentRun(hostile, requester, { ...ctx, policyDecision: "allow" }), {
+      name: "TypeError", message: "INVALID_AGENT_REQUEST",
+    });
+  }
+  const revoked = Proxy.revocable({ ...request() }, {});
+  revoked.revoke();
+  assert.throws(() => createAgentRun(revoked.proxy, requester, { ...ctx, policyDecision: "allow" }), {
+    name: "TypeError", message: "INVALID_AGENT_REQUEST",
+  });
+});
