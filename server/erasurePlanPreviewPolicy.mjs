@@ -42,7 +42,7 @@ export function assertNoErasurePlanExecutionQueryUpdate(update){
   if(Array.isArray(v)){
    if(Object.getPrototypeOf(v)!==Array.prototype)throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID");
    const keys=Reflect.ownKeys(v);
-   if(keys.some(k=>k!=="length"&&(typeof k!=="string"||!/^(0|[1-9]\\d*)$/.test(k))))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID");
+   if(keys.some(k=>k!=="length"&&(typeof k!=="string"||!/^(0|[1-9]\d*)$/.test(k))))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID");
    for(let i=0;i<v.length;i++){const d=Object.getOwnPropertyDescriptor(v,String(i));if(!d||!Object.hasOwn(d,"value")||!d.enumerable)throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");inspect(d.value);}
    seen.delete(v);return;
   }
