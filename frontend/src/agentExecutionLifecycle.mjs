@@ -65,6 +65,11 @@ export function transitionAgentRun(run, command, actor, context = {}) {
   for (const key of ["id", "tenantId", "requestedBy", "toolName", "risk", "status", "idempotencyKey"]) text(run[key], key);
   if (!RISKS.has(run.risk)) throw new Error("INVALID_AGENT_RISK");
   if (!STATUSES.has(run.status)) throw new Error("INVALID_AGENT_STATUS");
+  if (typeof run.approvalRequired !== "boolean") throw new Error("INVALID_AGENT_APPROVAL_REQUIRED");
+  const hasApproval = run.approval !== undefined && run.approval !== null;
+  if (hasApproval && run.approvalRequired !== true) throw new Error("AGENT_APPROVAL_STATE_INVALID");
+  if (run.status === "awaiting_approval" && (run.approvalRequired !== true || hasApproval)) throw new Error("AGENT_APPROVAL_STATE_INVALID");
+  if (run.status === "queued" && run.approvalRequired === true && !hasApproval) throw new Error("AGENT_APPROVAL_STATE_INVALID");
   scope(run, actor); audit(context);
   const timestamp = now(context);
   const next = { ...run, updatedAt: timestamp, lastAuditEventId: context.auditEventId };
