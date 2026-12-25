@@ -1,3 +1,5 @@
+import { assertPlainDataRecord } from "./plainDataContract.mjs";
+
 const REVIEWERS = new Set(["profile-reviewer", "profile-admin"]);
 const VISIBILITY = new Set(["private", "members", "same_chapter", "introduced_only"]);
 const EDITABLE_FIELDS = new Set(["displayName", "biography", "languages", "country", "region", "maritalStatus", "education", "occupation", "marriagePreferences", "photoReferences"]);
@@ -17,14 +19,18 @@ function member(record, actor) {
  * audit are enforced by trusted server services.
  */
 export function transitionMemberProfile(profile, command, actor, context = {}) {
-  if (!profile || typeof profile !== "object" || Array.isArray(profile)) throw new TypeError("INVALID_MEMBER_PROFILE");
+  assertPlainDataRecord(profile, "member_profile");
+  assertPlainDataRecord(command, "member_profile_command");
+  assertPlainDataRecord(actor, "member_profile_actor");
+  assertPlainDataRecord(context, "member_profile_context");
   for (const key of ["id", "tenantId", "memberId", "status", "visibility"]) text(profile[key], key);
   if (!VISIBILITY.has(profile.visibility)) throw new Error("INVALID_PROFILE_VISIBILITY");
   text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
   if (actor.tenantId !== profile.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   audit(context);
   const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const parsedNow = Date.parse(now);
+  if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
   const next = { ...profile, updatedAt: now, lastAuditEventId: context.auditEventId };
   switch (command?.type) {
     case "save-draft": {
