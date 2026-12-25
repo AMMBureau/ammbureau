@@ -39,3 +39,15 @@ test("accepts valid Date values in ordinary query updates",()=>{
  assert.equal(assertNoNotificationOutboxLifecycleQueryUpdate({$set:{displayedAt:new Date("2026-01-01T00:00:00.000Z")}}),true);
  assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:{displayedAt:new Date("invalid")}}),/DATE_INVALID/);
 });
+
+test("rejects lifecycle record accessors without invoking getters",()=>{
+ let getterInvoked=false;
+ const record={...base};
+ Object.defineProperty(record,"emailStatus",{enumerable:true,get(){getterInvoked=true;throw new Error("getter must not execute");}});
+ assert.throws(()=>assertNotificationOutboxLifecycle(record),/LIFECYCLE_FIELD_INVALID:emailStatus/);
+ assert.equal(getterInvoked,false);
+});
+
+test("accepts dense multi-item arrays in ordinary nested query updates",()=>{
+ assert.equal(assertNoNotificationOutboxLifecycleQueryUpdate({$set:{tags:["one","two","three"]}}),true);
+});
