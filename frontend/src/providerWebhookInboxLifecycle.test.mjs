@@ -78,3 +78,26 @@ test("webhook timestamps reject coercible objects and boxed strings without invo
   }, { leaseId: "lease-1", maxAttempts: 3 }), /INVALID_NEXT_ATTEMPT_AT/);
   assert.equal(coercions, 0);
 });
+
+
+test("webhook lifecycle rejects accessor-backed nested leases before reading lease fields", () => {
+  let calls = 0;
+  const queued = receive();
+  const claimed = step(queued, "claim", { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { maxAttempts: 3 });
+  const hostileLease = Object.defineProperty({ id: "lease-1", workerId: worker.id }, "expiresAt", {
+    enumerable: true, get() { calls += 1; return "2026-12-20T12:05:00.000Z"; },
+  });
+  assert.throws(() => step({ ...claimed, lease: hostileLease }, "complete", { domainReceiptRef: "receipt-1" }, { leaseId: "lease-1" }), /ACCESSOR_WEBHOOK_LEASE_REJECTED/);
+  assert.equal(calls, 0);
+});
+
+test("webhook lifecycle requires canonical UTC timestamps for intake and transitions", () => {
+  for (const now of ["2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "December 20, 2026"]) {
+    assert.throws(() => receive({ now }), /INVALID_NOW/);
+  }
+  const queued = receive();
+  for (const nextAttemptAt of ["2026-12-20T12:02:00Z", "2026-12-20T12:02:00+00:00", "December 20, 2026"]) {
+    assert.throws(() => step(queued, "claim", { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:05:00.000Z" }, { nextAttemptAt, maxAttempts: 3 }), /INVALID_NEXT_ATTEMPT_AT/);
+  }
+  assert.throws(() => step(queued, "claim", { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:05:00Z" }, { maxAttempts: 3 }), /INVALID_LEASE_EXPIRES_AT/);
+});
