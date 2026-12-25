@@ -338,3 +338,8 @@ A commercial market-research publisher estimates the global online-dating market
 ## Round589 — notification outbox nested Date integrity and global status refresh — 24 December 2026
 
 [Round589 report](./ROUND589_WHOLE_ECOSYSTEM_STATUS_AND_NOTIFICATION_OUTBOX_DATE_AUDIT_2026-12-24.md) records PR #588 merged at `b2080652c7dbd39efd775d39b476f2113a96067e` and PR #589 merged at `b299bbbcd9abc5dc4ef79728a3f7307884119afb`. PR #589 hardens recursive notification-outbox query-update Date inspection with intrinsic Date validation and regression tests; all four exact-head workflows passed and the focused suite passed 11/11. This does not implement the notification worker or transactional delivery lifecycle. The 18-domain research baseline, 16 delivery tracks, open recovery/runtime work and production NO-GO status remain unchanged.
+
+
+## Round592 — global research and tenant-query safety update — 24 December 2026
+
+[Round592 report](./ROUND592_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_TENANT_QUERY_AUDIT_2026-12-24.md) records PR #591 merged at `a8782410abc18d814dc41369645703eab7f124bf` after all five exact-head workflows passed. Tenant query filter, aggregation and update validation now checks Date scalars with intrinsic Date operations and rejects invalid Date instances and Date proxies. The report refreshes the 18-domain research map, current source/build boundary, archive-recovery caveats, 97-requirement crosswalk status, open parallel work and the branch-protection/production gates. No full-stack or runtime acceptance is claimed.
