@@ -934,3 +934,8 @@ PR #570 (`fix/frontend-member-block-tenant-mismatch-deny`) adds frontend bilater
 ## Round565 — member-block hardening and merge checkpoint — 24 December 2026
 
 [Round565 checkpoint](./ROUND565_MEMBER_BLOCK_HARDENING_AND_MERGE_CHECKPOINT_2026-12-24.md) records PR #570 (cross-tenant frontend block evidence fail-closed), PR #571 (live ecosystem audit and implementation baseline) and PR #572 (accessor/custom-prototype-safe block revocation) as merged. PR #572 passed all five exact-head workflows before merge. These are policy/helper and documentation improvements, not complete server-side block route/worker enforcement or live multi-tenant runtime acceptance. Main at checkpoint: `d0dba19c3493f74baca43ecf62f83d6228e33b60`. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
+
+
+## Round566 — whole-ecosystem global research and live implementation audit — 24 December 2026
+
+[Round566 report](./ROUND566_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_LIVE_AUDIT_2026-12-24.md) records the fresh main audit at `480fe223be70cf6cf5bb9a685bcfeee151e4672b` (729 recursive tree entries), 18 research domains and 16 delivery tracks. It documents the directly inspected preview-only `App.tsx`, frontend-only package manifest/no root `package.json`, selected server policy/model foundations, merged PRs #570–#573, and open PR #574 as pending validation at audit time. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO. Branch-protection status could not be freshly read because the GitHub integration returned 403.
