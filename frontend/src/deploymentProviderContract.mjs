@@ -1,4 +1,4 @@
-const ENVIRONMENTS = new Set(["development", "staging", "production"]);
+const ENVIRONMENTS = new Set(["development", "test", "staging", "preview", "production"]);
 const CAPABILITIES = new Set(["deploy", "environment-sync", "custom-domain", "rollback", "backup", "restore"]);
 const REFERENCE = /^(secret|config):\/\/[A-Za-z0-9._/-]+$/;
 

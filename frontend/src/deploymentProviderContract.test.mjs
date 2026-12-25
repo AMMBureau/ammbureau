@@ -245,3 +245,22 @@ test("deployment capability arrays reject non-enumerable numeric elements", () =
     requiredCapabilities: hiddenRequiredCapabilities,
   }), adapter), /INVALID_REQUIRED_CAPABILITIES/);
 });
+
+
+test("deployment environment catalogue includes development, test, staging, preview and production", () => {
+  for (const environment of ["development", "test", "staging", "preview"]) {
+    const plan = createDeploymentPlan(input({
+      environment,
+      configurationReferences: {
+        DATABASE_URL: `secret://tenant-1/${environment}/database-url`,
+        APP_ORIGIN: `config://tenant-1/${environment}/app-origin`,
+      },
+    }), adapter, {
+      now: "2026-12-25T12:00:00.000Z",
+    });
+    assert.equal(plan.environment, environment);
+    assert.equal(plan.executionState, "planned");
+    assert.equal(plan.changeWindowId, null);
+  }
+  assert.throws(() => createDeploymentPlan(input({ environment: "qa" }), adapter), /INVALID_ENVIRONMENT/);
+});
