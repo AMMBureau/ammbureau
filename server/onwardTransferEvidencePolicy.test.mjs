@@ -61,3 +61,16 @@ test("rejects sparse, accessor-backed and oversized edge collections", () => {
   assert.throws(() => assertOnwardTransferEvidence([accessor], "UG"), /ONWARD_TRANSFER_EDGE_INVALID/);
   assert.throws(() => assertOnwardTransferEvidence(Array(51).fill(edge()), "UG"), /ONWARD_TRANSFER_EDGES_INVALID/);
 });
+test("uses intrinsic Date validation without invoking overridden conversion methods", () => {
+  let calls = 0;
+  const hostile = new Date("2026-12-10T12:00:00.000Z");
+  hostile.getTime = () => { calls += 1; throw new Error("getTime override executed"); };
+  hostile.valueOf = () => { calls += 1; throw new Error("valueOf override executed"); };
+  hostile[Symbol.toPrimitive] = () => { calls += 1; throw new Error("primitive override executed"); };
+  assert.equal(assertOnwardTransferEvidence([{ ...edge(), approvedAt: hostile }], "UG"), true);
+  assert.equal(calls, 0);
+  const invalid = new Date(Number.NaN);
+  invalid.getTime = () => { calls += 1; return Date.parse("2026-12-10T12:00:00.000Z"); };
+  assert.throws(() => assertOnwardTransferEvidence([{ ...edge(), approvedAt: invalid }], "UG"), /ONWARD_TRANSFER_APPROVED_AT_INVALID/);
+  assert.equal(calls, 0);
+});
