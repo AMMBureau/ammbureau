@@ -129,3 +129,21 @@ A post-merge push-workflow lookup for the merge commit returned no runs at the t
 The open issue queue still includes the root build blocker (#6), complete frontend recovery (#91), 97-requirement acceptance mapping (#47), transactional audit/outbox (#32), authenticated transfer registry and egress enforcement (#453), privacy review integration (#420), MAC (#110), MAD cleanup (#4), agent (#90) and Telegram (#103). These remain separate workstreams; a documentation merge does not close or downgrade them.
 
 Execution order within the parallel programme: (a) preserve and reconcile authentic source and requirement provenance; (b) recover the complete root dependency/build graph without fabricating manifests; (c) continue independently testable security/lifecycle changes with exact-head checks; (d) add integration tests for database, storage, routes and workers as authentic source becomes available; and (e) keep deployment, secret provisioning, member-data processing and production activation behind explicit security and acceptance gates. All requirement statuses remain UNVERIFIED until requirement-specific evidence is recorded.
+
+
+## 11. Round603 follow-up — direct canonical source-tree reinspection
+
+**Date:** 24 December 2026  
+**Base:** canonical `main` after PR #602 merge `db3a1d3be2b4e512e42e61f4dec61ed3d68d2460`
+
+A fresh GitHub Contents/Git Trees inspection corrects and sharpens the source inventory:
+
+- Repository root contains `.github/`, `docs/`, `frontend/`, `recovery/`, `scripts/`, and `server/`, plus `.gitignore`, `README.md`, and `RECOVERY_STATUS.md`. A root `package.json` was not present in the root listing.
+- The `frontend/` tree contains 84 entries, including its own `package.json`, `package-lock.json`, React/Vite/TypeScript application entry points, `src/App.tsx`, 24 named lifecycle modules with tests, navigation/accessibility/country tests and a 249-entry country/territory catalogue documented in prior rounds. This is a real frontend preview workspace, not a fully integrated recovered application.
+- The `server/` tree contains 70 entries: selected policy modules and tests, Mongoose models, tenant context/query helpers, data-rights review policy and tests, notification outbox lifecycle policy and tests, cross-border transfer assessment adapter/policy and related tests. It does **not** contain the complete authenticated server bootstrap, route/controller graph, service orchestration and worker runtime needed for end-to-end acceptance.
+- `server/dataRightsReviewPolicy.mjs` enforces distinct reviewer/subject identity and actor/request tenant equality as a pure policy primitive. `server/models/DataRightsRequest.ts` also rejects document-level self-review/self-approval and requires reviewer/approver separation. The policy's own contract requires authenticated actor identity and persisted subject/tenant identity from trusted server context. No complete route/service/worker wiring or live runtime evidence was found in this tree inspection. Issue #420 was updated with this more precise evidence and remains open.
+- The notification outbox model/policy lifecycle validation remains source-level only. There is still no verified transactional business-write/outbox coupling, dispatcher/worker execution or provider delivery. Issue #32 remains open.
+
+This inventory means it would be inaccurate to say the repository has no frontend or no server files. The accurate status is: substantial isolated frontend preview and selected backend security/model foundations exist; the full integrated authenticated product and reproducible root build remain outstanding. Tree presence is not runtime acceptance. PR #602 post-merge recovery-governance run 51746509769 passed; this verifies the recovery-governance workflow only, not the application build or runtime.
+
+Production remains **NO-GO**. All 97 requirements remain UNVERIFIED — NOT ACCEPTED pending requirement-specific source, test, integration and operational evidence.
