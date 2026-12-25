@@ -515,3 +515,34 @@ test("agent lifecycle accepts only canonical UTC ISO timestamps for authority de
     leaseId: "lease-noncanonical", leaseExpiresAt: "2026-02-30T12:10:00.000Z",
   }, { killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true }), /INVALID_AGENT_LEASE/);
 });
+
+
+test("persisted approval state cannot be downgraded to bypass a required approval", () => {
+  const pending = createAgentRun({ ...request(), risk: "deployment" }, requester, { ...ctx, policyDecision: "approval_required" });
+  const approved = step(pending, "approve", approver, { approvalId: "approval-state-integrity", expiresAt: "2026-12-20T12:20:00.000Z" });
+  const downgraded = { ...approved, approvalRequired: false };
+  assert.throws(() => step(downgraded, "start", worker, {
+    leaseId: "lease-approval-state", leaseExpiresAt: "2026-12-20T12:10:00.000Z",
+  }, {
+    killSwitchEnabled: false, policyDecision: "allow", budgetReserved: true,
+    approvalVerified: true, approvalId: "approval-state-integrity",
+  }), /AGENT_APPROVAL_STATE_INVALID/);
+});
+
+test("agent run approval state must be explicit and consistent with its lifecycle status", () => {
+  const queued = createAgentRun(request(), requester, { ...ctx, policyDecision: "allow" });
+  const missingFlag = { ...queued };
+  delete missingFlag.approvalRequired;
+  assert.throws(() => step(missingFlag, "cancel", requester, { reasonCode: "MEMBER_REQUEST" }), /INVALID_AGENT_APPROVAL_REQUIRED/);
+
+  const pending = createAgentRun({ ...request(), risk: "deployment" }, requester, { ...ctx, policyDecision: "approval_required" });
+  assert.throws(() => step({ ...pending, approval: { id: "unexpected" } }, "cancel", requester, {
+    reasonCode: "MEMBER_REQUEST",
+  }), /AGENT_APPROVAL_STATE_INVALID/);
+  assert.throws(() => step({ ...queued, approval: { id: "orphaned-approval" } }, "cancel", requester, {
+    reasonCode: "MEMBER_REQUEST",
+  }), /AGENT_APPROVAL_STATE_INVALID/);
+  assert.throws(() => step({ ...pending, status: "queued" }, "cancel", requester, {
+    reasonCode: "MEMBER_REQUEST",
+  }), /AGENT_APPROVAL_STATE_INVALID/);
+});
