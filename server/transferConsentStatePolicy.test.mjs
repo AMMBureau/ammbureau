@@ -98,7 +98,7 @@ test("uses intrinsic Date validation without invoking overridden conversion meth
   const hostile = new Date("2026-12-01T00:00:00.000Z");
   hostile.getTime = () => { calls += 1; throw new Error("getTime override executed"); };
   hostile.valueOf = () => { calls += 1; throw new Error("valueOf override executed"); };
-  hostile[Symbol.toPrimitive] = () => { calls += 1; throw new Error("primitive override executed"); };
+  Object.defineProperty(hostile, Symbol.toPrimitive, { configurable: true, value() { calls += 1; throw new Error("primitive override executed"); } });
   assert.equal(assertTransferConsentLifecycle({ ...valid(), capturedAt: hostile }), true);
   assert.equal(calls, 0);
   const invalid = new Date(Number.NaN);
