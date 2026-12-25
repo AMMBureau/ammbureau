@@ -62,3 +62,21 @@ test("tenant lifecycle rejects inherited and accessor-backed decision records be
   assert.throws(() => transitionTenant(base(), { type: "activate" }, admin, { ...context, readiness: accessorReadiness }), /ACCESSOR_TENANT_READINESS_REJECTED/);
   assert.equal(getterCalls, 0);
 });
+
+
+test("tenant lifecycle requires canonical UTC timestamps for every transition", () => {
+  for (const invalidNow of [
+    "2026-12-20T12:00:00Z",
+    "2026-12-20T12:00:00+00:00",
+    "2026-02-30T12:00:00.000Z",
+    "December 20, 2026",
+  ]) {
+    assert.throws(() => transitionTenant(base(), { type: "activate" }, admin, {
+      ...context, now: invalidNow, readiness,
+    }), /INVALID_NOW/);
+  }
+  const active = transitionTenant(base(), { type: "activate" }, admin, {
+    ...context, readiness,
+  });
+  assert.equal(active.activatedAt, now);
+});
