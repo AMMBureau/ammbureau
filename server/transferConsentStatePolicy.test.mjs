@@ -93,3 +93,16 @@ test("rejects malformed, inherited and accessor-backed consent state", () => {
   assert.throws(() => assertTransferConsentLifecycle(accessor), /TRANSFER_CONSENT_STATE_INVALID/);
   assert.equal(calls, 0);
 });
+test("uses intrinsic Date validation without invoking overridden conversion methods", () => {
+  let calls = 0;
+  const hostile = new Date("2026-12-01T00:00:00.000Z");
+  hostile.getTime = () => { calls += 1; throw new Error("getTime override executed"); };
+  hostile.valueOf = () => { calls += 1; throw new Error("valueOf override executed"); };
+  Object.defineProperty(hostile, Symbol.toPrimitive, { configurable: true, value() { calls += 1; throw new Error("primitive override executed"); } });
+  assert.equal(assertTransferConsentLifecycle({ ...valid(), capturedAt: hostile }), true);
+  assert.equal(calls, 0);
+  const invalid = new Date(Number.NaN);
+  invalid.getTime = () => { calls += 1; return 0; };
+  assert.throws(() => assertTransferConsentLifecycle({ ...valid(), capturedAt: invalid }), /TRANSFER_CONSENT_CAPTURED_AT_INVALID/);
+  assert.equal(calls, 0);
+});
