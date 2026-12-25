@@ -50,21 +50,34 @@ export function areMembersBlocked(blocks, tenantId, memberA, memberB) {
   // This helper is a deny gate: malformed or incomplete evidence must never
   // be interpreted as proof that no block exists.
   if (!Array.isArray(blocks) || ![tenantId, memberA, memberB].every((v) => typeof v === "string" && v.trim())) return true;
+  if (Object.getPrototypeOf(blocks) !== Array.prototype) return true;
+  const arrayKeys = Reflect.ownKeys(blocks);
+  if (arrayKeys.some((key) => key !== "length" &&
+      (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key)))) return true;
   for (let index = 0; index < blocks.length; index += 1) {
     const item = Object.getOwnPropertyDescriptor(blocks, String(index));
-    if (!item || !Object.hasOwn(item, "value")) return true;
+    if (!item || !Object.hasOwn(item, "value") || !item.enumerable) return true;
     const block = item.value;
     if (!block || typeof block !== "object" || Array.isArray(block)) return true;
+    const prototype = Object.getPrototypeOf(block);
+    if (prototype !== Object.prototype && prototype !== null) return true;
+    const recordKeys = Reflect.ownKeys(block);
+    if (recordKeys.some((key) => typeof key !== "string" ||
+        !Object.getOwnPropertyDescriptor(block, key)?.enumerable ||
+        !Object.hasOwn(Object.getOwnPropertyDescriptor(block, key), "value"))) return true;
     const values = Object.create(null);
     for (const field of ["status", "tenantId", "blockerMemberId", "blockedMemberId"]) {
       const descriptor = Object.getOwnPropertyDescriptor(block, field);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || typeof descriptor.value !== "string" || descriptor.value.trim() === "") return true;
       values[field] = descriptor.value;
     }
+    // A tenant mismatch means the caller supplied records outside the
+    // authenticated tenant scope. Never treat that evidence as clearance.
+    if (values.tenantId !== tenantId) return true;
     // Only the two documented lifecycle states can establish a clear result.
     // Unknown/future states require an explicit policy update, not implicit clearance.
     if (values.status !== "active" && values.status !== "revoked") return true;
-    if (values.status === "active" && values.tenantId === tenantId &&
+    if (values.status === "active" &&
       ((values.blockerMemberId === memberA && values.blockedMemberId === memberB) ||
        (values.blockerMemberId === memberB && values.blockedMemberId === memberA))) return true;
   }
