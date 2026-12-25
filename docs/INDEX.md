@@ -866,3 +866,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round592 — whole-ecosystem research and tenant-query audit
 - [Round592 report](./ROUND592_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_TENANT_QUERY_AUDIT_2026-12-24.md) — 18 research domains, current implementation/build boundary, archive recovery caveats, 97-requirement evidence, open parallel work and PR #591 verification.
+
+
+## Round595 — whole-ecosystem global research refresh (24 December 2026)
+- [Round595 report](./ROUND595_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_REFRESH_2026-12-24.md) — Kenya AI/PET/cross-border guidance, Uganda, UK and EU/EEA transfer research, competitor public snapshots, engineering implications, PR #593 exact-head verification and remaining delivery tracks.
