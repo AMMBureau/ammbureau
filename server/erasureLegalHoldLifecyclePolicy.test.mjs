@@ -29,3 +29,14 @@ test("rejects invalid Date instances using the intrinsic timestamp operation",()
  Object.defineProperty(value.createdAt,"getTime",{value(){throw new Error("must not invoke override");}});
  assert.throws(()=>assertErasureLegalHoldLifecycle(value),/ERASURE_HOLD_CREATED_AT_INVALID/);
 });
+
+test("requires creation timestamp for every legal hold state",()=>{
+ const missing={active:true};
+ assert.throws(()=>assertErasureLegalHoldLifecycle(missing),/ERASURE_HOLD_CREATED_AT_REQUIRED/);
+ const releasedWithoutCreation={...released()};
+ delete releasedWithoutCreation.createdAt;
+ assert.throws(()=>assertErasureLegalHoldLifecycle(releasedWithoutCreation),/ERASURE_HOLD_CREATED_AT_REQUIRED/);
+});
+test("rejects oversized release actor identities",()=>{
+ assert.throws(()=>assertErasureLegalHoldLifecycle({...released(),releasedBy:"a".repeat(129)}),/ERASURE_HOLD_RELEASE_ACTOR_INVALID/);
+});
