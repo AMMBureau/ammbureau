@@ -43,7 +43,7 @@ test("member profile lifecycle rejects inherited and accessor-backed inputs with
   const inherited = Object.assign(Object.create({ tenantId: "tenant-1" }), { id: "profile-1", memberId: "member-1", status: "draft", visibility: "private" });
   assert.throws(() => step(inherited, "save-draft", { changedFields: ["biography"] }), /INVALID_MEMBER_PROFILE_RECORD/);
   const hostile = Object.defineProperty({ id: "profile-1", tenantId: "tenant-1", memberId: "member-1", status: "draft", visibility: "private" }, "status", { enumerable: true, get() { calls += 1; return "draft"; } });
-  assert.throws(() => step(hostile, "save-draft", { changedFields: ["biography"] }), /ACCESSOR_MEMBER_PROFILE_RECORD_REJECTED/);
+  assert.throws(() => step(hostile, "save-draft", { changedFields: ["biography"] }), /ACCESSOR_MEMBER_PROFILE_REJECTED/);
   assert.equal(calls, 0);
 });
 
