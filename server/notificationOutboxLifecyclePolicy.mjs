@@ -10,6 +10,17 @@ function readLifecycleValue(record,key){
  if(!descriptor||!Object.hasOwn(descriptor,"value")||!descriptor.enumerable)throw new TypeError(`NOTIFICATION_OUTBOX_LIFECYCLE_FIELD_INVALID:${key}`);
  return descriptor.value;
 }
+function readOptionalLifecycleValue(record,key){
+ const descriptor=Object.getOwnPropertyDescriptor(record,key);
+ if(!descriptor)return undefined;
+ if(!Object.hasOwn(descriptor,"value")||!descriptor.enumerable)throw new TypeError(`NOTIFICATION_OUTBOX_LIFECYCLE_FIELD_INVALID:${key}`);
+ return descriptor.value;
+}
+function isValidOptionalDate(value){
+ if(value==null)return true;
+ if(!(value instanceof Date))return false;
+ try{return Number.isFinite(Date.prototype.getTime.call(value));}catch{return false;}
+}
 function inspect(value,seen){
  if(value===null||typeof value!=="object")return;
  if(value instanceof Date){
@@ -57,6 +68,10 @@ export function assertNotificationOutboxLifecycle(record){
  const leaseToken=readLifecycleValue(record,"emailLeaseToken");
  const sentAt=readLifecycleValue(record,"emailSentAt");
  const errorCode=readLifecycleValue(record,"emailErrorCode");
+ const lastAttemptAt=readOptionalLifecycleValue(record,"emailLastAttemptAt");
+ const nextAttemptAt=readOptionalLifecycleValue(record,"emailNextAttemptAt");
+ if(!isValidOptionalDate(lastAttemptAt))throw new Error("NOTIFICATION_OUTBOX_LAST_ATTEMPT_DATE_INVALID");
+ if(!isValidOptionalDate(nextAttemptAt))throw new Error("NOTIFICATION_OUTBOX_NEXT_ATTEMPT_DATE_INVALID");
  if(!STATUSES.has(status))throw new Error("NOTIFICATION_OUTBOX_STATUS_INVALID");
  if(!Number.isSafeInteger(attempts)||attempts<0)throw new Error("NOTIFICATION_OUTBOX_ATTEMPTS_INVALID");
  const lease=typeof leaseToken==="string"&&leaseToken.length>0;
