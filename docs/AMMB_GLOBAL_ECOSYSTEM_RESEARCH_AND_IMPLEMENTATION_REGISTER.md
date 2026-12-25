@@ -324,3 +324,7 @@ A commercial market-research publisher estimates the global online-dating market
 13. Grand View Research, online dating market report: https://www.grandviewresearch.com/industry-analysis/online-dating-market-report
 
 **Research status:** competitor landscape refresh added; not a complete competitor audit, user research programme, verified pricing database, market sizing study or legal clearance.
+
+## Round583 — whole-ecosystem global research and implementation checkpoint — 24 December 2026
+
+[Round583 report](./ROUND583_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_IMPLEMENTATION_CHECKPOINT_2026-12-24.md) consolidates the 18 research domains, Africa/diaspora jurisdiction groups, competitor benchmark, cross-border/AI research implications, 16 delivery tracks, implementation evidence and release blockers. PR #580 merged at `f1ab8cbc0c603d83aa80dffdfe3ded90b7b00578` (MAC test/preview environment contract; five exact-head checks passed). PR #581 merged at `a90a0e9cd319c5b988a594ddc231645b19bbb1f9` (strict persisted transfer-consent revocation identity validation; five exact-head checks passed). PR #582 merged at `e2d37e91f623095c0fc3d13b75a724c516d6d078` after all four exact-head checks passed; it adds strict string validation for data-rights subject/reviewer/approver identities and regression tests against hostile coercion. These are isolated contract/policy changes, not complete route/service/worker or runtime acceptance. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
