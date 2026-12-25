@@ -57,7 +57,12 @@ export function claimNotification(record, workerId, options = {}) {
   if (record.attempts !== undefined) attemptCount(record.attempts);
   if (["delivered", "dead"].includes(record.status)) throw new Error("NOTIFICATION_TERMINAL");
   if (record.status === "leased" && parseTime(record.leaseUntil, "lease_until") > nowMs) throw new Error("NOTIFICATION_ALREADY_LEASED");
-  if (record.status === "failed" && record.nextAttemptAt && parseTime(record.nextAttemptAt, "next_attempt_at") > nowMs) throw new Error("RETRY_NOT_DUE");
+  if (record.status === "failed") {
+    // Failed records must retain an explicit retry deadline. Treat a missing or
+    // malformed deadline as corrupt persisted state rather than retrying early.
+    if (record.nextAttemptAt === undefined || record.nextAttemptAt === null) throw new Error("INVALID_NEXT_ATTEMPT_AT");
+    if (parseTime(record.nextAttemptAt, "next_attempt_at") > nowMs) throw new Error("RETRY_NOT_DUE");
+  }
   if (!["queued", "failed", "leased"].includes(record.status)) throw new Error("INVALID_NOTIFICATION_STATE");
   const attempts = record.attempts ?? 0;
   if (attempts >= maxAttempts) throw new Error("MAX_ATTEMPTS_REACHED");
