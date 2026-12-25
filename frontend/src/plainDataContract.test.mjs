@@ -9,7 +9,7 @@ test("plain data record rejects proxy traps without leaking trap exceptions", ()
     { getOwnPropertyDescriptor() { throw new Error("trap"); } },
   ];
   for (const handler of traps) {
-    assert.throws(() => assertPlainDataRecord(new Proxy({}, handler), "actor"), {
+    assert.throws(() => assertPlainDataRecord(new Proxy({ id: "actor-1" }, handler), "actor"), {
       name: "TypeError", message: "INVALID_ACTOR_RECORD",
     });
   }
