@@ -22,7 +22,13 @@ export function assertErasurePlanPreviewOnly(record){
  const approvals=readData(record,"approvals");
  if(approvals!=null&&!Array.isArray(approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_INVALID");
  if(Array.isArray(approvals)){
-  for(const approval of approvals){
+  if(Object.getPrototypeOf(approvals)!==Array.prototype)throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_INVALID");
+  const keys=Reflect.ownKeys(approvals);
+  if(keys.some(key=>key!=="length"&&(typeof key!=="string"||!/^(0|[1-9]\d*)$/.test(key))))throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_INVALID");
+  for(let index=0;index<approvals.length;index++){
+   const entry=Object.getOwnPropertyDescriptor(approvals,String(index));
+   if(!entry||!Object.hasOwn(entry,"value")||!entry.enumerable)throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_ENTRY_INVALID");
+   const approval=entry.value;
    if(!plain(approval))throw new Error("ERASURE_PLAN_APPROVAL_EVIDENCE_INVALID");
    const approverId=readData(approval,"approverId","ERASURE_PLAN_APPROVAL_FIELD_INVALID");
    const approvedAt=readData(approval,"approvedAt","ERASURE_PLAN_APPROVAL_FIELD_INVALID");
