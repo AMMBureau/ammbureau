@@ -4,7 +4,7 @@ function deny(reason) {
   return Object.freeze({ decision: "deny", reason });
 }
 
-function isTimestamp(value) { return typeof value === "string" && Number.isFinite(Date.parse(value)); }
+function isTimestamp(value) { if (typeof value !== "string") return false; const parsed = Date.parse(value); return Number.isFinite(parsed) && new Date(parsed).toISOString() === value; }
 function nonEmpty(value) { return typeof value === "string" && value.trim() !== ""; }
 
 function isPlainDataRecord(value) {

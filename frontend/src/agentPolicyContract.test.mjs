@@ -190,3 +190,30 @@ test("agent policy rejects invalid risk entries and budget policy values", () =>
 test("approval-required flag cannot be smuggled through boxed or coercible boolean values", () => {
   assert.equal(evaluateAgentAction(action({ requireHumanApproval: new Boolean(true) }), policy(), context).reason, "INVALID_ACTION");
 });
+
+
+test("approval timestamps require canonical UTC ISO and reject normalized calendar dates", () => {
+  const proposed = action({ toolName: "introduction.create", risk: "privileged", idempotencyKey: "once" });
+  const approval = {
+    status: "approved", requestId: "request-1", tenantId: "tenant-a", actorId: "agent-a",
+    toolName: "introduction.create", risk: "privileged", idempotencyKey: "once",
+    approvedBy: "human-reviewer", expiresAt: "2026-12-20T13:00:00.000Z",
+  };
+  for (const expiresAt of [
+    "2026-12-20T13:00:00+00:00",
+    "2026-12-20T15:00:00.000+02:00",
+    "2026-02-30T13:00:00.000Z",
+    "2026-12-20",
+  ]) {
+    assert.equal(
+      evaluateAgentAction(proposed, policy(), { ...context, approval: { ...approval, expiresAt } }).reason,
+      "APPROVAL_EXPIRED_OR_INVALID",
+    );
+  }
+  for (const now of ["2026-12-20T12:00:00+00:00", "2026-02-30T12:00:00.000Z"]) {
+    assert.equal(
+      evaluateAgentAction(proposed, policy(), { ...context, now, approval }).reason,
+      "APPROVAL_EXPIRED_OR_INVALID",
+    );
+  }
+});
