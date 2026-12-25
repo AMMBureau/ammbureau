@@ -43,14 +43,22 @@ function inspect(value, protectedFields, seen) {
     if (path.some(part => protectedFields.has(part))) {
       throw new Error("LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE");
     }
-    if (key === "$rename" && isPlain(descriptor.value)) {
+    if (key === "$rename") {
+      if (!isPlain(descriptor.value)) {
+        throw new TypeError("LIFECYCLE_UPDATE_RENAME_MAP_INVALID");
+      }
       for (const destinationKey of Reflect.ownKeys(descriptor.value)) {
+        if (typeof destinationKey !== "string") {
+          throw new TypeError("LIFECYCLE_UPDATE_RENAME_MAP_INVALID");
+        }
         const destination = Object.getOwnPropertyDescriptor(descriptor.value, destinationKey);
         if (!destination || !Object.hasOwn(destination, "value") || !destination.enumerable) {
           throw new TypeError("LIFECYCLE_UPDATE_ACCESSOR_INVALID");
         }
-        if (typeof destination.value === "string" &&
-            destination.value.split(".").some(part => protectedFields.has(part))) {
+        if (typeof destination.value !== "string") {
+          throw new TypeError("LIFECYCLE_UPDATE_RENAME_DESTINATION_INVALID");
+        }
+        if (destination.value.split(".").some(part => protectedFields.has(part))) {
           throw new Error("LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE");
         }
       }
