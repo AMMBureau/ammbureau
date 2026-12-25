@@ -70,6 +70,24 @@ function toPlainMemberRecord(member) {
   return member;
 }
 
+function isValidDiscoveryValue(field, value) {
+  if (field === 'age') return Number.isInteger(value) && value >= 18 && value <= 100;
+  if (field === 'gender') return ['female', 'male', 'other', 'prefer_not_to_say'].includes(value);
+  const limits = {
+    country: 80,
+    region: 80,
+    language: 60,
+    bio: 2000,
+    deenValues: 1000,
+    familyBackground: 1000,
+    marriageGoals: 1000,
+  };
+  const maxLength = limits[field];
+  return Number.isInteger(maxLength)
+    && typeof value === 'string'
+    && value.length <= maxLength;
+}
+
 function ownBoolean(record, key) {
   const entry = readOwnData(record, key);
   return entry.valid && entry.value === true;
@@ -123,7 +141,7 @@ export function projectDiscoverableMember(member) {
     if (!optedIn) continue;
 
     const value = readOwnData(source, field);
-    if (value.valid && value.present && value.value !== undefined) result[field] = value.value;
+    if (value.valid && value.present && isValidDiscoveryValue(field, value.value)) result[field] = value.value;
   }
 
   return Object.fromEntries(Object.entries(result).filter(([, value]) => value !== undefined));
