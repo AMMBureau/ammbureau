@@ -157,3 +157,11 @@ test('discovery projection accepts values within the member schema domain', () =
     gender: 'prefer_not_to_say', country: 'Kenya', language: 'Swahili', bio: '',
   });
 });
+
+
+test('Member persistence schema rejects fractional ages to match registration and profile validation', () => {
+  const model = fs.readFileSync(new URL('../server/models/Member.ts', import.meta.url), 'utf8');
+  assert.match(model, /age:\s*\{[^}]*min:\s*18[^}]*max:\s*100[^}]*validator:\s*Number\.isInteger/);
+  const validation = fs.readFileSync(new URL('../server/validation.ts', import.meta.url), 'utf8');
+  assert.match(validation, /age:z\.number\(\)\.int\(\)\.min\(18\)\.max\(100\)/);
+});
