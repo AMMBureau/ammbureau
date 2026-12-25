@@ -34,3 +34,23 @@ test("tenant, expiry and audit boundaries fail closed", () => {
   assert.equal(step({ ...base(), expiresAt: "2026-12-19T12:00:00.000Z" }, "expire", { id: "system", tenantId: "tenant-1", role: "system" }).status, "expired");
   assert.throws(() => transitionVerificationCase(base(), { type: "start-review" }, reviewer, { now: context.now }), /INVALID_AUDIT_EVENT_ID/);
 });
+
+
+test("verification lifecycle rejects inherited and accessor-backed inputs without invoking getters", () => {
+  let calls = 0;
+  const inherited = Object.assign(Object.create({ tenantId: "tenant-1" }), base());
+  assert.throws(() => step(inherited, "start-review", reviewer), /INVALID_VERIFICATION_CASE_RECORD/);
+  const hostile = Object.defineProperty(base(), "status", { enumerable: true, get() { calls += 1; return "submitted"; } });
+  assert.throws(() => step(hostile, "start-review", reviewer), /ACCESSOR_VERIFICATION_CASE_REJECTED/);
+  assert.equal(calls, 0);
+});
+
+test("verification lifecycle rejects hostile commands and noncanonical UTC timestamps", () => {
+  let calls = 0;
+  const command = Object.defineProperty({ type: "start-review" }, "type", { enumerable: true, get() { calls += 1; return "start-review"; } });
+  assert.throws(() => transitionVerificationCase(base(), command, reviewer, context), /ACCESSOR_VERIFICATION_COMMAND_REJECTED/);
+  assert.equal(calls, 0);
+  for (const now of ["2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "December 20, 2026"]) {
+    assert.throws(() => transitionVerificationCase(base(), { type: "start-review" }, reviewer, { ...context, now }), /INVALID_NOW/);
+  }
+});
