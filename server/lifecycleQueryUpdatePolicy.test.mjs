@@ -91,3 +91,42 @@ test("allows dense multi-element arrays in unrelated lifecycle metadata updates"
     true,
   );
 });
+
+
+test("rejects malformed lifecycle $rename maps and invalid destinations", () => {
+  const customPrototypeMap = Object.assign(Object.create({ inherited: "approvedAt" }), { note: "safe" });
+  assert.throws(
+    () => assertNoDataRightsLifecycleQueryUpdate({ $rename: customPrototypeMap }),
+    /LIFECYCLE_UPDATE_RENAME_MAP_INVALID/,
+  );
+
+  const nonStringDestination = { note: 42 };
+  assert.throws(
+    () => assertNoDataRightsLifecycleQueryUpdate({ $rename: nonStringDestination }),
+    /LIFECYCLE_UPDATE_RENAME_DESTINATION_INVALID/,
+  );
+
+  const symbolDestination = { note: "safe" };
+  symbolDestination[Symbol("hidden")] = "approvedAt";
+  assert.throws(
+    () => assertNoLegalHoldLifecycleQueryUpdate({ $rename: symbolDestination }),
+    /LIFECYCLE_UPDATE_RENAME_MAP_INVALID/,
+  );
+
+  let getterCalls = 0;
+  const accessorDestination = {};
+  Object.defineProperty(accessorDestination, "note", {
+    enumerable: true,
+    get() { getterCalls += 1; return "active"; },
+  });
+  assert.throws(
+    () => assertNoLegalHoldLifecycleQueryUpdate({ $rename: accessorDestination }),
+    /LIFECYCLE_UPDATE_ACCESSOR_INVALID/,
+  );
+  assert.equal(getterCalls, 0);
+
+  assert.throws(
+    () => assertNoLegalHoldLifecycleQueryUpdate({ $rename: { note: "nested.releasedAt" } }),
+    /LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE/,
+  );
+});
