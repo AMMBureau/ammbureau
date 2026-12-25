@@ -285,3 +285,20 @@ Search architecture must keep the primary database as source of truth and use a 
 Current evidence remains: no global profile index/indexer, authenticated global query endpoint, regional query router, multilingual analyzer pipeline, ranking/fairness benchmark, deletion propagation worker or live search UI integration has been established. Global search is therefore **specified, not implemented**.
 
 The same remediation adds canonical UTC validation to the saved-search lifecycle clock, rejecting parseable but noncanonical timestamps. This is helper-level input hardening; it does not add live search functionality.
+
+
+## Round631 research refresh — AI agent security standard update — 25 December 2026
+
+The OWASP AI Security Verification Standard has advanced beyond the earlier Round624 reference to **AISVS v1.01**, the current stable release observed in the official OWASP project repository. The v1.01 release reports 213 active chapter requirements across 12 chapters, plus 69 Appendix C secure-coding requirements. The release adds and revises controls relevant to agentic orchestration and MCP security. AMMB's prior reference to v1.0 is retained as historical context only; new crosswalks should use version-qualified identifiers such as `v1.01-C9.2.1`.
+
+Engineering consequences for AMMB's AI agent, MAC, Telegram and tenant-isolated RAG tracks:
+- Enforce per-tool quotas/timeouts and per-execution recursion, token and spend budgets at runtime.
+- Block privileged or irreversible actions until explicit, verifiable approval is obtained; bind approval to complete canonical action parameters and execution context.
+- Enforce fine-grained tool and parameter authorization outside the model; re-evaluate authority at each privileged operation and ensure delegated authority cannot exceed the delegator's current authority.
+- Keep secrets and approval keys outside model-visible context and isolate the authorization decision point from agent execution.
+- Reassess MCP credential binding, request integrity, endpoint-bound consent, proxy authorization isolation and tool discovery scoping against v1.01.
+- Test retrieval and vector-store authorization using the end-user context, not merely a broad service account.
+
+Sources (official): OWASP AISVS project documentation https://owasp.org/projects/artificial-intelligence-security-verification-standard-aisvs-docs/ ; immutable/release notes https://github.com/OWASP/AISVS/releases ; AISVS v1.01 C9 agentic controls https://github.com/OWASP/AISVS/blob/main/1.01/en/0x10-C09-Orchestration-and-Agentic-Action.md ; AISVS repository/version policy https://github.com/OWASP/AISVS.
+
+This is a research baseline update, not evidence that AMMB meets AISVS. Agent runtime, tool policy enforcement, RAG isolation and MCP integration remain subject to implementation and independent testing.
