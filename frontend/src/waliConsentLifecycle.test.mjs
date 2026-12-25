@@ -31,6 +31,21 @@ test("member can revoke consent and all granted scopes are cleared", () => {
   assert.deepEqual(revoked.grantedScopes, []);
   assert.equal(hasWaliConsent(revoked, "review-introductions"), false);
 });
+test("Wali invitee can withdraw their own consent; unrelated actors cannot revoke", () => {
+  const pending = step(base(), "send", member, { scopes: ["review-introductions", "coordinate-meetings"] });
+  const accepted = step(pending, "accept", wali, { scopes: ["review-introductions"] });
+  const withdrawn = step(accepted, "revoke", wali);
+  assert.equal(withdrawn.status, "revoked");
+  assert.deepEqual(withdrawn.grantedScopes, []);
+  assert.equal(withdrawn.revokedBy, wali.id);
+  assert.equal(hasWaliConsent(withdrawn, "review-introductions"), false);
+
+  const stillPending = step(base(), "send", member, { scopes: ["review-introductions"] });
+  assert.throws(
+    () => step(stillPending, "revoke", { id: "stranger", tenantId: "tenant-1", role: "member" }),
+    /CONSENT_PARTICIPANT_REQUIRED/,
+  );
+});
 test("invitee may decline; system may expire only after the deadline", () => {
   const pending = step(base(), "send", member, { scopes: ["receive-safety-notices"] });
   assert.equal(step(pending, "decline", wali).status, "declined");
