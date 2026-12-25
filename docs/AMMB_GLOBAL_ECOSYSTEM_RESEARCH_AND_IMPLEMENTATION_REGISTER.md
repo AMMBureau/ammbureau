@@ -228,3 +228,31 @@ The ICO's international-transfer guidance updated 15 January 2026 uses a three-s
 ### Scope and review caveat
 
 These sources establish specific research findings for Kenya, Uganda and the UK; they do not establish that every AMMB data flow is lawful or that every country in the target geography has been reviewed. The EU/EEA, Tanzania, Rwanda, Burundi, Nigeria, Ghana, Senegal, Côte d'Ivoire, North/Southern Africa, US, Canada and Gulf jurisdictions remain separate country-by-country work items. Legal status, regulator decisions, commencement and adequacy notices must be rechecked immediately before each launch and material processing change.
+
+
+## 9. East African regional transfer framework — status update (24 December 2026)
+
+The East African Community's 23 November 2026 announcement confirms that Partner-State experts met in Moshi from 17–21 November to advance a proposed EAC Bill on Cross-Border Data Flows and Data Protection. The meeting produced a legislative scheme and the Secretariat was tasked with further clause-by-clause drafting and consolidation by 15 February 2027. The announcement describes a bill in development, not an enacted regional transfer permission or an operative adequacy decision.
+
+The EAC's 25 June 2026 announcement had described a proposed regional Cross-Border Data Flows Framework undergoing validation by Partner-State experts. Taken together, these announcements show active regional harmonisation work but do not displace current national transfer laws.
+
+**AMMB implementation consequence:** do not implement an EAC-approved shortcut or assume free-flowing data between EAC states. Keep country-specific legal rule sets and recipient/onward-recipient assessments active until an applicable regional instrument is formally adopted, enters into force, is implemented where required, and its interaction with national laws is confirmed by counsel. The transfer registry should support versioned regional rules without treating proposals or draft bills as effective law.
+
+### East African operating assumptions requiring verification
+
+- Kenya, Uganda, Tanzania, Rwanda and Burundi must each have a separately versioned legal rule set and regulator/evidence record.
+- Rwanda's prior-approval and authorization requirements must be assessed separately; do not infer that a regional proposal removes them.
+- Uganda's regulation 30 requires explicit analysis of third-country onward transfers where the personal data was processed abroad under that provision.
+- Hosting, backups, support access, telemetry, fraud services, messaging, AI inference and subprocessors are distinct data-flow edges.
+- Each flow needs an identified controller/processor role, purpose, data category, destination, legal basis, safeguard, recipient contract, onward-transfer condition and reassessment trigger.
+- A regional framework may later simplify evidence reuse, but should not erase country-specific restrictions or the need to assess third-country transfers.
+
+### Sources
+
+1. EAC Secretariat, *EAC Advances Regional Framework for Trusted Cross-Border Data Flows and Data Protection*, 23 November 2026: https://www.eac.int/eadrip-news-updates/3625-eac-advances-regional-framework-for-trusted-cross-border-data-flows-and-data-protection
+2. EAC Secretariat, *EAC advances development of Regional Framework for Secure Cross-Border Data Flows*, 25 June 2026: https://www.eac.int/eadrip-news-updates/3554-eac-advances-development-of-regional-framework-for-secure-cross-border-data-flows-to-power-east-africa-s-digital-economy
+3. Uganda, *Data Protection and Privacy Regulations, 2021*, regulation 30: https://pdpo.go.ug/media/2022/03/Data_Protection_and_Privacy_Regulations-2021.pdf
+
+### Evidence boundary
+
+This is a research status update based on EAC Secretariat announcements. It is not a legal opinion, proof of enactment, commencement, ratification or national implementation. Recheck the EAC Gazette, national gazettes and regulator notices before relying on any future regional framework.
