@@ -968,3 +968,8 @@ PR #570 (`fix/frontend-member-block-tenant-mismatch-deny`) adds frontend bilater
 - The 97-requirement traceability register remains UNVERIFIED — NOT ACCEPTED; structural QA previously identified 45 rows without dedicated acceptance tests.
 - Main branch protection is reported disabled; connected GitHub integration cannot configure it. Issue #1 requires repository administrator action.
 - Production remains **NO-GO**. See Round592 report for 18 research domains, 16 tracks, open blockers and acceptance requirements.
+
+
+## Round595 — global research and active engineering status — 24 December 2026
+
+[Round595 report](./ROUND595_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_REFRESH_2026-12-24.md) records current primary-source legal/AI-transfer research and competitor snapshots. PR #593 merged at `ddae008afe59cc1ba778a4ec572fd79006479299` after exact-head tenant-query safety, frontend build and tenant-isolation/privacy/recovery-governance workflows passed. It hardens the shared query policy but does not establish route/worker coverage or live multi-tenant runtime acceptance. The frontend remains preview-level; all 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
