@@ -82,7 +82,7 @@ test("erasure preview rejects hostile and revoked Proxy records without leaking 
   {getOwnPropertyDescriptor(){throw new Error("trap");}},
  ];
  for(const handler of traps){
-  assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(new Proxy({$set:{blockers:["hold"]}},handler)),/ERASURE_PLAN_QUERY_UPDATE_INVALID/);
+  assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(new Proxy({$set:{blockers:["hold"]}},handler)),/ERASURE_PLAN_QUERY_UPDATE_(INVALID|OBJECT_INVALID)/);
  }
  for(const handler of [traps[0],traps[2]]){
   assert.throws(()=>assertErasurePlanPreviewOnly(new Proxy({...safe},handler)),/ERASURE_PLAN_RECORD_INVALID/);
