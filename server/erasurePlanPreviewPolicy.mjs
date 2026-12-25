@@ -24,7 +24,7 @@ export function assertErasurePlanPreviewOnly(record){
  if(Array.isArray(approvals)){
   if(Object.getPrototypeOf(approvals)!==Array.prototype)throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_INVALID");
   const keys=Reflect.ownKeys(approvals);
-  if(keys.some(key=>key!=="length"&&(typeof key!=="string"||!/^(0|[1-9]\\d*)$/.test(key))))throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_INVALID");
+  if(keys.some(key=>key!=="length"&&(typeof key!=="string"||!/^(0|[1-9]\d*)$/.test(key))))throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_INVALID");
   for(let index=0;index<approvals.length;index++){
    const entry=Object.getOwnPropertyDescriptor(approvals,String(index));
    if(!entry||!Object.hasOwn(entry,"value")||!entry.enumerable)throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_ENTRY_INVALID");
