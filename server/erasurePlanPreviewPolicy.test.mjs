@@ -41,3 +41,18 @@ test("rejects sparse, accessor-backed and custom-property query-update arrays", 
   custom.extra = true;
   assert.throws(() => assertNoErasurePlanExecutionQueryUpdate({ $set: { blockers: custom } }), /ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID/);
 });
+
+test("rejects accessor-backed top-level erasure evidence without invoking getters", () => {
+  const hostile = { ...safe };
+  Object.defineProperty(hostile, "status", { enumerable: true, get() { throw new Error("status getter executed"); } });
+  assert.throws(() => assertErasurePlanPreviewOnly(hostile), /ERASURE_PLAN_FIELD_INVALID:status/);
+});
+
+test("rejects accessor-backed nested approval evidence without invoking getters", () => {
+  const approval = { approvedAt: new Date() };
+  Object.defineProperty(approval, "approverId", { enumerable: true, get() { throw new Error("approver getter executed"); } });
+  assert.throws(() => assertErasurePlanPreviewOnly({ ...safe, approvals: [approval] }), /ERASURE_PLAN_APPROVAL_FIELD_INVALID:approverId/);
+  const timestamp = { approverId: "actor" };
+  Object.defineProperty(timestamp, "approvedAt", { enumerable: true, get() { throw new Error("timestamp getter executed"); } });
+  assert.throws(() => assertErasurePlanPreviewOnly({ ...safe, approvals: [timestamp] }), /ERASURE_PLAN_APPROVAL_FIELD_INVALID:approvedAt/);
+});
