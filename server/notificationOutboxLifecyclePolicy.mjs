@@ -50,11 +50,14 @@ function inspect(value,seen){
   const descriptor=Object.getOwnPropertyDescriptor(value,key);
   if(!descriptor||!Object.hasOwn(descriptor,"value")||!descriptor.enumerable)throw new TypeError("OUTBOX_UPDATE_ACCESSOR_INVALID");
   if(key.split(".").some(part=>PROTECTED.has(part)))throw new Error("NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN");
-  if(key==="$rename"&&plain(descriptor.value)){
+  if(key==="$rename"){
+   if(!plain(descriptor.value))throw new TypeError("OUTBOX_RENAME_MAP_INVALID");
    for(const destination of Reflect.ownKeys(descriptor.value)){
+    if(typeof destination!=="string")throw new TypeError("OUTBOX_RENAME_MAP_INVALID");
     const target=Object.getOwnPropertyDescriptor(descriptor.value,destination);
     if(!target||!Object.hasOwn(target,"value")||!target.enumerable)throw new TypeError("OUTBOX_UPDATE_ACCESSOR_INVALID");
-    if(typeof target.value==="string"&&target.value.split(".").some(part=>PROTECTED.has(part)))throw new Error("NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN");
+    if(typeof target.value!=="string")throw new TypeError("OUTBOX_RENAME_DESTINATION_INVALID");
+    if(target.value.split(".").some(part=>PROTECTED.has(part)))throw new Error("NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN");
    }
   }
   inspect(descriptor.value,seen);
