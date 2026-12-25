@@ -922,3 +922,10 @@ PR #545 merged at `94f0fbb325968288c04983e2e1a2bd26413ca7cb` after all five exac
 ## Round520 — frontend operational boundary audit — 24 December 2026
 
 See [Round520 frontend operational boundary audit](./ROUND520_FRONTEND_OPERATIONAL_BOUNDARY_AUDIT_2026-12-24.md). Inspection of the integrated `frontend/src/App.tsx` confirms the current application is a preview shell: tenant context and live APIs are disconnected, role selection is preview-only, Discover country choices are browser-local and preview-only, and non-Discover module destinations render generic pending-integration panels. Lifecycle contract modules/tests exist for many planned domains, but their presence does not prove authenticated UI/API/worker integration. The report separates navigation/contract foundations from operational features and defines the next safe integration sequence. No production data or configuration was changed. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
+
+
+## Round564 — live ecosystem audit and parallel continuation — 24 December 2026
+
+[Round564 live audit](./ROUND564_LIVE_ECOSYSTEM_AUDIT_AND_PARALLEL_CONTINUATION_2026-12-24.md) re-read the connected repository and records the exact audited main commit `df74500485b1277dc85f4888cbe0d6066ecb2b21` and 727-entry recursive tree. The current source boundary remains an isolated React/Vite preview workspace plus selected server policy/model foundations; root dependency graph and complete authenticated server bootstrap/routes/services/workers are absent. The global register retains 18 research domains and 16 parallel delivery tracks. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
+
+PR #570 (`fix/frontend-member-block-tenant-mismatch-deny`) adds frontend bilateral-block fail-closed handling for tenant-mismatched evidence and malformed/custom array or record shapes, with regression tests. Its frontend build/test workflow was queued at this checkpoint; it is not yet validated or merged. The PR does not establish server-route/worker integration or live multi-tenant acceptance.
