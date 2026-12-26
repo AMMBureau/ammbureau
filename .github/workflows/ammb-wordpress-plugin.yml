@@ -35,6 +35,7 @@ jobs:
           find integrations/wordpress/ammb-connect -name "*.php" -print0 | xargs -0 -n1 php -l
       - name: Install WordPress Coding Standards
         run: |
+          composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
           composer global require --no-interaction --prefer-dist wp-coding-standards/wpcs:^3.2
           phpcs --config-set installed_paths "$(composer global config home)/vendor/wp-coding-standards/wpcs"
       - name: Check WordPress Coding Standards
