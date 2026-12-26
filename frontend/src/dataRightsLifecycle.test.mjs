@@ -238,3 +238,44 @@ test("an omitted evaluation clock uses a canonical server timestamp", () => {
   assert.equal(new Date(result.updatedAt).toISOString(), result.updatedAt);
   assert.equal(Number.isFinite(Date.parse(result.updatedAt)), true);
 });
+
+
+test("data-rights lifecycle snapshots request, command, actor and context before policy reads", () => {
+  let reads = 0;
+  const hostile = (value) => new Proxy(value, {
+    get() { reads += 1; throw new Error("get trap invoked"); },
+  });
+  const result = transitionDataRightsRequest(
+    hostile(request("access")),
+    hostile({ type: "start-review" }),
+    hostile(officer),
+    hostile({ now }),
+  );
+  assert.equal(result.status, "identity-review");
+  assert.equal(result.reviewedBy, officer.id);
+  assert.equal(reads, 0);
+});
+
+test("data-rights lifecycle normalizes revoked and hostile Proxy inspection failures", () => {
+  const revoked = Proxy.revocable(request("access"), {});
+  revoked.revoke();
+  assert.throws(
+    () => transitionDataRightsRequest(revoked.proxy, { type: "start-review" }, officer, { now }),
+    /INVALID_REQUEST_RECORD/,
+  );
+
+  const hostileContext = new Proxy({ now }, {
+    getOwnPropertyDescriptor() { throw new Error("descriptor trap"); },
+  });
+  assert.throws(
+    () => transitionDataRightsRequest(request("access"), { type: "start-review" }, officer, hostileContext),
+    /INVALID_CONTEXT_RECORD/,
+  );
+
+  const revokedCommand = Proxy.revocable({ type: "start-review" }, {});
+  revokedCommand.revoke();
+  assert.throws(
+    () => transitionDataRightsRequest(request("access"), revokedCommand.proxy, officer, { now }),
+    /INVALID_COMMAND_RECORD/,
+  );
+});
