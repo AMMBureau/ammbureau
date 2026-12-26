@@ -28,5 +28,9 @@ jobs:
       - name: Lint plugin PHP
         run: |
           find integrations/wordpress/ammb-connect -name "*.php" -print0 | xargs -0 -n1 php -l
+      - name: Check Gutenberg block JavaScript and metadata
+        run: |
+          node --check integrations/wordpress/ammb-connect/blocks/portal/index.js
+          node -e "JSON.parse(require('node:fs').readFileSync('integrations/wordpress/ammb-connect/blocks/portal/block.json', 'utf8'))"
       - name: Bootstrap smoke test
         run: php integrations/wordpress/ammb-connect/tests/smoke.php

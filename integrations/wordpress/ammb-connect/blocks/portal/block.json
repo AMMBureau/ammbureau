@@ -1,0 +1,28 @@
+{
+  "apiVersion": 2,
+  "name": "ammb-connect/portal",
+  "title": "AMMB Portal",
+  "category": "widgets",
+  "icon": "heart",
+  "description": "Display a public AMMB information panel and approved portal link.",
+  "textdomain": "ammb-connect",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Africa Muslim Marriage Bureau"
+    },
+    "message": {
+      "type": "string",
+      "default": "AMMB is developing a trusted, consent-led marriage-introduction ecosystem. Member services are not yet available through this website."
+    },
+    "label": {
+      "type": "string",
+      "default": "Visit AMMB"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  }
+}

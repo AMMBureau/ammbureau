@@ -9,6 +9,7 @@ define( 'ABSPATH', __DIR__ . '/' );
 
 $GLOBALS['ammb_test_hooks']     = array();
 $GLOBALS['ammb_test_shortcodes'] = array();
+$GLOBALS['ammb_test_blocks'] = array();
 
 function add_action( $hook, $callback ) {
 	$GLOBALS['ammb_test_hooks'][] = $hook;
@@ -16,6 +17,10 @@ function add_action( $hook, $callback ) {
 
 function add_shortcode( $tag, $callback ) {
 	$GLOBALS['ammb_test_shortcodes'][ $tag ] = $callback;
+}
+
+function register_block_type( $name, $args = array() ) {
+	$GLOBALS['ammb_test_blocks'][ $name ] = $args;
 }
 
 require_once dirname( __DIR__ ) . '/includes/class-plugin.php';
