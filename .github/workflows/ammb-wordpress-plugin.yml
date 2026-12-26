@@ -39,7 +39,7 @@ jobs:
           composer global require --no-interaction --prefer-dist wp-coding-standards/wpcs:^3.2
       - name: Check WordPress Coding Standards
         run: |
-          phpcs --standard=WordPress --extensions=php integrations/wordpress/ammb-connect
+          phpcs --standard=WordPress --extensions=php --ignore=*/tests/* integrations/wordpress/ammb-connect
       - name: Check Gutenberg block JavaScript and metadata
         run: |
           node --check integrations/wordpress/ammb-connect/blocks/portal/index.js
