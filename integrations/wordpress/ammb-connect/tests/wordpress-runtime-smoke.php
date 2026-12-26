@@ -5,7 +5,7 @@
  * @package AMMBConnect
  */
 
-if ( ! defined( 'ABSPATH' ) || ! class_exists( '\\AMMB\\Connect\\Plugin' ) ) {
+if ( ! defined( 'ABSPATH' ) || ! class_exists( '\AMMB\Connect\Plugin' ) ) {
 	fwrite( STDERR, "AMMB Connect was not loaded by WordPress.\n" );
 	exit( 1 );
 }
@@ -20,7 +20,7 @@ if ( ! WP_Block_Type_Registry::get_instance()->is_registered( 'ammb-connect/port
 	exit( 1 );
 }
 
-$unsafe_output = \\AMMB\\Connect\\Plugin::render_shortcode(
+$unsafe_output = \AMMB\Connect\Plugin::render_shortcode(
 	array(
 		'title'   => '<script>alert(1)</script>',
 		'message' => '<img src=x onerror=alert(1)>',
@@ -48,10 +48,10 @@ add_filter(
 );
 
 update_option(
-	\\AMMB\\Connect\\Plugin::OPTION_NAME,
+	\AMMB\Connect\Plugin::OPTION_NAME,
 	array( 'portal_url' => 'https://portal.ammb.example/members' )
 );
-$allowed_output = \\AMMB\\Connect\\Plugin::render_shortcode();
+$allowed_output = \AMMB\Connect\Plugin::render_shortcode();
 
 if ( false === strpos( $allowed_output, 'href="https://portal.ammb.example/members"' ) ) {
 	fwrite( STDERR, "AMMB Connect did not render the exact allowlisted HTTPS portal URL.\n" );
@@ -59,10 +59,10 @@ if ( false === strpos( $allowed_output, 'href="https://portal.ammb.example/membe
 }
 
 update_option(
-	\\AMMB\\Connect\\Plugin::OPTION_NAME,
+	\AMMB\Connect\Plugin::OPTION_NAME,
 	array( 'portal_url' => 'https://attacker.example/phish' )
 );
-$blocked_output = \\AMMB\\Connect\\Plugin::render_shortcode();
+$blocked_output = \AMMB\Connect\Plugin::render_shortcode();
 
 if ( false !== strpos( $blocked_output, 'href=' ) ) {
 	fwrite( STDERR, "AMMB Connect rendered a portal URL outside the exact host allowlist.\n" );
