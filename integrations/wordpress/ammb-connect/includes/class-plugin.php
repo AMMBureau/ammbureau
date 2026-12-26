@@ -94,17 +94,20 @@ final class Plugin {
 	 */
 	public static function sanitize_settings( $input ) {
 		$input = is_array( $input ) ? $input : array();
-		$url   = isset( $input['portal_url'] ) ? esc_url_raw( trim( (string) $input['portal_url'] ) ) : '';
+		$url   = isset( $input['portal_url'] ) && is_string( $input['portal_url'] ) ? esc_url_raw( trim( $input['portal_url'] ) ) : '';
 		$parts = $url ? wp_parse_url( $url ) : array();
 		$host  = isset( $parts['host'] ) ? strtolower( $parts['host'] ) : '';
 		$hosts = apply_filters( 'ammb_connect_allowed_portal_hosts', array() );
-		$hosts = is_array( $hosts ) ? array_map( 'strtolower', $hosts ) : array();
+		$hosts = is_array( $hosts ) ? array_map( 'strtolower', array_filter( $hosts, 'is_string' ) ) : array();
 
 		if (
 			! $url ||
 			! isset( $parts['scheme'] ) ||
 			'https' !== strtolower( $parts['scheme'] ) ||
 			! $host ||
+			isset( $parts['user'] ) ||
+			isset( $parts['pass'] ) ||
+			( isset( $parts['port'] ) && 443 !== (int) $parts['port'] ) ||
 			! in_array( $host, $hosts, true )
 		) {
 			$url = '';
@@ -135,7 +138,7 @@ final class Plugin {
 	 */
 	public static function render_portal_url_field() {
 		$settings = get_option( self::OPTION_NAME, array() );
-		$url      = isset( $settings['portal_url'] ) ? $settings['portal_url'] : '';
+		$url      = self::get_allowed_portal_url( $settings );
 		printf(
 			'<input class="regular-text" type="url" name="%1$s[portal_url]" value="%2$s" placeholder="https://portal.example.org" autocomplete="url" />',
 			esc_attr( self::OPTION_NAME ),
@@ -168,6 +171,40 @@ final class Plugin {
 	}
 
 	/**
+	 * Return a portal URL only when it still matches the trusted HTTPS host list.
+	 * Revalidation protects against direct database edits and stale configuration.
+	 *
+	 * @param mixed $settings Stored plugin settings.
+	 * @return string
+	 */
+	private static function get_allowed_portal_url( $settings ) {
+		if ( ! is_array( $settings ) || empty( $settings['portal_url'] ) || ! is_string( $settings['portal_url'] ) ) {
+			return '';
+		}
+
+		$url   = esc_url( $settings['portal_url'] );
+		$parts = $url ? wp_parse_url( $url ) : array();
+		$host  = isset( $parts['host'] ) ? strtolower( $parts['host'] ) : '';
+		$hosts = apply_filters( 'ammb_connect_allowed_portal_hosts', array() );
+		$hosts = is_array( $hosts ) ? array_map( 'strtolower', array_filter( $hosts, 'is_string' ) ) : array();
+
+		if (
+			! $url ||
+			! isset( $parts['scheme'] ) ||
+			'https' !== strtolower( $parts['scheme'] ) ||
+			! $host ||
+			isset( $parts['user'] ) ||
+			isset( $parts['pass'] ) ||
+			( isset( $parts['port'] ) && 443 !== (int) $parts['port'] ) ||
+			! in_array( $host, $hosts, true )
+		) {
+			return '';
+		}
+
+		return $url;
+	}
+
+	/**
 	 * Render the public call-to-action.
 	 *
 	 * @param array $attributes Shortcode attributes.
@@ -185,7 +222,7 @@ final class Plugin {
 		);
 
 		$settings = get_option( self::OPTION_NAME, array() );
-		$url      = isset( $settings['portal_url'] ) ? esc_url( $settings['portal_url'] ) : '';
+		$url      = self::get_allowed_portal_url( $settings );
 
 		ob_start();
 		?>
