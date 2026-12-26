@@ -17,17 +17,29 @@ permissions:
 jobs:
   php-checks:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["7.4", "8.3", "8.5"]
     steps:
       - name: Check out source
         uses: actions/checkout@v4
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.2"
+          php-version: ${{ matrix.php-version }}
           coverage: none
+          tools: composer:v2, phpcs
       - name: Lint plugin PHP
         run: |
           find integrations/wordpress/ammb-connect -name "*.php" -print0 | xargs -0 -n1 php -l
+      - name: Install WordPress Coding Standards
+        run: |
+          composer global require --no-interaction --prefer-dist wp-coding-standards/wpcs:^3.2
+          phpcs --config-set installed_paths "$(composer global config home)/vendor/wp-coding-standards/wpcs"
+      - name: Check WordPress Coding Standards
+        run: |
+          phpcs --standard=WordPress --extensions=php integrations/wordpress/ammb-connect
       - name: Check Gutenberg block JavaScript and metadata
         run: |
           node --check integrations/wordpress/ammb-connect/blocks/portal/index.js
