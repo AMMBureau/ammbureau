@@ -7,35 +7,46 @@ function deny(reason) {
 function isTimestamp(value) { if (typeof value !== "string") return false; const parsed = Date.parse(value); return Number.isFinite(parsed) && new Date(parsed).toISOString() === value; }
 function nonEmpty(value) { return typeof value === "string" && value.trim() !== ""; }
 
-function isPlainDataRecord(value) {
+function snapshotRecord(value) {
   try {
-    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
     const prototype = Object.getPrototypeOf(value);
-    if (prototype !== Object.prototype && prototype !== null) return false;
+    if (prototype !== Object.prototype && prototype !== null) return null;
+    const snapshot = Object.create(null);
     for (const key of Reflect.ownKeys(value)) {
-      if (typeof key !== "string") return false;
+      if (typeof key !== "string") return null;
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
-      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) return false;
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) return null;
+      Object.defineProperty(snapshot, key, { value: descriptor.value, enumerable: true, writable: false, configurable: false });
     }
-    return true;
+    return snapshot;
   } catch {
-    return false;
+    return null;
   }
 }
 
-function isPlainStringArray(value) {
+function snapshotStringArray(value) {
   try {
-    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return false;
+    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return null;
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
+    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+        !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0) return null;
+    const length = lengthDescriptor.value;
     const keys = Reflect.ownKeys(value);
-    if (keys.some((key) => key !== "length" &&
-      (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) return false;
-    for (let index = 0; index < value.length; index += 1) {
+    const result = [];
+    for (let index = 0; index < length; index += 1) {
       const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
-      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable || typeof descriptor.value !== "string") return false;
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable ||
+          typeof descriptor.value !== "string") return null;
+      result.push(descriptor.value);
     }
-    return true;
+    for (const key of keys) {
+      if (key === "length") continue;
+      if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length) return null;
+    }
+    return result;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -52,12 +63,16 @@ function includesString(values, expected) {
  * budget atomically and persist the decision/audit event before tool execution.
  */
 export function evaluateAgentAction(action, policy, context = {}) {
-  if (!isPlainDataRecord(action)) return deny("INVALID_ACTION");
-  if (!isPlainDataRecord(policy)) return deny("INVALID_POLICY");
-  if (!isPlainDataRecord(context)) return deny("INVALID_CONTEXT");
-  if (!isPlainStringArray(policy.allowedTools) ||
-      (policy.approvalRequiredFor !== undefined && !isPlainStringArray(policy.approvalRequiredFor))) return deny("INVALID_POLICY");
-  if (policy.approvalRequiredFor?.some((risk) => !RISK.includes(risk))) return deny("INVALID_POLICY");
+  action = snapshotRecord(action);
+  policy = snapshotRecord(policy);
+  context = snapshotRecord(context);
+  if (!action) return deny("INVALID_ACTION");
+  if (!policy) return deny("INVALID_POLICY");
+  if (!context) return deny("INVALID_CONTEXT");
+  const allowedTools = snapshotStringArray(policy.allowedTools);
+  const approvalRequiredFor = policy.approvalRequiredFor === undefined ? undefined : snapshotStringArray(policy.approvalRequiredFor);
+  if (!allowedTools || (policy.approvalRequiredFor !== undefined && !approvalRequiredFor)) return deny("INVALID_POLICY");
+  if (approvalRequiredFor?.some((risk) => !RISK.includes(risk))) return deny("INVALID_POLICY");
   if (policy.maxRisk !== undefined && !RISK.includes(policy.maxRisk)) return deny("INVALID_POLICY");
   if (!Number.isFinite(policy.maxCostPerAction) || policy.maxCostPerAction < 0) return deny("INVALID_POLICY");
   if (context.dryRun !== undefined && typeof context.dryRun !== "boolean") return deny("INVALID_CONTEXT");
@@ -70,7 +85,7 @@ export function evaluateAgentAction(action, policy, context = {}) {
   if (action.idempotencyKey !== undefined && !nonEmpty(action.idempotencyKey)) return deny("INVALID_ACTION");
   if (!nonEmpty(context.auditEventId)) return deny("AUDIT_EVENT_REQUIRED");
   if (action.targetTenantId !== undefined && action.targetTenantId !== action.tenantId) return deny("CROSS_TENANT_ACTION");
-  if (!includesString(policy.allowedTools, action.toolName)) return deny("TOOL_NOT_ALLOWLISTED");
+  if (!includesString(allowedTools, action.toolName)) return deny("TOOL_NOT_ALLOWLISTED");
   const riskIndex = RISK.indexOf(action.risk);
   const maxRiskIndex = RISK.indexOf(policy.maxRisk ?? "read");
   if (riskIndex < 0 || maxRiskIndex < 0 || riskIndex > maxRiskIndex) return deny("RISK_EXCEEDS_POLICY");
@@ -82,11 +97,11 @@ export function evaluateAgentAction(action, policy, context = {}) {
   if (action.risk !== "read" && !nonEmpty(action.idempotencyKey)) return deny("IDEMPOTENCY_KEY_REQUIRED");
 
   const approvalRequired = action.requireHumanApproval === true ||
-    (policy.approvalRequiredFor !== undefined && includesString(policy.approvalRequiredFor, action.risk));
+    (approvalRequiredFor !== undefined && includesString(approvalRequiredFor, action.risk));
   if (approvalRequired) {
-    const approval = context.approval;
-    if (!approval) return Object.freeze({ decision: "approval_required", reason: "HUMAN_APPROVAL_REQUIRED" });
-    if (!isPlainDataRecord(approval)) return deny("INVALID_APPROVAL");
+    if (context.approval === undefined) return Object.freeze({ decision: "approval_required", reason: "HUMAN_APPROVAL_REQUIRED" });
+    const approval = snapshotRecord(context.approval);
+    if (!approval) return deny("INVALID_APPROVAL");
     if (approval.status !== "approved") return Object.freeze({ decision: "approval_required", reason: "HUMAN_APPROVAL_REQUIRED" });
     if (approval.requestId !== action.requestId || approval.tenantId !== action.tenantId ||
         approval.actorId !== action.actorId || approval.toolName !== action.toolName ||

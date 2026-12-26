@@ -217,3 +217,41 @@ test("approval timestamps require canonical UTC ISO and reject normalized calend
     );
   }
 });
+
+
+test("agent policy snapshots Proxy records and allowlists without invoking get traps", () => {
+  let reads = 0;
+  const hostile = (value) => new Proxy(value, { get() { reads += 1; throw new Error("get trap invoked"); } });
+  const result = evaluateAgentAction(
+    hostile(action()),
+    hostile({ ...policy(), allowedTools: hostile(["member.lookup", "introduction.create"]), approvalRequiredFor: hostile(["privileged", "destructive", "deployment"]) }),
+    hostile(context),
+  );
+  assert.equal(result.decision, "allow");
+  assert.equal(reads, 0);
+});
+
+test("agent approval Proxy records are snapshotted without invoking get traps", () => {
+  let reads = 0;
+  const proposed = action({ toolName: "introduction.create", risk: "privileged", idempotencyKey: "once" });
+  const approval = {
+    status: "approved", requestId: "request-1", tenantId: "tenant-a", actorId: "agent-a",
+    toolName: "introduction.create", risk: "privileged", idempotencyKey: "once",
+    approvedBy: "human-reviewer", expiresAt: "2026-12-20T13:00:00.000Z",
+  };
+  const result = evaluateAgentAction(proposed, policy(), {
+    ...context,
+    approval: new Proxy(approval, { get() { reads += 1; throw new Error("approval get trap invoked"); } }),
+  });
+  assert.equal(result.decision, "allow");
+  assert.equal(reads, 0);
+});
+
+test("revoked agent policy Proxy records and arrays fail closed", () => {
+  const revokedAction = Proxy.revocable(action(), {});
+  revokedAction.revoke();
+  assert.equal(evaluateAgentAction(revokedAction.proxy, policy(), context).reason, "INVALID_ACTION");
+  const revokedTools = Proxy.revocable(["member.lookup"], {});
+  revokedTools.revoke();
+  assert.equal(evaluateAgentAction(action(), { ...policy(), allowedTools: revokedTools.proxy }, context).reason, "INVALID_POLICY");
+});
