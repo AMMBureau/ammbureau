@@ -152,7 +152,7 @@ test("production approval evidence rejects accessor properties without executing
   });
   assert.throws(() => createDeploymentPlan(productionInput, adapter, {
     ...production, approvals,
-  }), /PRODUCTION_APPROVAL_MISSING:security/);
+  }), /INVALID_PRODUCTION_APPROVALS/);
   assert.equal(getterCalls, 0);
 });
 
@@ -163,7 +163,7 @@ test("configuration reference accessors are rejected without executing getters",
     enumerable: true,
     get() { getterCalls += 1; return "secret://tenant-1/staging/database-url"; },
   });
-  assert.throws(() => createDeploymentPlan(input({ configurationReferences: references }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
+  assert.throws(() => createDeploymentPlan(input({ configurationReferences: references }), adapter), /INVALID_CONFIGURATION_REFERENCES/);
   assert.equal(getterCalls, 0);
 });
 
@@ -219,7 +219,7 @@ test("production approval objects reject class instances and accessor-backed gat
   });
   assert.throws(() => createDeploymentPlan(productionInput, adapter, {
     ...production, approvals,
-  }), /PRODUCTION_APPROVAL_MISSING:security/);
+  }), /INVALID_PRODUCTION_APPROVALS/);
   assert.equal(getterCalls, 0);
   class ApprovalEvidence { constructor() { Object.assign(this, production.approvals); } }
   assert.throws(() => createDeploymentPlan(productionInput, adapter, {
