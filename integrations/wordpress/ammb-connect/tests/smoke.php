@@ -176,4 +176,4 @@ if ( ! is_array( $metadata ) || 'ammb-connect/portal' !== $metadata['name'] || '
 	exit( 1 );
 }
 
-echo "AMMB Connect bootstrap and Gutenberg block smoke tests passed.\\n";
+echo "AMMB Connect bootstrap and Gutenberg block smoke tests passed.\n";
