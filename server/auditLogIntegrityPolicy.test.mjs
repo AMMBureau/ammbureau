@@ -54,3 +54,12 @@ test("audit model blocks bulkWrite and bulkSave bypass paths", async () => {
   assert.match(source, /AuditLogSchema\.static\('bulkSave'/);
   assert.match(source, /assertLifecycleBulkWriteForbidden\('AuditLog'\)/);
 });
+
+test("audit model marks every persisted event payload field immutable", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./models/AuditLog.ts", import.meta.url), "utf8");
+  for (const field of ["actorId", "action", "targetType", "targetId", "metadata", "ip"]) {
+    const fieldPattern = new RegExp(field + ":\\s*\\{[^}]*immutable:\\s*true");
+    assert.match(source, fieldPattern, field + " must be immutable after creation");
+  }
+});
