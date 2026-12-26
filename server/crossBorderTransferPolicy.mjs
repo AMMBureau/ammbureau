@@ -90,7 +90,7 @@ function uniqueTextArray(value, field) {
       if (key === "length") continue;
       if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length) throw new TypeError("invalid");
     }
-    if (new Set(result).size !== result.length) throw new TypeError("duplicate");
+    if (new Set(result).size !== result.length) throw new TypeError(`DUPLICATE_${field.toUpperCase()}`);
     return result;
   } catch (error) {
     if (error instanceof TypeError && error.message === `INVALID_${field.toUpperCase()}`) throw error;
