@@ -142,3 +142,34 @@ test("rejects invalid Date instances even when conversion overrides claim validi
     /DATA_RIGHTS_REVIEWER_TIMESTAMP_PAIR_REQUIRED/,
   );
 });
+
+
+test("server data-rights lifecycle snapshots Proxy records without invoking property getters", () => {
+  let reads = 0;
+  const hostile = new Proxy(base(), {
+    get() { reads += 1; throw new Error("get trap invoked"); },
+  });
+  assert.equal(assertDataRightsLifecycle(hostile), true);
+  assert.equal(reads, 0);
+});
+
+test("server data-rights lifecycle normalizes hostile and revoked Proxy reflection failures", () => {
+  const getPrototype = new Proxy(base(), {
+    getPrototypeOf() { throw new Error("prototype trap"); },
+  });
+  assert.throws(() => assertDataRightsLifecycle(getPrototype), /DATA_RIGHTS_LIFECYCLE_RECORD_INVALID/);
+
+  const ownKeys = new Proxy(base(), {
+    ownKeys() { throw new Error("keys trap"); },
+  });
+  assert.throws(() => assertDataRightsLifecycle(ownKeys), /DATA_RIGHTS_LIFECYCLE_RECORD_INVALID/);
+
+  const descriptor = new Proxy(base(), {
+    getOwnPropertyDescriptor() { throw new Error("descriptor trap"); },
+  });
+  assert.throws(() => assertDataRightsLifecycle(descriptor), /DATA_RIGHTS_LIFECYCLE_RECORD_INVALID/);
+
+  const revoked = Proxy.revocable(base(), {});
+  revoked.revoke();
+  assert.throws(() => assertDataRightsLifecycle(revoked.proxy), /DATA_RIGHTS_LIFECYCLE_RECORD_INVALID/);
+});

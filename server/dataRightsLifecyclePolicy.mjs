@@ -3,6 +3,52 @@ const FIELDS = Object.freeze([
   "approvedBy", "approvedAt", "completedAt",
 ]);
 
+function snapshotLifecycleRecord(record) {
+  if (!record || typeof record !== "object") {
+    throw new TypeError("DATA_RIGHTS_LIFECYCLE_RECORD_REQUIRED");
+  }
+  let isArray;
+  try {
+    isArray = Array.isArray(record);
+  } catch {
+    throw new TypeError("DATA_RIGHTS_LIFECYCLE_RECORD_INVALID");
+  }
+  if (isArray) throw new TypeError("DATA_RIGHTS_LIFECYCLE_RECORD_REQUIRED");
+  let prototype;
+  let keys;
+  try {
+    prototype = Object.getPrototypeOf(record);
+    keys = Reflect.ownKeys(record);
+  } catch {
+    throw new TypeError("DATA_RIGHTS_LIFECYCLE_RECORD_INVALID");
+  }
+  if (prototype !== Object.prototype && prototype !== null) {
+    throw new TypeError("DATA_RIGHTS_LIFECYCLE_RECORD_MUST_BE_PLAIN");
+  }
+  if (keys.some((key) => typeof key !== "string" || !FIELDS.includes(key))) {
+    throw new TypeError("DATA_RIGHTS_LIFECYCLE_FIELDS_INVALID");
+  }
+  const snapshot = Object.create(null);
+  for (const key of keys) {
+    let descriptor;
+    try {
+      descriptor = Object.getOwnPropertyDescriptor(record, key);
+    } catch {
+      throw new TypeError("DATA_RIGHTS_LIFECYCLE_RECORD_INVALID");
+    }
+    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+      throw new TypeError(`DATA_RIGHTS_LIFECYCLE_FIELD_INVALID:${String(key)}`);
+    }
+    Object.defineProperty(snapshot, key, {
+      value: descriptor.value,
+      enumerable: true,
+      writable: false,
+      configurable: false,
+    });
+  }
+  return snapshot;
+}
+
 function read(record, key) {
   const descriptor = Object.getOwnPropertyDescriptor(record, key);
   if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
@@ -41,16 +87,7 @@ function validDate(value) {
  * This is a model-level invariant, not route authorization or a workflow engine.
  */
 export function assertDataRightsLifecycle(record) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) {
-    throw new TypeError("DATA_RIGHTS_LIFECYCLE_RECORD_REQUIRED");
-  }
-  const prototype = Object.getPrototypeOf(record);
-  if (prototype !== Object.prototype && prototype !== null) {
-    throw new TypeError("DATA_RIGHTS_LIFECYCLE_RECORD_MUST_BE_PLAIN");
-  }
-  if (Reflect.ownKeys(record).some((key) => typeof key !== "string" || !FIELDS.includes(key))) {
-    throw new TypeError("DATA_RIGHTS_LIFECYCLE_FIELDS_INVALID");
-  }
+  record = snapshotLifecycleRecord(record);
 
   const values = Object.create(null);
   for (const field of FIELDS) {
