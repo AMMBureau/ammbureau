@@ -3,6 +3,23 @@ import { assertPlainDataRecord } from "./plainDataContract.mjs";
 const TERMINAL = new Set(["completed", "denied", "cancelled"]);
 const STAFF_ROLES = new Set(["privacy-officer"]);
 
+function snapshotRecord(value, field) {
+  assertPlainDataRecord(value, field);
+  try {
+    const snapshot = Object.create(null);
+    for (const key of Reflect.ownKeys(value)) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (typeof key !== "string" || !descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+        throw new TypeError("INVALID_" + field.toUpperCase());
+      }
+      Object.defineProperty(snapshot, key, { value: descriptor.value, enumerable: true, writable: false, configurable: false });
+    }
+    return snapshot;
+  } catch {
+    throw new TypeError("INVALID_" + field.toUpperCase());
+  }
+}
+
 function requireText(value, field) {
   if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
 }
@@ -13,10 +30,10 @@ function requireText(value, field) {
  * Tenant authorization, identity proofing and legal decisions remain server duties.
  */
 export function transitionDataRightsRequest(request, command, actor, context = {}) {
-  assertPlainDataRecord(request, "request");
-  assertPlainDataRecord(command, "command");
-  assertPlainDataRecord(actor, "actor");
-  assertPlainDataRecord(context, "context");
+  request = snapshotRecord(request, "request");
+  command = snapshotRecord(command, "command");
+  actor = snapshotRecord(actor, "actor");
+  context = snapshotRecord(context, "context");
   for (const field of ["id", "tenantId", "subjectId", "type", "status"]) requireText(request[field], field);
   if (!["access", "export", "rectification", "erasure"].includes(request.type)) throw new Error("UNSUPPORTED_REQUEST_TYPE");
   requireText(actor?.id, "actor_id");
