@@ -651,3 +651,17 @@ Updated [AMMB WordPress Plugin Global Research and Architecture](docs/AMMB_WORDP
 ## Round660 — real WordPress runtime and Plugin Check validation — in progress
 
 [PR #660](https://github.com/AMMBureau/ammbureau/pull/660) adds a disposable wp-env WordPress core environment, a runtime smoke test for actual shortcode/block registration and rendering, host allowlisting, and an uninstall sentinel proving unrelated WordPress options are preserved. It also installs the official Plugin Check and invokes its CLI. Initial CI caught and corrected a PHP namespace escaping error in the new runtime test. Current exact-head PHP 7.4/8.3/8.5 lint/WPCS and Gutenberg checks are passing; the real WordPress startup/Plugin Check job is still running. Do not treat this PR as merged or the Plugin Check result as passed until its job completes.
+
+
+## Round660 validation findings and corrective work — 26 December 2026
+
+The first disposable WordPress 7.0 run booted core, activated AMMB Connect, and passed the real shortcode/block registration and rendering smoke test. The official Plugin Check then identified concrete package findings: block API version 2 is below the WordPress 7 editor requirement (API version 3+), hidden development config files are not allowed in plugin packages, test harness files were being scanned as distributable plugin code, and readme.txt lacked Tested up to. The uninstall command also could not delete a Docker-mounted plugin directory, which is an environment limitation rather than an option-cleanup failure.
+
+PR #660 was revised to:
+- use Block API v3 and raise the minimum WordPress version to 6.3;
+- add Tested up to 7.0;
+- move test harnesses and wp-env configuration outside the distributable plugin folder;
+- run WPCS only against production plugin source, while PHP-linting the test harnesses;
+- test uninstall.php directly in the disposable WordPress environment after deactivation, verifying the AMMB option is removed and an unrelated sentinel remains.
+
+Latest PR #660 head: `9c6bac91e46d194c277c398a556c6b077de76e0a`. PHP 7.4/8.3/8.5 lint, WPCS, JS/JSON and local smoke checks passed on run 52007429548; the real WordPress runtime job and recovery governance were still running at this checkpoint. The Plugin Check findings have been addressed in code/config, but a clean rerun has not yet been observed; do not mark Plugin Check acceptance complete until the latest runtime job passes.
