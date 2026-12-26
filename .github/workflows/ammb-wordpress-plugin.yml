@@ -11,6 +11,8 @@ on:
     branches: [main]
     paths:
       - "integrations/wordpress/ammb-connect/**"
+      - "integrations/wordpress/tests/**"
+      - "integrations/wordpress/wp-env.json"
       - ".github/workflows/ammb-wordpress-plugin.yml"
 
 permissions:
