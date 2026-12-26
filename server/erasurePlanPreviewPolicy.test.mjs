@@ -18,6 +18,6 @@ test("erasure preview rejects hostile and revoked Proxy records without leaking 
  const traps=[{getPrototypeOf(){throw new Error("trap");}},{ownKeys(){throw new Error("trap");}},{getOwnPropertyDescriptor(){throw new Error("trap");}}];
  for(const handler of traps)assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(new Proxy({$set:{blockers:["hold"]}},handler)),/ERASURE_PLAN_QUERY_UPDATE_(INVALID|OBJECT_INVALID|ACCESSOR_INVALID)/);
  for(const handler of [traps[0],traps[2]])assert.throws(()=>assertErasurePlanPreviewOnly(new Proxy({...safe},handler)),/ERASURE_PLAN_(RECORD_INVALID|FIELD_INVALID:status)/);
- const revoked=Proxy.revocable([...safe.approvals],{});revoked.revoke();assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:revoked.proxy}),/ERASURE_PLAN_APPROVALS_ARRAY_INVALID/);
+ const revoked=Proxy.revocable([...safe.approvals],{});revoked.revoke();assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:revoked.proxy}),/ERASURE_PLAN_APPROVALS_INVALID/);
  const nested=Proxy.revocable(["hold"],{});nested.revoke();assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:nested.proxy}}),/ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID/);
 });
