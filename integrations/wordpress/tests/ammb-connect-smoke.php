@@ -168,7 +168,7 @@ if ( ! isset( $GLOBALS['ammb_test_shortcodes']['ammb_connect'] ) ) {
 	exit( 1 );
 }
 
-$block_path = dirname( __DIR__ ) . '/ammb-connect/blocks/portal';
+$block_path = dirname( __DIR__ ) . '/ammb-connect/includes/../blocks/portal';
 if ( ! isset( $GLOBALS['ammb_test_blocks'][ $block_path ]['render_callback'] ) || ! is_callable( $GLOBALS['ammb_test_blocks'][ $block_path ]['render_callback'] ) ) {
 	error_log( 'Missing AMMB portal Gutenberg block registration or render callback.' );
 	exit( 1 );
