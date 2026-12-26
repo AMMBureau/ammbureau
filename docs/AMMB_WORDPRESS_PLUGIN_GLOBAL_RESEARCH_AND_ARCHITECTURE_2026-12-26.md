@@ -627,3 +627,12 @@ Adjacent products:
 - **Production decision:** NO-GO, consistent with the whole AMMB platform.
 
 **Decision: continue AMMB Connect WP1.1 and AMMB identity/API/MAC foundations in parallel. Keep member-facing modules gated on verified backend readiness.**
+
+
+## Round656 — WP1.1 CI implementation evidence — 26 December 2026
+
+[PR #656](https://github.com/AMMBureau/ammbureau/pull/656) merged at commit `88790b7e4c73948f52bb9313931ca3c22f60fc8b`. The dedicated AMMB WordPress workflow now runs PHP syntax and the existing Gutenberg JS/JSON and executable rendering smoke checks on PHP 7.4, 8.3 and 8.5. It installs WordPress Coding Standards and runs PHPCS/WPCS against production plugin PHP. The smoke harness is PHP-linted but excluded from style scanning because it deliberately declares WordPress core function stubs and uses CLI fixture I/O; this exclusion does not hide production plugin source.
+
+Exact-head PHP matrix and WPCS passed on all three PHP versions (run 52006371964). Exact-head recovery governance passed all three jobs (run 52006371991). Post-merge WordPress workflow passed all three PHP versions (run 52006477010). The workflow's initial Composer plugin permission and standards-path setup errors, followed by intentional test-harness PHPCS findings, were investigated and corrected before merge.
+
+**Revised evidence:** PHP 7.4/8.3/8.5 syntax, Gutenberg syntax/metadata, render smoke tests and production PHP WPCS are now automated. The workflow still does not boot real WordPress core, test actual WP hooks/REST/capabilities/database behavior, run Plugin Check, test multisite, or establish WordPress.org compatibility/approval. Those remain WP1.1 release gates. The compatibility matrix is a tested syntax/smoke matrix, not a claim that every WordPress/PHP combination is fully supported.
