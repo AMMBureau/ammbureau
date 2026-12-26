@@ -88,7 +88,7 @@ function uniqueTextArray(value, field) {
     }
     for (const key of keys) {
       if (key === "length") continue;
-      if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length) throw new TypeError("invalid");
+      if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length) throw new TypeError("invalid");
     }
     if (new Set(result).size !== result.length) throw new TypeError("duplicate");
     return result;
@@ -108,9 +108,9 @@ function uniqueTextArray(value, field) {
  * rules and accepted instruments must be reviewed and configured by counsel.
  */
 export function assertCrossBorderTransferAuthorized(proposal, assessment, context = {}) {
-  plainRecord(proposal, "INVALID_TRANSFER_PROPOSAL");
-  plainRecord(assessment, "INVALID_TRANSFER_ASSESSMENT");
-  plainRecord(context, "INVALID_TRANSFER_CONTEXT");
+  proposal = plainRecord(proposal, "INVALID_TRANSFER_PROPOSAL");
+  assessment = plainRecord(assessment, "INVALID_TRANSFER_ASSESSMENT");
+  context = plainRecord(context, "INVALID_TRANSFER_CONTEXT");
   rejectUnknownFields(proposal, PROPOSAL_FIELDS, "TRANSFER_PROPOSAL_FIELDS_INVALID");
   rejectUnknownFields(assessment, ASSESSMENT_FIELDS, "TRANSFER_ASSESSMENT_FIELDS_INVALID");
   rejectUnknownFields(context, CONTEXT_FIELDS, "TRANSFER_CONTEXT_FIELDS_INVALID");
