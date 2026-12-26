@@ -2,13 +2,22 @@
 const DISCOVERY_FIELDS = ['age', 'gender', 'country', 'region', 'language', 'bio', 'deenValues', 'familyBackground', 'marriageGoals'];
 
 function isRecordObject(value) {
-  return value !== null && typeof value === 'object' && !Array.isArray(value);
+  if (value === null || typeof value !== 'object') return false;
+  try {
+    return !Array.isArray(value);
+  } catch {
+    return false;
+  }
 }
 
 function isPlainRecord(value) {
   if (!isRecordObject(value)) return false;
-  const prototype = Object.getPrototypeOf(value);
-  return prototype === Object.prototype || prototype === null;
+  try {
+    const prototype = Object.getPrototypeOf(value);
+    return prototype === Object.prototype || prototype === null;
+  } catch {
+    return false;
+  }
 }
 
 /** Accept ordinary object maps, including inherited-prototype test fixtures, but reject built-in/exotic instances. */
@@ -31,14 +40,18 @@ function isVisibilityRecord(value) {
 
 /** Read an own enumerable data property without executing caller code. */
 function readOwnData(record, key) {
-  if (!isRecordObject(record) || !Object.hasOwn(record, key)) {
-    return { present: false, valid: true, value: undefined };
-  }
-  const descriptor = Object.getOwnPropertyDescriptor(record, key);
-  if (!descriptor || !Object.hasOwn(descriptor, 'value') || descriptor.enumerable !== true) {
+  try {
+    if (!isRecordObject(record) || !Object.hasOwn(record, key)) {
+      return { present: false, valid: true, value: undefined };
+    }
+    const descriptor = Object.getOwnPropertyDescriptor(record, key);
+    if (!descriptor || !Object.hasOwn(descriptor, 'value') || descriptor.enumerable !== true) {
+      return { present: true, valid: false, value: undefined };
+    }
+    return { present: true, valid: true, value: descriptor.value };
+  } catch {
     return { present: true, valid: false, value: undefined };
   }
-  return { present: true, valid: true, value: descriptor.value };
 }
 
 /**
@@ -49,25 +62,31 @@ function readOwnData(record, key) {
 function toPlainMemberRecord(member) {
   if (!isRecordObject(member)) return null;
 
-  let cursor = member;
-  while (cursor && cursor !== Object.prototype) {
-    const descriptor = Object.getOwnPropertyDescriptor(cursor, 'toObject');
-    if (descriptor) {
-      if (!Object.hasOwn(descriptor, 'value') || typeof descriptor.value !== 'function') return null;
-      let converted;
-      try {
-        converted = Reflect.apply(descriptor.value, member, []);
-      } catch {
-        return null;
+  try {
+    let cursor = member;
+    while (cursor && cursor !== Object.prototype) {
+      const descriptor = Object.getOwnPropertyDescriptor(cursor, 'toObject');
+      if (descriptor) {
+        if (!Object.hasOwn(descriptor, 'value') || typeof descriptor.value !== 'function') return null;
+        let converted;
+        try {
+          converted = Reflect.apply(descriptor.value, member, []);
+        } catch {
+          return null;
+        }
+        return isPlainRecord(converted) ? converted : null;
       }
-      return isPlainRecord(converted) ? converted : null;
+      cursor = Object.getPrototypeOf(cursor);
     }
-    cursor = Object.getPrototypeOf(cursor);
-  }
 
-  // Custom prototypes are allowed for compatibility, but inherited fields
-  // never contribute: every consumed value is still read as an own data field.
-  return member;
+    // Custom prototypes are allowed for compatibility, but inherited fields
+    // never contribute: every consumed value is still read as an own data field.
+    return member;
+  } catch {
+    // A hostile/revoked Proxy must never crash a discovery projection or
+    // cause a caller to retry using a less restrictive representation.
+    return null;
+  }
 }
 
 function isValidDiscoveryValue(field, value) {
