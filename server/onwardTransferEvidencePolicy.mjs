@@ -5,15 +5,22 @@ const EDGE_FIELDS = new Set([
 ]);
 
 function plainRecord(value, code) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
-  const prototype = Object.getPrototypeOf(value);
-  if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
-  for (const key of Reflect.ownKeys(value)) {
-    if (typeof key !== "string" || !EDGE_FIELDS.has(key)) throw new TypeError(code);
-    const descriptor = Object.getOwnPropertyDescriptor(value, key);
-    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+  try {
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
+    const snapshot = Object.create(null);
+    for (const key of Reflect.ownKeys(value)) {
+      if (typeof key !== "string" || !EDGE_FIELDS.has(key)) throw new TypeError(code);
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+      Object.defineProperty(snapshot, key, { value: descriptor.value, enumerable: true, writable: false, configurable: false });
+    }
+    return snapshot;
+  } catch (error) {
+    if (error instanceof TypeError && error.message === code) throw error;
+    throw new TypeError(code);
   }
-  return value;
 }
 
 function text(value, field, max = 256) {

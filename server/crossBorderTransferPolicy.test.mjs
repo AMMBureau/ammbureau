@@ -220,3 +220,13 @@ test("rejects duplicate category and processor identifiers", () => {
     /DUPLICATE_PROCESSOR_ID/,
   );
 });
+
+test("snapshots Proxy records and category arrays without invoking get traps", () => {
+  let reads = 0;
+  const hostileProposal = new Proxy(proposal(), { get() { reads += 1; throw new Error("get trap invoked"); } });
+  const hostileCategories = new Proxy(["contact-details"], { get() { reads += 1; throw new Error("array get trap invoked"); } });
+  const p = { ...proposal(), dataCategories: hostileCategories };
+  assert.equal(assertCrossBorderTransferAuthorized(hostileProposal, assessment(), context()).authorized, true);
+  assert.equal(assertCrossBorderTransferAuthorized({ ...proposal(), dataCategories: hostileCategories }, assessment(), context()).authorized, true);
+  assert.equal(reads, 0);
+});
