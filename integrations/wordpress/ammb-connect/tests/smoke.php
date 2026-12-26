@@ -10,6 +10,41 @@ define( 'ABSPATH', __DIR__ . '/' );
 $GLOBALS['ammb_test_hooks']     = array();
 $GLOBALS['ammb_test_shortcodes'] = array();
 $GLOBALS['ammb_test_blocks'] = array();
+$GLOBALS['ammb_test_settings'] = array();
+$GLOBALS['ammb_test_allowed_hosts'] = array();
+
+
+function __( $text, $domain = null ) {
+	return $text;
+}
+
+function shortcode_atts( $pairs, $atts, $shortcode = '' ) {
+	return array_merge( $pairs, is_array( $atts ) ? $atts : array() );
+}
+
+function get_option( $name, $default = false ) {
+	return isset( $GLOBALS['ammb_test_settings'][ $name ] ) ? $GLOBALS['ammb_test_settings'][ $name ] : $default;
+}
+
+function esc_html( $value ) {
+	return htmlspecialchars( (string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
+}
+
+function esc_attr( $value ) {
+	return esc_html( $value );
+}
+
+function esc_url( $value ) {
+	return filter_var( (string) $value, FILTER_VALIDATE_URL ) ? (string) $value : '';
+}
+
+function wp_parse_url( $url ) {
+	return parse_url( $url );
+}
+
+function apply_filters( $tag, $value ) {
+	return 'ammb_connect_allowed_portal_hosts' === $tag ? $GLOBALS['ammb_test_allowed_hosts'] : $value;
+}
 
 function add_action( $hook, $callback ) {
 	$GLOBALS['ammb_test_hooks'][] = $hook;
