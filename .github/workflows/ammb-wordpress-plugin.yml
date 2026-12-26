@@ -72,7 +72,13 @@ jobs:
         run: wp-env --config=wp-env.json run cli wp plugin install plugin-check --activate
         working-directory: integrations/wordpress
       - name: Run WordPress Plugin Check
-        run: wp-env --config=wp-env.json run cli wp plugin check ammb-connect --format=json
+        run: |
+          set -o pipefail
+          wp-env --config=wp-env.json run cli wp plugin check ammb-connect --format=json | tee "$RUNNER_TEMP/ammb-plugin-check.log"
+          if grep -Eq '"type"[[:space:]]*:[[:space:]]*"(ERROR|WARNING)"' "$RUNNER_TEMP/ammb-plugin-check.log"; then
+            echo "Plugin Check reported errors or warnings."
+            exit 1
+          fi
         working-directory: integrations/wordpress
       - name: Verify uninstall only removes AMMB option
         run: |
