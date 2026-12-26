@@ -606,3 +606,8 @@ PR #591 merged at `a8782410abc18d814dc41369645703eab7f124bf` after all five exac
 ## Round649 — AMMB Connect Gutenberg portal block — 26 December 2026
 
 [PR #649](https://github.com/AMMBureau/ammbureau/pull/649) merged at `aea33b7271bbfd13b166b4aa1c74382ad8d67ba2`. AMMB Connect now includes a native dynamic Gutenberg portal block with editable heading/message/link-label attributes and server-side rendering through the existing escaped shortcode renderer. PHP smoke coverage verifies block registration and metadata; CI validates PHP syntax, JavaScript syntax, block JSON and smoke test. Exact-head plugin checks passed (run 52004584200) and recovery governance passed all three jobs (run 52004584197). This remains public informational content only; no AMMB API, account, profile, global discovery, payments or private workflows are implemented.
+
+
+## Round650 — member discovery projection hostile-input boundary — 26 December 2026
+
+[PR #650](https://github.com/AMMBureau/ammbureau/pull/650) merged at `04a6a31c425ce67ae50ebe6ad29ec7ac40330e6e`. Server-side member discovery projection now fails closed for revoked proxies and hostile prototype/property-descriptor inspection, normalizes descriptor failures into denial, and rejects accessor-backed `toObject` methods without invoking getters. Added `server/memberPrivacy.test.mjs` for hostile/revoked proxies and non-invocation of property get traps. Exact-head tenant query safety (52004781496), frontend build/typecheck/tests (52004781492), and recovery governance (52004781473, all three jobs) passed. This is projection-helper hardening only; authenticated global search, trusted member loading, indexer and query-time consent/eligibility enforcement remain unimplemented.
