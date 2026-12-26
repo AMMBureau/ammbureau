@@ -74,3 +74,10 @@ test("uses intrinsic Date validation without invoking overridden conversion meth
   assert.throws(() => assertOnwardTransferEvidence([{ ...edge(), approvedAt: invalid }], "UG"), /ONWARD_TRANSFER_APPROVED_AT_INVALID/);
   assert.equal(calls, 0);
 });
+
+test("snapshots Proxy edge records without invoking get traps", () => {
+  let reads = 0;
+  const hostile = new Proxy(edge(), { get() { reads += 1; throw new Error("get trap invoked"); } });
+  assert.equal(assertOnwardTransferEvidence([hostile], "UG"), true);
+  assert.equal(reads, 0);
+});
