@@ -49,4 +49,17 @@ if ( ! isset( $GLOBALS['ammb_test_shortcodes']['ammb_connect'] ) ) {
 	exit( 1 );
 }
 
-echo "AMMB Connect bootstrap smoke test passed.\n";
+$block_path = dirname( __DIR__ ) . '/includes/../blocks/portal';
+if ( ! isset( $GLOBALS['ammb_test_blocks'][ $block_path ]['render_callback'] ) || ! is_callable( $GLOBALS['ammb_test_blocks'][ $block_path ]['render_callback'] ) ) {
+	fwrite( STDERR, "Missing AMMB portal Gutenberg block registration or render callback.\\n" );
+	exit( 1 );
+}
+
+$metadata_path = dirname( __DIR__ ) . '/blocks/portal/block.json';
+$metadata      = json_decode( file_get_contents( $metadata_path ), true );
+if ( ! is_array( $metadata ) || 'ammb-connect/portal' !== $metadata['name'] || 'file:./index.js' !== $metadata['editorScript'] ) {
+	fwrite( STDERR, "Invalid AMMB portal Gutenberg block metadata.\\n" );
+	exit( 1 );
+}
+
+echo "AMMB Connect bootstrap and Gutenberg block smoke tests passed.\\n";
