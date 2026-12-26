@@ -1,5 +1,6 @@
 const EXECUTION_FIELDS = new Set(["status","executorAvailable","retentionAutomationAvailable","backupPropagationAvailable","receiptGenerationAvailable","policyApproved","executedAt","executionReceipt","approvals"]);
 function isArray(value){try{return Array.isArray(value);}catch{return false;}}
+function isDate(value){try{return value instanceof Date;}catch{return false;}}
 function plain(v){
  try{
   if(!v||typeof v!=="object"||isArray(v))return false;
@@ -14,9 +15,7 @@ function safeArrayShape(value){
   return keys.includes("length")&&keys.every(key=>key==="length"||(typeof key==="string"&&/^(0|[1-9]\d*)$/.test(key)));
  }catch{return false;}
 }
-function ownKeys(value,code){
- try{return Reflect.ownKeys(value);}catch{throw new TypeError(code);}
-}
+function ownKeys(value,code){try{return Reflect.ownKeys(value);}catch{throw new TypeError(code);}}
 function descriptor(record,key,code){try{return Object.getOwnPropertyDescriptor(record,key);}catch{throw new TypeError(code);}}
 function readData(record,key,errorCode="ERASURE_PLAN_FIELD_INVALID"){
  const descriptorValue=descriptor(record,key,`${errorCode}:${key}`);
@@ -24,16 +23,11 @@ function readData(record,key,errorCode="ERASURE_PLAN_FIELD_INVALID"){
  if(!Object.hasOwn(descriptorValue,"value")||!descriptorValue.enumerable)throw new TypeError(`${errorCode}:${key}`);
  return descriptorValue.value;
 }
-function validDate(value){
- if(!(value instanceof Date))return false;
- try{return Number.isFinite(Date.prototype.getTime.call(value));}catch{return false;}
-}
+function validDate(value){if(!isDate(value))return false;try{return Number.isFinite(Date.prototype.getTime.call(value));}catch{return false;}}
 export function assertErasurePlanPreviewOnly(record){
  if(!plain(record))throw new TypeError("ERASURE_PLAN_RECORD_INVALID");
  const status=readData(record,"status");
- for(const key of ["executorAvailable","retentionAutomationAvailable","backupPropagationAvailable","receiptGenerationAvailable","policyApproved"]){
-  if(readData(record,key)!==false)throw new Error("ERASURE_PLAN_EXECUTION_NOT_IMPLEMENTED");
- }
+ for(const key of ["executorAvailable","retentionAutomationAvailable","backupPropagationAvailable","receiptGenerationAvailable","policyApproved"]){if(readData(record,key)!==false)throw new Error("ERASURE_PLAN_EXECUTION_NOT_IMPLEMENTED");}
  if(readData(record,"executedAt")!=null||readData(record,"executionReceipt")!=null)throw new Error("ERASURE_PLAN_EXECUTION_EVIDENCE_FORBIDDEN");
  if(!["preview_only","blocked_by_hold","policy_blocked","approved_not_executable"].includes(status))throw new Error("ERASURE_PLAN_STATUS_INVALID");
  if(status==="approved_not_executable"&&readData(record,"policyApproved")!==false)throw new Error("ERASURE_PLAN_APPROVAL_CANNOT_ENABLE_EXECUTION");
@@ -58,7 +52,7 @@ export function assertNoErasurePlanExecutionQueryUpdate(update){
  const seen=new WeakSet();
  function inspect(v){
   if(!v||typeof v!=="object")return;
-  if(v instanceof Date)return;
+  if(isDate(v))return;
   if(seen.has(v))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_CYCLE");
   seen.add(v);
   if(isArray(v)){
@@ -72,7 +66,7 @@ export function assertNoErasurePlanExecutionQueryUpdate(update){
    const d=descriptor(v,key,"ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");
    if(!d||!Object.hasOwn(d,"value")||!d.enumerable)throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");
    if(key.split(".").some(part=>EXECUTION_FIELDS.has(part)))throw new Error("ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE");
-   if(key==="$rename"&&plain(d.value))for(const dest of Reflect.ownKeys(d.value)){const dd=descriptor(d.value,dest,"ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");if(!dd||!Object.hasOwn(dd,"value")||!dd.enumerable)throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");if(typeof dd.value==="string"&&dd.value.split(".").some(part=>EXECUTION_FIELDS.has(part)))throw new Error("ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE");}
+   if(key==="$rename"&&plain(d.value))for(const dest of ownKeys(d.value,"ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID")){const dd=descriptor(d.value,dest,"ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");if(!dd||!Object.hasOwn(dd,"value")||!dd.enumerable)throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");if(typeof dd.value==="string"&&dd.value.split(".").some(part=>EXECUTION_FIELDS.has(part)))throw new Error("ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE");}
    inspect(d.value);
   }
   seen.delete(v);
