@@ -15,34 +15,49 @@ function isCanonicalUtcTimestamp(value) {
 // Treat adapter, plan and context values as untrusted data. Reading an accessor
 // can execute caller code, while inherited fields can counterfeit authority.
 function assertPlainDataRecord(value, code) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
-  const prototype = Object.getPrototypeOf(value);
-  if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
-  for (const key of Reflect.ownKeys(value)) {
-    const descriptor = Object.getOwnPropertyDescriptor(value, key);
-    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+  try {
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
+    const snapshot = Object.create(null);
+    for (const key of Reflect.ownKeys(value)) {
+      if (typeof key !== "string") throw new TypeError(code);
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+      Object.defineProperty(snapshot, key, { value: descriptor.value, enumerable: true, writable: false, configurable: false });
+    }
+    return snapshot;
+  } catch {
+    throw new TypeError(code);
   }
 }
 
 function readDenseDataArray(value, code) {
-  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new TypeError(code);
-  const result = [];
-  for (let index = 0; index < value.length; index += 1) {
-    const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
-    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
-    result.push(descriptor.value);
-  }
-  for (const key of Reflect.ownKeys(value)) {
-    if (key === "length") continue;
-    if (typeof key !== "string" || !/^(0|[1-9][0-9]*)$/.test(key) || Number(key) >= value.length) {
-      throw new TypeError(code);
+  try {
+    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new TypeError(code);
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
+    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+        !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0) throw new TypeError(code);
+    const length = lengthDescriptor.value;
+    const keys = Reflect.ownKeys(value);
+    const result = [];
+    for (let index = 0; index < length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+      result.push(descriptor.value);
     }
+    for (const key of keys) {
+      if (key === "length") continue;
+      if (typeof key !== "string" || !/^(0|[1-9][0-9]*)$/.test(key) || Number(key) >= length) throw new TypeError(code);
+    }
+    return result;
+  } catch {
+    throw new TypeError(code);
   }
-  return result;
 }
 
 export function validateProviderAdapter(adapter) {
-  assertPlainDataRecord(adapter, "INVALID_PROVIDER_ADAPTER");
+  adapter = assertPlainDataRecord(adapter, "INVALID_PROVIDER_ADAPTER");
   requireText(adapter.id, "provider_id");
   if (adapter.apiVersion !== 1) throw new Error("UNSUPPORTED_ADAPTER_API_VERSION");
   const capabilities = readDenseDataArray(adapter.capabilities, "ADAPTER_CAPABILITIES_REQUIRED");
@@ -60,8 +75,8 @@ export function validateProviderAdapter(adapter) {
  * This does not connect to a provider, retrieve secrets, deploy or prove adapter capability.
  */
 export function createDeploymentPlan(input, adapter, context = {}) {
-  assertPlainDataRecord(input, "INVALID_DEPLOYMENT_INPUT");
-  assertPlainDataRecord(context, "INVALID_DEPLOYMENT_CONTEXT");
+  input = assertPlainDataRecord(input, "INVALID_DEPLOYMENT_INPUT");
+  context = assertPlainDataRecord(context, "INVALID_DEPLOYMENT_CONTEXT");
   const provider = validateProviderAdapter(adapter);
   for (const field of ["id", "tenantId", "environment", "releaseVersion", "idempotencyKey"]) requireText(input[field], field);
   if (!ENVIRONMENTS.has(input.environment)) throw new Error("INVALID_ENVIRONMENT");
@@ -73,10 +88,8 @@ export function createDeploymentPlan(input, adapter, context = {}) {
   if (missing.length) throw new Error("PROVIDER_CAPABILITY_MISSING");
 
   if (!/^[A-Za-z0-9_-]+$/.test(input.tenantId)) throw new Error("INVALID_TENANT_SCOPE");
-  const references = input.configurationReferences ?? {};
+  const references = assertPlainDataRecord(input.configurationReferences ?? {}, "INVALID_CONFIGURATION_REFERENCES");
   if (!references || typeof references !== "object" || Array.isArray(references)) throw new TypeError("INVALID_CONFIGURATION_REFERENCES");
-  const referencePrototype = Object.getPrototypeOf(references);
-  if (referencePrototype !== Object.prototype && referencePrototype !== null) throw new TypeError("INVALID_CONFIGURATION_REFERENCES");
   const safeReferences = Object.create(null);
   const referenceDescriptors = Object.getOwnPropertyDescriptors(references);
   for (const [key, descriptor] of Object.entries(referenceDescriptors)) {
@@ -98,13 +111,7 @@ export function createDeploymentPlan(input, adapter, context = {}) {
   }
 
   if (input.environment === "production") {
-    const approvals = context.approvals ?? {};
-    if (!approvals || typeof approvals !== "object" || Array.isArray(approvals)) throw new TypeError("INVALID_PRODUCTION_APPROVALS");
-    const approvalPrototype = Object.getPrototypeOf(approvals);
-    if (approvalPrototype !== Object.prototype && approvalPrototype !== null) {
-      const inheritedGate = ["security", "privacy", "operations", "release"].some((gate) => Object.getOwnPropertyDescriptor(approvalPrototype, gate));
-      if (!inheritedGate) throw new TypeError("INVALID_PRODUCTION_APPROVALS");
-    }
+    const approvals = assertPlainDataRecord(context.approvals ?? {}, "INVALID_PRODUCTION_APPROVALS");
     for (const gate of ["security", "privacy", "operations", "release"]) {
       const descriptor = Object.getOwnPropertyDescriptor(approvals, gate);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || descriptor.value !== true) {
