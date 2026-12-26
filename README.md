@@ -616,3 +616,6 @@ PR #591 merged at `a8782410abc18d814dc41369645703eab7f124bf` after all five exac
 ## Round651 — Gutenberg block smoke-test coverage correction — 26 December 2026
 
 Post-merge inspection found the earlier PR #649 smoke-test edit had not actually inserted block registration assertions. [PR #651](https://github.com/AMMBureau/ammbureau/pull/651) merged at `0f143b1a6eea07c7877079b665cde52fe87145d8` and now calls the block registration method, asserts the portal block registration and callable render callback, and parses/validates block metadata. Exact-head PHP workflow 52005011008 passed and recovery governance 52005011034 passed all three jobs. This correction ensures the Gutenberg block is covered by the smoke test; full WordPress runtime/browser integration remains outstanding.
+
+
+Post-merge verification for PR #651: WordPress plugin workflow `52005075133` passed PHP lint, Gutenberg JavaScript syntax, block metadata JSON and the corrected block-registration smoke test; recovery governance `52005075138` passed all three jobs. PR #650 post-merge runs: Tenant query safety 52004860438 completed/success; AMMB recovery governance checks 52004860522 completed/success; AMMB frontend build and tests 52004860431 completed/success.
