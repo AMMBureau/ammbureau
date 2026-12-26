@@ -138,9 +138,9 @@ function register_block_type( $name, $args = array() ) {
 
 require_once dirname( __DIR__ ) . '/includes/class-plugin.php';
 
-\AMMB\Connect\\Plugin::init();
-\AMMB\Connect\\Plugin::register_shortcodes();
-\AMMB\Connect\\Plugin::register_blocks();
+\AMMB\Connect\Plugin::init();
+\AMMB\Connect\Plugin::register_shortcodes();
+\AMMB\Connect\Plugin::register_blocks();
 
 if ( ! in_array( 'init', $GLOBALS['ammb_test_hooks'], true ) ) {
 	error_log( 'Missing init hook.' );
