@@ -619,3 +619,8 @@ Post-merge inspection found the earlier PR #649 smoke-test edit had not actually
 
 
 Post-merge verification for PR #651: WordPress plugin workflow `52005075133` passed PHP lint, Gutenberg JavaScript syntax, block metadata JSON and the corrected block-registration smoke test; recovery governance `52005075138` passed all three jobs. PR #650 post-merge runs: Tenant query safety 52004860438 completed/success; AMMB recovery governance checks 52004860522 completed/success; AMMB frontend build and tests 52004860431 completed/success.
+
+
+## Round652 — audit event schema immutability — 26 December 2026
+
+[PR #652](https://github.com/AMMBureau/ammbureau/pull/652) merged at `0e88052da7fd16e8bff30bec8211ab623057f595`. AuditLog now marks all six persisted event payload fields immutable at the Mongoose schema level: `actorId`, `action`, `targetType`, `targetId`, `metadata`, and `ip`. Added regression assertion for all six. Exact-head frontend build/tests (52005364252), tenant-query safety (52005364274), and recovery governance (52005364168, all three jobs) passed. This is Mongoose-layer defense in depth only; direct collection/database writers can bypass it. Issue #32 remains open for database least privilege, transactional mutation+outbox, failure injection, and replica-set runtime verification.
