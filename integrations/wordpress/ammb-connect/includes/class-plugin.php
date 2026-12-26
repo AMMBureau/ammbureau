@@ -24,6 +24,7 @@ final class Plugin {
 	 */
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'register_shortcodes' ) );
+		add_action( 'init', array( __CLASS__, 'register_blocks' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'register_settings_page' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
 	}
@@ -35,6 +36,28 @@ final class Plugin {
 	 */
 	public static function register_shortcodes() {
 		add_shortcode( 'ammb_connect', array( __CLASS__, 'render_shortcode' ) );
+	}
+
+	/**
+	 * Register the server-rendered Gutenberg portal block.
+	 *
+	 * @return void
+	 */
+	public static function register_blocks() {
+		register_block_type(
+			__DIR__ . '/../blocks/portal',
+			array( 'render_callback' => array( __CLASS__, 'render_block' ) )
+		);
+	}
+
+	/**
+	 * Render the block through the same escaped public presentation as the shortcode.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @return string
+	 */
+	public static function render_block( $attributes = array() ) {
+		return self::render_shortcode( $attributes );
 	}
 
 	/**
