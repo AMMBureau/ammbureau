@@ -42,7 +42,7 @@ function snapshotStringArray(value) {
     }
     for (const key of keys) {
       if (key === "length") continue;
-      if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length) return null;
+      if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length) return null;
     }
     return result;
   } catch {
@@ -99,8 +99,8 @@ export function evaluateAgentAction(action, policy, context = {}) {
   const approvalRequired = action.requireHumanApproval === true ||
     (approvalRequiredFor !== undefined && includesString(approvalRequiredFor, action.risk));
   if (approvalRequired) {
-    const approval = context.approval === undefined ? undefined : snapshotRecord(context.approval);
-    if (!approval) return Object.freeze({ decision: "approval_required", reason: "HUMAN_APPROVAL_REQUIRED" });
+    if (context.approval === undefined) return Object.freeze({ decision: "approval_required", reason: "HUMAN_APPROVAL_REQUIRED" });
+    const approval = snapshotRecord(context.approval);
     if (!approval) return deny("INVALID_APPROVAL");
     if (approval.status !== "approved") return Object.freeze({ decision: "approval_required", reason: "HUMAN_APPROVAL_REQUIRED" });
     if (approval.requestId !== action.requestId || approval.tenantId !== action.tenantId ||
