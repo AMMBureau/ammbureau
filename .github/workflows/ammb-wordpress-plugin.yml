@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "integrations/wordpress/ammb-connect/**"
+      - "integrations/wordpress/tests/**"
+      - "integrations/wordpress/wp-env.json"
       - ".github/workflows/ammb-wordpress-plugin.yml"
   push:
     branches: [main]
@@ -32,20 +34,20 @@ jobs:
           tools: composer:v2, phpcs
       - name: Lint plugin PHP
         run: |
-          find integrations/wordpress/ammb-connect -name "*.php" -print0 | xargs -0 -n1 php -l
+          find integrations/wordpress/ammb-connect integrations/wordpress/tests -name "*.php" -print0 | xargs -0 -n1 php -l
       - name: Install WordPress Coding Standards
         run: |
           composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
           composer global require --no-interaction --prefer-dist wp-coding-standards/wpcs:^3.2
       - name: Check WordPress Coding Standards
         run: |
-          phpcs --standard=WordPress --extensions=php --ignore=*/tests/* integrations/wordpress/ammb-connect
+          phpcs --standard=WordPress --extensions=php integrations/wordpress/ammb-connect
       - name: Check Gutenberg block JavaScript and metadata
         run: |
           node --check integrations/wordpress/ammb-connect/blocks/portal/index.js
           node -e "JSON.parse(require('node:fs').readFileSync('integrations/wordpress/ammb-connect/blocks/portal/block.json', 'utf8'))"
       - name: Bootstrap smoke test
-        run: php integrations/wordpress/ammb-connect/tests/smoke.php
+        run: php integrations/wordpress/tests/ammb-connect-smoke.php
 
   wordpress-runtime:
     runs-on: ubuntu-latest
@@ -59,23 +61,23 @@ jobs:
       - name: Install pinned wp-env
         run: npm install --global @wordpress/env@12.4.1
       - name: Start disposable WordPress core
-        run: wp-env start --update
-        working-directory: integrations/wordpress/ammb-connect
+        run: wp-env --config=wp-env.json start --update
+        working-directory: integrations/wordpress
       - name: Verify real WordPress registration and rendering
-        run: wp-env run cli wp eval-file wp-content/plugins/ammb-connect/tests/wordpress-runtime-smoke.php
-        working-directory: integrations/wordpress/ammb-connect
+        run: wp-env --config=wp-env.json run cli wp eval-file wp-content/ammb-connect-tests/wordpress-runtime-smoke.php
+        working-directory: integrations/wordpress
       - name: Install official Plugin Check
-        run: wp-env run cli wp plugin install plugin-check --activate
-        working-directory: integrations/wordpress/ammb-connect
+        run: wp-env --config=wp-env.json run cli wp plugin install plugin-check --activate
+        working-directory: integrations/wordpress
       - name: Run WordPress Plugin Check
-        run: wp-env run cli wp plugin check ammb-connect --format=json
-        working-directory: integrations/wordpress/ammb-connect
+        run: wp-env --config=wp-env.json run cli wp plugin check ammb-connect --format=json
+        working-directory: integrations/wordpress
       - name: Verify uninstall only removes AMMB option
         run: |
-          wp-env run cli wp plugin uninstall ammb-connect --deactivate
-          wp-env run cli wp eval 'if ( false !== get_option( "ammb_connect_settings", false ) ) { WP_CLI::error( "AMMB option remained after uninstall." ); } if ( "preserve-me" !== get_option( "ammb_connect_unrelated_test_sentinel" ) ) { WP_CLI::error( "Unrelated option was removed or changed." ); } WP_CLI::success( "AMMB uninstall cleanup is scoped to its own option." );'
-        working-directory: integrations/wordpress/ammb-connect
+          wp-env --config=wp-env.json run cli wp plugin deactivate ammb-connect
+          wp-env --config=wp-env.json run cli wp eval 'define( "WP_UNINSTALL_PLUGIN", true ); require WP_PLUGIN_DIR . "/ammb-connect/uninstall.php"; if ( false !== get_option( "ammb_connect_settings", false ) ) { WP_CLI::error( "AMMB option remained after uninstall cleanup." ); } if ( "preserve-me" !== get_option( "ammb_connect_unrelated_test_sentinel" ) ) { WP_CLI::error( "Unrelated option was removed or changed." ); } WP_CLI::success( "AMMB uninstall cleanup is scoped to its own option." );'
+        working-directory: integrations/wordpress
       - name: Stop disposable WordPress core
         if: always()
-        run: wp-env stop
-        working-directory: integrations/wordpress/ammb-connect
+        run: wp-env --config=wp-env.json stop
+        working-directory: integrations/wordpress
