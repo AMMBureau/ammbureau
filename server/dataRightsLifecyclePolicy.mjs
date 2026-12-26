@@ -4,9 +4,16 @@ const FIELDS = Object.freeze([
 ]);
 
 function snapshotLifecycleRecord(record) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) {
+  if (!record || typeof record !== "object") {
     throw new TypeError("DATA_RIGHTS_LIFECYCLE_RECORD_REQUIRED");
   }
+  let isArray;
+  try {
+    isArray = Array.isArray(record);
+  } catch {
+    throw new TypeError("DATA_RIGHTS_LIFECYCLE_RECORD_INVALID");
+  }
+  if (isArray) throw new TypeError("DATA_RIGHTS_LIFECYCLE_RECORD_REQUIRED");
   let prototype;
   let keys;
   try {
