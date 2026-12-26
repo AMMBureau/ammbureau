@@ -3,16 +3,24 @@ const INVALID = Symbol("invalid-own-data-property");
 function deny(reason) { return Object.freeze({ eligible: false, reason }); }
 
 function isPlainRecord(value) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const prototype = Object.getPrototypeOf(value);
-  return prototype === Object.prototype || prototype === null;
+  try {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    const prototype = Object.getPrototypeOf(value);
+    return prototype === Object.prototype || prototype === null;
+  } catch {
+    return false;
+  }
 }
 
 function ownDataValue(record, key) {
-  const descriptor = Object.getOwnPropertyDescriptor(record, key);
-  if (!descriptor) return undefined;
-  if (!Object.hasOwn(descriptor, "value")) return INVALID;
-  return descriptor.value;
+  try {
+    const descriptor = Object.getOwnPropertyDescriptor(record, key);
+    if (!descriptor) return undefined;
+    if (!Object.hasOwn(descriptor, "value")) return INVALID;
+    return descriptor.value;
+  } catch {
+    return INVALID;
+  }
 }
 
 function readParticipant(record, fields) {

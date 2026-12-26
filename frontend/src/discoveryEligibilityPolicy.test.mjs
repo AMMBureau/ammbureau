@@ -81,3 +81,27 @@ test("class instances and malformed decision contexts are rejected", () => {
   assert.equal(evaluateDiscoveryEligibility(viewer, candidate, null).reason, "INVALID_CONTEXT");
   assert.equal(evaluateDiscoveryEligibility(viewer, candidate, { ...context, blockExists: "false" }).reason, "INVALID_CONTEXT");
 });
+
+
+test("hostile and revoked Proxy inputs fail closed without leaking inspection errors", () => {
+  const hostileViewerHandlers = [
+    { getPrototypeOf() { throw new Error("trap"); } },
+    { getOwnPropertyDescriptor() { throw new Error("trap"); } },
+  ];
+  for (const handler of hostileViewerHandlers) {
+    assert.equal(
+      evaluateDiscoveryEligibility(new Proxy({ ...viewer }, handler), candidate, context).reason,
+      "INVALID_PARTICIPANT",
+    );
+    assert.equal(
+      evaluateDiscoveryEligibility(viewer, candidate, new Proxy({ ...context }, handler)).reason,
+      "INVALID_CONTEXT",
+    );
+  }
+  const revokedViewer = Proxy.revocable({ ...viewer }, {});
+  revokedViewer.revoke();
+  assert.equal(evaluateDiscoveryEligibility(revokedViewer.proxy, candidate, context).reason, "INVALID_PARTICIPANT");
+  const revokedContext = Proxy.revocable({ ...context }, {});
+  revokedContext.revoke();
+  assert.equal(evaluateDiscoveryEligibility(viewer, candidate, revokedContext.proxy).reason, "INVALID_CONTEXT");
+});
