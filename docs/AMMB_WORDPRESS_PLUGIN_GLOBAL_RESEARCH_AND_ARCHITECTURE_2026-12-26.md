@@ -483,3 +483,147 @@ These are investigation tasks, not blockers requiring the user to repeat the req
 Proceed with AMMB Connect as a separate, API-first integration workstream. Begin with a complete WordPress plugin shell, public content blocks, robust settings/diagnostics and a test pipeline; develop OAuth/MAC and API prerequisites in parallel. Do not build a local WordPress matchmaking directory or store sensitive member data. Connect profile, search, messaging, moderation and payments only when the corresponding AMMB services pass their own security and operational gates.
 
 **Decision: APPROVE RESEARCH-LED DEVELOPMENT; DO NOT CLAIM A LIVE PLUGIN OR PRODUCTION INTEGRATION YET.**
+
+
+---
+
+## Round654 — Global WordPress ecosystem research refresh and implementation reconciliation — 26 December 2026
+
+**Purpose:** Add current primary-source WordPress platform, security, distribution, privacy, authentication and adjacent-market evidence; reconcile this research against the actual merged AMMB Connect source after PRs #648, #649, #651 and #653. This addendum supersedes any earlier statement in this document that plugin source has not yet started.
+
+### 1. Updated executive finding
+
+The original architecture decision remains valid: build AMMB Connect as a modular, API-first WordPress connector; keep AMMB's authenticated backend as the sole authority for member identity, consent, eligibility, matching, introductions, Wali delegation, verification, safety, moderation, billing, entitlements and audit.
+
+The WordPress platform has a strong fit for AMMB's publishing, chapter-site, community-education, acquisition and member-entry channels. It is not a suitable replacement for the canonical AMMB platform. WordPress plugin directory approval is a distribution review, not a security certification or proof that AMMB services are operational.
+
+### 2. Updated market and competitor investigation
+
+Adjacent WordPress products establish that community and membership building blocks are widely available:
+- **BuddyPress** supplies profiles, member directories, connections, groups, private messages, activity and notifications.
+- **Ultimate Member** supplies registration, login, profiles, directories, roles, membership and content restrictions.
+- **PeepSo** offers community profiles, groups and real-time messaging, with optional extensions.
+- **Rencontre** and **Polanger Dating System** demonstrate dedicated dating/matchmaking plugin alternatives, including profile/search/messaging functionality.
+- **WooCommerce** provides commerce and REST/webhook infrastructure; it should be an optional adapter, not AMMB's entitlement authority.
+- **Polylang** illustrates WordPress-native multilingual content and RTL support.
+
+Implications:
+1. Do not spend AMMB engineering effort rebuilding generic WordPress profiles, groups, feeds, generic chat or membership tiers.
+2. Differentiate through AMMB's specialist marriage-introduction operating model, consent-led visibility, adult eligibility, Wali/family delegation, verification, safeguarding, moderation/appeals, tenant governance and jurisdiction-aware global discovery.
+3. Do not install or depend on any of these products for core AMMB operation. Evaluate optional integrations only against a documented support/security matrix, licensing, data-flow review, compatibility and exit plan.
+4. Do not copy their user/profile data into AMMB or copy AMMB sensitive records into WordPress. Integration means authorized API orchestration, not database federation.
+5. This is a product-capability scan, not a hands-on penetration test, pricing study, market-share ranking or independent quality endorsement.
+
+### 3. WordPress distribution and licensing requirements
+
+WordPress.org's detailed plugin guidelines require GPL or GPL-compatible licensing, human-readable source, a complete stable plugin at submission, compliance with third-party API terms and transparent disclosure of external services. SaaS integrations are permitted, but the service must provide genuine functionality and be clearly documented; a plugin that is only a thin storefront/front-end for an external system is not an acceptable product proposition. External tracking requires explicit consent/authorization and documentation. Plugins must not silently inject unrelated external assets, arbitrary executable code or unapproved public-site credits.
+
+AMMB consequence:
+- A local-only information card is an acceptable development shell, not the finished product value proposition for directory submission.
+- The complete product must provide meaningful WordPress-native capability (for example, accessible blocks, chapter/event publishing, authorized content synchronization and secure identity/member handoff) while the external AMMB service provides the real member functionality.
+- Before submission: confirm final plugin slug/name and trademark rights; audit bundled assets/dependencies/licenses; provide complete readme, support/security contact and privacy disclosures; run Plugin Check and manual-review preparation. Never claim WordPress.org approval until granted.
+- Keep GPL-compatible licensing aligned across source headers, readme, bundled code and media. Current plugin metadata declares GPL-2.0-or-later; verify every future dependency and asset independently.
+
+### 4. Authentication decision — normative refinement
+
+WordPress REST cookie authentication and wp_rest nonces are for requests made in the context of a logged-in WordPress user. Nonces mitigate CSRF; they are not user authentication, proof of AMMB identity or authorization to perform an AMMB operation. WordPress Application Passwords are per-user, revocable credentials for authenticating programmatic access to WordPress; they are not the mechanism for authenticating AMMB members to AMMB.
+
+The AMMB connection must use a dedicated AMMB authorization server and a registered OAuth 2.0 / OpenID Connect client. The target flow remains Authorization Code with transaction-specific PKCE, exact registered redirect URI matching, state/nonce binding, issuer/audience/signature/expiry validation, one-time code redemption, narrow scopes, short access-token lifetime, refresh-token rotation/reuse detection where refresh tokens are used, revocation and disconnect. A server-side WordPress plugin is a confidential client, but PKCE is still recommended by RFC 9700. No implicit flow, password grant, tokens in URLs, shared static integration key or email-only account linking.
+
+A WordPress site administrator/database operator can inspect local plugin state. The AMMB grant must therefore be least-privilege, site-bound, tenant-bound, audience-bound and revocable; do not assume a secret stored in wp_options is protected from the site owner. Avoid any grant capable of bulk profile export, cross-tenant access, verification evidence retrieval, safety-case access or unrestricted agent execution. MAC should manage AMMB client registration, secret/signing-key lifecycle and revocation; each WordPress site receives its own grant and scopes.
+
+### 5. WordPress API, transport and server-side security findings
+
+- REST endpoints must define a permission_callback; validate request schemas and argument domains before processing. Use capability checks for local WordPress administration and repeat all AMMB authorization server-side.
+- Apply contextual output escaping; validate/reject untrusted inputs; use WordPress APIs and prepared SQL. Do not trust remote API content, database values, block attributes or site administrators as AMMB authorities.
+- Use fixed AMMB endpoint hosts and a fixed path/operation allowlist. Do not accept arbitrary API base URLs from ordinary users. wp_safe_remote_request() validates URL and redirects against SSRF, but a fixed allowlist is still preferable for this connector.
+- Bound request timeout, response bytes, pagination, retries and query complexity. Validate TLS, status code, JSON content type and response schema. Redact bearer tokens, authorization codes, profile fields, email addresses and personal data from logs.
+- Private member responses must use no-store/no-cache policy and must not enter page caches, CDN shared caches, WordPress search, SEO metadata, HTML source, REST discovery or public feeds.
+- Public content may be cached only with bounded TTL, explicit classification, invalidation and safe stale behavior. Never cache personalized data across users.
+- Every mutation needs idempotency, correlation and authoritative AMMB audit. The plugin cannot assert payment success based on a browser redirect or local WordPress order state.
+- WordPress scheduled tasks are page-load-triggered by default and may be delayed. Do not use WP-Cron as the sole engine for time-critical identity, safety, moderation, payment, webhook or erasure work. AMMB durable workers own critical jobs; the plugin may only refresh non-critical public caches or display job status.
+
+### 6. Privacy, multisite, localization and operations
+
+**Privacy:** WordPress provides personal-data exporter and eraser extension hooks. Register these only for personal data the plugin actually stores. A plugin eraser must not independently delete canonical AMMB records or bypass AMMB legal holds, review, retention, backup propagation and erasure evidence. It must hand off a verified subject request to the AMMB data-rights service and delete only its own local mappings/cache after the AMMB workflow authorizes it. Disclose all external services, processing purposes, destinations and privacy links.
+
+**Multisite:** Network options are distinct from per-site options. Default AMMB connection grants and tenant/site mappings to per-site scope. A network administrator's WordPress capability must not grant AMMB member, chapter or safety permissions. If network-level provisioning is ever supported, it must create individually scoped site claims and explicit revocation on site deletion/uninstall. A WordPress network is not automatically an AMMB tenant tree.
+
+**Localization and accessibility:** Use the plugin slug as the text domain; translate all user-visible strings; test locale switching, plural forms, keyboard operation, screen-reader announcements, focus management, reduced motion, color contrast, RTL and translated dynamic content. The plugin target remains WCAG 2.2 AA at the product level, with manual testing in addition to automated checks.
+
+**Compatibility:** WordPress 7.0 documentation states PHP 7.4 is the minimum supported version while PHP 8.3 is recommended; WordPress hosting recommendations also specify HTTPS, PHP 8.3+, MariaDB 10.11+ or MySQL 8.4+. The plugin metadata currently declares WordPress 6.0 and PHP 7.4, but current CI only runs PHP 8.2 and does not boot real WordPress. Do not claim compatibility from metadata alone. Establish a tested WordPress/PHP matrix (including minimum declared versions and current supported versions), run actual WordPress integration tests, and revisit minimums before public release.
+
+**Quality assurance:** Plugin Check runs static and runtime checks and is a useful directory-preparation gate, not a guarantee of acceptance. Add WordPress Coding Standards/PHPCS, PHP compatibility matrix, WordPress core integration tests, REST permission tests, multisite tests, accessibility checks, dependency/license/SBOM review, upgrade/deactivation/uninstall tests and manual security review. A passing syntax-only CI is not sufficient.
+
+### 7. Current implementation evidence after PRs #648–#653
+
+The repository now contains an initial implementation, contrary to the earlier pre-WP1 readiness snapshot:
+- **PR #648** created the local-only plugin shell under integrations/wordpress/ammb-connect/: plugin bootstrap, settings page, strict exact HTTPS host allowlist, URL revalidation, public shortcode and uninstall limited to its own local option. It makes no external API calls and stores no member data.
+- **PR #649** added a dynamic Gutenberg portal block with editable public heading/message/link label.
+- **PR #651** corrected the smoke test so it explicitly invokes block registration, asserts the callable render callback and validates block metadata.
+- **PR #653** expanded the smoke harness to execute the real block render callback, verify hostile content is escaped, verify an exact allowlisted HTTPS portal URL renders, and verify a non-allowlisted host is omitted.
+- The dedicated WordPress workflow currently runs PHP lint on PHP 8.2, JavaScript syntax validation, block JSON parsing and the PHP bootstrap/render smoke test. Exact-head and post-merge runs passed for the cited PRs.
+- The plugin remains version 0.1.0, local-only and not submitted to WordPress.org.
+
+**Not implemented:** OAuth/OIDC, API transport/client, remote capability discovery, authenticated member portal, member registration, global search, profiles, messaging, verification, moderation, safety, privacy export/eraser integration, chapter/event APIs, WooCommerce adapter, webhook processing, telemetry, multisite provisioning, and production deployment.
+
+**Important:** The current plugin is not yet a production integration. The README, readme.txt and this document must continue to label it as a local-only alpha. No approved AMMB portal hostname is hardcoded; the allowlist is intentionally empty until an AMMB-controlled endpoint is confirmed.
+
+### 8. Revised delivery order and cross-workstream dependencies
+
+1. **WP1.1 — Release-quality plugin foundation:** add PHP/WordPress compatibility matrix, WordPress Coding Standards/PHPCS, Plugin Check, real WordPress integration tests, activation/deactivation/uninstall and upgrade tests, translation/accessibility checks and packaged ZIP reproducibility.
+2. **AMMB identity/API/MAC in parallel:** define and implement OAuth/OIDC issuer/client registration, PKCE callback/token/revocation contracts, per-site grants, capability manifest, API versioning, rate limits and MAC-owned client credential lifecycle.
+3. **WP2 — Staging connection:** connect only to a disposable staging AMMB identity/API; test state/PKCE/issuer/audience/redirect/replay/revocation and site/tenant binding; use synthetic accounts and no production data.
+4. **WP3 — Public chapter/event content:** implement read-only public APIs, cache classification, TTL/invalidation and chapter publication authorization.
+5. **WP4 — Hosted member entry:** redirect/hosted portal handoff, account linking and no-store privacy tests; no WordPress profile mirroring.
+6. **WP5 — Global discovery entry:** blocked until AMMB's authenticated global-search gateway, profile indexer, jurisdiction router, consent/eligibility/visibility/block pre-filters, deletion propagation and ranking tests are production-ready.
+7. **WP6 — Chapter operations and commerce:** chapter staff actions only after AMMB server authorization; WooCommerce only as optional adapter after provider-signed webhook verification, idempotency, refunds and entitlement reconciliation.
+8. **WP7 — Safety, privacy and agent handoffs:** hosted workflows only, narrow scopes and human oversight; no sensitive case/evidence duplication in WordPress.
+9. **Public distribution:** complete feature, GPL/brand/legal review, security/privacy review, Plugin Check, compatibility and support process; then submit for WordPress.org manual review. Keep a separately signed/reproducible release channel for managed deployments if appropriate.
+
+### 9. New official research sources
+
+WordPress:
+- Detailed plugin guidelines: https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/
+- Plugin developer FAQ: https://developer.wordpress.org/plugins/wordpress-org/plugin-developer-faq/
+- Plugin Check directory tool: https://wordpress.org/plugins/plugin-check/
+- REST API authentication (cookies/nonces and Application Passwords): https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/
+- REST route registration and validation: https://developer.wordpress.org/plugins/rest-api/routes-endpoints/
+- Security principles: https://developer.wordpress.org/apis/security/
+- Safe HTTP request / SSRF validation: https://developer.wordpress.org/reference/functions/wp_safe_remote_request/
+- Privacy exporter/eraser hooks: https://developer.wordpress.org/plugins/privacy/privacy-related-options-hooks-and-capabilities/
+- Exporter: https://developer.wordpress.org/plugins/privacy/adding-the-personal-data-exporter/
+- Eraser: https://developer.wordpress.org/plugins/privacy/adding-the-personal-data-eraser/
+- Multisite network options: https://developer.wordpress.org/reference/functions/get_site_option/
+- WP-Cron behavior: https://developer.wordpress.org/plugins/cron/
+- Internationalization: https://developer.wordpress.org/plugins/internationalization/how-to-internationalize-your-plugin/
+- PHP coding standards: https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/
+- WordPress 7.0/PHP support clarification (22 May 2026): https://make.wordpress.org/core/2026/05/22/php-support-clarification-2026/
+- WordPress hosting recommendations: https://wordpress.org/about/requirements/
+
+Standards:
+- OAuth 2.0 Security Best Current Practice, RFC 9700: https://www.rfc-editor.org/rfc/rfc9700.html
+- OpenID Connect Core: https://openid.net/specs/openid-connect-core-1_0.html
+- PKCE, RFC 7636: https://www.rfc-editor.org/rfc/rfc7636.html
+
+Adjacent products:
+- BuddyPress: https://wordpress.org/plugins/buddypress/
+- Ultimate Member: https://wordpress.org/plugins/ultimate-member/
+- PeepSo: https://peepso.com/
+- Rencontre: https://wordpress.org/plugins/rencontre/
+- Polanger Dating System: https://wordpress.org/plugins/polanger-dating-system/
+- Polylang: https://wordpress.org/plugins/polylang/
+- WooCommerce REST API: https://developer.woocommerce.com/docs/apis/rest-api/
+
+### 10. Research conclusion and decision
+
+- **Can AMMB create a WordPress plugin?** Yes.
+- **Is the initial plugin source now implemented?** Yes — local-only alpha, public shortcode, Gutenberg block, safe rendering and exact host allowlist.
+- **Is it a live AMMB client?** No.
+- **Can WordPress become a meaningful AMMB distribution and chapter integration channel?** Yes, if the connector exposes meaningful WordPress-native publishing/entry capabilities and delegates member authority to AMMB.
+- **Should AMMB rebuild its own generic dating/social platform inside WordPress?** No. That duplicates mature plugins and risks splitting sensitive member records and authorization.
+- **Should AMMB submit the current alpha to WordPress.org?** No. It is not yet a complete integration product and lacks real WordPress runtime/Plugin Check/PHPCS/compatibility and privacy tests.
+- **Can global discovery be exposed now?** No. The authenticated global-search service and query-time authorization are not operational.
+- **Production decision:** NO-GO, consistent with the whole AMMB platform.
+
+**Decision: continue AMMB Connect WP1.1 and AMMB identity/API/MAC foundations in parallel. Keep member-facing modules gated on verified backend readiness.**
