@@ -3,92 +3,21 @@ import assert from "node:assert/strict";
 import {assertErasurePlanPreviewOnly,assertNoErasurePlanExecutionQueryUpdate} from "./erasurePlanPreviewPolicy.mjs";
 const safe={status:"preview_only",executorAvailable:false,retentionAutomationAvailable:false,backupPropagationAvailable:false,receiptGenerationAvailable:false,policyApproved:false,executedAt:null,executionReceipt:null,approvals:[]};
 test("accepts preview-only erasure plan with execution disabled",()=>assert.equal(assertErasurePlanPreviewOnly(safe),true));
-test("rejects any claim that execution capabilities are available",()=>{
- for(const key of ["executorAvailable","retentionAutomationAvailable","backupPropagationAvailable","receiptGenerationAvailable","policyApproved"])assert.throws(()=>assertErasurePlanPreviewOnly({...safe,[key]:true}),/EXECUTION_NOT_IMPLEMENTED/);
-});
-test("rejects execution timestamps and receipts",()=>{
- assert.throws(()=>assertErasurePlanPreviewOnly({...safe,executedAt:new Date()}),/EXECUTION_EVIDENCE_FORBIDDEN/);
- assert.throws(()=>assertErasurePlanPreviewOnly({...safe,executionReceipt:{verified:true}}),/EXECUTION_EVIDENCE_FORBIDDEN/);
-});
-test("requires complete approval evidence",()=>{
- assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:[{approverId:"actor"}]}),/APPROVAL_EVIDENCE_INVALID/);
- assert.equal(assertErasurePlanPreviewOnly({...safe,approvals:[{approverId:"actor",approvedAt:new Date()}]}),true);
-});
-test("blocks query updates to execution and approval fields",()=>{
- for(const update of [{$set:{executorAvailable:true}},{status:"approved_not_executable"},{"approvals.0.approverId":"x"},{$rename:{note:"executionReceipt"}}])assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(update),/ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN/);
- assert.equal(assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:["hold"]}}),true);
-});
-
-test("rejects accessor-backed and cyclic query update objects",()=>{
- const accessor={};Object.defineProperty(accessor,"status",{enumerable:true,get(){throw new Error("getter must not execute");}});
- assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(accessor),/ACCESSOR_INVALID/);
- const cyclic={};cyclic.self=cyclic;
- assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(cyclic),/CYCLE/);
-});
-
-test("accepts dense ordinary arrays in unrelated query-update fields", () => {
-  assert.equal(assertNoErasurePlanExecutionQueryUpdate({ $set: { blockers: ["hold"], metadata: [{ label: "review" }] } }), true);
-});
-
-test("rejects sparse, accessor-backed and custom-property query-update arrays", () => {
-  const sparse = [];
-  sparse.length = 1;
-  assert.throws(() => assertNoErasurePlanExecutionQueryUpdate({ $set: { blockers: sparse } }), /ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID/);
-  const accessor = ["safe"];
-  Object.defineProperty(accessor, "0", { enumerable: true, get() { throw new Error("getter must not execute"); } });
-  assert.throws(() => assertNoErasurePlanExecutionQueryUpdate({ $set: { blockers: accessor } }), /ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID/);
-  const custom = ["safe"];
-  custom.extra = true;
-  assert.throws(() => assertNoErasurePlanExecutionQueryUpdate({ $set: { blockers: custom } }), /ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID/);
-});
-
-test("rejects accessor-backed top-level erasure evidence without invoking getters", () => {
-  const hostile = { ...safe };
-  Object.defineProperty(hostile, "status", { enumerable: true, get() { throw new Error("status getter executed"); } });
-  assert.throws(() => assertErasurePlanPreviewOnly(hostile), /ERASURE_PLAN_FIELD_INVALID:status/);
-});
-
-test("rejects accessor-backed nested approval evidence without invoking getters", () => {
-  const approval = { approvedAt: new Date() };
-  Object.defineProperty(approval, "approverId", { enumerable: true, get() { throw new Error("approver getter executed"); } });
-  assert.throws(() => assertErasurePlanPreviewOnly({ ...safe, approvals: [approval] }), /ERASURE_PLAN_APPROVAL_FIELD_INVALID:approverId/);
-  const timestamp = { approverId: "actor" };
-  Object.defineProperty(timestamp, "approvedAt", { enumerable: true, get() { throw new Error("timestamp getter executed"); } });
-  assert.throws(() => assertErasurePlanPreviewOnly({ ...safe, approvals: [timestamp] }), /ERASURE_PLAN_APPROVAL_FIELD_INVALID:approvedAt/);
-});
-
-test("rejects sparse and accessor-backed approval arrays without iteration",()=>{
- const sparse=[];sparse.length=1;
- assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:sparse}),/APPROVALS_ARRAY_ENTRY_INVALID/);
- const accessor=[{approverId:"actor",approvedAt:new Date()}];
- let getterCalls=0;
- Object.defineProperty(accessor,"0",{enumerable:true,get(){getterCalls+=1;throw new Error("array getter executed");}});
- assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:accessor}),/APPROVALS_ARRAY_ENTRY_INVALID/);
- assert.equal(getterCalls,0);
-});
-
-test("rejects custom approval array prototypes and iterators",()=>{
- const custom=Object.setPrototypeOf([{approverId:"actor",approvedAt:new Date()}],{
-  [Symbol.iterator](){throw new Error("custom iterator executed");}
- });
- assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:custom}),/APPROVALS_ARRAY_INVALID/);
-});
-
-
+test("rejects any claim that execution capabilities are available",()=>{for(const key of ["executorAvailable","retentionAutomationAvailable","backupPropagationAvailable","receiptGenerationAvailable","policyApproved"])assert.throws(()=>assertErasurePlanPreviewOnly({...safe,[key]:true}),/EXECUTION_NOT_IMPLEMENTED/);});
+test("rejects execution timestamps and receipts",()=>{assert.throws(()=>assertErasurePlanPreviewOnly({...safe,executedAt:new Date()}),/EXECUTION_EVIDENCE_FORBIDDEN/);assert.throws(()=>assertErasurePlanPreviewOnly({...safe,executionReceipt:{verified:true}}),/EXECUTION_EVIDENCE_FORBIDDEN/);});
+test("requires complete approval evidence",()=>{assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:[{approverId:"actor"}]}),/APPROVAL_EVIDENCE_INVALID/);assert.equal(assertErasurePlanPreviewOnly({...safe,approvals:[{approverId:"actor",approvedAt:new Date()}]}),true);});
+test("blocks query updates to execution and approval fields",()=>{for(const update of [{$set:{executorAvailable:true}},{status:"approved_not_executable"},{"approvals.0.approverId":"x"},{$rename:{note:"executionReceipt"}}])assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(update),/ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN/);assert.equal(assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:["hold"]}}),true);});
+test("rejects accessor-backed and cyclic query update objects",()=>{const accessor={};Object.defineProperty(accessor,"status",{enumerable:true,get(){throw new Error("getter must not execute");}});assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(accessor),/ACCESSOR_INVALID/);const cyclic={};cyclic.self=cyclic;assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(cyclic),/CYCLE/);});
+test("accepts dense ordinary arrays in unrelated query-update fields",()=>assert.equal(assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:["hold"],metadata:[{label:"review"}]}}),true));
+test("rejects sparse, accessor-backed and custom-property query-update arrays",()=>{const sparse=[];sparse.length=1;assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:sparse}}),/ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID/);const accessor=["safe"];Object.defineProperty(accessor,"0",{enumerable:true,get(){throw new Error("getter must not execute");}});assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:accessor}}),/ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID/);const custom=["safe"];custom.extra=true;assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:custom}}),/ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID/);});
+test("rejects accessor-backed top-level erasure evidence without invoking getters",()=>{const hostile={...safe};Object.defineProperty(hostile,"status",{enumerable:true,get(){throw new Error("status getter executed");}});assert.throws(()=>assertErasurePlanPreviewOnly(hostile),/ERASURE_PLAN_FIELD_INVALID:status/);});
+test("rejects accessor-backed nested approval evidence without invoking getters",()=>{const approval={approvedAt:new Date()};Object.defineProperty(approval,"approverId",{enumerable:true,get(){throw new Error("approver getter executed");}});assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:[approval]}),/ERASURE_PLAN_APPROVAL_FIELD_INVALID:approverId/);const timestamp={approverId:"actor"};Object.defineProperty(timestamp,"approvedAt",{enumerable:true,get(){throw new Error("timestamp getter executed");}});assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:[timestamp]}),/ERASURE_PLAN_APPROVAL_FIELD_INVALID:approvedAt/);});
+test("rejects sparse and accessor-backed approval arrays without iteration",()=>{const sparse=[];sparse.length=1;assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:sparse}),/APPROVALS_ARRAY_ENTRY_INVALID/);const accessor=[{approverId:"actor",approvedAt:new Date()}];let getterCalls=0;Object.defineProperty(accessor,"0",{enumerable:true,get(){getterCalls+=1;throw new Error("array getter executed");}});assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:accessor}),/APPROVALS_ARRAY_ENTRY_INVALID/);assert.equal(getterCalls,0);});
+test("rejects custom approval array prototypes and iterators",()=>{const custom=Object.setPrototypeOf([{approverId:"actor",approvedAt:new Date()}],{[Symbol.iterator](){throw new Error("custom iterator executed");}});assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:custom}),/APPROVALS_ARRAY_INVALID/);});
 test("erasure preview rejects hostile and revoked Proxy records without leaking trap errors",()=>{
- const traps=[
-  {getPrototypeOf(){throw new Error("trap");}},
-  {ownKeys(){throw new Error("trap");}},
-  {getOwnPropertyDescriptor(){throw new Error("trap");}},
- ];
- for(const handler of traps){
-  assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(new Proxy({$set:{blockers:["hold"]}},handler)),/ERASURE_PLAN_QUERY_UPDATE_(INVALID|OBJECT_INVALID|ACCESSOR_INVALID)/);
- }
- for(const handler of [traps[0],traps[2]]){
-  assert.throws(()=>assertErasurePlanPreviewOnly(new Proxy({...safe},handler)),/ERASURE_PLAN_(RECORD_INVALID|FIELD_INVALID:status)/);
- }
- const revoked=Proxy.revocable([...safe.approvals],{});revoked.revoke();
- assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:revoked.proxy}),/ERASURE_PLAN_APPROVALS_INVALID/);
- const nested=Proxy.revocable(["hold"],{});nested.revoke();
- assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:nested.proxy}}),/ERASURE_PLAN_QUERY_UPDATE_OBJECT_INVALID/);
+ const traps=[{getPrototypeOf(){throw new Error("trap");}},{ownKeys(){throw new Error("trap");}},{getOwnPropertyDescriptor(){throw new Error("trap");}}];
+ for(const handler of traps)assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate(new Proxy({$set:{blockers:["hold"]}},handler)),/ERASURE_PLAN_QUERY_UPDATE_(INVALID|OBJECT_INVALID|ACCESSOR_INVALID)/);
+ for(const handler of [traps[0],traps[2]])assert.throws(()=>assertErasurePlanPreviewOnly(new Proxy({...safe},handler)),/ERASURE_PLAN_(RECORD_INVALID|FIELD_INVALID:status)/);
+ const revoked=Proxy.revocable([...safe.approvals],{});revoked.revoke();assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:revoked.proxy}),/ERASURE_PLAN_APPROVALS_ARRAY_INVALID/);
+ const nested=Proxy.revocable(["hold"],{});nested.revoke();assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:nested.proxy}}),/ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID/);
 });
