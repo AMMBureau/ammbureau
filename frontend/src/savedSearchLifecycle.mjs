@@ -1,5 +1,41 @@
 import { assertPlainDataRecord } from "./plainDataContract.mjs";
 const FILTERS = new Set(["countryCodes", "regionCodes", "ageRange", "languages", "maritalStatuses", "educationLevels", "occupationCategories"]);
+function snapshotRecord(value, field) {
+  assertPlainDataRecord(value, field);
+  try {
+    const snapshot = Object.create(null);
+    for (const key of Reflect.ownKeys(value)) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (typeof key !== "string" || !descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+        throw new TypeError("INVALID_" + field.toUpperCase());
+      }
+      Object.defineProperty(snapshot, key, { value: descriptor.value, enumerable: true, writable: false, configurable: false });
+    }
+    return snapshot;
+  } catch {
+    throw new TypeError("INVALID_" + field.toUpperCase());
+  }
+}
+function snapshotDenseArray(value, field) {
+  try {
+    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new TypeError();
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
+    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+        !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0) throw new TypeError();
+    const length = lengthDescriptor.value;
+    const keys = Reflect.ownKeys(value);
+    if (keys.length !== length + 1 || !keys.includes("length")) throw new TypeError();
+    const result = [];
+    for (let index = 0; index < length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError();
+      result.push(descriptor.value);
+    }
+    return result;
+  } catch {
+    throw new TypeError("INVALID_" + field.toUpperCase());
+  }
+}
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context.auditEventId, "audit_event_id"); }
 function timestamp(value) {
@@ -9,21 +45,21 @@ function timestamp(value) {
   return value;
 }
 function normalizeCriteria(criteria) {
-  assertPlainDataRecord(criteria, "search_criteria");
+  criteria = snapshotRecord(criteria, "search_criteria");
   const keys = Object.keys(criteria);
   if (!keys.length || keys.some((key) => !FILTERS.has(key))) throw new Error("SEARCH_FILTER_NOT_ALLOWED");
   const normalized = {};
   for (const key of keys) {
     if (key === "ageRange") {
       const range = criteria.ageRange;
-      assertPlainDataRecord(range, "search_age_range");
-      if (!Number.isInteger(range.min) || !Number.isInteger(range.max) ||
-          range.min < 18 || range.max > 100 || range.min > range.max) throw new Error("INVALID_AGE_RANGE");
-      normalized.ageRange = { min: range.min, max: range.max };
+      const safeRange = snapshotRecord(range, "search_age_range");
+      if (!Number.isInteger(safeRange.min) || !Number.isInteger(safeRange.max) ||
+          safeRange.min < 18 || safeRange.max > 100 || safeRange.min > safeRange.max) throw new Error("INVALID_AGE_RANGE");
+      normalized.ageRange = { min: safeRange.min, max: safeRange.max };
       continue;
     }
-    const values = criteria[key];
-    if (!Array.isArray(values) || values.length === 0 || values.length > 100 ||
+    const values = snapshotDenseArray(criteria[key], "search_filter_values");
+    if (values.length === 0 || values.length > 100 ||
         values.some((value) => typeof value !== "string" || value.trim() === "")) throw new Error("INVALID_SEARCH_FILTER_VALUES");
     const unique = [...new Set(values.map((value) => value.trim()))];
     if (key === "countryCodes" && unique.some((value) => !/^[A-Z]{2}$/.test(value))) throw new Error("INVALID_COUNTRY_CODE");
@@ -39,9 +75,9 @@ function normalizeCriteria(criteria) {
  * product approval. The API must persist consent, enforce quota and audit atomically.
  */
 export function createSavedSearch(command, actor, context = {}) {
-  assertPlainDataRecord(command, "saved_search_command");
-  assertPlainDataRecord(actor, "saved_search_actor");
-  assertPlainDataRecord(context, "saved_search_context");
+  command = snapshotRecord(command, "saved_search_command");
+  actor = snapshotRecord(actor, "saved_search_actor");
+  context = snapshotRecord(context, "saved_search_context");
   text(actor.id, "actor_id"); text(actor.tenantId, "actor_tenant_id");
   if (actor.role !== "member" || context.memberStatus !== "active") throw new Error("ACTIVE_MEMBER_REQUIRED");
   if (context.discoveryConsentActive !== true) throw new Error("DISCOVERY_CONSENT_REQUIRED");
@@ -56,10 +92,10 @@ export function createSavedSearch(command, actor, context = {}) {
     lastAuditEventId: context.auditEventId };
 }
 export function transitionSavedSearch(record, command, actor, context = {}) {
-  assertPlainDataRecord(record, "saved_search_record");
-  assertPlainDataRecord(command, "saved_search_command");
-  assertPlainDataRecord(actor, "saved_search_actor");
-  assertPlainDataRecord(context, "saved_search_context");
+  record = snapshotRecord(record, "saved_search_record");
+  command = snapshotRecord(command, "saved_search_command");
+  actor = snapshotRecord(actor, "saved_search_actor");
+  context = snapshotRecord(context, "saved_search_context");
   for (const key of ["id", "tenantId", "ownerId", "status"]) text(record[key], key);
   text(actor.id, "actor_id"); text(actor.tenantId, "actor_tenant_id");
   if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
@@ -89,5 +125,12 @@ export function transitionSavedSearch(record, command, actor, context = {}) {
   return next;
 }
 export function isSavedSearchRunnable(record, context = {}) {
-  return record?.status === "active" && record?.visibility === "private" && context.discoveryConsentActive === true;
+  try {
+    const safeRecord = snapshotRecord(record, "saved_search_record");
+    const safeContext = snapshotRecord(context, "saved_search_context");
+    return safeRecord.status === "active" && safeRecord.visibility === "private" &&
+      safeContext.discoveryConsentActive === true;
+  } catch {
+    return false;
+  }
 }

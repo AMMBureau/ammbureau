@@ -67,3 +67,57 @@ test("saved-search lifecycle timestamps require canonical UTC ISO representation
   }
   assert.equal(create({ now: "2026-12-20T12:00:00.000Z" }).createdAt, "2026-12-20T12:00:00.000Z");
 });
+
+
+test("saved-search lifecycle snapshots Proxy records and filter arrays without invoking get traps", () => {
+  let reads = 0;
+  const hostile = (value) => new Proxy(value, { get() { reads += 1; throw new Error("get trap invoked"); } });
+  const command = hostile({
+    id: "proxy-search", name: "Proxy-safe search", idempotencyKey: "proxy-idem",
+    criteria: hostile({
+      countryCodes: hostile(["UG", "KE"]),
+      ageRange: hostile({ min: 25, max: 40 }),
+    }),
+  });
+  const actor = hostile(member);
+  const ctx = hostile(context);
+  const saved = createSavedSearch(command, actor, ctx);
+  assert.equal(saved.id, "proxy-search");
+  assert.deepEqual(saved.criteria.countryCodes, ["UG", "KE"]);
+  assert.equal(reads, 0);
+  const paused = transitionSavedSearch(hostile(saved), hostile({ type: "pause" }), actor, ctx);
+  assert.equal(paused.status, "paused");
+  assert.equal(reads, 0);
+});
+
+test("saved-search lifecycle rejects revoked records and sparse or hostile filter arrays", () => {
+  const revokedCommand = Proxy.revocable({
+    id: "s", name: "x", idempotencyKey: "i", criteria: criteria(),
+  }, {});
+  revokedCommand.revoke();
+  assert.throws(() => createSavedSearch(revokedCommand.proxy, member, context), /INVALID_SAVED_SEARCH_COMMAND_RECORD/);
+
+  const revokedArray = Proxy.revocable(["UG"], {});
+  revokedArray.revoke();
+  assert.throws(() => createSavedSearch({
+    id: "s", name: "x", idempotencyKey: "i", criteria: { countryCodes: revokedArray.proxy },
+  }, member, context), /INVALID_SEARCH_FILTER_VALUES/);
+
+  const sparse = [];
+  sparse.length = 1;
+  assert.throws(() => createSavedSearch({
+    id: "s", name: "x", idempotencyKey: "i", criteria: { countryCodes: sparse },
+  }, member, context), /INVALID_SEARCH_FILTER_VALUES/);
+});
+
+test("saved-search runnable checks fail closed on hostile or revoked Proxy records", () => {
+  let reads = 0;
+  const record = new Proxy({ status: "active", visibility: "private" }, {
+    get() { reads += 1; throw new Error("get trap invoked"); },
+  });
+  assert.equal(isSavedSearchRunnable(record, context), true);
+  const revoked = Proxy.revocable({ status: "active", visibility: "private" }, {});
+  revoked.revoke();
+  assert.equal(isSavedSearchRunnable(revoked.proxy, context), false);
+  assert.equal(reads, 0);
+});
