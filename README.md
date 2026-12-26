@@ -611,3 +611,8 @@ PR #591 merged at `a8782410abc18d814dc41369645703eab7f124bf` after all five exac
 ## Round650 — member discovery projection hostile-input boundary — 26 December 2026
 
 [PR #650](https://github.com/AMMBureau/ammbureau/pull/650) merged at `04a6a31c425ce67ae50ebe6ad29ec7ac40330e6e`. Server-side member discovery projection now fails closed for revoked proxies and hostile prototype/property-descriptor inspection, normalizes descriptor failures into denial, and rejects accessor-backed `toObject` methods without invoking getters. Added `server/memberPrivacy.test.mjs` for hostile/revoked proxies and non-invocation of property get traps. Exact-head tenant query safety (52004781496), frontend build/typecheck/tests (52004781492), and recovery governance (52004781473, all three jobs) passed. This is projection-helper hardening only; authenticated global search, trusted member loading, indexer and query-time consent/eligibility enforcement remain unimplemented.
+
+
+## Round651 — Gutenberg block smoke-test coverage correction — 26 December 2026
+
+Post-merge inspection found the earlier PR #649 smoke-test edit had not actually inserted block registration assertions. [PR #651](https://github.com/AMMBureau/ammbureau/pull/651) merged at `0f143b1a6eea07c7877079b665cde52fe87145d8` and now calls the block registration method, asserts the portal block registration and callable render callback, and parses/validates block metadata. Exact-head PHP workflow 52005011008 passed and recovery governance 52005011034 passed all three jobs. This correction ensures the Gutenberg block is covered by the smoke test; full WordPress runtime/browser integration remains outstanding.
