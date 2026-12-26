@@ -642,3 +642,12 @@ Updated [AMMB WordPress Plugin Global Research and Architecture](docs/AMMB_WORDP
 ## Round656 — WordPress PHP compatibility and coding standards CI — 26 December 2026
 
 [PR #656](https://github.com/AMMBureau/ammbureau/pull/656) merged at `88790b7e4c73948f52bb9313931ca3c22f60fc8b`. The AMMB WordPress plugin workflow now runs PHP lint and the Gutenberg JS/JSON plus render smoke tests on PHP 7.4, 8.3 and 8.5, and installs/runs WordPress Coding Standards (PHPCS/WPCS) against production plugin PHP. The test harness remains PHP-linted but is excluded from production-code style scanning because it intentionally defines WordPress core function stubs and uses CLI fixture I/O. Exact-head PHP matrix and WPCS passed on all three PHP versions (run 52006371964); recovery governance passed all three jobs (52006371991). The initial Composer plugin-install and standards-path configuration failures were diagnosed and corrected before merge. This is still not a real WordPress core integration test or Plugin Check acceptance.
+
+
+## Round658 — WP1.1 CI evidence reconciliation — 26 December 2026
+
+[PR #658](https://github.com/AMMBureau/ammbureau/pull/658) merged at `8566b9b9bbd9640578444bae0871d21fe5f9da66`. The canonical WordPress architecture record now records the PR #656 PHP 7.4/8.3/8.5 lint/smoke matrix and WPCS evidence, while explicitly retaining the real WordPress runtime, Plugin Check, multisite and directory approval as open gates. Exact-head and post-merge recovery governance passed (52006601706 and 52006909902; three jobs each).
+
+## Round660 — real WordPress runtime and Plugin Check validation — in progress
+
+[PR #660](https://github.com/AMMBureau/ammbureau/pull/660) adds a disposable wp-env WordPress core environment, a runtime smoke test for actual shortcode/block registration and rendering, host allowlisting, and an uninstall sentinel proving unrelated WordPress options are preserved. It also installs the official Plugin Check and invokes its CLI. Initial CI caught and corrected a PHP namespace escaping error in the new runtime test. Current exact-head PHP 7.4/8.3/8.5 lint/WPCS and Gutenberg checks are passing; the real WordPress startup/Plugin Check job is still running. Do not treat this PR as merged or the Plugin Check result as passed until its job completes.
