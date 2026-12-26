@@ -74,25 +74,29 @@ function date(value, field) {
 }
 
 function uniqueTextArray(value, field) {
-  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype || value.length === 0) {
+  try {
+    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new TypeError("invalid");
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
+    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") || lengthDescriptor.value === 0) throw new TypeError("invalid");
+    const length = lengthDescriptor.value;
+    const keys = Reflect.ownKeys(value);
+    const result = [];
+    for (let index = 0; index < length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("invalid");
+      result.push(text(descriptor.value, field, 128));
+    }
+    for (const key of keys) {
+      if (key === "length") continue;
+      if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length) throw new TypeError("invalid");
+    }
+    if (new Set(result).size !== result.length) throw new TypeError("duplicate");
+    return result;
+  } catch (error) {
+    if (error instanceof TypeError && error.message === `INVALID_${field.toUpperCase()}`) throw error;
+    if (error instanceof TypeError && error.message === `DUPLICATE_${field.toUpperCase()}`) throw error;
     throw new TypeError(`INVALID_${field.toUpperCase()}`);
   }
-  const result = [];
-  for (let index = 0; index < value.length; index += 1) {
-    const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
-    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
-      throw new TypeError(`INVALID_${field.toUpperCase()}`);
-    }
-    result.push(text(descriptor.value, field, 128));
-  }
-  for (const key of Reflect.ownKeys(value)) {
-    if (key === "length") continue;
-    if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length) {
-      throw new TypeError(`INVALID_${field.toUpperCase()}`);
-    }
-  }
-  if (new Set(result).size !== result.length) throw new TypeError(`DUPLICATE_${field.toUpperCase()}`);
-  return result;
 }
 
 /**
