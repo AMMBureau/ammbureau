@@ -46,3 +46,36 @@ jobs:
           node -e "JSON.parse(require('node:fs').readFileSync('integrations/wordpress/ammb-connect/blocks/portal/block.json', 'utf8'))"
       - name: Bootstrap smoke test
         run: php integrations/wordpress/ammb-connect/tests/smoke.php
+
+  wordpress-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned wp-env
+        run: npm install --global @wordpress/env@12.4.1
+      - name: Start disposable WordPress core
+        run: wp-env start --update
+        working-directory: integrations/wordpress/ammb-connect
+      - name: Verify real WordPress registration and rendering
+        run: wp-env run cli wp eval-file wp-content/plugins/ammb-connect/tests/wordpress-runtime-smoke.php
+        working-directory: integrations/wordpress/ammb-connect
+      - name: Install official Plugin Check
+        run: wp-env run cli wp plugin install plugin-check --activate
+        working-directory: integrations/wordpress/ammb-connect
+      - name: Run WordPress Plugin Check
+        run: wp-env run cli wp plugin check ammb-connect --format=json
+        working-directory: integrations/wordpress/ammb-connect
+      - name: Verify uninstall only removes AMMB option
+        run: |
+          wp-env run cli wp plugin uninstall ammb-connect --deactivate
+          wp-env run cli wp eval 'if ( false !== get_option( "ammb_connect_settings", false ) ) { WP_CLI::error( "AMMB option remained after uninstall." ); } if ( "preserve-me" !== get_option( "ammb_connect_unrelated_test_sentinel" ) ) { WP_CLI::error( "Unrelated option was removed or changed." ); } WP_CLI::success( "AMMB uninstall cleanup is scoped to its own option." );'
+        working-directory: integrations/wordpress/ammb-connect
+      - name: Stop disposable WordPress core
+        if: always()
+        run: wp-env stop
+        working-directory: integrations/wordpress/ammb-connect
