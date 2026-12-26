@@ -126,7 +126,7 @@ test("production approvals must be explicit own properties, not inherited protot
   });
   assert.throws(() => createDeploymentPlan(productionInput, adapter, {
     ...production, approvals: inherited,
-  }), /PRODUCTION_APPROVAL_MISSING:security/);
+  }), /INVALID_PRODUCTION_APPROVALS/);
   assert.throws(() => createDeploymentPlan(productionInput, adapter, {
     ...production, approvals: [],
   }), /INVALID_PRODUCTION_APPROVALS/);
@@ -281,4 +281,49 @@ test("deployment plan creation timestamps require canonical UTC ISO and reject n
   }
   const plan = createDeploymentPlan(input(), adapter, { now: "2026-12-20T12:00:00.000Z" });
   assert.equal(plan.createdAt, "2026-12-20T12:00:00.000Z");
+});
+
+
+test("deployment policy snapshots Proxy records and arrays without invoking get traps", () => {
+  let reads = 0;
+  const hostile = (value) => new Proxy(value, { get() { reads += 1; throw new Error("get trap invoked"); } });
+  const hostileAdapter = hostile({ id: "vercel-adapter", apiVersion: 1, capabilities: hostile(["deploy", "environment-sync"]) });
+  const hostileInput = hostile(input({
+    requiredCapabilities: hostile(["deploy", "environment-sync"]),
+    configurationReferences: hostile({
+      DATABASE_URL: "secret://tenant-1/staging/database-url",
+      APP_ORIGIN: "config://tenant-1/staging/app-origin",
+    }),
+  }));
+  const plan = createDeploymentPlan(hostileInput, hostileAdapter, hostile({ now: "2026-12-20T12:00:00.000Z" }));
+  assert.equal(plan.tenantId, "tenant-1");
+  assert.equal(reads, 0);
+});
+
+test("production approval Proxy records are snapshotted without invoking get traps", () => {
+  let reads = 0;
+  const approvals = new Proxy({ security: true, privacy: true, operations: true, release: true }, {
+    get() { reads += 1; throw new Error("approval get trap invoked"); },
+  });
+  const productionInput = input({
+    environment: "production",
+    configurationReferences: {
+      DATABASE_URL: "secret://tenant-1/production/database-url",
+      APP_ORIGIN: "config://tenant-1/production/app-origin",
+    },
+  });
+  const plan = createDeploymentPlan(productionInput, adapter, {
+    ...production, approvals,
+  });
+  assert.equal(plan.environment, "production");
+  assert.equal(reads, 0);
+});
+
+test("revoked Proxy records and capability arrays fail with stable contract errors", () => {
+  const revokedRecord = Proxy.revocable(input(), {});
+  revokedRecord.revoke();
+  assert.throws(() => createDeploymentPlan(revokedRecord.proxy, adapter), /INVALID_DEPLOYMENT_INPUT/);
+  const revokedArray = Proxy.revocable(["deploy"], {});
+  revokedArray.revoke();
+  assert.throws(() => validateProviderAdapter({ ...adapter, capabilities: revokedArray.proxy }), /ADAPTER_CAPABILITIES_REQUIRED/);
 });
