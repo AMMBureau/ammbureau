@@ -30,7 +30,7 @@ function isTimestamp(value) {
 }
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
-function now(context) { const value = context.now ?? new Date().toISOString(); if (!isTimestamp(value)) throw new TypeError("INVALID_NOW"); return value; }
+function now(context) { const value = context.now; if (!isTimestamp(value)) throw new TypeError("INVALID_NOW"); return value; }
 function scope(run, actor) { text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id"); if (actor.tenantId !== run.tenantId) throw new Error("TENANT_SCOPE_MISMATCH"); }
 function worker(actor) { if (!actor || !WORKERS.has(actor.role)) throw new Error("AGENT_WORKER_REQUIRED"); }
 function approver(actor) { if (!actor || !APPROVERS.has(actor.role)) throw new Error("AGENT_APPROVER_REQUIRED"); }
