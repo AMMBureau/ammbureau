@@ -50,19 +50,21 @@ function requireErrorCode(value) {
     throw new TypeError("NOTIFICATION_OUTBOX_ERROR_CODE_INVALID");
   }
 }
-function requireOptions(options) {
-  if (!options || typeof options !== "object" || Array.isArray(options) ||
-      (Object.getPrototypeOf(options) !== Object.prototype && Object.getPrototypeOf(options) !== null)) {
+function snapshotOptions(options) {
+  try {
+    if (!options || typeof options !== "object" || Array.isArray(options)) throw new TypeError("NOTIFICATION_OUTBOX_WORKER_OPTIONS_INVALID");
+    const prototype = Object.getPrototypeOf(options);
+    if (prototype !== Object.prototype && prototype !== null) throw new TypeError("NOTIFICATION_OUTBOX_WORKER_OPTIONS_INVALID");
+    const snapshot = Object.create(null);
+    for (const key of Reflect.ownKeys(options)) {
+      if (typeof key !== "string" || !["now", "leaseMs", "maxAttempts", "baseDelayMs", "maxDelayMs"].includes(key)) throw new TypeError("NOTIFICATION_OUTBOX_WORKER_OPTIONS_INVALID");
+      const descriptor = Object.getOwnPropertyDescriptor(options, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("NOTIFICATION_OUTBOX_WORKER_OPTIONS_INVALID");
+      Object.defineProperty(snapshot, key, { value: descriptor.value, enumerable: true, writable: false, configurable: false });
+    }
+    return snapshot;
+  } catch {
     throw new TypeError("NOTIFICATION_OUTBOX_WORKER_OPTIONS_INVALID");
-  }
-  for (const key of Reflect.ownKeys(options)) {
-    if (typeof key !== "string" || !["now", "leaseMs", "maxAttempts", "baseDelayMs", "maxDelayMs"].includes(key)) {
-      throw new TypeError("NOTIFICATION_OUTBOX_WORKER_OPTIONS_INVALID");
-    }
-    const descriptor = Object.getOwnPropertyDescriptor(options, key);
-    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
-      throw new TypeError("NOTIFICATION_OUTBOX_WORKER_OPTIONS_INVALID");
-    }
   }
 }
 function readNow(options) {
@@ -96,7 +98,7 @@ function workerOptions(options) {
  * provider delivery, or distributed-worker exclusivity.
  */
 export function claimEmailNotification(record, leaseToken, options = {}) {
-  requireOptions(options);
+  options = snapshotOptions(options);
   record = snapshotRecord(record);
   assertNotificationOutboxLifecycle(record);
   requireLeaseToken(leaseToken);
@@ -128,7 +130,7 @@ export function claimEmailNotification(record, leaseToken, options = {}) {
 }
 
 export function completeEmailNotification(record, leaseToken, options = {}) {
-  requireOptions(options);
+  options = snapshotOptions(options);
   record = snapshotRecord(record);
   const { date: now, time: nowMs } = readNow(options);
   assertProcessingLease(record, leaseToken, nowMs);
@@ -139,7 +141,7 @@ export function completeEmailNotification(record, leaseToken, options = {}) {
 }
 
 export function failEmailNotification(record, leaseToken, errorCode, options = {}) {
-  requireOptions(options);
+  options = snapshotOptions(options);
   requireErrorCode(errorCode);
   record = snapshotRecord(record);
   const { date: now, time: nowMs } = readNow(options);
