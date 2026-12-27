@@ -1,0 +1,38 @@
+name: Notification outbox worker policy
+on:
+  pull_request:
+    paths:
+      - 'server/notificationOutboxWorkerPolicy.mjs'
+      - 'server/notificationOutboxWorkerPolicy.test.mjs'
+      - 'server/notificationOutboxLifecyclePolicy.mjs'
+      - 'server/notificationOutboxLifecyclePolicy.test.mjs'
+      - '.github/workflows/notification-outbox-worker-policy.yml'
+  push:
+    branches:
+      - main
+      - 'security/**'
+      - 'backend/**'
+    paths:
+      - 'server/notificationOutboxWorkerPolicy.mjs'
+      - 'server/notificationOutboxWorkerPolicy.test.mjs'
+      - 'server/notificationOutboxLifecyclePolicy.mjs'
+      - 'server/notificationOutboxLifecyclePolicy.test.mjs'
+      - '.github/workflows/notification-outbox-worker-policy.yml'
+permissions:
+  contents: read
+jobs:
+  notification-outbox-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run dependency-free outbox lifecycle and worker tests
+        run: >-
+          node --test
+          server/notificationOutboxLifecyclePolicy.test.mjs
+          server/notificationOutboxWorkerPolicy.test.mjs
