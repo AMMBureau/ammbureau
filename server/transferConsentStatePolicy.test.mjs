@@ -106,3 +106,29 @@ test("uses intrinsic Date validation without invoking overridden conversion meth
   assert.throws(() => assertTransferConsentLifecycle({ ...valid(), capturedAt: invalid }), /TRANSFER_CONSENT_CAPTURED_AT_INVALID/);
   assert.equal(calls, 0);
 });
+
+test("uses an own-data descriptor snapshot instead of Proxy get trap values", () => {
+  const revokedWithoutEvidence = {
+    ...valid(),
+    status: "revoked",
+    revokedAt: null,
+    revokedBy: null,
+  };
+  const deceptive = new Proxy(revokedWithoutEvidence, {
+    get(target, key, receiver) {
+      if (key === "status") return "valid";
+      return Reflect.get(target, key, receiver);
+    },
+  });
+  assert.throws(
+    () => assertTransferConsentLifecycle(deceptive),
+    /TRANSFER_CONSENT_REVOCATION_EVIDENCE_INCOMPLETE/,
+  );
+});
+
+test("fails closed when a Proxy prevents consent-state descriptor inspection", () => {
+  const hostile = new Proxy(valid(), {
+    ownKeys() { throw new Error("hostile ownKeys trap"); },
+  });
+  assert.throws(() => assertTransferConsentLifecycle(hostile), /hostile ownKeys trap/);
+});
