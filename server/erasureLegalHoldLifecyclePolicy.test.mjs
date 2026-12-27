@@ -56,9 +56,9 @@ test("normalizes hostile legal-hold Proxy reflection traps to a stable denial", 
 });
 test("rejects control characters in legal-hold release actors and reasons", () => {
   assert.throws(() => assertErasureLegalHoldLifecycle({
-    ...released(), releasedBy: "privacy\\u0000officer",
+    ...released(), releasedBy: "privacy" + String.fromCharCode(0) + "officer",
   }), /ERASURE_HOLD_RELEASE_ACTOR_INVALID/);
   assert.throws(() => assertErasureLegalHoldLifecycle({
-    ...released(), releaseReason: "Legal hold\\nreview completed",
+    ...released(), releaseReason: "Legal hold" + String.fromCharCode(10) + "review completed",
   }), /ERASURE_HOLD_RELEASE_REASON_INVALID/);
 });
