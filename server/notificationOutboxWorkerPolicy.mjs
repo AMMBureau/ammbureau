@@ -126,6 +126,6 @@ export function failEmailNotification(record, leaseToken, errorCode, options = {
   if (!Number.isFinite(next.getTime())) throw new Error("NOTIFICATION_OUTBOX_RETRY_EXPIRY_INVALID");
   return {
     ...record, emailStatus: "failed", emailLeaseToken: null, emailLeaseExpiresAt: null,
-    emailErrorCode, emailNextAttemptAt: terminal ? null : next,
+    emailErrorCode: errorCode, emailNextAttemptAt: terminal ? null : next,
   };
 }
