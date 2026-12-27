@@ -1,4 +1,4 @@
-import { assertPlainDataRecord, assertDenseDataArray } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord, assertPlainDataRecord, assertDenseDataArray } from "./plainDataContract.mjs";
 
 const ALLOWED_SCOPES = new Set(["review-introductions", "coordinate-meetings", "receive-safety-notices"]);
 const STATUSES = new Set(["draft", "pending", "accepted", "declined", "revoked", "expired"]);
@@ -45,12 +45,13 @@ function scope(record, actor) {
   if (record.memberId === record.inviteeId) throw new Error("SELF_INVITATION_NOT_ALLOWED");
 }
 function validateInputs(record, command, actor, context) {
-  assertPlainDataRecord(record, "wali_invitation");
-  assertPlainDataRecord(command, "wali_invitation_command");
-  assertPlainDataRecord(actor, "wali_invitation_actor");
-  assertPlainDataRecord(context, "wali_invitation_context");
+  record = snapshotPlainDataRecord(record, "wali_invitation");
+  command = snapshotPlainDataRecord(command, "wali_invitation_command");
+  actor = snapshotPlainDataRecord(actor, "wali_invitation_actor");
+  context = snapshotPlainDataRecord(context, "wali_invitation_context");
   scope(record, actor);
-  const now = timestamp(context.now ?? new Date().toISOString(), "now");
+  if (context.now === undefined) throw new TypeError("WALI_CONSENT_NOW_REQUIRED");
+  const now = timestamp(context.now, "now");
   return now;
 }
 
@@ -117,10 +118,11 @@ export function transitionWaliInvitation(record, command, actor, context = {}) {
   return next;
 }
 
-export function hasWaliConsent(record, requestedScope, now = new Date().toISOString()) {
+export function hasWaliConsent(record, requestedScope, now) {
   try {
     assertPlainDataRecord(record, "wali_invitation");
     requireText(requestedScope, "consent_scope");
+    if (now === undefined) return false;
     if (!ALLOWED_SCOPES.has(requestedScope) || record.status !== "accepted") return false;
     // Accepted consent is valid only for the lifetime of the original invitation.
     // Missing or malformed expiry evidence must never create indefinite authority.
