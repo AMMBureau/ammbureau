@@ -126,9 +126,28 @@ test("uses an own-data descriptor snapshot instead of Proxy get trap values", ()
   );
 });
 
-test("fails closed when a Proxy prevents consent-state descriptor inspection", () => {
-  const hostile = new Proxy(valid(), {
-    ownKeys() { throw new Error("hostile ownKeys trap"); },
-  });
-  assert.throws(() => assertTransferConsentLifecycle(hostile), /hostile ownKeys trap/);
+test("normalizes hostile Proxy reflection failures to a stable denial", () => {
+  const handlers = [
+    { getPrototypeOf() { throw new Error("hostile prototype trap"); } },
+    { ownKeys() { throw new Error("hostile ownKeys trap"); } },
+    { getOwnPropertyDescriptor() { throw new Error("hostile descriptor trap"); } },
+  ];
+  for (const handler of handlers) {
+    const hostile = new Proxy(valid(), handler);
+    assert.throws(() => assertTransferConsentLifecycle(hostile), {
+      name: "TypeError", message: "TRANSFER_CONSENT_STATE_INVALID",
+    });
+  }
+});
+test("rejects unknown assessment states and transfer instruments", () => {
+  assert.throws(() => assertTransferConsentLifecycle({ ...valid(), assessmentStatus: "approved-ish" }), /TRANSFER_CONSENT_ASSESSMENT_STATUS_INVALID/);
+  assert.throws(() => assertTransferConsentLifecycle({ ...valid(), instrument: "custom-unapproved" }), /TRANSFER_CONSENT_INSTRUMENT_INVALID/);
+});
+test("rejects malformed or oversized revocation actor identifiers", () => {
+  for (const revokedBy of [" privacy-officer", "privacy-officer ", "x".repeat(129)]) {
+    assert.throws(() => assertTransferConsentLifecycle({
+      ...valid(), status: "revoked", revokedAt: "2026-12-04T00:00:00.000Z",
+      revokedBy, assessmentStatus: "revoked",
+    }), /TRANSFER_CONSENT_REVOKER_INVALID/);
+  }
 });
