@@ -49,6 +49,24 @@ Record the latest independently verified changes in the parallel AMMB engineerin
 - Status: open PR, unmerged, independent review required.
 - Scope boundary: no HTTP receiver, durable unique inbox constraint, replay prevention, MAC vault adapter, order processing or production integration.
 
+### Shared provider webhook inbox lifecycle — PR #755
+
+- PR: https://github.com/AMMBureau/ammbureau/pull/755
+- Exact head: `8f20623cfb78152f067d57f4369008fcc02a686c`
+- Adds detached null-prototype snapshots from own enumerable data descriptors.
+- Uses snapshots for intake, records, commands, actors, contexts and nested leases, preventing post-validation Proxy `get` trap execution.
+- Adds hostile Proxy and revoked Proxy regression tests plus a focused Node.js 22 workflow.
+- Exact-head workflows:
+  - Focused policy push `52061432110`: success.
+  - Focused policy PR `52061443398`: success.
+  - Frontend build: success.
+  - Frontend navigation tests: success.
+  - Recovery documentation invariants: success.
+  - Tenant isolation/privacy contracts: success.
+  - Round118/Round123 artifact integrity: success.
+- Status: open PR, unmerged, independent review required.
+- Scope boundary: no authenticated HTTP receiver, durable database inbox, unique event constraint, atomic lease CAS, replay protection, provider transport or production webhook service.
+
 ## Existing parallel security proposals
 
 At the last status check, PRs #749, #750, #751, #752 and #753 were open, unmerged and had no submitted reviews. They cover lifecycle query guards, moderation retention bulk-write guards, single-use authentication token lifecycle, legacy tenant update scoping and tenant change-stream/raw database access boundaries. Recheck their current state before any merge decision.
