@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<ruleset name="AMMB WooCommerce">
+	<description>WordPress Coding Standards with the WooCommerce capability registered by the dependency.</description>
+	<rule ref="WordPress">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="manage_woocommerce" />
+			</property>
+		</properties>
+	</rule>
+	<file>ammb-woocommerce</file>
+	<arg name="extensions" value="php" />
+</ruleset>
