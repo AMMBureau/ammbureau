@@ -2,21 +2,22 @@ import mongoose, { Schema } from 'mongoose';
 import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertErasurePlanPreviewOnly, assertNoErasurePlanExecutionQueryUpdate } from '../erasurePlanPreviewPolicy.mjs';
+import { assertErasurePlanCollectionBounds } from '../erasurePlanCollectionBoundsPolicy.mjs';
 const CategorySchema = new Schema({
-  key: { type: String, required: true }, label: { type: String, maxlength: 160 },
+  key: { type: String, required: true, maxlength: 80 }, label: { type: String, maxlength: 160 },
   count: { type: Number, min: 0, default: null },
   countCoverage: { type: String, enum: ['database_count','database_count_metadata_only','not_integrated','unknown'], default: 'unknown' },
   source: { type: String, maxlength: 200 }, status: { type: String, maxlength: 80 },
   sharedData: { type: Boolean, default: false },
   proposedAction: { type: String, enum: ['erase', 'anonymize', 'retain', 'manual_review'], required: true },
-  policyBasis: { type: String, default: 'Policy not approved; action is pending legal/privacy review.' },
+  policyBasis: { type: String, maxlength: 1000, default: 'Policy not approved; action is pending legal/privacy review.' },
 }, { _id: false });
 const ErasurePlanSchema = new Schema({
   requestId: { type: Schema.Types.ObjectId, ref: 'DataRightsRequest', required: true, index: true, immutable: true },
   accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true, immutable: true },
   status: { type: String, enum: ['preview_only', 'blocked_by_hold', 'policy_blocked', 'approved_not_executable'], default: 'preview_only', index: true },
   categories: { type: [CategorySchema], default: [] }, holdIds: { type: [Schema.Types.ObjectId], default: [] },
-  blockers: { type: [String], default: [] }, policyVersion: { type: String, default: 'unapproved' },
+  blockers: { type: [{ type: String, maxlength: 240 }], default: [] }, policyVersion: { type: String, default: 'unapproved' },
   policyInventoryVersion: { type: String, default: 'unapproved' }, inventoryComplete: { type: Boolean, default: false },
   executorAvailable: { type: Boolean, default: false }, retentionAutomationAvailable: { type: Boolean, default: false },
   backupPropagationAvailable: { type: Boolean, default: false }, receiptGenerationAvailable: { type: Boolean, default: false },
