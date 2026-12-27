@@ -66,7 +66,8 @@ export const tenantIsolationPlugin = (schema: Schema) => {
   schema.pre('estimatedDocumentCount', function (next) {
     return next(new Error('estimatedDocumentCount is not allowed for tenant-owned collections; use countDocuments with tenant context.'));
   });
-  const queryOps = ['find', 'findOne', 'findOneAndUpdate', 'findOneAndDelete', 'findOneAndRemove', 'updateOne', 'updateMany', 'deleteOne', 'deleteMany', 'count', 'countDocuments', 'distinct'];
+  // Include deprecated Model.update() / Query#update() as well: legacy callers must not bypass tenant scoping.
+  const queryOps = ['find', 'findOne', 'findOneAndUpdate', 'findOneAndDelete', 'findOneAndRemove', 'update', 'updateOne', 'updateMany', 'deleteOne', 'deleteMany', 'count', 'countDocuments', 'distinct'];
   for (const operation of queryOps) schema.pre(operation, function (next) {
     const scope = currentTenant();
     if (!scope) return next(new Error('Tenant context is required for tenant-owned queries.'));
