@@ -151,3 +151,17 @@ test("rejects malformed or oversized revocation actor identifiers", () => {
     }), /TRANSFER_CONSENT_REVOKER_INVALID/);
   }
 });
+
+test("rejects control characters in transfer-consent revocation actors", () => {
+  for (const revokedBy of [
+    "privacy" + String.fromCharCode(0) + "officer",
+    "privacy" + String.fromCharCode(10) + "officer",
+    "privacy" + String.fromCharCode(127) + "officer",
+  ]) {
+    assert.throws(() => assertTransferConsentLifecycle({
+      ...valid(), status: "revoked",
+      revokedAt: "2026-12-04T00:00:00.000Z",
+      revokedBy, assessmentStatus: "revoked",
+    }), /TRANSFER_CONSENT_REVOKER_INVALID/);
+  }
+});
