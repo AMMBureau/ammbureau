@@ -75,7 +75,7 @@ function uniqueStrings(value, field) {
     const ownKeys = Reflect.ownKeys(value);
     for (const key of ownKeys) {
       if (key === "length") continue;
-      if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length) throw new TypeError(invalidCode);
+      if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length) throw new TypeError(invalidCode);
     }
     for (let index = 0; index < length; index += 1) {
       const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
