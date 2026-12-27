@@ -71,7 +71,7 @@ test('only updateOne and findOneAndUpdate are allowed query mutation operations'
 test('AuthToken model wires lifecycle middleware after tenant isolation and before compilation', async () => {
   const { readFile } = await import('node:fs/promises');
   const source = await readFile(new URL('./models/AuthToken.ts', import.meta.url), 'utf8');
-  assert.match(source, /import \{ assertAuthTokenConsumeQuery, assertAuthTokenDocumentSaveAllowed \} from '\.\/authTokenLifecyclePolicy\.mjs';/);
+  assert.match(source, /import \{ assertAuthTokenConsumeQuery, assertAuthTokenDocumentSaveAllowed \} from '\.\.\/authTokenLifecyclePolicy\.mjs';/);
   assert.match(source, /AuthTokenSchema\.pre\('save', function \(\) \{\s*assertAuthTokenDocumentSaveAllowed\(this\.isNew\);/);
   assert.match(source, /for \(const operation of \['updateOne', 'findOneAndUpdate'\] as const\)/);
   assert.match(source, /assertAuthTokenConsumeQuery\(this\.getFilter\(\), this\.getUpdate\(\)\)/);
