@@ -193,7 +193,7 @@ $invalid_attributes_output = \AMMB\Connect\Plugin::render_shortcode(
 );
 if (
 	false === strpos( $invalid_attributes_output, '<h2>Africa Muslim Marriage Bureau</h2>' ) ||
-	false === strpos( $invalid_attributes_output, 'AMMB is developing a trusted, consent-led marriage-introduction ecosystem.' ) ||
+	false === strpos( $invalid_attributes_output, 'AMMB is developing a trusted, consent-led marriage-introduction ecosystem.' )
 ) {
 	error_log( 'AMMB Connect did not replace non-string public attributes with safe defaults.' );
 	exit( 1 );
@@ -208,7 +208,7 @@ $oversized_attributes_output = \AMMB\Connect\Plugin::render_block(
 );
 if (
 	false === strpos( $oversized_attributes_output, '<h2>Africa Muslim Marriage Bureau</h2>' ) ||
-	false === strpos( $oversized_attributes_output, 'AMMB is developing a trusted, consent-led marriage-introduction ecosystem.' ) ||
+	false === strpos( $oversized_attributes_output, 'AMMB is developing a trusted, consent-led marriage-introduction ecosystem.' )
 ) {
 	error_log( 'AMMB Connect did not bound oversized public attributes.' );
 	exit( 1 );
