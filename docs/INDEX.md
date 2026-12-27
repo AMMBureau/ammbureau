@@ -873,3 +873,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round595 — whole-ecosystem global research refresh (24 December 2026)
 - [Round595 report](./ROUND595_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_REFRESH_2026-12-24.md) — Kenya AI/PET/cross-border guidance, Uganda, UK and EU/EEA transfer research, competitor public snapshots, engineering implications, PR #593 exact-head verification and remaining delivery tracks.
+
+
+## Round665 — independent Round20/Round23/Iteration16 source reconciliation (27 December 2026)
+- [Round665 source reconciliation report](./recovery/ROUND20_ROUND23_ITERATION16_INDEPENDENT_RECONCILIATION_2026-12-27.md) — independently verifies all three archive SHA-256/ZIP CRCs, Round23's exact parent/overlay manifest, the 66 divergent shared paths and 119/49 unique-path split, 244/246/126 offline candidate test reruns, TS2688 build blockers and the missing distinct Round68 322-file payload. Evidence only; no source promotion.
