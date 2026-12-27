@@ -318,3 +318,12 @@ test('raw MongoDB collection access remains confined to the explicitly gated ind
   }
   assert.deepEqual(unexpected, [], 'raw MongoDB access must remain in the explicitly gated migration module');
 });
+
+test('legacy Mongoose update queries pass through the same tenant scope and safety middleware', async () => {
+  const source = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
+  assert.match(source, /const queryOps = \[[^\]]*['"]update['"][^\]]*\]/);
+  assert.match(source, /for \(const operation of queryOps\) schema\.pre\(operation, function \(next\)/);
+  assert.match(source, /if \(hasUnsafeTenantFilter\(current\)\)/);
+  assert.match(source, /if \(hasUnsafeTenantUpdate\(update\)\)/);
+  assert.match(source, /this\.where\(\{ tenantId: scope\.tenantId \}\)/);
+});
