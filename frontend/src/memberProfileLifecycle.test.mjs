@@ -56,3 +56,29 @@ test("member profile lifecycle rejects non-canonical UTC timestamps and hostile 
   assert.throws(() => transitionMemberProfile(base(), command, member, context), /ACCESSOR_MEMBER_PROFILE_COMMAND_REJECTED/);
   assert.equal(calls, 0);
 });
+
+
+test("member profile transitions require explicit caller time", () => {
+  assert.throws(
+    () => transitionMemberProfile(base(), { type: "save-draft", changedFields: ["biography"] }, member, { auditEventId: "audit-1" }),
+    /MEMBER_PROFILE_NOW_REQUIRED/,
+  );
+  const first = step(base(), "save-draft", { changedFields: ["biography"] });
+  const second = transitionMemberProfile(base(), { type: "save-draft", changedFields: ["biography"] }, member, {
+    now: new Date(context.now).toISOString(), auditEventId: "audit-1",
+  });
+  assert.deepEqual(first, second);
+});
+
+test("member profile snapshots every trust-boundary record before reading fields", () => {
+  let calls = 0;
+  const hostileActor = Object.defineProperty({ id: "member-1", tenantId: "tenant-1", role: "member" }, "tenantId", {
+    enumerable: true, get() { calls += 1; return "tenant-1"; },
+  });
+  assert.throws(() => transitionMemberProfile(base(), { type: "save-draft", changedFields: ["biography"] }, hostileActor, context), /ACCESSOR_MEMBER_PROFILE_ACTOR_REJECTED/);
+  const hostileContext = Object.defineProperty({ auditEventId: "audit-1" }, "now", {
+    enumerable: true, get() { calls += 1; return context.now; },
+  });
+  assert.throws(() => transitionMemberProfile(base(), { type: "save-draft", changedFields: ["biography"] }, member, hostileContext), /ACCESSOR_MEMBER_PROFILE_CONTEXT_REJECTED/);
+  assert.equal(calls, 0);
+});

@@ -1,4 +1,4 @@
-import { assertPlainDataRecord } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
 
 const REVIEWERS = new Set(["profile-reviewer", "profile-admin"]);
 const VISIBILITY = new Set(["private", "members", "same_chapter", "introduced_only"]);
@@ -19,16 +19,17 @@ function member(record, actor) {
  * audit are enforced by trusted server services.
  */
 export function transitionMemberProfile(profile, command, actor, context = {}) {
-  assertPlainDataRecord(profile, "member_profile");
-  assertPlainDataRecord(command, "member_profile_command");
-  assertPlainDataRecord(actor, "member_profile_actor");
-  assertPlainDataRecord(context, "member_profile_context");
+  profile = snapshotPlainDataRecord(profile, "member_profile");
+  command = snapshotPlainDataRecord(command, "member_profile_command");
+  actor = snapshotPlainDataRecord(actor, "member_profile_actor");
+  context = snapshotPlainDataRecord(context, "member_profile_context");
   for (const key of ["id", "tenantId", "memberId", "status", "visibility"]) text(profile[key], key);
   if (!VISIBILITY.has(profile.visibility)) throw new Error("INVALID_PROFILE_VISIBILITY");
   text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
   if (actor.tenantId !== profile.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   audit(context);
-  const now = context.now ?? new Date().toISOString();
+  if (context.now === undefined) throw new TypeError("MEMBER_PROFILE_NOW_REQUIRED");
+  const now = context.now;
   const parsedNow = Date.parse(now);
   if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
   const next = { ...profile, updatedAt: now, lastAuditEventId: context.auditEventId };
