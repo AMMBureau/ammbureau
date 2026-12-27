@@ -1,4 +1,4 @@
-import { assertPlainDataRecord } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
 const BASES = new Set(["consent", "contract", "legal-obligation", "vital-interests", "public-task", "legitimate-interests"]);
 const STATUSES = new Set(["draft", "active", "withdrawn", "expired", "superseded"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
@@ -26,14 +26,15 @@ function scope(record, actor) {
  * special-category conditions, retention and subject-rights workflows.
  */
 export function transitionMemberConsent(record, command, actor, context = {}) {
-  assertPlainDataRecord(record, "consent_record");
-  assertPlainDataRecord(command, "consent_command");
-  assertPlainDataRecord(actor, "consent_actor");
-  assertPlainDataRecord(context, "consent_context");
+  record = snapshotPlainDataRecord(record, "consent_record");
+  command = snapshotPlainDataRecord(command, "consent_command");
+  actor = snapshotPlainDataRecord(actor, "consent_actor");
+  context = snapshotPlainDataRecord(context, "consent_context");
   scope(record, actor);
   if (!STATUSES.has(record.status)) throw new Error("INVALID_CONSENT_STATUS");
   audit(context);
-  const now = timestamp(context.now ?? new Date().toISOString(), "now");
+  if (context.now === undefined) throw new TypeError("CONSENT_NOW_REQUIRED");
+  const now = timestamp(context.now, "now");
   const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
   switch (command.type) {
     case "grant": {
@@ -83,8 +84,9 @@ export function transitionMemberConsent(record, command, actor, context = {}) {
   }
   return next;
 }
-export function isConsentActive(record, now = new Date().toISOString()) {
-  assertPlainDataRecord(record, "consent_record");
+export function isConsentActive(record, now) {
+  record = snapshotPlainDataRecord(record, "consent_record");
+  if (now === undefined) throw new TypeError("CONSENT_NOW_REQUIRED");
   const current = timestamp(now, "now");
   if (record.status !== "active") return false;
   if (record.expiresAt === null || record.expiresAt === undefined || record.expiresAt === "") return true;
