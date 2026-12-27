@@ -166,6 +166,6 @@ test("worker date validation rejects revoked Date proxies without leaking reflec
   };
   assert.throws(
     () => claimEmailNotification(failed, "lease-retry", { now }),
-    /NOTIFICATION_OUTBOX_RETRY_NOT_DUE/,
+    /NOTIFICATION_OUTBOX_NEXT_ATTEMPT_DATE_INVALID/,
   );
 });
