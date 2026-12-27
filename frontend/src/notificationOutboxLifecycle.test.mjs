@@ -126,3 +126,12 @@ test("outbox lifecycle identifiers and provider message fields reject control by
     assert.throws(() => failNotification(leased, "worker-a", errorCode, { now }), /INVALID_ERROR_CODE/);
   }
 });
+
+
+test("outbox claim, completion and failure require explicit caller time", () => {
+  assert.throws(() => claimNotification(queued(), "worker-a", {}), /NOTIFICATION_OUTBOX_NOW_REQUIRED/);
+  const leased = claim(queued());
+  assert.throws(() => completeNotification(leased, "worker-a", "provider-1", {}), /NOTIFICATION_OUTBOX_NOW_REQUIRED/);
+  assert.throws(() => failNotification(leased, "worker-a", "TIMEOUT", {}), /NOTIFICATION_OUTBOX_NOW_REQUIRED/);
+  assert.throws(() => claimNotification(queued(), "worker-a", { now: "2026-12-20T12:00:00Z" }), /INVALID_NOW/);
+});
