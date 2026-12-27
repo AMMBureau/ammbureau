@@ -17,6 +17,11 @@ function safeArrayShape(value){
 }
 function ownKeys(value,code){try{return Reflect.ownKeys(value);}catch{throw new TypeError(code);}}
 function descriptor(record,key,code){try{return Object.getOwnPropertyDescriptor(record,key);}catch{throw new TypeError(code);}}
+function assertOnlyKeys(record, allowed, code) {
+ for (const key of ownKeys(record, code)) {
+  if (typeof key !== "string" || !allowed.has(key)) throw new TypeError(code);
+ }
+}
 function readData(record,key,errorCode="ERASURE_PLAN_FIELD_INVALID"){
  const descriptorValue=descriptor(record,key,`${errorCode}:${key}`);
  if(!descriptorValue)return undefined;
@@ -26,6 +31,7 @@ function readData(record,key,errorCode="ERASURE_PLAN_FIELD_INVALID"){
 function validDate(value){if(!isDate(value))return false;try{return Number.isFinite(Date.prototype.getTime.call(value));}catch{return false;}}
 export function assertErasurePlanPreviewOnly(record){
  if(!plain(record))throw new TypeError("ERASURE_PLAN_RECORD_INVALID");
+ assertOnlyKeys(record, EXECUTION_FIELDS, "ERASURE_PLAN_RECORD_FIELDS_INVALID");
  const status=readData(record,"status");
  for(const key of ["executorAvailable","retentionAutomationAvailable","backupPropagationAvailable","receiptGenerationAvailable","policyApproved"]){if(readData(record,key)!==false)throw new Error("ERASURE_PLAN_EXECUTION_NOT_IMPLEMENTED");}
  if(readData(record,"executedAt")!=null||readData(record,"executionReceipt")!=null)throw new Error("ERASURE_PLAN_EXECUTION_EVIDENCE_FORBIDDEN");
@@ -40,6 +46,7 @@ export function assertErasurePlanPreviewOnly(record){
    if(!entry||!Object.hasOwn(entry,"value")||!entry.enumerable)throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_ENTRY_INVALID");
    const approval=entry.value;
    if(!plain(approval))throw new Error("ERASURE_PLAN_APPROVAL_EVIDENCE_INVALID");
+   assertOnlyKeys(approval, new Set(["approverId", "approvedAt"]), "ERASURE_PLAN_APPROVAL_FIELDS_INVALID");
    const approverId=readData(approval,"approverId","ERASURE_PLAN_APPROVAL_FIELD_INVALID");
    const approvedAt=readData(approval,"approvedAt","ERASURE_PLAN_APPROVAL_FIELD_INVALID");
    if(typeof approverId!=="string"||!approverId.trim()||!validDate(approvedAt))throw new Error("ERASURE_PLAN_APPROVAL_EVIDENCE_INVALID");
