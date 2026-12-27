@@ -79,3 +79,28 @@ test("inherited and custom-prototype records fail closed", () => {
   });
   assert.equal(areAccountsBlockedByRecords([inherited], tenantId, accountAId, accountBId), true);
 });
+
+test("hostile and revoked Proxy traps fail closed without escaping the block gate", () => {
+  const valid = record();
+  const handlers = [
+    { getPrototypeOf() { throw new Error("prototype trap"); } },
+    { ownKeys() { throw new Error("ownKeys trap"); } },
+    { getOwnPropertyDescriptor() { throw new Error("descriptor trap"); } },
+  ];
+  for (const handler of handlers) {
+    assert.equal(
+      areAccountsBlockedByRecords([new Proxy(valid, handler)], tenantId, accountAId, accountBId),
+      true,
+    );
+    assert.equal(
+      areAccountsBlockedByRecords(new Proxy([valid], handler), tenantId, accountAId, accountBId),
+      true,
+    );
+  }
+  const revokedRecord = Proxy.revocable(valid, {});
+  revokedRecord.revoke();
+  assert.equal(areAccountsBlockedByRecords([revokedRecord.proxy], tenantId, accountAId, accountBId), true);
+  const revokedArray = Proxy.revocable([valid], {});
+  revokedArray.revoke();
+  assert.equal(areAccountsBlockedByRecords(revokedArray.proxy, tenantId, accountAId, accountBId), true);
+});

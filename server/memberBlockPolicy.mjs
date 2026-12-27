@@ -25,39 +25,45 @@ function readRequiredString(record, key) {
  * This policy is not an API route and does not itself execute a database query.
  */
 export function areAccountsBlockedByRecords(records, tenantId, accountAId, accountBId) {
-  if (!Array.isArray(records) ||
-      ![tenantId, accountAId, accountBId].every((value) =>
-        typeof value === "string" && value.trim() !== "")) {
-    return true;
-  }
-
-  if (Object.getPrototypeOf(records) !== Array.prototype) return true;
-  const keys = Reflect.ownKeys(records);
-  if (keys.some((key) => key !== "length" &&
-      (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) {
-    return true;
-  }
-
-  for (let index = 0; index < records.length; index += 1) {
-    const itemDescriptor = Object.getOwnPropertyDescriptor(records, String(index));
-    if (!itemDescriptor || !Object.hasOwn(itemDescriptor, "value") ||
-        !itemDescriptor.enumerable || !isPlainRecord(itemDescriptor.value)) {
+  try {
+    if (!Array.isArray(records) ||
+        ![tenantId, accountAId, accountBId].every((value) =>
+          typeof value === "string" && value.trim() !== "")) {
       return true;
     }
 
-    const record = itemDescriptor.value;
-    const recordTenantId = readRequiredString(record, "tenantId");
-    const blockerId = readRequiredString(record, "blockerId");
-    const blockedAccountId = readRequiredString(record, "blockedAccountId");
-
-    if (!recordTenantId || !blockerId || !blockedAccountId) return true;
-    if (recordTenantId !== tenantId) return true;
-
-    if ((blockerId === accountAId && blockedAccountId === accountBId) ||
-        (blockerId === accountBId && blockedAccountId === accountAId)) {
+    if (Object.getPrototypeOf(records) !== Array.prototype) return true;
+    const keys = Reflect.ownKeys(records);
+    if (keys.some((key) => key !== "length" &&
+        (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) {
       return true;
     }
-  }
 
-  return false;
+    for (let index = 0; index < records.length; index += 1) {
+      const itemDescriptor = Object.getOwnPropertyDescriptor(records, String(index));
+      if (!itemDescriptor || !Object.hasOwn(itemDescriptor, "value") ||
+          !itemDescriptor.enumerable || !isPlainRecord(itemDescriptor.value)) {
+        return true;
+      }
+
+      const record = itemDescriptor.value;
+      const recordTenantId = readRequiredString(record, "tenantId");
+      const blockerId = readRequiredString(record, "blockerId");
+      const blockedAccountId = readRequiredString(record, "blockedAccountId");
+
+      if (!recordTenantId || !blockerId || !blockedAccountId) return true;
+      if (recordTenantId !== tenantId) return true;
+
+      if ((blockerId === accountAId && blockedAccountId === accountBId) ||
+          (blockerId === accountBId && blockedAccountId === accountAId)) {
+        return true;
+      }
+    }
+
+    return false;
+  } catch {
+    // Hostile Proxy reflection traps and revoked proxies must deny access,
+    // never turn a failed block lookup into an unhandled request or clearance.
+    return true;
+  }
 }
