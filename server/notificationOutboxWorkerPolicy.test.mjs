@@ -118,3 +118,25 @@ test("worker options normalize hostile reflection failures to stable invalid-opt
   revoked.revoke();
   assert.throws(() => claimEmailNotification(base(), "lease-a", revoked.proxy), /WORKER_OPTIONS_INVALID/);
 });
+
+
+test("worker transitions reject hostile record Proxy reflection without leaking trap errors", () => {
+  const cases = [
+    new Proxy(base(), { ownKeys() { throw new Error("ownKeys trap"); } }),
+    new Proxy(base(), { getPrototypeOf() { throw new Error("prototype trap"); } }),
+    new Proxy(base(), { getOwnPropertyDescriptor() { throw new Error("descriptor trap"); } }),
+  ];
+  for (const record of cases) {
+    assert.throws(
+      () => claimEmailNotification(record, "lease-proxy", { now }),
+      (error) => error instanceof TypeError && error.message === "NOTIFICATION_OUTBOX_RECORD_INVALID",
+    );
+  }
+
+  const revoked = Proxy.revocable(base(), {});
+  revoked.revoke();
+  assert.throws(
+    () => claimEmailNotification(revoked.proxy, "lease-revoked", { now }),
+    (error) => error instanceof TypeError && error.message === "NOTIFICATION_OUTBOX_RECORD_INVALID",
+  );
+});
