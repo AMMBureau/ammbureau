@@ -54,6 +54,11 @@ test("rejects encoded path separators and null bytes before network access", asy
     "/api/member%00admin",
     "/api/member%252Fadmin",
     "/api/member%255cadmin",
+    "/api/member%25252Fadmin",
+    "/api/member%25255cadmin",
+    "/api/member%2525252Fadmin",
+    "/api/member/%2e%2e/admin",
+    "/api/member/%252e%252e/admin",
     "/api/member/profile?next=%2Fsafe%2Fpath",
   ]) {
     if (path.includes("?")) {
@@ -199,4 +204,21 @@ test("serializes ordinary nested JSON data and rejects CRLF header injection", a
   assert.equal(captured.body, JSON.stringify(body));
 
   await assert.rejects(client.request("/api/member/profile", { headers: { "X-Trace-Id": "safe\r\nX-Admin: true" } }), (error) => error instanceof ApiError && error.code === "INVALID_HEADERS");
+});
+
+
+test("rejects multiply encoded delimiters and URL-normalized dot segments before fetch", async () => {
+  let calls = 0;
+  const client = createApiClient({ fetchImpl: async () => { calls += 1; return jsonResponse({}); } });
+  for (const path of [
+    "/api/member%25252Fadmin",
+    "/api/member%2525252fadmin",
+    "/api/member%25255cadmin",
+    "/api/member/%2e%2e/admin",
+    "/api/member/%2E%2E/admin",
+    "/api/member/%252e%252e/admin",
+  ]) {
+    await assert.rejects(client.request(path), (error) => error instanceof ApiError && error.code === "INVALID_API_PATH");
+  }
+  assert.equal(calls, 0);
 });
