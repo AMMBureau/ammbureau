@@ -1,3 +1,4 @@
+- [Round626 provider webhook retry accounting integrity](./ROUND626_PROVIDER_WEBHOOK_RETRY_ACCOUNTING_INTEGRITY_2026-12-27.md) — PR #835 merged; non-negative safe-integer attempt counters, positive safe-integer retry limits and passing corrected-head lifecycle tests. Durable webhook server processing remains incomplete.
 - [Round625 WooCommerce release-package symlink boundary](./ROUND625_WOOCOMMERCE_RELEASE_PACKAGE_SYMLINK_BOUNDARY_2026-12-27.md) — PR #833 merged; source-tree and ZIP symlink rejection, package trust-boundary regression tests and passing exact-head WooCommerce CI. Integration runtime remains incomplete.
 - [Round624 account-security timestamp integrity](./ROUND624_ACCOUNT_SECURITY_TIMESTAMP_INTEGRITY_2026-12-27.md) — PR #831 merged; canonical step-up and pending MFA expiry timestamp validation, regression coverage and explicit runtime limitations.
 
