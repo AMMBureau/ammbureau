@@ -173,3 +173,11 @@ test("server data-rights lifecycle normalizes hostile and revoked Proxy reflecti
   revoked.revoke();
   assert.throws(() => assertDataRightsLifecycle(revoked.proxy), /DATA_RIGHTS_LIFECYCLE_RECORD_INVALID/);
 });
+
+
+test("data-rights request model guards legacy update query middleware", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./models/DataRightsRequest.ts", import.meta.url), "utf8");
+  assert.match(source, /for \(const operation of \['update', 'updateOne', 'updateMany', 'findOneAndUpdate'\] as const\)/);
+  assert.match(source, /assertNoDataRightsLifecycleQueryUpdate\(this\.getUpdate\(\)\)/);
+});
