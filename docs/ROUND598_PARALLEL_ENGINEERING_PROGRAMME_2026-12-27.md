@@ -121,3 +121,6 @@ Candidate-only offline test passes, static policy tests and preview UI are not s
 Production remains **NO-GO**.
 
 | #700 | Merged as `8f97f6c17cd428ee7c9084373acd950e4cfaef74` | WooCommerce webhook verifier rejects secrets over 4096 UTF-8 bytes before HMAC computation; four exact-head workflows passed. | Pure verifier input bound only; no MAC secret lifecycle, receiver, replay persistence, idempotent worker or order sync. |
+
+
+| #707 | Merged as `7a50e378f6915c87ac2e6b5b3234e177c86c7ab0` | Notification outbox lifecycle text fields are bounded to 256 characters and reject ASCII control bytes; all five exact-head workflows passed. | Pure lifecycle state-transition contract only; no durable transactional outbox, atomic worker claims, provider delivery or distributed retry coordination. |
