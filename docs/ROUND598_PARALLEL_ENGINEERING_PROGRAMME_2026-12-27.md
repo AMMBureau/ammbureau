@@ -119,3 +119,5 @@ Candidate-only offline test passes, static policy tests and preview UI are not s
 | #687 | Open; CI queued at documentation update time | Wali consent lifecycle identity/status fields are bounded and reject surrounding whitespace and control characters. Frontend contract only; authenticated server enforcement and durable expiry propagation remain outstanding. |
 
 Production remains **NO-GO**.
+
+| #700 | Merged as `8f97f6c17cd428ee7c9084373acd950e4cfaef74` | WooCommerce webhook verifier rejects secrets over 4096 UTF-8 bytes before HMAC computation; four exact-head workflows passed. | Pure verifier input bound only; no MAC secret lifecycle, receiver, replay persistence, idempotent worker or order sync. |
