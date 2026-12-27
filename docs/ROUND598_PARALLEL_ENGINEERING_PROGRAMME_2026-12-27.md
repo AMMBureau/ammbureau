@@ -15,7 +15,7 @@
 | #671 | Merged as `962f09fa46c6bb8f7dfe31e7685ae6fbe89111c7` | Defines the first-class Developer Platform and WooCommerce product scope, shared controls and acceptance criteria. Scope documentation, not operational services. |
 | #672 | Merged as `36b150d64c56d95518caabfd9dcc41cd629c50e7` | Adds a pure tenant-bound developer application registration policy and tests: allowlisted scopes/grants, PKCE, redirect validation, MAC-vault requirement for confidential credentials, and production hold. Exact-head frontend build/tests and governance checks passed. No OAuth server, persistence or issued credentials. |
 | #667 | Previously merged as `a1ada92399983147636081fb89b0a3eec5cbc170` | AMMB Connect WordPress shortcode/block input hardening. The plugin remains a public CTA connector, not member authentication or WooCommerce. |
-| #673 | Open; head `c0273c1768b2078373e06c66899a81d84b9524e7` | WooCommerce native webhook signature verification, trusted tenant/store binding, topic allowlist and dedupe-key derivation. At checkpoint, recovery-artifact and tenant/privacy jobs passed; frontend build was still running. Not an installable extension or durable webhook receiver. |
+| #673 | Merged as `10be3e425dfffed07454c199385e9d193d762dfa` | WooCommerce native webhook signature verification, trusted tenant/store binding, topic allowlist and dedupe-key derivation. All four exact-head checks passed (frontend build/tests, recovery documentation, tenant/privacy contracts and recovery artifact integrity). Not an installable extension or durable webhook receiver. |
 
 ## 2. Parallel delivery lanes
 
@@ -102,4 +102,4 @@ Candidate-only offline test passes, static policy tests and preview UI are not s
 - Never put secret values in Git, chat, logs, frontend bundles or ordinary WordPress options. Record secret names and handling procedures only.
 - No live member data to providers, public app credentials, production webhook processing, Telegram activation or production deployment until the corresponding gates pass.
 
-**Programme status:** parallel work is active across the verified merged increments and PR #673 candidate. Remaining lanes are not declared complete. **Production remains NO-GO.**
+**Programme status:** parallel work is active across the verified merged increments. PR #673 has now merged after all exact-head checks passed; its scope remains a webhook verification primitive. Remaining lanes are not declared complete. **Production remains NO-GO.**
