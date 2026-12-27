@@ -117,3 +117,13 @@ test("introduction identity fields reject padding, control characters and oversi
       { type: "submit" }, "member-a", { now }), /INVALID_TENANTID/);
   }
 });
+
+
+test("introduction lifecycle requires explicit caller time and detached input snapshots", () => {
+  const record = { id: "intro-1", tenantId: "tenant-1", requesterId: "member-a", recipientId: "member-b", status: "draft" };
+  assert.throws(() => transitionIntroduction(record, { type: "submit" }, "member-a"), /INTRODUCTION_NOW_REQUIRED/);
+  let calls = 0;
+  const hostileOptions = Object.defineProperty({}, "now", { enumerable: true, get() { calls += 1; return "2026-12-20T12:00:00.000Z"; } });
+  assert.throws(() => transitionIntroduction(record, { type: "submit" }, "member-a", hostileOptions), /ACCESSOR_INTRODUCTION_OPTIONS_REJECTED/);
+  assert.equal(calls, 0);
+});
