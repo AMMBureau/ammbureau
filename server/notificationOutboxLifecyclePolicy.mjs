@@ -24,10 +24,12 @@ function hasControlCharacters(value) {
  }
  return false;
 }
+function isValidDateValue(value){
+ try{return Number.isFinite(Date.prototype.getTime.call(value));}catch{return false;}
+}
 function isValidOptionalDate(value){
  if(value==null)return true;
- if(!(value instanceof Date))return false;
- try{return Number.isFinite(Date.prototype.getTime.call(value));}catch{return false;}
+ return isValidDateValue(value);
 }
 function inspect(value,seen){
  if(value===null||typeof value!=="object")return;
@@ -89,11 +91,11 @@ export function assertNotificationOutboxLifecycle(record){
  if(!Number.isSafeInteger(attempts)||attempts<0||attempts>MAX_ATTEMPTS)throw new Error("NOTIFICATION_OUTBOX_ATTEMPTS_INVALID");
  const lease=typeof leaseToken==="string"&&leaseToken.length>0;
  if(status==="processing"&&!lease)throw new Error("NOTIFICATION_OUTBOX_PROCESSING_REQUIRES_LEASE");
- if(status==="processing"&&!(leaseExpiresAt instanceof Date))throw new Error("NOTIFICATION_OUTBOX_PROCESSING_REQUIRES_LEASE_EXPIRY");
+ if(status==="processing"&&!isValidDateValue(leaseExpiresAt))throw new Error("NOTIFICATION_OUTBOX_PROCESSING_REQUIRES_LEASE_EXPIRY");
  if(lease&& (leaseToken.length>64||leaseToken.trim()!==leaseToken||hasControlCharacters(leaseToken)))throw new Error("NOTIFICATION_OUTBOX_LEASE_TOKEN_INVALID");
  if(status!=="processing"&&lease)throw new Error("NOTIFICATION_OUTBOX_LEASE_ONLY_ALLOWED_WHILE_PROCESSING");
  if(status!=="processing"&&leaseExpiresAt!=null)throw new Error("NOTIFICATION_OUTBOX_LEASE_EXPIRY_ONLY_ALLOWED_WHILE_PROCESSING");
- if(status==="sent"&&!(sentAt instanceof Date&&!Number.isNaN(Date.prototype.getTime.call(sentAt))))throw new Error("NOTIFICATION_OUTBOX_SENT_REQUIRES_TIMESTAMP");
+ if(status==="sent"&&!isValidDateValue(sentAt))throw new Error("NOTIFICATION_OUTBOX_SENT_REQUIRES_TIMESTAMP");
  if(status!=="sent"&&sentAt!=null)throw new Error("NOTIFICATION_OUTBOX_SENT_TIMESTAMP_CONTRADICTS_STATUS");
  if(status==="failed"&&!(typeof errorCode==="string"&&errorCode.trim()))throw new Error("NOTIFICATION_OUTBOX_FAILED_REQUIRES_ERROR_CODE");
  if(errorCode!=null&&(typeof errorCode!=="string"||errorCode.length>80||errorCode.trim()!==errorCode||hasControlCharacters(errorCode)))throw new Error("NOTIFICATION_OUTBOX_ERROR_CODE_INVALID");
