@@ -101,3 +101,9 @@ test("requires plain dense unique topic allowlists", () => {
   assert.equal(verifyWooCommerceWebhook(signedInput(), context({ allowedTopics: sparse }), secret).ok, false);
   assert.equal(verifyWooCommerceWebhook(signedInput(), context({ allowedTopics: ["order.updated", "order.updated"] }), secret).ok, false);
 });
+
+test("rejects oversized webhook secrets before HMAC computation", () => {
+  const oversizedSecret = "s".repeat(4097);
+  assert.equal(verifyWooCommerceWebhook(signedInput(), context(), oversizedSecret).code, "invalid_secret");
+  assert.equal(verifyWooCommerceWebhook(signedInput(), context(), "s".repeat(4096)).code, "signature_mismatch");
+});
