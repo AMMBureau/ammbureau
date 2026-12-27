@@ -1,0 +1,105 @@
+# Round598 — whole-ecosystem parallel engineering programme
+
+**Date:** 27 December 2026  
+**Canonical repository:** `AMMBureau/ammbureau`  
+**Main baseline at programme start:** `36b150d64c56d95518caabfd9dcc41cd629c50e7`  
+**Release decision:** **NO-GO**  
+**Purpose:** Keep the complete AMMB ecosystem moving as parallel, independently testable delivery tracks. This report is a status/control record, not a claim that every track is implemented or operational.
+
+## 1. Verified repository increments
+
+| Pull request | Result | Scope and evidence boundary |
+|---|---|---|
+| #665 | Merged as `df3ccc6ff061ab7ce38bd8d7cb3a06ce725e795c` | Independent Round20/Round23/Iteration16 archive integrity and path reconciliation. Evidence only; no source overlay. |
+| #670 | Merged as `9496f128f3e617751268e314afb6d10edf16002b` | Blocks legacy Mongoose AuditLog `update` mutation. Exact-head frontend build/tests, recovery governance and tenant-safety checks passed. This is model-level protection, not global durable audit. |
+| #671 | Merged as `962f09fa46c6bb8f7dfe31e7685ae6fbe89111c7` | Defines the first-class Developer Platform and WooCommerce product scope, shared controls and acceptance criteria. Scope documentation, not operational services. |
+| #672 | Merged as `36b150d64c56d95518caabfd9dcc41cd629c50e7` | Adds a pure tenant-bound developer application registration policy and tests: allowlisted scopes/grants, PKCE, redirect validation, MAC-vault requirement for confidential credentials, and production hold. Exact-head frontend build/tests and governance checks passed. No OAuth server, persistence or issued credentials. |
+| #667 | Previously merged as `a1ada92399983147636081fb89b0a3eec5cbc170` | AMMB Connect WordPress shortcode/block input hardening. The plugin remains a public CTA connector, not member authentication or WooCommerce. |
+| #673 | Merged as `10be3e425dfffed07454c199385e9d193d762dfa` | WooCommerce native webhook signature verification, trusted tenant/store binding, topic allowlist and dedupe-key derivation. All four exact-head checks passed (frontend build/tests, recovery documentation, tenant/privacy contracts and recovery artifact integrity). Not an installable extension or durable webhook receiver. |
+
+## 2. Parallel delivery lanes
+
+The original 16 lanes remain active. Two first-class product lanes are added, making 18 coordinated tracks:
+
+1. **Historical source recovery and provenance** — locate missing archive payloads, verify hashes/manifests, replay patches only against exact parents, and reconcile every divergent source path.
+2. **Reproducible dependencies and integrated build** — establish a canonical root dependency graph, lockfiles, deterministic clean install, typechecks and complete client/server build.
+3. **Authentication and account security** — authenticated server routes, registration, verification, MFA, passkeys, recovery, session lifecycle, abuse controls and account appeals.
+4. **Tenant isolation and authorization** — derive tenant identity from authenticated server context; enforce object/action/field authorization in routes, services, queues, workers and exports.
+5. **Profiles, discovery and matching** — connect the full frontend to persistent APIs; global country catalogue, eligibility, preferences, fairness, blocks and safe discovery.
+6. **Introductions and Wali/family** — invitation lifecycle, explicit consent, delegated access, revocation, expiry and audit evidence.
+7. **Verification, moderation and safeguarding** — case workflows, evidence handling, reports, escalation, moderation decisions, appeals and staff access boundaries.
+8. **Messaging, media and realtime** — private messaging, attachments, scanning, retention, access controls, notification delivery and abuse reporting.
+9. **Chapters, events and services** — tenant-scoped chapters, membership, events, attendance, matchmakers, counselors and service directory.
+10. **Billing, subscriptions and entitlements** — provider-neutral billing, payment status, refunds, invoices, reconciliation, subscription state and entitlement enforcement.
+11. **Privacy and data rights** — consent capture, access/export, correction, erasure, legal holds, retention, backup propagation and jurisdiction-specific handling.
+12. **Audit, outbox and observability** — durable fail-closed audit intent, transactional outbox, tamper evidence, idempotency, monitoring, incident response and restore tests.
+13. **MAC deployment control plane** — provider-independent deployment registry, write-only vault, secret rotation/revocation, environment sync, provider adapters and release/rollback orchestration.
+14. **MAD demo-data lifecycle** — explicit enable/disable, hide, isolate, inventory and complete cleanup of every generated record; fail closed on audit or cleanup errors.
+15. **Autonomous agent and Telegram** — tenant-isolated retrieval, least-privilege tools, approval policies, action audit, community Q&A, moderation and secure bot provisioning.
+16. **Global research, accessibility and resilience** — jurisdiction and market research, privacy/AI governance, localization, WCAG, performance, threat modelling, disaster recovery and operational readiness.
+17. **Developer Platform** — developer/org/project registration, authenticated application lifecycle, API gateway and versioning, OpenAPI, scopes, OAuth/OIDC, SDKs, sandbox, webhook subscriptions/delivery, app review, usage analytics, support and deprecation lifecycle.
+18. **WooCommerce integration** — installable extension, store registration, scoped connection, supported WooCommerce API/event catalogue, signed webhooks, durable idempotency, order/refund/entitlement mappings, diagnostics, compatibility, uninstall and privacy lifecycle.
+
+## 3. Shared architecture and sequencing
+
+The Developer Platform is the external integration plane. WooCommerce is one supported first-party connector, not a separate identity or authorization system.
+
+Both must reuse canonical AMMB services:
+- authenticated principal and tenant resolution;
+- application and store registration, object-level authorization and least privilege;
+- consent, purpose limitation, privacy and cross-border transfer controls;
+- MAC-controlled secret provisioning and environment separation;
+- durable audit, webhook inbox/outbox, replay prevention and idempotency;
+- observability, incident response and staged deployment.
+
+Do not expose private member data to third-party apps or WooCommerce by default. WooCommerce customer/order records are not AMMB member identities. Any identity mapping requires explicit purpose, consent, minimum data and auditable authorization. Payment-card data remains with supported payment gateways.
+
+## 4. Current implementation boundary
+
+The repository contains a substantial frontend preview and many isolated lifecycle/security policies with regression tests. The country catalogue has 249 ISO 3166-1 entries. There are selected Mongoose models, tenant/lifecycle middleware and policy foundations, an AMMB Connect WordPress CTA plugin, and now the first developer-app and WooCommerce webhook security policies.
+
+These facts do **not** establish:
+- a complete authenticated server bootstrap and production API route graph;
+- persistent end-to-end member journeys across the entire frontend;
+- a live developer portal, OAuth/OIDC issuer, API gateway, sandbox, SDK release or app marketplace;
+- an installable, operational WooCommerce extension with durable webhook processing and order/refund/entitlement sync;
+- a recovered and semantically reconciled canonical application source tree;
+- live MongoDB multi-tenant acceptance, privacy erasure execution, universal egress enforcement or transactional audit/outbox;
+- an operational MAC vault, MAD cleanup executor, Telegram agent integration or production deployment/rollback.
+
+Candidate-only offline test passes, static policy tests and preview UI are not substitutes for authenticated runtime, staging or production acceptance.
+
+## 5. Immediate parallel execution priorities
+
+### P0 — source, build and release foundations
+- Complete 97-requirement-to-source-path/evidence mapping.
+- Resolve the 66 divergent shared paths between Round20 and Iteration16 through semantic, security-sensitive review; do not wholesale overlay either candidate.
+- Preserve exact Round68/72–76/129–131/161–163 lineage and verify every patch payload and parent before replay.
+- Restore reproducible dependency installation and the complete build.
+- Protect `main` and establish enforced review/check requirements before application-source integration.
+
+### P1 — authenticated and privacy-safe core
+- Convert selected policies into authenticated routes/services only behind trusted identity, tenant, consent, authorization and durable audit.
+- Add disposable MongoDB/API/browser multi-tenant tests and failure-injection tests.
+- Complete data-rights review, erasure execution, legal-hold enforcement and backup propagation.
+- Complete transactional audit/outbox and notification delivery.
+
+### P1 — platform and integration foundations
+- Continue the Developer Platform from registration policy into application persistence, OAuth/PKCE protocol endpoints, credential lifecycle, OpenAPI and isolated sandbox.
+- Continue WooCommerce from signature verification into a real extension, authenticated store registration, durable inbox/idempotency and approved event mapping.
+- Keep production credentials and live event processing disabled until MAC vault, tenant isolation, privacy and replay controls are operational.
+
+### P2 — ecosystem breadth and operational readiness
+- Complete remaining frontend journeys, messaging/media, chapters/services, billing, moderation and safeguarding.
+- Finish MAC/MAD, autonomous agent/Telegram, analytics, accessibility/localization, load, backup/restore and staged deployment.
+- Publish public SDKs, marketplace entries and production API access only after acceptance.
+
+## 6. Merge and release rules
+
+- Merge only exact-head changes with all applicable checks green and a reviewed scope boundary.
+- Keep incomplete recovery PRs draft/held until their exact artifact and lineage prerequisites pass.
+- Do not turn a policy helper, UI preview, documentation scope or test fixture into an operational completion claim.
+- Never put secret values in Git, chat, logs, frontend bundles or ordinary WordPress options. Record secret names and handling procedures only.
+- No live member data to providers, public app credentials, production webhook processing, Telegram activation or production deployment until the corresponding gates pass.
+
+**Programme status:** parallel work is active across the verified merged increments. PR #673 has now merged after all exact-head checks passed; its scope remains a webhook verification primitive. Remaining lanes are not declared complete. **Production remains NO-GO.**
