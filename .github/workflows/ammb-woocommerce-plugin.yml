@@ -34,3 +34,23 @@ jobs:
           find integrations/woocommerce -name "*.php" -print0 | xargs -0 -n1 php -l
       - name: Run local-only bootstrap smoke test
         run: php integrations/woocommerce/tests/ammb-woocommerce-smoke.php
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Build deterministic plugin package
+        run: |
+          python3 integrations/woocommerce/scripts/build_package.py
+          cp integrations/woocommerce/dist/ammb-woocommerce-0.1.0.zip /tmp/ammb-woocommerce-first.zip
+          python3 integrations/woocommerce/scripts/build_package.py /tmp/ammb-woocommerce-repeat.zip
+          cmp /tmp/ammb-woocommerce-first.zip /tmp/ammb-woocommerce-repeat.zip
+      - name: Verify release package contents
+        run: python3 integrations/woocommerce/scripts/verify_package.py integrations/woocommerce/dist/ammb-woocommerce-0.1.0.zip
+      - name: Upload plugin package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ammb-woocommerce-0.1.0
+          path: integrations/woocommerce/dist/ammb-woocommerce-0.1.0.zip
+          if-no-files-found: error
