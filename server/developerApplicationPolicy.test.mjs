@@ -132,3 +132,14 @@ test("rejects redirect URIs with backslash ambiguity or percent-encoded control 
     }), context()).ok, false, uri);
   }
 });
+
+test("rejects percent-encoded backslashes in redirect URIs", () => {
+  for (const uri of [
+    "https://partner.example/callback%5c@evil.example",
+    "https://partner.example/callback%5C..%5Cadmin",
+  ]) {
+    assert.equal(createDeveloperApplicationDraft(validInput({
+      environment: "production", redirectUris: [uri],
+    }), context()).code, "invalid_redirect_uri");
+  }
+});
