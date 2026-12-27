@@ -54,3 +54,14 @@ test("verification lifecycle rejects hostile commands and noncanonical UTC times
     assert.throws(() => transitionVerificationCase(base(), { type: "start-review" }, reviewer, { ...context, now }), /INVALID_NOW/);
   }
 });
+
+
+test("verification case transitions require explicit caller time and detached inputs", () => {
+  const record = { id: "verification-1", tenantId: "tenant-1", memberId: "member-1", verificationType: "identity", status: "submitted" };
+  const actor = { id: "reviewer-1", tenantId: "tenant-1", role: "verification-reviewer" };
+  assert.throws(() => transitionVerificationCase(record, { type: "start-review" }, actor, { auditEventId: "audit-1" }), /VERIFICATION_CASE_NOW_REQUIRED/);
+  let calls = 0;
+  const hostileContext = Object.defineProperty({ auditEventId: "audit-1" }, "now", { enumerable: true, get() { calls += 1; return "2026-12-20T12:00:00.000Z"; } });
+  assert.throws(() => transitionVerificationCase(record, { type: "start-review" }, actor, hostileContext), /ACCESSOR_VERIFICATION_CONTEXT_REJECTED/);
+  assert.equal(calls, 0);
+});
