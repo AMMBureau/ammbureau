@@ -121,3 +121,10 @@ test("saved-search runnable checks fail closed on hostile or revoked Proxy recor
   assert.equal(isSavedSearchRunnable(revoked.proxy, context), false);
   assert.equal(reads, 0);
 });
+
+
+test("saved-search create and transition require explicit caller time", () => {
+  assert.throws(() => createSavedSearch({ id: "s", name: "x", idempotencyKey: "i", criteria: criteria() }, member, { ...context, now: undefined }), /SAVED_SEARCH_NOW_REQUIRED/);
+  const saved = create();
+  assert.throws(() => transitionSavedSearch(saved, { type: "pause" }, member, { auditEventId: "audit-1" }), /SAVED_SEARCH_NOW_REQUIRED/);
+});
