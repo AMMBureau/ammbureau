@@ -12,6 +12,18 @@ const REQUIRED_FIELDS = Object.freeze([
   'requestTenantId',
 ]);
 
+function isKnownReviewerContextError(error) {
+  try {
+    return error instanceof TypeError &&
+      typeof error.message === "string" &&
+      error.message.startsWith("DATA_RIGHTS_REVIEW_CONTEXT");
+  } catch {
+    // A Proxy trap may throw an arbitrary object, including a revoked Proxy.
+    // Error classification must not re-trigger hostile reflection.
+    return false;
+  }
+}
+
 function snapshotReviewerContext(context) {
   try {
     if (!context || typeof context !== "object" || Array.isArray(context)) {
@@ -39,7 +51,7 @@ function snapshotReviewerContext(context) {
     }
     return snapshot;
   } catch (error) {
-    if (error instanceof TypeError && /^DATA_RIGHTS_REVIEW_CONTEXT/.test(error.message)) throw error;
+    if (isKnownReviewerContextError(error)) throw error;
     throw new TypeError("DATA_RIGHTS_REVIEW_CONTEXT_INVALID");
   }
 }
