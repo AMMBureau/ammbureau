@@ -33,6 +33,22 @@ Record the latest independently verified changes in the parallel AMMB engineerin
 - Status: open PR, unmerged, independent review still required.
 - Scope boundary: source-pattern scan is not proof against dynamic aliases, generated code, code outside scanned trees or runtime reflection. Change streams remain disabled; live multi-tenant MongoDB verification is outstanding.
 
+### WooCommerce webhook verification — PR #732
+
+- PR: https://github.com/AMMBureau/ammbureau/pull/732
+- Exact head: `eee5ad2a2c3ed78e10c3d487fe0017cd41332ca3`
+- Preserves exact raw HTTP Buffer bytes for HMAC and body hashing.
+- Hardens trusted store allowed-topic array validation to use own data descriptors and avoid caller-controlled Proxy `get` traps.
+- Rejects revoked/malformed allowlist proxies through the fail-closed boundary.
+- Added regression tests for Proxy get-trap non-execution and revoked proxies.
+- Exact-head workflows:
+  - Dedicated webhook policy push `52061225343`: success.
+  - Dedicated webhook policy PR `52061230632`: success.
+  - Frontend build/tests `52061230667`: success.
+  - Recovery governance `52061230631`: all three jobs success.
+- Status: open PR, unmerged, independent review required.
+- Scope boundary: no HTTP receiver, durable unique inbox constraint, replay prevention, MAC vault adapter, order processing or production integration.
+
 ## Existing parallel security proposals
 
 At the last status check, PRs #749, #750, #751, #752 and #753 were open, unmerged and had no submitted reviews. They cover lifecycle query guards, moderation retention bulk-write guards, single-use authentication token lifecycle, legacy tenant update scoping and tenant change-stream/raw database access boundaries. Recheck their current state before any merge decision.
