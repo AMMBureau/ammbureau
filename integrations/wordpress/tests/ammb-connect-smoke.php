@@ -250,7 +250,7 @@ $portal_cases = array(
 	array( 'not-an-array', '' ),
 );
 foreach ( $portal_cases as $case ) {
-	$actual = \\AMMB\\Connect\\Plugin::sanitize_settings( $case[0] );
+	$actual = \AMMB\Connect\Plugin::sanitize_settings( $case[0] );
 	if ( ! isset( $actual['portal_url'] ) || $case[1] !== $actual['portal_url'] ) {
 		error_log( 'AMMB Connect portal URL allowlist validation failed.' );
 		exit( 1 );
