@@ -98,4 +98,46 @@ if ( false !== strpos( $blocked_output, 'href=' ) ) {
 
 update_option( 'ammb_connect_unrelated_test_sentinel', 'preserve-me' );
 
+
+// The Gutenberg server renderer must use the same escaped public presentation.
+$unsafe_block_output = \AMMB\Connect\Plugin::render_block(
+	array(
+		'title'   => '<script>alert(2)</script>',
+		'message' => '<iframe src=x></iframe>',
+		'label'   => '<svg onload=alert(2)>',
+	)
+);
+if (
+	false !== strpos( $unsafe_block_output, '<script>' ) ||
+	false !== strpos( $unsafe_block_output, '<iframe' ) ||
+	false !== strpos( $unsafe_block_output, '<svg' ) ||
+	false === strpos( $unsafe_block_output, '&lt;script&gt;' )
+) {
+	fwrite( STDERR, "AMMB Connect Gutenberg server rendering did not escape hostile values.\n" );
+	exit( 1 );
+}
+
+// Invalid types, control characters and oversized public text must use safe defaults.
+$invalid_text_cases = array(
+	array( 'title' => array( 'unexpected' ), 'message' => 'safe', 'label' => 'safe' ),
+	array( 'title' => "bad\x00title", 'message' => 'safe', 'label' => 'safe' ),
+	array( 'title' => str_repeat( 'x', 241 ), 'message' => 'safe', 'label' => 'safe' ),
+	array( 'title' => 'safe', 'message' => str_repeat( 'm', 1201 ), 'label' => 'safe' ),
+	array( 'title' => 'safe', 'message' => 'safe', 'label' => str_repeat( 'l', 121 ) ),
+);
+foreach ( $invalid_text_cases as $invalid_attributes ) {
+	$normalized_output = \AMMB\Connect\Plugin::render_shortcode( $invalid_attributes );
+	if (
+		false === strpos( $normalized_output, '<h2>Africa Muslim Marriage Bureau</h2>' ) &&
+		( isset( $invalid_attributes['title'] ) && ( ! is_string( $invalid_attributes['title'] ) || strlen( $invalid_attributes['title'] ) > 240 || false !== strpos( $invalid_attributes['title'], "\x00" ) ) )
+	) {
+		fwrite( STDERR, "AMMB Connect did not fall back from invalid title text.\n" );
+		exit( 1 );
+	}
+	if ( false !== strpos( $normalized_output, '<iframe' ) || false !== strpos( $normalized_output, '<script>' ) ) {
+		fwrite( STDERR, "AMMB Connect emitted unsafe markup while normalizing public text.\n" );
+		exit( 1 );
+	}
+}
+
 echo "AMMB Connect WordPress core runtime checks passed.\n";
