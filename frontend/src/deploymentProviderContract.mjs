@@ -76,6 +76,8 @@ export function validateProviderAdapter(adapter) {
 /**
  * Build a provider-neutral deployment plan from references and explicit evidence.
  * This does not connect to a provider, retrieve secrets, deploy or prove adapter capability.
+ * The caller must supply context.now so the plan is reproducible and never
+ * silently embeds the wall-clock time of the machine that happened to create it.
  */
 export function createDeploymentPlan(input, adapter, context = {}) {
   input = assertPlainDataRecord(input, "INVALID_DEPLOYMENT_INPUT");
@@ -91,8 +93,11 @@ export function createDeploymentPlan(input, adapter, context = {}) {
   if (!ENVIRONMENTS.has(input.environment)) throw new Error("INVALID_ENVIRONMENT");
   const requested = input.requiredCapabilities === undefined
     ? ["deploy"]
-    : [...new Set(readDenseDataArray(input.requiredCapabilities, "INVALID_REQUIRED_CAPABILITIES", CAPABILITIES.size))];
-  if (requested.some((item) => !CAPABILITIES.has(item)) || !requested.includes("deploy")) throw new Error("INVALID_REQUIRED_CAPABILITIES");
+    : readDenseDataArray(input.requiredCapabilities, "INVALID_REQUIRED_CAPABILITIES", CAPABILITIES.size);
+  if (new Set(requested).size !== requested.length ||
+      requested.some((item) => !CAPABILITIES.has(item)) || !requested.includes("deploy")) {
+    throw new Error("INVALID_REQUIRED_CAPABILITIES");
+  }
   const missing = requested.filter((item) => !provider.capabilities.includes(item));
   if (missing.length) throw new Error("PROVIDER_CAPABILITY_MISSING");
 
@@ -135,7 +140,8 @@ export function createDeploymentPlan(input, adapter, context = {}) {
     }
   }
 
-  const createdAt = context.now ?? new Date().toISOString();
+  if (context.now === undefined) throw new TypeError("DEPLOYMENT_PLAN_TIMESTAMP_REQUIRED");
+  const createdAt = context.now;
   if (!isCanonicalUtcTimestamp(createdAt)) throw new TypeError("INVALID_CREATED_AT");
 
   return Object.freeze({

@@ -392,3 +392,22 @@ test("secret reference helper requires a resource below tenant and environment s
   assert.equal(isSecretReference("secret://tenant-1/staging/database-url"), true);
   assert.equal(isSecretReference("secret://tenant-1/staging/database/primary"), true);
 });
+
+
+test("deployment dry-run plans require an explicit timestamp and are reproducible", () => {
+  const fixedContext = { now: "2026-12-27T15:00:00.000Z" };
+  const first = createDeploymentPlan(input(), adapter, fixedContext);
+  const second = createDeploymentPlan(input(), adapter, fixedContext);
+  assert.deepEqual(second, first);
+  assert.equal(first.createdAt, fixedContext.now);
+  assert.throws(() => createDeploymentPlan(input(), adapter), /DEPLOYMENT_PLAN_TIMESTAMP_REQUIRED/);
+});
+
+test("requested deployment capabilities reject duplicates instead of silently normalizing them", () => {
+  assert.throws(
+    () => createDeploymentPlan(input({ requiredCapabilities: ["deploy", "deploy"] }), adapter, {
+      now: "2026-12-27T15:00:00.000Z",
+    }),
+    /INVALID_REQUIRED_CAPABILITIES/,
+  );
+});
