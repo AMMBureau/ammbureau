@@ -157,7 +157,10 @@ export function createDeploymentPlan(input, adapter, context = {}) {
 export function isSecretReference(value) {
   if (typeof value !== "string" || value.length > MAX_REFERENCE_LENGTH ||
       !value.startsWith("secret://") || !REFERENCE.test(value)) return false;
-  return value.slice("secret://".length).split("/").every((segment) =>
+  const segments = value.slice("secret://".length).split("/");
+  // A valid reference must include tenant, environment and at least one
+  // resource path segment; a tenant/environment prefix alone is incomplete.
+  return segments.length >= 3 && segments.every((segment) =>
     segment.length > 0 && segment.length <= 128 && segment !== "." && segment !== ".."
   );
 }
