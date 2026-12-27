@@ -70,3 +70,12 @@ test("message transitions require a fully identified same-tenant actor", () => {
   assert.throws(() => transitionPrivateMessage(message, command, { id: "worker", role: "system" }, context), /INVALID_ACTOR_TENANT_ID/);
   assert.throws(() => transitionPrivateMessage(message, command, { id: "worker", tenantId: "tenant-2", role: "system" }, context), /TENANT_SCOPE_MISMATCH/);
 });
+
+
+test("private messaging requires explicit caller time at every lifecycle boundary", () => {
+  assert.throws(() => openPrivateConversation(introduction(), { conversationId: "c-no-clock" }, alice, { auditEventId: "audit-1", bothMembersConsentToMessaging: true, blockExists: false }), /MESSAGE_NOW_REQUIRED/);
+  const conversation = open();
+  assert.throws(() => appendPrivateMessage(conversation, { messageId: "m-no-clock", contentRef: "ref", idempotencyKey: "idem-no-clock" }, alice, { auditEventId: "audit-1", blockExists: false, senderConsentActive: true, recipientConsentActive: true, rateLimitPassed: true }), /MESSAGE_NOW_REQUIRED/);
+  const message = { id: "m-transition-no-clock", tenantId: "tenant-1", senderId: "member-a", recipientId: "member-b", status: "queued" };
+  assert.throws(() => transitionPrivateMessage(message, { type: "delivered", providerReceiptId: "receipt-1" }, { id: "worker", tenantId: "tenant-1", role: "system" }, { auditEventId: "audit-1" }), /MESSAGE_NOW_REQUIRED/);
+});

@@ -1,4 +1,4 @@
-import { assertPlainDataRecord, assertDenseDataArray } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord, assertDenseDataArray } from "./plainDataContract.mjs";
 function text(value, field) {
   if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
 }
@@ -17,10 +17,10 @@ function canonicalTimestamp(value, field = "now") {
  * Audit events must reference opaque IDs only, never message bodies or attachments.
  */
 export function openPrivateConversation(introduction, command, actor, context = {}) {
-  assertPlainDataRecord(introduction, "introduction");
-  assertPlainDataRecord(command, "command");
-  assertPlainDataRecord(actor, "actor");
-  assertPlainDataRecord(context, "context");
+  introduction = snapshotPlainDataRecord(introduction, "introduction");
+  command = snapshotPlainDataRecord(command, "command");
+  actor = snapshotPlainDataRecord(actor, "actor");
+  context = snapshotPlainDataRecord(context, "context");
   if (!introduction || typeof introduction !== "object" || Array.isArray(introduction)) throw new TypeError("INVALID_INTRODUCTION");
   for (const key of ["id", "tenantId", "requesterId", "recipientId", "status"]) text(introduction[key], key);
   text(actor?.id, "actor_id");
@@ -34,7 +34,8 @@ export function openPrivateConversation(introduction, command, actor, context = 
   audit(context);
   const participants = [...new Set([introduction.requesterId, introduction.recipientId])];
   if (participants.length !== 2) throw new Error("INVALID_CONVERSATION_PARTICIPANTS");
-  const createdAt = canonicalTimestamp(context.now ?? new Date().toISOString());
+  if (context.now === undefined) throw new TypeError("MESSAGE_NOW_REQUIRED");
+  const createdAt = canonicalTimestamp(context.now);
   return {
     id: command.conversationId,
     tenantId: introduction.tenantId,
@@ -48,10 +49,10 @@ export function openPrivateConversation(introduction, command, actor, context = 
 }
 
 export function appendPrivateMessage(conversation, command, actor, context = {}) {
-  assertPlainDataRecord(conversation, "conversation");
-  assertPlainDataRecord(command, "command");
-  assertPlainDataRecord(actor, "actor");
-  assertPlainDataRecord(context, "context");
+  conversation = snapshotPlainDataRecord(conversation, "conversation");
+  command = snapshotPlainDataRecord(command, "command");
+  actor = snapshotPlainDataRecord(actor, "actor");
+  context = snapshotPlainDataRecord(context, "context");
   if (!conversation || typeof conversation !== "object" || Array.isArray(conversation)) throw new TypeError("INVALID_CONVERSATION");
   for (const key of ["id", "tenantId", "status"]) text(conversation[key], key);
   assertDenseDataArray(conversation.participantIds, "participant_ids");
@@ -70,7 +71,8 @@ export function appendPrivateMessage(conversation, command, actor, context = {})
   text(command?.contentRef, "content_ref");
   text(command?.idempotencyKey, "idempotency_key");
   audit(context);
-  const createdAt = canonicalTimestamp(context.now ?? new Date().toISOString());
+  if (context.now === undefined) throw new TypeError("MESSAGE_NOW_REQUIRED");
+  const createdAt = canonicalTimestamp(context.now);
   return {
     id: command.messageId,
     tenantId: conversation.tenantId,
@@ -86,10 +88,10 @@ export function appendPrivateMessage(conversation, command, actor, context = {})
 }
 
 export function transitionPrivateMessage(message, command, actor, context = {}) {
-  assertPlainDataRecord(message, "message");
-  assertPlainDataRecord(command, "command");
-  assertPlainDataRecord(actor, "actor");
-  assertPlainDataRecord(context, "context");
+  message = snapshotPlainDataRecord(message, "message");
+  command = snapshotPlainDataRecord(command, "command");
+  actor = snapshotPlainDataRecord(actor, "actor");
+  context = snapshotPlainDataRecord(context, "context");
   if (!message || typeof message !== "object" || Array.isArray(message)) throw new TypeError("INVALID_MESSAGE");
   for (const key of ["id", "tenantId", "senderId", "recipientId", "status"]) text(message[key], key);
   text(actor?.id, "actor_id");
@@ -97,7 +99,8 @@ export function transitionPrivateMessage(message, command, actor, context = {}) 
   text(actor?.role, "actor_role");
   if (actor.tenantId !== message.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   audit(context);
-  const now = canonicalTimestamp(context.now ?? new Date().toISOString());
+  if (context.now === undefined) throw new TypeError("MESSAGE_NOW_REQUIRED");
+  const now = canonicalTimestamp(context.now);
   const next = { ...message, updatedAt: now, lastAuditEventId: context.auditEventId };
   switch (command?.type) {
     case "delivered":
