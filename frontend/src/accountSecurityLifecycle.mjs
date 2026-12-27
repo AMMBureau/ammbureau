@@ -83,7 +83,8 @@ export function completeMfaEnrollment(account, actor, command, context = {}) {
   text(account.mfaPendingSecretEncrypted, "pending_mfa_secret");
   if (typeof account.mfaPendingSecretExpiresAt !== "string") throw new Error("MFA_PENDING_SECRET_EXPIRED");
   const pendingExpiry = Date.parse(account.mfaPendingSecretExpiresAt);
-  if (!Number.isFinite(pendingExpiry) || pendingExpiry <= Date.parse(now)) throw new Error("MFA_PENDING_SECRET_EXPIRED");
+  if (!Number.isFinite(pendingExpiry) || new Date(pendingExpiry).toISOString() !== account.mfaPendingSecretExpiresAt ||
+      pendingExpiry <= Date.parse(now)) throw new Error("MFA_PENDING_SECRET_EXPIRED");
   text(command.mfaSecretEncrypted, "mfa_secret_encrypted");
   const hashes = recoveryHashes(command.recoveryCodeHashes);
   return { ...account, mfaEnabled: true, mfaSecretEncrypted: command.mfaSecretEncrypted,
