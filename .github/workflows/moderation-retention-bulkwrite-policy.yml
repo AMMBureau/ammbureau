@@ -9,6 +9,7 @@ on:
       - "server/models/ModerationEvidence.ts"
       - "server/models/VerificationCase.ts"
       - "server/lifecycleBulkWritePolicy.mjs"
+      - "server/lifecycleBulkWritePolicy.test.mjs"
       - "server/moderationRetentionBulkWritePolicy.test.mjs"
       - ".github/workflows/moderation-retention-bulkwrite-policy.yml"
   pull_request:
@@ -19,6 +20,7 @@ on:
       - "server/models/ModerationEvidence.ts"
       - "server/models/VerificationCase.ts"
       - "server/lifecycleBulkWritePolicy.mjs"
+      - "server/lifecycleBulkWritePolicy.test.mjs"
       - "server/moderationRetentionBulkWritePolicy.test.mjs"
       - ".github/workflows/moderation-retention-bulkwrite-policy.yml"
 
