@@ -1,4 +1,4 @@
-import { assertPlainDataRecord } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
 
 const STATUSES = new Set(["trialing", "active", "past_due", "paused", "canceled", "expired"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
@@ -10,9 +10,9 @@ function audit(context) { text(context?.auditEventId, "audit_event_id"); }
  * persistence and audit must be enforced by trusted server-side services.
  */
 export function transitionMembership(record, event, context = {}) {
-  assertPlainDataRecord(record, "membership");
-  assertPlainDataRecord(event, "membership_event");
-  assertPlainDataRecord(context, "membership_context");
+  record = snapshotPlainDataRecord(record, "membership");
+  event = snapshotPlainDataRecord(event, "membership_event");
+  context = snapshotPlainDataRecord(context, "membership_context");
   for (const key of ["id", "tenantId", "memberId", "planId", "status"]) text(record[key], key);
   if (!STATUSES.has(record.status)) throw new Error("INVALID_MEMBERSHIP_STATUS");
   text(event?.id, "provider_event_id");
@@ -22,9 +22,10 @@ export function transitionMembership(record, event, context = {}) {
   text(context.auditEventId, "audit_event_id");
   if (context.providerVerified !== true) throw new Error("UNVERIFIED_PROVIDER_EVENT");
   if (context.eventPreviouslyProcessed === true) throw new Error("DUPLICATE_PROVIDER_EVENT");
-  const now = context.now ?? new Date().toISOString();
+  if (context.now === undefined) throw new TypeError("MEMBERSHIP_NOW_REQUIRED");
+  const now = context.now;
   const parsedNow = Date.parse(now);
-  if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
+  if (typeof now !== "string" || !Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
   const next = { ...record, updatedAt: now, lastProviderEventId: event.id, lastAuditEventId: context.auditEventId };
   switch (event.type) {
     case "trial-started":
