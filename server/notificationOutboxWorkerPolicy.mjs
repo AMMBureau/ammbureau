@@ -69,8 +69,11 @@ function snapshotOptions(options) {
   }
 }
 function readNow(options) {
-  const now = options.now ?? new Date();
-  return { date: new Date(requireDate(now, "NOW")), time: requireDate(now, "NOW") };
+  // Pure transitions must be reproducible across hosts and test runs. Never
+  // silently substitute the worker machine clock when the caller omits time.
+  if (options.now === undefined) throw new TypeError("NOTIFICATION_OUTBOX_NOW_REQUIRED");
+  const time = requireDate(options.now, "NOW");
+  return { date: new Date(time), time };
 }
 function assertProcessingLease(record, leaseToken, now) {
   assertNotificationOutboxLifecycle(record);
