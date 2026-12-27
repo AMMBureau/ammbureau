@@ -74,6 +74,7 @@ test('tenant isolation plugin registers Model.bulkWrite and Model.bulkSave overr
   const plugin = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
   assert.match(plugin, /schema\.static\('bulkWrite',[\s\S]*?assertTenantBulkWriteForbidden\('bulkWrite'/);
   assert.match(plugin, /schema\.static\('bulkSave',[\s\S]*?assertTenantBulkWriteForbidden\('bulkSave'/);
+  assert.match(plugin, /schema\.static\('watch',[\s\S]*?TENANT_CHANGE_STREAM_FORBIDDEN/);
   for (const name of files) {
     const source = await readFile(path.join(modelsDir, name), 'utf8');
     const pluginAt = source.indexOf('.plugin(tenantIsolationPlugin)');
