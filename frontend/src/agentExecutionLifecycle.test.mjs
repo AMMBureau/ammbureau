@@ -566,3 +566,10 @@ test("agent execution input boundary normalizes hostile and revoked Proxy inspec
     name: "TypeError", message: "INVALID_AGENT_REQUEST",
   });
 });
+
+
+test("agent run lifecycle rejects missing or non-canonical caller time", () => {
+  const queued = createAgentRun(request(), requester, { auditEventId: "audit-1", policyDecision: "allow", now: ctx.now });
+  assert.throws(() => transitionAgentRun(queued, { type: "cancel", reasonCode: "STOP" }, requester, { auditEventId: "audit-2" }), /INVALID_NOW/);
+  assert.throws(() => transitionAgentRun(queued, { type: "cancel", reasonCode: "STOP" }, requester, { auditEventId: "audit-2", now: "2026-02-30T12:00:00.000Z" }), /INVALID_NOW/);
+});
