@@ -163,3 +163,25 @@ test("webhook inbox rejects revoked record and nested lease proxies with stable 
     /INVALID_WEBHOOK_LEASE_RECORD/,
   );
 });
+
+
+test("expired processing leases cannot retry or dead-letter a provider webhook", () => {
+  const queued = receive();
+  const claimed = step(queued, "claim", {
+    leaseId: "lease-expired",
+    leaseExpiresAt: "2026-12-20T12:05:00.000Z",
+  }, { maxAttempts: 3 });
+  const expired = {
+    ...claimed,
+    lease: { ...claimed.lease, expiresAt: "2026-12-20T11:59:00.000Z" },
+  };
+
+  assert.throws(() => step(expired, "retry", {
+    failureCode: "PROVIDER_TIMEOUT",
+    nextAttemptAt: "2026-12-20T12:02:00.000Z",
+  }, { leaseId: "lease-expired", maxAttempts: 3 }), /WEBHOOK_LEASE_INVALID/);
+
+  assert.throws(() => step(expired, "dead-letter", {
+    reasonCode: "RETRIES_EXHAUSTED",
+  }, { leaseId: "lease-expired" }), /WEBHOOK_LEASE_INVALID/);
+});
