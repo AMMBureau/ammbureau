@@ -4,7 +4,7 @@ const MAX_LEASE_MS = 86_400_000;
 const MAX_ATTEMPTS = 100;
 
 function requireText(value, field) {
-  if (typeof value !== "string" || value.trim() === "" || value.length > 256 || /[\\u0000-\\u001f\\u007f]/.test(value)) throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  if (typeof value !== "string" || value.trim() === "" || value.length > 256 || /[\u0000-\u001f\u007f]/.test(value)) throw new TypeError(`INVALID_${field.toUpperCase()}`);
 }
 function parseTime(value, field) {
   if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
