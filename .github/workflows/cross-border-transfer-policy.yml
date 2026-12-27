@@ -1,0 +1,35 @@
+name: Cross-border transfer authorization policy
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "server/crossBorderTransferPolicy.mjs"
+      - "server/crossBorderTransferPolicy.test.mjs"
+      - ".github/workflows/cross-border-transfer-policy.yml"
+  push:
+    branches:
+      - main
+      - "security/**"
+    paths:
+      - "server/crossBorderTransferPolicy.mjs"
+      - "server/crossBorderTransferPolicy.test.mjs"
+      - ".github/workflows/cross-border-transfer-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  cross-border-transfer-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run cross-border transfer authorization policy tests
+        run: node --test server/crossBorderTransferPolicy.test.mjs

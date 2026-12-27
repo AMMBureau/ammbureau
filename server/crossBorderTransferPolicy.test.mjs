@@ -125,7 +125,7 @@ test("requires valid, scoped and unrevoked consent when consent is the instrumen
   futureConsent.consentRecordId = "consent-future";
   futureConsent.consentNoticeVersion = "privacy-2026-12";
   futureConsent.consentCapturedAt = "2026-12-23T00:00:00.000Z";
-  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), futureConsent, context()), /TRANSFER_CONSENT_NOT_YET_CAPTURED/);
+  assert.throws(() => assertCrossBorderTransferAuthorized(proposal(), futureConsent, context()), /TRANSFER_CONSENT_CAPTURED_AFTER_APPROVAL/);
 });
 
 test("rejects tenant mismatch, missing executor identity and accessor-backed records", () => {
@@ -229,4 +229,21 @@ test("snapshots Proxy records and category arrays without invoking get traps", (
   assert.equal(assertCrossBorderTransferAuthorized(hostileProposal, assessment(), context()).authorized, true);
   assert.equal(assertCrossBorderTransferAuthorized({ ...proposal(), dataCategories: hostileCategories }, assessment(), context()).authorized, true);
   assert.equal(reads, 0);
+});
+
+
+test("requires explicit consent to be captured no later than transfer assessment approval", () => {
+  const lateConsent = assessment();
+  lateConsent.instrument = "explicit-consent";
+  lateConsent.consentStatus = "valid";
+  lateConsent.consentScope = "cross-border-transfer";
+  lateConsent.consentRevoked = false;
+  lateConsent.consentRecordId = "consent-late";
+  lateConsent.consentNoticeVersion = "privacy-2026-12";
+  lateConsent.consentCapturedAt = "2026-12-02T00:00:00.000Z";
+
+  assert.throws(
+    () => assertCrossBorderTransferAuthorized(proposal(), lateConsent, context()),
+    /TRANSFER_CONSENT_CAPTURED_AFTER_APPROVAL/,
+  );
 });

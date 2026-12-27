@@ -189,6 +189,7 @@ export function assertCrossBorderTransferAuthorized(proposal, assessment, contex
     text(assessment.consentRecordId, "consent_record_id", 128);
     text(assessment.consentNoticeVersion, "consent_notice_version", 128);
     const consentCapturedAt = date(assessment.consentCapturedAt, "consent_captured_at");
+    if (consentCapturedAt > approvedAt) throw new Error("TRANSFER_CONSENT_CAPTURED_AFTER_APPROVAL");
     if (consentCapturedAt > now) throw new Error("TRANSFER_CONSENT_NOT_YET_CAPTURED");
   }
   if (context.actorTenantId !== tenantId) throw new Error("TRANSFER_ACTOR_TENANT_MISMATCH");
