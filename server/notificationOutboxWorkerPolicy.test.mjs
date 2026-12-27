@@ -50,3 +50,19 @@ test("rejects malformed worker options, tokens and provider error codes", () => 
   assert.throws(() => failEmailNotification(claimed, "lease-a", "BAD\nCODE", { now }), /ERROR_CODE_INVALID/);
   assert.throws(() => failEmailNotification(claimed, "lease-a", "x".repeat(81), { now }), /ERROR_CODE_INVALID/);
 });
+
+test("rejects retry backoff intervals above the 30-day policy ceiling", () => {
+  const claimed = claimEmailNotification(base(), "lease-a", { now });
+  assert.throws(
+    () => failEmailNotification(claimed, "lease-a", "SMTP_TIMEOUT", {
+      now, baseDelayMs: 30 * 24 * 60 * 60 * 1000 + 1,
+    }),
+    /RETRY_POLICY_INVALID/,
+  );
+  assert.throws(
+    () => failEmailNotification(claimed, "lease-a", "SMTP_TIMEOUT", {
+      now, baseDelayMs: 1, maxDelayMs: 30 * 24 * 60 * 60 * 1000 + 1,
+    }),
+    /RETRY_POLICY_INVALID/,
+  );
+});

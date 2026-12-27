@@ -2,6 +2,7 @@ import { assertNotificationOutboxLifecycle } from "./notificationOutboxLifecycle
 
 const MAX_LEASE_MS = 86_400_000;
 const MAX_ATTEMPTS = 100;
+const MAX_RETRY_DELAY_MS = 30 * 24 * 60 * 60 * 1000;
 
 function requireDate(value, field) {
   if (!(value instanceof Date)) throw new TypeError(`NOTIFICATION_OUTBOX_${field}_INVALID`);
@@ -116,8 +117,8 @@ export function failEmailNotification(record, leaseToken, errorCode, options = {
   const { maxAttempts } = workerOptions(options);
   const baseDelayMs = options.baseDelayMs ?? 30_000;
   const maxDelayMs = options.maxDelayMs ?? 3_600_000;
-  if (!Number.isSafeInteger(baseDelayMs) || baseDelayMs < 0 ||
-      !Number.isSafeInteger(maxDelayMs) || maxDelayMs < baseDelayMs) {
+  if (!Number.isSafeInteger(baseDelayMs) || baseDelayMs < 0 || baseDelayMs > MAX_RETRY_DELAY_MS ||
+      !Number.isSafeInteger(maxDelayMs) || maxDelayMs < baseDelayMs || maxDelayMs > MAX_RETRY_DELAY_MS) {
     throw new TypeError("NOTIFICATION_OUTBOX_RETRY_POLICY_INVALID");
   }
   const terminal = record.emailAttempts >= maxAttempts;
