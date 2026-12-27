@@ -191,3 +191,63 @@ test("rejects revoked redirect-array proxies without leaking reflection errors",
   assert.equal(result.ok, false);
   assert.equal(result.code, "invalid_record_shape");
 });
+
+
+test("normalizes revoked application and trusted-context proxies", () => {
+  const revokedApplication = Proxy.revocable(validInput(), {});
+  revokedApplication.revoke();
+  assert.deepEqual(
+    createDeveloperApplicationDraft(revokedApplication.proxy, context()),
+    { ok: false, code: "invalid_record_shape" },
+  );
+
+  const revokedContext = Proxy.revocable(context(), {});
+  revokedContext.revoke();
+  assert.deepEqual(
+    createDeveloperApplicationDraft(validInput(), revokedContext.proxy),
+    { ok: false, code: "invalid_record_shape" },
+  );
+});
+
+test("normalizes hostile prototype and descriptor traps on registration records", () => {
+  const hostilePrototype = new Proxy(validInput(), {
+    getPrototypeOf() { throw new Error("prototype trap"); },
+  });
+  assert.deepEqual(
+    createDeveloperApplicationDraft(hostilePrototype, context()),
+    { ok: false, code: "invalid_record_shape" },
+  );
+
+  const hostileDescriptor = new Proxy(validInput(), {
+    getOwnPropertyDescriptor() { throw new Error("descriptor trap"); },
+  });
+  assert.deepEqual(
+    createDeveloperApplicationDraft(hostileDescriptor, context()),
+    { ok: false, code: "invalid_record_shape" },
+  );
+});
+
+test("normalizes hostile and revoked array reflection for every permission list", () => {
+  const hostileOwnKeys = new Proxy(["chapters:read:public"], {
+    ownKeys() { throw new Error("array ownKeys trap"); },
+  });
+  assert.deepEqual(
+    createDeveloperApplicationDraft(validInput({ scopes: hostileOwnKeys }), context()),
+    { ok: false, code: "invalid_record_shape" },
+  );
+
+  const hostilePrototype = new Proxy(["https://partner.example/callback"], {
+    getPrototypeOf() { throw new Error("array prototype trap"); },
+  });
+  assert.deepEqual(
+    createDeveloperApplicationDraft(validInput({ redirectUris: hostilePrototype }), context()),
+    { ok: false, code: "invalid_record_shape" },
+  );
+
+  const revoked = Proxy.revocable(["authorization_code", "refresh_token"], {});
+  revoked.revoke();
+  assert.deepEqual(
+    createDeveloperApplicationDraft(validInput({ grantTypes: revoked.proxy }), context()),
+    { ok: false, code: "invalid_record_shape" },
+  );
+});
