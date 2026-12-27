@@ -1,9 +1,10 @@
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
 const STAFF = new Set(["chapter-admin", "directory-reviewer", "system"]);
 const REVIEWERS = new Set(["chapter-admin", "directory-reviewer"]);
 const CATEGORIES = new Set(["marriage-support", "counselling", "legal-information", "education", "community", "venue", "photography", "transport", "other"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
-function now(context) { const value = context.now ?? new Date().toISOString(); if (!Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW"); return value; }
+function now(context) { if (context.now === undefined) throw new TypeError("CHAPTER_DIRECTORY_NOW_REQUIRED"); const value = context.now; if (typeof value !== "string" || !Number.isFinite(Date.parse(value)) || new Date(Date.parse(value)).toISOString() !== value) throw new TypeError("INVALID_NOW"); return value; }
 function scope(record, actor) {
   text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id"); text(actor?.chapterId, "actor_chapter_id");
   if (actor.tenantId !== record.tenantId || actor.chapterId !== record.chapterId) throw new Error("CHAPTER_SCOPE_MISMATCH");
@@ -21,6 +22,9 @@ function reviewer(record, actor) {
  * enforce tenant/chapter scope and transactional audit/persistence.
  */
 export function createServiceListing(command, actor, context = {}) {
+  command = snapshotPlainDataRecord(command, "service_listing_command");
+  actor = snapshotPlainDataRecord(actor, "service_listing_actor");
+  context = snapshotPlainDataRecord(context, "service_listing_context");
   text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id"); text(actor?.chapterId, "actor_chapter_id");
   if (actor.role !== "member" || context.memberStatus !== "active") throw new Error("ACTIVE_MEMBER_REQUIRED");
   if (context.serviceDirectoryEnabled !== true || context.memberConsentActive !== true) throw new Error("SERVICE_DIRECTORY_CONSENT_REQUIRED");
@@ -38,7 +42,10 @@ export function createServiceListing(command, actor, context = {}) {
     createdAt, updatedAt: createdAt, lastAuditEventId: context.auditEventId };
 }
 export function transitionServiceListing(record, command, actor, context = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_SERVICE_LISTING");
+  record = snapshotPlainDataRecord(record, "service_listing");
+  command = snapshotPlainDataRecord(command, "service_listing_command");
+  actor = snapshotPlainDataRecord(actor, "service_listing_actor");
+  context = snapshotPlainDataRecord(context, "service_listing_context");
   for (const key of ["id", "tenantId", "chapterId", "ownerId", "category", "status", "expiresAt"]) text(record[key], key);
   scope(record, actor); audit(context);
   const timestamp = now(context);
@@ -92,7 +99,13 @@ export function transitionServiceListing(record, command, actor, context = {}) {
   return next;
 }
 export function isServiceListingPublic(record, context = {}) {
-  const nowValue = context.now ?? new Date().toISOString();
-  const expiryAt = Date.parse(record?.expiresAt);
-  return Number.isFinite(Date.parse(nowValue)) && record?.status === "published" && record?.visibility === "public" && Number.isFinite(expiryAt) && expiryAt > Date.parse(nowValue);
+  try {
+    record = snapshotPlainDataRecord(record, "service_listing");
+    context = snapshotPlainDataRecord(context, "service_listing_context");
+    if (context.now === undefined || typeof context.now !== "string") return false;
+    const parsedNow = Date.parse(context.now);
+    if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== context.now) return false;
+    const expiryAt = Date.parse(record.expiresAt);
+    return record.status === "published" && record.visibility === "public" && Number.isFinite(expiryAt) && expiryAt > parsedNow;
+  } catch { return false; }
 }
