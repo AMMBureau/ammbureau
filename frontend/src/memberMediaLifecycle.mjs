@@ -55,7 +55,8 @@ export function completeMemberMediaScan(asset, scan, actor, context = {}) {
   text(scan?.scannerVersion, "scanner_version");
   if (typeof scan.malwareDetected !== "boolean" || typeof scan.mimeVerified !== "boolean" || typeof scan.checksumVerified !== "boolean") throw new Error("INVALID_SCAN_RESULT");
   audit(context);
-  const now = context.now ?? new Date().toISOString();
+  if (context.now === undefined) throw new TypeError("MEDIA_NOW_REQUIRED");
+  const now = context.now;
   canonicalTimestamp(now);
   const next = { ...asset, scannedAt: now, scannerVersion: scan.scannerVersion, lastAuditEventId: context.auditEventId };
   if (scan.malwareDetected || !scan.mimeVerified || !scan.checksumVerified) {
@@ -102,7 +103,8 @@ export function tombstoneMemberMedia(asset, actor, context = {}) {
   if (context.legalHoldActive !== false) throw new Error("MEDIA_LEGAL_HOLD_ACTIVE");
   if (context.retentionResolved !== true || context.backupDeletionPlanVerified !== true) throw new Error("MEDIA_ERASURE_GATES_INCOMPLETE");
   audit(context);
-  const now = context.now ?? new Date().toISOString();
+  if (context.now === undefined) throw new TypeError("MEDIA_NOW_REQUIRED");
+  const now = context.now;
   canonicalTimestamp(now);
   return { ...asset, status: "tombstoned", tombstonedAt: now, tombstonedBy: actor.id, lastAuditEventId: context.auditEventId };
 }
