@@ -212,3 +212,26 @@ test("enforces the same 100-attempt ceiling as the notification worker",()=>{
  assert.equal(assertNotificationOutboxLifecycle({...base,emailAttempts:100}),true);
  assert.throws(()=>assertNotificationOutboxLifecycle({...base,emailAttempts:101}),/NOTIFICATION_OUTBOX_ATTEMPTS_INVALID/);
 });
+
+
+test("lifecycle date validation rejects revoked Date proxies without leaking reflection errors", () => {
+  const revoked = Proxy.revocable(new Date("2026-12-26T12:00:30.000Z"), {});
+  revoked.revoke();
+  assert.throws(() => assertNotificationOutboxLifecycle({
+    ...base,
+    emailStatus: "processing",
+    emailLeaseToken: "lease-1",
+    emailLeaseExpiresAt: revoked.proxy,
+  }), /NOTIFICATION_OUTBOX_LEASE_EXPIRY_DATE_INVALID/);
+
+  assert.throws(() => assertNotificationOutboxLifecycle({
+    ...base,
+    emailStatus: "sent",
+    emailSentAt: revoked.proxy,
+  }), /NOTIFICATION_OUTBOX_SENT_REQUIRES_TIMESTAMP/);
+
+  assert.throws(() => assertNotificationOutboxLifecycle({
+    ...base,
+    emailLastAttemptAt: revoked.proxy,
+  }), /NOTIFICATION_OUTBOX_LAST_ATTEMPT_DATE_INVALID/);
+});
