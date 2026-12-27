@@ -1,0 +1,36 @@
+name: AMMB WooCommerce plugin foundation
+
+on:
+  pull_request:
+    paths:
+      - "integrations/woocommerce/**"
+      - ".github/workflows/ammb-woocommerce-plugin.yml"
+  push:
+    branches: [main]
+    paths:
+      - "integrations/woocommerce/**"
+      - ".github/workflows/ammb-woocommerce-plugin.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  php-checks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["7.4", "8.3", "8.5"]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+      - name: Lint plugin and test PHP
+        run: |
+          find integrations/woocommerce -name "*.php" -print0 | xargs -0 -n1 php -l
+      - name: Run local-only bootstrap smoke test
+        run: php integrations/woocommerce/tests/ammb-woocommerce-smoke.php
