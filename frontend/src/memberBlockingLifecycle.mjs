@@ -22,8 +22,9 @@ function ownOptionalDataValue(record, key) {
 }
 function audit(context) { text(ownDataValue(context, "auditEventId"), "audit_event_id"); }
 function canonicalNow(context, code) {
-  const value = ownDataValue(context, "now");
-  if (typeof value !== "string") throw new TypeError(code);
+  const value = ownOptionalDataValue(context, "now");
+  if (value === undefined) throw new TypeError(code);
+  if (typeof value !== "string") throw new TypeError("INVALID_NOW");
   const parsed = Date.parse(value);
   if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError("INVALID_NOW");
   return value;
