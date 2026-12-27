@@ -109,6 +109,14 @@ export function assertNotificationOutboxLifecycle(record){
  return true;
 }
 export function assertNoNotificationOutboxLifecycleQueryUpdate(update){
- if(!plain(update))throw new TypeError("NOTIFICATION_OUTBOX_QUERY_UPDATE_INVALID");
- inspect(update,new WeakSet());return true;
+ try {
+  if(!plain(update))throw new TypeError("NOTIFICATION_OUTBOX_QUERY_UPDATE_INVALID");
+  inspect(update,new WeakSet());return true;
+ } catch (error) {
+  if (error instanceof Error &&
+      (/^(?:OUTBOX_UPDATE_|NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN)/).test(error.message)) {
+   throw error;
+  }
+  throw new TypeError("OUTBOX_UPDATE_OBJECT_INVALID");
+ }
 }
