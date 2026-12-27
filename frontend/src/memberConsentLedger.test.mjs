@@ -101,3 +101,42 @@ test("consent grant, expiry and activity checks require canonical UTC timestamps
   }
   assert.equal(isConsentActive(active, now), true);
 });
+
+
+test("consent transitions and activity checks require explicit caller time", () => {
+  const command = {
+    purpose: "p", legalBasis: "contract", noticeVersion: "n",
+    policyVersion: "p", evidenceRef: "e",
+  };
+  assert.throws(
+    () => transitionMemberConsent(base(), { type: "grant", ...command }, member, { auditEventId: "audit-1" }),
+    /CONSENT_NOW_REQUIRED/,
+  );
+  const active = grant();
+  assert.throws(() => isConsentActive(active), /CONSENT_NOW_REQUIRED/);
+  const first = step(base(), "grant", command, member, { now });
+  const second = step(base(), "grant", command, member, { now: new Date(now).toISOString() });
+  assert.equal(first.grantedAt, second.grantedAt);
+  assert.equal(first.updatedAt, second.updatedAt);
+});
+
+test("consent transitions snapshot trust-boundary records", () => {
+  let getterCalls = 0;
+  const hostileRecord = base();
+  Object.defineProperty(hostileRecord, "status", {
+    enumerable: true, get() { getterCalls += 1; return "draft"; },
+  });
+  assert.throws(
+    () => transitionMemberConsent(hostileRecord, { type: "grant" }, member, context),
+    /ACCESSOR_CONSENT_RECORD_REJECTED/,
+  );
+  const hostileContext = { ...context };
+  Object.defineProperty(hostileContext, "now", {
+    enumerable: true, get() { getterCalls += 1; return now; },
+  });
+  assert.throws(
+    () => transitionMemberConsent(base(), { type: "grant" }, member, hostileContext),
+    /ACCESSOR_CONSENT_CONTEXT_REJECTED/,
+  );
+  assert.equal(getterCalls, 0);
+});
