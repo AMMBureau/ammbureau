@@ -1,4 +1,4 @@
-import { assertPlainDataRecord } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
 
 const STAFF = new Set(["support-agent", "support-admin"]);
 const TERMINAL = new Set(["closed"]);
@@ -16,16 +16,17 @@ function state(record, allowed) { if (!allowed.includes(record.status)) throw ne
  * and store private content in access-controlled storage.
  */
 export function transitionSupportCase(record, command, actor, context = {}) {
-  assertPlainDataRecord(record, "support_case");
-  assertPlainDataRecord(command, "support_command");
-  assertPlainDataRecord(actor, "support_actor");
-  assertPlainDataRecord(context, "support_context");
+  record = snapshotPlainDataRecord(record, "support_case");
+  command = snapshotPlainDataRecord(command, "support_command");
+  actor = snapshotPlainDataRecord(actor, "support_actor");
+  context = snapshotPlainDataRecord(context, "support_context");
   for (const key of ["id", "tenantId", "requesterId", "status"]) text(record[key], key);
   text(actor?.id, "actor_id");
   text(actor?.tenantId, "actor_tenant_id");
   if (actor.tenantId !== record.tenantId && actor.role !== "platform-admin") throw new Error("TENANT_SCOPE_MISMATCH");
   audit(context);
-  const now = context.now ?? new Date().toISOString();
+  if (context.now === undefined) throw new TypeError("SUPPORT_CASE_NOW_REQUIRED");
+  const now = context.now;
   text(now, "now");
   const parsedNow = Date.parse(now);
   if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
