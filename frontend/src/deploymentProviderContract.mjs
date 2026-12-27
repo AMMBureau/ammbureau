@@ -80,11 +80,12 @@ export function createDeploymentPlan(input, adapter, context = {}) {
   context = assertPlainDataRecord(context, "INVALID_DEPLOYMENT_CONTEXT");
   const provider = validateProviderAdapter(adapter);
   for (const field of ["id", "tenantId", "environment", "releaseVersion", "idempotencyKey"]) requireText(input[field], field);
-  for (const [field, max] of [["id", 128], ["tenantId", 128], ["releaseVersion", 128], ["idempotencyKey", 128]]) {
+  for (const [field, max] of [["id", 128], ["releaseVersion", 128], ["idempotencyKey", 128]]) {
     if (input[field].length > max || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(input[field])) {
       throw new TypeError(`INVALID_${field.toUpperCase()}`);
     }
   }
+  if (input.tenantId.length > 128) throw new Error("INVALID_TENANT_SCOPE");
   if (!ENVIRONMENTS.has(input.environment)) throw new Error("INVALID_ENVIRONMENT");
   const requested = input.requiredCapabilities === undefined
     ? ["deploy"]
