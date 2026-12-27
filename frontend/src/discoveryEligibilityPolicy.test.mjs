@@ -105,3 +105,14 @@ test("hostile and revoked Proxy inputs fail closed without leaking inspection er
   revokedContext.revoke();
   assert.equal(evaluateDiscoveryEligibility(viewer, candidate, revokedContext.proxy).reason, "INVALID_CONTEXT");
 });
+
+test("discovery participant identifiers, statuses and visibility reject padding, controls and oversized values", () => {
+  for (const invalid of [" viewer-1", "viewer-1 ", "viewer" + String.fromCharCode(0) + "1", "x".repeat(129)]) {
+    assert.equal(evaluateDiscoveryEligibility({ ...viewer, id: invalid }, candidate, context).reason, "INVALID_PARTICIPANT");
+  }
+  for (const invalid of [" tenant-1", "tenant-1 ", "tenant" + String.fromCharCode(127) + "1", "x".repeat(129)]) {
+    assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, tenantId: invalid }, context).reason, "INVALID_PARTICIPANT");
+  }
+  assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, visibility: " members" }, context).reason, "INVALID_PARTICIPANT");
+  assert.equal(evaluateDiscoveryEligibility(viewer, { ...candidate, status: "published" + String.fromCharCode(1) }, context).reason, "INVALID_PARTICIPANT");
+});

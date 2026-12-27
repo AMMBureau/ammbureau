@@ -28,7 +28,14 @@ function readParticipant(record, fields) {
   const result = Object.create(null);
   for (const field of fields) {
     const value = ownDataValue(record, field);
-    if (value === INVALID || typeof value !== "string" || value.trim() === "") return null;
+    if (
+      value === INVALID || typeof value !== "string" || value.length === 0 ||
+      value.length > 128 || value.trim() !== value ||
+      [...value].some((character) => {
+        const code = character.codePointAt(0);
+        return code <= 31 || code === 127;
+      })
+    ) return null;
     result[field] = value;
   }
   return result;
