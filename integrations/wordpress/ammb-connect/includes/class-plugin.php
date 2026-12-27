@@ -243,7 +243,7 @@ final class Plugin {
 		}
 
 		$value = trim( $value );
-		if ( '' === $value || strlen( $value ) > $max_bytes ) {
+		if ( '' === $value || strlen( $value ) > $max_bytes || 1 === preg_match( '/[\\x00-\\x1F\\x7F]/', $value ) ) {
 			return $fallback;
 		}
 
