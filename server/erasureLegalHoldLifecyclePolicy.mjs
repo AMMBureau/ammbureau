@@ -73,7 +73,6 @@ export function assertErasureLegalHoldLifecycle(record) {
     if (releasedAtTime === null) throw new TypeError("ERASURE_HOLD_RELEASE_TIME_INVALID");
     if (typeof state.releaseReason !== "string" || state.releaseReason.trim() !== state.releaseReason ||
         state.releaseReason.length < 10 || state.releaseReason.length > 1000 || hasControlCharacters(state.releaseReason)) {
-        /[\u0000-\\u001f\\u007f]/.test(state.releaseReason)) {
       throw new TypeError("ERASURE_HOLD_RELEASE_REASON_INVALID");
     }
     if (releasedAtTime < createdAtTime) throw new Error("ERASURE_HOLD_RELEASE_PRECEDES_CREATION");
