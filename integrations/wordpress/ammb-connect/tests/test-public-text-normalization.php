@@ -27,10 +27,9 @@ $cases = array(
 	array( new stdClass(), 'safe fallback' ),
 );
 
-foreach ( $cases as $index => $case ) {
+foreach ( $cases as $case ) {
 	$actual = $normalize( $case[0] );
 	if ( $actual !== $case[1] ) {
-		echo sprintf( 'Case %d failed.' . PHP_EOL, $index );
 		exit( 1 );
 	}
 }
