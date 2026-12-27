@@ -160,10 +160,6 @@ final class Plugin {
 	 * @return void
 	 */
 	public static function render_portal_url_field() {
-		$attributes['title']   = self::normalize_public_text( $attributes['title'], __( 'Africa Muslim Marriage Bureau', 'ammb-connect' ), 240 );
-		$attributes['message'] = self::normalize_public_text( $attributes['message'], __( 'AMMB is developing a trusted, consent-led marriage-introduction ecosystem. Member services are not yet available through this website.', 'ammb-connect' ), 1200 );
-		$attributes['label']   = self::normalize_public_text( $attributes['label'], __( 'Visit AMMB', 'ammb-connect' ), 120 );
-
 		$settings = get_option( self::OPTION_NAME, array() );
 		$url      = self::get_allowed_portal_url( $settings );
 		printf(
@@ -270,6 +266,10 @@ final class Plugin {
 			$attributes,
 			'ammb_connect'
 		);
+
+		$attributes['title']   = self::normalize_public_text( $attributes['title'], __( 'Africa Muslim Marriage Bureau', 'ammb-connect' ), 240 );
+		$attributes['message'] = self::normalize_public_text( $attributes['message'], __( 'AMMB is developing a trusted, consent-led marriage-introduction ecosystem. Member services are not yet available through this website.', 'ammb-connect' ), 1200 );
+		$attributes['label']   = self::normalize_public_text( $attributes['label'], __( 'Visit AMMB', 'ammb-connect' ), 120 );
 
 		$settings = get_option( self::OPTION_NAME, array() );
 		$url      = self::get_allowed_portal_url( $settings );
