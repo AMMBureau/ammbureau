@@ -30,11 +30,13 @@ export function normalizeTenantScope(scope) {
     const tenantId = Object.getOwnPropertyDescriptor(scope, "tenantId")?.value;
     const tenantSlug = Object.getOwnPropertyDescriptor(scope, "tenantSlug")?.value;
     const demoBatchId = Object.getOwnPropertyDescriptor(scope, "demoBatchId")?.value;
-    if (typeof tenantId !== "string" || tenantId.trim() === "" ||
-        typeof tenantSlug !== "string" || tenantSlug.trim() === "") {
+    if (typeof tenantId !== "string" || tenantId.length > 128 ||
+        tenantId !== tenantId.trim() || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(tenantId) ||
+        typeof tenantSlug !== "string" || !/^[a-z0-9-]{2,48}$/.test(tenantSlug)) {
       throw new TypeError("INVALID_TENANT_SCOPE");
     }
-    if (demoBatchId !== undefined && (typeof demoBatchId !== "string" || demoBatchId.trim() === "")) {
+    if (demoBatchId !== undefined && (typeof demoBatchId !== "string" || demoBatchId.length > 128 ||
+        demoBatchId !== demoBatchId.trim() || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(demoBatchId))) {
       throw new TypeError("INVALID_TENANT_SCOPE");
     }
 
