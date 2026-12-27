@@ -196,3 +196,11 @@ test("processing outbox records require a valid lease expiry and other states fo
     ...base, emailLeaseExpiresAt: new Date("2026-12-26T12:00:30.000Z"),
   }), /LEASE_EXPIRY_ONLY_ALLOWED/);
 });
+
+
+test("notification outbox model guards legacy update query middleware", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./models/NotificationOutbox.ts", import.meta.url), "utf8");
+  assert.match(source, /for \(const operation of \['update', 'updateOne', 'updateMany', 'findOneAndUpdate'\] as const\)/);
+  assert.match(source, /assertNoNotificationOutboxLifecycleQueryUpdate\(this\.getUpdate\(\)\)/);
+});
