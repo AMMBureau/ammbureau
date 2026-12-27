@@ -207,3 +207,16 @@ test("rejects C0 control characters and DEL in subject, reviewer and approver id
     }
   }
 });
+
+test("rejects revoked Proxy Date evidence without leaking reflection exceptions", () => {
+  const revoked = Proxy.revocable(new Date("2026-12-20T10:00:00.000Z"), {});
+  revoked.revoke();
+  assert.throws(
+    () => assertDataRightsLifecycle({
+      ...base(),
+      ...review(),
+      reviewedAt: revoked.proxy,
+    }),
+    /DATA_RIGHTS_REVIEWER_TIMESTAMP_PAIR_REQUIRED/,
+  );
+});
