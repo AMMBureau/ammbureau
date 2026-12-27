@@ -71,3 +71,18 @@ test("tenant permission checks fail closed for inherited or accessor-backed memb
   assert.equal(hasTenantPermission(accessor, "tenant.read"), false);
   assert.equal(calls, 0);
 });
+
+
+test("tenant staff lifecycle requires explicit canonical UTC time and snapshots caller inputs", () => {
+  const tenant = { id: "tenant-1" };
+  const owner = { id: "owner-1", tenantId: "tenant-1", role: "tenant_owner" };
+  const command = { membershipId: "membership-1", userId: "member-2", role: "support_agent" };
+  const missingClock = { auditEventId: "audit-1", inviteeTenantId: "tenant-1", inviteeEligible: true, membershipAlreadyExists: false };
+  assert.throws(() => createTenantStaffInvite(tenant, command, owner, missingClock), /TENANT_STAFF_NOW_REQUIRED/);
+  const invalidClock = { ...missingClock, now: "2026-12-20T12:00:00Z" };
+  assert.throws(() => createTenantStaffInvite(tenant, command, owner, invalidClock), /INVALID_NOW/);
+  let calls = 0;
+  const hostileActor = Object.defineProperty({ id: "owner-1", tenantId: "tenant-1" }, "role", { enumerable: true, get() { calls += 1; return "tenant_owner"; } });
+  assert.throws(() => createTenantStaffInvite(tenant, command, hostileActor, { ...missingClock, now: "2026-12-20T12:00:00.000Z" }), /ACCESSOR_TENANT_STAFF_ACTOR_REJECTED/);
+  assert.equal(calls, 0);
+});
