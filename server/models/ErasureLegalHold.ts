@@ -31,7 +31,7 @@ ErasureLegalHoldSchema.pre('validate', function (this: any) {
 });
 ErasureLegalHoldSchema.index({ tenantId: 1, targetType: 1, targetId: 1, active: 1 });
 
-for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
+for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
   ErasureLegalHoldSchema.pre(operation, function (this: any) {
     try { assertNoLegalHoldLifecycleQueryUpdate(this.getUpdate()); }
     catch (error) { throw new Error(error instanceof Error ? error.message : 'LEGAL_HOLD_QUERY_UPDATE_FORBIDDEN'); }
