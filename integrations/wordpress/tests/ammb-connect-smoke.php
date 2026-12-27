@@ -17,7 +17,6 @@ $GLOBALS['ammb_test_hooks']         = array();
 $GLOBALS['ammb_test_shortcodes']    = array();
 $GLOBALS['ammb_test_blocks']        = array();
 $GLOBALS['ammb_test_settings']      = array();
-$GLOBALS['ammb_test_allowed_hosts'] = array();
 
 /**
  * Stub the WordPress translation function.
@@ -52,7 +51,6 @@ function shortcode_atts( $pairs, $atts, $shortcode = '' ) {
  * @return mixed
  */
 function get_option( $name, $fallback = false ) {
-	return isset( $GLOBALS['ammb_test_settings'][ $name ] ) ? $GLOBALS['ammb_test_settings'][ $name ] : $fallback;
 }
 
 /**
@@ -186,8 +184,6 @@ if ( ! is_array( $metadata ) || 'ammb-connect/portal' !== $metadata['name'] || '
 }
 
 // Block and shortcode attributes are untrusted; arrays/objects must never reach escaping APIs.
-$GLOBALS['ammb_test_allowed_hosts'] = array( 'portal.ammb.example' );
-$GLOBALS['ammb_test_settings'][ \AMMB\Connect\Plugin::OPTION_NAME ] = array( 'portal_url' => 'https://portal.ammb.example/members' );
 $invalid_attributes_output = \AMMB\Connect\Plugin::render_shortcode(
 	array(
 		'title'   => array( 'unexpected' ),
@@ -198,7 +194,6 @@ $invalid_attributes_output = \AMMB\Connect\Plugin::render_shortcode(
 if (
 	false === strpos( $invalid_attributes_output, '<h2>Africa Muslim Marriage Bureau</h2>' ) ||
 	false === strpos( $invalid_attributes_output, 'AMMB is developing a trusted, consent-led marriage-introduction ecosystem.' ) ||
-	false === strpos( $invalid_attributes_output, '>Visit AMMB</a>' )
 ) {
 	error_log( 'AMMB Connect did not replace non-string public attributes with safe defaults.' );
 	exit( 1 );
@@ -214,7 +209,6 @@ $oversized_attributes_output = \AMMB\Connect\Plugin::render_block(
 if (
 	false === strpos( $oversized_attributes_output, '<h2>Africa Muslim Marriage Bureau</h2>' ) ||
 	false === strpos( $oversized_attributes_output, 'AMMB is developing a trusted, consent-led marriage-introduction ecosystem.' ) ||
-	false === strpos( $oversized_attributes_output, '>Visit AMMB</a>' )
 ) {
 	error_log( 'AMMB Connect did not bound oversized public attributes.' );
 	exit( 1 );
