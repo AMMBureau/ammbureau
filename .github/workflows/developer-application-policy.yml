@@ -1,0 +1,37 @@
+name: Developer application registration policy
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "server/developerApplicationPolicy.mjs"
+      - "server/developerApplicationPolicy.test.mjs"
+      - ".github/workflows/developer-application-policy.yml"
+  push:
+    branches:
+      - main
+      - "developer/**"
+      - "security/**"
+      - "ci/**"
+    paths:
+      - "server/developerApplicationPolicy.mjs"
+      - "server/developerApplicationPolicy.test.mjs"
+      - ".github/workflows/developer-application-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  developer-application-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run developer application policy tests
+        run: node --test server/developerApplicationPolicy.test.mjs

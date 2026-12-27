@@ -42,13 +42,20 @@ function isName(value) {
 }
 
 function readUniqueStringArray(value, allowed, maxItems) {
-  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype ||
-      value.length > maxItems) return null;
+  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return null;
+  // Read length and elements only from own data descriptors. A Proxy get trap
+  // on "length" must not execute merely because a registration is validated.
+  const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
+  if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+      !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0 ||
+      lengthDescriptor.value > maxItems) return null;
+  const length = lengthDescriptor.value;
   const keys = Reflect.ownKeys(value);
-  if (keys.length !== value.length + 1 ||
-      keys.some((key) => key !== "length" && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) return null;
+  if (keys.length !== length + 1 ||
+      keys.some((key) => key !== "length" &&
+        (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length))) return null;
   const result = [];
-  for (let index = 0; index < value.length; index += 1) {
+  for (let index = 0; index < length; index += 1) {
     const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
     if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) return null;
     const item = descriptor.value;
@@ -98,8 +105,7 @@ export function createDeveloperApplicationDraft(input, trustedContext) {
     const scopes = readUniqueStringArray(application.scopes, ALLOWED_SCOPES, 8);
     const grantTypes = readUniqueStringArray(application.grantTypes, ALLOWED_GRANTS, 3);
     const redirectUris = readUniqueStringArray(application.redirectUris, null, 10);
-    if (!scopes || !grantTypes || !redirectUris ||
-        (Array.isArray(application.redirectUris) && redirectUris.length !== application.redirectUris.length)) {
+    if (!scopes || !grantTypes || !redirectUris) {
       return { ok: false, code: "invalid_permissions_or_redirects" };
     }
 

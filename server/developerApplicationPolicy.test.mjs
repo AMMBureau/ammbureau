@@ -163,3 +163,31 @@ test("rejects empty redirect arrays with unexpected own properties or prototypes
     requirePkce: false,
   }), context()).code, "invalid_permissions_or_redirects");
 });
+
+test("does not invoke Proxy get traps when snapshotting array lengths", () => {
+  let getCalls = 0;
+  const redirectUris = new Proxy(["https://partner.example/callback"], {
+    get(target, property, receiver) {
+      getCalls += 1;
+      return Reflect.get(target, property, receiver);
+    },
+  });
+  const result = createDeveloperApplicationDraft(validInput({
+    environment: "production",
+    redirectUris,
+  }), context());
+  assert.equal(result.ok, true);
+  assert.equal(getCalls, 0);
+  assert.deepEqual(result.application.redirectUris, ["https://partner.example/callback"]);
+});
+
+test("rejects revoked redirect-array proxies without leaking reflection errors", () => {
+  const { proxy, revoke } = Proxy.revocable(["https://partner.example/callback"], {});
+  revoke();
+  const result = createDeveloperApplicationDraft(validInput({
+    environment: "production",
+    redirectUris: proxy,
+  }), context());
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "invalid_record_shape");
+});
