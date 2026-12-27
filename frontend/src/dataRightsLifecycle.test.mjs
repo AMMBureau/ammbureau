@@ -215,8 +215,8 @@ test("data-rights lifecycle rejects custom-prototype actors and contexts", () =>
 });
 
 
-test("explicit null, undefined and malformed evaluation clocks fail closed", () => {
-  for (const suppliedNow of [null, undefined, "", "not-a-date", 0, "2026-12-20"]) {
+test("explicit null and malformed evaluation clocks fail closed", () => {
+  for (const suppliedNow of [null, "", "not-a-date", 0, "2026-12-20"]) {
     assert.throws(
       () => transitionDataRightsRequest(
         request("access"),
@@ -229,14 +229,8 @@ test("explicit null, undefined and malformed evaluation clocks fail closed", () 
   }
 });
 
-test("an omitted evaluation clock uses a canonical server timestamp", () => {
-  const result = transitionDataRightsRequest(
-    request("access"),
-    { type: "start-review" },
-    officer,
-  );
-  assert.equal(new Date(result.updatedAt).toISOString(), result.updatedAt);
-  assert.equal(Number.isFinite(Date.parse(result.updatedAt)), true);
+test("an omitted evaluation clock is rejected instead of reading the host clock", () => {
+  assert.throws(() => transitionDataRightsRequest(request("access"), { type: "start-review" }, officer), /DATA_RIGHTS_NOW_REQUIRED/);
 });
 
 
@@ -278,4 +272,21 @@ test("data-rights lifecycle normalizes revoked and hostile Proxy inspection fail
     () => transitionDataRightsRequest(request("access"), revokedCommand.proxy, officer, { now }),
     /INVALID_COMMAND_RECORD/,
   );
+});
+
+
+test("data-rights lifecycle requires explicit canonical caller time", () => {
+  assert.throws(() => transitionDataRightsRequest(request("access"), { type: "start-review" }, officer), /DATA_RIGHTS_NOW_REQUIRED/);
+  assert.throws(() => transitionDataRightsRequest(request("access"), { type: "start-review" }, officer, { now: "2026-12-20T12:00:00Z" }), /INVALID_NOW/);
+});
+
+
+test("data-rights lifecycle requires explicit canonical caller time", () => {
+  assert.throws(() => transitionDataRightsRequest(request("access"), { type: "start-review" }, officer), /DATA_RIGHTS_NOW_REQUIRED/);
+  assert.throws(() => transitionDataRightsRequest(request("access"), { type: "start-review" }, officer, { now: "2026-12-20T12:00:00Z" }), /INVALID_NOW/);
+});
+
+
+test("an explicitly undefined data-rights clock is treated as missing and rejected", () => {
+  assert.throws(() => transitionDataRightsRequest(request("access"), { type: "start-review" }, officer, { now: undefined }), /DATA_RIGHTS_NOW_REQUIRED/);
 });
