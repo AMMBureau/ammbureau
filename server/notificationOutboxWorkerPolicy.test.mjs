@@ -156,7 +156,7 @@ test("worker date validation rejects revoked Date proxies without leaking reflec
   const hostileLease = { ...claimed, emailLeaseExpiresAt: revokedExpiry.proxy };
   assert.throws(
     () => completeEmailNotification(hostileLease, "lease-date", { now }),
-    /NOTIFICATION_OUTBOX_LEASE_EXPIRY_INVALID/,
+    /NOTIFICATION_OUTBOX_LEASE_EXPIRY_DATE_INVALID/,
   );
 
   const failed = {
