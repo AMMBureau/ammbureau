@@ -1,3 +1,5 @@
+- [Round599 parallel engineering execution checkpoint](./ROUND599_PARALLEL_ENGINEERING_EXECUTION_CHECKPOINT_2026-12-27.md) — records PR #727 and #732–#739 exact-head status, completed PR #739 verification, 14 parallel delivery lanes, the missing inspected server bootstrap dependency and production NO-GO boundary.
+
 - [Round598 parallel engineering programme](./ROUND598_PARALLEL_ENGINEERING_PROGRAMME_2026-12-27.md) — records verified merges #665/#670/#671/#672, the WooCommerce webhook candidate #673, the 18 parallel delivery lanes, shared architecture and production NO-GO gates.\n\n- [AMMB Developer Platform and WooCommerce product scope](./DEVELOPER_PLATFORM_AND_WOOCOMMERCE_PRODUCT_SCOPE.md) — full developer portal/API/sandbox/SDK/webhook/marketplace direction and first-class WooCommerce plugin/integration requirements, shared security dependencies and acceptance gates.
 
 - [Round597 parallel engineering continuation](./ROUND597_PARALLEL_ENGINEERING_CONTINUATION_2026-12-27.md) — merged AMG and transfer-consent increments, WordPress candidate CI status, 249-entry Discover preview boundary, parallel delivery tracks and release holds.
