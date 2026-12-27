@@ -62,7 +62,7 @@ function present(value) {
 }
 
 function requireIdentity(value, field) {
-  if (typeof value !== "string" || value.length === 0 || value.length > 128 || value.trim() !== value) {
+  if (typeof value !== "string" || value.length === 0 || value.length > 128 || value.trim() !== value || /[\u0000-\u001f\u007f]/.test(value)) {
     throw new TypeError(`DATA_RIGHTS_IDENTITY_INVALID:${field}`);
   }
   return value;
