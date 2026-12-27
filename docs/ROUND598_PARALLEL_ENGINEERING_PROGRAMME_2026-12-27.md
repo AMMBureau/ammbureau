@@ -186,3 +186,22 @@ The new partial index is a query-performance prerequisite only. It does not crea
 ### Erasure preview boundary
 
 These limits constrain persisted preview resource growth. They do not execute erasure, evaluate or release legal holds, authorize reviewers, automate retention, propagate deletion to backups, or issue verified erasure receipts. The data-rights workflow remains preview-only and production NO-GO.
+
+
+## Incremental delivery update — PR #720
+
+- PR #720 merged as `b6a540abc12602084141c945f354c63eee093d55`.
+- Developer application draft validation now applies dense plain-array and own-key checks to empty redirect URI arrays, closing a structural-validation bypass for confidential client-credentials applications.
+- Regression tests cover empty arrays with unexpected own properties and custom prototypes.
+- Exact-head checks passed: frontend build, tenant isolation/privacy contract tests, recovery documentation invariants, and Round118/Round123 artifact integrity.
+- Boundary remains a non-persisted registration policy; no authenticated developer portal, OAuth/OIDC endpoints, credential issuance, durable application store, API gateway, or production app approval was added.
+
+## Parallel in-flight work
+
+- PR #719 hardens AMMB Connect shortcode/block public text by rejecting ASCII control bytes and DEL. Its regression harness is being corrected against WordPress coding standards; do not merge until the latest head's PHP matrix, WordPress runtime, tenant/privacy, and recovery checks all pass.
+- WooCommerce webhook HMAC verification remains a pure security policy. A durable receiver, replay/idempotency store, MAC vault integration, order/refund mappings, and installable WooCommerce extension remain outstanding.
+- Notification outbox claim/complete/fail transitions remain pure policies. Atomic tenant-scoped database claims, delivery worker, provider integration, and operational retry/DLQ remain outstanding.
+
+## Production gate
+
+Production remains NO-GO. A passing policy test or CI subset does not establish authenticated runtime routes, durable tenant isolation, MAC-backed secret provisioning, end-to-end webhook or notification delivery, privacy execution, full frontend integration, or deployment readiness.
