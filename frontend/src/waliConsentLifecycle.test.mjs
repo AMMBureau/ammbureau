@@ -118,3 +118,14 @@ test("consent lifecycle accepts only canonical UTC timestamps", () => {
   assert.throws(() => step(malformedExpiry, "accept", wali, { scopes: ["review-introductions"] }), /INVALID_EXPIRES_AT/);
   assert.equal(hasWaliConsent({ status: "accepted", expiresAt: "2026-12-25", grantedScopes: ["review-introductions"] }, "review-introductions", now), false);
 });
+
+test("Wali consent identity fields are bounded, trimmed and free of control characters", () => {
+  for (const invalid of [" member-1", "member-1 ", "member\\u0000one", "x".repeat(129)]) {
+    assert.throws(() => step({ ...base(), memberId: invalid }, "send",
+      { ...member, id: invalid }, { scopes: ["review-introductions"] }), /INVALID_MEMBER_ID/);
+  }
+  for (const invalid of [" tenant-1", "tenant-1 ", "tenant\\u007fone", "x".repeat(129)]) {
+    assert.throws(() => step(base(), "send",
+      { ...member, tenantId: invalid }, { scopes: ["review-introductions"] }), /INVALID_ACTOR_TENANT_ID/);
+  }
+});
