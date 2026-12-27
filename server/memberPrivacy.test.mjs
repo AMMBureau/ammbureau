@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { projectDiscoverableMember } from "./memberPrivacy.mjs";
+import { projectDiscoverableMember, escapeDiscoveryFilter } from "./memberPrivacy.mjs";
 
 function eligibleMember() {
   return {
@@ -150,6 +150,7 @@ test("discovery denies malformed structured visibility rather than falling back 
 
 test("legacy visibility flags apply only when structured visibility is absent", () => {
   const member = { ...eligibleMember(), bio: "Visible by legacy opt-in", discoveryBioVisible: true };
+  delete member.discoveryFieldVisibility;
   assert.deepEqual(projectDiscoverableMember(member), {
     _id: "projection-member",
     displayName: "Member",
