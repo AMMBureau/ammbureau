@@ -40,3 +40,25 @@ test("requires creation timestamp for every legal hold state",()=>{
 test("rejects oversized release actor identities",()=>{
  assert.throws(()=>assertErasureLegalHoldLifecycle({...released(),releasedBy:"a".repeat(129)}),/ERASURE_HOLD_RELEASE_ACTOR_INVALID/);
 });
+
+test("normalizes hostile legal-hold Proxy reflection traps to a stable denial", () => {
+  const handlers = [
+    { getPrototypeOf() { throw new Error("hostile prototype trap"); } },
+    { ownKeys() { throw new Error("hostile ownKeys trap"); } },
+    { getOwnPropertyDescriptor() { throw new Error("hostile descriptor trap"); } },
+  ];
+  for (const handler of handlers) {
+    const hostile = new Proxy(active(), handler);
+    assert.throws(() => assertErasureLegalHoldLifecycle(hostile), {
+      name: "TypeError", message: "ERASURE_HOLD_RECORD_INVALID",
+    });
+  }
+});
+test("rejects control characters in legal-hold release actors and reasons", () => {
+  assert.throws(() => assertErasureLegalHoldLifecycle({
+    ...released(), releasedBy: "privacy\\u0000officer",
+  }), /ERASURE_HOLD_RELEASE_ACTOR_INVALID/);
+  assert.throws(() => assertErasureLegalHoldLifecycle({
+    ...released(), releaseReason: "Legal hold\\nreview completed",
+  }), /ERASURE_HOLD_RELEASE_REASON_INVALID/);
+});
