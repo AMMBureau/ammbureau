@@ -79,10 +79,12 @@ export function assertNotificationOutboxLifecycle(record){
  if(!Number.isSafeInteger(attempts)||attempts<0)throw new Error("NOTIFICATION_OUTBOX_ATTEMPTS_INVALID");
  const lease=typeof leaseToken==="string"&&leaseToken.length>0;
  if(status==="processing"&&!lease)throw new Error("NOTIFICATION_OUTBOX_PROCESSING_REQUIRES_LEASE");
+ if(lease&& (leaseToken.length>64||leaseToken.trim()!==leaseToken))throw new Error("NOTIFICATION_OUTBOX_LEASE_TOKEN_INVALID");
  if(status!=="processing"&&lease)throw new Error("NOTIFICATION_OUTBOX_LEASE_ONLY_ALLOWED_WHILE_PROCESSING");
  if(status==="sent"&&!(sentAt instanceof Date&&!Number.isNaN(Date.prototype.getTime.call(sentAt))))throw new Error("NOTIFICATION_OUTBOX_SENT_REQUIRES_TIMESTAMP");
  if(status!=="sent"&&sentAt!=null)throw new Error("NOTIFICATION_OUTBOX_SENT_TIMESTAMP_CONTRADICTS_STATUS");
  if(status==="failed"&&!(typeof errorCode==="string"&&errorCode.trim()))throw new Error("NOTIFICATION_OUTBOX_FAILED_REQUIRES_ERROR_CODE");
+ if(errorCode!=null&&(typeof errorCode!=="string"||errorCode.length>80||errorCode.trim()!==errorCode))throw new Error("NOTIFICATION_OUTBOX_ERROR_CODE_INVALID");
  if(status!=="failed"&&errorCode!=null)throw new Error("NOTIFICATION_OUTBOX_ERROR_CODE_CONTRADICTS_STATUS");
  return true;
 }
