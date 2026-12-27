@@ -36,7 +36,7 @@ function snapshotCountryCodes(codes) {
   const keys = Reflect.ownKeys(codes);
   if (keys.length !== length + 1 ||
       keys.some((key) => key !== "length" &&
-        (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length))) return [];
+        (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length))) return [];
   const result = [];
   for (let index = 0; index < length; index += 1) {
     const descriptor = Object.getOwnPropertyDescriptor(codes, String(index));
