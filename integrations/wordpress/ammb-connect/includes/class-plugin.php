@@ -228,6 +228,29 @@ final class Plugin {
 	}
 
 	/**
+	 * Accept only bounded strings for public-facing shortcode and block text.
+	 * Invalid types and oversized values fall back to the safe translated copy.
+	 * Escaping remains the responsibility of the output context.
+	 *
+	 * @param mixed  $value    Supplied attribute value.
+	 * @param string $fallback Safe fallback copy.
+	 * @param int    $max_bytes Maximum accepted UTF-8 byte length.
+	 * @return string
+	 */
+	private static function normalize_public_text( $value, $fallback, $max_bytes ) {
+		if ( ! is_string( $value ) ) {
+			return $fallback;
+		}
+
+		$value = trim( $value );
+		if ( '' === $value || strlen( $value ) > $max_bytes ) {
+			return $fallback;
+		}
+
+		return $value;
+	}
+
+	/**
 	 * Render the public call-to-action.
 	 *
 	 * @param array $attributes Shortcode attributes.
@@ -243,6 +266,10 @@ final class Plugin {
 			$attributes,
 			'ammb_connect'
 		);
+
+		$attributes['title']   = self::normalize_public_text( $attributes['title'], __( 'Africa Muslim Marriage Bureau', 'ammb-connect' ), 240 );
+		$attributes['message'] = self::normalize_public_text( $attributes['message'], __( 'AMMB is developing a trusted, consent-led marriage-introduction ecosystem. Member services are not yet available through this website.', 'ammb-connect' ), 1200 );
+		$attributes['label']   = self::normalize_public_text( $attributes['label'], __( 'Visit AMMB', 'ammb-connect' ), 120 );
 
 		$settings = get_option( self::OPTION_NAME, array() );
 		$url      = self::get_allowed_portal_url( $settings );
