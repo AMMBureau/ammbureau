@@ -329,10 +329,11 @@ test("revoked Proxy records and capability arrays fail with stable contract erro
 });
 
 test("deployment plan and provider identifiers are bounded and canonical", () => {
-  for (const field of ["id", "tenantId", "releaseVersion", "idempotencyKey"]) {
+  for (const field of ["id", "releaseVersion", "idempotencyKey"]) {
     assert.throws(() => createDeploymentPlan(input({ [field]: "x".repeat(129) }), adapter), new RegExp("INVALID_" + field.toUpperCase()));
     assert.throws(() => createDeploymentPlan(input({ [field]: "../unsafe" }), adapter), new RegExp("INVALID_" + field.toUpperCase()));
   }
+  assert.throws(() => createDeploymentPlan(input({ tenantId: "x".repeat(129) }), adapter), /INVALID_TENANT_SCOPE/);
   assert.throws(() => validateProviderAdapter({ ...adapter, id: "x".repeat(65) }), /INVALID_PROVIDER_ID/);
   assert.throws(() => validateProviderAdapter({ ...adapter, id: "../provider" }), /INVALID_PROVIDER_ID/);
   const productionInput = input({
