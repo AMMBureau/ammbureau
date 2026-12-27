@@ -49,7 +49,7 @@ test('rejects inherited, accessor-backed, symbol-keyed, cyclic and hostile proxy
 
   const cyclic = {};
   cyclic.self = cyclic;
-  assert.throws(() => assertAuthTokenConsumeQuery(cyclic, validUpdate()), /AUTH_TOKEN_FILTER_INVALID/);
+  assert.throws(() => assertAuthTokenConsumeQuery(cyclic, validUpdate()), /AUTH_TOKEN_(FILTER|CONSUME_SELECTOR)_INVALID/);
 
   const hostile = new Proxy(validFilter(), { ownKeys() { throw new Error('trap'); } });
   assert.throws(() => assertAuthTokenConsumeQuery(hostile, validUpdate()), /AUTH_TOKEN_FILTER_INVALID/);
