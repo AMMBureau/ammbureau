@@ -235,3 +235,25 @@ test("lifecycle date validation rejects revoked Date proxies without leaking ref
     emailLastAttemptAt: revoked.proxy,
   }), /NOTIFICATION_OUTBOX_LAST_ATTEMPT_DATE_INVALID/);
 });
+
+
+test("nested outbox query updates reject Date proxies and normalize revoked proxy reflection", () => {
+  const wrappedDate = new Proxy(new Date("2026-01-01T00:00:00.000Z"), {});
+  assert.throws(
+    () => assertNoNotificationOutboxLifecycleQueryUpdate({ $set: { displayedAt: wrappedDate } }),
+    /OUTBOX_UPDATE_OBJECT_INVALID/,
+  );
+
+  const revokedDate = Proxy.revocable(new Date("2026-01-01T00:00:00.000Z"), {});
+  revokedDate.revoke();
+  assert.throws(
+    () => assertNoNotificationOutboxLifecycleQueryUpdate({ $set: { displayedAt: revokedDate.proxy } }),
+    /OUTBOX_UPDATE_OBJECT_INVALID/,
+  );
+
+  const hostile = new Proxy({}, { getPrototypeOf() { throw new Error("prototype trap"); } });
+  assert.throws(
+    () => assertNoNotificationOutboxLifecycleQueryUpdate({ $set: { displayedAt: hostile } }),
+    /OUTBOX_UPDATE_OBJECT_INVALID/,
+  );
+});
