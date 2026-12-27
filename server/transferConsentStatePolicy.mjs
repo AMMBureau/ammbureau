@@ -1,24 +1,29 @@
 const FIELDS = Object.freeze(["status", "capturedAt", "revokedAt", "revokedBy", "assessmentStatus", "instrument", "approvedAt"]);
 
 function record(value) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
-  const prototype = Object.getPrototypeOf(value);
-  if (prototype !== Object.prototype && prototype !== null) throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
-  const keys = Reflect.ownKeys(value);
-  if (keys.length !== FIELDS.length || keys.some((key) => typeof key !== "string" || !FIELDS.includes(key))) {
-    throw new TypeError("TRANSFER_CONSENT_STATE_FIELDS_INVALID");
-  }
-  const snapshot = Object.create(null);
-  for (const key of FIELDS) {
-    const descriptor = Object.getOwnPropertyDescriptor(value, key);
-    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
-      throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
+  try {
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
+    const keys = Reflect.ownKeys(value);
+    if (keys.length !== FIELDS.length || keys.some((key) => typeof key !== "string" || !FIELDS.includes(key))) {
+      throw new TypeError("TRANSFER_CONSENT_STATE_FIELDS_INVALID");
     }
-    // Read the descriptor value, never the source object: Proxy get traps must
-    // not be able to substitute consent status or timestamps after validation.
-    snapshot[key] = descriptor.value;
+    const snapshot = Object.create(null);
+    for (const key of FIELDS) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+        throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
+      }
+      // Read the descriptor value, never the source object: Proxy get traps must
+      // not be able to substitute consent status or timestamps after validation.
+      snapshot[key] = descriptor.value;
+    }
+    return snapshot;
+  } catch {
+    // Normalize hostile Proxy reflection traps to a stable, fail-closed denial.
+    throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
   }
-  return snapshot;
 }
 
 function time(value, field, optional = false) {
@@ -44,10 +49,18 @@ export function assertTransferConsentLifecycle(input) {
   if (!["valid", "revoked", "expired"].includes(value.status)) {
     throw new TypeError("TRANSFER_CONSENT_STATUS_INVALID");
   }
+  if (!["draft", "pending_review", "approved", "suspended", "revoked", "expired"].includes(value.assessmentStatus)) {
+    throw new TypeError("TRANSFER_CONSENT_ASSESSMENT_STATUS_INVALID");
+  }
+  if (value.instrument !== null && value.instrument !== undefined &&
+      !["adequacy", "approved-transfer-regulations", "standard-contractual-clauses", "binding-corporate-rules", "approved-transfer-instrument", "statutory-condition", "explicit-consent"].includes(value.instrument)) {
+    throw new TypeError("TRANSFER_CONSENT_INSTRUMENT_INVALID");
+  }
   const capturedAt = time(value.capturedAt, "captured_at");
   const revokedAt = time(value.revokedAt, "revoked_at", true);
   const approvedAt = time(value.approvedAt, "approved_at", true);
-  const hasRevoker = typeof value.revokedBy === "string" && value.revokedBy.trim().length > 0;
+  const hasRevoker = typeof value.revokedBy === "string" && value.revokedBy.length > 0 &&
+    value.revokedBy.length <= 128 && value.revokedBy.trim() === value.revokedBy;
   if (value.revokedBy !== null && value.revokedBy !== undefined && !hasRevoker) {
     throw new TypeError("TRANSFER_CONSENT_REVOKER_INVALID");
   }
