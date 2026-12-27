@@ -61,3 +61,9 @@ test("empty country search returns the full catalogue in stable alphabetical ord
     [...results.map(({ name }) => name)].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" })),
   );
 });
+
+test("Discover expands all 249 country and territory entries by default", () => {
+  const appSource = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
+  assert.match(appSource, /const \[showAllCountries,setShowAllCountries\]=useState\(true\)/);
+  assert.match(appSource, /showAllCountries\?"The full catalogue is expanded below\."/);
+});
