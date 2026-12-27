@@ -122,16 +122,25 @@ export function projectDiscoverableMember(member) {
   if (!profileVisibility.valid || profileVisibility.value !== 'members') return null;
 
   const visibilityEntry = readOwnData(source, 'discoveryFieldVisibility');
-  // If a field-visibility setting is present but malformed, deny all optional
-  // disclosure. Legacy flags are a compatibility fallback only when the
-  // structured visibility setting is genuinely absent, never when corrupted.
-  const visibilityInvalid = visibilityEntry.present
+  // A malformed structured setting denies optional disclosure. An absent
+  // or empty structured map preserves legacy compatibility; once any
+  // field-level setting exists, the structured map is authoritative.
+  let visibilityInvalid = visibilityEntry.present
     && (!visibilityEntry.valid || !isVisibilityRecord(visibilityEntry.value));
-  const visibility = visibilityInvalid
+  let visibility = visibilityInvalid
     ? Object.create(null)
     : (visibilityEntry.valid && isVisibilityRecord(visibilityEntry.value)
       ? visibilityEntry.value
       : null);
+  let structuredVisibilityConfigured = false;
+  if (visibility && !visibilityInvalid) {
+    try {
+      structuredVisibilityConfigured = Reflect.ownKeys(visibility).length > 0;
+    } catch {
+      visibilityInvalid = true;
+      visibility = Object.create(null);
+    }
+  }
   const legacy = {
     bio: ownBoolean(source, 'discoveryBioVisible'),
     deenValues: ownBoolean(source, 'discoveryDeenVisible'),
@@ -154,7 +163,7 @@ export function projectDiscoverableMember(member) {
     const setting = visibility ? readOwnData(visibility, field) : { present: false, valid: false };
     const optedIn = visibilityInvalid
       ? false
-      : visibilityEntry.present
+      : structuredVisibilityConfigured
         ? setting.present && setting.valid && setting.value === true
         : legacy[field] === true;
     if (!optedIn) continue;
