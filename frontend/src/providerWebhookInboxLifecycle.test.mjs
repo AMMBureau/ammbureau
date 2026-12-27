@@ -185,3 +185,32 @@ test("expired processing leases cannot retry or dead-letter a provider webhook",
     reasonCode: "RETRIES_EXHAUSTED",
   }, { leaseId: "lease-expired" }), /WEBHOOK_LEASE_INVALID/);
 });
+
+
+test("webhook intake and every worker transition require explicit caller time", () => {
+  assert.throws(
+    () => receiveProviderWebhook(input(), { ...ctx, now: undefined }),
+    /WEBHOOK_NOW_REQUIRED/,
+  );
+  const queued = receive();
+  assert.throws(
+    () => transitionProviderWebhook(
+      queued, { type: "dead-letter", reasonCode: "OPERATOR_REVIEW" }, worker,
+      { auditEventId: "audit-1" },
+    ),
+    /WEBHOOK_NOW_REQUIRED/,
+  );
+  const claimed = step(queued, "claim", {
+    leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:05:00.000Z",
+  }, { maxAttempts: 3 });
+  assert.throws(
+    () => transitionProviderWebhook(
+      claimed, { type: "complete", domainReceiptRef: "receipt-1" }, worker,
+      { auditEventId: "audit-1", leaseId: "lease-1" },
+    ),
+    /WEBHOOK_NOW_REQUIRED/,
+  );
+  const first = receive({ now: "2026-12-20T12:00:00.000Z" });
+  const second = receive({ now: new Date("2026-12-20T12:00:00.000Z").toISOString() });
+  assert.deepEqual(first, second);
+});
