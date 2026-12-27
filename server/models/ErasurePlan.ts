@@ -48,7 +48,7 @@ ErasurePlanSchema.pre('validate', function (this: any) {
     this.invalidate('status', error instanceof Error ? error.message : 'Erasure plan must remain preview-only.');
   }
 });
-for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
+for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
   ErasurePlanSchema.pre(operation, function (this: any) {
     try { assertNoErasurePlanExecutionQueryUpdate(this.getUpdate()); }
     catch (error) { throw new Error(error instanceof Error ? error.message : 'ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN'); }
