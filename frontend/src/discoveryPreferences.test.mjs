@@ -118,7 +118,7 @@ test("preference writes fail closed for sparse, inherited and hostile array reco
   const hostile = new Proxy(["UG"], {
     ownKeys() { throw new Error("hostile array reflection"); },
   });
-  assert.equal(writeCountryPreferences(hostile, storage), true);
+  assert.equal(writeCountryPreferences(hostile, storage), false);
   assert.deepEqual(readCountryPreferences(storage), []);
 });
 
