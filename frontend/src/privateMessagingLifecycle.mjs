@@ -71,7 +71,8 @@ export function appendPrivateMessage(conversation, command, actor, context = {})
   text(command?.contentRef, "content_ref");
   text(command?.idempotencyKey, "idempotency_key");
   audit(context);
-  const createdAt = canonicalTimestamp(context.now ?? new Date().toISOString());
+  if (context.now === undefined) throw new TypeError("MESSAGE_NOW_REQUIRED");
+  const createdAt = canonicalTimestamp(context.now);
   return {
     id: command.messageId,
     tenantId: conversation.tenantId,
