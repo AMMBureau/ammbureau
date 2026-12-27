@@ -57,6 +57,29 @@ test("verifies the exact bytes of a raw Buffer without decoding or JSON reserial
   assert.equal(verifyWooCommerceWebhook({ ...signed, rawBody: changedBytes }, context(), secret).code, "signature_mismatch");
 });
 
+test("rejects oversized strings and Buffers before allocating a defensive copy", () => {
+  const oversizedBuffer = Buffer.alloc(1_048_577);
+  const originalFrom = Buffer.from;
+  let copyAttempts = 0;
+  try {
+    Buffer.from = function (...args) {
+      copyAttempts += 1;
+      throw new Error("unexpected body copy");
+    };
+    const stringResult = verifyWooCommerceWebhook(
+      signedInput({ rawBody: "x".repeat(1_048_577) }), context(), secret,
+    );
+    const bufferResult = verifyWooCommerceWebhook(
+      signedInput({ rawBody: oversizedBuffer }), context(), secret,
+    );
+    assert.equal(stringResult.code, "invalid_body");
+    assert.equal(bufferResult.code, "invalid_body");
+  } finally {
+    Buffer.from = originalFrom;
+  }
+  assert.equal(copyAttempts, 0);
+});
+
 test("rejects unsupported raw body representations and oversized Buffer payloads", () => {
   assert.equal(verifyWooCommerceWebhook(signedInput({ rawBody: new Uint8Array([1, 2, 3]) }), context(), secret).code, "invalid_body");
   assert.equal(verifyWooCommerceWebhook(signedInput({ rawBody: Buffer.alloc(1_048_577) }), context(), secret).code, "invalid_body");
