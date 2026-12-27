@@ -15,10 +15,13 @@ function record(value) {
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
         throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
       }
+      // Read the descriptor value, never the source object: Proxy get traps must
+      // not be able to substitute consent status or timestamps after validation.
       snapshot[key] = descriptor.value;
     }
     return snapshot;
   } catch {
+    // Normalize hostile Proxy reflection traps to a stable, fail-closed denial.
     throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
   }
 }
