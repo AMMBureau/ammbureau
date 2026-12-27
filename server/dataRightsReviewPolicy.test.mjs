@@ -163,3 +163,21 @@ test("normalizes hostile reviewer-context descriptor traps without invoking gett
     /DATA_RIGHTS_REVIEW_CONTEXT_INVALID/,
   );
 });
+
+
+test("normalizes revoked Proxy objects thrown by hostile reflection traps", () => {
+  const revoked = Proxy.revocable({}, {});
+  revoked.revoke();
+
+  for (const trap of ["ownKeys", "getPrototypeOf", "getOwnPropertyDescriptor"]) {
+    const hostile = new Proxy(valid(), {
+      [trap]() { throw revoked.proxy; },
+    });
+    assert.throws(
+      () => assertIndependentDataRightsReviewer(hostile),
+      (error) => error instanceof TypeError &&
+        error.message === "DATA_RIGHTS_REVIEW_CONTEXT_INVALID",
+      `expected ${trap} failures to normalize safely`,
+    );
+  }
+});
