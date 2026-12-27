@@ -25,6 +25,7 @@ NotificationOutboxSchema.pre('validate', function (this: any) {
       emailLastAttemptAt: this.emailLastAttemptAt,
       emailNextAttemptAt: this.emailNextAttemptAt,
       emailLeaseToken: this.emailLeaseToken,
+      emailLeaseExpiresAt: this.emailLeaseExpiresAt,
       emailSentAt: this.emailSentAt,
       emailErrorCode: this.emailErrorCode,
     });
