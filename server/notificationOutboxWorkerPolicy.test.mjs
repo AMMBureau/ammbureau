@@ -140,3 +140,32 @@ test("worker transitions reject hostile record Proxy reflection without leaking 
     (error) => error instanceof TypeError && error.message === "NOTIFICATION_OUTBOX_RECORD_INVALID",
   );
 });
+
+
+test("worker date validation rejects revoked Date proxies without leaking reflection errors", () => {
+  const revokedNow = Proxy.revocable(new Date(now), {});
+  revokedNow.revoke();
+  assert.throws(
+    () => claimEmailNotification(base(), "lease-date", { now: revokedNow.proxy }),
+    (error) => error instanceof TypeError && error.message === "NOTIFICATION_OUTBOX_NOW_INVALID",
+  );
+
+  const claimed = claimEmailNotification(base(), "lease-date", { now });
+  const revokedExpiry = Proxy.revocable(new Date(now.getTime() + 30_000), {});
+  revokedExpiry.revoke();
+  const hostileLease = { ...claimed, emailLeaseExpiresAt: revokedExpiry.proxy };
+  assert.throws(
+    () => completeEmailNotification(hostileLease, "lease-date", { now }),
+    /NOTIFICATION_OUTBOX_LEASE_EXPIRY_INVALID/,
+  );
+
+  const failed = {
+    ...base(),
+    emailStatus: "failed",
+    emailNextAttemptAt: revokedExpiry.proxy,
+  };
+  assert.throws(
+    () => claimEmailNotification(failed, "lease-retry", { now }),
+    /NOTIFICATION_OUTBOX_RETRY_NOT_DUE/,
+  );
+});
