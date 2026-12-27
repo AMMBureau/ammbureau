@@ -24,6 +24,7 @@ on:
       - "server/auditLogIntegrityPolicy.mjs"
       - "server/auditLogIntegrityPolicy.test.mjs"
       - "server/models/AuditLog.ts"
+      - "scripts/audit-log-registration-tests.mjs"
       - "server/dataRightsReviewPolicy.mjs"
       - "server/dataRightsReviewPolicy.test.mjs"
       - "server/dataRightsLifecyclePolicy.mjs"
