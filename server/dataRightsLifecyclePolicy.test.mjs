@@ -181,3 +181,29 @@ test("data-rights request model guards legacy update query middleware", async ()
   assert.match(source, /for \(const operation of \['update', 'updateOne', 'updateMany', 'findOneAndUpdate'\] as const\)/);
   assert.match(source, /assertNoDataRightsLifecycleQueryUpdate\(this\.getUpdate\(\)\)/);
 });
+
+
+test("rejects C0 control characters and DEL in subject, reviewer and approver identities", () => {
+  const fields = ["accountId", "reviewedBy", "approvedBy"];
+  const values = [
+    "identity" + String.fromCharCode(0) + "-1",
+    "identity" + String.fromCharCode(10) + "-1",
+    "identity" + String.fromCharCode(13) + "-1",
+    "identity" + String.fromCharCode(127) + "-1",
+  ];
+  for (const field of fields) {
+    for (const value of values) {
+      const record = {
+        ...base(),
+        status: "approved",
+        ...review(),
+        ...approval(),
+        [field]: value,
+      };
+      assert.throws(
+        () => assertDataRightsLifecycle(record),
+        new RegExp("DATA_RIGHTS_IDENTITY_INVALID:" + field),
+      );
+    }
+  }
+});
