@@ -127,3 +127,21 @@ test("rejects symbols and non-enumerable extra reviewer-context properties", () 
     /DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID/,
   );
 });
+
+test("rejects C0 control characters and DEL in every reviewer identity field", () => {
+  const fields = ["actorAccountId", "subjectAccountId", "actorTenantId", "requestTenantId"];
+  const invalidValues = [
+    "reviewer" + String.fromCharCode(0) + "-1",
+    "reviewer" + String.fromCharCode(10) + "-1",
+    "reviewer" + String.fromCharCode(13) + "-1",
+    "reviewer" + String.fromCharCode(127) + "-1",
+  ];
+  for (const field of fields) {
+    for (const value of invalidValues) {
+      assert.throws(
+        () => assertIndependentDataRightsReviewer({ ...valid(), [field]: value }),
+        new RegExp(`DATA_RIGHTS_REVIEW_ID_INVALID:${field}`),
+      );
+    }
+  }
+});

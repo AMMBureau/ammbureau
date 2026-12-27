@@ -53,8 +53,14 @@ function ownDataValue(record, key) {
 }
 
 function requireOpaqueId(value, field) {
-  if (typeof value !== 'string' || value.length === 0 || value.length > 128 || value.trim() !== value) {
-    throw new TypeError(`DATA_RIGHTS_REVIEW_ID_INVALID:${field}`);
+  if (
+    typeof value !== 'string' ||
+    value.length === 0 ||
+    value.length > 128 ||
+    value.trim() !== value ||
+    /[\u0000-\u001f\u007f]/.test(value)
+  ) {
+    throw new TypeError('DATA_RIGHTS_REVIEW_ID_INVALID:' + field);
   }
   return value;
 }
