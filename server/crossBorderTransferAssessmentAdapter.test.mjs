@@ -248,3 +248,63 @@ test("rejects object-coerced revocation identities without invoking conversion h
   );
   assert.equal(conversionInvoked, false);
 });
+
+
+test("normalizes hostile and revoked record reflection at the transfer adapter boundary", () => {
+  const hostileKeys = new Proxy(snapshot(), { ownKeys() { throw new Error("ownKeys trap"); } });
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(hostileKeys), /INVALID_TRANSFER_ASSESSMENT_SNAPSHOT/);
+
+  const hostilePrototype = new Proxy(snapshot(), { getPrototypeOf() { throw new Error("prototype trap"); } });
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(hostilePrototype), /INVALID_TRANSFER_ASSESSMENT_SNAPSHOT/);
+
+  const revoked = Proxy.revocable(snapshot(), {});
+  revoked.revoke();
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(revoked.proxy), /INVALID_TRANSFER_ASSESSMENT_SNAPSHOT/);
+});
+
+test("snapshots assessment and consent records without invoking caller-controlled getters", () => {
+  let reads = 0;
+  const value = new Proxy(snapshot(), { get() { reads += 1; throw new Error("get trap invoked"); } });
+  const mapped = toCrossBorderTransferPolicyAssessment(value);
+  assert.equal(mapped.tenantId, "tenant-01");
+  assert.equal(reads, 0);
+
+  const consentValue = snapshot();
+  consentValue.instrument = "explicit-consent";
+  consentValue.consent = new Proxy({
+    status: "valid",
+    scope: "cross-border-transfer",
+    recordId: "consent-01",
+    noticeVersion: "notice-2026-12",
+    capturedAt: "2026-12-01T00:00:00.000Z",
+  }, { get() { reads += 1; throw new Error("consent get trap invoked"); } });
+  assert.equal(toCrossBorderTransferPolicyAssessment(consentValue).consentStatus, "valid");
+  assert.equal(reads, 0);
+});
+
+test("normalizes hostile and revoked processor/category array reflection", () => {
+  const hostileKeys = snapshot();
+  hostileKeys.processorIds = new Proxy(["mail-provider-01"], { ownKeys() { throw new Error("array ownKeys trap"); } });
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(hostileKeys), /INVALID_PROCESSOR_ID/);
+
+  const hostilePrototype = snapshot();
+  hostilePrototype.dataCategories = new Proxy(["contact-details"], { getPrototypeOf() { throw new Error("array prototype trap"); } });
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(hostilePrototype), /INVALID_DATA_CATEGORY/);
+
+  const revoked = Proxy.revocable(["mail-provider-01"], {});
+  revoked.revoke();
+  const revokedArray = snapshot();
+  revokedArray.processorIds = revoked.proxy;
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(revokedArray), /INVALID_PROCESSOR_ID/);
+});
+
+test("snapshots processor and category arrays without invoking get traps", () => {
+  let reads = 0;
+  const value = snapshot();
+  value.processorIds = new Proxy(["mail-provider-01"], { get() { reads += 1; throw new Error("array get trap invoked"); } });
+  value.dataCategories = new Proxy(["contact-details"], { get() { reads += 1; throw new Error("array get trap invoked"); } });
+  const mapped = toCrossBorderTransferPolicyAssessment(value);
+  assert.deepEqual(mapped.processorIds, ["mail-provider-01"]);
+  assert.deepEqual(mapped.dataCategories, ["contact-details"]);
+  assert.equal(reads, 0);
+});
