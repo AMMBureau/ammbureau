@@ -80,3 +80,14 @@ test("tenant lifecycle requires canonical UTC timestamps for every transition", 
   });
   assert.equal(active.activatedAt, now);
 });
+
+
+test("tenant lifecycle requires explicit caller time and snapshots every trust-boundary record", () => {
+  assert.throws(() => transitionTenant(base(), { type: "activate" }, admin, { auditEventId: "audit-1", readiness }), /TENANT_NOW_REQUIRED/);
+  let calls = 0;
+  const hostileActor = Object.defineProperty({ id: "platform-admin-1", role: "platform-admin" }, "role", { enumerable: true, get() { calls += 1; return "platform-admin"; } });
+  assert.throws(() => transitionTenant(base(), { type: "activate" }, hostileActor, { ...context, readiness }), /ACCESSOR_TENANT_ACTOR_REJECTED/);
+  const hostileReadiness = Object.defineProperty({ ...readiness }, "tenantIsolationVerified", { enumerable: true, get() { calls += 1; return true; } });
+  assert.throws(() => transitionTenant(base(), { type: "activate" }, admin, { ...context, readiness: hostileReadiness }), /ACCESSOR_TENANT_READINESS_REJECTED/);
+  assert.equal(calls, 0);
+});
