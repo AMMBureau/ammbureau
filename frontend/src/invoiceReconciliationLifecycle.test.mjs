@@ -35,3 +35,15 @@ test("invoice audit references and positive totals are mandatory", () => {
   assert.throws(() => step(base(), "issue", { dueAt: "2027-01-01T00:00:00.000Z" }, { auditEventId: undefined }), /INVALID_AUDIT_EVENT_ID/);
   assert.throws(() => step({ ...base(), totalMinor: 0 }, "issue", { dueAt: "2027-01-01T00:00:00.000Z" }), /INVOICE_TOTAL_MUST_BE_POSITIVE/);
 });
+
+
+test("invoice reconciliation requires explicit canonical caller time and detached inputs", () => {
+  const invoice = base();
+  const event = { id: "issue-no-clock", type: "issue", dueAt: "2027-01-01T00:00:00.000Z" };
+  assert.throws(() => transitionInvoice(invoice, event, { ...context, now: undefined }), /INVOICE_NOW_REQUIRED/);
+  assert.throws(() => transitionInvoice(invoice, event, { ...context, now: "2026-12-20T12:00:00Z" }), /INVALID_NOW/);
+  let calls = 0;
+  const hostileEvent = Object.defineProperty({ ...event }, "type", { enumerable: true, get() { calls += 1; return "issue"; } });
+  assert.throws(() => transitionInvoice(invoice, hostileEvent, context), /ACCESSOR_INVOICE_EVENT_REJECTED/);
+  assert.equal(calls, 0);
+});
