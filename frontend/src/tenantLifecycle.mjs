@@ -1,4 +1,4 @@
-import { assertPlainDataRecord } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
 const PLATFORM_ROLES = new Set(["platform-admin", "system"]);
 
 function requireText(value, field) {
@@ -19,14 +19,15 @@ function requireAudit(context) {
  * all flags/evidence must be verified by trusted server-side services.
  */
 export function transitionTenant(record, command, actor, context = {}) {
-  assertPlainDataRecord(record, "tenant");
-  assertPlainDataRecord(command, "tenant_command");
-  assertPlainDataRecord(actor, "tenant_actor");
-  assertPlainDataRecord(context, "tenant_context");
+  record = snapshotPlainDataRecord(record, "tenant");
+  command = snapshotPlainDataRecord(command, "tenant_command");
+  actor = snapshotPlainDataRecord(actor, "tenant_actor");
+  context = snapshotPlainDataRecord(context, "tenant_context");
   for (const field of ["id", "status"]) requireText(record[field], field);
   requireText(actor?.id, "actor_id");
   requireAudit(context);
-  const now = context.now ?? new Date().toISOString();
+  if (context.now === undefined) throw new TypeError("TENANT_NOW_REQUIRED");
+  const now = context.now;
   requireText(now, "now");
   const parsedNow = Date.parse(now);
   if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
@@ -37,9 +38,9 @@ export function transitionTenant(record, command, actor, context = {}) {
       requirePlatformRole(actor);
       if (record.status !== "provisioning") throw new Error("TENANT_ACTIVATION_NOT_ALLOWED");
       const checks = context.readiness ?? {};
-      assertPlainDataRecord(checks, "tenant_readiness");
+      const readiness = snapshotPlainDataRecord(checks, "tenant_readiness");
       for (const gate of ["ownerAssigned", "policyConfigured", "domainVerified", "backupConfigured", "tenantIsolationVerified"]) {
-        if (checks[gate] !== true) throw new Error("TENANT_READINESS_MISSING:" + gate);
+        if (readiness[gate] !== true) throw new Error("TENANT_READINESS_MISSING:" + gate);
       }
       next.status = "active";
       next.activatedAt = now;
