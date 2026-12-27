@@ -32,3 +32,14 @@ test("rejects unrecognized erasure preview and approval evidence fields", () => 
   const symbolRecord = { ...safe, [Symbol("executionOverride")]: true };
   assert.throws(() => assertErasurePlanPreviewOnly(symbolRecord), /ERASURE_PLAN_RECORD_FIELDS_INVALID/);
 });
+
+test("approval actor identities must be canonical, bounded and control-free", () => {
+  for (const approverId of [" actor", "actor ", "actor" + String.fromCharCode(0) + "x", "x".repeat(129)]) {
+    assert.throws(() => assertErasurePlanPreviewOnly({
+      ...safe, approvals: [{ approverId, approvedAt: new Date() }],
+    }), /ERASURE_PLAN_APPROVAL_EVIDENCE_INVALID/);
+  }
+  assert.equal(assertErasurePlanPreviewOnly({
+    ...safe, approvals: [{ approverId: "actor-1", approvedAt: new Date() }],
+  }), true);
+});
