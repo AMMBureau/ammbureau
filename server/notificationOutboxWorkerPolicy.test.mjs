@@ -66,3 +66,34 @@ test("rejects retry backoff intervals above the 30-day policy ceiling", () => {
     /RETRY_POLICY_INVALID/,
   );
 });
+
+test("worker transitions reject unrelated enumerable accessors without invoking them", () => {
+  let getterCalls = 0;
+  const record = base();
+  Object.defineProperty(record, "providerPayload", {
+    enumerable: true,
+    get() { getterCalls += 1; return "must-not-be-read"; },
+  });
+  assert.throws(() => claimEmailNotification(record, "lease-a", { now }), /RECORD_ACCESSOR_INVALID/);
+  assert.equal(getterCalls, 0);
+
+  const claimed = claimEmailNotification(base(), "lease-a", { now });
+  const withGetter = { ...claimed };
+  Object.defineProperty(withGetter, "providerPayload", {
+    enumerable: true,
+    get() { getterCalls += 1; return "must-not-be-read"; },
+  });
+  assert.throws(() => completeEmailNotification(withGetter, "lease-a", { now }), /RECORD_ACCESSOR_INVALID/);
+  assert.throws(() => failEmailNotification(withGetter, "lease-a", "SMTP_TIMEOUT", { now }), /RECORD_ACCESSOR_INVALID/);
+  assert.equal(getterCalls, 0);
+});
+
+test("worker transitions reject symbol and non-enumerable record properties", () => {
+  const withSymbol = base();
+  withSymbol[Symbol("hidden")] = "unsupported";
+  assert.throws(() => claimEmailNotification(withSymbol, "lease-a", { now }), /RECORD_INVALID/);
+
+  const withHidden = base();
+  Object.defineProperty(withHidden, "hidden", { value: true, enumerable: false });
+  assert.throws(() => claimEmailNotification(withHidden, "lease-a", { now }), /RECORD_ACCESSOR_INVALID/);
+});
