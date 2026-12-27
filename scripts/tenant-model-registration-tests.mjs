@@ -285,7 +285,7 @@ async function collectServerSourceFiles(directory, relative = '') {
     const childRelative = relative ? relative + '/' + entry.name : entry.name;
     const absolute = path.join(directory, entry.name);
     if (entry.isDirectory()) collected.push(...await collectServerSourceFiles(absolute, childRelative));
-    else if (entry.isFile() && /\\.(?:mjs|ts)$/.test(entry.name) && !/\\.(?:test|spec)\\./i.test(entry.name) && !entry.name.endsWith('.d.mts')) {
+    else if (entry.isFile() && /\.(?:mjs|ts)$/.test(entry.name) && !/\.(?:test|spec)\./i.test(entry.name) && !entry.name.endsWith('.d.mts')) {
       collected.push({ absolute, relative: 'server/' + childRelative });
     }
   }
@@ -295,11 +295,11 @@ async function collectServerSourceFiles(directory, relative = '') {
 test('raw MongoDB collection access remains confined to the explicitly gated index migration', async () => {
   const sourceFiles = await collectServerSourceFiles(path.join(root, 'server'));
   const rawAccessPatterns = [
-    /\\b(?:db|database)\\.collection\\s*\\(/,
-    /\\bmongoose\\.connection\\b/,
-    /\\bMongoClient\\b/,
-    /\\bconnection\\.db\\b/,
-    /\\bgetClient\\s*\\(/,
+    /\b(?:db|database)\.collection\s*\(/,
+    /\bmongoose\.connection\b/,
+    /\bMongoClient\b/,
+    /\bconnection\.db\b/,
+    /\bgetClient\s*\(/,
   ];
   const approvedMigration = 'server/activeRequestIndexPreflight.mjs';
   const unexpected = [];
