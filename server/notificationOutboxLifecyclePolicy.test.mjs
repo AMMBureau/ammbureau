@@ -206,3 +206,9 @@ test("notification outbox model guards legacy update query middleware", async ()
   assert.match(source, /for \(const operation of \['update', 'updateOne', 'updateMany', 'findOneAndUpdate'\] as const\)/);
   assert.match(source, /assertNoNotificationOutboxLifecycleQueryUpdate\(this\.getUpdate\(\)\)/);
 });
+
+
+test("enforces the same 100-attempt ceiling as the notification worker",()=>{
+ assert.equal(assertNotificationOutboxLifecycle({...base,emailAttempts:100}),true);
+ assert.throws(()=>assertNotificationOutboxLifecycle({...base,emailAttempts:101}),/NOTIFICATION_OUTBOX_ATTEMPTS_INVALID/);
+});

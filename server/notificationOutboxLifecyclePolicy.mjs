@@ -1,5 +1,6 @@
 const PROTECTED = new Set(["emailStatus","emailAttempts","emailLastAttemptAt","emailLeaseToken","emailLeaseExpiresAt","emailSentAt","emailNextAttemptAt","emailErrorCode"]);
 const STATUSES = new Set(["pending","processing","sent","skipped","failed"]);
+const MAX_ATTEMPTS = 100;
 function plain(value){
  if(!value||typeof value!=="object"||Array.isArray(value))return false;
  const proto=Object.getPrototypeOf(value);
@@ -85,7 +86,7 @@ export function assertNotificationOutboxLifecycle(record){
  if(!isValidOptionalDate(nextAttemptAt))throw new Error("NOTIFICATION_OUTBOX_NEXT_ATTEMPT_DATE_INVALID");
  if(!isValidOptionalDate(leaseExpiresAt))throw new Error("NOTIFICATION_OUTBOX_LEASE_EXPIRY_DATE_INVALID");
  if(!STATUSES.has(status))throw new Error("NOTIFICATION_OUTBOX_STATUS_INVALID");
- if(!Number.isSafeInteger(attempts)||attempts<0)throw new Error("NOTIFICATION_OUTBOX_ATTEMPTS_INVALID");
+ if(!Number.isSafeInteger(attempts)||attempts<0||attempts>MAX_ATTEMPTS)throw new Error("NOTIFICATION_OUTBOX_ATTEMPTS_INVALID");
  const lease=typeof leaseToken==="string"&&leaseToken.length>0;
  if(status==="processing"&&!lease)throw new Error("NOTIFICATION_OUTBOX_PROCESSING_REQUIRES_LEASE");
  if(status==="processing"&&!(leaseExpiresAt instanceof Date))throw new Error("NOTIFICATION_OUTBOX_PROCESSING_REQUIRES_LEASE_EXPIRY");
