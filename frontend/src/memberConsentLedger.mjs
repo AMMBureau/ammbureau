@@ -84,8 +84,9 @@ export function transitionMemberConsent(record, command, actor, context = {}) {
   }
   return next;
 }
-export function isConsentActive(record, now = new Date().toISOString()) {
+export function isConsentActive(record, now) {
   record = snapshotPlainDataRecord(record, "consent_record");
+  if (now === undefined) throw new TypeError("CONSENT_NOW_REQUIRED");
   const current = timestamp(now, "now");
   if (record.status !== "active") return false;
   if (record.expiresAt === null || record.expiresAt === undefined || record.expiresAt === "") return true;
