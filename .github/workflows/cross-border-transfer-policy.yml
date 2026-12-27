@@ -19,6 +19,10 @@ on:
     paths:
       - "server/crossBorderTransferPolicy.mjs"
       - "server/crossBorderTransferPolicy.test.mjs"
+      - "server/crossBorderTransferAssessmentAdapter.mjs"
+      - "server/crossBorderTransferAssessmentAdapter.test.mjs"
+      - "server/crossBorderTransferAssessmentModelGuards.test.mjs"
+      - "server/models/CrossBorderTransferAssessment.ts"
       - ".github/workflows/cross-border-transfer-policy.yml"
 
 permissions:
