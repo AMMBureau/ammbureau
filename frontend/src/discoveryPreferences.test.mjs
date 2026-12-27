@@ -87,6 +87,41 @@ test("storage proxies that reject method inspection fail closed", () => {
   assert.equal(writeCountryPreferences(["UG"], denied), false);
 });
 
+test("preference writes snapshot own data elements without invoking array getters", () => {
+  const storage = memoryStorage();
+  let getterCalls = 0;
+  const values = ["UG", "ES"];
+  Object.defineProperty(values, "0", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      getterCalls += 1;
+      return "NG";
+    },
+  });
+  assert.equal(writeCountryPreferences(values, storage), true);
+  assert.deepEqual(readCountryPreferences(storage), []);
+  assert.equal(getterCalls, 0);
+});
+
+test("preference writes fail closed for sparse, inherited and hostile array records", () => {
+  const storage = memoryStorage();
+  const sparse = [];
+  sparse.length = 1;
+  assert.equal(writeCountryPreferences(sparse, storage), true);
+  assert.deepEqual(readCountryPreferences(storage), []);
+
+  const inherited = Object.assign(Object.create({ 0: "NG" }), ["UG"]);
+  assert.equal(writeCountryPreferences(inherited, storage), true);
+  assert.deepEqual(readCountryPreferences(storage), []);
+
+  const hostile = new Proxy(["UG"], {
+    ownKeys() { throw new Error("hostile array reflection"); },
+  });
+  assert.equal(writeCountryPreferences(hostile, storage), true);
+  assert.deepEqual(readCountryPreferences(storage), []);
+});
+
 
 import { COUNTRIES, searchCountries } from "./countries.mjs";
 
