@@ -1,4 +1,4 @@
-import { assertPlainDataRecord } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord, assertPlainDataRecord } from "./plainDataContract.mjs";
 const ROLES = new Set(["tenant_owner", "tenant_admin", "chapter_admin", "moderator", "verification_reviewer", "support_agent", "billing_manager", "read_only"]);
 const PRIVILEGED = new Set(["tenant_owner", "tenant_admin", "chapter_admin", "moderator", "verification_reviewer", "billing_manager"]);
 const OWNER_ADMIN = new Set(["tenant_owner", "tenant_admin"]);
@@ -14,7 +14,7 @@ const PERMISSIONS = {
 };
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
-function now(context) { const value = context.now ?? new Date().toISOString(); if (!Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW"); return value; }
+function now(context) { if (context.now === undefined) throw new TypeError("TENANT_STAFF_NOW_REQUIRED"); const value = context.now; if (typeof value !== "string" || !Number.isFinite(Date.parse(value)) || new Date(Date.parse(value)).toISOString() !== value) throw new TypeError("INVALID_NOW"); return value; }
 function scope(tenantId, actor) { text(tenantId, "tenant_id"); text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id"); if (tenantId !== actor.tenantId) throw new Error("TENANT_SCOPE_MISMATCH"); }
 function isOwner(actor) { return actor?.role === "tenant_owner"; }
 function canManageStaff(actor) { return OWNER_ADMIN.has(actor?.role); }
@@ -27,10 +27,10 @@ function requireOwner(actor) { if (!isOwner(actor)) throw new Error("TENANT_OWNE
  * never authorization evidence.
  */
 export function createTenantStaffInvite(tenant, command, actor, context = {}) {
-  assertPlainDataRecord(tenant, "tenant");
-  assertPlainDataRecord(command, "tenant_staff_command");
-  assertPlainDataRecord(actor, "tenant_staff_actor");
-  assertPlainDataRecord(context, "tenant_staff_context");
+  tenant = snapshotPlainDataRecord(tenant, "tenant");
+  command = snapshotPlainDataRecord(command, "tenant_staff_command");
+  actor = snapshotPlainDataRecord(actor, "tenant_staff_actor");
+  context = snapshotPlainDataRecord(context, "tenant_staff_context");
   text(tenant.id, "tenant_id"); scope(tenant.id, actor);
   if (!canManageStaff(actor)) throw new Error("STAFF_INVITE_NOT_ALLOWED");
   text(command?.membershipId, "membership_id"); text(command?.userId, "user_id");
@@ -50,10 +50,10 @@ export function createTenantStaffInvite(tenant, command, actor, context = {}) {
     updatedAt: createdAt, lastAuditEventId: context.auditEventId };
 }
 export function transitionTenantStaffMembership(record, command, actor, context = {}) {
-  assertPlainDataRecord(record, "tenant_staff_membership");
-  assertPlainDataRecord(command, "tenant_staff_command");
-  assertPlainDataRecord(actor, "tenant_staff_actor");
-  assertPlainDataRecord(context, "tenant_staff_context");
+  record = snapshotPlainDataRecord(record, "tenant_staff_membership");
+  command = snapshotPlainDataRecord(command, "tenant_staff_command");
+  actor = snapshotPlainDataRecord(actor, "tenant_staff_actor");
+  context = snapshotPlainDataRecord(context, "tenant_staff_context");
   for (const key of ["id", "tenantId", "userId", "role", "status"]) text(record[key], key);
   if (!ROLES.has(record.role)) throw new Error("INVALID_TENANT_STAFF_ROLE");
   scope(record.tenantId, actor); audit(context);
