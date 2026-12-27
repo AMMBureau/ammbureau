@@ -84,3 +84,41 @@ test("rejects duplicate aggregate dimensions and malformed currency", () => {
   assert.equal(createMarketingCampaignDraft(validDraft({ markets: ["UG", "UG"] })).ok, false);
   assert.equal(createMarketingCampaignDraft(validDraft({ currency: "usd" })).ok, false);
 });
+
+
+test("snapshots campaign arrays without invoking Proxy get traps", () => {
+  let getCalls = 0;
+  const markets = new Proxy(["UG", "GB"], {
+    get(target, property, receiver) {
+      getCalls += 1;
+      return Reflect.get(target, property, receiver);
+    },
+  });
+  const result = createMarketingCampaignDraft(validDraft({ markets }));
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.campaign.markets, ["UG", "GB"]);
+  assert.equal(getCalls, 0);
+});
+
+test("rejects hostile and revoked campaign array proxies without leaking reflection errors", () => {
+  const hostile = new Proxy(["UG"], {
+    ownKeys() { throw new Error("hostile array ownKeys"); },
+  });
+  assert.deepEqual(
+    createMarketingCampaignDraft(validDraft({ markets: hostile })),
+    { ok: false, code: "invalid_record_shape" },
+  );
+
+  const revoked = Proxy.revocable(["website"], {});
+  revoked.revoke();
+  assert.deepEqual(
+    createMarketingCampaignDraft(validDraft({ channels: revoked.proxy })),
+    { ok: false, code: "invalid_record_shape" },
+  );
+});
+
+test("rejects campaign arrays with out-of-range numeric properties", () => {
+  const malformed = ["UG"];
+  malformed.extra = "GB";
+  assert.equal(createMarketingCampaignDraft(validDraft({ markets: malformed })).ok, false);
+});
