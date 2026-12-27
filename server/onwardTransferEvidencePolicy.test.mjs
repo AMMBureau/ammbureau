@@ -118,3 +118,29 @@ test("rejects ASCII control bytes and DEL in every onward-transfer text field", 
     consentCapturedAt: "2026-12-09T12:00:00.000Z",
   }], "UG"), /ONWARD_TRANSFER_.*_INVALID/);
 });
+
+test("snapshots Proxy edge collections without invoking get traps", () => {
+  let reads = 0;
+  const hostile = new Proxy([edge()], { get() { reads += 1; throw new Error("array get trap invoked"); } });
+  assert.equal(assertOnwardTransferEvidence(hostile, "UG"), true);
+  assert.equal(reads, 0);
+});
+
+test("normalizes hostile and revoked edge collection reflection failures", () => {
+  const hostileKeys = new Proxy([edge()], { ownKeys() { throw new Error("ownKeys trap"); } });
+  assert.throws(() => assertOnwardTransferEvidence(hostileKeys, "UG"), /ONWARD_TRANSFER_EDGES_INVALID/);
+  const hostilePrototype = new Proxy([edge()], { getPrototypeOf() { throw new Error("getPrototypeOf trap"); } });
+  assert.throws(() => assertOnwardTransferEvidence(hostilePrototype, "UG"), /ONWARD_TRANSFER_EDGES_INVALID/);
+  const revoked = Proxy.revocable([edge()], {});
+  revoked.revoke();
+  assert.throws(() => assertOnwardTransferEvidence(revoked.proxy, "UG"), /ONWARD_TRANSFER_EDGES_INVALID/);
+});
+
+test("rejects edge collection symbols and non-index own properties", () => {
+  const symbolEdges = [edge()];
+  symbolEdges[Symbol("unexpected")] = true;
+  assert.throws(() => assertOnwardTransferEvidence(symbolEdges, "UG"), /ONWARD_TRANSFER_EDGES_INVALID/);
+  const extraEdges = [edge()];
+  extraEdges.metadata = "unexpected";
+  assert.throws(() => assertOnwardTransferEvidence(extraEdges, "UG"), /ONWARD_TRANSFER_EDGES_INVALID/);
+});
