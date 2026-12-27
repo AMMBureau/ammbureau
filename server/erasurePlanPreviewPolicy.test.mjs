@@ -21,3 +21,14 @@ test("erasure preview rejects hostile and revoked Proxy records without leaking 
  const revoked=Proxy.revocable([...safe.approvals],{});revoked.revoke();assert.throws(()=>assertErasurePlanPreviewOnly({...safe,approvals:revoked.proxy}),/ERASURE_PLAN_APPROVALS_INVALID/);
  const nested=Proxy.revocable(["hold"],{});nested.revoke();assert.throws(()=>assertNoErasurePlanExecutionQueryUpdate({$set:{blockers:nested.proxy}}),/ERASURE_PLAN_QUERY_UPDATE_(ARRAY_INVALID|OBJECT_INVALID)/);
 });
+
+test("rejects unrecognized erasure preview and approval evidence fields", () => {
+  assert.throws(() => assertErasurePlanPreviewOnly({
+    ...safe, executionMode: "enabled",
+  }), /ERASURE_PLAN_RECORD_FIELDS_INVALID/);
+  assert.throws(() => assertErasurePlanPreviewOnly({
+    ...safe, approvals: [{ approverId: "actor", approvedAt: new Date(), delegated: true }],
+  }), /ERASURE_PLAN_APPROVAL_FIELDS_INVALID/);
+  const symbolRecord = { ...safe, [Symbol("executionOverride")]: true };
+  assert.throws(() => assertErasurePlanPreviewOnly(symbolRecord), /ERASURE_PLAN_RECORD_FIELDS_INVALID/);
+});
