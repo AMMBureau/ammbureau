@@ -49,3 +49,14 @@ test("membership lifecycle rejects hostile context and noncanonical UTC timestam
     assert.throws(() => transitionMembership(base(), { id: "evt-1", type: "payment-succeeded", invoiceId: "inv-1" }, { ...context, now }), /INVALID_NOW/);
   }
 });
+
+
+test("membership transitions require explicit canonical caller time and detached inputs", () => {
+  const event = { id: "provider-event-1", type: "payment-succeeded", invoiceId: "invoice-1" };
+  assert.throws(() => transitionMembership(base(), event, { ...context, now: undefined }), /MEMBERSHIP_NOW_REQUIRED/);
+  assert.throws(() => transitionMembership(base(), event, { ...context, now: "2026-12-20T12:00:00Z" }), /INVALID_NOW/);
+  let calls = 0;
+  const hostileContext = Object.defineProperty({ ...context }, "now", { enumerable: true, get() { calls += 1; return context.now; } });
+  assert.throws(() => transitionMembership(base(), event, hostileContext), /ACCESSOR_MEMBERSHIP_CONTEXT_REJECTED/);
+  assert.equal(calls, 0);
+});
