@@ -74,6 +74,7 @@ test('tenant isolation plugin registers Model.bulkWrite and Model.bulkSave overr
   const plugin = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
   assert.match(plugin, /schema\.static\('bulkWrite',[\s\S]*?assertTenantBulkWriteForbidden\('bulkWrite'/);
   assert.match(plugin, /schema\.static\('bulkSave',[\s\S]*?assertTenantBulkWriteForbidden\('bulkSave'/);
+  assert.match(plugin, /schema\.static\('watch',[\s\S]*?TENANT_CHANGE_STREAM_FORBIDDEN/);
   for (const name of files) {
     const source = await readFile(path.join(modelsDir, name), 'utf8');
     const pluginAt = source.indexOf('.plugin(tenantIsolationPlugin)');
@@ -274,4 +275,46 @@ test('audit event actor and target identities cannot be reassigned', async () =>
   for (const field of ['actorId', 'targetType', 'targetId']) {
     assert.match(source, new RegExp(field + ':\\s*\\{[^}]*immutable:\\s*true'));
   }
+});
+
+
+async function collectSourceFiles(directory, prefix, relative = '') {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const collected = [];
+  for (const entry of entries) {
+    const childRelative = relative ? relative + '/' + entry.name : entry.name;
+    const absolute = path.join(directory, entry.name);
+    if (entry.isDirectory()) collected.push(...await collectSourceFiles(absolute, prefix, childRelative));
+    else if (entry.isFile() && /\.(?:mjs|js|cjs|ts)$/.test(entry.name) &&
+        !/\.(?:test|spec)\./i.test(entry.name) && !/-tests\./i.test(entry.name) &&
+        !entry.name.endsWith('.d.mts')) {
+      collected.push({ absolute, relative: prefix + '/' + childRelative });
+    }
+  }
+  return collected;
+}
+
+test('raw MongoDB collection access remains confined to the explicitly gated index migration across server and operational scripts', async () => {
+  const sourceFiles = [
+    ...await collectSourceFiles(path.join(root, 'server'), 'server'),
+    ...await collectSourceFiles(path.join(root, 'scripts'), 'scripts'),
+  ];
+  const rawAccessPatterns = [
+    /\b(?:db|database)\.collection\s*\(/,
+    /\bmongoose\.connection\b/,
+    /\bMongoClient\b/,
+    /\bconnection\.db\b/,
+    /\bgetClient\s*\(/,
+  ];
+  const approvedMigration = 'server/activeRequestIndexPreflight.mjs';
+  const unexpected = [];
+  for (const file of sourceFiles) {
+    const source = await readFile(file.absolute, 'utf8');
+    for (const pattern of rawAccessPatterns) {
+      if (pattern.test(source) && file.relative !== approvedMigration) {
+        unexpected.push(file.relative + ' matches ' + pattern);
+      }
+    }
+  }
+  assert.deepEqual(unexpected, [], 'raw MongoDB access must remain in the explicitly gated migration module');
 });
