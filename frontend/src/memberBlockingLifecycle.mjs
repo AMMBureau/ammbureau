@@ -1,3 +1,4 @@
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function isPlainRecord(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
@@ -20,6 +21,14 @@ function ownOptionalDataValue(record, key) {
   return descriptor.value;
 }
 function audit(context) { text(ownDataValue(context, "auditEventId"), "audit_event_id"); }
+function canonicalNow(context, code) {
+  const value = ownOptionalDataValue(context, "now");
+  if (value === undefined) throw new TypeError(code);
+  if (typeof value !== "string") throw new TypeError("INVALID_NOW");
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError("INVALID_NOW");
+  return value;
+}
 function actorScope(actor, tenantId) {
   text(ownDataValue(actor, "id"), "actor_id");
   const actorTenantId = ownDataValue(actor, "tenantId");
@@ -33,6 +42,9 @@ function actorScope(actor, tenantId) {
  * media access, search and notification fanout on both sides of a relationship.
  */
 export function createMemberBlock(command, actor, context = {}) {
+  command = snapshotPlainDataRecord(command, "block_command");
+  actor = snapshotPlainDataRecord(actor, "block_actor");
+  context = snapshotPlainDataRecord(context, "block_context");
   const id = ownDataValue(command, "id");
   const tenantId = ownDataValue(command, "tenantId");
   const blockedMemberId = ownDataValue(command, "blockedMemberId");
@@ -44,9 +56,7 @@ export function createMemberBlock(command, actor, context = {}) {
   if (ownDataValue(context, "blockedMemberTenantId") !== tenantId) throw new Error("BLOCK_TARGET_TENANT_MISMATCH");
   if (ownOptionalDataValue(context, "activeBlockAlreadyExists") === true) throw new Error("ACTIVE_BLOCK_ALREADY_EXISTS");
   audit(context);
-  const now = ownOptionalDataValue(context, "now");
-  const createdAt = now ?? new Date().toISOString();
-  if (typeof createdAt !== "string" || !Number.isFinite(Date.parse(createdAt))) throw new TypeError("INVALID_NOW");
+  const createdAt = canonicalNow(context, "MEMBER_BLOCK_NOW_REQUIRED");
   const reasonCode = ownOptionalDataValue(command, "reasonCode");
   return {
     id,
@@ -61,7 +71,9 @@ export function createMemberBlock(command, actor, context = {}) {
 }
 
 export function revokeMemberBlock(block, actor, context = {}) {
-  if (!block || typeof block !== "object" || Array.isArray(block)) throw new TypeError("INVALID_BLOCK");
+  block = snapshotPlainDataRecord(block, "block");
+  actor = snapshotPlainDataRecord(actor, "block_actor");
+  context = snapshotPlainDataRecord(context, "block_context");
   const prototype = Object.getPrototypeOf(block);
   if (prototype !== Object.prototype && prototype !== null) throw new TypeError("INVALID_BLOCK");
   const keys = Reflect.ownKeys(block);
@@ -83,8 +95,7 @@ export function revokeMemberBlock(block, actor, context = {}) {
   if (values.status !== "active") throw new Error("BLOCK_NOT_ACTIVE");
   text(commandReason(context), "reason_code");
   audit(context);
-  const revokedAt = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(revokedAt))) throw new TypeError("INVALID_NOW");
+  const revokedAt = canonicalNow(context, "MEMBER_BLOCK_NOW_REQUIRED");
   return { ...block, status: "revoked", revokedAt, revokeReasonCode: context.reasonCode, lastAuditEventId: context.auditEventId };
 }
 function commandReason(context) { return context?.reasonCode; }

@@ -20,21 +20,21 @@ test("block creation rejects accessor-backed inputs without invoking getters", (
     blockedMemberId: "member-2",
     get reasonCode() { getterCalls += 1; return "REQUEST"; },
   };
-  assert.throws(() => createMemberBlock(command, member, context), /INVALID_RECORD/);
+  assert.throws(() => createMemberBlock(command, member, context), /ACCESSOR_BLOCK_COMMAND_REJECTED/);
   const actor = {
     id: "member-1",
     get tenantId() { getterCalls += 1; return "tenant-1"; },
   };
-  assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-2" }, actor, context), /INVALID_RECORD/);
+  assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-2" }, actor, context), /ACCESSOR_BLOCK_ACTOR_REJECTED/);
   assert.equal(getterCalls, 0);
 });
 test("block creation rejects custom-prototype command, actor and context records", () => {
   const command = Object.assign(Object.create({ id: "b" }), { tenantId: "tenant-1", blockedMemberId: "member-2" });
-  assert.throws(() => createMemberBlock(command, member, context), /INVALID_RECORD/);
+  assert.throws(() => createMemberBlock(command, member, context), /INVALID_BLOCK_COMMAND_RECORD/);
   const actor = Object.assign(Object.create({ id: "member-1" }), { tenantId: "tenant-1" });
-  assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-2" }, actor, context), /INVALID_RECORD/);
+  assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-2" }, actor, context), /INVALID_BLOCK_ACTOR_RECORD/);
   const unsafeContext = Object.assign(Object.create({ blockedMemberTenantId: "tenant-1" }), context);
-  assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-2" }, member, unsafeContext), /INVALID_RECORD/);
+  assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-2" }, member, unsafeContext), /INVALID_BLOCK_CONTEXT_RECORD/);
 });
 test("blocks reject self, cross-tenant and duplicate records", () => {
   assert.throws(() => createMemberBlock({ id: "b", tenantId: "tenant-1", blockedMemberId: "member-1" }, member, context), /SELF_BLOCK_NOT_ALLOWED/);
@@ -47,7 +47,7 @@ test("block revocation rejects accessor-backed and custom-prototype records with
   let getterCalls = 0;
   const accessor = { ...active };
   Object.defineProperty(accessor, "status", { enumerable: true, get() { getterCalls += 1; return "active"; } });
-  assert.throws(() => revokeMemberBlock(accessor, member, { ...context, reasonCode: "REQUEST" }), /INVALID_BLOCK/);
+  assert.throws(() => revokeMemberBlock(accessor, member, { ...context, reasonCode: "REQUEST" }), /ACCESSOR_BLOCK_REJECTED/);
   assert.equal(getterCalls, 0);
   const inherited = Object.assign(Object.create({ extra: true }), active);
   assert.throws(() => revokeMemberBlock(inherited, member, { ...context, reasonCode: "REQUEST" }), /INVALID_BLOCK/);
@@ -106,4 +106,14 @@ test("unknown block lifecycle states never establish clearance", () => {
       `status ${JSON.stringify(status)} must fail closed`,
     );
   }
+});
+
+
+test("member block creation and revocation require explicit canonical caller time", () => {
+  const command = { id: "block-no-clock", tenantId: "tenant-1", blockedMemberId: "member-2" };
+  const { now: omittedCreateTime, ...createContext } = context;
+  assert.throws(() => createMemberBlock(command, member, createContext), /MEMBER_BLOCK_NOW_REQUIRED/);
+  const active = block();
+  assert.throws(() => revokeMemberBlock(active, member, { auditEventId: "audit-1", reasonCode: "REQUEST" }), /MEMBER_BLOCK_NOW_REQUIRED/);
+  assert.throws(() => createMemberBlock(command, member, { ...context, now: "2026-12-20T12:00:00Z" }), /INVALID_NOW/);
 });
