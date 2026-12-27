@@ -17,6 +17,7 @@ $GLOBALS['ammb_test_hooks']         = array();
 $GLOBALS['ammb_test_shortcodes']    = array();
 $GLOBALS['ammb_test_blocks']        = array();
 $GLOBALS['ammb_test_settings']      = array();
+$GLOBALS['ammb_test_allowed_hosts'] = array( 'portal.ammb.example' );
 
 /**
  * Stub the WordPress translation function.
@@ -51,6 +52,7 @@ function shortcode_atts( $pairs, $atts, $shortcode = '' ) {
  * @return mixed
  */
 function get_option( $name, $fallback = false ) {
+	return isset( $GLOBALS['ammb_test_settings'][ $name ] ) ? $GLOBALS['ammb_test_settings'][ $name ] : $fallback;
 }
 
 /**
@@ -84,6 +86,28 @@ function esc_attr( $value ) {
  */
 function esc_url( $value ) {
 	return filter_var( (string) $value, FILTER_VALIDATE_URL ) ? (string) $value : '';
+}
+
+/**
+ * Stub raw URL sanitization.
+ *
+ * @param string $value URL value.
+ * @return string
+ */
+function esc_url_raw( $value ) {
+	return filter_var( (string) $value, FILTER_VALIDATE_URL ) ? (string) $value : '';
+}
+
+/**
+ * Stub settings error collection.
+ *
+ * @param string $setting Setting name.
+ * @param string $code    Error code.
+ * @param string $message Error message.
+ * @return void
+ */
+function add_settings_error( $setting, $code, $message ) {
+	unset( $setting, $code, $message );
 }
 
 /**
@@ -214,4 +238,23 @@ if (
 	exit( 1 );
 }
 
-echo "AMMB Connect bootstrap, Gutenberg block and attribute-boundary smoke tests passed.\n";
+// Portal settings accept only an exact trusted HTTPS host and reject URL authority tricks.
+$portal_cases = array(
+	array( array( 'portal_url' => 'https://portal.ammb.example/member' ), 'https://portal.ammb.example/member' ),
+	array( array( 'portal_url' => 'http://portal.ammb.example/member' ), '' ),
+	array( array( 'portal_url' => 'https://portal.ammb.example:8443/member' ), '' ),
+	array( array( 'portal_url' => 'https://user@portal.ammb.example/member' ), '' ),
+	array( array( 'portal_url' => 'https://portal.ammb.example.attacker.invalid/member' ), '' ),
+	array( array( 'portal_url' => 'https://attacker.invalid/member' ), '' ),
+	array( array( 'portal_url' => array( 'https://portal.ammb.example' ) ), '' ),
+	array( 'not-an-array', '' ),
+);
+foreach ( $portal_cases as $case ) {
+	$actual = \\AMMB\\Connect\\Plugin::sanitize_settings( $case[0] );
+	if ( ! isset( $actual['portal_url'] ) || $case[1] !== $actual['portal_url'] ) {
+		error_log( 'AMMB Connect portal URL allowlist validation failed.' );
+		exit( 1 );
+	}
+}
+
+echo "AMMB Connect bootstrap, Gutenberg block, attribute-boundary and portal URL settings tests passed.\n";
