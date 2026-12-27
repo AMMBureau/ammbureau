@@ -232,3 +232,50 @@ test("webhook worker transitions require a non-empty immutable worker identity",
     );
   }
 });
+
+
+test("webhook inbox rejects malformed persisted attempt counters without coercion", () => {
+  const queued = receive();
+  const invalidAttempts = [-1, 0.5, "0", "2", null, undefined, Number.NaN, Number.POSITIVE_INFINITY, Number.MAX_SAFE_INTEGER + 1, {}];
+  for (const attempts of invalidAttempts) {
+    assert.throws(
+      () => step({ ...queued, attempts }, "claim", {
+        leaseId: "lease-invalid-attempts",
+        leaseExpiresAt: "2026-12-20T12:05:00.000Z",
+      }, { maxAttempts: 3 }),
+      /INVALID_WEBHOOK_ATTEMPTS/,
+      String(attempts),
+    );
+  }
+});
+
+test("webhook inbox requires a positive safe-integer retry limit", () => {
+  const queued = receive();
+  for (const maxAttempts of [0, -1, 0.5, "3", Number.NaN, Number.POSITIVE_INFINITY, Number.MAX_SAFE_INTEGER + 1, null]) {
+    assert.throws(
+      () => step(queued, "claim", {
+        leaseId: "lease-invalid-limit",
+        leaseExpiresAt: "2026-12-20T12:05:00.000Z",
+      }, { maxAttempts }),
+      /INVALID_WEBHOOK_MAX_ATTEMPTS/,
+      String(maxAttempts),
+    );
+  }
+});
+
+test("webhook attempt accounting cannot be bypassed with coercible or fractional counters", () => {
+  const queued = receive();
+  const first = step(queued, "claim", {
+    leaseId: "lease-first",
+    leaseExpiresAt: "2026-12-20T12:05:00.000Z",
+  }, { maxAttempts: 1 });
+  assert.equal(first.attempts, 1);
+  assert.throws(() => step(first, "retry", {
+    failureCode: "TIMEOUT",
+    nextAttemptAt: "2026-12-20T12:02:00.000Z",
+  }, { leaseId: "lease-first", maxAttempts: 1 }), /WEBHOOK_ATTEMPTS_EXHAUSTED/);
+  assert.throws(() => step({ ...queued, attempts: "0" }, "claim", {
+    leaseId: "lease-coerced",
+    leaseExpiresAt: "2026-12-20T12:05:00.000Z",
+  }, { maxAttempts: 1 }), /INVALID_WEBHOOK_ATTEMPTS/);
+});
