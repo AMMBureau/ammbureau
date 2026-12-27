@@ -10,8 +10,6 @@ on:
       - "server/models/ErasurePlan.ts"
       - "server/models/ErasureReceipt.ts"
       - "scripts/append-only-evidence-registration-tests.mjs"
-      - "server/models/ErasureReceipt.ts"
-      - "scripts/append-only-evidence-registration-tests.mjs"
       - "server/models/CrossBorderTransferAssessment.ts"
       - "server/notificationOutboxLifecyclePolicy.test.mjs"
       - "server/appendOnlyRecordPolicy.test.mjs"
@@ -24,6 +22,8 @@ on:
   pull_request:
     paths:
       - "server/models/NotificationOutbox.ts"
+      - "server/models/ErasureReceipt.ts"
+      - "scripts/append-only-evidence-registration-tests.mjs"
       - "server/models/ConsentRecord.ts"
       - "server/models/DataRightsRequest.ts"
       - "server/models/ErasureLegalHold.ts"
