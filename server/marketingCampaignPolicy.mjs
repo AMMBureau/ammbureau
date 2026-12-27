@@ -122,7 +122,7 @@ export function createMarketingCampaignDraft(input) {
       return { ok: false, code: "invalid_aggregate_targeting" };
     }
     if (!validDestination(record.destinationUrl)) return { ok: false, code: "invalid_public_destination" };
-    if (!/^[A-Z]{3}$/.test(record.currency)) return { ok: false, code: "invalid_currency" };
+    if (typeof record.currency !== "string" || !/^[A-Z]{3}$/.test(record.currency)) return { ok: false, code: "invalid_currency" };
     if (!Number.isSafeInteger(record.totalBudgetMinor) || record.totalBudgetMinor < 0 ||
         !Number.isSafeInteger(record.dailyBudgetMinor) || record.dailyBudgetMinor < 0 ||
         record.dailyBudgetMinor > record.totalBudgetMinor) {
