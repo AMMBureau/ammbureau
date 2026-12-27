@@ -8,6 +8,7 @@ on:
       - "server/auditLogIntegrityPolicy.mjs"
       - "server/auditLogIntegrityPolicy.test.mjs"
       - "server/models/AuditLog.ts"
+      - "scripts/audit-log-registration-tests.mjs"
       - "server/dataRightsReviewPolicy.mjs"
       - "server/dataRightsReviewPolicy.test.mjs"
       - "server/dataRightsLifecyclePolicy.mjs"
@@ -45,6 +46,8 @@ jobs:
           node-version: 22
       - name: Test append-only audit policy and model guards
         run: node --test server/auditLogIntegrityPolicy.test.mjs
+      - name: Verify AuditLog middleware registration precedes model compilation
+        run: node --test scripts/audit-log-registration-tests.mjs
       - name: Test independent data-rights reviewer identity
         run: node --test server/dataRightsReviewPolicy.test.mjs
       - name: Test data-rights lifecycle evidence and chronology
