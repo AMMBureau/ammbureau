@@ -149,3 +149,32 @@ test("dedupe keys remain bounded and scoped for maximum-length identifiers", () 
   assert.equal(otherStore.ok, true);
   assert.notEqual(first.delivery.dedupeKey, otherStore.delivery.dedupeKey);
 });
+
+test("does not invoke Proxy get traps when snapshotting allowed topic array lengths", () => {
+  let getCalls = 0;
+  const allowedTopics = new Proxy(["order.created", "order.updated"], {
+    get(target, property, receiver) {
+      getCalls += 1;
+      return Reflect.get(target, property, receiver);
+    },
+  });
+  const result = verifyWooCommerceWebhook(
+    signedInput(),
+    context({ allowedTopics }),
+    secret,
+  );
+  assert.equal(result.ok, true);
+  assert.equal(getCalls, 0);
+});
+
+test("rejects revoked allowed-topic array proxies without leaking reflection errors", () => {
+  const { proxy, revoke } = Proxy.revocable(["order.updated"], {});
+  revoke();
+  const result = verifyWooCommerceWebhook(
+    signedInput(),
+    context({ allowedTopics: proxy }),
+    secret,
+  );
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "invalid_record_shape");
+});
