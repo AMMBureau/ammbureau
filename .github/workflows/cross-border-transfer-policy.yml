@@ -11,10 +11,6 @@ on:
       - "server/crossBorderTransferAssessmentAdapter.test.mjs"
       - "server/crossBorderTransferAssessmentModelGuards.test.mjs"
       - "server/models/CrossBorderTransferAssessment.ts"
-      - "server/crossBorderTransferAssessmentAdapter.mjs"
-      - "server/crossBorderTransferAssessmentAdapter.test.mjs"
-      - "server/crossBorderTransferAssessmentModelGuards.test.mjs"
-      - "server/models/CrossBorderTransferAssessment.ts"
       - ".github/workflows/cross-border-transfer-policy.yml"
   push:
     branches:
