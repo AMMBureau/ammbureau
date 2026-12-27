@@ -1,23 +1,28 @@
-import { assertPlainDataRecord, assertDenseDataArray } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord, assertDenseDataArray } from "./plainDataContract.mjs";
 const ADMIN = new Set(["platform_admin", "security_admin"]);
 const HASH = /^[a-f0-9]{64}$/i;
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context.auditEventId, "audit_event_id"); }
 function validNow(context) {
-  const value = context.now ?? new Date().toISOString();
-  if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW");
+  if (context.now === undefined) throw new TypeError("ACCOUNT_SECURITY_NOW_REQUIRED");
+  const value = context.now;
+  if (typeof value !== "string") throw new TypeError("INVALID_NOW");
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError("INVALID_NOW");
   return value;
 }
 function scope(account, actor) {
-  assertPlainDataRecord(account, "account");
-  assertPlainDataRecord(actor, "actor");
+  account = snapshotPlainDataRecord(account, "account");
+  actor = snapshotPlainDataRecord(actor, "actor");
   text(account.id, "account_id"); text(account.tenantId, "account_tenant_id");
   text(actor.id, "actor_id"); text(actor.tenantId, "actor_tenant_id");
   if (actor.tenantId !== account.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
+  return [account, actor];
 }
 function owner(account, actor) {
-  scope(account, actor);
+  [account, actor] = scope(account, actor);
   if (actor.id !== account.id) throw new Error("ACCOUNT_OWNER_REQUIRED");
+  return [account, actor];
 }
 function stepUp(context, now) {
   if (context.stepUpVerified !== true) throw new Error("STEP_UP_AUTH_REQUIRED");
@@ -52,9 +57,9 @@ function existingRecoveryHashes(account) {
  * secret/hash references supplied after those services have verified them.
  */
 export function revokeAccountSessions(account, actor, command, context = {}) {
-  scope(account, actor);
-  assertPlainDataRecord(command, "session_revocation_command");
-  assertPlainDataRecord(context, "security_context");
+  [account, actor] = scope(account, actor);
+  command = snapshotPlainDataRecord(command, "session_revocation_command");
+  context = snapshotPlainDataRecord(context, "security_context");
   const now = validNow(context);
   if (actor.id === account.id) stepUp(context, now);
   else {
@@ -68,9 +73,9 @@ export function revokeAccountSessions(account, actor, command, context = {}) {
 }
 
 export function completeMfaEnrollment(account, actor, command, context = {}) {
-  owner(account, actor);
-  assertPlainDataRecord(command, "mfa_enrollment_command");
-  assertPlainDataRecord(context, "security_context");
+  [account, actor] = owner(account, actor);
+  command = snapshotPlainDataRecord(command, "mfa_enrollment_command");
+  context = snapshotPlainDataRecord(context, "security_context");
   const now = validNow(context); audit(context); stepUp(context, now);
   if (account.active !== true || account.mfaEnabled === true) throw new Error("MFA_ENROLLMENT_NOT_ALLOWED");
   if (context.pendingSecretVerified !== true || context.encryptedSecretVerified !== true) throw new Error("MFA_ENROLLMENT_PROOF_REQUIRED");
@@ -87,9 +92,9 @@ export function completeMfaEnrollment(account, actor, command, context = {}) {
 }
 
 export function consumeMfaRecoveryCode(account, actor, command, context = {}) {
-  owner(account, actor);
-  assertPlainDataRecord(command, "mfa_recovery_command");
-  assertPlainDataRecord(context, "security_context");
+  [account, actor] = owner(account, actor);
+  command = snapshotPlainDataRecord(command, "mfa_recovery_command");
+  context = snapshotPlainDataRecord(context, "security_context");
   const now = validNow(context); audit(context);
   if (account.mfaEnabled !== true) throw new Error("MFA_NOT_ENABLED");
   const storedHashes = existingRecoveryHashes(account);
@@ -102,9 +107,9 @@ export function consumeMfaRecoveryCode(account, actor, command, context = {}) {
 }
 
 export function rotateMfaRecoveryCodes(account, actor, command, context = {}) {
-  owner(account, actor);
-  assertPlainDataRecord(command, "mfa_recovery_rotation_command");
-  assertPlainDataRecord(context, "security_context");
+  [account, actor] = owner(account, actor);
+  command = snapshotPlainDataRecord(command, "mfa_recovery_rotation_command");
+  context = snapshotPlainDataRecord(context, "security_context");
   const now = validNow(context); audit(context); stepUp(context, now);
   if (account.mfaEnabled !== true) throw new Error("MFA_NOT_ENABLED");
   if (context.mfaProofVerified !== true) throw new Error("MFA_PROOF_REQUIRED");
@@ -116,9 +121,9 @@ export function rotateMfaRecoveryCodes(account, actor, command, context = {}) {
 }
 
 export function disableMfa(account, actor, command, context = {}) {
-  owner(account, actor);
-  assertPlainDataRecord(command, "mfa_disable_command");
-  assertPlainDataRecord(context, "security_context");
+  [account, actor] = owner(account, actor);
+  command = snapshotPlainDataRecord(command, "mfa_disable_command");
+  context = snapshotPlainDataRecord(context, "security_context");
   const now = validNow(context); audit(context); stepUp(context, now);
   if (account.mfaEnabled !== true) throw new Error("MFA_NOT_ENABLED");
   if (context.alternateFactorVerified !== true) throw new Error("ALTERNATE_FACTOR_REQUIRED");
@@ -130,8 +135,8 @@ export function disableMfa(account, actor, command, context = {}) {
 }
 
 export function recordPasswordChange(account, actor, context = {}) {
-  owner(account, actor);
-  assertPlainDataRecord(context, "security_context");
+  [account, actor] = owner(account, actor);
+  context = snapshotPlainDataRecord(context, "security_context");
   const now = validNow(context); audit(context); stepUp(context, now);
   if (context.passwordHashUpdated !== true) throw new Error("PASSWORD_HASH_UPDATE_REQUIRED");
   return { ...account, passwordChangedAt: now, sessionVersion: sessionVersion(account),
