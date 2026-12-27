@@ -97,9 +97,7 @@ export function createDeveloperApplicationDraft(input, trustedContext) {
 
     const scopes = readUniqueStringArray(application.scopes, ALLOWED_SCOPES, 8);
     const grantTypes = readUniqueStringArray(application.grantTypes, ALLOWED_GRANTS, 3);
-    const redirectUris = Array.isArray(application.redirectUris) &&
-      application.redirectUris.length === 0 ? [] :
-      readUniqueStringArray(application.redirectUris, null, 10);
+    const redirectUris = readUniqueStringArray(application.redirectUris, null, 10);
     if (!scopes || !grantTypes || !redirectUris ||
         (Array.isArray(application.redirectUris) && redirectUris.length !== application.redirectUris.length)) {
       return { ok: false, code: "invalid_permissions_or_redirects" };
