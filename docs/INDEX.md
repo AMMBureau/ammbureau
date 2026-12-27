@@ -1,3 +1,5 @@
+- [Round602 parallel engineering programme](./ROUND602_PARALLEL_ENGINEERING_PROGRAMME_2026-12-27.md) — current parallel workstream register, verified #759/#760 merges, recovery-candidate hard holds, full-app/source boundary and production NO-GO gates.
+
 - [Round601 parallel engineering execution checkpoint](./ROUND601_PARALLEL_ENGINEERING_EXECUTION_CHECKPOINT_2026-12-27.md) — five additional merged tenant-security, member-safety, erasure, notification and audit-verification increments; post-merge CI status, held PRs and ecosystem-wide NO-GO gates.
 
 - [Round599 parallel engineering execution checkpoint](./ROUND599_PARALLEL_ENGINEERING_EXECUTION_CHECKPOINT_2026-12-27.md) — records PR #727 and #732–#739 exact-head status, completed PR #739 verification, 14 parallel delivery lanes, the missing inspected server bootstrap dependency and production NO-GO boundary.
