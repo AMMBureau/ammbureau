@@ -79,3 +79,21 @@ test("private messaging requires explicit caller time at every lifecycle boundar
   const message = { id: "m-transition-no-clock", tenantId: "tenant-1", senderId: "member-a", recipientId: "member-b", status: "queued" };
   assert.throws(() => transitionPrivateMessage(message, { type: "delivered", providerReceiptId: "receipt-1" }, { id: "worker", tenantId: "tenant-1", role: "system" }, { auditEventId: "audit-1" }), /MESSAGE_NOW_REQUIRED/);
 });
+
+
+test("message append rejects duplicate or malformed persisted participant identities", () => {
+  const valid = open();
+  const command = { messageId: "message-invalid-participants", contentRef: "opaque-ref", idempotencyKey: "idem-invalid-participants" };
+  const ctx = { ...context, blockExists: false, senderConsentActive: true, recipientConsentActive: true, rateLimitPassed: true };
+  for (const participantIds of [
+    ["member-a", "member-a"],
+    ["member-a", ""],
+    ["member-a", "   "],
+    ["member-a", 42],
+  ]) {
+    assert.throws(
+      () => appendPrivateMessage({ ...valid, participantIds }, command, alice, ctx),
+      /INVALID_(?:CONVERSATION_PARTICIPANTS|PARTICIPANT_ID)/,
+    );
+  }
+});
