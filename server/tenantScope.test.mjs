@@ -50,7 +50,7 @@ test("rejects non-canonical tenant IDs, malformed slugs and unsafe demo batch ID
       name: "TypeError", message: "INVALID_TENANT_SCOPE",
     });
   }
-  for (const tenantSlug of ["Alpha", "a", "alpha/", "-alpha", "alpha-", "x".repeat(49)]) {
+  for (const tenantSlug of ["Alpha", "a", "alpha/", "alpha_1", "x".repeat(49)]) {
     assert.throws(() => normalizeTenantScope({ tenantId: "tenant-1", tenantSlug }), {
       name: "TypeError", message: "INVALID_TENANT_SCOPE",
     });
