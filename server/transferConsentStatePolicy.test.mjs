@@ -22,6 +22,14 @@ test("rejects consent captured after the assessment was approved", () => {
   }), /TRANSFER_CONSENT_CAPTURED_AFTER_APPROVAL/);
 });
 
+test("requires an approval timestamp for every approved assessment instrument", () => {
+  for (const instrument of ["explicit-consent", "adequacy", "standard-contractual-clauses"]) {
+    assert.throws(() => assertTransferConsentLifecycle({
+      ...valid(), instrument, approvedAt: null,
+    }), /TRANSFER_CONSENT_APPROVAL_TIMESTAMP_REQUIRED/);
+  }
+});
+
 test("requires both revocation timestamp and actor for revoked consent", () => {
   assert.throws(() => assertTransferConsentLifecycle({
     ...valid(), status: "revoked", revokedAt: "2026-12-04T00:00:00.000Z",
@@ -34,32 +42,23 @@ test("requires both revocation timestamp and actor for revoked consent", () => {
 test("rejects blank and whitespace-only revocation actors", () => {
   for (const revokedBy of ["", " ", "\t\n"]) {
     assert.throws(() => assertTransferConsentLifecycle({
-      ...valid(),
-      status: "revoked",
-      revokedAt: "2026-12-04T00:00:00.000Z",
-      revokedBy,
-      assessmentStatus: "revoked",
+      ...valid(), status: "revoked", revokedAt: "2026-12-04T00:00:00.000Z",
+      revokedBy, assessmentStatus: "revoked",
     }), /TRANSFER_CONSENT_REVOKER_INVALID/);
   }
 });
 
 test("rejects revocation timestamps earlier than consent capture", () => {
   assert.throws(() => assertTransferConsentLifecycle({
-    ...valid(),
-    status: "revoked",
-    revokedAt: "2026-11-30T23:59:59.999Z",
-    revokedBy: "privacy-officer-1",
-    assessmentStatus: "revoked",
+    ...valid(), status: "revoked", revokedAt: "2026-11-30T23:59:59.999Z",
+    revokedBy: "privacy-officer-1", assessmentStatus: "revoked",
   }), /TRANSFER_CONSENT_REVOCATION_PRECEDES_CAPTURE/);
 });
 
 test("accepts revocation at the same instant as consent capture", () => {
   assert.equal(assertTransferConsentLifecycle({
-    ...valid(),
-    status: "revoked",
-    revokedAt: "2026-12-01T00:00:00.000Z",
-    revokedBy: "privacy-officer-1",
-    assessmentStatus: "revoked",
+    ...valid(), status: "revoked", revokedAt: "2026-12-01T00:00:00.000Z",
+    revokedBy: "privacy-officer-1", assessmentStatus: "revoked",
   }), true);
 });
 
@@ -73,14 +72,12 @@ test("rejects stale revocation metadata when consent is marked valid or expired"
 
 test("accepts a complete revoked consent record only after the assessment is no longer approved", () => {
   assert.equal(assertTransferConsentLifecycle({
-    ...valid(),
-    status: "revoked",
-    revokedAt: "2026-12-04T00:00:00.000Z",
-    revokedBy: "privacy-officer-1",
-    assessmentStatus: "revoked",
+    ...valid(), status: "revoked", revokedAt: "2026-12-04T00:00:00.000Z",
+    revokedBy: "privacy-officer-1", assessmentStatus: "revoked",
   }), true);
   assert.throws(() => assertTransferConsentLifecycle({
-    ...valid(), status: "revoked", revokedAt: "2026-12-04T00:00:00.000Z", revokedBy: "privacy-officer-1",
+    ...valid(), status: "revoked", revokedAt: "2026-12-04T00:00:00.000Z",
+    revokedBy: "privacy-officer-1",
   }), /TRANSFER_CONSENT_NOT_VALID_FOR_APPROVAL/);
 });
 
@@ -93,6 +90,7 @@ test("rejects malformed, inherited and accessor-backed consent state", () => {
   assert.throws(() => assertTransferConsentLifecycle(accessor), /TRANSFER_CONSENT_STATE_INVALID/);
   assert.equal(calls, 0);
 });
+
 test("uses intrinsic Date validation without invoking overridden conversion methods", () => {
   let calls = 0;
   const hostile = new Date("2026-12-01T00:00:00.000Z");
@@ -109,10 +107,7 @@ test("uses intrinsic Date validation without invoking overridden conversion meth
 
 test("uses an own-data descriptor snapshot instead of Proxy get trap values", () => {
   const revokedWithoutEvidence = {
-    ...valid(),
-    status: "revoked",
-    revokedAt: null,
-    revokedBy: null,
+    ...valid(), status: "revoked", revokedAt: null, revokedBy: null,
   };
   const deceptive = new Proxy(revokedWithoutEvidence, {
     get(target, key, receiver) {
@@ -120,10 +115,7 @@ test("uses an own-data descriptor snapshot instead of Proxy get trap values", ()
       return Reflect.get(target, key, receiver);
     },
   });
-  assert.throws(
-    () => assertTransferConsentLifecycle(deceptive),
-    /TRANSFER_CONSENT_REVOCATION_EVIDENCE_INCOMPLETE/,
-  );
+  assert.throws(() => assertTransferConsentLifecycle(deceptive), /TRANSFER_CONSENT_REVOCATION_EVIDENCE_INCOMPLETE/);
 });
 
 test("normalizes hostile Proxy reflection failures to a stable denial", () => {
@@ -139,10 +131,12 @@ test("normalizes hostile Proxy reflection failures to a stable denial", () => {
     });
   }
 });
+
 test("rejects unknown assessment states and transfer instruments", () => {
   assert.throws(() => assertTransferConsentLifecycle({ ...valid(), assessmentStatus: "approved-ish" }), /TRANSFER_CONSENT_ASSESSMENT_STATUS_INVALID/);
   assert.throws(() => assertTransferConsentLifecycle({ ...valid(), instrument: "custom-unapproved" }), /TRANSFER_CONSENT_INSTRUMENT_INVALID/);
 });
+
 test("rejects malformed or oversized revocation actor identifiers", () => {
   for (const revokedBy of [" privacy-officer", "privacy-officer ", "x".repeat(129)]) {
     assert.throws(() => assertTransferConsentLifecycle({
@@ -159,8 +153,7 @@ test("rejects control characters in transfer-consent revocation actors", () => {
     "privacy" + String.fromCharCode(127) + "officer",
   ]) {
     assert.throws(() => assertTransferConsentLifecycle({
-      ...valid(), status: "revoked",
-      revokedAt: "2026-12-04T00:00:00.000Z",
+      ...valid(), status: "revoked", revokedAt: "2026-12-04T00:00:00.000Z",
       revokedBy, assessmentStatus: "revoked",
     }), /TRANSFER_CONSENT_REVOKER_INVALID/);
   }
