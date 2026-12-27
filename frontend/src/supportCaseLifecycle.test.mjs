@@ -56,3 +56,12 @@ test("support terminal predicate rejects boxed and non-string values", () => {
   assert.equal(isSupportCaseTerminal(new String("closed")), false);
   assert.equal(isSupportCaseTerminal({ toString: () => "closed" }), false);
 });
+
+
+test("support case transitions require explicit caller time and detached inputs", () => {
+  assert.throws(() => transitionSupportCase(base(), { type: "triage" }, agent, { auditEventId: "audit-1" }), /SUPPORT_CASE_NOW_REQUIRED/);
+  let calls = 0;
+  const hostileContext = Object.defineProperty({ auditEventId: "audit-1" }, "now", { enumerable: true, get() { calls += 1; return context.now; } });
+  assert.throws(() => transitionSupportCase(base(), { type: "triage" }, agent, hostileContext), /ACCESSOR_SUPPORT_CONTEXT_REJECTED/);
+  assert.equal(calls, 0);
+});
