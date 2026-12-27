@@ -107,3 +107,21 @@ test("step-up verification timestamps require canonical UTC ISO representation",
     );
   }
 });
+
+
+test("pending MFA secret expiry requires canonical UTC ISO representation", () => {
+  for (const mfaPendingSecretExpiresAt of [
+    "2026-02-30T12:10:00.000Z",
+    "2026-12-20T12:10:00Z",
+    "2026-12-20T13:10:00.000+01:00",
+  ]) {
+    assert.throws(
+      () => completeMfaEnrollment(
+        { ...base(), mfaPendingSecretExpiresAt }, owner,
+        { mfaSecretEncrypted: "kms:ciphertext-ref", recoveryCodeHashes: hashes() },
+        { ...context, pendingSecretVerified: true, encryptedSecretVerified: true },
+      ),
+      /MFA_PENDING_SECRET_EXPIRED/,
+    );
+  }
+});
