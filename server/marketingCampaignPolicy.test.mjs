@@ -122,3 +122,24 @@ test("rejects campaign arrays with out-of-range numeric properties", () => {
   malformed.extra = "GB";
   assert.equal(createMarketingCampaignDraft(validDraft({ markets: malformed })).ok, false);
 });
+
+
+test("rejects campaign arrays whose prototype reflection trap throws", () => {
+  const hostile = new Proxy(["UG"], {
+    getPrototypeOf() { throw new Error("hostile array prototype trap"); },
+  });
+  assert.deepEqual(
+    createMarketingCampaignDraft(validDraft({ markets: hostile })),
+    { ok: false, code: "invalid_record_shape" },
+  );
+});
+
+test("rejects campaign arrays whose own-descriptor reflection trap throws", () => {
+  const hostile = new Proxy(["UG"], {
+    getOwnPropertyDescriptor() { throw new Error("hostile array descriptor trap"); },
+  });
+  assert.deepEqual(
+    createMarketingCampaignDraft(validDraft({ markets: hostile })),
+    { ok: false, code: "invalid_record_shape" },
+  );
+});
