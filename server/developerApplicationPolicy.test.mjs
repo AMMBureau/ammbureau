@@ -122,7 +122,7 @@ test("rejects sparse redirect and scope arrays", () => {
 
 test("rejects redirect URIs with backslash ambiguity or percent-encoded control bytes", () => {
   for (const uri of [
-    "https:\\\\evil.example/callback",
+    "https:\\evil.example/callback",
     "https://partner.example/callback%0d%0aLocation:%20https://evil.example",
     "https://partner.example/callback%00",
     "https://partner.example/callback%7F",
