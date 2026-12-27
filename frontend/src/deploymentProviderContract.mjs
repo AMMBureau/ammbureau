@@ -164,9 +164,11 @@ export function isSecretReference(value) {
   if (typeof value !== "string" || value.length > MAX_REFERENCE_LENGTH ||
       !value.startsWith("secret://") || !REFERENCE.test(value)) return false;
   const segments = value.slice("secret://".length).split("/");
-  // A valid reference must include tenant, environment and at least one
-  // resource path segment; a tenant/environment prefix alone is incomplete.
-  return segments.length >= 3 && segments.every((segment) =>
+  // Match the deployment-plan contract: tenant and environment scope must be
+  // canonical, followed by at least one bounded resource path segment.
+  if (segments.length < 3 || !/^[A-Za-z0-9_-]+$/.test(segments[0]) ||
+      !ENVIRONMENTS.has(segments[1])) return false;
+  return segments.slice(2).every((segment) =>
     segment.length > 0 && segment.length <= 128 && segment !== "." && segment !== ".."
   );
 }
