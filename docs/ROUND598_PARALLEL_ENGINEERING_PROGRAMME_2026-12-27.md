@@ -141,3 +141,19 @@ Production remains **NO-GO**.
 PR #712 is open: `security(outbox): protect lease expiry from query updates`. A follow-up review found that the newly introduced `emailLeaseExpiresAt` field also needed to be included in the Mongoose query-update and rename protection set. The PR adds regression tests for attempted `$set`, `$unset` and `$rename` mutation. It must not be merged until all exact-head checks pass.
 
 **Current production decision: NO-GO.** Outbox worker atomicity, schema migration for pre-existing processing records, durable provider delivery, authenticated routes, full tenant/runtime verification, and the remaining programme gates are outstanding.
+
+
+## Verified follow-up — PRs #712–#713
+
+**Updated canonical main baseline:** `6372f527f98b7bb39e3428bbfee4d55dfd391de1`
+
+| PR | Result | Scope and evidence boundary |
+|---|---|---|
+| #712 | Merged as `886c534d01be4524d96ddf408c5af1eff9431eaf` | Adds `emailLeaseExpiresAt` to the notification outbox lifecycle query-update protection set. Regression tests cover attempted `$set`, `$unset` and `$rename` mutation. All five exact-head checks passed. This closes a query-update bypass but does not add atomic worker claims or provider delivery. |
+| #713 | Merged as `6372f527f98b7bb39e3428bbfee4d55dfd391de1` | Records verified programme progress through PR #711, including the #710 server outbox transitions and #711 erasure-preview approval bounds. All three required exact-head checks passed. |
+
+### Outbox rollout caveats
+
+The lease-expiry field is now part of the persisted processing-state invariant and protected from query-based lifecycle mutation. Before any deployment, existing `processing` records without expiry evidence need an explicit migration or safe requeue plan, and any worker must use a tenant-scoped atomic compare-and-set. Do not deploy the pure transition helper as if it were a complete worker.
+
+**Production remains NO-GO.** No production notification worker, durable provider delivery, end-to-end privacy executor, or complete authenticated runtime is certified.
