@@ -87,8 +87,8 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
     case "retry":
       system(actor);
       if (record.status !== "processing" || record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id || timestamp(record.lease.expiresAt, "lease_expires_at") <= timestamp(now, "now")) throw new Error("WEBHOOK_LEASE_INVALID");
-      const limit = attemptLimit(context.maxAttempts);
-      if (record.attempts >= limit) throw new Error("WEBHOOK_ATTEMPTS_EXHAUSTED");
+      const retryLimit = attemptLimit(context.maxAttempts);
+      if (record.attempts >= retryLimit) throw new Error("WEBHOOK_ATTEMPTS_EXHAUSTED");
       text(command.failureCode, "failure_code");
       if (timestamp(command.nextAttemptAt, "next_attempt_at") <= timestamp(now, "now")) throw new Error("INVALID_RETRY_TIME");
       next.status = "retryable"; next.failureCode = command.failureCode; next.nextAttemptAt = command.nextAttemptAt; next.lease = null; break;
