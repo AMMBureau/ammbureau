@@ -1,3 +1,4 @@
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
 const STATUSES = new Set(["draft", "open", "paid", "partially_refunded", "refunded", "disputed", "void", "overdue"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
@@ -10,7 +11,9 @@ function money(value, field) { if (!Number.isSafeInteger(value) || value < 0) th
  * belong to trusted server services. Amounts are integer minor units.
  */
 export function transitionInvoice(invoice, event, context = {}) {
-  if (!invoice || typeof invoice !== "object" || Array.isArray(invoice)) throw new TypeError("INVALID_INVOICE");
+  invoice = snapshotPlainDataRecord(invoice, "invoice");
+  event = snapshotPlainDataRecord(event, "invoice_event");
+  context = snapshotPlainDataRecord(context, "invoice_context");
   for (const key of ["id", "tenantId", "memberId", "currency", "status"]) text(invoice[key], key);
   if (!/^[A-Z]{3}$/.test(invoice.currency)) throw new Error("INVALID_CURRENCY");
   if (!STATUSES.has(invoice.status)) throw new Error("INVALID_INVOICE_STATUS");
@@ -30,8 +33,10 @@ export function transitionInvoice(invoice, event, context = {}) {
   } else if (event.type === "mark-overdue") {
     if (context.actorRole !== "system") throw new Error("SYSTEM_ACTOR_REQUIRED");
   }
-  const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  if (context.now === undefined) throw new TypeError("INVOICE_NOW_REQUIRED");
+  const now = context.now;
+  const parsedNow = Date.parse(now);
+  if (typeof now !== "string" || !Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
   const next = { ...invoice, updatedAt: now, lastProviderEventId: event.id, lastAuditEventId: context.auditEventId };
   switch (event.type) {
     case "issue":
