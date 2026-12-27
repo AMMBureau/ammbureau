@@ -62,7 +62,10 @@ function get_option( $name, $fallback = false ) {
  * @return string
  */
 function esc_html( $value ) {
-	return htmlspecialchars( (string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
+	if ( ! is_string( $value ) ) {
+		throw new TypeError( 'esc_html test stub expects a string.' );
+	}
+	return htmlspecialchars( $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' );
 }
 
 /**
@@ -182,4 +185,37 @@ if ( ! is_array( $metadata ) || 'ammb-connect/portal' !== $metadata['name'] || '
 	exit( 1 );
 }
 
-echo "AMMB Connect bootstrap and Gutenberg block smoke tests passed.\n";
+// Block and shortcode attributes are untrusted; arrays/objects must never reach escaping APIs.
+$invalid_attributes_output = \\AMMB\\Connect\\Plugin::render_shortcode(
+	array(
+		'title'   => array( 'unexpected' ),
+		'message' => new stdClass(),
+		'label'   => array( 'unexpected' ),
+	)
+);
+if (
+	false === strpos( $invalid_attributes_output, '<h2>Africa Muslim Marriage Bureau</h2>' ) ||
+	false === strpos( $invalid_attributes_output, 'AMMB is developing a trusted, consent-led marriage-introduction ecosystem.' ) ||
+	false === strpos( $invalid_attributes_output, '>Visit AMMB</a>' )
+) {
+	error_log( 'AMMB Connect did not replace non-string public attributes with safe defaults.' );
+	exit( 1 );
+}
+
+$oversized_attributes_output = \\AMMB\\Connect\\Plugin::render_block(
+	array(
+		'title'   => str_repeat( 'A', 241 ),
+		'message' => str_repeat( 'B', 1201 ),
+		'label'   => str_repeat( 'C', 121 ),
+	)
+);
+if (
+	false === strpos( $oversized_attributes_output, '<h2>Africa Muslim Marriage Bureau</h2>' ) ||
+	false === strpos( $oversized_attributes_output, 'AMMB is developing a trusted, consent-led marriage-introduction ecosystem.' ) ||
+	false === strpos( $oversized_attributes_output, '>Visit AMMB</a>' )
+) {
+	error_log( 'AMMB Connect did not bound oversized public attributes.' );
+	exit( 1 );
+}
+
+echo "AMMB Connect bootstrap, Gutenberg block and attribute-boundary smoke tests passed.\\n";
