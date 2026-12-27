@@ -32,12 +32,13 @@ function assertPlainDataRecord(value, code) {
   }
 }
 
-function readDenseDataArray(value, code) {
+function readDenseDataArray(value, code, maxLength = 64) {
   try {
     if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new TypeError(code);
     const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
     if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
-        !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0) throw new TypeError(code);
+        !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0 ||
+        lengthDescriptor.value > maxLength) throw new TypeError(code);
     const length = lengthDescriptor.value;
     const keys = Reflect.ownKeys(value);
     const result = [];
@@ -61,7 +62,7 @@ export function validateProviderAdapter(adapter) {
   requireText(adapter.id, "provider_id");
   if (adapter.id.length > 64 || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(adapter.id)) throw new TypeError("INVALID_PROVIDER_ID");
   if (adapter.apiVersion !== 1) throw new Error("UNSUPPORTED_ADAPTER_API_VERSION");
-  const capabilities = readDenseDataArray(adapter.capabilities, "ADAPTER_CAPABILITIES_REQUIRED");
+  const capabilities = readDenseDataArray(adapter.capabilities, "ADAPTER_CAPABILITIES_REQUIRED", CAPABILITIES.size);
   if (capabilities.length === 0) throw new Error("ADAPTER_CAPABILITIES_REQUIRED");
   const unique = [...new Set(capabilities)];
   if (unique.length !== capabilities.length || unique.some((item) => !CAPABILITIES.has(item))) {
@@ -89,7 +90,7 @@ export function createDeploymentPlan(input, adapter, context = {}) {
   if (!ENVIRONMENTS.has(input.environment)) throw new Error("INVALID_ENVIRONMENT");
   const requested = input.requiredCapabilities === undefined
     ? ["deploy"]
-    : [...new Set(readDenseDataArray(input.requiredCapabilities, "INVALID_REQUIRED_CAPABILITIES"))];
+    : [...new Set(readDenseDataArray(input.requiredCapabilities, "INVALID_REQUIRED_CAPABILITIES", CAPABILITIES.size))];
   if (requested.some((item) => !CAPABILITIES.has(item)) || !requested.includes("deploy")) throw new Error("INVALID_REQUIRED_CAPABILITIES");
   const missing = requested.filter((item) => !provider.capabilities.includes(item));
   if (missing.length) throw new Error("PROVIDER_CAPABILITY_MISSING");
@@ -99,6 +100,7 @@ export function createDeploymentPlan(input, adapter, context = {}) {
   if (!references || typeof references !== "object" || Array.isArray(references)) throw new TypeError("INVALID_CONFIGURATION_REFERENCES");
   const safeReferences = Object.create(null);
   const referenceDescriptors = Object.getOwnPropertyDescriptors(references);
+  if (Object.keys(referenceDescriptors).length > 64) throw new Error("TOO_MANY_CONFIGURATION_REFERENCES");
   for (const [key, descriptor] of Object.entries(referenceDescriptors)) {
     if (!Object.hasOwn(descriptor, "value")) throw new Error("RAW_SECRET_OR_INVALID_REFERENCE");
     const value = descriptor.value;
