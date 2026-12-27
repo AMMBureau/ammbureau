@@ -1,3 +1,29 @@
+## Round623 — current implementation boundary and AMG security increment — 27 December 2026
+
+### Fresh canonical-main source boundary check
+- Root `package.json`: absent.
+- Root `src/App.tsx`: absent.
+- Integrated `server/index.ts`: absent.
+- `frontend/package.json` and `frontend/package-lock.json`: present; this is the isolated frontend workspace, not a root full-application dependency graph.
+- `frontend/README.md` explicitly describes the workspace as a navigation/accessibility preview, not the recovered complete Round23 application or a production-ready frontend.
+
+### Verified new delivery
+- PR #828 merged at `22d01a43680321d8508e2df115b98d98b7fbff61`: AMG campaign policy now rejects non-string currency before regular-expression validation, preventing hostile coercion hooks; regression coverage includes hostile array Proxy prototype and descriptor reflection.
+- Exact-head AMG policy contracts, frontend build/tests and all three recovery-governance jobs passed for PR #828 head `3deaa4bbe7f298a2f116a40445c92d274ac1ca02` (runs 52160896275, 52160896290, 52160896349).
+- Post-merge recovery governance, AMG policy and frontend build/tests all completed successfully for merge commit `22d01a43680321d8508e2df115b98d98b7fbff61` (runs 52160959414, 52160959415, 52160959429).
+- PR #829 merged at `b9f94de4c1c857614d3015878c9ab35760d45d4f`, recording Round623 and reconciling the AMG status and documentation index.
+
+### Programme boundary and open gates
+The AMG increment is a pure policy validation improvement. It does not implement campaign persistence, authenticated tenant authorization, approval/separation of duties, audit/outbox, provider delivery or budget execution.
+
+The full authenticated application, complete backend bootstrap/routes/services/workers, reproducible root build, live MongoDB/API/browser acceptance, MAC vault-backed provisioning, MAD lifecycle, data-rights execution, audit transactions, transfer-egress enforcement and production deployment remain unaccepted. Continue independent source-backed work in parallel, preserve recovery candidate hard holds, and do not synthesize missing application source.
+
+The 97-requirement register remains **UNVERIFIED — NOT ACCEPTED**; production remains **NO-GO**.
+
+See [Round623 AMG campaign input integrity](./ROUND623_AMG_CAMPAIGN_INPUT_INTEGRITY_2026-12-27.md) and [PR #828](https://github.com/AMMBureau/ammbureau/pull/828).
+
+---
+
 ## Round596 — live whole-ecosystem audit and parallel remediation checkpoint — 24 December 2026
 
 [Round596 report](./ROUND596_LIVE_WHOLE_ECOSYSTEM_AUDIT_AND_PARALLEL_REMEDIATION_2026-12-24.md) follows merged PR #593 (tenant-query RegExp validation; three reported exact-head workflows passed) and PR #595 (global research refresh; docs-only). It records the 18-domain research baseline, 16 delivery tracks, current frontend preview versus full application boundary, partial modules, held recovery PRs #37/#43/#59/#60/#149 and the open critical dependencies #6/#91/#160/#32/#47/#420/#453. Root full-app build, authenticated routes/workers, live runtime, MAC/MAD and production acceptance remain unverified. All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**; production remains **NO-GO**.
