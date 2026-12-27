@@ -60,7 +60,7 @@ function readUniqueStringArray(value, allowed, maxItems) {
 
 function isSafeRedirectUri(value, environment) {
   if (typeof value !== "string" || value.length > 2048 || value !== value.trim() ||
-      value.includes("*") || value.includes("\\") || /[\u0000-\u0020\u007f]/.test(value) || /%(?:0[0-9a-f]|1[0-9a-f]|7f)/i.test(value)) return false;
+      value.includes("*") || value.includes("\\") || /[\u0000-\u0020\u007f]/.test(value) || /%(?:0[0-9a-f]|1[0-9a-f]|5c|7f)/i.test(value)) return false;
   try {
     const url = new URL(value);
     if (url.username || url.password || url.hash || url.search) return false;
