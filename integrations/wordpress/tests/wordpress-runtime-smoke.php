@@ -111,31 +111,54 @@ if (
 	false !== strpos( $unsafe_block_output, '<script>' ) ||
 	false !== strpos( $unsafe_block_output, '<iframe' ) ||
 	false !== strpos( $unsafe_block_output, '<svg' ) ||
-	false === strpos( $unsafe_block_output, '&lt;script&gt;' )
+	false === strpos( $unsafe_block_output, '&lt;script&gt;' ) ||
+	false === strpos( $unsafe_block_output, '&lt;iframe' )
 ) {
 	fwrite( STDERR, "AMMB Connect Gutenberg server rendering did not escape hostile values.\n" );
 	exit( 1 );
 }
 
-// Invalid types, control characters and oversized public text must use safe defaults.
-$invalid_text_cases = array(
+// Invalid title, message and label values must fall back independently.
+$invalid_title_cases = array(
 	array( 'title' => array( 'unexpected' ), 'message' => 'safe', 'label' => 'safe' ),
 	array( 'title' => "bad\x00title", 'message' => 'safe', 'label' => 'safe' ),
 	array( 'title' => str_repeat( 'x', 241 ), 'message' => 'safe', 'label' => 'safe' ),
-	array( 'title' => 'safe', 'message' => str_repeat( 'm', 1201 ), 'label' => 'safe' ),
-	array( 'title' => 'safe', 'message' => 'safe', 'label' => str_repeat( 'l', 121 ) ),
 );
-foreach ( $invalid_text_cases as $invalid_attributes ) {
+foreach ( $invalid_title_cases as $invalid_attributes ) {
 	$normalized_output = \AMMB\Connect\Plugin::render_shortcode( $invalid_attributes );
-	if (
-		false === strpos( $normalized_output, '<h2>Africa Muslim Marriage Bureau</h2>' ) &&
-		( isset( $invalid_attributes['title'] ) && ( ! is_string( $invalid_attributes['title'] ) || strlen( $invalid_attributes['title'] ) > 240 || false !== strpos( $invalid_attributes['title'], "\x00" ) ) )
-	) {
+	if ( false === strpos( $normalized_output, '<h2>Africa Muslim Marriage Bureau</h2>' ) ) {
 		fwrite( STDERR, "AMMB Connect did not fall back from invalid title text.\n" );
 		exit( 1 );
 	}
-	if ( false !== strpos( $normalized_output, '<iframe' ) || false !== strpos( $normalized_output, '<script>' ) ) {
-		fwrite( STDERR, "AMMB Connect emitted unsafe markup while normalizing public text.\n" );
+}
+
+$default_message = 'AMMB is developing a trusted, consent-led marriage-introduction ecosystem. Member services are not yet available through this website.';
+$invalid_message_cases = array(
+	array( 'title' => 'safe', 'message' => array( 'unexpected' ), 'label' => 'safe' ),
+	array( 'title' => 'safe', 'message' => "bad\x01message", 'label' => 'safe' ),
+	array( 'title' => 'safe', 'message' => str_repeat( 'm', 1201 ), 'label' => 'safe' ),
+);
+foreach ( $invalid_message_cases as $invalid_attributes ) {
+	$normalized_output = \AMMB\Connect\Plugin::render_shortcode( $invalid_attributes );
+	if ( false === strpos( $normalized_output, esc_html( $default_message ) ) ) {
+		fwrite( STDERR, "AMMB Connect did not fall back from invalid message text.\n" );
+		exit( 1 );
+	}
+}
+
+update_option(
+	\AMMB\Connect\Plugin::OPTION_NAME,
+	array( 'portal_url' => 'https://portal.ammb.example/members' )
+);
+$invalid_label_cases = array(
+	array( 'title' => 'safe', 'message' => 'safe', 'label' => array( 'unexpected' ) ),
+	array( 'title' => 'safe', 'message' => 'safe', 'label' => "bad\x7Flabel" ),
+	array( 'title' => 'safe', 'message' => 'safe', 'label' => str_repeat( 'l', 121 ) ),
+);
+foreach ( $invalid_label_cases as $invalid_attributes ) {
+	$normalized_output = \AMMB\Connect\Plugin::render_shortcode( $invalid_attributes );
+	if ( false === strpos( $normalized_output, '>Visit AMMB</a>' ) ) {
+		fwrite( STDERR, "AMMB Connect did not fall back from invalid link-label text.\n" );
 		exit( 1 );
 	}
 }
