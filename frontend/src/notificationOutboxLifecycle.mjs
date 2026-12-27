@@ -80,11 +80,12 @@ export function claimNotification(record, workerId, options = {}) {
 }
 
 export function completeNotification(record, workerId, providerMessageId, options = {}) {
-  assertPlainDataRecord(record, "notification");
-  assertPlainDataRecord(options, "options");
+  record = snapshotPlainDataRecord(record, "notification");
+  options = snapshotPlainDataRecord(options, "options");
   requireText(providerMessageId, "provider_message_id");
   requireText(workerId, "worker_id");
-  const now = options.now ?? new Date().toISOString();
+  if (options.now === undefined) throw new TypeError("NOTIFICATION_OUTBOX_NOW_REQUIRED");
+  const now = options.now;
   requireLease(record, workerId, now);
   return {
     ...record,
@@ -97,11 +98,12 @@ export function completeNotification(record, workerId, providerMessageId, option
 }
 
 export function failNotification(record, workerId, errorCode, options = {}) {
-  assertPlainDataRecord(record, "notification");
-  assertPlainDataRecord(options, "options");
+  record = snapshotPlainDataRecord(record, "notification");
+  options = snapshotPlainDataRecord(options, "options");
   requireText(errorCode, "error_code");
   requireText(workerId, "worker_id");
-  const now = options.now ?? new Date().toISOString();
+  if (options.now === undefined) throw new TypeError("NOTIFICATION_OUTBOX_NOW_REQUIRED");
+  const now = options.now;
   requireLease(record, workerId, now);
   const attempts = attemptCount(record.attempts, "attempts", 1);
   const { maxAttempts, baseDelayMs, maxDelayMs } = retryPolicy(options);
