@@ -101,6 +101,16 @@ test("rejects malformed, inherited, accessor-backed and hostile Proxy records", 
   assert.equal(getterCalls, 0);
   const proxy = new Proxy(validInput(), { ownKeys() { throw new Error("hostile"); } });
   assert.equal(createDeveloperApplicationDraft(proxy, context()).ok, false);
+  let arrayGetterCalls = 0;
+  const redirectArray = ["https://partner.example/callback"];
+  Object.defineProperty(redirectArray, "0", {
+    enumerable: true, configurable: true,
+    get() { arrayGetterCalls += 1; return "https://partner.example/callback"; },
+  });
+  assert.equal(createDeveloperApplicationDraft(validInput({
+    environment: "production", redirectUris: redirectArray,
+  }), context()).ok, false);
+  assert.equal(arrayGetterCalls, 0);
 });
 
 test("rejects sparse redirect and scope arrays", () => {
