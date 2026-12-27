@@ -12,7 +12,7 @@ const NotificationOutboxSchema = new Schema({
   readAt: Date,
   emailStatus: { type: String, enum: ['pending', 'processing', 'sent', 'skipped', 'failed'], default: 'pending', index: true },
   emailAttempts: { type: Number, default: 0 }, emailLastAttemptAt: Date,
-  emailLeaseToken: { type: String, maxlength: 64 }, emailSentAt: Date, emailNextAttemptAt: Date,
+  emailLeaseToken: { type: String, maxlength: 64 }, emailLeaseExpiresAt: Date, emailSentAt: Date, emailNextAttemptAt: Date,
   emailErrorCode: { type: String, maxlength: 80 },
   isDemoData: { type: Boolean, default: false, index: true }, demoBatchId: { type: String, index: true },
 }, { timestamps: true });
