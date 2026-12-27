@@ -1,3 +1,5 @@
+- [Round623 AMG campaign input integrity hardening](./ROUND623_AMG_CAMPAIGN_INPUT_INTEGRITY_2026-12-27.md) — PR #828 merged; non-string currency coercion and hostile array Proxy reflection regression coverage, exact-head CI evidence and remaining AMG operational gates.
+
 - [Round605 parallel engineering checkpoint](./ROUND605_PARALLEL_ENGINEERING_CHECKPOINT_2026-12-27.md) — PR #764 append-only erasure-receipt guard, 18 parallel workstreams, recovery holds and production NO-GO boundary.
 
 - [Round602 parallel engineering programme](./ROUND602_PARALLEL_ENGINEERING_PROGRAMME_2026-12-27.md) — current parallel workstream register, verified #759/#760 merges, recovery-candidate hard holds, full-app/source boundary and production NO-GO gates.
@@ -10,7 +12,7 @@
 
 - [Round597 parallel engineering continuation](./ROUND597_PARALLEL_ENGINEERING_CONTINUATION_2026-12-27.md) — merged AMG and transfer-consent increments, WordPress candidate CI status, 249-entry Discover preview boundary, parallel delivery tracks and release holds.
 
-- [AMG implementation status](./marketing/AMG_IMPLEMENTATION_STATUS.md) — manual campaign-draft policy candidate, strict aggregate-only targeting boundary, CI tests and outstanding identity/tenant/audit/approval/provider gates.
+- [AMG implementation status](./marketing/AMG_IMPLEMENTATION_STATUS.md) — manual campaign-draft policy merged in PR #828, strict aggregate-only targeting boundary, security regression coverage and outstanding identity/tenant/audit/approval/provider gates.
 
 ## Round596 — live whole-ecosystem audit and parallel remediation checkpoint (24 December 2026)
 - [Round596 report](./ROUND596_LIVE_WHOLE_ECOSYSTEM_AUDIT_AND_PARALLEL_REMEDIATION_2026-12-24.md) — current PR #593/#595 merge evidence, 18-domain research baseline, 16 delivery tracks, preview/full-app implementation boundary, open recovery holds, critical issue dependencies and production NO-GO gate.
