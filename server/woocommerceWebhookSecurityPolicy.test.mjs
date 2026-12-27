@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { verifyWooCommerceWebhook } from "./woocommerceWebhookSecurityPolicy.mjs";
 
 const secret = "test-only-secret-material-with-32-bytes-minimum";
@@ -16,7 +16,7 @@ const context = (overrides = {}) => ({
 const signedInput = (overrides = {}) => {
   const body = overrides.rawBody ?? rawBody;
   return {
-    signature: createHmac("sha256", secret).update(body, "utf8").digest("base64"),
+    signature: createHmac("sha256", secret).update(body).digest("base64"),
     deliveryId: "delivery-501",
     topic: "order.updated",
     source: "https://shop.example.com/",
@@ -43,6 +43,23 @@ test("rejects altered body, signature and malformed base64", () => {
   assert.equal(verifyWooCommerceWebhook({ ...signed, rawBody: rawBody + " " }, context(), secret).code, "signature_mismatch");
   assert.equal(verifyWooCommerceWebhook({ ...signed, signature: "A".repeat(44) }, context(), secret).ok, false);
   assert.equal(verifyWooCommerceWebhook({ ...signed, signature: "not-base64" }, context(), secret).code, "invalid_signature_format");
+});
+
+test("verifies the exact bytes of a raw Buffer without decoding or JSON reserialization", () => {
+  const exactBytes = Buffer.from([0x7b, 0x22, 0x78, 0x22, 0x3a, 0xff, 0x7d]);
+  const signed = signedInput({ rawBody: exactBytes });
+  const result = verifyWooCommerceWebhook(signed, context(), secret);
+  assert.equal(result.ok, true);
+  assert.equal(result.delivery.bodySha256, createHash("sha256").update(exactBytes).digest("hex"));
+
+  const changedBytes = Buffer.from(exactBytes);
+  changedBytes[5] = 0xfe;
+  assert.equal(verifyWooCommerceWebhook({ ...signed, rawBody: changedBytes }, context(), secret).code, "signature_mismatch");
+});
+
+test("rejects unsupported raw body representations and oversized Buffer payloads", () => {
+  assert.equal(verifyWooCommerceWebhook(signedInput({ rawBody: new Uint8Array([1, 2, 3]) }), context(), secret).code, "invalid_body");
+  assert.equal(verifyWooCommerceWebhook(signedInput({ rawBody: Buffer.alloc(1_048_577) }), context(), secret).code, "invalid_body");
 });
 
 test("rejects tenant/store origin substitution and unregistered topics", () => {
@@ -131,4 +148,33 @@ test("dedupe keys remain bounded and scoped for maximum-length identifiers", () 
   );
   assert.equal(otherStore.ok, true);
   assert.notEqual(first.delivery.dedupeKey, otherStore.delivery.dedupeKey);
+});
+
+test("does not invoke Proxy get traps when snapshotting allowed topic array lengths", () => {
+  let getCalls = 0;
+  const allowedTopics = new Proxy(["order.created", "order.updated"], {
+    get(target, property, receiver) {
+      getCalls += 1;
+      return Reflect.get(target, property, receiver);
+    },
+  });
+  const result = verifyWooCommerceWebhook(
+    signedInput(),
+    context({ allowedTopics }),
+    secret,
+  );
+  assert.equal(result.ok, true);
+  assert.equal(getCalls, 0);
+});
+
+test("rejects revoked allowed-topic array proxies without leaking reflection errors", () => {
+  const { proxy, revoke } = Proxy.revocable(["order.updated"], {});
+  revoke();
+  const result = verifyWooCommerceWebhook(
+    signedInput(),
+    context({ allowedTopics: proxy }),
+    secret,
+  );
+  assert.equal(result.ok, false);
+  assert.equal(result.code, "invalid_record_shape");
 });

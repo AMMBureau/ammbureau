@@ -37,12 +37,20 @@ function isIdentifier(value) {
 }
 
 function readAllowedTopics(value) {
-  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype || value.length < 1 || value.length > ALLOWED_TOPICS.size) return null;
+  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return null;
+  // Do not read array.length through property access: allowedTopics may be
+  // supplied by an untrusted adapter and a Proxy get trap must not execute.
+  const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
+  if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+      !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 1 ||
+      lengthDescriptor.value > ALLOWED_TOPICS.size) return null;
+  const length = lengthDescriptor.value;
   const keys = Reflect.ownKeys(value);
-  if (keys.length !== value.length + 1 ||
-      keys.some((key) => key !== "length" && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) return null;
+  if (keys.length !== length + 1 ||
+      keys.some((key) => key !== "length" &&
+        (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length))) return null;
   const result = [];
-  for (let index = 0; index < value.length; index += 1) {
+  for (let index = 0; index < length; index += 1) {
     const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
     if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) return null;
     const topic = descriptor.value;
@@ -69,6 +77,11 @@ function normalizeHttpsOrigin(value, allowLocalHttp) {
 /**
  * Verify a native WooCommerce webhook delivery without persisting its payload.
  *
+ * Pass the untouched Node Buffer from the HTTP raw-body middleware when
+ * available. Buffer input is copied and signed/hashed byte-for-byte; the
+ * string form remains supported for existing callers and is UTF-8 encoded.
+ * Never parse and re-serialize JSON before calling this policy.
+ *
  * The secret must be supplied in memory by the MAC-controlled secret adapter.
  * This function verifies authenticity and tenant/store binding only. A durable
  * unique constraint on dedupeKey is still required to prevent replay and make
@@ -81,9 +94,17 @@ export function verifyWooCommerceWebhook(input, trustedStoreContext, secret) {
     if (!headers || !context) return { ok: false, code: "invalid_record_shape" };
     if (!isIdentifier(context.tenantId) || !isIdentifier(context.storeId) ||
         !isIdentifier(headers.deliveryId)) return { ok: false, code: "invalid_identity" };
-    if (typeof headers.rawBody !== "string" || Buffer.byteLength(headers.rawBody, "utf8") > MAX_BODY_BYTES) {
+
+    let rawBody;
+    if (typeof headers.rawBody === "string") {
+      rawBody = Buffer.from(headers.rawBody, "utf8");
+    } else if (Buffer.isBuffer(headers.rawBody)) {
+      rawBody = Buffer.from(headers.rawBody);
+    } else {
       return { ok: false, code: "invalid_body" };
     }
+    if (rawBody.byteLength > MAX_BODY_BYTES) return { ok: false, code: "invalid_body" };
+
     if (typeof secret !== "string" || Buffer.byteLength(secret, "utf8") < 32 || Buffer.byteLength(secret, "utf8") > 4096) {
       return { ok: false, code: "invalid_secret" };
     }
@@ -114,7 +135,7 @@ export function verifyWooCommerceWebhook(input, trustedStoreContext, secret) {
     if (suppliedSignature.length !== 32 || suppliedSignature.toString("base64") !== headers.signature) {
       return { ok: false, code: "invalid_signature_format" };
     }
-    const expectedSignature = createHmac("sha256", secret).update(headers.rawBody, "utf8").digest();
+    const expectedSignature = createHmac("sha256", secret).update(rawBody).digest();
     if (!timingSafeEqual(suppliedSignature, expectedSignature)) {
       return { ok: false, code: "signature_mismatch" };
     }
@@ -128,7 +149,7 @@ export function verifyWooCommerceWebhook(input, trustedStoreContext, secret) {
       dedupeKey: "woocommerce:" + createHash("sha256")
         .update(JSON.stringify([context.tenantId, context.storeId, headers.deliveryId]), "utf8")
         .digest("hex"),
-      bodySha256: createHash("sha256").update(headers.rawBody, "utf8").digest("hex"),
+      bodySha256: createHash("sha256").update(rawBody).digest("hex"),
     });
     return { ok: true, delivery };
   } catch {

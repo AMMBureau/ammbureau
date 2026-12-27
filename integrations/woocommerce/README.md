@@ -4,7 +4,7 @@ This directory begins the first-party WooCommerce integration track. The current
 
 ## Current increment
 
-- Verifies WooCommerce's Base64 HMAC-SHA256 signature over the exact raw request body.
+- Verifies WooCommerce's Base64 HMAC-SHA256 signature over the exact raw request body bytes. Pass the untouched Node Buffer from raw-body middleware; UTF-8 string input remains supported for compatibility. Never parse and re-serialize JSON before verification.
 - Uses constant-time signature comparison.
 - Requires a trusted store registry context for tenant ID, store ID, origin, environment and allowed event topics.
 - Rejects unregistered event topics, mismatched store origins, weak secrets, malformed delivery IDs, oversized bodies and hostile object/array shapes.

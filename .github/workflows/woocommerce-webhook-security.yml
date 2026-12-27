@@ -1,0 +1,36 @@
+name: WooCommerce webhook security policy
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "server/woocommerceWebhookSecurityPolicy.mjs"
+      - "server/woocommerceWebhookSecurityPolicy.test.mjs"
+      - ".github/workflows/woocommerce-webhook-security.yml"
+  push:
+    branches:
+      - main
+      - "integrations/**"
+      - "security/**"
+    paths:
+      - "server/woocommerceWebhookSecurityPolicy.mjs"
+      - "server/woocommerceWebhookSecurityPolicy.test.mjs"
+      - ".github/workflows/woocommerce-webhook-security.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  webhook-security-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run WooCommerce webhook security policy tests
+        run: node --test server/woocommerceWebhookSecurityPolicy.test.mjs
