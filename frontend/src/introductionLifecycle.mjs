@@ -1,4 +1,4 @@
-import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
+import { assertPlainDataRecord, snapshotPlainDataRecord } from "./plainDataContract.mjs";
 
 const PARTICIPANT_STATUSES = new Set(["requested", "accepted", "meeting-proposed", "meeting-confirmed"]);
 const TERMINAL_STATUSES = new Set(["declined", "withdrawn", "cancelled", "completed"]);
