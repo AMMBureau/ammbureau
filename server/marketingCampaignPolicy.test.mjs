@@ -143,3 +143,16 @@ test("rejects campaign arrays whose own-descriptor reflection trap throws", () =
     { ok: false, code: "invalid_record_shape" },
   );
 });
+
+
+test("rejects non-string campaign currencies without invoking coercion hooks", () => {
+  let coercionCalls = 0;
+  const currency = {
+    toString() { coercionCalls += 1; throw new Error("currency coercion must not run"); },
+  };
+  assert.deepEqual(
+    createMarketingCampaignDraft(validDraft({ currency })),
+    { ok: false, code: "invalid_currency" },
+  );
+  assert.equal(coercionCalls, 0);
+});
