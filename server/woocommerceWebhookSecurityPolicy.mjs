@@ -37,12 +37,20 @@ function isIdentifier(value) {
 }
 
 function readAllowedTopics(value) {
-  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype || value.length < 1 || value.length > ALLOWED_TOPICS.size) return null;
+  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return null;
+  // Do not read array.length through property access: allowedTopics may be
+  // supplied by an untrusted adapter and a Proxy get trap must not execute.
+  const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
+  if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+      !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 1 ||
+      lengthDescriptor.value > ALLOWED_TOPICS.size) return null;
+  const length = lengthDescriptor.value;
   const keys = Reflect.ownKeys(value);
-  if (keys.length !== value.length + 1 ||
-      keys.some((key) => key !== "length" && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) return null;
+  if (keys.length !== length + 1 ||
+      keys.some((key) => key !== "length" &&
+        (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length))) return null;
   const result = [];
-  for (let index = 0; index < value.length; index += 1) {
+  for (let index = 0; index < length; index += 1) {
     const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
     if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) return null;
     const topic = descriptor.value;
