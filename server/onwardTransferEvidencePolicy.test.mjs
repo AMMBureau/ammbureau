@@ -88,3 +88,33 @@ test("cross-border assessment model guards legacy update query middleware", asyn
   assert.match(source, /for \(const operation of \['update', 'updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace'\] as const\)/);
   assert.match(source, /CROSSBORDERTRANSFERASSESSMENT_LIFECYCLE_QUERY_MUTATION_FORBIDDEN/);
 });
+
+
+test("rejects ASCII control bytes and DEL in every onward-transfer text field", () => {
+  const fields = [
+    "destinationCountry", "recipientId", "instrument", "legalBasis",
+    "legalRuleSetVersion", "safeguardEvidenceId", "approvedBy",
+  ];
+  for (const field of fields) {
+    for (const control of [String.fromCharCode(0), String.fromCharCode(10), String.fromCharCode(127)]) {
+      assert.throws(
+        () => assertOnwardTransferEvidence([{ ...edge(), [field]: "safe" + control + "value" }], "UG"),
+        /ONWARD_TRANSFER_.*_INVALID/,
+      );
+    }
+  }
+  assert.throws(() => assertOnwardTransferEvidence([{
+    ...edge(),
+    requiresExplicitConsent: true,
+    consentRecordId: "safe" + String.fromCharCode(10) + "value",
+    consentNoticeVersion: "notice-1",
+    consentCapturedAt: "2026-12-09T12:00:00.000Z",
+  }], "UG"), /ONWARD_TRANSFER_.*_INVALID/);
+  assert.throws(() => assertOnwardTransferEvidence([{
+    ...edge(),
+    requiresExplicitConsent: true,
+    consentRecordId: "consent-1",
+    consentNoticeVersion: "safe" + String.fromCharCode(127) + "value",
+    consentCapturedAt: "2026-12-09T12:00:00.000Z",
+  }], "UG"), /ONWARD_TRANSFER_.*_INVALID/);
+});
