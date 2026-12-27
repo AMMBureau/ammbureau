@@ -1,0 +1,51 @@
+name: Audit integrity and data-rights policy tests
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "server/auditLogIntegrityPolicy.mjs"
+      - "server/auditLogIntegrityPolicy.test.mjs"
+      - "server/models/AuditLog.ts"
+      - "server/dataRightsReviewPolicy.mjs"
+      - "server/dataRightsReviewPolicy.test.mjs"
+      - "server/dataRightsLifecyclePolicy.mjs"
+      - "server/dataRightsLifecyclePolicy.test.mjs"
+      - ".github/workflows/audit-data-rights-policy.yml"
+  push:
+    branches:
+      - main
+      - "security/**"
+      - "privacy/**"
+      - "ci/**"
+    paths:
+      - "server/auditLogIntegrityPolicy.mjs"
+      - "server/auditLogIntegrityPolicy.test.mjs"
+      - "server/models/AuditLog.ts"
+      - "server/dataRightsReviewPolicy.mjs"
+      - "server/dataRightsReviewPolicy.test.mjs"
+      - "server/dataRightsLifecyclePolicy.mjs"
+      - "server/dataRightsLifecyclePolicy.test.mjs"
+      - ".github/workflows/audit-data-rights-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit-and-data-rights-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test append-only audit policy and model guards
+        run: node --test server/auditLogIntegrityPolicy.test.mjs
+      - name: Test independent data-rights reviewer identity
+        run: node --test server/dataRightsReviewPolicy.test.mjs
+      - name: Test data-rights lifecycle evidence and chronology
+        run: node --test server/dataRightsLifecyclePolicy.test.mjs
