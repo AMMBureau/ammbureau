@@ -350,3 +350,24 @@ test("deployment plan and provider identifiers are bounded and canonical", () =>
     ...production, changeWindowId: "x".repeat(129),
   }), /INVALID_CHANGE_WINDOW_ID/);
 });
+
+test("provider capability arrays are bounded before iteration", () => {
+  const oversized = [];
+  oversized.length = 1000;
+  assert.throws(() => validateProviderAdapter({
+    ...adapter, capabilities: oversized,
+  }), /ADAPTER_CAPABILITIES_REQUIRED/);
+  assert.throws(() => createDeploymentPlan(input({
+    requiredCapabilities: oversized,
+  }), adapter), /INVALID_REQUIRED_CAPABILITIES/);
+});
+
+test("deployment configuration reference maps have a bounded entry count", () => {
+  const references = {};
+  for (let index = 0; index < 65; index += 1) {
+    references["CONFIG_" + index] = "config://tenant-1/staging/value-" + index;
+  }
+  assert.throws(() => createDeploymentPlan(input({
+    configurationReferences: references,
+  }), adapter), /TOO_MANY_CONFIGURATION_REFERENCES/);
+});
