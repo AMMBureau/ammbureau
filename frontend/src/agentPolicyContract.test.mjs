@@ -255,3 +255,15 @@ test("revoked agent policy Proxy records and arrays fail closed", () => {
   revokedTools.revoke();
   assert.equal(evaluateAgentAction(action(), { ...policy(), allowedTools: revokedTools.proxy }, context).reason, "INVALID_POLICY");
 });
+
+
+test("approval policy requires caller-supplied canonical UTC time instead of machine clock", () => {
+  const proposed = action({ toolName: "introduction.create", risk: "privileged", idempotencyKey: "once" });
+  const approval = {
+    status: "approved", requestId: "request-1", tenantId: "tenant-a", actorId: "agent-a",
+    toolName: "introduction.create", risk: "privileged", idempotencyKey: "once",
+    approvedBy: "human-reviewer", expiresAt: "2026-12-20T13:00:00.000Z",
+  };
+  assert.equal(evaluateAgentAction(proposed, policy(), { auditEventId: "audit-1", remainingBudget: 10, approval }).reason,
+    "APPROVAL_EXPIRED_OR_INVALID");
+});
