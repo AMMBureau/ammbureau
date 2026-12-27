@@ -171,6 +171,17 @@ test("lease tokens and provider error codes reject embedded ASCII control charac
 });
 
 
+test("query updates cannot mutate or rename the persisted lease expiry", () => {
+  for (const update of [
+    { $set: { emailLeaseExpiresAt: new Date("2026-12-26T12:00:30.000Z") } },
+    { $unset: { emailLeaseExpiresAt: 1 } },
+    { $rename: { emailLastAttemptAt: "emailLeaseExpiresAt" } },
+  ]) {
+    assert.throws(() => assertNoNotificationOutboxLifecycleQueryUpdate(update),
+      /NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN/);
+  }
+});
+
 test("processing outbox records require a valid lease expiry and other states forbid it", () => {
   assert.throws(() => assertNotificationOutboxLifecycle({
     ...base, emailStatus: "processing", emailLeaseToken: "lease-1",

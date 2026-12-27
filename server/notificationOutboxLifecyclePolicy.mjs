@@ -1,4 +1,4 @@
-const PROTECTED = new Set(["emailStatus","emailAttempts","emailLastAttemptAt","emailLeaseToken","emailSentAt","emailNextAttemptAt","emailErrorCode"]);
+const PROTECTED = new Set(["emailStatus","emailAttempts","emailLastAttemptAt","emailLeaseToken","emailLeaseExpiresAt","emailSentAt","emailNextAttemptAt","emailErrorCode"]);
 const STATUSES = new Set(["pending","processing","sent","skipped","failed"]);
 function plain(value){
  if(!value||typeof value!=="object"||Array.isArray(value))return false;
