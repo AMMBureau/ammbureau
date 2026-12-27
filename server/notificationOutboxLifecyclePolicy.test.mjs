@@ -156,3 +156,16 @@ test("outbox error codes match persisted schema bounds and canonical whitespace"
     ...base, emailStatus: "failed", emailErrorCode: "SMTP_TEMPORARY",
   }), true);
 });
+
+test("lease tokens and provider error codes reject embedded ASCII control characters", () => {
+  for (const emailLeaseToken of ["lease" + String.fromCharCode(0) + "x", "lease" + String.fromCharCode(127) + "x"]) {
+    assert.throws(() => assertNotificationOutboxLifecycle({
+      ...base, emailStatus: "processing", emailLeaseToken,
+    }), /NOTIFICATION_OUTBOX_LEASE_TOKEN_INVALID/);
+  }
+  for (const emailErrorCode of ["SMTP" + String.fromCharCode(10) + "TEMPORARY", "SMTP" + String.fromCharCode(127) + "TEMPORARY"]) {
+    assert.throws(() => assertNotificationOutboxLifecycle({
+      ...base, emailStatus: "failed", emailErrorCode,
+    }), /NOTIFICATION_OUTBOX_ERROR_CODE_INVALID/);
+  }
+});
