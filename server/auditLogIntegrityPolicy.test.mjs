@@ -32,6 +32,7 @@ test("audit model registers append-only middleware for every query mutation and 
   const { readFile } = await import("node:fs/promises");
   const source = await readFile(new URL("./models/AuditLog.ts", import.meta.url), "utf8");
   for (const operation of [
+    "update",
     "updateOne",
     "updateMany",
     "findOneAndUpdate",
