@@ -10,7 +10,13 @@ function timestamp(value, field) {
   if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError(`INVALID_${field.toUpperCase()}`);
   return parsed;
 }
-function time(context) { const value = context.now ?? new Date().toISOString(); timestamp(value, "now"); return value; }
+function time(context) {
+  // Intake and worker transitions are pure state-machine operations. Require
+  // the caller to supply trusted canonical time; never read the host clock.
+  if (context.now === undefined) throw new TypeError("WEBHOOK_NOW_REQUIRED");
+  timestamp(context.now, "now");
+  return context.now;
+}
 
 /**
  * Provider webhook inbox state machine. Signature verification, raw-body
