@@ -214,3 +214,21 @@ test("webhook intake and every worker transition require explicit caller time", 
   const second = receive({ now: new Date("2026-12-20T12:00:00.000Z").toISOString() });
   assert.deepEqual(first, second);
 });
+
+
+test("webhook worker transitions require a non-empty immutable worker identity", () => {
+  const queued = receive();
+  for (const id of [undefined, "", "   ", 42]) {
+    const actor = { tenantId: "tenant-1", role: "integration-worker" };
+    if (id !== undefined) actor.id = id;
+    assert.throws(
+      () => transitionProviderWebhook(
+        queued,
+        { type: "claim", leaseId: "lease-invalid-worker", leaseExpiresAt: "2026-12-20T12:05:00.000Z" },
+        actor,
+        { ...ctx, maxAttempts: 3 },
+      ),
+      /INVALID_ACTOR_ID/,
+    );
+  }
+});
