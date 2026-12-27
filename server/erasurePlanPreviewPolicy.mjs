@@ -29,6 +29,14 @@ function readData(record,key,errorCode="ERASURE_PLAN_FIELD_INVALID"){
  return descriptorValue.value;
 }
 function validDate(value){if(!isDate(value))return false;try{return Number.isFinite(Date.prototype.getTime.call(value));}catch{return false;}}
+function validIdentity(value) {
+ if (typeof value !== "string" || value.length === 0 || value.length > 128 || value.trim() !== value) return false;
+ for (const character of value) {
+  const code = character.codePointAt(0);
+  if (code <= 31 || code === 127) return false;
+ }
+ return true;
+}
 export function assertErasurePlanPreviewOnly(record){
  if(!plain(record))throw new TypeError("ERASURE_PLAN_RECORD_INVALID");
  assertOnlyKeys(record, EXECUTION_FIELDS, "ERASURE_PLAN_RECORD_FIELDS_INVALID");
@@ -49,7 +57,7 @@ export function assertErasurePlanPreviewOnly(record){
    assertOnlyKeys(approval, new Set(["approverId", "approvedAt"]), "ERASURE_PLAN_APPROVAL_FIELDS_INVALID");
    const approverId=readData(approval,"approverId","ERASURE_PLAN_APPROVAL_FIELD_INVALID");
    const approvedAt=readData(approval,"approvedAt","ERASURE_PLAN_APPROVAL_FIELD_INVALID");
-   if(typeof approverId!=="string"||!approverId.trim()||!validDate(approvedAt))throw new Error("ERASURE_PLAN_APPROVAL_EVIDENCE_INVALID");
+   if(!validIdentity(approverId)||!validDate(approvedAt))throw new Error("ERASURE_PLAN_APPROVAL_EVIDENCE_INVALID");
   }
  }
  return true;
