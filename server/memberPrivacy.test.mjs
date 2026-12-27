@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { projectDiscoverableMember } from "./memberPrivacy.mjs";
+import { projectDiscoverableMember, escapeDiscoveryFilter } from "./memberPrivacy.mjs";
 
 function eligibleMember() {
   return {
@@ -110,4 +110,85 @@ test("hostile structured visibility key inspection denies legacy fallback", () =
     discoveryFieldVisibility: visibility,
   };
   assert.equal(Object.hasOwn(projectDiscoverableMember(member), "bio"), false);
+});
+
+
+test("discovery exposes only the explicit allowlist and only opted-in fields", () => {
+  const member = {
+    ...eligibleMember(),
+    email: "private@example.test",
+    phone: "+0000000000",
+    accountId: "internal-account",
+    passwordHash: "never-expose",
+    country: "Spain",
+    region: "Madrid",
+    language: "English",
+    bio: "A short introduction",
+    discoveryFieldVisibility: { age: true, country: true, bio: true },
+  };
+  assert.deepEqual(projectDiscoverableMember(member), {
+    _id: "projection-member",
+    displayName: "Member",
+    age: 30,
+    country: "Spain",
+    bio: "A short introduction",
+  });
+});
+
+test("discovery denies malformed structured visibility rather than falling back to legacy consent", () => {
+  const member = {
+    ...eligibleMember(),
+    bio: "Private unless explicitly opted in",
+    discoveryBioVisible: true,
+    discoveryFieldVisibility: null,
+  };
+  assert.deepEqual(projectDiscoverableMember(member), {
+    _id: "projection-member",
+    displayName: "Member",
+  });
+});
+
+test("legacy visibility flags apply only when structured visibility is absent", () => {
+  const member = { ...eligibleMember(), bio: "Visible by legacy opt-in", discoveryBioVisible: true };
+  delete member.discoveryFieldVisibility;
+  assert.deepEqual(projectDiscoverableMember(member), {
+    _id: "projection-member",
+    displayName: "Member",
+    bio: "Visible by legacy opt-in",
+  });
+});
+
+test("discovery denies accessor-backed and inherited field visibility settings", () => {
+  let getterCalls = 0;
+  const accessorVisibility = {};
+  Object.defineProperty(accessorVisibility, "age", {
+    enumerable: true,
+    get() { getterCalls += 1; return true; },
+  });
+  assert.deepEqual(projectDiscoverableMember({
+    ...eligibleMember(), discoveryFieldVisibility: accessorVisibility,
+  }), { _id: "projection-member", displayName: "Member" });
+  assert.equal(getterCalls, 0);
+
+  const inheritedVisibility = Object.create({ age: true });
+  assert.deepEqual(projectDiscoverableMember({
+    ...eligibleMember(), discoveryFieldVisibility: inheritedVisibility,
+  }), { _id: "projection-member", displayName: "Member" });
+});
+
+test("discovery validates opted-in values and omits malformed or oversized fields", () => {
+  const projected = projectDiscoverableMember({
+    ...eligibleMember(),
+    age: 17,
+    country: "x".repeat(81),
+    bio: 42,
+    discoveryFieldVisibility: { age: true, country: true, bio: true },
+  });
+  assert.deepEqual(projected, { _id: "projection-member", displayName: "Member" });
+});
+
+test("discovery filter escaping quotes every regular-expression metacharacter", () => {
+  const input = ".*+?^${}()|[]\\";
+  assert.equal(escapeDiscoveryFilter(input), "\\.\\*\\+\\?\\^\\$\\{\\}\\(\\)\\|\\[\\]\\\\");
+  assert.throws(() => escapeDiscoveryFilter(42), /DISCOVERY_FILTER_MUST_BE_STRING/);
 });
