@@ -67,7 +67,7 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
       next.status = "processed"; next.processedAt = now; next.domainReceiptRef = command.domainReceiptRef; next.lease = null; break;
     case "retry":
       system(actor);
-      if (record.status !== "processing" || record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id) throw new Error("WEBHOOK_LEASE_INVALID");
+      if (record.status !== "processing" || record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id || timestamp(record.lease.expiresAt, "lease_expires_at") <= timestamp(now, "now")) throw new Error("WEBHOOK_LEASE_INVALID");
       if (!Number.isInteger(context.maxAttempts) || record.attempts >= context.maxAttempts) throw new Error("WEBHOOK_ATTEMPTS_EXHAUSTED");
       text(command.failureCode, "failure_code");
       if (timestamp(command.nextAttemptAt, "next_attempt_at") <= timestamp(now, "now")) throw new Error("INVALID_RETRY_TIME");
@@ -75,7 +75,7 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
     case "dead-letter":
       system(actor);
       if (!["queued", "retryable", "processing"].includes(record.status)) throw new Error("WEBHOOK_DEAD_LETTER_NOT_ALLOWED");
-      if (record.status === "processing" && (record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id)) throw new Error("WEBHOOK_LEASE_INVALID");
+      if (record.status === "processing" && (record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id || timestamp(record.lease.expiresAt, "lease_expires_at") <= timestamp(now, "now"))) throw new Error("WEBHOOK_LEASE_INVALID");
       text(command.reasonCode, "reason_code");
       next.status = "dead_letter"; next.deadLetterReason = command.reasonCode; next.deadLetteredAt = now; next.lease = null; break;
     default: throw new Error("UNKNOWN_WEBHOOK_COMMAND");
