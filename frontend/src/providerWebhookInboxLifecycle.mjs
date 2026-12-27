@@ -4,6 +4,14 @@ const TERMINAL = new Set(["processed", "dead_letter"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
 function system(actor) { if (!actor || !SYSTEM.has(actor.role)) throw new Error("INTEGRATION_WORKER_REQUIRED"); text(actor.id, "actor_id"); }
+function attempts(value) {
+  if (!Number.isSafeInteger(value) || value < 0) throw new TypeError("INVALID_WEBHOOK_ATTEMPTS");
+  return value;
+}
+function attemptLimit(value) {
+  if (!Number.isSafeInteger(value) || value < 1) throw new TypeError("INVALID_WEBHOOK_MAX_ATTEMPTS");
+  return value;
+}
 function timestamp(value, field) {
   if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
   const parsed = Date.parse(value);
@@ -48,6 +56,10 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
   actor = snapshotPlainDataRecord(actor, "actor");
   context = snapshotPlainDataRecord(context, "context");
   for (const key of ["id", "provider", "providerEventId", "tenantId", "eventType", "status", "idempotencyKey"]) text(record[key], key);
+  // Persisted records are untrusted at this boundary. Do not let strings,
+  // fractions, negatives or unsafe integers alter retry accounting through
+  // JavaScript addition or comparison coercion.
+  attempts(record.attempts);
   if (record.lease !== null && record.lease !== undefined) {
     record.lease = snapshotPlainDataRecord(record.lease, "webhook_lease");
   }
@@ -63,7 +75,8 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
       if (timestamp(record.nextAttemptAt, "next_attempt_at") > timestamp(now, "now")) throw new Error("WEBHOOK_RETRY_NOT_DUE");
       text(command.leaseId, "lease_id");
       if (timestamp(command.leaseExpiresAt, "lease_expires_at") <= timestamp(now, "now")) throw new Error("INVALID_WEBHOOK_LEASE");
-      if (!Number.isInteger(context.maxAttempts) || context.maxAttempts < 1 || record.attempts >= context.maxAttempts) throw new Error("WEBHOOK_ATTEMPTS_EXHAUSTED");
+      const limit = attemptLimit(context.maxAttempts);
+      if (record.attempts >= limit) throw new Error("WEBHOOK_ATTEMPTS_EXHAUSTED");
       next.status = "processing"; next.attempts = record.attempts + 1;
       next.lease = { id: command.leaseId, workerId: actor.id, expiresAt: command.leaseExpiresAt }; break;
     case "complete":
@@ -74,7 +87,8 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
     case "retry":
       system(actor);
       if (record.status !== "processing" || record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id || timestamp(record.lease.expiresAt, "lease_expires_at") <= timestamp(now, "now")) throw new Error("WEBHOOK_LEASE_INVALID");
-      if (!Number.isInteger(context.maxAttempts) || record.attempts >= context.maxAttempts) throw new Error("WEBHOOK_ATTEMPTS_EXHAUSTED");
+      const limit = attemptLimit(context.maxAttempts);
+      if (record.attempts >= limit) throw new Error("WEBHOOK_ATTEMPTS_EXHAUSTED");
       text(command.failureCode, "failure_code");
       if (timestamp(command.nextAttemptAt, "next_attempt_at") <= timestamp(now, "now")) throw new Error("INVALID_RETRY_TIME");
       next.status = "retryable"; next.failureCode = command.failureCode; next.nextAttemptAt = command.nextAttemptAt; next.lease = null; break;
