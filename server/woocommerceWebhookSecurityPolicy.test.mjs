@@ -32,7 +32,7 @@ test("verifies native WooCommerce HMAC and binds delivery to trusted store conte
   assert.equal(result.delivery.storeId, "store-1");
   assert.equal(result.delivery.topic, "order.updated");
   assert.match(result.delivery.dedupeKey, /^woocommerce:[a-f0-9]{64}$/);
-  assert.equal(result.delivery.dedupeKey.length, 75);
+  assert.equal(result.delivery.dedupeKey.length, 76);
   assert.match(result.delivery.bodySha256, /^[a-f0-9]{64}$/);
   assert.equal(Object.isFrozen(result.delivery), true);
   assert.equal(Object.hasOwn(result.delivery, "rawBody"), false);
@@ -114,7 +114,7 @@ test("dedupe keys remain bounded and scoped for maximum-length identifiers", () 
   const longInput = signedInput({ deliveryId: "d".repeat(128) });
   const first = verifyWooCommerceWebhook(longInput, longContext, secret);
   assert.equal(first.ok, true);
-  assert.equal(first.delivery.dedupeKey.length, 75);
+  assert.equal(first.delivery.dedupeKey.length, 76);
 
   const otherTenant = verifyWooCommerceWebhook(
     longInput,
