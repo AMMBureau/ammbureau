@@ -1,3 +1,5 @@
+- [AMG implementation status](./marketing/AMG_IMPLEMENTATION_STATUS.md) — manual campaign-draft policy candidate, strict aggregate-only targeting boundary, CI tests and outstanding identity/tenant/audit/approval/provider gates.
+
 ## Round596 — live whole-ecosystem audit and parallel remediation checkpoint (24 December 2026)
 - [Round596 report](./ROUND596_LIVE_WHOLE_ECOSYSTEM_AUDIT_AND_PARALLEL_REMEDIATION_2026-12-24.md) — current PR #593/#595 merge evidence, 18-domain research baseline, 16 delivery tracks, preview/full-app implementation boundary, open recovery holds, critical issue dependencies and production NO-GO gate.
 
