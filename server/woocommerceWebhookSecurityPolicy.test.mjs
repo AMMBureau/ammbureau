@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { verifyWooCommerceWebhook } from "./woocommerceWebhookSecurityPolicy.mjs";
 
 const secret = "test-only-secret-material-with-32-bytes-minimum";
@@ -50,7 +50,7 @@ test("verifies the exact bytes of a raw Buffer without decoding or JSON reserial
   const signed = signedInput({ rawBody: exactBytes });
   const result = verifyWooCommerceWebhook(signed, context(), secret);
   assert.equal(result.ok, true);
-  assert.equal(result.delivery.bodySha256, (await import("node:crypto")).createHash("sha256").update(exactBytes).digest("hex"));
+  assert.equal(result.delivery.bodySha256, createHash("sha256").update(exactBytes).digest("hex"));
 
   const changedBytes = Buffer.from(exactBytes);
   changedBytes[5] = 0xfe;
