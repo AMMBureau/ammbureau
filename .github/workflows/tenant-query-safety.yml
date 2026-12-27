@@ -54,6 +54,8 @@ on:
       - 'server/memberPrivacy.d.mts'
       - 'scripts/member-privacy-projection-tests.mjs'
       - 'server/models/**'
+      - 'server/auditLogIntegrityPolicy.mjs'
+      - 'server/auditLogIntegrityPolicy.test.mjs'
       - 'server/crossBorderTransferPolicy.mjs'
       - 'server/crossBorderTransferPolicy.test.mjs'
       - 'server/crossBorderTransferAssessmentAdapter.mjs'
