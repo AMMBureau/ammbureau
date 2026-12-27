@@ -30,9 +30,9 @@ $cases = array(
 foreach ( $cases as $index => $case ) {
 	$actual = $normalize( $case[0] );
 	if ( $actual !== $case[1] ) {
-		fwrite( STDERR, sprintf( "Case %d failed: expected %s, got %s\n", $index, var_export( $case[1], true ), var_export( $actual, true ) ) );
+		echo sprintf( 'Case %d failed.' . PHP_EOL, $index );
 		exit( 1 );
 	}
 }
 
-echo "AMMB Connect public text normalization: " . count( $cases ) . " cases passed.\n";
+echo 'AMMB Connect public text normalization: ' . count( $cases ) . ' cases passed.' . PHP_EOL;
