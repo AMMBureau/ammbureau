@@ -223,3 +223,17 @@ PR #723 is open: `security(outbox): bound notification retry backoff`. It caps c
 ## Production gate
 
 Production remains NO-GO. These changes strengthen policy boundaries only; live notification delivery, webhook receipt/replay protection, privacy execution, authenticated runtime integration, MAC vault/provider orchestration, and full deployment acceptance remain outstanding.
+
+
+## Verified continuation — PRs #723 and #725
+
+**Updated canonical main baseline:** `8170cbbbc8679253210c5362b9996e239806de0a`
+
+| PR | Result | Scope and evidence boundary |
+|---|---|---|
+| #723 | Merged as `9642fda8a1a7459e9657fbca4169d778069a35bd` | Notification outbox retry policy now rejects base or maximum retry delays above 30 days, in addition to safe-integer and ordering validation. Regression tests cover excessive base and maximum delays. This is pure retry-transition policy, not a durable worker or provider delivery runtime. |
+| #725 | Merged as `8170cbbbc8679253210c5362b9996e239806de0a` | MAC deployment configuration and secret-reference validation now caps references at 512 characters, caps path segments at 128 characters, and rejects empty, dot and dot-dot path segments. Regression tests cover overlong references and traversal-shaped segments. All five exact-head checks passed: tenant isolation/privacy contracts, recovery documentation invariants, frontend build, Round118/Round123 artifact integrity, and frontend navigation tests. This is reference validation only, not a secret vault, retrieval API, provider adapter, environment sync or deployment executor. |
+
+## Production gate — reaffirmed
+
+Production remains **NO-GO**. The above policy hardening does not complete the MAC vault/provider lifecycle, atomic notification worker, durable WooCommerce receiver, authenticated application runtime, privacy execution, historical source reconciliation, or full ecosystem acceptance. Keep these delivery lanes open and report implementation evidence separately from policy-only progress.
