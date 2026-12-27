@@ -1,0 +1,38 @@
+name: Provider webhook inbox lifecycle policy
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "frontend/src/plainDataContract.mjs"
+      - "frontend/src/providerWebhookInboxLifecycle.mjs"
+      - "frontend/src/providerWebhookInboxLifecycle.test.mjs"
+      - ".github/workflows/provider-webhook-inbox-policy.yml"
+  push:
+    branches:
+      - main
+      - "frontend/**"
+      - "security/**"
+    paths:
+      - "frontend/src/plainDataContract.mjs"
+      - "frontend/src/providerWebhookInboxLifecycle.mjs"
+      - "frontend/src/providerWebhookInboxLifecycle.test.mjs"
+      - ".github/workflows/provider-webhook-inbox-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  provider-webhook-inbox-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run provider webhook inbox lifecycle tests
+        run: node --test frontend/src/providerWebhookInboxLifecycle.test.mjs

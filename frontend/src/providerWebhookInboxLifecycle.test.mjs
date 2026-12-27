@@ -101,3 +101,65 @@ test("webhook lifecycle requires canonical UTC timestamps for intake and transit
   }
   assert.throws(() => step(queued, "claim", { leaseId: "lease-1", leaseExpiresAt: "2026-12-20T12:05:00Z" }, { maxAttempts: 3 }), /INVALID_LEASE_EXPIRES_AT/);
 });
+
+
+test("webhook inbox snapshots Proxy records, commands, actors, contexts and nested leases", () => {
+  let getCalls = 0;
+  const hostile = (value) => new Proxy(value, {
+    get(target, property, receiver) {
+      getCalls += 1;
+      return Reflect.get(target, property, receiver);
+    },
+  });
+
+  const received = receiveProviderWebhook(hostile(input()), hostile({ ...ctx }));
+  assert.equal(received.status, "queued");
+
+  const queued = receive();
+  const claimed = step(queued, "claim", {
+    leaseId: "lease-1",
+    leaseExpiresAt: "2026-12-20T12:05:00.000Z",
+  }, { maxAttempts: 3 });
+  const record = hostile({ ...claimed, lease: hostile({ ...claimed.lease }) });
+  const completed = transitionProviderWebhook(
+    record,
+    hostile({ type: "complete", domainReceiptRef: "receipt-proxy-safe" }),
+    hostile({ ...worker }),
+    hostile({ ...ctx, leaseId: "lease-1" }),
+  );
+  assert.equal(completed.status, "processed");
+  assert.equal(completed.domainReceiptRef, "receipt-proxy-safe");
+  assert.equal(completed.lease, null);
+  assert.equal(getCalls, 0);
+});
+
+test("webhook inbox rejects revoked record and nested lease proxies with stable errors", () => {
+  const revokedRecord = Proxy.revocable(receive(), {});
+  revokedRecord.revoke();
+  assert.throws(
+    () => transitionProviderWebhook(
+      revokedRecord.proxy,
+      { type: "dead-letter", reasonCode: "INVALID" },
+      worker,
+      ctx,
+    ),
+    /INVALID_WEBHOOK_RECORD_RECORD/,
+  );
+
+  const queued = receive();
+  const claimed = step(queued, "claim", {
+    leaseId: "lease-1",
+    leaseExpiresAt: "2026-12-20T12:05:00.000Z",
+  }, { maxAttempts: 3 });
+  const revokedLease = Proxy.revocable({ ...claimed.lease }, {});
+  revokedLease.revoke();
+  assert.throws(
+    () => transitionProviderWebhook(
+      { ...claimed, lease: revokedLease.proxy },
+      { type: "complete", domainReceiptRef: "receipt-1" },
+      worker,
+      { ...ctx, leaseId: "lease-1" },
+    ),
+    /INVALID_WEBHOOK_LEASE_RECORD/,
+  );
+});

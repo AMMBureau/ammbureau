@@ -1,4 +1,4 @@
-import { assertPlainDataRecord } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
 const SYSTEM = new Set(["system", "integration-worker"]);
 const TERMINAL = new Set(["processed", "dead_letter"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
@@ -18,8 +18,8 @@ function time(context) { const value = context.now ?? new Date().toISOString(); 
  * transaction/outbox writes must be performed by the authenticated server.
  */
 export function receiveProviderWebhook(input, context = {}) {
-  assertPlainDataRecord(input, "webhook");
-  assertPlainDataRecord(context, "context");
+  input = snapshotPlainDataRecord(input, "webhook");
+  context = snapshotPlainDataRecord(context, "context");
   for (const key of ["provider", "providerEventId", "tenantId", "eventType", "payloadHash", "idempotencyKey"]) text(input[key], key);
   if (context.signatureVerified !== true) throw new Error("PROVIDER_SIGNATURE_NOT_VERIFIED");
   if (context.providerAllowed !== true) throw new Error("PROVIDER_NOT_ALLOWED");
@@ -37,12 +37,14 @@ export function receiveProviderWebhook(input, context = {}) {
   };
 }
 export function transitionProviderWebhook(record, command, actor, context = {}) {
-  assertPlainDataRecord(record, "webhook_record");
-  assertPlainDataRecord(command, "command");
-  assertPlainDataRecord(actor, "actor");
-  assertPlainDataRecord(context, "context");
+  record = snapshotPlainDataRecord(record, "webhook_record");
+  command = snapshotPlainDataRecord(command, "command");
+  actor = snapshotPlainDataRecord(actor, "actor");
+  context = snapshotPlainDataRecord(context, "context");
   for (const key of ["id", "provider", "providerEventId", "tenantId", "eventType", "status", "idempotencyKey"]) text(record[key], key);
-  if (record.lease !== null && record.lease !== undefined) assertPlainDataRecord(record.lease, "webhook_lease");
+  if (record.lease !== null && record.lease !== undefined) {
+    record.lease = snapshotPlainDataRecord(record.lease, "webhook_lease");
+  }
   text(actor?.tenantId, "actor_tenant_id");
   if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   audit(context);
