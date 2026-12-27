@@ -143,7 +143,7 @@ test("processing lease tokens match the persisted schema bounds", () => {
     }), /NOTIFICATION_OUTBOX_LEASE_TOKEN_INVALID/);
   }
   assert.equal(assertNotificationOutboxLifecycle({
-    ...base, emailStatus: "processing", emailLeaseToken: "lease-1",
+    ...base, emailStatus: "processing", emailLeaseToken: "lease-1", emailLeaseExpiresAt: new Date("2026-12-26T12:00:30.000Z"),
   }), true);
 });
 test("outbox error codes match persisted schema bounds and canonical whitespace", () => {
