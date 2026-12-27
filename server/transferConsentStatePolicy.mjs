@@ -15,13 +15,10 @@ function record(value) {
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
         throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
       }
-      // Read the descriptor value, never the source object: Proxy get traps must
-      // not be able to substitute consent status or timestamps after validation.
       snapshot[key] = descriptor.value;
     }
     return snapshot;
   } catch {
-    // Normalize hostile Proxy reflection traps to a stable, fail-closed denial.
     throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
   }
 }
@@ -72,9 +69,13 @@ export function assertTransferConsentLifecycle(input) {
     throw new Error("TRANSFER_CONSENT_REVOCATION_STATE_MISMATCH");
   }
 
+  if (value.assessmentStatus === "approved" && approvedAt === null) {
+    throw new Error("TRANSFER_CONSENT_APPROVAL_TIMESTAMP_REQUIRED");
+  }
+
   if (value.assessmentStatus === "approved" && value.instrument === "explicit-consent") {
     if (value.status !== "valid") throw new Error("TRANSFER_CONSENT_NOT_VALID_FOR_APPROVAL");
-    if (approvedAt === null || capturedAt > approvedAt) {
+    if (capturedAt > approvedAt) {
       throw new Error("TRANSFER_CONSENT_CAPTURED_AFTER_APPROVAL");
     }
   }
