@@ -72,9 +72,13 @@ export function assertTransferConsentLifecycle(input) {
     throw new Error("TRANSFER_CONSENT_REVOCATION_STATE_MISMATCH");
   }
 
+  if (value.assessmentStatus === "approved" && approvedAt === null) {
+    throw new Error("TRANSFER_CONSENT_APPROVAL_TIMESTAMP_REQUIRED");
+  }
+
   if (value.assessmentStatus === "approved" && value.instrument === "explicit-consent") {
     if (value.status !== "valid") throw new Error("TRANSFER_CONSENT_NOT_VALID_FOR_APPROVAL");
-    if (approvedAt === null || capturedAt > approvedAt) {
+    if (capturedAt > approvedAt) {
       throw new Error("TRANSFER_CONSENT_CAPTURED_AFTER_APPROVAL");
     }
   }

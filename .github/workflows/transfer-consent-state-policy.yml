@@ -1,0 +1,35 @@
+name: Transfer consent state policy
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "server/transferConsentStatePolicy.mjs"
+      - "server/transferConsentStatePolicy.test.mjs"
+      - ".github/workflows/transfer-consent-state-policy.yml"
+  push:
+    branches:
+      - main
+      - "security/**"
+    paths:
+      - "server/transferConsentStatePolicy.mjs"
+      - "server/transferConsentStatePolicy.test.mjs"
+      - ".github/workflows/transfer-consent-state-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  transfer-consent-state-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run transfer consent state policy tests
+        run: node --test server/transferConsentStatePolicy.test.mjs
