@@ -44,7 +44,7 @@ function ownDataEntries(value) {
   return entries;
 }
 
-export function hasUnsafeTenantAggregation(pipeline) {
+function inspectTenantAggregation(pipeline) {
   const active = new Set();
   const inspect = (value) => {
     if (typeof value === 'function') return true;
@@ -151,7 +151,7 @@ function hasNestedProtectedField(value, allowRootProtectedFields = false, seen =
 }
 
 /** Root $setOnInsert protected fields are accepted only for middleware stamping. */
-export function hasUnsafeTenantUpdate(update) {
+function inspectTenantUpdate(update) {
   if (!isPlainRecord(update)) return update !== null && update !== undefined && typeof update === 'object';
   const entries = ownDataEntries(update);
   if (!entries) return true;
@@ -178,7 +178,7 @@ const PROHIBITED_QUERY_OPERATORS = new Set(['$where']);
  * BSON values, Date and RegExp are treated as scalar query values; plain records
  * and arrays are recursively validated using own data descriptors only.
  */
-export function hasUnsafeTenantFilter(filter) {
+function inspectTenantFilter(filter) {
   const active = new Set();
   const inspect = (value) => {
     if (typeof value === 'function') return true;
@@ -222,4 +222,20 @@ export function hasUnsafeTenantFilter(filter) {
     return unsafe;
   };
   return !isPlainRecord(filter) || inspect(filter);
+}
+
+
+// A reflection trap or revoked Proxy is malformed untrusted query input.
+// Normalize every inspection failure to a deny result so middleware can reject
+// it through the ordinary tenant-safety path instead of leaking an exception.
+export function hasUnsafeTenantAggregation(pipeline) {
+  try { return inspectTenantAggregation(pipeline); } catch { return true; }
+}
+
+export function hasUnsafeTenantUpdate(update) {
+  try { return inspectTenantUpdate(update); } catch { return true; }
+}
+
+export function hasUnsafeTenantFilter(filter) {
+  try { return inspectTenantFilter(filter); } catch { return true; }
 }
