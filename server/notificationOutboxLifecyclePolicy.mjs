@@ -33,10 +33,16 @@ function isValidOptionalDate(value){
 }
 function inspect(value,seen){
  if(value===null||typeof value!=="object")return;
- if(value instanceof Date){
-  let milliseconds=Number.NaN;
-  try{milliseconds=Date.prototype.getTime.call(value);}catch{milliseconds=Number.NaN;}
-  if(!Number.isFinite(milliseconds))throw new TypeError("OUTBOX_UPDATE_DATE_INVALID");
+ // Use the intrinsic Date brand check instead of instanceof: a Proxy around
+ // a Date (especially a revoked Proxy) can throw during prototype inspection.
+ let dateMilliseconds;
+ let isDate = false;
+ try {
+  dateMilliseconds = Date.prototype.getTime.call(value);
+  isDate = true;
+ } catch {}
+ if(isDate){
+  if(!Number.isFinite(dateMilliseconds))throw new TypeError("OUTBOX_UPDATE_DATE_INVALID");
   return;
  }
  if(seen.has(value))throw new TypeError("OUTBOX_UPDATE_CYCLE_INVALID");
