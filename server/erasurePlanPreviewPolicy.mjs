@@ -1,3 +1,4 @@
+const MAX_ERASURE_PLAN_APPROVALS = 50;
 const EXECUTION_FIELDS = new Set(["status","executorAvailable","retentionAutomationAvailable","backupPropagationAvailable","receiptGenerationAvailable","policyApproved","executedAt","executionReceipt","approvals"]);
 function isArray(value){try{return Array.isArray(value);}catch{return false;}}
 function isDate(value){try{return value instanceof Date;}catch{return false;}}
@@ -49,6 +50,7 @@ export function assertErasurePlanPreviewOnly(record){
  if(approvals!=null&&!isArray(approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_INVALID");
  if(isArray(approvals)){
   if(!safeArrayShape(approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_INVALID");
+  if(approvals.length>MAX_ERASURE_PLAN_APPROVALS)throw new TypeError("ERASURE_PLAN_APPROVALS_LIMIT_EXCEEDED");
   for(let index=0;index<approvals.length;index++){
    const entry=descriptor(approvals,String(index),"ERASURE_PLAN_APPROVALS_ARRAY_ENTRY_INVALID");
    if(!entry||!Object.hasOwn(entry,"value")||!entry.enumerable)throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_ENTRY_INVALID");
