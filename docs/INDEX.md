@@ -1,3 +1,5 @@
+- [AMMB Developer Platform and WooCommerce product scope](./DEVELOPER_PLATFORM_AND_WOOCOMMERCE_PRODUCT_SCOPE.md) — full developer portal/API/sandbox/SDK/webhook/marketplace direction and first-class WooCommerce plugin/integration requirements, shared security dependencies and acceptance gates.
+
 - [Round597 parallel engineering continuation](./ROUND597_PARALLEL_ENGINEERING_CONTINUATION_2026-12-27.md) — merged AMG and transfer-consent increments, WordPress candidate CI status, 249-entry Discover preview boundary, parallel delivery tracks and release holds.
 
 - [AMG implementation status](./marketing/AMG_IMPLEMENTATION_STATUS.md) — manual campaign-draft policy candidate, strict aggregate-only targeting boundary, CI tests and outstanding identity/tenant/audit/approval/provider gates.
