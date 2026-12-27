@@ -15,7 +15,7 @@ ConsentRecordSchema.index({ tenantId: 1, accountId: 1, purpose: 1, changedAt: -1
 ConsentRecordSchema.pre('save', function () {
   assertAppendOnlyRecordMutationAllowed(this.isNew);
 });
-for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace', 'deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
+for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace', 'deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
   ConsentRecordSchema.pre(operation, function () {
     assertAppendOnlyRecordMutationForbidden();
   });
