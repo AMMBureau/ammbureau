@@ -3,7 +3,10 @@
  * Standalone regression test for AMMB Connect public text normalization.
  *
  * Run: php tests/test-public-text-normalization.php
+ *
+ * @package AMMBConnect
  */
+
 define( 'ABSPATH', __DIR__ . '/' );
 require_once __DIR__ . '/../includes/class-plugin.php';
 
