@@ -1,0 +1,103 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import { verifyWooCommerceWebhook } from "./woocommerceWebhookSecurityPolicy.mjs";
+
+const secret = "test-only-secret-material-with-32-bytes-minimum";
+const rawBody = JSON.stringify({ id: 501, status: "processing", total: "25.00" });
+const context = (overrides = {}) => ({
+  tenantId: "tenant-1",
+  storeId: "store-1",
+  storeOrigin: "https://shop.example.com",
+  environment: "production",
+  allowedTopics: ["order.created", "order.updated"],
+  ...overrides,
+});
+const signedInput = (overrides = {}) => {
+  const body = overrides.rawBody ?? rawBody;
+  return {
+    signature: createHmac("sha256", secret).update(body, "utf8").digest("base64"),
+    deliveryId: "delivery-501",
+    topic: "order.updated",
+    source: "https://shop.example.com/",
+    rawBody: body,
+    ...overrides,
+  };
+};
+
+test("verifies native WooCommerce HMAC and binds delivery to trusted store context", () => {
+  const result = verifyWooCommerceWebhook(signedInput(), context(), secret);
+  assert.equal(result.ok, true);
+  assert.equal(result.delivery.tenantId, "tenant-1");
+  assert.equal(result.delivery.storeId, "store-1");
+  assert.equal(result.delivery.topic, "order.updated");
+  assert.equal(result.delivery.dedupeKey, "woocommerce:tenant-1:store-1:delivery-501");
+  assert.match(result.delivery.bodySha256, /^[a-f0-9]{64}$/);
+  assert.equal(Object.isFrozen(result.delivery), true);
+  assert.equal(Object.hasOwn(result.delivery, "rawBody"), false);
+});
+
+test("rejects altered body, signature and malformed base64", () => {
+  const signed = signedInput();
+  assert.equal(verifyWooCommerceWebhook({ ...signed, rawBody: rawBody + " " }, context(), secret).code, "signature_mismatch");
+  assert.equal(verifyWooCommerceWebhook({ ...signed, signature: "A".repeat(44) }, context(), secret).ok, false);
+  assert.equal(verifyWooCommerceWebhook({ ...signed, signature: "not-base64" }, context(), secret).code, "invalid_signature_format");
+});
+
+test("rejects tenant/store origin substitution and unregistered topics", () => {
+  assert.equal(verifyWooCommerceWebhook(signedInput(), context({ storeOrigin: "https://other.example.com" }), secret).code, "store_origin_mismatch");
+  assert.equal(verifyWooCommerceWebhook(signedInput({ topic: "customer.created" }), context(), secret).code, "unsupported_topic");
+  assert.equal(verifyWooCommerceWebhook(signedInput(), context({ allowedTopics: ["order.created"] }), secret).code, "topic_not_authorized");
+});
+
+test("allows local HTTP only for explicitly sandboxed stores", () => {
+  const localContext = context({
+    storeOrigin: "http://localhost:8080/",
+    environment: "sandbox",
+  });
+  const result = verifyWooCommerceWebhook(signedInput({ source: "http://localhost:8080/" }), localContext, secret);
+  assert.equal(result.ok, true);
+  assert.equal(verifyWooCommerceWebhook(
+    signedInput({ source: "http://localhost:8080/" }),
+    { ...localContext, environment: "production" },
+    secret,
+  ).ok, false);
+});
+
+test("rejects credentials, paths, query strings and fragments in store origins", () => {
+  for (const storeOrigin of [
+    "https://user:pass@shop.example.com/",
+    "https://shop.example.com/store",
+    "https://shop.example.com/?tenant=attacker",
+    "https://shop.example.com/#fragment",
+  ]) {
+    assert.equal(verifyWooCommerceWebhook(signedInput(), context({ storeOrigin }), secret).ok, false);
+  }
+});
+
+test("rejects missing/weak secrets, oversized bodies and malformed delivery IDs", () => {
+  assert.equal(verifyWooCommerceWebhook(signedInput(), context(), "weak").code, "invalid_secret");
+  assert.equal(verifyWooCommerceWebhook(signedInput(), context(), "").code, "invalid_secret");
+  assert.equal(verifyWooCommerceWebhook(signedInput({ rawBody: "x".repeat(1_048_577) }), context(), secret).code, "invalid_body");
+  assert.equal(verifyWooCommerceWebhook(signedInput({ deliveryId: "../other-tenant" }), context(), secret).code, "invalid_identity");
+});
+
+test("rejects accessor-backed and hostile header/context records without reading getters", () => {
+  let getterCalls = 0;
+  const headers = signedInput();
+  Object.defineProperty(headers, "topic", {
+    enumerable: true, configurable: true,
+    get() { getterCalls += 1; return "order.updated"; },
+  });
+  assert.equal(verifyWooCommerceWebhook(headers, context(), secret).ok, false);
+  assert.equal(getterCalls, 0);
+  const hostile = new Proxy(context(), { ownKeys() { throw new Error("hostile"); } });
+  assert.equal(verifyWooCommerceWebhook(signedInput(), hostile, secret).ok, false);
+});
+
+test("requires plain dense unique topic allowlists", () => {
+  const sparse = [];
+  sparse.length = 1;
+  assert.equal(verifyWooCommerceWebhook(signedInput(), context({ allowedTopics: sparse }), secret).ok, false);
+  assert.equal(verifyWooCommerceWebhook(signedInput(), context({ allowedTopics: ["order.updated", "order.updated"] }), secret).ok, false);
+});
