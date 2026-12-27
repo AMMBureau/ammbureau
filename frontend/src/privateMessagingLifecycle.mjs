@@ -57,6 +57,8 @@ export function appendPrivateMessage(conversation, command, actor, context = {})
   for (const key of ["id", "tenantId", "status"]) text(conversation[key], key);
   assertDenseDataArray(conversation.participantIds, "participant_ids");
   if (conversation.participantIds.length !== 2) throw new Error("INVALID_CONVERSATION_PARTICIPANTS");
+  for (const participantId of conversation.participantIds) text(participantId, "participant_id");
+  if (new Set(conversation.participantIds).size !== 2) throw new Error("INVALID_CONVERSATION_PARTICIPANTS");
   text(actor?.id, "actor_id");
   text(actor?.tenantId, "actor_tenant_id");
   if (actor.tenantId !== conversation.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
