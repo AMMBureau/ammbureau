@@ -60,3 +60,14 @@ test("tenant/chapter scope, consent and audit are mandatory", () => {
   assert.throws(() => transitionServiceListing(listing, { type: "submit" }, { ...owner, chapterId: "chapter-2" }, { ...ctx, contentScanPassed: true, requiredFieldsValid: true }), /CHAPTER_SCOPE_MISMATCH/);
   assert.throws(() => transitionServiceListing(listing, { type: "submit" }, owner, { now: ctx.now, memberConsentActive: true, contentScanPassed: true, requiredFieldsValid: true }), /INVALID_AUDIT_EVENT_ID/);
 });
+
+
+test("chapter service directory requires explicit canonical time and snapshots caller inputs", () => {
+  const command = { listingId: "listing-no-clock", title: "Community service", category: "community", contentRef: "content:1", contactRef: "contact:1", expiresAt: "2027-01-20T12:00:00.000Z" };
+  assert.throws(() => createServiceListing(command, owner, { auditEventId: "audit-1", memberStatus: "active", serviceDirectoryEnabled: true, memberConsentActive: true, listingAlreadyExists: false }), /CHAPTER_DIRECTORY_NOW_REQUIRED/);
+  assert.equal(isServiceListingPublic({ status: "published", visibility: "public", expiresAt: "2027-01-20T12:00:00.000Z" }), false);
+  let calls = 0;
+  const hostileContext = Object.defineProperty({ auditEventId: "audit-1", memberStatus: "active", serviceDirectoryEnabled: true, memberConsentActive: true, listingAlreadyExists: false }, "now", { enumerable: true, get() { calls += 1; return ctx.now; } });
+  assert.throws(() => createServiceListing(command, owner, hostileContext), /ACCESSOR_SERVICE_LISTING_CONTEXT_REJECTED/);
+  assert.equal(calls, 0);
+});
