@@ -135,3 +135,24 @@ test("rejects accessor-backed notification outbox rename maps without invoking g
   );
   assert.equal(getterCalls, 0);
 });
+
+test("processing lease tokens match the persisted schema bounds", () => {
+  for (const emailLeaseToken of [" lease-1", "lease-1 ", "x".repeat(65)]) {
+    assert.throws(() => assertNotificationOutboxLifecycle({
+      ...base, emailStatus: "processing", emailLeaseToken,
+    }), /NOTIFICATION_OUTBOX_LEASE_TOKEN_INVALID/);
+  }
+  assert.equal(assertNotificationOutboxLifecycle({
+    ...base, emailStatus: "processing", emailLeaseToken: "lease-1",
+  }), true);
+});
+test("outbox error codes match persisted schema bounds and canonical whitespace", () => {
+  for (const emailErrorCode of [" SMTP_TEMPORARY", "SMTP_TEMPORARY ", "x".repeat(81)]) {
+    assert.throws(() => assertNotificationOutboxLifecycle({
+      ...base, emailStatus: "failed", emailErrorCode,
+    }), /NOTIFICATION_OUTBOX_ERROR_CODE_INVALID/);
+  }
+  assert.equal(assertNotificationOutboxLifecycle({
+    ...base, emailStatus: "failed", emailErrorCode: "SMTP_TEMPORARY",
+  }), true);
+});
