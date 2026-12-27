@@ -7,7 +7,7 @@ test("Discover exposes the full country result count and a keyboard-scrollable r
   const appSource = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
   const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
   assert.match(appSource, /\{visibleCountries\.length\} results out of \{COUNTRIES\.length\} countries and territories/);
-  assert.match(appSource, /role="region" aria-label="Country and territory results — scroll to browse"[^>]*tabIndex=\{0\}/);
+  assert.match(appSource, /role="region" aria-label="Country and territory results"[^>]*tabIndex=\{0\}/);
   assert.match(appSource, /country-list-help/);
   assert.match(styles, /max-height:min\(60vh,640px\)/);
   assert.match(styles, /overscroll-behavior:contain/);
@@ -60,4 +60,10 @@ test("empty country search returns the full catalogue in stable alphabetical ord
     results.map(({ name }) => name),
     [...results.map(({ name }) => name)].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" })),
   );
+});
+
+test("Discover expands all 249 country and territory entries by default", () => {
+  const appSource = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
+  assert.match(appSource, /const \[showAllCountries,setShowAllCountries\]=useState\(true\)/);
+  assert.match(appSource, /showAllCountries\?"The full catalogue is expanded below\."/);
 });
