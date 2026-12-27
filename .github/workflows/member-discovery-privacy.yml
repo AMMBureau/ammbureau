@@ -1,0 +1,39 @@
+name: Member discovery privacy regressions
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "server/memberPrivacy.mjs"
+      - "server/memberPrivacy.d.mts"
+      - "server/memberPrivacy.test.mjs"
+      - ".github/workflows/member-discovery-privacy.yml"
+  push:
+    branches:
+      - main
+      - "security/**"
+      - "privacy/**"
+      - "ci/**"
+    paths:
+      - "server/memberPrivacy.mjs"
+      - "server/memberPrivacy.d.mts"
+      - "server/memberPrivacy.test.mjs"
+      - ".github/workflows/member-discovery-privacy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  member-discovery-privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test member discovery privacy projection
+        run: node --test server/memberPrivacy.test.mjs
