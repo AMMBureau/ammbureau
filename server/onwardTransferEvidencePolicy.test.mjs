@@ -81,3 +81,10 @@ test("snapshots Proxy edge records without invoking get traps", () => {
   assert.equal(assertOnwardTransferEvidence([hostile], "UG"), true);
   assert.equal(reads, 0);
 });
+
+test("cross-border assessment model guards legacy update query middleware", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./models/CrossBorderTransferAssessment.ts", import.meta.url), "utf8");
+  assert.match(source, /for \(const operation of \['update', 'updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace'\] as const\)/);
+  assert.match(source, /CROSSBORDERTRANSFERASSESSMENT_LIFECYCLE_QUERY_MUTATION_FORBIDDEN/);
+});
