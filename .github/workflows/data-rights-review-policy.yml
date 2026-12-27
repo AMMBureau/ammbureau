@@ -1,0 +1,27 @@
+name: AMMB data-rights reviewer policy
+
+on:
+  push:
+    paths:
+      - "server/dataRightsReviewPolicy.mjs"
+      - "server/dataRightsReviewPolicy.test.mjs"
+      - ".github/workflows/data-rights-review-policy.yml"
+  pull_request:
+    paths:
+      - "server/dataRightsReviewPolicy.mjs"
+      - "server/dataRightsReviewPolicy.test.mjs"
+      - ".github/workflows/data-rights-review-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  data-rights-review-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run independent reviewer policy regressions
+        run: node --test server/dataRightsReviewPolicy.test.mjs

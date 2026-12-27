@@ -12,9 +12,41 @@ const REQUIRED_FIELDS = Object.freeze([
   'requestTenantId',
 ]);
 
+function snapshotReviewerContext(context) {
+  try {
+    if (!context || typeof context !== "object" || Array.isArray(context)) {
+      throw new TypeError("DATA_RIGHTS_REVIEW_CONTEXT_REQUIRED");
+    }
+    const prototype = Object.getPrototypeOf(context);
+    if (prototype !== Object.prototype && prototype !== null) {
+      throw new TypeError("DATA_RIGHTS_REVIEW_CONTEXT_MUST_BE_PLAIN");
+    }
+    const snapshot = Object.create(null);
+    for (const key of Reflect.ownKeys(context)) {
+      if (typeof key !== "string" || !REQUIRED_FIELDS.includes(key)) {
+        throw new TypeError("DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID");
+      }
+      const descriptor = Object.getOwnPropertyDescriptor(context, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+        throw new TypeError(`DATA_RIGHTS_REVIEW_CONTEXT_INVALID:${String(key)}`);
+      }
+      Object.defineProperty(snapshot, key, {
+        value: descriptor.value, enumerable: true, writable: false, configurable: false,
+      });
+    }
+    if (REQUIRED_FIELDS.some((key) => !Object.hasOwn(snapshot, key))) {
+      throw new TypeError("DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID");
+    }
+    return snapshot;
+  } catch (error) {
+    if (error instanceof TypeError && /^DATA_RIGHTS_REVIEW_CONTEXT/.test(error.message)) throw error;
+    throw new TypeError("DATA_RIGHTS_REVIEW_CONTEXT_INVALID");
+  }
+}
+
 function ownDataValue(record, key) {
   const descriptor = Object.getOwnPropertyDescriptor(record, key);
-  if (!descriptor || !Object.hasOwn(descriptor, 'value') || !descriptor.enumerable) {
+  if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
     throw new TypeError(`DATA_RIGHTS_REVIEW_CONTEXT_INVALID:${key}`);
   }
   return descriptor.value;
@@ -28,18 +60,7 @@ function requireOpaqueId(value, field) {
 }
 
 export function assertIndependentDataRightsReviewer(context) {
-  if (!context || typeof context !== 'object' || Array.isArray(context)) {
-    throw new TypeError('DATA_RIGHTS_REVIEW_CONTEXT_REQUIRED');
-  }
-  const prototype = Object.getPrototypeOf(context);
-  if (prototype !== Object.prototype && prototype !== null) {
-    throw new TypeError('DATA_RIGHTS_REVIEW_CONTEXT_MUST_BE_PLAIN');
-  }
-  const keys = Reflect.ownKeys(context);
-  if (keys.some((key) => typeof key !== 'string' || !REQUIRED_FIELDS.includes(key))
-    || REQUIRED_FIELDS.some((key) => !Object.hasOwn(context, key))) {
-    throw new TypeError('DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID');
-  }
+  context = snapshotReviewerContext(context);
 
   const actorAccountId = requireOpaqueId(ownDataValue(context, 'actorAccountId'), 'actorAccountId');
   const subjectAccountId = requireOpaqueId(ownDataValue(context, 'subjectAccountId'), 'subjectAccountId');
