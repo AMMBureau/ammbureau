@@ -126,7 +126,7 @@ CrossBorderTransferAssessmentSchema.index({ tenantId: 1, originCountry: 1, desti
 // invariants above. Query updates bypass document validation by default, so deny
 // every query-level mutation and require callers to load, authorize and save a
 // tenant-scoped document instead.
-for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace'] as const) {
+for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace'] as const) {
   CrossBorderTransferAssessmentSchema.pre(operation, function () {
     throw new Error('CROSSBORDERTRANSFERASSESSMENT_LIFECYCLE_QUERY_MUTATION_FORBIDDEN');
   });
