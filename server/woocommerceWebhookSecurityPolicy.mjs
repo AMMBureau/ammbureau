@@ -97,13 +97,24 @@ export function verifyWooCommerceWebhook(input, trustedStoreContext, secret) {
 
     let rawBody;
     if (typeof headers.rawBody === "string") {
+      // Enforce the byte limit before allocating an encoded copy of an
+      // untrusted string. Buffer.byteLength measures UTF-8 size without
+      // materializing the Buffer that HMAC verification would otherwise need.
+      if (Buffer.byteLength(headers.rawBody, "utf8") > MAX_BODY_BYTES) {
+        return { ok: false, code: "invalid_body" };
+      }
       rawBody = Buffer.from(headers.rawBody, "utf8");
     } else if (Buffer.isBuffer(headers.rawBody)) {
+      // Check the caller-owned raw body before copying it. The copy below
+      // prevents later mutation of the caller's Buffer from changing the
+      // bytes used for signature verification and hashing.
+      if (headers.rawBody.byteLength > MAX_BODY_BYTES) {
+        return { ok: false, code: "invalid_body" };
+      }
       rawBody = Buffer.from(headers.rawBody);
     } else {
       return { ok: false, code: "invalid_body" };
     }
-    if (rawBody.byteLength > MAX_BODY_BYTES) return { ok: false, code: "invalid_body" };
 
     if (typeof secret !== "string" || Buffer.byteLength(secret, "utf8") < 32 || Buffer.byteLength(secret, "utf8") > 4096) {
       return { ok: false, code: "invalid_secret" };
