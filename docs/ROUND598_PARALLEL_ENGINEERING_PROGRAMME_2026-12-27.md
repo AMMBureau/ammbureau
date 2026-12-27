@@ -124,3 +124,20 @@ Production remains **NO-GO**.
 
 
 | #707 | Merged as `7a50e378f6915c87ac2e6b5b3234e177c86c7ab0` | Notification outbox lifecycle text fields are bounded to 256 characters and reject ASCII control bytes; all five exact-head workflows passed. | Pure lifecycle state-transition contract only; no durable transactional outbox, atomic worker claims, provider delivery or distributed retry coordination. |
+
+
+## Verified programme continuation — PRs #709–#711
+
+**Updated canonical main baseline:** `34382a28fccf0edeb814f97b47274e8f3fdafcb5`
+
+| PR | Result | Scope and evidence boundary |
+|---|---|---|
+| #709 | Merged as `749d669f94aead9073df3010d75a69e3d95b292a` | Canonical programme documentation records verified work through #707. All three required exact-head checks passed. |
+| #710 | Merged as `6aed7841b92032876e4433692d47cb0979fb8ae7` | Adds server-side pure email outbox claim, completion and failure transitions, persisted lease-expiry evidence, bounded leases, stale-lease rejection, retry deadlines and attempt ceilings. All five exact-head checks passed. These helpers require tenant-scoped atomic compare-and-set persistence by a future worker; no provider delivery or distributed worker is implemented. |
+| #711 | Merged as `34382a28fccf0edeb814f97b47274e8f3fdafcb5` | Caps erasure preview approval evidence at 50 entries before validation; boundary tests cover 50 accepted and 51 rejected. All four exact-head checks passed. Preview policy only; no erasure executor, retention automation or backup propagation. |
+
+### Follow-up security review
+
+PR #712 is open: `security(outbox): protect lease expiry from query updates`. A follow-up review found that the newly introduced `emailLeaseExpiresAt` field also needed to be included in the Mongoose query-update and rename protection set. The PR adds regression tests for attempted `$set`, `$unset` and `$rename` mutation. It must not be merged until all exact-head checks pass.
+
+**Current production decision: NO-GO.** Outbox worker atomicity, schema migration for pre-existing processing records, durable provider delivery, authenticated routes, full tenant/runtime verification, and the remaining programme gates are outstanding.
