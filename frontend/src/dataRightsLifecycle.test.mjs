@@ -279,3 +279,9 @@ test("data-rights lifecycle normalizes revoked and hostile Proxy inspection fail
     /INVALID_COMMAND_RECORD/,
   );
 });
+
+
+test("data-rights lifecycle requires explicit canonical caller time", () => {
+  assert.throws(() => transitionDataRightsRequest(request("access"), { type: "start-review" }, officer), /DATA_RIGHTS_NOW_REQUIRED/);
+  assert.throws(() => transitionDataRightsRequest(request("access"), { type: "start-review" }, officer, { now: "2026-12-20T12:00:00Z" }), /INVALID_NOW/);
+});
