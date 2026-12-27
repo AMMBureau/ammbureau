@@ -45,7 +45,7 @@ DataRightsRequestSchema.pre('validate', function (this: any) {
 });
 DataRightsRequestSchema.index({ tenantId: 1, accountId: 1, requestType: 1, status: 1 });
 
-for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
+for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
   DataRightsRequestSchema.pre(operation, function (this: any) {
     try { assertNoDataRightsLifecycleQueryUpdate(this.getUpdate()); }
     catch (error) { throw new Error(error instanceof Error ? error.message : 'DATA_RIGHTS_QUERY_UPDATE_FORBIDDEN'); }

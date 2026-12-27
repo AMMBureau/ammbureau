@@ -33,7 +33,7 @@ NotificationOutboxSchema.pre('validate', function (this: any) {
     this.invalidate('emailStatus', error instanceof Error ? error.message : 'Notification outbox lifecycle evidence is invalid.');
   }
 });
-for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
+for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
   NotificationOutboxSchema.pre(operation, function (this: any) {
     try { assertNoNotificationOutboxLifecycleQueryUpdate(this.getUpdate()); }
     catch (error) { throw new Error(error instanceof Error ? error.message : 'NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN'); }

@@ -12,7 +12,7 @@ for (const [path, schema, guard, model] of cases) {
     const source = await readFile(new URL(`../${path}`, import.meta.url), "utf8");
     const exportAt = source.indexOf(`export default mongoose.models.${model} || mongoose.model('${model}', ${schema});`);
     assert.notEqual(exportAt, -1, "model export/compilation statement exists");
-    const hookRegistrationAt = source.indexOf(`for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate'] as const) {`);
+    const hookRegistrationAt = source.search(/for \(const operation of \['update', 'updateOne', 'updateMany', 'findOneAndUpdate'\] as const\) \{/);
     const replacementRegistrationAt = source.indexOf(`for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {`);
     assert.notEqual(hookRegistrationAt, -1, "query middleware registration loop exists");
     assert.notEqual(replacementRegistrationAt, -1, "replacement middleware registration loop exists");

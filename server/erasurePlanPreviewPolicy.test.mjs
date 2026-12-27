@@ -53,3 +53,10 @@ test("caps erasure preview approval evidence to a bounded list", () => {
     ...safe, approvals: [...approvals, { approverId: "actor-overflow", approvedAt: new Date() }],
   }), /ERASURE_PLAN_APPROVALS_LIMIT_EXCEEDED/);
 });
+
+test("erasure-plan model guards legacy update query middleware", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./models/ErasurePlan.ts", import.meta.url), "utf8");
+  assert.match(source, /for \(const operation of \['update', 'updateOne', 'updateMany', 'findOneAndUpdate'\] as const\)/);
+  assert.match(source, /assertNoErasurePlanExecutionQueryUpdate\(this\.getUpdate\(\)\)/);
+});
