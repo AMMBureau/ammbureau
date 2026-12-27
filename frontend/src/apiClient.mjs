@@ -44,7 +44,7 @@ function validateApiPath(path, basePath) {
   // Reject separator/null encodings at any percent-encoding depth. Some
   // reverse-proxy and application stacks decode more than once; a single-
   // layer check can therefore be bypassed with triple-encoded delimiters.
-  if (/%(?:25)*(?:2f|5c|00)/i.test(rawPath)) {
+  if (/%(?:25)*(?:2f|5c|00|2e)/i.test(rawPath)) {
     throw new ApiError("API paths must not contain encoded separators or null bytes.", { code: "INVALID_API_PATH" });
   }
   const base = basePath.endsWith("/") ? basePath.slice(0, -1) : basePath;
