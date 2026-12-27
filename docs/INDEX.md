@@ -1,3 +1,5 @@
+- [Round597 parallel engineering continuation](./ROUND597_PARALLEL_ENGINEERING_CONTINUATION_2026-12-27.md) — merged AMG and transfer-consent increments, WordPress candidate CI status, 249-entry Discover preview boundary, parallel delivery tracks and release holds.
+
 - [AMG implementation status](./marketing/AMG_IMPLEMENTATION_STATUS.md) — manual campaign-draft policy candidate, strict aggregate-only targeting boundary, CI tests and outstanding identity/tenant/audit/approval/provider gates.
 
 ## Round596 — live whole-ecosystem audit and parallel remediation checkpoint (24 December 2026)
