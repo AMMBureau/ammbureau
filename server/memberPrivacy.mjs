@@ -154,8 +154,8 @@ export function projectDiscoverableMember(member) {
     const setting = visibility ? readOwnData(visibility, field) : { present: false, valid: false };
     const optedIn = visibilityInvalid
       ? false
-      : setting.present
-        ? setting.valid && setting.value === true
+      : visibilityEntry.present
+        ? setting.present && setting.valid && setting.value === true
         : legacy[field] === true;
     if (!optedIn) continue;
 
