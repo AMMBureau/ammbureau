@@ -43,3 +43,21 @@ test("rejects revoked Proxy scopes with the stable denial", () => {
     name: "TypeError", message: "INVALID_TENANT_SCOPE",
   });
 });
+
+test("rejects non-canonical tenant IDs, malformed slugs and unsafe demo batch IDs", () => {
+  for (const tenantId of [" tenant-1", "tenant-1 ", "tenant/1", "tenant\\n1", "x".repeat(129)]) {
+    assert.throws(() => normalizeTenantScope({ tenantId, tenantSlug: "alpha" }), {
+      name: "TypeError", message: "INVALID_TENANT_SCOPE",
+    });
+  }
+  for (const tenantSlug of ["Alpha", "a", "alpha/", "-alpha", "alpha-", "x".repeat(49)]) {
+    assert.throws(() => normalizeTenantScope({ tenantId: "tenant-1", tenantSlug }), {
+      name: "TypeError", message: "INVALID_TENANT_SCOPE",
+    });
+  }
+  for (const demoBatchId of [" batch-1", "batch-1 ", "../batch", "x".repeat(129)]) {
+    assert.throws(() => normalizeTenantScope({
+      tenantId: "tenant-1", tenantSlug: "alpha", demoBatchId,
+    }), { name: "TypeError", message: "INVALID_TENANT_SCOPE" });
+  }
+});
