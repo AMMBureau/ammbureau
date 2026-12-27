@@ -121,3 +121,17 @@ Candidate-only offline test passes, static policy tests and preview UI are not s
 Production remains **NO-GO**.
 
 | #700 | Merged as `8f97f6c17cd428ee7c9084373acd950e4cfaef74` | WooCommerce webhook verifier rejects secrets over 4096 UTF-8 bytes before HMAC computation; four exact-head workflows passed. | Pure verifier input bound only; no MAC secret lifecycle, receiver, replay persistence, idempotent worker or order sync. |
+
+
+## 8. Verified security follow-ups
+
+| PR | Merge commit | Verified change | Remaining boundary |
+|---|---|---|---|
+| #704 | `7317b29000fa6c40bee5b6e6ddf7d409732b0613` | Developer application registration rejects percent-encoded backslashes in redirect URI drafts; all four exact-head workflows passed. | Non-persisted registration policy only; no OAuth/OIDC endpoints, exact authorization-time redirect matching, credentials or production access. |
+| #705 | `8db355e15cb00fd562bb41b688274f4842541ca7` | Transfer-consent revocation actor identifiers reject ASCII control bytes in addition to the existing non-empty, trimmed, 128-character constraints; all four exact-head workflows passed after a test-discovered character-class correction. | Consent-state invariant only; no revoker authentication/authorization, durable audit or propagation to transfer processing. |
+
+PR #706 was superseded and closed after its full check suite passed; it was recreated from the latest main as PR #707 after #705 merged. PR #707 adds 256-character bounds and ASCII control-byte rejection to notification outbox lifecycle text fields, with regression tests. Its required checks must pass on its exact current head before merge.
+
+The #705 check run exposed an integration fixture expectation and a malformed regular-expression character class during initial CI. The implementation was corrected, then the exact updated head passed the complete required suite before merge. This is recorded as a regression-learning point: validate source-escaped control-character classes against the existing adapter and frontend test suites, not only the new unit tests.
+
+**Current main after #705:** `8db355e15cb00fd562bb41b688274f4842541ca7`. Production remains **NO-GO**.
