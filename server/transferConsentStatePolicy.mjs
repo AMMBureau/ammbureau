@@ -8,13 +8,17 @@ function record(value) {
   if (keys.length !== FIELDS.length || keys.some((key) => typeof key !== "string" || !FIELDS.includes(key))) {
     throw new TypeError("TRANSFER_CONSENT_STATE_FIELDS_INVALID");
   }
+  const snapshot = Object.create(null);
   for (const key of FIELDS) {
     const descriptor = Object.getOwnPropertyDescriptor(value, key);
     if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
       throw new TypeError("TRANSFER_CONSENT_STATE_INVALID");
     }
+    // Read the descriptor value, never the source object: Proxy get traps must
+    // not be able to substitute consent status or timestamps after validation.
+    snapshot[key] = descriptor.value;
   }
-  return value;
+  return snapshot;
 }
 
 function time(value, field, optional = false) {
