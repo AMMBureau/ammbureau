@@ -1,0 +1,131 @@
+import { assertNotificationOutboxLifecycle } from "./notificationOutboxLifecyclePolicy.mjs";
+
+const MAX_LEASE_MS = 86_400_000;
+const MAX_ATTEMPTS = 100;
+
+function requireDate(value, field) {
+  if (!(value instanceof Date)) throw new TypeError(`NOTIFICATION_OUTBOX_${field}_INVALID`);
+  let time;
+  try { time = Date.prototype.getTime.call(value); } catch { time = Number.NaN; }
+  if (!Number.isFinite(time)) throw new TypeError(`NOTIFICATION_OUTBOX_${field}_INVALID`);
+  return time;
+}
+function requireLeaseToken(value) {
+  if (typeof value !== "string" || value.length < 1 || value.length > 64 ||
+      value.trim() !== value || /[\u0000-\u001f\u007f]/.test(value)) {
+    throw new TypeError("NOTIFICATION_OUTBOX_LEASE_TOKEN_INVALID");
+  }
+}
+function requireErrorCode(value) {
+  if (typeof value !== "string" || value.length < 1 || value.length > 80 ||
+      value.trim() !== value || /[\u0000-\u001f\u007f]/.test(value)) {
+    throw new TypeError("NOTIFICATION_OUTBOX_ERROR_CODE_INVALID");
+  }
+}
+function requireOptions(options) {
+  if (!options || typeof options !== "object" || Array.isArray(options) ||
+      (Object.getPrototypeOf(options) !== Object.prototype && Object.getPrototypeOf(options) !== null)) {
+    throw new TypeError("NOTIFICATION_OUTBOX_WORKER_OPTIONS_INVALID");
+  }
+  for (const key of Reflect.ownKeys(options)) {
+    if (typeof key !== "string" || !["now", "leaseMs", "maxAttempts", "baseDelayMs", "maxDelayMs"].includes(key)) {
+      throw new TypeError("NOTIFICATION_OUTBOX_WORKER_OPTIONS_INVALID");
+    }
+    const descriptor = Object.getOwnPropertyDescriptor(options, key);
+    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+      throw new TypeError("NOTIFICATION_OUTBOX_WORKER_OPTIONS_INVALID");
+    }
+  }
+}
+function readNow(options) {
+  const now = options.now ?? new Date();
+  return { date: new Date(requireDate(now, "NOW")), time: requireDate(now, "NOW") };
+}
+function assertProcessingLease(record, leaseToken, now) {
+  assertNotificationOutboxLifecycle(record);
+  requireLeaseToken(leaseToken);
+  if (record.emailStatus !== "processing" || record.emailLeaseToken !== leaseToken) {
+    throw new Error("NOTIFICATION_OUTBOX_LEASE_MISMATCH");
+  }
+  if (requireDate(record.emailLeaseExpiresAt, "LEASE_EXPIRY") <= now) {
+    throw new Error("NOTIFICATION_OUTBOX_LEASE_EXPIRED");
+  }
+}
+function workerOptions(options) {
+  const leaseMs = options.leaseMs ?? 30_000;
+  const maxAttempts = options.maxAttempts ?? 5;
+  if (!Number.isSafeInteger(leaseMs) || leaseMs < 1_000 || leaseMs > MAX_LEASE_MS ||
+      !Number.isSafeInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > MAX_ATTEMPTS) {
+    throw new TypeError("NOTIFICATION_OUTBOX_WORKER_POLICY_INVALID");
+  }
+  return { leaseMs, maxAttempts };
+}
+
+/**
+ * Pure server-side email outbox transitions. The caller must persist each
+ * returned snapshot with an atomic compare-and-set on tenant, record status,
+ * prior lease token and/or version. This helper does not provide DB atomicity,
+ * provider delivery, or distributed-worker exclusivity.
+ */
+export function claimEmailNotification(record, leaseToken, options = {}) {
+  requireOptions(options);
+  assertNotificationOutboxLifecycle(record);
+  requireLeaseToken(leaseToken);
+  const { date: now, time: nowMs } = readNow(options);
+  const { leaseMs, maxAttempts } = workerOptions(options);
+  if (record.emailStatus === "processing" &&
+      requireDate(record.emailLeaseExpiresAt, "LEASE_EXPIRY") > nowMs) {
+    throw new Error("NOTIFICATION_OUTBOX_ALREADY_LEASED");
+  }
+  if (!["pending", "failed", "processing"].includes(record.emailStatus)) {
+    throw new Error("NOTIFICATION_OUTBOX_NOT_CLAIMABLE");
+  }
+  if (record.emailStatus === "failed") {
+    if (!(record.emailNextAttemptAt instanceof Date) ||
+        requireDate(record.emailNextAttemptAt, "NEXT_ATTEMPT") > nowMs) {
+      throw new Error("NOTIFICATION_OUTBOX_RETRY_NOT_DUE");
+    }
+  }
+  if (!Number.isSafeInteger(record.emailAttempts) || record.emailAttempts >= maxAttempts) {
+    throw new Error("NOTIFICATION_OUTBOX_MAX_ATTEMPTS_REACHED");
+  }
+  const expiry = new Date(nowMs + leaseMs);
+  if (!Number.isFinite(expiry.getTime())) throw new Error("NOTIFICATION_OUTBOX_LEASE_EXPIRY_INVALID");
+  return {
+    ...record, emailStatus: "processing", emailAttempts: record.emailAttempts + 1,
+    emailLeaseToken: leaseToken, emailLeaseExpiresAt: expiry, emailLastAttemptAt: now,
+    emailNextAttemptAt: null, emailSentAt: null, emailErrorCode: null,
+  };
+}
+
+export function completeEmailNotification(record, leaseToken, options = {}) {
+  requireOptions(options);
+  const { date: now, time: nowMs } = readNow(options);
+  assertProcessingLease(record, leaseToken, nowMs);
+  return {
+    ...record, emailStatus: "sent", emailLeaseToken: null, emailLeaseExpiresAt: null,
+    emailSentAt: now, emailNextAttemptAt: null, emailErrorCode: null,
+  };
+}
+
+export function failEmailNotification(record, leaseToken, errorCode, options = {}) {
+  requireOptions(options);
+  requireErrorCode(errorCode);
+  const { date: now, time: nowMs } = readNow(options);
+  assertProcessingLease(record, leaseToken, nowMs);
+  const { maxAttempts } = workerOptions(options);
+  const baseDelayMs = options.baseDelayMs ?? 30_000;
+  const maxDelayMs = options.maxDelayMs ?? 3_600_000;
+  if (!Number.isSafeInteger(baseDelayMs) || baseDelayMs < 0 ||
+      !Number.isSafeInteger(maxDelayMs) || maxDelayMs < baseDelayMs) {
+    throw new TypeError("NOTIFICATION_OUTBOX_RETRY_POLICY_INVALID");
+  }
+  const terminal = record.emailAttempts >= maxAttempts;
+  const delay = Math.min(baseDelayMs * (2 ** Math.max(0, record.emailAttempts - 1)), maxDelayMs);
+  const next = new Date(nowMs + delay);
+  if (!Number.isFinite(next.getTime())) throw new Error("NOTIFICATION_OUTBOX_RETRY_EXPIRY_INVALID");
+  return {
+    ...record, emailStatus: "failed", emailLeaseToken: null, emailLeaseExpiresAt: null,
+    emailErrorCode, emailNextAttemptAt: terminal ? null : next,
+  };
+}
