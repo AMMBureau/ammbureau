@@ -1,0 +1,111 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createDeveloperApplicationDraft } from "./developerApplicationPolicy.mjs";
+
+const context = () => ({ tenantId: "tenant-1", ownerActorId: "actor-1" });
+const validInput = (overrides = {}) => ({
+  applicationId: "app-1",
+  name: "AMMB partner portal",
+  clientType: "public",
+  environment: "sandbox",
+  redirectUris: ["http://localhost:3000/callback"],
+  scopes: ["chapters:read:public", "events:read:public"],
+  grantTypes: ["authorization_code", "refresh_token"],
+  requirePkce: true,
+  ...overrides,
+});
+
+test("creates a sandbox public-client draft with PKCE and no client secret", () => {
+  const result = createDeveloperApplicationDraft(validInput(), context());
+  assert.equal(result.ok, true);
+  assert.equal(result.application.status, "draft");
+  assert.equal(result.application.pkceRequired, true);
+  assert.equal(result.application.credentialProvisioning, "no_client_secret");
+  assert.equal(result.application.credentialsIssued, false);
+  assert.equal(result.application.productionAccessEnabled, false);
+  assert.equal(result.application.tenantId, "tenant-1");
+  assert.equal(Object.isFrozen(result.application), true);
+  assert.equal(Object.isFrozen(result.application.scopes), true);
+});
+
+test("derives tenant and owner only from the trusted server context", () => {
+  const input = validInput();
+  input.tenantId = "attacker-tenant";
+  assert.equal(createDeveloperApplicationDraft(input, context()).ok, false);
+  const result = createDeveloperApplicationDraft(validInput(), context());
+  assert.equal(result.application.tenantId, "tenant-1");
+});
+
+test("requires PKCE for authorization-code grants and forbids public client credentials", () => {
+  assert.equal(createDeveloperApplicationDraft(validInput({ requirePkce: false }), context()).ok, false);
+  assert.equal(createDeveloperApplicationDraft(validInput({
+    grantTypes: ["client_credentials"], redirectUris: [], requirePkce: false,
+  }), context()).ok, false);
+});
+
+test("permits confidential client credentials only without browser redirects", () => {
+  const result = createDeveloperApplicationDraft(validInput({
+    clientType: "confidential",
+    grantTypes: ["client_credentials"],
+    redirectUris: [],
+    requirePkce: false,
+  }), context());
+  assert.equal(result.ok, true);
+  assert.equal(result.application.credentialProvisioning, "mac_vault_required");
+});
+
+test("holds production applications for security review and never issues credentials", () => {
+  const result = createDeveloperApplicationDraft(validInput({
+    environment: "production",
+    redirectUris: ["https://partner.example.com/oauth/callback"],
+  }), context());
+  assert.equal(result.ok, true);
+  assert.equal(result.application.status, "pending_security_review");
+  assert.equal(result.application.credentialsIssued, false);
+  assert.equal(result.application.productionAccessEnabled, false);
+});
+
+test("rejects unknown, overprivileged and duplicate scopes or grant types", () => {
+  assert.equal(createDeveloperApplicationDraft(validInput({ scopes: ["member:private:read"] }), context()).ok, false);
+  assert.equal(createDeveloperApplicationDraft(validInput({ scopes: ["events:read:public", "events:read:public"] }), context()).ok, false);
+  assert.equal(createDeveloperApplicationDraft(validInput({ grantTypes: ["authorization_code", "authorization_code"] }), context()).ok, false);
+});
+
+test("rejects unsafe redirects including wildcard, credentials, query and fragment", () => {
+  for (const uri of [
+    "https://*.example.com/callback",
+    "https://user:pass@example.com/callback",
+    "https://example.com/callback?next=https://evil.example",
+    "https://example.com/callback#fragment",
+    "http://partner.example.com/callback",
+  ]) {
+    assert.equal(createDeveloperApplicationDraft(validInput({
+      redirectUris: [uri], environment: "production",
+    }), context()).ok, false);
+  }
+  assert.equal(createDeveloperApplicationDraft(validInput({
+    redirectUris: ["http://evil.example/callback"],
+  }), context()).ok, false);
+});
+
+test("rejects malformed, inherited, accessor-backed and hostile Proxy records", () => {
+  assert.equal(createDeveloperApplicationDraft(null, context()).ok, false);
+  const inherited = Object.assign(Object.create({ elevated: true }), validInput());
+  assert.equal(createDeveloperApplicationDraft(inherited, context()).ok, false);
+  let getterCalls = 0;
+  const accessor = validInput();
+  Object.defineProperty(accessor, "name", {
+    enumerable: true, get() { getterCalls += 1; return "attacker"; },
+  });
+  assert.equal(createDeveloperApplicationDraft(accessor, context()).ok, false);
+  assert.equal(getterCalls, 0);
+  const proxy = new Proxy(validInput(), { ownKeys() { throw new Error("hostile"); } });
+  assert.equal(createDeveloperApplicationDraft(proxy, context()).ok, false);
+});
+
+test("rejects sparse redirect and scope arrays", () => {
+  const sparse = [];
+  sparse.length = 1;
+  assert.equal(createDeveloperApplicationDraft(validInput({ redirectUris: sparse }), context()).ok, false);
+  assert.equal(createDeveloperApplicationDraft(validInput({ scopes: sparse }), context()).ok, false);
+});
