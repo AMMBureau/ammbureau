@@ -1,4 +1,4 @@
-import { assertPlainDataRecord, assertDenseDataArray } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord, assertDenseDataArray } from "./plainDataContract.mjs";
 const MEDIA_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
@@ -15,9 +15,9 @@ function canonicalTimestamp(value, field = "now") {
  * must be implemented by trusted server/provider services.
  */
 export function requestMemberMediaUpload(command, actor, context = {}) {
-  assertPlainDataRecord(command, "command");
-  assertPlainDataRecord(actor, "actor");
-  assertPlainDataRecord(context, "context");
+  command = snapshotPlainDataRecord(command, "command");
+  actor = snapshotPlainDataRecord(actor, "actor");
+  context = snapshotPlainDataRecord(context, "context");
   text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
   if (actor.role !== "member") throw new Error("MEMBER_ROLE_REQUIRED");
   text(command?.assetId, "asset_id"); text(command?.conversationId, "conversation_id");
@@ -30,7 +30,8 @@ export function requestMemberMediaUpload(command, actor, context = {}) {
   if (context.signedUploadVerified !== true) throw new Error("SIGNED_UPLOAD_NOT_VERIFIED");
   if (context.blockExists !== false || context.consentActive !== true) throw new Error("MEDIA_SHARING_NOT_ALLOWED");
   audit(context);
-  const now = context.now ?? new Date().toISOString();
+  if (context.now === undefined) throw new TypeError("MEDIA_NOW_REQUIRED");
+  const now = context.now;
   canonicalTimestamp(now);
   return {
     id: command.assetId, tenantId: actor.tenantId, ownerId: actor.id,
@@ -41,10 +42,10 @@ export function requestMemberMediaUpload(command, actor, context = {}) {
 }
 
 export function completeMemberMediaScan(asset, scan, actor, context = {}) {
-  assertPlainDataRecord(asset, "asset");
-  assertPlainDataRecord(scan, "scan");
-  assertPlainDataRecord(actor, "actor");
-  assertPlainDataRecord(context, "context");
+  asset = snapshotPlainDataRecord(asset, "asset");
+  scan = snapshotPlainDataRecord(scan, "scan");
+  actor = snapshotPlainDataRecord(actor, "actor");
+  context = snapshotPlainDataRecord(context, "context");
   if (!asset || typeof asset !== "object" || Array.isArray(asset)) throw new TypeError("INVALID_MEDIA_ASSET");
   for (const key of ["id", "tenantId", "ownerId", "status", "mimeType", "checksum"]) text(asset[key], key);
   text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id");
@@ -54,7 +55,8 @@ export function completeMemberMediaScan(asset, scan, actor, context = {}) {
   text(scan?.scannerVersion, "scanner_version");
   if (typeof scan.malwareDetected !== "boolean" || typeof scan.mimeVerified !== "boolean" || typeof scan.checksumVerified !== "boolean") throw new Error("INVALID_SCAN_RESULT");
   audit(context);
-  const now = context.now ?? new Date().toISOString();
+  if (context.now === undefined) throw new TypeError("MEDIA_NOW_REQUIRED");
+  const now = context.now;
   canonicalTimestamp(now);
   const next = { ...asset, scannedAt: now, scannerVersion: scan.scannerVersion, lastAuditEventId: context.auditEventId };
   if (scan.malwareDetected || !scan.mimeVerified || !scan.checksumVerified) {
@@ -67,10 +69,10 @@ export function completeMemberMediaScan(asset, scan, actor, context = {}) {
 }
 
 export function authorizeMediaAttachment(asset, conversation, actor, context = {}) {
-  assertPlainDataRecord(asset, "asset");
-  assertPlainDataRecord(conversation, "conversation");
-  assertPlainDataRecord(actor, "actor");
-  assertPlainDataRecord(context, "context");
+  asset = snapshotPlainDataRecord(asset, "asset");
+  conversation = snapshotPlainDataRecord(conversation, "conversation");
+  actor = snapshotPlainDataRecord(actor, "actor");
+  context = snapshotPlainDataRecord(context, "context");
   assertDenseDataArray(conversation.participantIds, "participant_ids");
   if (!asset || !conversation || typeof asset !== "object" || typeof conversation !== "object") throw new TypeError("INVALID_MEDIA_ATTACHMENT");
   for (const key of ["id", "tenantId", "ownerId", "conversationId", "status"]) text(asset[key], key);
@@ -84,14 +86,15 @@ export function authorizeMediaAttachment(asset, conversation, actor, context = {
   if (!conversation.participantIds.includes(actor.id) || asset.ownerId !== actor.id) throw new Error("MEDIA_OWNER_REQUIRED");
   if (context.blockExists !== false || context.consentActive !== true) throw new Error("MEDIA_SHARING_NOT_ALLOWED");
   audit(context);
-  const authorizedAt = canonicalTimestamp(context.now ?? new Date().toISOString());
+  if (context.now === undefined) throw new TypeError("MEDIA_NOW_REQUIRED");
+  const authorizedAt = canonicalTimestamp(context.now);
   return { assetId: asset.id, conversationId: conversation.id, tenantId: conversation.tenantId, ownerId: actor.id, authorizedAt, auditEventId: context.auditEventId };
 }
 
 export function tombstoneMemberMedia(asset, actor, context = {}) {
-  assertPlainDataRecord(asset, "asset");
-  assertPlainDataRecord(actor, "actor");
-  assertPlainDataRecord(context, "context");
+  asset = snapshotPlainDataRecord(asset, "asset");
+  actor = snapshotPlainDataRecord(actor, "actor");
+  context = snapshotPlainDataRecord(context, "context");
   if (!asset || typeof asset !== "object" || Array.isArray(asset)) throw new TypeError("INVALID_MEDIA_ASSET");
   text(asset.id, "asset_id"); text(asset.tenantId, "asset_tenant_id"); text(asset.status, "asset_status");
   text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id"); text(actor?.role, "actor_role");
@@ -100,7 +103,8 @@ export function tombstoneMemberMedia(asset, actor, context = {}) {
   if (context.legalHoldActive !== false) throw new Error("MEDIA_LEGAL_HOLD_ACTIVE");
   if (context.retentionResolved !== true || context.backupDeletionPlanVerified !== true) throw new Error("MEDIA_ERASURE_GATES_INCOMPLETE");
   audit(context);
-  const now = context.now ?? new Date().toISOString();
+  if (context.now === undefined) throw new TypeError("MEDIA_NOW_REQUIRED");
+  const now = context.now;
   canonicalTimestamp(now);
   return { ...asset, status: "tombstoned", tombstonedAt: now, tombstonedBy: actor.id, lastAuditEventId: context.auditEventId };
 }

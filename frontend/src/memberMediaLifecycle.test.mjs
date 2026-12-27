@@ -78,3 +78,14 @@ test("media tombstone requires persisted asset and actor tenant identities", () 
   assert.throws(() => tombstoneMemberMedia({ ...ready, tenantId: undefined }, system, { ...context, legalHoldActive: false, retentionResolved: true, backupDeletionPlanVerified: true }), /INVALID_ASSET_TENANT_ID/);
   assert.throws(() => tombstoneMemberMedia(ready, { id: "worker", role: "system" }, { ...context, legalHoldActive: false, retentionResolved: true, backupDeletionPlanVerified: true }), /INVALID_ACTOR_TENANT_ID/);
 });
+
+
+test("media lifecycle requires explicit caller time at every operation", () => {
+  assert.throws(() => requestMemberMediaUpload(command, member, { auditEventId: "audit-1", maxBytes: 5000, conversationActive: true, actorIsParticipant: true, signedUploadVerified: true, blockExists: false, consentActive: true }), /MEDIA_NOW_REQUIRED/);
+  const pending = upload();
+  assert.throws(() => completeMemberMediaScan(pending, { scannerVersion: "scanner-1", malwareDetected: false, mimeVerified: true, checksumVerified: true }, system, { auditEventId: "audit-1", scanCompleted: true }), /MEDIA_NOW_REQUIRED/);
+  const ready = completeMemberMediaScan(pending, { scannerVersion: "scanner-1", malwareDetected: false, mimeVerified: true, checksumVerified: true }, system, contextWithScan());
+  assert.throws(() => authorizeMediaAttachment(ready, conversation, member, { auditEventId: "audit-1", blockExists: false, consentActive: true }), /MEDIA_NOW_REQUIRED/);
+  assert.throws(() => tombstoneMemberMedia(ready, system, { auditEventId: "audit-1", legalHoldActive: false, retentionResolved: true, backupDeletionPlanVerified: true }), /MEDIA_NOW_REQUIRED/);
+});
+function contextWithScan() { return { ...context, scanCompleted: true }; }
