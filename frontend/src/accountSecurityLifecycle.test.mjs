@@ -80,3 +80,13 @@ test("recovery hash arrays reject holes and accessor elements", () => {
   Object.defineProperty(hostile, "0", { enumerable: true, get() { throw new Error("getter must not run"); } });
   assert.throws(() => completeMfaEnrollment(base(), owner, { mfaSecretEncrypted: "kms:ciphertext-ref", recoveryCodeHashes: hostile }, { ...context, pendingSecretVerified: true, encryptedSecretVerified: true }), /INVALID_RECOVERY_CODE_HASHES/);
 });
+
+
+test("account security mutations require explicit canonical caller time and snapshot trust-boundary inputs", () => {
+  assert.throws(() => recordPasswordChange(base(), owner, { ...context, now: undefined, passwordHashUpdated: true }), /ACCOUNT_SECURITY_NOW_REQUIRED/);
+  assert.throws(() => recordPasswordChange(base(), owner, { ...context, now: "2026-12-20T12:00:00Z", passwordHashUpdated: true }), /INVALID_NOW/);
+  let calls = 0;
+  const hostileActor = Object.defineProperty({ ...owner }, "tenantId", { enumerable: true, get() { calls += 1; return owner.tenantId; } });
+  assert.throws(() => recordPasswordChange(base(), hostileActor, { ...context, passwordHashUpdated: true }), /ACCESSOR_ACTOR_REJECTED/);
+  assert.equal(calls, 0);
+});
