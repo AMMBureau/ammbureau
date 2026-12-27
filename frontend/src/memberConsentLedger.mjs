@@ -4,7 +4,13 @@ const STATUSES = new Set(["draft", "active", "withdrawn", "expired", "superseded
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context.auditEventId, "audit_event_id"); }
 function timestamp(value, field) {
-  if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  const parsed = Date.parse(value);
+  // Persist one canonical representation so offsets, ambiguous date formats
+  // and impossible calendar dates cannot produce inconsistent expiry decisions.
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) {
+    throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  }
   return value;
 }
 function scope(record, actor) {
