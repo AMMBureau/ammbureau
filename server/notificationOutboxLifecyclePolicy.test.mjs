@@ -160,7 +160,7 @@ test("outbox error codes match persisted schema bounds and canonical whitespace"
 test("lease tokens and provider error codes reject embedded ASCII control characters", () => {
   for (const emailLeaseToken of ["lease" + String.fromCharCode(0) + "x", "lease" + String.fromCharCode(127) + "x"]) {
     assert.throws(() => assertNotificationOutboxLifecycle({
-      ...base, emailStatus: "processing", emailLeaseToken,
+      ...base, emailStatus: "processing", emailLeaseToken, emailLeaseExpiresAt: new Date("2026-12-26T12:00:30.000Z"),
     }), /NOTIFICATION_OUTBOX_LEASE_TOKEN_INVALID/);
   }
   for (const emailErrorCode of ["SMTP" + String.fromCharCode(10) + "TEMPORARY", "SMTP" + String.fromCharCode(127) + "TEMPORARY"]) {
