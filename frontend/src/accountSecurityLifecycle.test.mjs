@@ -90,3 +90,20 @@ test("account security mutations require explicit canonical caller time and snap
   assert.throws(() => recordPasswordChange(base(), hostileActor, { ...context, passwordHashUpdated: true }), /ACCESSOR_ACTOR_REJECTED/);
   assert.equal(calls, 0);
 });
+
+
+test("step-up verification timestamps require canonical UTC ISO representation", () => {
+  for (const stepUpVerifiedAt of [
+    "2026-02-30T11:55:00.000Z",
+    "2026-12-20T11:55:00Z",
+    "2026-12-20T12:55:00.000+01:00",
+    "12/20/2026 11:55:00",
+  ]) {
+    assert.throws(
+      () => recordPasswordChange(base(), owner, {
+        ...context, stepUpVerifiedAt, passwordHashUpdated: true,
+      }),
+      /STEP_UP_AUTH_EXPIRED/,
+    );
+  }
+});
