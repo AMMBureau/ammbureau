@@ -157,3 +157,19 @@ PR #712 is open: `security(outbox): protect lease expiry from query updates`. A 
 The lease-expiry field is now part of the persisted processing-state invariant and protected from query-based lifecycle mutation. Before any deployment, existing `processing` records without expiry evidence need an explicit migration or safe requeue plan, and any worker must use a tenant-scoped atomic compare-and-set. Do not deploy the pure transition helper as if it were a complete worker.
 
 **Production remains NO-GO.** No production notification worker, durable provider delivery, end-to-end privacy executor, or complete authenticated runtime is certified.
+
+
+## Verified continuation — PRs #714–#715
+
+**Updated canonical main baseline:** `7dae1526dba821c1f8349840e578c4110987b7c3`
+
+| PR | Result | Scope and evidence boundary |
+|---|---|---|
+| #714 | Merged as `68f01a1c46644d233f219b4c11064565c41fdde8` | Records verified progress through #713 and documents the lease-expiry migration/atomicity caveats. All three exact-head checks passed. |
+| #715 | Merged as `7dae1526dba821c1f8349840e578c4110987b7c3` | Adds a partial compound index for tenant-scoped expired notification lease candidates, retaining the existing status/next-attempt index for pending/retry scheduling. All five exact-head checks passed, including frontend build, tenant query safety, tenant/privacy contracts, recovery documentation and artifact integrity. |
+
+### Outbox index deployment boundary
+
+The new partial index is a query-performance prerequisite only. It does not create an atomic claim protocol, worker process, provider delivery or distributed coordination. Production rollout must use the reviewed MongoDB index migration process and explicitly address existing `processing` rows that predate `emailLeaseExpiresAt`. Candidate selection and claim must still be a tenant-scoped atomic compare-and-set.
+
+**Production remains NO-GO.** The notification delivery worker, full authenticated API/service graph, runtime tenant isolation, privacy execution, MAC vault/provider orchestration, and remaining programme workstreams are not production-certified.
