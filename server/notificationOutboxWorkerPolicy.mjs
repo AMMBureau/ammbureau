@@ -80,14 +80,14 @@ export function claimEmailNotification(record, leaseToken, options = {}) {
   if (!["pending", "failed", "processing"].includes(record.emailStatus)) {
     throw new Error("NOTIFICATION_OUTBOX_NOT_CLAIMABLE");
   }
+  if (!Number.isSafeInteger(record.emailAttempts) || record.emailAttempts >= maxAttempts) {
+    throw new Error("NOTIFICATION_OUTBOX_MAX_ATTEMPTS_REACHED");
+  }
   if (record.emailStatus === "failed") {
     if (!(record.emailNextAttemptAt instanceof Date) ||
         requireDate(record.emailNextAttemptAt, "NEXT_ATTEMPT") > nowMs) {
       throw new Error("NOTIFICATION_OUTBOX_RETRY_NOT_DUE");
     }
-  }
-  if (!Number.isSafeInteger(record.emailAttempts) || record.emailAttempts >= maxAttempts) {
-    throw new Error("NOTIFICATION_OUTBOX_MAX_ATTEMPTS_REACHED");
   }
   const expiry = new Date(nowMs + leaseMs);
   if (!Number.isFinite(expiry.getTime())) throw new Error("NOTIFICATION_OUTBOX_LEASE_EXPIRY_INVALID");
