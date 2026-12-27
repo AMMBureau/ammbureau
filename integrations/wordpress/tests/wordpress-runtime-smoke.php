@@ -47,6 +47,33 @@ add_filter(
 	}
 );
 
+// Exercise the settings sanitizer itself, not only render-time revalidation.
+$accepted_settings = \AMMB\Connect\Plugin::sanitize_settings(
+	array( 'portal_url' => 'https://portal.ammb.example:443/members' )
+);
+if ( empty( $accepted_settings['portal_url'] ) ) {
+	fwrite( STDERR, "AMMB Connect rejected the exact allowlisted HTTPS host on its default TLS port.\n" );
+	exit( 1 );
+}
+
+$rejected_urls = array(
+	'http://portal.ammb.example/members',
+	'https://portal.ammb.example:444/members',
+	'https://portal.ammb.example.attacker.example/members',
+	'https://portal.ammb.example@attacker.example/members',
+	'https://attacker.example@portal.ammb.example/members',
+	'//portal.ammb.example/members',
+);
+foreach ( $rejected_urls as $rejected_url ) {
+	$rejected_settings = \AMMB\Connect\Plugin::sanitize_settings(
+		array( 'portal_url' => $rejected_url )
+	);
+	if ( ! isset( $rejected_settings['portal_url'] ) || '' !== $rejected_settings['portal_url'] ) {
+		fwrite( STDERR, "AMMB Connect accepted a non-allowlisted or unsafe portal URL: " . $rejected_url . "\n" );
+		exit( 1 );
+	}
+}
+
 update_option(
 	\AMMB\Connect\Plugin::OPTION_NAME,
 	array( 'portal_url' => 'https://portal.ammb.example/members' )
