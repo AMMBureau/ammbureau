@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
+import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 const VerificationCaseSchema = new Schema({ accountId:{type:Schema.Types.ObjectId,ref:'Account',required:true,immutable:true},type:{type:String,enum:['identity','community_reference'],required:true},status:{type:String,enum:['pending','in_review','verified','rejected'],default:'pending'},submittedNote:{type:String,maxlength:1200},reviewerId:{type:Schema.Types.ObjectId,ref:'Account'},reviewNote:{type:String,maxlength:1000},reviewedAt:Date },{timestamps:true});
 VerificationCaseSchema.plugin(tenantIsolationPlugin);
 // Preserve moderation, reporting, verification and evidence records for accountability.
@@ -11,4 +12,6 @@ for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete', 'findOne
 VerificationCaseSchema.pre('deleteOne', { document: true, query: false }, function () {
   throw new Error('VERIFICATIONCASE_LIFECYCLE_DELETE_FORBIDDEN');
 });
+VerificationCaseSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('VerificationCase'); });
+VerificationCaseSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('VerificationCase'); });
 export default mongoose.models.VerificationCase || mongoose.model('VerificationCase',VerificationCaseSchema);
