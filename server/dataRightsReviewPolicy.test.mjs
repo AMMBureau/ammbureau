@@ -78,3 +78,52 @@ test("rejects non-enumerable identity fields rather than accepting hidden author
     /DATA_RIGHTS_REVIEW_CONTEXT_INVALID:actorAccountId/,
   );
 });
+
+test("snapshots Proxy reviewer contexts without invoking property getters", () => {
+  let getterCalls = 0;
+  const hostile = new Proxy(valid(), {
+    get() { getterCalls += 1; throw new Error("get trap invoked"); },
+  });
+  assert.deepEqual(assertIndependentDataRightsReviewer(hostile), {
+    reviewerAccountId: "reviewer-1", tenantId: "tenant-1",
+  });
+  assert.equal(getterCalls, 0);
+});
+
+test("normalizes hostile and revoked reviewer-context reflection failures", () => {
+  const hostileOwnKeys = new Proxy(valid(), {
+    ownKeys() { throw new Error("ownKeys trap"); },
+  });
+  assert.throws(
+    () => assertIndependentDataRightsReviewer(hostileOwnKeys),
+    /DATA_RIGHTS_REVIEW_CONTEXT_INVALID/,
+  );
+  const hostilePrototype = new Proxy(valid(), {
+    getPrototypeOf() { throw new Error("getPrototypeOf trap"); },
+  });
+  assert.throws(
+    () => assertIndependentDataRightsReviewer(hostilePrototype),
+    /DATA_RIGHTS_REVIEW_CONTEXT_INVALID/,
+  );
+  const revoked = Proxy.revocable(valid(), {});
+  revoked.revoke();
+  assert.throws(
+    () => assertIndependentDataRightsReviewer(revoked.proxy),
+    /DATA_RIGHTS_REVIEW_CONTEXT_INVALID/,
+  );
+});
+
+test("rejects symbols and non-enumerable extra reviewer-context properties", () => {
+  const symbolContext = valid();
+  symbolContext[Symbol("unexpected")] = true;
+  assert.throws(
+    () => assertIndependentDataRightsReviewer(symbolContext),
+    /DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID/,
+  );
+  const hiddenExtra = valid();
+  Object.defineProperty(hiddenExtra, "hidden", { value: true, enumerable: false });
+  assert.throws(
+    () => assertIndependentDataRightsReviewer(hiddenExtra),
+    /DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID/,
+  );
+});
