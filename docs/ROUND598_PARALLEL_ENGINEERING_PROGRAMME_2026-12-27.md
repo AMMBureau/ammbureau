@@ -16,6 +16,9 @@
 | #672 | Merged as `36b150d64c56d95518caabfd9dcc41cd629c50e7` | Adds a pure tenant-bound developer application registration policy and tests: allowlisted scopes/grants, PKCE, redirect validation, MAC-vault requirement for confidential credentials, and production hold. Exact-head frontend build/tests and governance checks passed. No OAuth server, persistence or issued credentials. |
 | #667 | Previously merged as `a1ada92399983147636081fb89b0a3eec5cbc170` | AMMB Connect WordPress shortcode/block input hardening. The plugin remains a public CTA connector, not member authentication or WooCommerce. |
 | #673 | Merged as `10be3e425dfffed07454c199385e9d193d762dfa` | WooCommerce native webhook signature verification, trusted tenant/store binding, topic allowlist and dedupe-key derivation. All four exact-head checks passed (frontend build/tests, recovery documentation, tenant/privacy contracts and recovery artifact integrity). Not an installable extension or durable webhook receiver. |
+| #675 | Merged as `2c808072300e50dbfee9573af19ac15dd85072f2` | Canonical tenant scope identity validation aligned with the Tenant model's slug schema; regression tests cover malformed and oversized identifiers. Exact-head checks passed. |
+| #676 | Merged as `4573a7fd322fc7372a208b72b7faa1df0c1f9574` | Cross-border transfer consent policy validates assessment-status and instrument enums, bounded revocation actor identifiers, and fail-closed handling of hostile reflection. All four exact-head checks passed. Not a consent API or live transfer enforcement. |
+| #677 | Merged as `7677d0ee15b0d11a7cc628ba69fc3c8d6b1009b6` | MAC deployment planning now bounds and validates provider, plan, tenant, release, idempotency and production change-window identifiers. All five exact-head checks passed. Not a vault, provider adapter runtime or deployment executor. |
 
 ## 2. Parallel delivery lanes
 
@@ -56,7 +59,7 @@ Do not expose private member data to third-party apps or WooCommerce by default.
 
 ## 4. Current implementation boundary
 
-The repository contains a substantial frontend preview and many isolated lifecycle/security policies with regression tests. The country catalogue has 249 ISO 3166-1 entries. There are selected Mongoose models, tenant/lifecycle middleware and policy foundations, an AMMB Connect WordPress CTA plugin, and now the first developer-app and WooCommerce webhook security policies.
+The repository contains a substantial frontend preview and many isolated lifecycle/security policies with regression tests. The country catalogue has 249 ISO 3166-1 entries. There are selected Mongoose models, tenant/lifecycle middleware and policy foundations, an AMMB Connect WordPress CTA plugin, developer-app and WooCommerce webhook security policies, and recently merged tenant-scope, transfer-consent and MAC deployment-plan validation increments.
 
 These facts do **not** establish:
 - a complete authenticated server bootstrap and production API route graph;
@@ -102,4 +105,4 @@ Candidate-only offline test passes, static policy tests and preview UI are not s
 - Never put secret values in Git, chat, logs, frontend bundles or ordinary WordPress options. Record secret names and handling procedures only.
 - No live member data to providers, public app credentials, production webhook processing, Telegram activation or production deployment until the corresponding gates pass.
 
-**Programme status:** parallel work is active across the verified merged increments. PR #673 has now merged after all exact-head checks passed; its scope remains a webhook verification primitive. Remaining lanes are not declared complete. **Production remains NO-GO.**
+**Programme status:** parallel work is active across the verified merged increments. PRs #675–#677 have now merged after all applicable exact-head checks passed. Their scope remains limited to tenant identity validation, transfer-consent policy hardening and provider-neutral MAC deployment-plan validation; none establishes a complete live service. PR #678 notification-outbox field-bound validation is open and undergoing CI. Remaining lanes are not declared complete. **Production remains NO-GO.**
