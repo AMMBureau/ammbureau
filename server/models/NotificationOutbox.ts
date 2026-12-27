@@ -47,6 +47,11 @@ for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
 NotificationOutboxSchema.index({ tenantId: 1, recipientAccountId: 1, createdAt: -1 });
 NotificationOutboxSchema.index({ tenantId: 1, idempotencyKey: 1 }, { unique: true });
 NotificationOutboxSchema.index({ tenantId: 1, emailStatus: 1, emailNextAttemptAt: 1 });
+// Supports tenant-scoped reclamation of expired processing leases without scanning pending/retry rows.
+NotificationOutboxSchema.index(
+  { tenantId: 1, emailLeaseExpiresAt: 1, createdAt: 1 },
+  { partialFilterExpression: { emailStatus: 'processing' }, name: 'tenant_expired_email_lease_claim' }
+);
 NotificationOutboxSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('NotificationOutbox'); });
 NotificationOutboxSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('NotificationOutbox'); });
 for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
