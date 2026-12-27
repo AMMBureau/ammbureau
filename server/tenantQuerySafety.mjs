@@ -152,7 +152,9 @@ function hasNestedProtectedField(value, allowRootProtectedFields = false, seen =
 
 /** Root $setOnInsert protected fields are accepted only for middleware stamping. */
 function inspectTenantUpdate(update) {
-  if (!isPlainRecord(update)) return update !== null && update !== undefined && typeof update === 'object';
+  // Mongoose update payloads must be plain records. Nullish values and
+  // primitives are malformed input, not safe no-op updates.
+  if (!isPlainRecord(update)) return true;
   const entries = ownDataEntries(update);
   if (!entries) return true;
   const operatorEntries = entries.filter(([key]) => key.startsWith('$'));
