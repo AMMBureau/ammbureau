@@ -71,7 +71,7 @@ export function revokeAccountSessions(account, actor, command, context = {}) {
 }
 
 export function completeMfaEnrollment(account, actor, command, context = {}) {
-  owner(account, actor);
+  [account, actor] = owner(account, actor);
   command = snapshotPlainDataRecord(command, "mfa_enrollment_command");
   context = snapshotPlainDataRecord(context, "security_context");
   const now = validNow(context); audit(context); stepUp(context, now);
