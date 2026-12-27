@@ -8,8 +8,8 @@
 | Capability | Status | Evidence / limitation |
 |---|---|---|
 | Product boundary and security architecture | Documented | PR #663; provider-independent and manual-first |
-| Manual campaign draft policy | Implemented in candidate PR | Pure validation only; no persistence or authorization |
-| Aggregate audience constraints | Implemented in candidate PR | Fixed market, language and broad campaign-context dimensions; member-level and sensitive targeting rejected |
+| Manual campaign draft policy | Implemented — PR #828 merged | Pure validation only; non-string currency coercion rejected; no persistence or authorization |
+| Aggregate audience constraints | Implemented in policy helper — PR #828 test coverage extended | Fixed market, language and broad campaign-context dimensions; member-level and sensitive targeting rejected |
 | Campaign registry and calendar UI/API | Not implemented | Requires canonical identity, tenant and persistence integration |
 | Creative and asset library | Not implemented | Rights, version digest and approval binding remain outstanding |
 | Review and approval workflow | Not implemented | No role or separation-of-duties enforcement in this policy helper |
@@ -36,3 +36,8 @@ No member profiles, religious affiliation, match preferences, relationship detai
 7. Add budget reservation concurrency, caps, alerting and kill-switch tests before any provider write path.
 
 **Release status:** development candidate only; no provider integration, publication or spend is enabled.
+
+
+## Round623 — campaign input integrity hardening (27 December 2026)
+
+PR #828 merged at `22d01a43680321d8508e2df115b98d98b7fbff61`. Currency input is now explicitly required to be a string before regular-expression validation, preventing attacker-controlled coercion hooks. Added regression coverage for hostile currency conversion, array Proxy prototype-reflection traps and descriptor-reflection traps. Exact-head AMG policy, frontend build/tests and recovery governance passed (runs 52160896275, 52160896290 and 52160896349). This remains pure policy validation; campaign persistence, authenticated authorization, approvals, audit/outbox, provider delivery and budget execution are not implemented. See [Round623](../ROUND623_AMG_CAMPAIGN_INPUT_INTEGRITY_2026-12-27.md).
