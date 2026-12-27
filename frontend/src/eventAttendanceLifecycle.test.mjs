@@ -31,3 +31,16 @@ test("tenant/chapter scope, duplicate registration and audit are enforced", () =
   assert.throws(() => createEventRegistration(event(), { registrationId: "r", memberId: "member-1", idempotencyKey: "i" }, { ...member, tenantId: "tenant-2" }, { ...context, registrationOpen: true, memberEligible: true, confirmedCount: 0 }), /EVENT_SCOPE_MISMATCH/);
   assert.throws(() => createEventRegistration(event(), { registrationId: "r", memberId: "member-1", idempotencyKey: "i" }, member, { now: context.now, registrationOpen: true, memberEligible: true, confirmedCount: 0 }), /INVALID_AUDIT_EVENT_ID/);
 });
+
+
+test("event attendance requires explicit canonical caller time and detached inputs", () => {
+  const eventRecord = event();
+  const command = { registrationId: "registration-no-clock", memberId: "member-1", idempotencyKey: "idem-no-clock" };
+  assert.throws(() => createEventRegistration(eventRecord, command, member, { auditEventId: "audit-1", registrationOpen: true, memberEligible: true, alreadyRegistered: false, confirmedCount: 0 }), /EVENT_ATTENDANCE_NOW_REQUIRED/);
+  let calls = 0;
+  const hostileActor = Object.defineProperty({ id: "member-1", tenantId: "tenant-1", chapterId: "chapter-1" }, "role", { enumerable: true, get() { calls += 1; return "member"; } });
+  assert.throws(() => createEventRegistration(eventRecord, command, hostileActor, { ...context, registrationOpen: true, memberEligible: true, alreadyRegistered: false, confirmedCount: 0 }), /ACCESSOR_EVENT_REGISTRATION_ACTOR_REJECTED/);
+  assert.equal(calls, 0);
+  const registration = create();
+  assert.throws(() => transitionEventRegistration(eventRecord, registration, { type: "cancel" }, member, { auditEventId: "audit-1" }), /EVENT_ATTENDANCE_NOW_REQUIRED/);
+});
