@@ -4,7 +4,14 @@ const ALLOWED_SCOPES = new Set(["review-introductions", "coordinate-meetings", "
 const STATUSES = new Set(["draft", "pending", "accepted", "declined", "revoked", "expired"]);
 
 function requireText(value, field) {
-  if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  if (
+    typeof value !== "string" || value.length === 0 || value.length > 128 ||
+    value.trim() !== value ||
+    [...value].some((character) => {
+      const code = character.codePointAt(0);
+      return code <= 31 || code === 127;
+    })
+  ) throw new TypeError(`INVALID_${field.toUpperCase()}`);
 }
 function timestamp(value, field) {
   if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
