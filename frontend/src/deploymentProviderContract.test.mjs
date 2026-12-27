@@ -378,6 +378,14 @@ test("configuration and secret references have bounded canonical path segments",
   assert.throws(() => createDeploymentPlan(input({ configurationReferences: { APP_ORIGIN: "config://tenant-1/staging/" + "x".repeat(129) } }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
   for (const reference of ["secret://tenant-1/staging/../database-url", "secret://tenant-1/staging//database-url", "secret://tenant-1/staging/" + "x".repeat(129), "secret://tenant-1/staging/" + "x".repeat(513)]) assert.equal(isSecretReference(reference), false);
   assert.equal(isSecretReference("secret://tenant-1/staging/database-url"), true);
+  assert.equal(isSecretReference("secret://tenant-1/development/database-url"), true);
+  assert.equal(isSecretReference("secret://tenant-1/production/database-url"), true);
+  assert.equal(isSecretReference("secret://tenant-1/qa/database-url"), false);
+  assert.equal(isSecretReference("secret://tenant-1/unknown/database-url"), false);
+  assert.equal(isSecretReference("secret://tenant-1/staging"), false);
+  assert.equal(isSecretReference("secret://tenant-1/staging/database-url"), true);
+  assert.equal(isSecretReference("secret://tenant one/staging/database-url"), false);
+  assert.equal(isSecretReference("secret://tenant-1/staging/database-url/../other"), false);
 });
 
 test("secret reference helper requires a resource below tenant and environment scope", () => {
