@@ -81,3 +81,28 @@ test("snapshots Proxy edge records without invoking get traps", () => {
   assert.equal(assertOnwardTransferEvidence([hostile], "UG"), true);
   assert.equal(reads, 0);
 });
+
+
+test("rejects ASCII control bytes and DEL in every onward-transfer text field", () => {
+  const fields = [
+    "destinationCountry", "recipientId", "instrument", "legalBasis",
+    "legalRuleSetVersion", "safeguardEvidenceId", "approvedBy",
+  ];
+  for (const field of fields) {
+    for (const control of [String.fromCharCode(0), String.fromCharCode(10), String.fromCharCode(127)]) {
+      assert.throws(
+        () => assertOnwardTransferEvidence([{ ...edge(), [field]: "safe" + control + "value" }], "UG"),
+        new RegExp("ONWARD_TRANSFER_" + field.replace(/[A-Z]/g, (letter) => "_" + letter.toLowerCase()) + "_INVALID"),
+      );
+    }
+  }
+  for (const field of ["consentRecordId", "consentNoticeVersion"]) {
+    assert.throws(() => assertOnwardTransferEvidence([{
+      ...edge(),
+      requiresExplicitConsent: true,
+      consentRecordId: field === "consentRecordId" ? "safe" + String.fromCharCode(10) + "value" : "consent-1",
+      consentNoticeVersion: field === "consentNoticeVersion" ? "safe" + String.fromCharCode(127) + "value" : "notice-1",
+      consentCapturedAt: "2026-12-09T12:00:00.000Z",
+    }], "UG"), /ONWARD_TRANSFER_(CONSENT_RECORD_ID|CONSENT_NOTICE_VERSION)_INVALID/);
+  }
+});
