@@ -205,3 +205,21 @@ These limits constrain persisted preview resource growth. They do not execute er
 ## Production gate
 
 Production remains NO-GO. A passing policy test or CI subset does not establish authenticated runtime routes, durable tenant isolation, MAC-backed secret provisioning, end-to-end webhook or notification delivery, privacy execution, full frontend integration, or deployment readiness.
+
+
+## Verified continuation — PRs #719 and #722
+
+**Updated canonical main baseline:** `e5c65f1a0daa8aed22daecc9a1975c3fb2bb8545`
+
+| PR | Result | Scope and evidence boundary |
+|---|---|---|
+| #719 | Merged as `677ef528721b21655bc431775fa755185acaf93d` | AMMB Connect public shortcode/block text normalization now rejects ASCII control bytes and DEL in addition to existing empty/byte-length handling. Standalone regression cases cover ordinary text, newline, tab, NUL, DEL, oversize, empty and invalid types. PHP 7.4/8.2/8.3/8.4/8.5/8.6, WordPress Plugin Check/runtime, tenant/privacy and recovery checks passed on the exact merged head. The plugin remains a public-link connector, not member authentication or WooCommerce. |
+| #722 | Merged as `e5c65f1a0daa8aed22daecc9a1975c3fb2bb8545` | WooCommerce verified delivery dedupe key is now fixed length: a SHA-256 digest over the JSON-serialized tenant, store and delivery identifiers, with regression tests for maximum-length identifiers and tenant/store separation. Exact-head frontend tests and recovery/tenant governance checks passed after correcting the expected key length. This remains a pure verifier; no durable unique index, receiver, replay store or event worker is implemented. |
+
+## Additional parallel hardening — PR #723
+
+PR #723 is open: `security(outbox): bound notification retry backoff`. It caps configurable retry base and maximum intervals at 30 days and adds rejection tests for larger values. This protects the pure retry-transition policy against unbounded date arithmetic. It does not provide the atomic database claimant, provider delivery or distributed worker runtime.
+
+## Production gate
+
+Production remains NO-GO. These changes strengthen policy boundaries only; live notification delivery, webhook receipt/replay protection, privacy execution, authenticated runtime integration, MAC vault/provider orchestration, and full deployment acceptance remain outstanding.
