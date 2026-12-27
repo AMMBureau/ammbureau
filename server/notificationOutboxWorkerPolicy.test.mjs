@@ -97,3 +97,24 @@ test("worker transitions reject symbol and non-enumerable record properties", ()
   Object.defineProperty(withHidden, "hidden", { value: true, enumerable: false });
   assert.throws(() => claimEmailNotification(withHidden, "lease-a", { now }), /RECORD_ACCESSOR_INVALID/);
 });
+
+test("worker option Proxy getters are never invoked after descriptor validation", () => {
+  let getterCalls = 0;
+  const hostileOptions = (values) => new Proxy(values, {
+    get() { getterCalls += 1; throw new Error("options get trap invoked"); },
+  });
+  const claimed = claimEmailNotification(base(), "lease-a", hostileOptions({ now }));
+  assert.equal(claimed.emailStatus, "processing");
+  assert.equal(claimEmailNotification(base(), "lease-b", hostileOptions({ now })).emailStatus, "processing");
+  assert.equal(completeEmailNotification(claimed, "lease-a", hostileOptions({ now })).emailStatus, "sent");
+  assert.equal(failEmailNotification(claimed, "lease-a", "SMTP_TIMEOUT", hostileOptions({ now })).emailStatus, "failed");
+  assert.equal(getterCalls, 0);
+});
+
+test("worker options normalize hostile reflection failures to stable invalid-options errors", () => {
+  const hostile = new Proxy({}, { ownKeys() { throw new Error("ownKeys trap"); } });
+  assert.throws(() => claimEmailNotification(base(), "lease-a", hostile), /WORKER_OPTIONS_INVALID/);
+  const revoked = Proxy.revocable({}, {});
+  revoked.revoke();
+  assert.throws(() => claimEmailNotification(base(), "lease-a", revoked.proxy), /WORKER_OPTIONS_INVALID/);
+});
