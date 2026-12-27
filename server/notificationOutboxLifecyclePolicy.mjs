@@ -81,6 +81,7 @@ function inspect(value,seen){
  seen.delete(value);
 }
 export function assertNotificationOutboxLifecycle(record){
+ try {
  if(!plain(record))throw new TypeError("NOTIFICATION_OUTBOX_LIFECYCLE_RECORD_INVALID");
  const status=readLifecycleValue(record,"emailStatus");
  const attempts=readLifecycleValue(record,"emailAttempts");
@@ -107,6 +108,10 @@ export function assertNotificationOutboxLifecycle(record){
  if(errorCode!=null&&(typeof errorCode!=="string"||errorCode.length>80||errorCode.trim()!==errorCode||hasControlCharacters(errorCode)))throw new Error("NOTIFICATION_OUTBOX_ERROR_CODE_INVALID");
  if(status!=="failed"&&errorCode!=null)throw new Error("NOTIFICATION_OUTBOX_ERROR_CODE_CONTRADICTS_STATUS");
  return true;
+ } catch (error) {
+  if (error instanceof Error && /^NOTIFICATION_OUTBOX_/.test(error.message)) throw error;
+  throw new TypeError("NOTIFICATION_OUTBOX_LIFECYCLE_RECORD_INVALID");
+ }
 }
 export function assertNoNotificationOutboxLifecycleQueryUpdate(update){
  try {
