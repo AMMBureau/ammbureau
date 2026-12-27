@@ -1,0 +1,49 @@
+name: Erasure safeguard policy tests
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "server/erasureLegalHoldLifecyclePolicy.mjs"
+      - "server/erasureLegalHoldLifecyclePolicy.test.mjs"
+      - "server/erasurePlanCollectionBoundsPolicy.mjs"
+      - "server/erasurePlanCollectionBoundsPolicy.test.mjs"
+      - "server/erasurePlanPreviewPolicy.mjs"
+      - "server/erasurePlanPreviewPolicy.test.mjs"
+      - ".github/workflows/erasure-safeguard-policy.yml"
+  push:
+    branches:
+      - main
+      - "security/**"
+      - "privacy/**"
+      - "ci/**"
+    paths:
+      - "server/erasureLegalHoldLifecyclePolicy.mjs"
+      - "server/erasureLegalHoldLifecyclePolicy.test.mjs"
+      - "server/erasurePlanCollectionBoundsPolicy.mjs"
+      - "server/erasurePlanCollectionBoundsPolicy.test.mjs"
+      - "server/erasurePlanPreviewPolicy.mjs"
+      - "server/erasurePlanPreviewPolicy.test.mjs"
+      - ".github/workflows/erasure-safeguard-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  erasure-safeguard-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test legal-hold lifecycle evidence
+        run: node --test server/erasureLegalHoldLifecyclePolicy.test.mjs
+      - name: Test bounded erasure-plan collections
+        run: node --test server/erasurePlanCollectionBoundsPolicy.test.mjs
+      - name: Test preview-only erasure execution guards
+        run: node --test server/erasurePlanPreviewPolicy.test.mjs
