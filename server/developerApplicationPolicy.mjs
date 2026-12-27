@@ -46,13 +46,13 @@ function readUniqueStringArray(value, allowed, maxItems) {
       value.length > maxItems) return null;
   const keys = Reflect.ownKeys(value);
   if (keys.length !== value.length + 1 ||
-      keys.some((key) => key !== "length" && (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key)))) return null;
+      keys.some((key) => key !== "length" && (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) return null;
   const result = [];
   for (let index = 0; index < value.length; index += 1) {
     const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
     if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) return null;
     const item = descriptor.value;
-    if (typeof item !== "string" || !allowed.has(item) || result.includes(item)) return null;
+    if (typeof item !== "string" || (allowed && !allowed.has(item)) || result.includes(item)) return null;
     result.push(item);
   }
   return result;
@@ -60,7 +60,7 @@ function readUniqueStringArray(value, allowed, maxItems) {
 
 function isSafeRedirectUri(value, environment) {
   if (typeof value !== "string" || value.length > 2048 || value !== value.trim() ||
-      value.includes("*") || /[\\u0000-\\u0020\\u007f]/.test(value)) return false;
+      value.includes("*") || /[\u0000-\u0020\u007f]/.test(value)) return false;
   try {
     const url = new URL(value);
     if (url.username || url.password || url.hash || url.search) return false;
@@ -99,7 +99,7 @@ export function createDeveloperApplicationDraft(input, trustedContext) {
     const grantTypes = readUniqueStringArray(application.grantTypes, ALLOWED_GRANTS, 3);
     const redirectUris = Array.isArray(application.redirectUris) &&
       application.redirectUris.length === 0 ? [] :
-      readUniqueStringArray(application.redirectUris, new Set(application.redirectUris || []), 10);
+      readUniqueStringArray(application.redirectUris, null, 10);
     if (!scopes || !grantTypes || !redirectUris ||
         (Array.isArray(application.redirectUris) && redirectUris.length !== application.redirectUris.length)) {
       return { ok: false, code: "invalid_permissions_or_redirects" };
