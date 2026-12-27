@@ -143,3 +143,23 @@ test("rejects percent-encoded backslashes in redirect URIs", () => {
     }), context()).code, "invalid_redirect_uri");
   }
 });
+
+test("rejects empty redirect arrays with unexpected own properties or prototypes", () => {
+  const withExtra = [];
+  withExtra.extra = "unexpected";
+  assert.equal(createDeveloperApplicationDraft(validInput({
+    clientType: "confidential",
+    grantTypes: ["client_credentials"],
+    redirectUris: withExtra,
+    requirePkce: false,
+  }), context()).code, "invalid_permissions_or_redirects");
+
+  const customPrototype = [];
+  Object.setPrototypeOf(customPrototype, { inherited: true });
+  assert.equal(createDeveloperApplicationDraft(validInput({
+    clientType: "confidential",
+    grantTypes: ["client_credentials"],
+    redirectUris: customPrototype,
+    requirePkce: false,
+  }), context()).code, "invalid_permissions_or_redirects");
+});
