@@ -107,3 +107,12 @@ test("unknown block lifecycle states never establish clearance", () => {
     );
   }
 });
+
+
+test("member block creation and revocation require explicit canonical caller time", () => {
+  const command = { id: "block-no-clock", tenantId: "tenant-1", blockedMemberId: "member-2" };
+  assert.throws(() => createMemberBlock(command, member, { ...context, now: undefined }), /MEMBER_BLOCK_NOW_REQUIRED/);
+  const active = block();
+  assert.throws(() => revokeMemberBlock(active, member, { auditEventId: "audit-1", reasonCode: "REQUEST" }), /MEMBER_BLOCK_NOW_REQUIRED/);
+  assert.throws(() => createMemberBlock(command, member, { ...context, now: "2026-12-20T12:00:00Z" }), /INVALID_NOW/);
+});
