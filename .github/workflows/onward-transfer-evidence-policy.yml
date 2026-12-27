@@ -1,0 +1,35 @@
+name: Onward transfer evidence policy
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "server/onwardTransferEvidencePolicy.mjs"
+      - "server/onwardTransferEvidencePolicy.test.mjs"
+      - ".github/workflows/onward-transfer-evidence-policy.yml"
+  push:
+    branches:
+      - main
+      - "security/**"
+    paths:
+      - "server/onwardTransferEvidencePolicy.mjs"
+      - "server/onwardTransferEvidencePolicy.test.mjs"
+      - ".github/workflows/onward-transfer-evidence-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  onward-transfer-evidence-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run onward-transfer evidence policy tests
+        run: node --test server/onwardTransferEvidencePolicy.test.mjs
