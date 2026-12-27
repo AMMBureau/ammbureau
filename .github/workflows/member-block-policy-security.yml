@@ -1,0 +1,37 @@
+name: Member block policy security tests
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "server/memberBlockPolicy.mjs"
+      - "server/memberBlockPolicy.test.mjs"
+      - ".github/workflows/member-block-policy-security.yml"
+  push:
+    branches:
+      - main
+      - "security/**"
+      - "privacy/**"
+      - "ci/**"
+    paths:
+      - "server/memberBlockPolicy.mjs"
+      - "server/memberBlockPolicy.test.mjs"
+      - ".github/workflows/member-block-policy-security.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  member-block-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test bilateral block and tenant denial policy
+        run: node --test server/memberBlockPolicy.test.mjs
