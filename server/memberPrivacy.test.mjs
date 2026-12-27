@@ -70,3 +70,26 @@ test("discovery projection denies accessor-backed toObject methods", () => {
   assert.equal(projectDiscoverableMember(member), null);
   assert.equal(calls, 0);
 });
+
+test("structured visibility settings do not inherit missing-field consent from legacy flags", () => {
+  const member = {
+    ...eligibleMember(),
+    bio: "Visible only under legacy consent",
+    discoveryBioVisible: true,
+    discoveryFieldVisibility: { age: true },
+  };
+  const projected = projectDiscoverableMember(member);
+  assert.equal(projected.age, 30);
+  assert.equal(Object.hasOwn(projected, "bio"), false);
+});
+
+test("legacy visibility flags remain a fallback only when structured visibility is absent", () => {
+  const member = {
+    ...eligibleMember(),
+    bio: "Legacy opt-in",
+    discoveryBioVisible: true,
+  };
+  delete member.discoveryFieldVisibility;
+  const projected = projectDiscoverableMember(member);
+  assert.equal(projected.bio, "Legacy opt-in");
+});
