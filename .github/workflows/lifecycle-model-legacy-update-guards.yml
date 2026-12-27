@@ -5,8 +5,14 @@ on:
     paths:
       - "server/models/NotificationOutbox.ts"
       - "server/models/DataRightsRequest.ts"
+      - "server/models/ErasureLegalHold.ts"
+      - "server/models/ErasurePlan.ts"
+      - "server/models/CrossBorderTransferAssessment.ts"
       - "server/notificationOutboxLifecyclePolicy.test.mjs"
       - "server/dataRightsLifecyclePolicy.test.mjs"
+      - "server/erasureLegalHoldLifecyclePolicy.test.mjs"
+      - "server/erasurePlanPreviewPolicy.test.mjs"
+      - "server/onwardTransferEvidencePolicy.test.mjs"
       - ".github/workflows/lifecycle-model-legacy-update-guards.yml"
   pull_request:
     paths:
@@ -31,3 +37,9 @@ jobs:
         run: node --test server/notificationOutboxLifecyclePolicy.test.mjs
       - name: Test data-rights lifecycle policy and model hook
         run: node --test server/dataRightsLifecyclePolicy.test.mjs
+      - name: Test legal-hold lifecycle policy and model hook
+        run: node --test server/erasureLegalHoldLifecyclePolicy.test.mjs
+      - name: Test erasure-plan preview policy and model hook
+        run: node --test server/erasurePlanPreviewPolicy.test.mjs
+      - name: Test cross-border transfer evidence and model hook
+        run: node --test server/onwardTransferEvidencePolicy.test.mjs
