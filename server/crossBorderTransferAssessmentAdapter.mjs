@@ -18,17 +18,22 @@ function rejectUnknownFields(value, allowed, code) {
 }
 
 function plainRecord(value, code) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
-  const prototype = Object.getPrototypeOf(value);
-  if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
-  for (const key of Reflect.ownKeys(value)) {
-    if (typeof key !== "string") throw new TypeError(code);
-    const descriptor = Object.getOwnPropertyDescriptor(value, key);
-    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+  try {
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
+    const snapshot = Object.create(null);
+    for (const key of Reflect.ownKeys(value)) {
+      if (typeof key !== "string") throw new TypeError(code);
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+      Object.defineProperty(snapshot, key, { value: descriptor.value, enumerable: true, writable: false, configurable: false });
+    }
+    return snapshot;
+  } catch {
+    throw new TypeError(code);
   }
-  return value;
 }
-
 function own(value, key, code) {
   const descriptor = Object.getOwnPropertyDescriptor(value, key);
   if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
@@ -57,26 +62,33 @@ function dateString(value, field) {
 }
 
 function uniqueStrings(value, field) {
-  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype || value.length === 0) {
-    throw new TypeError(`INVALID_${field.toUpperCase()}`);
-  }
-  const output = [];
-  const ownKeys = Reflect.ownKeys(value);
-  for (const key of ownKeys) {
-    if (key === "length") continue;
-    if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= value.length) {
-      throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  const invalidCode = `INVALID_${field.toUpperCase()}`;
+  try {
+    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new TypeError(invalidCode);
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
+    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+        !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 1 || lengthDescriptor.value > 100) {
+      throw new TypeError(invalidCode);
     }
+    const length = lengthDescriptor.value;
+    const output = [];
+    const ownKeys = Reflect.ownKeys(value);
+    for (const key of ownKeys) {
+      if (key === "length") continue;
+      if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length) throw new TypeError(invalidCode);
+    }
+    for (let index = 0; index < length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(invalidCode);
+      output.push(requiredText(descriptor.value, field, 128));
+    }
+    if (new Set(output).size !== output.length) throw new TypeError(`DUPLICATE_${field.toUpperCase()}`);
+    return output;
+  } catch (error) {
+    if (error instanceof TypeError && (error.message === invalidCode || error.message === `DUPLICATE_${field.toUpperCase()}`)) throw error;
+    throw new TypeError(invalidCode);
   }
-  for (let index = 0; index < value.length; index += 1) {
-    const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
-    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(`INVALID_${field.toUpperCase()}`);
-    output.push(requiredText(descriptor.value, field, 128));
-  }
-  if (new Set(output).size !== output.length) throw new TypeError(`DUPLICATE_${field.toUpperCase()}`);
-  return output;
 }
-
 /**
  * Convert a trusted, normalized assessment snapshot into the flat contract
  * consumed by assertCrossBorderTransferAuthorized. Callers must obtain the
