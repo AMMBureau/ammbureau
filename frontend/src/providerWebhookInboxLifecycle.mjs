@@ -3,7 +3,7 @@ const SYSTEM = new Set(["system", "integration-worker"]);
 const TERMINAL = new Set(["processed", "dead_letter"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
-function system(actor) { if (!actor || !SYSTEM.has(actor.role)) throw new Error("INTEGRATION_WORKER_REQUIRED"); }
+function system(actor) { if (!actor || !SYSTEM.has(actor.role)) throw new Error("INTEGRATION_WORKER_REQUIRED"); text(actor.id, "actor_id"); }
 function timestamp(value, field) {
   if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
   const parsed = Date.parse(value);
