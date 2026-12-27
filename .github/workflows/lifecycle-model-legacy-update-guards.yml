@@ -4,12 +4,16 @@ on:
   push:
     paths:
       - "server/models/NotificationOutbox.ts"
+      - "server/models/ConsentRecord.ts"
       - "server/models/DataRightsRequest.ts"
+      - "server/models/ConsentRecord.ts"
       - "server/models/ErasureLegalHold.ts"
       - "server/models/ErasurePlan.ts"
       - "server/models/CrossBorderTransferAssessment.ts"
       - "server/notificationOutboxLifecyclePolicy.test.mjs"
+      - "server/appendOnlyRecordPolicy.test.mjs"
       - "server/dataRightsLifecyclePolicy.test.mjs"
+      - "server/appendOnlyRecordPolicy.test.mjs"
       - "server/erasureLegalHoldLifecyclePolicy.test.mjs"
       - "server/erasurePlanPreviewPolicy.test.mjs"
       - "server/onwardTransferEvidencePolicy.test.mjs"
@@ -43,3 +47,5 @@ jobs:
         run: node --test server/erasurePlanPreviewPolicy.test.mjs
       - name: Test cross-border transfer evidence and model hook
         run: node --test server/onwardTransferEvidencePolicy.test.mjs
+      - name: Test append-only consent record lifecycle and model hook
+        run: node --test server/appendOnlyRecordPolicy.test.mjs
