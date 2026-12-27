@@ -1,3 +1,14 @@
+# Round627 — WooCommerce webhook body pre-allocation limit — 27 December 2026
+
+- PR #837 merged as `96663ce7f14163e7c48e3c8686688804577eb8d6`.
+- Enforces the 1 MiB raw-body bound before allocating a UTF-8 Buffer for string input or copying a caller-owned Buffer.
+- Corrected exact-head WooCommerce webhook policy workflow [52163256268](https://github.com/AMMBureau/ammbureau/actions/runs/52163256268) passed (15 tests). Initial run [52163164196](https://github.com/AMMBureau/ammbureau/actions/runs/52163164196) exposed a fixture-instrumentation issue and was corrected before merge.
+- The defensive copy remains for accepted Buffer payloads. Durable webhook server processing and live WooCommerce integration remain incomplete; production remains **NO-GO**.
+
+See [Round627 WooCommerce webhook body pre-allocation limit](./ROUND627_WOOCOMMERCE_WEBHOOK_PREALLOCATION_LIMIT_2026-12-27.md).
+
+---
+
 # Round626 — provider webhook retry accounting integrity — 27 December 2026
 
 ## Merged increment
