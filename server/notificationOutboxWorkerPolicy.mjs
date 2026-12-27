@@ -4,6 +4,33 @@ const MAX_LEASE_MS = 86_400_000;
 const MAX_ATTEMPTS = 100;
 const MAX_RETRY_DELAY_MS = 30 * 24 * 60 * 60 * 1000;
 
+function snapshotRecord(record) {
+  try {
+    if (!record || typeof record !== "object" || Array.isArray(record)) {
+      throw new TypeError("NOTIFICATION_OUTBOX_RECORD_INVALID");
+    }
+    const prototype = Object.getPrototypeOf(record);
+    if (prototype !== Object.prototype && prototype !== null) {
+      throw new TypeError("NOTIFICATION_OUTBOX_RECORD_INVALID");
+    }
+    const snapshot = {};
+    for (const key of Reflect.ownKeys(record)) {
+      if (typeof key !== "string") throw new TypeError("NOTIFICATION_OUTBOX_RECORD_INVALID");
+      const descriptor = Object.getOwnPropertyDescriptor(record, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+        throw new TypeError("NOTIFICATION_OUTBOX_RECORD_ACCESSOR_INVALID");
+      }
+      Object.defineProperty(snapshot, key, {
+        value: descriptor.value, enumerable: true, writable: true, configurable: true,
+      });
+    }
+    return snapshot;
+  } catch (error) {
+    if (error instanceof TypeError && /^NOTIFICATION_OUTBOX_RECORD_/.test(error.message)) throw error;
+    throw new TypeError("NOTIFICATION_OUTBOX_RECORD_INVALID");
+  }
+}
+
 function requireDate(value, field) {
   if (!(value instanceof Date)) throw new TypeError(`NOTIFICATION_OUTBOX_${field}_INVALID`);
   let time;
@@ -70,6 +97,7 @@ function workerOptions(options) {
  */
 export function claimEmailNotification(record, leaseToken, options = {}) {
   requireOptions(options);
+  record = snapshotRecord(record);
   assertNotificationOutboxLifecycle(record);
   requireLeaseToken(leaseToken);
   const { date: now, time: nowMs } = readNow(options);
@@ -101,6 +129,7 @@ export function claimEmailNotification(record, leaseToken, options = {}) {
 
 export function completeEmailNotification(record, leaseToken, options = {}) {
   requireOptions(options);
+  record = snapshotRecord(record);
   const { date: now, time: nowMs } = readNow(options);
   assertProcessingLease(record, leaseToken, nowMs);
   return {
@@ -112,6 +141,7 @@ export function completeEmailNotification(record, leaseToken, options = {}) {
 export function failEmailNotification(record, leaseToken, errorCode, options = {}) {
   requireOptions(options);
   requireErrorCode(errorCode);
+  record = snapshotRecord(record);
   const { date: now, time: nowMs } = readNow(options);
   assertProcessingLease(record, leaseToken, nowMs);
   const { maxAttempts } = workerOptions(options);
