@@ -9,7 +9,7 @@ const ALLOWED_TOPICS = new Set([
   "product.updated",
   "product.deleted",
 ]);
-const HEADER_KEYS = ["signature", "deliveryId", "topic", "source"];
+const INPUT_KEYS = ["signature", "deliveryId", "topic", "source", "rawBody"];
 const CONTEXT_KEYS = ["tenantId", "storeId", "storeOrigin", "environment", "allowedTopics"];
 
 function isPlainRecord(value) {
@@ -76,12 +76,12 @@ function normalizeHttpsOrigin(value, allowLocalHttp) {
  */
 export function verifyWooCommerceWebhook(input, trustedStoreContext, secret) {
   try {
-    const headers = readDataRecord(input, HEADER_KEYS);
+    const headers = readDataRecord(input, INPUT_KEYS);
     const context = readDataRecord(trustedStoreContext, CONTEXT_KEYS);
     if (!headers || !context) return { ok: false, code: "invalid_record_shape" };
     if (!isIdentifier(context.tenantId) || !isIdentifier(context.storeId) ||
         !isIdentifier(headers.deliveryId)) return { ok: false, code: "invalid_identity" };
-    if (typeof input.rawBody !== "string" || Buffer.byteLength(input.rawBody, "utf8") > MAX_BODY_BYTES) {
+    if (typeof headers.rawBody !== "string" || Buffer.byteLength(headers.rawBody, "utf8") > MAX_BODY_BYTES) {
       return { ok: false, code: "invalid_body" };
     }
     if (typeof secret !== "string" || Buffer.byteLength(secret, "utf8") < 32) {
@@ -114,7 +114,7 @@ export function verifyWooCommerceWebhook(input, trustedStoreContext, secret) {
     if (suppliedSignature.length !== 32 || suppliedSignature.toString("base64") !== headers.signature) {
       return { ok: false, code: "invalid_signature_format" };
     }
-    const expectedSignature = createHmac("sha256", secret).update(input.rawBody, "utf8").digest();
+    const expectedSignature = createHmac("sha256", secret).update(headers.rawBody, "utf8").digest();
     if (!timingSafeEqual(suppliedSignature, expectedSignature)) {
       return { ok: false, code: "signature_mismatch" };
     }
@@ -127,7 +127,7 @@ export function verifyWooCommerceWebhook(input, trustedStoreContext, secret) {
       sourceOrigin,
       dedupeKey: ["woocommerce", context.tenantId, context.storeId, headers.deliveryId]
         .map((part) => encodeURIComponent(part)).join(":"),
-      bodySha256: createHash("sha256").update(input.rawBody, "utf8").digest("hex"),
+      bodySha256: createHash("sha256").update(headers.rawBody, "utf8").digest("hex"),
     });
     return { ok: true, delivery };
   } catch {
