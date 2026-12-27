@@ -1,0 +1,27 @@
+name: AMMB onward-transfer evidence policy
+
+on:
+  push:
+    paths:
+      - "server/onwardTransferEvidencePolicy.mjs"
+      - "server/onwardTransferEvidencePolicy.test.mjs"
+      - ".github/workflows/onward-transfer-evidence-policy.yml"
+  pull_request:
+    paths:
+      - "server/onwardTransferEvidencePolicy.mjs"
+      - "server/onwardTransferEvidencePolicy.test.mjs"
+      - ".github/workflows/onward-transfer-evidence-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  onward-transfer-evidence-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run onward-transfer evidence policy regressions
+        run: node --test server/onwardTransferEvidencePolicy.test.mjs
