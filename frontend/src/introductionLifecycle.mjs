@@ -1,4 +1,4 @@
-import { assertPlainDataRecord } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
 
 const PARTICIPANT_STATUSES = new Set(["requested", "accepted", "meeting-proposed", "meeting-confirmed"]);
 const TERMINAL_STATUSES = new Set(["declined", "withdrawn", "cancelled", "completed"]);
@@ -46,9 +46,9 @@ function canonicalTimestamp(value, field) {
  * inherited properties and accessors are rejected before any field is read.
  */
 export function transitionIntroduction(record, command, actorId, options = {}) {
-  assertPlainDataRecord(record, "introduction");
-  assertPlainDataRecord(command, "introduction_command");
-  assertPlainDataRecord(options, "introduction_options");
+  record = snapshotPlainDataRecord(record, "introduction");
+  command = snapshotPlainDataRecord(command, "introduction_command");
+  options = snapshotPlainDataRecord(options, "introduction_options");
   for (const field of ["id", "tenantId", "requesterId", "recipientId", "status"]) {
     requireText(record[field], field);
   }
@@ -59,7 +59,8 @@ export function transitionIntroduction(record, command, actorId, options = {}) {
     throw new Error("INTRODUCTION_TERMINAL");
   }
   requireText(actorId, "actor_id");
-  const now = options.now ?? new Date().toISOString();
+  if (options.now === undefined) throw new TypeError("INTRODUCTION_NOW_REQUIRED");
+  const now = options.now;
   const nowMs = canonicalTimestamp(now, "now");
 
   const next = { ...record, updatedAt: now };
