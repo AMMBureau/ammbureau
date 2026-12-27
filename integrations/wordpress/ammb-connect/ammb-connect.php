@@ -4,7 +4,7 @@
  * Plugin URI: https://github.com/AMMBureau/ammbureau
  * Description: A privacy-first WordPress connection point for Africa Muslim Marriage Bureau.
  * Version: 0.1.0
- * Requires at least: 6.0
+ * Requires at least: 6.3
  * Requires PHP: 7.4
  * Author: Africa Muslim Marriage Bureau
  * Author URI: https://github.com/AMMBureau

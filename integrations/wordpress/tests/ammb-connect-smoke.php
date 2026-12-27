@@ -5,7 +5,13 @@
  * @package AMMBConnect
  */
 
-define( 'ABSPATH', __DIR__ . '/' );
+if ( ! defined( 'ABSPATH' ) && 'cli' !== PHP_SAPI ) {
+	exit;
+}
+
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', __DIR__ . '/' );
+}
 
 $GLOBALS['ammb_test_hooks']         = array();
 $GLOBALS['ammb_test_shortcodes']    = array();
@@ -136,7 +142,7 @@ function register_block_type( $name, $args = array() ) {
 	$GLOBALS['ammb_test_blocks'][ $name ] = $args;
 }
 
-require_once dirname( __DIR__ ) . '/includes/class-plugin.php';
+require_once dirname( __DIR__ ) . '/ammb-connect/includes/class-plugin.php';
 
 \AMMB\Connect\Plugin::init();
 \AMMB\Connect\Plugin::register_shortcodes();
@@ -162,13 +168,13 @@ if ( ! isset( $GLOBALS['ammb_test_shortcodes']['ammb_connect'] ) ) {
 	exit( 1 );
 }
 
-$block_path = dirname( __DIR__ ) . '/includes/../blocks/portal';
+$block_path = dirname( __DIR__ ) . '/ammb-connect/includes/../blocks/portal';
 if ( ! isset( $GLOBALS['ammb_test_blocks'][ $block_path ]['render_callback'] ) || ! is_callable( $GLOBALS['ammb_test_blocks'][ $block_path ]['render_callback'] ) ) {
 	error_log( 'Missing AMMB portal Gutenberg block registration or render callback.' );
 	exit( 1 );
 }
 
-$metadata_path = dirname( __DIR__ ) . '/blocks/portal/block.json';
+$metadata_path = dirname( __DIR__ ) . '/ammb-connect/blocks/portal/block.json';
 // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads a local test fixture, not a remote URL.
 $metadata = json_decode( file_get_contents( $metadata_path ), true );
 if ( ! is_array( $metadata ) || 'ammb-connect/portal' !== $metadata['name'] || 'file:./index.js' !== $metadata['editorScript'] ) {
