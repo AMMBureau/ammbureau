@@ -11,6 +11,9 @@ on:
       - "server/erasurePlanCollectionBoundsPolicy.test.mjs"
       - "server/erasurePlanPreviewPolicy.mjs"
       - "server/erasurePlanPreviewPolicy.test.mjs"
+      - "server/dataRightsLifecyclePolicy.mjs"
+      - "server/dataRightsLifecyclePolicy.test.mjs"
+      - "server/models/DataRightsRequest.ts"
       - ".github/workflows/erasure-safeguard-policy.yml"
   push:
     branches:
@@ -25,6 +28,9 @@ on:
       - "server/erasurePlanCollectionBoundsPolicy.test.mjs"
       - "server/erasurePlanPreviewPolicy.mjs"
       - "server/erasurePlanPreviewPolicy.test.mjs"
+      - "server/dataRightsLifecyclePolicy.mjs"
+      - "server/dataRightsLifecyclePolicy.test.mjs"
+      - "server/models/DataRightsRequest.ts"
       - ".github/workflows/erasure-safeguard-policy.yml"
 
 permissions:
@@ -47,3 +53,5 @@ jobs:
         run: node --test server/erasurePlanCollectionBoundsPolicy.test.mjs
       - name: Test preview-only erasure execution guards
         run: node --test server/erasurePlanPreviewPolicy.test.mjs
+      - name: Test data-rights review, approval and completion lifecycle
+        run: node --test server/dataRightsLifecyclePolicy.test.mjs
