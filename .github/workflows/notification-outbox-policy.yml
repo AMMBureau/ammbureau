@@ -1,0 +1,43 @@
+name: Notification outbox lifecycle and worker policy tests
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "server/notificationOutboxLifecyclePolicy.mjs"
+      - "server/notificationOutboxLifecyclePolicy.test.mjs"
+      - "server/notificationOutboxWorkerPolicy.mjs"
+      - "server/notificationOutboxWorkerPolicy.test.mjs"
+      - ".github/workflows/notification-outbox-policy.yml"
+  push:
+    branches:
+      - main
+      - "security/**"
+      - "privacy/**"
+      - "ci/**"
+    paths:
+      - "server/notificationOutboxLifecyclePolicy.mjs"
+      - "server/notificationOutboxLifecyclePolicy.test.mjs"
+      - "server/notificationOutboxWorkerPolicy.mjs"
+      - "server/notificationOutboxWorkerPolicy.test.mjs"
+      - ".github/workflows/notification-outbox-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  notification-outbox-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test protected notification lifecycle fields
+        run: node --test server/notificationOutboxLifecyclePolicy.test.mjs
+      - name: Test notification worker leases and retry transitions
+        run: node --test server/notificationOutboxWorkerPolicy.test.mjs
