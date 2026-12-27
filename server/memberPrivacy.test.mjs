@@ -70,3 +70,44 @@ test("discovery projection denies accessor-backed toObject methods", () => {
   assert.equal(projectDiscoverableMember(member), null);
   assert.equal(calls, 0);
 });
+
+test("structured visibility settings do not inherit missing-field consent from legacy flags", () => {
+  const member = {
+    ...eligibleMember(),
+    bio: "Visible only under legacy consent",
+    discoveryBioVisible: true,
+    discoveryFieldVisibility: { age: true },
+  };
+  const projected = projectDiscoverableMember(member);
+  assert.equal(projected.age, 30);
+  assert.equal(Object.hasOwn(projected, "bio"), false);
+});
+
+test("legacy visibility flags remain a fallback when structured visibility is absent or empty", () => {
+  const absent = {
+    ...eligibleMember(),
+    bio: "Legacy opt-in",
+    discoveryBioVisible: true,
+  };
+  delete absent.discoveryFieldVisibility;
+  assert.equal(projectDiscoverableMember(absent).bio, "Legacy opt-in");
+
+  const empty = {
+    ...eligibleMember(),
+    bio: "Legacy opt-in",
+    discoveryBioVisible: true,
+    discoveryFieldVisibility: {},
+  };
+  assert.equal(projectDiscoverableMember(empty).bio, "Legacy opt-in");
+});
+
+test("hostile structured visibility key inspection denies legacy fallback", () => {
+  const visibility = new Proxy({}, { ownKeys() { throw new Error("hostile keys trap"); } });
+  const member = {
+    ...eligibleMember(),
+    bio: "Must remain private",
+    discoveryBioVisible: true,
+    discoveryFieldVisibility: visibility,
+  };
+  assert.equal(Object.hasOwn(projectDiscoverableMember(member), "bio"), false);
+});
