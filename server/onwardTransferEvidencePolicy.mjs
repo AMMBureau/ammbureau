@@ -4,6 +4,32 @@ const EDGE_FIELDS = new Set([
   "requiresExplicitConsent", "consentRecordId", "consentNoticeVersion", "consentCapturedAt",
 ]);
 
+function snapshotEdges(edges) {
+  try {
+    if (!Array.isArray(edges) || Object.getPrototypeOf(edges) !== Array.prototype) throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(edges, "length");
+    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+        !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0 || lengthDescriptor.value > 50) {
+      throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
+    }
+    const length = lengthDescriptor.value;
+    const keys = Reflect.ownKeys(edges);
+    const snapshot = [];
+    for (let index = 0; index < length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(edges, String(index));
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
+      snapshot.push(descriptor.value);
+    }
+    for (const key of keys) {
+      if (key === "length") continue;
+      if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length) throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
+    }
+    return snapshot;
+  } catch {
+    throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
+  }
+}
+
 function plainRecord(value, code) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
@@ -48,19 +74,13 @@ function canonicalTime(value, field) {
  * jurisdiction rule evaluation; this helper does not decide the applicable law.
  */
 export function assertOnwardTransferEvidence(edges, originCountry) {
-  if (!Array.isArray(edges) || Object.getPrototypeOf(edges) !== Array.prototype || edges.length > 50) {
-    throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
-  }
+  edges = snapshotEdges(edges);
   const origin = text(originCountry, "origin_country", 3).toUpperCase();
   if (!/^[A-Z]{2,3}$/.test(origin)) throw new TypeError("ONWARD_TRANSFER_ORIGIN_COUNTRY_INVALID");
   const seen = new Set();
 
   for (let index = 0; index < edges.length; index += 1) {
-    const descriptor = Object.getOwnPropertyDescriptor(edges, String(index));
-    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
-      throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
-    }
-    const edge = plainRecord(descriptor.value, "ONWARD_TRANSFER_EDGE_INVALID");
+    const edge = plainRecord(edges[index], "ONWARD_TRANSFER_EDGE_INVALID");
     for (const field of ["destinationCountry", "recipientId", "instrument", "legalBasis", "legalRuleSetVersion", "safeguardEvidenceId", "approvedBy", "approvedAt", "requiresExplicitConsent"]) {
       if (!Object.hasOwn(edge, field)) throw new TypeError("ONWARD_TRANSFER_EDGE_EVIDENCE_INCOMPLETE");
     }
@@ -89,12 +109,6 @@ export function assertOnwardTransferEvidence(edges, originCountry) {
       }
     } else if (consentFields.some((field) => Object.hasOwn(edge, field))) {
       throw new Error("ONWARD_TRANSFER_UNEXPECTED_CONSENT_EVIDENCE");
-    }
-  }
-  for (const key of Reflect.ownKeys(edges)) {
-    if (key === "length") continue;
-    if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= edges.length) {
-      throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
     }
   }
   return true;
