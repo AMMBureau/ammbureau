@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {assertNotificationOutboxLifecycle,assertNoNotificationOutboxLifecycleQueryUpdate} from "./notificationOutboxLifecyclePolicy.mjs";
-const base={emailStatus:"pending",emailAttempts:0,emailLeaseToken:null,emailSentAt:null,emailErrorCode:null};
+const base={emailStatus:"pending",emailAttempts:0,emailLeaseToken:null,emailLeaseExpiresAt:null,emailSentAt:null,emailErrorCode:null};
 test("accepts pending outbox item",()=>assert.equal(assertNotificationOutboxLifecycle(base),true));
 test("processing requires a lease and other states reject leases",()=>{
  assert.throws(()=>assertNotificationOutboxLifecycle({...base,emailStatus:"processing"}),/REQUIRES_LEASE/);
- assert.equal(assertNotificationOutboxLifecycle({...base,emailStatus:"processing",emailLeaseToken:"lease-1"}),true);
+ assert.equal(assertNotificationOutboxLifecycle({...base,emailStatus:"processing",emailLeaseToken:"lease-1",emailLeaseExpiresAt:new Date("2026-12-26T12:00:30.000Z")}),true);
  assert.throws(()=>assertNotificationOutboxLifecycle({...base,emailLeaseToken:"lease-1"}),/LEASE_ONLY/);
 });
 test("sent and failed states require matching evidence",()=>{
@@ -139,11 +139,11 @@ test("rejects accessor-backed notification outbox rename maps without invoking g
 test("processing lease tokens match the persisted schema bounds", () => {
   for (const emailLeaseToken of [" lease-1", "lease-1 ", "x".repeat(65)]) {
     assert.throws(() => assertNotificationOutboxLifecycle({
-      ...base, emailStatus: "processing", emailLeaseToken,
+      ...base, emailStatus: "processing", emailLeaseToken, emailLeaseExpiresAt: new Date("2026-12-26T12:00:30.000Z"),
     }), /NOTIFICATION_OUTBOX_LEASE_TOKEN_INVALID/);
   }
   assert.equal(assertNotificationOutboxLifecycle({
-    ...base, emailStatus: "processing", emailLeaseToken: "lease-1",
+    ...base, emailStatus: "processing", emailLeaseToken: "lease-1", emailLeaseExpiresAt: new Date("2026-12-26T12:00:30.000Z"),
   }), true);
 });
 test("outbox error codes match persisted schema bounds and canonical whitespace", () => {
@@ -160,7 +160,7 @@ test("outbox error codes match persisted schema bounds and canonical whitespace"
 test("lease tokens and provider error codes reject embedded ASCII control characters", () => {
   for (const emailLeaseToken of ["lease" + String.fromCharCode(0) + "x", "lease" + String.fromCharCode(127) + "x"]) {
     assert.throws(() => assertNotificationOutboxLifecycle({
-      ...base, emailStatus: "processing", emailLeaseToken,
+      ...base, emailStatus: "processing", emailLeaseToken, emailLeaseExpiresAt: new Date("2026-12-26T12:00:30.000Z"),
     }), /NOTIFICATION_OUTBOX_LEASE_TOKEN_INVALID/);
   }
   for (const emailErrorCode of ["SMTP" + String.fromCharCode(10) + "TEMPORARY", "SMTP" + String.fromCharCode(127) + "TEMPORARY"]) {
@@ -168,4 +168,20 @@ test("lease tokens and provider error codes reject embedded ASCII control charac
       ...base, emailStatus: "failed", emailErrorCode,
     }), /NOTIFICATION_OUTBOX_ERROR_CODE_INVALID/);
   }
+});
+
+
+test("processing outbox records require a valid lease expiry and other states forbid it", () => {
+  assert.throws(() => assertNotificationOutboxLifecycle({
+    ...base, emailStatus: "processing", emailLeaseToken: "lease-1",
+  }), /PROCESSING_REQUIRES_LEASE_EXPIRY/);
+  assert.throws(() => assertNotificationOutboxLifecycle({
+    ...base, emailStatus: "processing", emailLeaseToken: "lease-1", emailLeaseExpiresAt: "2026-12-26T12:00:30.000Z",
+  }), /LEASE_EXPIRY_DATE_INVALID/);
+  assert.equal(assertNotificationOutboxLifecycle({
+    ...base, emailStatus: "processing", emailLeaseToken: "lease-1", emailLeaseExpiresAt: new Date("2026-12-26T12:00:30.000Z"),
+  }), true);
+  assert.throws(() => assertNotificationOutboxLifecycle({
+    ...base, emailLeaseExpiresAt: new Date("2026-12-26T12:00:30.000Z"),
+  }), /LEASE_EXPIRY_ONLY_ALLOWED/);
 });

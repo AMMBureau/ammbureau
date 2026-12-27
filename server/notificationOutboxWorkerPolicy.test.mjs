@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { claimEmailNotification, completeEmailNotification, failEmailNotification } from "./notificationOutboxWorkerPolicy.mjs";
+
+const now = new Date("2026-12-26T12:00:00.000Z");
+const base = () => ({ emailStatus: "pending", emailAttempts: 0, emailLeaseToken: null,
+  emailLeaseExpiresAt: null, emailSentAt: null, emailErrorCode: null,
+  emailLastAttemptAt: null, emailNextAttemptAt: null });
+
+test("claims a pending notification with bounded lease and increments attempts", () => {
+  const claimed = claimEmailNotification(base(), "lease-a", { now });
+  assert.equal(claimed.emailStatus, "processing");
+  assert.equal(claimed.emailAttempts, 1);
+  assert.equal(claimed.emailLeaseToken, "lease-a");
+  assert.equal(claimed.emailLeaseExpiresAt.toISOString(), "2026-12-26T12:00:30.000Z");
+  assert.equal(claimed.emailLastAttemptAt.toISOString(), now.toISOString());
+});
+test("active leases cannot be claimed, but expired leases can be reclaimed", () => {
+  const claimed = claimEmailNotification(base(), "lease-a", { now });
+  assert.throws(() => claimEmailNotification(claimed, "lease-b", { now: new Date(now.getTime() + 10_000) }), /ALREADY_LEASED/);
+  const reclaimed = claimEmailNotification(claimed, "lease-b", { now: new Date(now.getTime() + 31_000) });
+  assert.equal(reclaimed.emailAttempts, 2);
+  assert.equal(reclaimed.emailLeaseToken, "lease-b");
+});
+test("only the current unexpired lease can complete a notification", () => {
+  const claimed = claimEmailNotification(base(), "lease-a", { now });
+  assert.throws(() => completeEmailNotification(claimed, "lease-b", { now }), /LEASE_MISMATCH/);
+  assert.throws(() => completeEmailNotification(claimed, "lease-a", { now: new Date(now.getTime() + 31_000) }), /LEASE_EXPIRED/);
+  const sent = completeEmailNotification(claimed, "lease-a", { now: new Date(now.getTime() + 5_000) });
+  assert.equal(sent.emailStatus, "sent");
+  assert.equal(sent.emailLeaseToken, null);
+  assert.equal(sent.emailLeaseExpiresAt, null);
+});
+test("failures schedule retries and stop at the attempt ceiling", () => {
+  const first = claimEmailNotification(base(), "lease-a", { now });
+  const failed = failEmailNotification(first, "lease-a", "SMTP_TIMEOUT", { now, baseDelayMs: 1000, maxDelayMs: 5000 });
+  assert.equal(failed.emailStatus, "failed");
+  assert.equal(failed.emailNextAttemptAt.toISOString(), "2026-12-26T12:00:01.000Z");
+  assert.throws(() => claimEmailNotification(failed, "lease-b", { now }), /RETRY_NOT_DUE/);
+  const second = claimEmailNotification(failed, "lease-b", { now: new Date(now.getTime() + 2_000), maxAttempts: 2 });
+  const terminal = failEmailNotification(second, "lease-b", "SMTP_REJECTED", { now: new Date(now.getTime() + 3_000), maxAttempts: 2 });
+  assert.equal(terminal.emailStatus, "failed");
+  assert.equal(terminal.emailNextAttemptAt, null);
+  assert.throws(() => claimEmailNotification(terminal, "lease-c", { now: new Date(now.getTime() + 60_000), maxAttempts: 2 }), /MAX_ATTEMPTS_REACHED/);
+});
+test("rejects malformed worker options, tokens and provider error codes", () => {
+  assert.throws(() => claimEmailNotification(base(), "lease-a", { now, leaseMs: 1 }), /WORKER_POLICY_INVALID/);
+  assert.throws(() => claimEmailNotification(base(), " lease-a", { now }), /LEASE_TOKEN_INVALID/);
+  const claimed = claimEmailNotification(base(), "lease-a", { now });
+  assert.throws(() => failEmailNotification(claimed, "lease-a", "BAD\nCODE", { now }), /ERROR_CODE_INVALID/);
+  assert.throws(() => failEmailNotification(claimed, "lease-a", "x".repeat(81), { now }), /ERROR_CODE_INVALID/);
+});
