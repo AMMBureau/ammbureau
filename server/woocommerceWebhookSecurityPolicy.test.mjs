@@ -59,6 +59,10 @@ test("verifies the exact bytes of a raw Buffer without decoding or JSON reserial
 
 test("rejects oversized strings and Buffers before allocating a defensive copy", () => {
   const oversizedBuffer = Buffer.alloc(1_048_577);
+  // Build headers before instrumenting Buffer.from: crypto's HMAC key setup
+  // may legitimately use Buffer.from and is outside the body-copy assertion.
+  const oversizedStringInput = signedInput({ rawBody: "x".repeat(1_048_577) });
+  const oversizedBufferInput = signedInput({ rawBody: oversizedBuffer });
   const originalFrom = Buffer.from;
   let copyAttempts = 0;
   try {
@@ -66,12 +70,8 @@ test("rejects oversized strings and Buffers before allocating a defensive copy",
       copyAttempts += 1;
       throw new Error("unexpected body copy");
     };
-    const stringResult = verifyWooCommerceWebhook(
-      signedInput({ rawBody: "x".repeat(1_048_577) }), context(), secret,
-    );
-    const bufferResult = verifyWooCommerceWebhook(
-      signedInput({ rawBody: oversizedBuffer }), context(), secret,
-    );
+    const stringResult = verifyWooCommerceWebhook(oversizedStringInput, context(), secret);
+    const bufferResult = verifyWooCommerceWebhook(oversizedBufferInput, context(), secret);
     assert.equal(stringResult.code, "invalid_body");
     assert.equal(bufferResult.code, "invalid_body");
   } finally {
