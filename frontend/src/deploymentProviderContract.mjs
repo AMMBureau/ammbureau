@@ -59,6 +59,7 @@ function readDenseDataArray(value, code) {
 export function validateProviderAdapter(adapter) {
   adapter = assertPlainDataRecord(adapter, "INVALID_PROVIDER_ADAPTER");
   requireText(adapter.id, "provider_id");
+  if (adapter.id.length > 64 || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(adapter.id)) throw new TypeError("INVALID_PROVIDER_ID");
   if (adapter.apiVersion !== 1) throw new Error("UNSUPPORTED_ADAPTER_API_VERSION");
   const capabilities = readDenseDataArray(adapter.capabilities, "ADAPTER_CAPABILITIES_REQUIRED");
   if (capabilities.length === 0) throw new Error("ADAPTER_CAPABILITIES_REQUIRED");
@@ -79,6 +80,12 @@ export function createDeploymentPlan(input, adapter, context = {}) {
   context = assertPlainDataRecord(context, "INVALID_DEPLOYMENT_CONTEXT");
   const provider = validateProviderAdapter(adapter);
   for (const field of ["id", "tenantId", "environment", "releaseVersion", "idempotencyKey"]) requireText(input[field], field);
+  for (const [field, max] of [["id", 128], ["releaseVersion", 128], ["idempotencyKey", 128]]) {
+    if (input[field].length > max || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(input[field])) {
+      throw new TypeError(`INVALID_${field.toUpperCase()}`);
+    }
+  }
+  if (input.tenantId.length > 128) throw new Error("INVALID_TENANT_SCOPE");
   if (!ENVIRONMENTS.has(input.environment)) throw new Error("INVALID_ENVIRONMENT");
   const requested = input.requiredCapabilities === undefined
     ? ["deploy"]
@@ -120,6 +127,9 @@ export function createDeploymentPlan(input, adapter, context = {}) {
     }
     if (context.backupRestoreVerified !== true) throw new Error("BACKUP_RESTORE_NOT_VERIFIED");
     requireText(context.changeWindowId, "change_window_id");
+    if (context.changeWindowId.length > 128 || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(context.changeWindowId)) {
+      throw new TypeError("INVALID_CHANGE_WINDOW_ID");
+    }
   }
 
   const createdAt = context.now ?? new Date().toISOString();

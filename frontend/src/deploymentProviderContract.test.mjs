@@ -327,3 +327,26 @@ test("revoked Proxy records and capability arrays fail with stable contract erro
   revokedArray.revoke();
   assert.throws(() => validateProviderAdapter({ ...adapter, capabilities: revokedArray.proxy }), /ADAPTER_CAPABILITIES_REQUIRED/);
 });
+
+test("deployment plan and provider identifiers are bounded and canonical", () => {
+  for (const field of ["id", "releaseVersion", "idempotencyKey"]) {
+    assert.throws(() => createDeploymentPlan(input({ [field]: "x".repeat(129) }), adapter), new RegExp("INVALID_" + field.toUpperCase()));
+    assert.throws(() => createDeploymentPlan(input({ [field]: "../unsafe" }), adapter), new RegExp("INVALID_" + field.toUpperCase()));
+  }
+  assert.throws(() => createDeploymentPlan(input({ tenantId: "x".repeat(129) }), adapter), /INVALID_TENANT_SCOPE/);
+  assert.throws(() => validateProviderAdapter({ ...adapter, id: "x".repeat(65) }), /INVALID_PROVIDER_ID/);
+  assert.throws(() => validateProviderAdapter({ ...adapter, id: "../provider" }), /INVALID_PROVIDER_ID/);
+  const productionInput = input({
+    environment: "production",
+    configurationReferences: {
+      DATABASE_URL: "secret://tenant-1/production/database-url",
+      APP_ORIGIN: "config://tenant-1/production/app-origin",
+    },
+  });
+  assert.throws(() => createDeploymentPlan(productionInput, adapter, {
+    ...production, changeWindowId: "../change-window",
+  }), /INVALID_CHANGE_WINDOW_ID/);
+  assert.throws(() => createDeploymentPlan(productionInput, adapter, {
+    ...production, changeWindowId: "x".repeat(129),
+  }), /INVALID_CHANGE_WINDOW_ID/);
+});
