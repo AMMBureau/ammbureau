@@ -36,11 +36,11 @@ function isIdentifier(value) {
 }
 
 function isCountryCode(value) {
-  return typeof value === "string" && /^[A-Z]{2}$/.test(value);
+  return typeof value === "string" && /^[A-Z]{2}$/.test(value) ? value : null;
 }
 
 function isLanguageTag(value) {
-  return typeof value === "string" && /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(value);
+  return typeof value === "string" && /^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(value) ? value : null;
 }
 
 function readDenseArray(value, validator, maxItems = 50) {
