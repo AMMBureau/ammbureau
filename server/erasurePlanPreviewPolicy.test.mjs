@@ -43,3 +43,13 @@ test("approval actor identities must be canonical, bounded and control-free", ()
     ...safe, approvals: [{ approverId: "actor-1", approvedAt: new Date() }],
   }), true);
 });
+
+test("caps erasure preview approval evidence to a bounded list", () => {
+  const approvals = Array.from({ length: 50 }, (_, index) => ({
+    approverId: `actor-${index}`, approvedAt: new Date("2026-12-26T12:00:00.000Z"),
+  }));
+  assert.equal(assertErasurePlanPreviewOnly({ ...safe, approvals }), true);
+  assert.throws(() => assertErasurePlanPreviewOnly({
+    ...safe, approvals: [...approvals, { approverId: "actor-overflow", approvedAt: new Date() }],
+  }), /ERASURE_PLAN_APPROVALS_LIMIT_EXCEEDED/);
+});
