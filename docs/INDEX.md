@@ -1,3 +1,4 @@
+- [Round625 WooCommerce release-package symlink boundary](./ROUND625_WOOCOMMERCE_RELEASE_PACKAGE_SYMLINK_BOUNDARY_2026-12-27.md) — PR #833 merged; source-tree and ZIP symlink rejection, package trust-boundary regression tests and passing exact-head WooCommerce CI. Integration runtime remains incomplete.
 - [Round624 account-security timestamp integrity](./ROUND624_ACCOUNT_SECURITY_TIMESTAMP_INTEGRITY_2026-12-27.md) — PR #831 merged; canonical step-up and pending MFA expiry timestamp validation, regression coverage and explicit runtime limitations.
 
 - [Round623 AMG campaign input integrity hardening](./ROUND623_AMG_CAMPAIGN_INPUT_INTEGRITY_2026-12-27.md) — PR #828 merged; non-string currency coercion and hostile array Proxy reflection regression coverage, exact-head CI evidence and remaining AMG operational gates.
