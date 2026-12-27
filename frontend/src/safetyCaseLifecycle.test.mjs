@@ -70,3 +70,29 @@ test("safety case lifecycle rejects noncanonical UTC timestamps and hostile comm
   assert.throws(() => transitionSafetyCase(base(), command, officer, context), /ACCESSOR_SAFETY_CASE_COMMAND_REJECTED/);
   assert.equal(calls, 0);
 });
+
+
+test("safety case transitions require explicit caller time", () => {
+  assert.throws(
+    () => transitionSafetyCase(base(), { type: "triage" }, officer, { auditEventId: "audit-1" }),
+    /SAFETY_CASE_NOW_REQUIRED/,
+  );
+  const first = step(base(), "triage", officer);
+  const second = transitionSafetyCase(base(), { type: "triage" }, officer, {
+    now: new Date(now).toISOString(), auditEventId: "audit-1",
+  });
+  assert.deepEqual(first, second);
+});
+
+test("safety case snapshots actor and context before field reads", () => {
+  let calls = 0;
+  const hostileActor = Object.defineProperty({ id: "staff-a", role: "safety-officer" }, "role", {
+    enumerable: true, get() { calls += 1; return "safety-officer"; },
+  });
+  assert.throws(() => transitionSafetyCase(base(), { type: "triage" }, hostileActor, context), /ACCESSOR_SAFETY_CASE_ACTOR_REJECTED/);
+  const hostileContext = Object.defineProperty({ auditEventId: "audit-1" }, "now", {
+    enumerable: true, get() { calls += 1; return now; },
+  });
+  assert.throws(() => transitionSafetyCase(base(), { type: "triage" }, officer, hostileContext), /ACCESSOR_SAFETY_CASE_CONTEXT_REJECTED/);
+  assert.equal(calls, 0);
+});
