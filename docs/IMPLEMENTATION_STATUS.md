@@ -1,3 +1,15 @@
+## Round624 — account-security timestamp integrity — 27 December 2026
+
+- PR #831 merged at `c416b7145a2fb490010c8832b5fc4834c0a40d1f`.
+- Step-up verification timestamps and pending MFA secret expiry timestamps must round-trip exactly to canonical UTC ISO format; invalid calendar normalization, timezone variants and noncanonical forms are rejected.
+- Exact-head frontend build/contracts, frontend navigation and recovery-governance checks passed (runs 52161942371, 52161942419 and 52161942379).
+- Stale PR #827 was closed as superseded; its diverged branch was not merged.
+- This remains a pure frontend-workspace lifecycle contract. TOTP/passkey cryptography, authenticated API routes, durable server-side session revocation, KMS, production MFA enrollment and live runtime acceptance remain unimplemented/unverified. Production remains NO-GO.
+
+See [Round624 account-security timestamp integrity](./ROUND624_ACCOUNT_SECURITY_TIMESTAMP_INTEGRITY_2026-12-27.md).
+
+---
+
 ## Round623 — current implementation boundary and AMG security increment — 27 December 2026
 
 ### Fresh canonical-main source boundary check
