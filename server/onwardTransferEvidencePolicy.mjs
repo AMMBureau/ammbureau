@@ -22,7 +22,7 @@ function snapshotEdges(edges) {
     }
     for (const key of keys) {
       if (key === "length") continue;
-      if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length) throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
+      if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length) throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
     }
     return snapshot;
   } catch {
