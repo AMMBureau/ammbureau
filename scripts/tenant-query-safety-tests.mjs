@@ -597,3 +597,11 @@ test('tenant query safety converts hostile and revoked Proxy reflection traps in
     }
   }
 });
+
+
+test('tenant update policy rejects nullish and primitive update payloads', () => {
+  for (const update of [null, undefined, false, true, 0, 1, '', 'displayName=Member', Symbol('update'), 1n]) {
+    assert.equal(hasUnsafeTenantUpdate(update), true, String(update));
+  }
+  assert.equal(hasUnsafeTenantUpdate({}), false, 'an ordinary empty update record remains a valid no-op shape');
+});
