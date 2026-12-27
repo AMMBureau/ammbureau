@@ -85,7 +85,8 @@ export function createSavedSearch(command, actor, context = {}) {
       context.currentSearchCount < 0 || context.maxSearches < 1 || context.currentSearchCount >= context.maxSearches) throw new Error("SAVED_SEARCH_QUOTA_EXCEEDED");
   text(command.id, "search_id"); text(command.name, "search_name"); text(command.idempotencyKey, "idempotency_key");
   audit(context);
-  const now = timestamp(context.now ?? new Date().toISOString());
+  if (context.now === undefined) throw new TypeError("SAVED_SEARCH_NOW_REQUIRED");
+  const now = timestamp(context.now);
   return { id: command.id, tenantId: actor.tenantId, ownerId: actor.id, name: command.name.trim().slice(0, 80),
     criteria: normalizeCriteria(command.criteria), status: "active", visibility: "private",
     version: 1, idempotencyKey: command.idempotencyKey, createdAt: now, updatedAt: now,
