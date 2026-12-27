@@ -62,3 +62,10 @@ test("rejects control characters in legal-hold release actors and reasons", () =
     ...released(), releaseReason: "Legal hold" + String.fromCharCode(10) + "review completed",
   }), /ERASURE_HOLD_RELEASE_REASON_INVALID/);
 });
+
+test("legal-hold model guards legacy update query middleware", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./models/ErasureLegalHold.ts", import.meta.url), "utf8");
+  assert.match(source, /for \(const operation of \['update', 'updateOne', 'updateMany', 'findOneAndUpdate'\] as const\)/);
+  assert.match(source, /assertNoLegalHoldLifecycleQueryUpdate\(this\.getUpdate\(\)\)/);
+});
