@@ -84,7 +84,7 @@ export function verifyWooCommerceWebhook(input, trustedStoreContext, secret) {
     if (typeof headers.rawBody !== "string" || Buffer.byteLength(headers.rawBody, "utf8") > MAX_BODY_BYTES) {
       return { ok: false, code: "invalid_body" };
     }
-    if (typeof secret !== "string" || Buffer.byteLength(secret, "utf8") < 32) {
+    if (typeof secret !== "string" || Buffer.byteLength(secret, "utf8") < 32 || Buffer.byteLength(secret, "utf8") > 4096) {
       return { ok: false, code: "invalid_secret" };
     }
     if (typeof headers.topic !== "string" || !ALLOWED_TOPICS.has(headers.topic)) {
