@@ -102,7 +102,8 @@ export function transitionSavedSearch(record, command, actor, context = {}) {
   if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   if (actor.id !== record.ownerId || actor.role !== "member") throw new Error("SAVED_SEARCH_OWNER_REQUIRED");
   audit(context);
-  const now = timestamp(context.now ?? new Date().toISOString());
+  if (context.now === undefined) throw new TypeError("SAVED_SEARCH_NOW_REQUIRED");
+  const now = timestamp(context.now);
   const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
   switch (command.type) {
     case "update":
