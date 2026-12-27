@@ -47,6 +47,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Test release package trust boundary
+        run: python3 integrations/woocommerce/tests/package-security.py
       - name: Build deterministic plugin package
         run: |
           python3 integrations/woocommerce/scripts/build_package.py
