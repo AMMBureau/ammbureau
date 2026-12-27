@@ -32,7 +32,8 @@ function snapshotRecord(record) {
 }
 
 function requireDate(value, field) {
-  if (!(value instanceof Date)) throw new TypeError(`NOTIFICATION_OUTBOX_${field}_INVALID`);
+  // Date.prototype.getTime performs an intrinsic brand check. Avoid instanceof,
+  // which can invoke Proxy prototype traps for hostile values.
   let time;
   try { time = Date.prototype.getTime.call(value); } catch { time = Number.NaN; }
   if (!Number.isFinite(time)) throw new TypeError(`NOTIFICATION_OUTBOX_${field}_INVALID`);
@@ -115,10 +116,13 @@ export function claimEmailNotification(record, leaseToken, options = {}) {
     throw new Error("NOTIFICATION_OUTBOX_MAX_ATTEMPTS_REACHED");
   }
   if (record.emailStatus === "failed") {
-    if (!(record.emailNextAttemptAt instanceof Date) ||
-        requireDate(record.emailNextAttemptAt, "NEXT_ATTEMPT") > nowMs) {
+    let nextAttemptAt;
+    try {
+      nextAttemptAt = requireDate(record.emailNextAttemptAt, "NEXT_ATTEMPT");
+    } catch {
       throw new Error("NOTIFICATION_OUTBOX_RETRY_NOT_DUE");
     }
+    if (nextAttemptAt > nowMs) throw new Error("NOTIFICATION_OUTBOX_RETRY_NOT_DUE");
   }
   const expiry = new Date(nowMs + leaseMs);
   if (!Number.isFinite(expiry.getTime())) throw new Error("NOTIFICATION_OUTBOX_LEASE_EXPIRY_INVALID");
