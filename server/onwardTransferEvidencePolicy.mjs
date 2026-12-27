@@ -24,7 +24,7 @@ function plainRecord(value, code) {
 }
 
 function text(value, field, max = 256) {
-  if (typeof value !== "string" || value.length === 0 || value.length > max || value.trim() !== value) {
+  if (typeof value !== "string" || value.length === 0 || value.length > max || value.trim() !== value || /[\u0000-\u001f\u007f]/.test(value)) {
     throw new TypeError(`ONWARD_TRANSFER_${field.toUpperCase()}_INVALID`);
   }
   return value;
