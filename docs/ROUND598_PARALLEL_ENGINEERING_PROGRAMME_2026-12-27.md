@@ -116,6 +116,25 @@ Candidate-only offline test passes, static policy tests and preview UI are not s
 | PR | Result | Scope and boundary |
 |---|---|---|
 | #686 | Merged as `1af4c9e0febdcea20671c4eb07be0a02926e5da5` | Developer application redirect policy rejects literal backslashes and percent-encoded control bytes; all four exact-head checks passed. This is not an OAuth/OIDC service or credential lifecycle. |
-| #687 | Open; CI queued at documentation update time | Wali consent lifecycle identity/status fields are bounded and reject surrounding whitespace and control characters. Frontend contract only; authenticated server enforcement and durable expiry propagation remain outstanding. |
+| #687 | Merged as `893ff8584ea39d1a99b1d199531f0129f1164078` | Wali consent lifecycle identity/status fields are bounded and reject surrounding whitespace and control characters. Frontend contract only; authenticated server enforcement and durable expiry propagation remain outstanding. |
 
 Production remains **NO-GO**.
+
+## 7. Additional verified increments — continuation
+
+The following changes were merged after exact-head checks passed. Their implementation boundaries remain explicit:
+
+| PR | Merge commit | Verified change | Remaining boundary |
+|---|---|---|---|
+| #689 | `c02ac86aa868aae4b844927ebc3b79cec1c40a59` | Introduction lifecycle participant, tenant, status and actor identifiers are bounded and reject padded/control-character values; regression tests passed. | Frontend lifecycle contract only; no server authorization, durable tenant-scoped workflow or matching eligibility service. |
+| #690 | `66b56eee4d16e09ab23aefc8322fc19ec6a969d2` | Discovery eligibility identifiers/status/visibility are canonical and bounded; tenant query safety and all other required checks passed. | Client-side decision-input hardening only; trusted server services must enforce age, consent, tenant, block, safety and country rules. |
+| #692 | `2a3bbe8b5d24546063459acd31625d8045f5bc9c` | Notification outbox lease tokens and provider error codes reject ASCII control characters; regression tests passed. | Lifecycle validation only; no transactional enqueue, durable worker, retries, delivery or dead-letter processing. |
+| #694 | `cca2b48572b9dc134ea3a5eb768ffe70e230a657` | Erasure-preview approval actor identifiers are bounded, trimmed and control-free; regression tests passed. | Preview evidence only; no authenticated approver authority, erasure executor or backup/processor propagation. |
+| #696 | `ee3b5c0d942f227c24a53de664e04f2a0e4f507c` | Discover country catalogue now expands all 249 assigned ISO alpha-2 entries by default, with a compact-list option; all five exact-head workflows passed. | Country preference remains browser-side preview state; no profile persistence or live discovery filtering. |
+| #698 | `d015aa7a8745044b1fb377ef92cc632ebba97c8e` | MAC deployment-plan capability arrays and configuration-reference maps are bounded; all five exact-head workflows passed. | Offline plan contract only; no MAC vault, provider connections, persistent registry, executor or release orchestration. |
+
+PRs #691, #693, #695 and #697 were superseded and closed without merging; their replacements were tested from the then-current `main` baseline. The current open candidates at this update are #700 (WooCommerce webhook secret input bound) and this documentation update. Do not mark either complete until all required checks pass and the exact head is merged.
+
+The country catalogue fix addresses the previously reported Discover visibility defect without changing the 249-entry source catalogue. It does not imply that global profile search or server-side country preference enforcement is operational.
+
+**Current programme boundary:** these increments improve bounded policy contracts, frontend discoverability and test evidence. They do not close the larger source recovery, reproducible integrated build, authenticated server, tenant runtime, privacy execution, MAC/MAD, Developer Platform, WooCommerce delivery, Telegram, or production acceptance workstreams. **Production remains NO-GO.**
