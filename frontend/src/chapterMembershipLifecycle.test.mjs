@@ -51,3 +51,47 @@ test("chapter membership transitions reject hostile records and non-canonical ti
     assert.throws(() => transitionChapterMembership(invited, { type: "accept" }, member, { ...context, now, explicitConsent: true }), /INVALID_NOW/);
   }
 });
+
+
+test("chapter membership creation and transitions require explicit canonical UTC time", () => {
+  const missingCreateTime = {
+    auditEventId: "audit-1", memberTenantId: "tenant-1",
+    memberEligible: true, existingMembership: false,
+  };
+  assert.throws(
+    () => createChapterMembership(chapter, { membershipId: "m", memberId: "member-1" }, admin, missingCreateTime),
+    /INVALID_NOW/,
+  );
+  const invited = create();
+  assert.throws(
+    () => transitionChapterMembership(invited, { type: "accept" }, member, { auditEventId: "audit-1", explicitConsent: true }),
+    /INVALID_NOW/,
+  );
+  for (const now of ["2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "December 20, 2026"]) {
+    assert.throws(
+      () => transitionChapterMembership(invited, { type: "accept" }, member, { ...context, now, explicitConsent: true }),
+      /INVALID_NOW/,
+    );
+  }
+});
+
+test("chapter membership snapshots reject accessors without invoking getters", () => {
+  let getterCalls = 0;
+  const hostileContext = { ...context, memberTenantId: "tenant-1", memberEligible: true };
+  Object.defineProperty(hostileContext, "existingMembership", {
+    enumerable: true, get() { getterCalls += 1; return false; },
+  });
+  assert.throws(
+    () => createChapterMembership(chapter, { membershipId: "m", memberId: "member-1" }, admin, hostileContext),
+    /ACCESSOR_CHAPTER_CONTEXT_REJECTED/,
+  );
+  const hostileRecord = create();
+  Object.defineProperty(hostileRecord, "status", {
+    enumerable: true, get() { getterCalls += 1; return "invited"; },
+  });
+  assert.throws(
+    () => transitionChapterMembership(hostileRecord, { type: "accept" }, member, { ...context, explicitConsent: true }),
+    /ACCESSOR_CHAPTER_MEMBERSHIP_REJECTED/,
+  );
+  assert.equal(getterCalls, 0);
+});
