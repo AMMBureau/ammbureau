@@ -8,6 +8,10 @@ on:
       - "server/models/DataRightsRequest.ts"
       - "server/models/ErasureLegalHold.ts"
       - "server/models/ErasurePlan.ts"
+      - "server/models/ErasureReceipt.ts"
+      - "scripts/append-only-evidence-registration-tests.mjs"
+      - "server/models/ErasureReceipt.ts"
+      - "scripts/append-only-evidence-registration-tests.mjs"
       - "server/models/CrossBorderTransferAssessment.ts"
       - "server/notificationOutboxLifecyclePolicy.test.mjs"
       - "server/appendOnlyRecordPolicy.test.mjs"
@@ -47,6 +51,8 @@ jobs:
           node-version: "22"
       - name: Test notification outbox lifecycle policy and model hook
         run: node --test server/notificationOutboxLifecyclePolicy.test.mjs
+      - name: Test append-only consent and erasure evidence model registration
+        run: node --test scripts/append-only-evidence-registration-tests.mjs
       - name: Test append-only consent record lifecycle and model hook
         run: node --test server/appendOnlyRecordPolicy.test.mjs
       - name: Test data-rights lifecycle policy and model hook
