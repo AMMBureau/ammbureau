@@ -1,3 +1,5 @@
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
+
 const STAFF = new Set(["chapter-admin", "chapter-organizer"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function staff(actor) { if (!actor || !STAFF.has(actor.role)) throw new Error("CHAPTER_STAFF_REQUIRED"); }
@@ -9,13 +11,18 @@ function audit(context) { text(context?.auditEventId, "audit_event_id"); }
  * atomically and commit event/registration/audit writes transactionally.
  */
 export function transitionChapterEvent(record, command, actor, context = {}) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) throw new TypeError("INVALID_CHAPTER_EVENT");
+  record = snapshotPlainDataRecord(record, "chapter_event");
+  command = snapshotPlainDataRecord(command, "chapter_event_command");
+  actor = snapshotPlainDataRecord(actor, "chapter_actor");
+  context = snapshotPlainDataRecord(context, "chapter_event_context");
   for (const key of ["id", "tenantId", "chapterId", "status"]) text(record[key], key);
   text(actor?.id, "actor_id"); text(actor?.tenantId, "actor_tenant_id"); text(actor?.chapterId, "actor_chapter_id");
   if (actor.tenantId !== record.tenantId || actor.chapterId !== record.chapterId) throw new Error("CHAPTER_SCOPE_MISMATCH");
   audit(context);
-  const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  const now = context.now;
+  text(now, "now");
+  const parsedNow = Date.parse(now);
+  if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
   const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
   switch (command?.type) {
     case "publish":
