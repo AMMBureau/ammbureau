@@ -6,8 +6,9 @@ function audit(context) { text(context.auditEventId, "audit_event_id"); }
 function validNow(context) {
   if (context.now === undefined) throw new TypeError("ACCOUNT_SECURITY_NOW_REQUIRED");
   const value = context.now;
+  if (typeof value !== "string") throw new TypeError("INVALID_NOW");
   const parsed = Date.parse(value);
-  if (typeof value !== "string" || !Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError("INVALID_NOW");
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError("INVALID_NOW");
   return value;
 }
 function scope(account, actor) {
@@ -21,6 +22,7 @@ function scope(account, actor) {
 function owner(account, actor) {
   [account, actor] = scope(account, actor);
   if (actor.id !== account.id) throw new Error("ACCOUNT_OWNER_REQUIRED");
+  return [account, actor];
 }
 function stepUp(context, now) {
   if (context.stepUpVerified !== true) throw new Error("STEP_UP_AUTH_REQUIRED");
@@ -90,7 +92,7 @@ export function completeMfaEnrollment(account, actor, command, context = {}) {
 }
 
 export function consumeMfaRecoveryCode(account, actor, command, context = {}) {
-  owner(account, actor);
+  [account, actor] = owner(account, actor);
   command = snapshotPlainDataRecord(command, "mfa_recovery_command");
   context = snapshotPlainDataRecord(context, "security_context");
   const now = validNow(context); audit(context);
@@ -105,7 +107,7 @@ export function consumeMfaRecoveryCode(account, actor, command, context = {}) {
 }
 
 export function rotateMfaRecoveryCodes(account, actor, command, context = {}) {
-  owner(account, actor);
+  [account, actor] = owner(account, actor);
   command = snapshotPlainDataRecord(command, "mfa_recovery_rotation_command");
   context = snapshotPlainDataRecord(context, "security_context");
   const now = validNow(context); audit(context); stepUp(context, now);
@@ -119,7 +121,7 @@ export function rotateMfaRecoveryCodes(account, actor, command, context = {}) {
 }
 
 export function disableMfa(account, actor, command, context = {}) {
-  owner(account, actor);
+  [account, actor] = owner(account, actor);
   command = snapshotPlainDataRecord(command, "mfa_disable_command");
   context = snapshotPlainDataRecord(context, "security_context");
   const now = validNow(context); audit(context); stepUp(context, now);
@@ -133,7 +135,7 @@ export function disableMfa(account, actor, command, context = {}) {
 }
 
 export function recordPasswordChange(account, actor, context = {}) {
-  owner(account, actor);
+  [account, actor] = owner(account, actor);
   context = snapshotPlainDataRecord(context, "security_context");
   const now = validNow(context); audit(context); stepUp(context, now);
   if (context.passwordHashUpdated !== true) throw new Error("PASSWORD_HASH_UPDATE_REQUIRED");
