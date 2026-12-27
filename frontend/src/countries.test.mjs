@@ -82,3 +82,10 @@ test("Discover lets members expand the full country and territory catalogue with
   assert.match(cssSource, /\.country-list\.expanded\{max-height:none;overflow:visible\}/);
   assert.equal(COUNTRIES.length, 249);
 });
+
+test("Discover expands all 249 country and territory entries by default", () => {
+  const appSource = readFileSync(new URL("./App.tsx", import.meta.url), "utf8");
+  assert.match(appSource, /const \[showAllCountries,setShowAllCountries\]=useState\(true\)/);
+  assert.match(appSource, /showAllCountries\?"The full catalogue is expanded below\."/);
+  assert.match(appSource, /showAllCountries\?"All matching countries and territories are displayed\./);
+});
