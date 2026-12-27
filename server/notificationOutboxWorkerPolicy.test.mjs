@@ -169,3 +169,25 @@ test("worker date validation rejects revoked Date proxies without leaking reflec
     /NOTIFICATION_OUTBOX_NEXT_ATTEMPT_DATE_INVALID/,
   );
 });
+
+
+test("all worker transitions require an explicit caller-supplied clock", () => {
+  const claimed = claimEmailNotification(base(), "lease-explicit", { now });
+  assert.throws(
+    () => claimEmailNotification(base(), "lease-missing"),
+    /NOTIFICATION_OUTBOX_NOW_REQUIRED/,
+  );
+  assert.throws(
+    () => completeEmailNotification(claimed, "lease-explicit"),
+    /NOTIFICATION_OUTBOX_NOW_REQUIRED/,
+  );
+  assert.throws(
+    () => failEmailNotification(claimed, "lease-explicit", "SMTP_TIMEOUT"),
+    /NOTIFICATION_OUTBOX_NOW_REQUIRED/,
+  );
+  // Explicit clocks retain deterministic transition results.
+  const first = claimEmailNotification(base(), "lease-fixed", { now });
+  const second = claimEmailNotification(base(), "lease-fixed", { now: new Date(now.getTime()) });
+  assert.equal(first.emailLeaseExpiresAt.toISOString(), second.emailLeaseExpiresAt.toISOString());
+  assert.equal(first.emailLastAttemptAt.toISOString(), second.emailLastAttemptAt.toISOString());
+});
