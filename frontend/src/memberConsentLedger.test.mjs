@@ -72,3 +72,32 @@ test("consent version must be a safe non-negative integer", () => {
   assert.throws(() => step({ ...base(), version: -1 }, "grant", cmd), /INVALID_CONSENT_VERSION/);
   assert.throws(() => step({ ...base(), version: Number.MAX_SAFE_INTEGER + 1 }, "grant", cmd), /INVALID_CONSENT_VERSION/);
 });
+
+
+test("consent grant, expiry and activity checks require canonical UTC timestamps", () => {
+  const command = {
+    purpose: "p", legalBasis: "contract", noticeVersion: "n",
+    policyVersion: "p", evidenceRef: "e",
+  };
+  for (const invalidNow of [
+    "2026-12-20T12:00:00Z",
+    "2026-12-20T12:00:00+00:00",
+    "2026-02-30T12:00:00.000Z",
+    "December 20, 2026",
+  ]) {
+    assert.throws(() => step(base(), "grant", command, member, { now: invalidNow }), /INVALID_NOW/);
+  }
+  for (const invalidExpiry of [
+    "2027-01-01T00:00:00Z",
+    "2027-01-01T01:00:00+01:00",
+    "2027-02-30T00:00:00.000Z",
+    "January 1, 2027",
+  ]) {
+    assert.throws(() => step(base(), "grant", { ...command, expiresAt: invalidExpiry }), /INVALID_CONSENT_EXPIRY/);
+  }
+  const active = grant();
+  for (const invalidNow of ["2026-12-20T12:00:00Z", "2026-12-20T13:00:00+01:00", "December 20, 2026"]) {
+    assert.throws(() => isConsentActive(active, invalidNow), /INVALID_NOW/);
+  }
+  assert.equal(isConsentActive(active, now), true);
+});
