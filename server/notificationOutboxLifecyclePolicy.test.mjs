@@ -139,7 +139,7 @@ test("rejects accessor-backed notification outbox rename maps without invoking g
 test("processing lease tokens match the persisted schema bounds", () => {
   for (const emailLeaseToken of [" lease-1", "lease-1 ", "x".repeat(65)]) {
     assert.throws(() => assertNotificationOutboxLifecycle({
-      ...base, emailStatus: "processing", emailLeaseToken,
+      ...base, emailStatus: "processing", emailLeaseToken, emailLeaseExpiresAt: new Date("2026-12-26T12:00:30.000Z"),
     }), /NOTIFICATION_OUTBOX_LEASE_TOKEN_INVALID/);
   }
   assert.equal(assertNotificationOutboxLifecycle({
