@@ -1,3 +1,4 @@
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
 const STAFF = new Set(["chapter-admin", "chapter-organizer", "system"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
@@ -10,7 +11,10 @@ function staff(actor) { if (!STAFF.has(actor.role)) throw new Error("EVENT_STAFF
  * cannot reserve a seat or establish attendance by itself.
  */
 export function createEventRegistration(event, command, actor, context = {}) {
-  if (!event || typeof event !== "object" || Array.isArray(event)) throw new TypeError("INVALID_EVENT");
+  event = snapshotPlainDataRecord(event, "event");
+  command = snapshotPlainDataRecord(command, "event_registration_command");
+  actor = snapshotPlainDataRecord(actor, "event_registration_actor");
+  context = snapshotPlainDataRecord(context, "event_registration_context");
   for (const key of ["id", "tenantId", "chapterId", "status", "startsAt", "endsAt"]) text(event[key], key);
   scope(event, actor); audit(context);
   if (event.status !== "published" || event.registrationClosedAt || context.registrationOpen !== true) throw new Error("EVENT_REGISTRATION_CLOSED");
@@ -18,20 +22,26 @@ export function createEventRegistration(event, command, actor, context = {}) {
   text(command.registrationId, "registration_id"); text(command.memberId, "member_id"); text(command.idempotencyKey, "idempotency_key");
   if (context.memberEligible !== true) throw new Error("MEMBER_NOT_ELIGIBLE");
   if (context.alreadyRegistered === true) throw new Error("DUPLICATE_EVENT_REGISTRATION");
-  const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now)) || Date.parse(event.startsAt) <= Date.parse(now) || Date.parse(event.endsAt) <= Date.parse(event.startsAt)) throw new Error("INVALID_EVENT_WINDOW");
+  if (context.now === undefined) throw new TypeError("EVENT_ATTENDANCE_NOW_REQUIRED");
+  const now = context.now;
+  if (typeof now !== "string" || !Number.isFinite(Date.parse(now)) || new Date(Date.parse(now)).toISOString() !== now || !Number.isFinite(Date.parse(event.startsAt)) || !Number.isFinite(Date.parse(event.endsAt)) || Date.parse(event.startsAt) <= Date.parse(now) || Date.parse(event.endsAt) <= Date.parse(event.startsAt)) throw new Error("INVALID_EVENT_WINDOW");
   if (!Number.isInteger(event.capacity) || event.capacity < 1 || !Number.isInteger(context.confirmedCount) || context.confirmedCount < 0) throw new Error("INVALID_EVENT_CAPACITY");
   const status = context.confirmedCount < event.capacity ? "confirmed" : event.waitlistEnabled === true ? "waitlisted" : null;
   if (!status) throw new Error("EVENT_FULL");
   return { id: command.registrationId, tenantId: event.tenantId, chapterId: event.chapterId, eventId: event.id, memberId: actor.id, status, registeredAt: now, updatedAt: now, idempotencyKey: command.idempotencyKey, lastAuditEventId: context.auditEventId };
 }
 export function transitionEventRegistration(event, registration, command, actor, context = {}) {
-  if (!event || !registration || typeof registration !== "object" || Array.isArray(registration)) throw new TypeError("INVALID_EVENT_REGISTRATION");
+  event = snapshotPlainDataRecord(event, "event");
+  registration = snapshotPlainDataRecord(registration, "event_registration");
+  command = snapshotPlainDataRecord(command, "event_registration_command");
+  actor = snapshotPlainDataRecord(actor, "event_registration_actor");
+  context = snapshotPlainDataRecord(context, "event_registration_context");
   for (const key of ["id", "tenantId", "chapterId", "id", "status", "memberId", "eventId"]) text(registration[key], key);
   scope(event, actor); audit(context);
   if (registration.tenantId !== event.tenantId || registration.chapterId !== event.chapterId || registration.eventId !== event.id) throw new Error("REGISTRATION_EVENT_SCOPE_MISMATCH");
-  const now = context.now ?? new Date().toISOString();
-  if (!Number.isFinite(Date.parse(now))) throw new TypeError("INVALID_NOW");
+  if (context.now === undefined) throw new TypeError("EVENT_ATTENDANCE_NOW_REQUIRED");
+  const now = context.now;
+  if (typeof now !== "string" || !Number.isFinite(Date.parse(now)) || new Date(Date.parse(now)).toISOString() !== now) throw new TypeError("INVALID_NOW");
   const next = { ...registration, updatedAt: now, lastAuditEventId: context.auditEventId };
   switch(command?.type) {
     case "cancel":
