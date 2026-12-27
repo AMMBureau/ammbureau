@@ -1,11 +1,13 @@
-import { assertPlainDataRecord } from "./plainDataContract.mjs";
+import { snapshotPlainDataRecord } from "./plainDataContract.mjs";
 const CHANNELS = new Set(["email", "push", "sms", "in_app"]);
 const CATEGORIES = new Set(["marketing", "product_updates", "introductions", "messages", "chapter_events", "billing", "security", "safety", "legal"]);
 const ESSENTIAL = new Set(["billing", "security", "safety", "legal"]);
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context.auditEventId, "audit_event_id"); }
 function timestamp(value) {
-  if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) throw new TypeError("INVALID_NOW");
+  if (typeof value !== "string") throw new TypeError("INVALID_NOW");
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError("INVALID_NOW");
   return value;
 }
 
@@ -16,10 +18,10 @@ function timestamp(value) {
  * persistence are enforced by trusted server services.
  */
 export function updateNotificationPreference(record, command, actor, context = {}) {
-  assertPlainDataRecord(record, "notification_preferences");
-  assertPlainDataRecord(command, "notification_command");
-  assertPlainDataRecord(actor, "notification_actor");
-  assertPlainDataRecord(context, "notification_context");
+  record = snapshotPlainDataRecord(record, "notification_preferences");
+  command = snapshotPlainDataRecord(command, "notification_command");
+  actor = snapshotPlainDataRecord(actor, "notification_actor");
+  context = snapshotPlainDataRecord(context, "notification_context");
   for (const key of ["id", "tenantId", "memberId"]) text(record[key], key);
   text(actor.id, "actor_id"); text(actor.tenantId, "actor_tenant_id");
   if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
@@ -29,17 +31,17 @@ export function updateNotificationPreference(record, command, actor, context = {
   if (typeof command.enabled !== "boolean") throw new TypeError("INVALID_ENABLED_VALUE");
   audit(context);
   const current = record.channelsByCategory ?? {};
-  assertPlainDataRecord(current, "notification_channels");
-  const existingCategoryPrefs = current[command.category] ?? {};
-  assertPlainDataRecord(existingCategoryPrefs, "notification_category_channels");
-  const categoryPrefs = { ...existingCategoryPrefs };
+  const channels = snapshotPlainDataRecord(current, "notification_channels");
+  const existingCategoryPrefs = channels[command.category] ?? {};
+  const categoryPrefs = { ...snapshotPlainDataRecord(existingCategoryPrefs, "notification_category_channels") };
   categoryPrefs[command.channel] = command.enabled;
   const enabledChannels = [...CHANNELS].filter((channel) => categoryPrefs[channel] === true);
   if (ESSENTIAL.has(command.category) && enabledChannels.length === 0) throw new Error("ESSENTIAL_CHANNEL_REQUIRED");
-  const now = timestamp(context.now ?? new Date().toISOString());
+  if (context.now === undefined) throw new TypeError("NOTIFICATION_PREFERENCE_NOW_REQUIRED");
+  const now = timestamp(context.now);
   return {
     ...record,
-    channelsByCategory: { ...current, [command.category]: categoryPrefs },
+    channelsByCategory: { ...channels, [command.category]: categoryPrefs },
     updatedAt: now,
     lastAuditEventId: context.auditEventId,
   };

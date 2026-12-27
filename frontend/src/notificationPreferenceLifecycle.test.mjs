@@ -42,3 +42,13 @@ test("record and nested preference accessors are rejected without invoking gette
   assert.throws(() => step(nested, "marketing", "email", false), /ACCESSOR_NOTIFICATION_CATEGORY_CHANNELS_REJECTED/);
   assert.equal(calls, 0);
 });
+
+
+test("notification preference writes require explicit canonical caller time and detached inputs", () => {
+  assert.throws(() => updateNotificationPreference(base(), { category: "marketing", channel: "email", enabled: false }, actor, { auditEventId: "audit-1" }), /NOTIFICATION_PREFERENCE_NOW_REQUIRED/);
+  assert.throws(() => step(base(), "marketing", "email", false, actor, { ...context, now: "2026-12-20T12:00:00Z" }), /INVALID_NOW/);
+  let calls = 0;
+  const hostileActor = Object.defineProperty({ id: "member-1", tenantId: "tenant-1" }, "id", { enumerable: true, get() { calls += 1; return "member-1"; } });
+  assert.throws(() => step(base(), "marketing", "email", false, hostileActor), /ACCESSOR_NOTIFICATION_ACTOR_REJECTED/);
+  assert.equal(calls, 0);
+});
