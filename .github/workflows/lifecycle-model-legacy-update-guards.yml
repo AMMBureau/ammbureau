@@ -1,0 +1,33 @@
+name: AMMB lifecycle model legacy update guards
+
+on:
+  push:
+    paths:
+      - "server/models/NotificationOutbox.ts"
+      - "server/models/DataRightsRequest.ts"
+      - "server/notificationOutboxLifecyclePolicy.test.mjs"
+      - "server/dataRightsLifecyclePolicy.test.mjs"
+      - ".github/workflows/lifecycle-model-legacy-update-guards.yml"
+  pull_request:
+    paths:
+      - "server/models/NotificationOutbox.ts"
+      - "server/models/DataRightsRequest.ts"
+      - "server/notificationOutboxLifecyclePolicy.test.mjs"
+      - "server/dataRightsLifecyclePolicy.test.mjs"
+      - ".github/workflows/lifecycle-model-legacy-update-guards.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle-model-legacy-update-guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test notification outbox lifecycle policy and model hook
+        run: node --test server/notificationOutboxLifecyclePolicy.test.mjs
+      - name: Test data-rights lifecycle policy and model hook
+        run: node --test server/dataRightsLifecyclePolicy.test.mjs
