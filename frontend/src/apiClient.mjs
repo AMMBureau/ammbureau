@@ -41,7 +41,10 @@ function validateApiPath(path, basePath) {
   // application routers. Reject them in the path (not the query string) so a
   // same-origin URL cannot be reinterpreted as a different route downstream.
   const rawPath = path.split(/[?#]/, 1)[0];
-  if (/%(?:2f|5c|00)/i.test(rawPath) || /%25(?:2f|5c|00)/i.test(rawPath)) {
+  // Reject separator/null encodings at any percent-encoding depth. Some
+  // reverse-proxy and application stacks decode more than once; a single-
+  // layer check can therefore be bypassed with triple-encoded delimiters.
+  if (/%(?:25)*(?:2f|5c|00)/i.test(rawPath)) {
     throw new ApiError("API paths must not contain encoded separators or null bytes.", { code: "INVALID_API_PATH" });
   }
   const base = basePath.endsWith("/") ? basePath.slice(0, -1) : basePath;
@@ -51,7 +54,10 @@ function validateApiPath(path, basePath) {
   } catch {
     throw new ApiError("Invalid API request path.", { code: "INVALID_API_PATH" });
   }
-  if (parsed.origin !== "https://ammb.invalid" || !(parsed.pathname === base || parsed.pathname.startsWith(base + "/")) || parsed.pathname === base) {
+  // URL parsing normalizes dot segments (including percent-encoded variants).
+  // Do not silently accept a caller path whose route changes during parsing.
+  if (parsed.origin !== "https://ammb.invalid" || parsed.pathname !== rawPath ||
+      !(parsed.pathname === base || parsed.pathname.startsWith(base + "/")) || parsed.pathname === base) {
     throw new ApiError("API requests must remain inside the configured API path.", { code: "INVALID_API_PATH" });
   }
   return path;
