@@ -109,3 +109,13 @@ Candidate-only offline test passes, static policy tests and preview UI are not s
 - No live member data to providers, public app credentials, production webhook processing, Telegram activation or production deployment until the corresponding gates pass.
 
 **Programme status:** parallel work is active across the verified merged increments. PRs #675–#677 have now merged after all applicable exact-head checks passed. Their scope remains limited to tenant identity validation, transfer-consent policy hardening and provider-neutral MAC deployment-plan validation; none establishes a complete live service. PR #678 notification-outbox field-bound validation has merged after all five exact-head checks passed. PR #683 erasure-preview evidence allowlisting has merged after all four exact-head checks passed. Remaining lanes are not declared complete. **Production remains NO-GO.**
+
+
+## Additional verified increments
+
+| PR | Result | Scope and boundary |
+|---|---|---|
+| #686 | Merged as `1af4c9e0febdcea20671c4eb07be0a02926e5da5` | Developer application redirect policy rejects literal backslashes and percent-encoded control bytes; all four exact-head checks passed. This is not an OAuth/OIDC service or credential lifecycle. |
+| #687 | Open; CI queued at documentation update time | Wali consent lifecycle identity/status fields are bounded and reject surrounding whitespace and control characters. Frontend contract only; authenticated server enforcement and durable expiry propagation remain outstanding. |
+
+Production remains **NO-GO**.
