@@ -69,7 +69,8 @@ function requireIdentity(value, field) {
 }
 
 function dateTime(value) {
-  if (!(value instanceof Date)) return Number.NaN;
+  // The intrinsic brand check rejects non-Date values, cross-realm safely,
+  // and without invoking Proxy prototype traps or instance overrides.
   try {
     const milliseconds = Date.prototype.getTime.call(value);
     return Number.isFinite(milliseconds) ? milliseconds : Number.NaN;
