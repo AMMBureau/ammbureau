@@ -275,3 +275,12 @@ test('audit event actor and target identities cannot be reassigned', async () =>
     assert.match(source, new RegExp(field + ':\\s*\\{[^}]*immutable:\\s*true'));
   }
 });
+
+test('legacy Mongoose update queries pass through the same tenant scope and safety middleware', async () => {
+  const source = await readFile(path.join(root, 'server', 'tenantContext.ts'), 'utf8');
+  assert.match(source, /const queryOps = \[[^\]]*['"]update['"][^\]]*\]/);
+  assert.match(source, /for \(const operation of queryOps\) schema\.pre\(operation, function \(next\)/);
+  assert.match(source, /if \(hasUnsafeTenantFilter\(current\)\)/);
+  assert.match(source, /if \(hasUnsafeTenantUpdate\(update\)\)/);
+  assert.match(source, /this\.where\(\{ tenantId: scope\.tenantId \}\)/);
+});
