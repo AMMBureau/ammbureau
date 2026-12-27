@@ -565,3 +565,35 @@ test('tenant query filters and updates reject RegExp proxies without invoking in
   assert.equal(hasUnsafeTenantUpdate({ $set: { pattern: proxied } }), true);
   assert.equal(hasUnsafeTenantAggregation([{ $match: { displayName: proxied } }]), true);
 });
+
+test('tenant query safety converts hostile and revoked Proxy reflection traps into deny results', () => {
+  const validFilter = { displayName: 'Member' };
+  const validUpdate = { $set: { displayName: 'Member' } };
+  const validPipeline = [{ $match: { displayName: 'Member' } }];
+  const hostileHandlers = [
+    { getPrototypeOf() { throw new Error('hostile prototype trap'); } },
+    { ownKeys() { throw new Error('hostile ownKeys trap'); } },
+    { getOwnPropertyDescriptor() { throw new Error('hostile descriptor trap'); } },
+  ];
+
+  for (const handler of hostileHandlers) {
+    assert.equal(hasUnsafeTenantFilter(new Proxy(validFilter, handler)), true);
+    assert.equal(hasUnsafeTenantUpdate(new Proxy(validUpdate, handler)), true);
+    assert.equal(hasUnsafeTenantAggregation(new Proxy(validPipeline, handler)), true);
+
+    assert.equal(hasUnsafeTenantFilter({ nested: new Proxy(validFilter, handler) }), true);
+    assert.equal(hasUnsafeTenantUpdate({ $set: new Proxy({ displayName: 'Member' }, handler) }), true);
+    assert.equal(hasUnsafeTenantAggregation([{ $match: new Proxy(validFilter, handler) }]), true);
+  }
+
+  for (const value of [validFilter, validUpdate, validPipeline]) {
+    const revoked = Proxy.revocable(value, {});
+    revoked.revoke();
+    if (Array.isArray(value)) {
+      assert.equal(hasUnsafeTenantAggregation(revoked.proxy), true);
+    } else {
+      assert.equal(hasUnsafeTenantFilter(revoked.proxy), true);
+      assert.equal(hasUnsafeTenantUpdate(revoked.proxy), true);
+    }
+  }
+});
