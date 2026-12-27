@@ -154,7 +154,6 @@ test("legacy visibility flags apply only when structured visibility is absent", 
   assert.deepEqual(projectDiscoverableMember(member), {
     _id: "projection-member",
     displayName: "Member",
-    age: 30,
     bio: "Visible by legacy opt-in",
   });
 });
