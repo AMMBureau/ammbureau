@@ -278,22 +278,27 @@ test('audit event actor and target identities cannot be reassigned', async () =>
 });
 
 
-async function collectServerSourceFiles(directory, relative = '') {
+async function collectSourceFiles(directory, prefix, relative = '') {
   const entries = await readdir(directory, { withFileTypes: true });
   const collected = [];
   for (const entry of entries) {
     const childRelative = relative ? relative + '/' + entry.name : entry.name;
     const absolute = path.join(directory, entry.name);
-    if (entry.isDirectory()) collected.push(...await collectServerSourceFiles(absolute, childRelative));
-    else if (entry.isFile() && /\.(?:mjs|ts)$/.test(entry.name) && !/\.(?:test|spec)\./i.test(entry.name) && !entry.name.endsWith('.d.mts')) {
-      collected.push({ absolute, relative: 'server/' + childRelative });
+    if (entry.isDirectory()) collected.push(...await collectSourceFiles(absolute, prefix, childRelative));
+    else if (entry.isFile() && /\.(?:mjs|js|cjs|ts)$/.test(entry.name) &&
+        !/\.(?:test|spec)\./i.test(entry.name) && !/-tests\./i.test(entry.name) &&
+        !entry.name.endsWith('.d.mts')) {
+      collected.push({ absolute, relative: prefix + '/' + childRelative });
     }
   }
   return collected;
 }
 
-test('raw MongoDB collection access remains confined to the explicitly gated index migration', async () => {
-  const sourceFiles = await collectServerSourceFiles(path.join(root, 'server'));
+test('raw MongoDB collection access remains confined to the explicitly gated index migration across server and operational scripts', async () => {
+  const sourceFiles = [
+    ...await collectSourceFiles(path.join(root, 'server'), 'server'),
+    ...await collectSourceFiles(path.join(root, 'scripts'), 'scripts'),
+  ];
   const rawAccessPatterns = [
     /\b(?:db|database)\.collection\s*\(/,
     /\bmongoose\.connection\b/,
