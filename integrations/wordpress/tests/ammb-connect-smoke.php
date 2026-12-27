@@ -186,6 +186,8 @@ if ( ! is_array( $metadata ) || 'ammb-connect/portal' !== $metadata['name'] || '
 }
 
 // Block and shortcode attributes are untrusted; arrays/objects must never reach escaping APIs.
+$GLOBALS['ammb_test_allowed_hosts'] = array( 'portal.ammb.example' );
+$GLOBALS['ammb_test_settings'][ \AMMB\Connect\Plugin::OPTION_NAME ] = array( 'portal_url' => 'https://portal.ammb.example/members' );
 $invalid_attributes_output = \AMMB\Connect\Plugin::render_shortcode(
 	array(
 		'title'   => array( 'unexpected' ),
