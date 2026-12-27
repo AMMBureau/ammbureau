@@ -27,6 +27,11 @@ export const tenantIsolationPlugin = (schema: Schema) => {
   schema.static('bulkSave', function () {
     assertTenantBulkWriteForbidden('bulkSave', (this as any).modelName);
   });
+  // Model.watch() opens a collection-wide change stream outside query middleware.
+  // Tenant-owned change streams are disabled until a separately scoped stream API exists.
+  schema.static('watch', function () {
+    throw new Error('TENANT_CHANGE_STREAM_FORBIDDEN');
+  });
   schema.pre('save', function (next) {
     const scope = currentTenant();
     if (!scope) return next(new Error('Tenant context is required for tenant-owned writes.'));
