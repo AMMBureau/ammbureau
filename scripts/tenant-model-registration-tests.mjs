@@ -276,3 +276,40 @@ test('audit event actor and target identities cannot be reassigned', async () =>
     assert.match(source, new RegExp(field + ':\\s*\\{[^}]*immutable:\\s*true'));
   }
 });
+
+
+async function collectServerSourceFiles(directory, relative = '') {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const collected = [];
+  for (const entry of entries) {
+    const childRelative = relative ? relative + '/' + entry.name : entry.name;
+    const absolute = path.join(directory, entry.name);
+    if (entry.isDirectory()) collected.push(...await collectServerSourceFiles(absolute, childRelative));
+    else if (entry.isFile() && /\\.(?:mjs|ts)$/.test(entry.name) && !/\\.(?:test|spec)\\./i.test(entry.name) && !entry.name.endsWith('.d.mts')) {
+      collected.push({ absolute, relative: 'server/' + childRelative });
+    }
+  }
+  return collected;
+}
+
+test('raw MongoDB collection access remains confined to the explicitly gated index migration', async () => {
+  const sourceFiles = await collectServerSourceFiles(path.join(root, 'server'));
+  const rawAccessPatterns = [
+    /\\b(?:db|database)\\.collection\\s*\\(/,
+    /\\bmongoose\\.connection\\b/,
+    /\\bMongoClient\\b/,
+    /\\bconnection\\.db\\b/,
+    /\\bgetClient\\s*\\(/,
+  ];
+  const approvedMigration = 'server/activeRequestIndexPreflight.mjs';
+  const unexpected = [];
+  for (const file of sourceFiles) {
+    const source = await readFile(file.absolute, 'utf8');
+    for (const pattern of rawAccessPatterns) {
+      if (pattern.test(source) && file.relative !== approvedMigration) {
+        unexpected.push(file.relative + ' matches ' + pattern);
+      }
+    }
+  }
+  assert.deepEqual(unexpected, [], 'raw MongoDB access must remain in the explicitly gated migration module');
+});
