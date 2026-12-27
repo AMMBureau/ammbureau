@@ -129,3 +129,15 @@ test("Wali consent identity fields are bounded, trimmed and free of control char
       { ...member, tenantId: invalid }, { scopes: ["review-introductions"] }), /INVALID_ACTOR_TENANT_ID/);
   }
 });
+
+
+test("Wali consent transitions require explicit caller time and snapshot trust-boundary inputs", () => {
+  const invitation = { id: "wali-1", tenantId: "tenant-1", memberId: "member-a", inviteeId: "member-b", status: "draft", expiresAt: "2027-01-01T00:00:00.000Z" };
+  const actor = { id: "member-a", tenantId: "tenant-1" };
+  assert.throws(() => transitionWaliInvitation(invitation, { type: "send", scopes: ["review-introductions"] }, actor), /WALI_CONSENT_NOW_REQUIRED/);
+  assert.equal(hasWaliConsent({ status: "accepted", expiresAt: "2027-01-01T00:00:00.000Z", grantedScopes: ["review-introductions"] }, "review-introductions"), false);
+  let calls = 0;
+  const hostileContext = Object.defineProperty({}, "now", { enumerable: true, get() { calls += 1; return "2026-12-20T12:00:00.000Z"; } });
+  assert.throws(() => transitionWaliInvitation(invitation, { type: "send", scopes: ["review-introductions"] }, actor, hostileContext), /ACCESSOR_WALI_INVITATION_CONTEXT_REJECTED/);
+  assert.equal(calls, 0);
+});
