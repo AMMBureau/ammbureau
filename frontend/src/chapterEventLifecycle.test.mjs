@@ -26,3 +26,72 @@ test("invalid event windows and unaudited commands are rejected", () => {
   assert.throws(() => step({ ...base(), endsAt: "2026-12-21T11:00:00.000Z" }, "publish", admin), /INVALID_EVENT_WINDOW/);
   assert.throws(() => transitionChapterEvent(base(), { type: "publish" }, admin, { now: context.now }), /INVALID_AUDIT_EVENT_ID/);
 });
+
+
+test("chapter event transitions require explicit canonical UTC time", () => {
+  assert.throws(
+    () => transitionChapterEvent(base(), { type: "publish" }, admin, { auditEventId: "audit-1" }),
+    /INVALID_NOW/,
+  );
+  for (const now of ["2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "December 20, 2026"]) {
+    assert.throws(
+      () => transitionChapterEvent(base(), { type: "publish" }, admin, { ...context, now }),
+      /INVALID_NOW/,
+    );
+  }
+});
+
+test("chapter event transitions snapshot all trust-boundary records without invoking getters", () => {
+  let getterCalls = 0;
+  const hostileRecord = { ...base() };
+  Object.defineProperty(hostileRecord, "status", {
+    enumerable: true, get() { getterCalls += 1; return "draft"; },
+  });
+  assert.throws(
+    () => transitionChapterEvent(hostileRecord, { type: "publish" }, admin, context),
+    /ACCESSOR_CHAPTER_EVENT_REJECTED/,
+  );
+
+  const hostileCommand = { type: "publish" };
+  Object.defineProperty(hostileCommand, "type", {
+    enumerable: true, get() { getterCalls += 1; return "publish"; },
+  });
+  assert.throws(
+    () => transitionChapterEvent(base(), hostileCommand, admin, context),
+    /ACCESSOR_CHAPTER_EVENT_COMMAND_REJECTED/,
+  );
+
+  const hostileActor = { ...admin };
+  Object.defineProperty(hostileActor, "role", {
+    enumerable: true, get() { getterCalls += 1; return "chapter-organizer"; },
+  });
+  assert.throws(
+    () => transitionChapterEvent(base(), { type: "publish" }, hostileActor, context),
+    /ACCESSOR_CHAPTER_ACTOR_REJECTED/,
+  );
+
+  const hostileContext = { ...context };
+  Object.defineProperty(hostileContext, "now", {
+    enumerable: true, get() { getterCalls += 1; return context.now; },
+  });
+  assert.throws(
+    () => transitionChapterEvent(base(), { type: "publish" }, admin, hostileContext),
+    /ACCESSOR_CHAPTER_EVENT_CONTEXT_REJECTED/,
+  );
+  assert.equal(getterCalls, 0);
+});
+
+test("chapter event transitions reject inherited and hostile Proxy records", () => {
+  const inherited = Object.assign(Object.create({ tenantId: "tenant-1" }), {
+    id: "event-1", chapterId: "chapter-1", status: "draft",
+  });
+  assert.throws(
+    () => transitionChapterEvent(inherited, { type: "publish" }, admin, context),
+    /INVALID_CHAPTER_EVENT_RECORD/,
+  );
+  const hostile = new Proxy(base(), { ownKeys() { throw new Error("hostile reflection"); } });
+  assert.throws(
+    () => transitionChapterEvent(hostile, { type: "publish" }, admin, context),
+    /INVALID_CHAPTER_EVENT_RECORD/,
+  );
+});
