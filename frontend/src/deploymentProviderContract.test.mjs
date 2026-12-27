@@ -371,3 +371,11 @@ test("deployment configuration reference maps have a bounded entry count", () =>
     configurationReferences: references,
   }), adapter), /TOO_MANY_CONFIGURATION_REFERENCES/);
 });
+
+
+test("configuration and secret references have bounded canonical path segments", () => {
+  assert.throws(() => createDeploymentPlan(input({ configurationReferences: { DATABASE_URL: "secret://tenant-1/staging/" + "x".repeat(513) } }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
+  assert.throws(() => createDeploymentPlan(input({ configurationReferences: { APP_ORIGIN: "config://tenant-1/staging/" + "x".repeat(129) } }), adapter), /RAW_SECRET_OR_INVALID_REFERENCE/);
+  for (const reference of ["secret://tenant-1/staging/../database-url", "secret://tenant-1/staging//database-url", "secret://tenant-1/staging/" + "x".repeat(129), "secret://tenant-1/staging/" + "x".repeat(513)]) assert.equal(isSecretReference(reference), false);
+  assert.equal(isSecretReference("secret://tenant-1/staging/database-url"), true);
+});

@@ -1,5 +1,6 @@
 const ENVIRONMENTS = new Set(["development", "test", "staging", "preview", "production"]);
 const CAPABILITIES = new Set(["deploy", "environment-sync", "custom-domain", "rollback", "backup", "restore"]);
+const MAX_REFERENCE_LENGTH = 512;
 const REFERENCE = /^(secret|config):\/\/[A-Za-z0-9._/-]+$/;
 
 function requireText(value, field) {
@@ -110,9 +111,9 @@ export function createDeploymentPlan(input, adapter, context = {}) {
           : null
       : null;
     const referencePath = scopedPrefix && typeof value === "string" ? value.slice(scopedPrefix.length) : "";
-    const invalidPathSegment = referencePath.split("/").some((segment) => segment === "" || segment === "." || segment === "..");
+    const invalidPathSegment = referencePath.split("/").some((segment) => segment === "" || segment === "." || segment === ".." || segment.length > 128);
     if (!/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/.test(key) || !scopedPrefix ||
-        !REFERENCE.test(value) || !value.startsWith(scopedPrefix) ||
+        !REFERENCE.test(value) || value.length > MAX_REFERENCE_LENGTH || !value.startsWith(scopedPrefix) ||
         !referencePath || invalidPathSegment) {
       throw new Error("RAW_SECRET_OR_INVALID_REFERENCE");
     }
@@ -154,5 +155,9 @@ export function createDeploymentPlan(input, adapter, context = {}) {
 }
 
 export function isSecretReference(value) {
-  return typeof value === "string" && value.startsWith("secret://") && REFERENCE.test(value);
+  if (typeof value !== "string" || value.length > MAX_REFERENCE_LENGTH ||
+      !value.startsWith("secret://") || !REFERENCE.test(value)) return false;
+  return value.slice("secret://".length).split("/").every((segment) =>
+    segment.length > 0 && segment.length <= 128 && segment !== "." && segment !== ".."
+  );
 }
