@@ -186,7 +186,7 @@ if ( ! is_array( $metadata ) || 'ammb-connect/portal' !== $metadata['name'] || '
 }
 
 // Block and shortcode attributes are untrusted; arrays/objects must never reach escaping APIs.
-$invalid_attributes_output = \\AMMB\\Connect\\Plugin::render_shortcode(
+$invalid_attributes_output = \AMMB\Connect\Plugin::render_shortcode(
 	array(
 		'title'   => array( 'unexpected' ),
 		'message' => new stdClass(),
@@ -202,7 +202,7 @@ if (
 	exit( 1 );
 }
 
-$oversized_attributes_output = \\AMMB\\Connect\\Plugin::render_block(
+$oversized_attributes_output = \AMMB\Connect\Plugin::render_block(
 	array(
 		'title'   => str_repeat( 'A', 241 ),
 		'message' => str_repeat( 'B', 1201 ),
@@ -218,4 +218,4 @@ if (
 	exit( 1 );
 }
 
-echo "AMMB Connect bootstrap, Gutenberg block and attribute-boundary smoke tests passed.\\n";
+echo "AMMB Connect bootstrap, Gutenberg block and attribute-boundary smoke tests passed.\n";
