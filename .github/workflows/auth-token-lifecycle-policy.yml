@@ -1,0 +1,29 @@
+name: AMMB auth token lifecycle policy
+
+on:
+  push:
+    paths:
+      - "server/models/AuthToken.ts"
+      - "server/authTokenLifecyclePolicy.mjs"
+      - "server/authTokenLifecyclePolicy.test.mjs"
+      - ".github/workflows/auth-token-lifecycle-policy.yml"
+  pull_request:
+    paths:
+      - "server/models/AuthToken.ts"
+      - "server/authTokenLifecyclePolicy.mjs"
+      - "server/authTokenLifecyclePolicy.test.mjs"
+      - ".github/workflows/auth-token-lifecycle-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  auth-token-lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test atomic single-use auth token lifecycle
+        run: node --test server/authTokenLifecyclePolicy.test.mjs
