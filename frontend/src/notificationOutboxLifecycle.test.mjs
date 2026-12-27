@@ -101,3 +101,28 @@ test("failed notifications require a valid persisted retry deadline before recla
   }
   assert.equal(claim(failed, "worker-b", "2026-12-20T12:00:02.000Z").status, "leased");
 });
+
+test("outbox lifecycle identifiers and provider message fields reject control bytes and oversized values", () => {
+  for (const id of [
+    "worker" + String.fromCharCode(0) + "-a",
+    "worker" + String.fromCharCode(10) + "-a",
+    "w".repeat(257),
+  ]) {
+    assert.throws(() => claim(queued(), id), /INVALID_WORKER_ID/);
+  }
+  const leased = claim(queued());
+  for (const providerMessageId of [
+    "provider" + String.fromCharCode(127) + "-1",
+    "p".repeat(257),
+  ]) {
+    assert.throws(() => completeNotification(leased, "worker-a", providerMessageId, {
+      now: "2026-12-20T12:00:05.000Z",
+    }), /INVALID_PROVIDER_MESSAGE_ID/);
+  }
+  for (const errorCode of [
+    "PROVIDER" + String.fromCharCode(10) + "_TIMEOUT",
+    "E".repeat(257),
+  ]) {
+    assert.throws(() => failNotification(leased, "worker-a", errorCode, { now }), /INVALID_ERROR_CODE/);
+  }
+});
