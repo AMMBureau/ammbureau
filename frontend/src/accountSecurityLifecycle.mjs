@@ -29,7 +29,8 @@ function stepUp(context, now) {
   if (typeof context.stepUpVerifiedAt !== "string") throw new Error("STEP_UP_AUTH_EXPIRED");
   const at = Date.parse(context.stepUpVerifiedAt);
   const current = Date.parse(now);
-  if (!Number.isFinite(at) || at > current || current - at > 10 * 60 * 1000) throw new Error("STEP_UP_AUTH_EXPIRED");
+  if (!Number.isFinite(at) || new Date(at).toISOString() !== context.stepUpVerifiedAt ||
+      at > current || current - at > 10 * 60 * 1000) throw new Error("STEP_UP_AUTH_EXPIRED");
 }
 function sessionVersion(account) {
   if (!Number.isInteger(account.sessionVersion) || account.sessionVersion < 0) throw new Error("INVALID_SESSION_VERSION");
