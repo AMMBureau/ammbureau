@@ -125,8 +125,9 @@ export function verifyWooCommerceWebhook(input, trustedStoreContext, secret) {
       deliveryId: headers.deliveryId,
       topic: headers.topic,
       sourceOrigin,
-      dedupeKey: ["woocommerce", context.tenantId, context.storeId, headers.deliveryId]
-        .map((part) => encodeURIComponent(part)).join(":"),
+      dedupeKey: "woocommerce:" + createHash("sha256")
+        .update(JSON.stringify([context.tenantId, context.storeId, headers.deliveryId]), "utf8")
+        .digest("hex"),
       bodySha256: createHash("sha256").update(headers.rawBody, "utf8").digest("hex"),
     });
     return { ok: true, delivery };

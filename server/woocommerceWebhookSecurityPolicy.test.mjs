@@ -31,7 +31,8 @@ test("verifies native WooCommerce HMAC and binds delivery to trusted store conte
   assert.equal(result.delivery.tenantId, "tenant-1");
   assert.equal(result.delivery.storeId, "store-1");
   assert.equal(result.delivery.topic, "order.updated");
-  assert.equal(result.delivery.dedupeKey, "woocommerce:tenant-1:store-1:delivery-501");
+  assert.match(result.delivery.dedupeKey, /^woocommerce:[a-f0-9]{64}$/);
+  assert.equal(result.delivery.dedupeKey.length, 76);
   assert.match(result.delivery.bodySha256, /^[a-f0-9]{64}$/);
   assert.equal(Object.isFrozen(result.delivery), true);
   assert.equal(Object.hasOwn(result.delivery, "rawBody"), false);
@@ -106,4 +107,28 @@ test("rejects oversized webhook secrets before HMAC computation", () => {
   const oversizedSecret = "s".repeat(4097);
   assert.equal(verifyWooCommerceWebhook(signedInput(), context(), oversizedSecret).code, "invalid_secret");
   assert.equal(verifyWooCommerceWebhook(signedInput(), context(), "s".repeat(4096)).code, "signature_mismatch");
+});
+
+test("dedupe keys remain bounded and scoped for maximum-length identifiers", () => {
+  const longContext = context({ tenantId: "t".repeat(128), storeId: "s".repeat(128) });
+  const longInput = signedInput({ deliveryId: "d".repeat(128) });
+  const first = verifyWooCommerceWebhook(longInput, longContext, secret);
+  assert.equal(first.ok, true);
+  assert.equal(first.delivery.dedupeKey.length, 76);
+
+  const otherTenant = verifyWooCommerceWebhook(
+    longInput,
+    context({ tenantId: "x".repeat(128), storeId: "s".repeat(128) }),
+    secret,
+  );
+  assert.equal(otherTenant.ok, true);
+  assert.notEqual(first.delivery.dedupeKey, otherTenant.delivery.dedupeKey);
+
+  const otherStore = verifyWooCommerceWebhook(
+    longInput,
+    context({ tenantId: "t".repeat(128), storeId: "x".repeat(128) }),
+    secret,
+  );
+  assert.equal(otherStore.ok, true);
+  assert.notEqual(first.delivery.dedupeKey, otherStore.delivery.dedupeKey);
 });
