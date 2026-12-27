@@ -10,27 +10,39 @@ function isPlainRecord(value) {
  * Snapshot a trusted tenant context before placing it in AsyncLocalStorage.
  * Only explicit own data properties are accepted; the returned value is
  * immutable and cannot be changed by mutating the caller's original object.
+ *
+ * Reflection on a Proxy can execute caller-controlled traps. Normalize every
+ * such failure to the same fail-closed denial used for malformed scopes.
  */
 export function normalizeTenantScope(scope) {
-  if (!isPlainRecord(scope)) throw new TypeError("INVALID_TENANT_SCOPE");
-  for (const key of Reflect.ownKeys(scope)) {
-    if (typeof key !== "string" || !ALLOWED_KEYS.has(key)) throw new TypeError("INVALID_TENANT_SCOPE");
-    const descriptor = Object.getOwnPropertyDescriptor(scope, key);
-    if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("INVALID_TENANT_SCOPE");
-  }
+  try {
+    if (!isPlainRecord(scope)) throw new TypeError("INVALID_TENANT_SCOPE");
+    for (const key of Reflect.ownKeys(scope)) {
+      if (typeof key !== "string" || !ALLOWED_KEYS.has(key)) {
+        throw new TypeError("INVALID_TENANT_SCOPE");
+      }
+      const descriptor = Object.getOwnPropertyDescriptor(scope, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+        throw new TypeError("INVALID_TENANT_SCOPE");
+      }
+    }
 
-  const tenantId = Object.getOwnPropertyDescriptor(scope, "tenantId")?.value;
-  const tenantSlug = Object.getOwnPropertyDescriptor(scope, "tenantSlug")?.value;
-  const demoBatchId = Object.getOwnPropertyDescriptor(scope, "demoBatchId")?.value;
-  if (typeof tenantId !== "string" || tenantId.trim() === "" ||
-      typeof tenantSlug !== "string" || tenantSlug.trim() === "") {
+    const tenantId = Object.getOwnPropertyDescriptor(scope, "tenantId")?.value;
+    const tenantSlug = Object.getOwnPropertyDescriptor(scope, "tenantSlug")?.value;
+    const demoBatchId = Object.getOwnPropertyDescriptor(scope, "demoBatchId")?.value;
+    if (typeof tenantId !== "string" || tenantId.trim() === "" ||
+        typeof tenantSlug !== "string" || tenantSlug.trim() === "") {
+      throw new TypeError("INVALID_TENANT_SCOPE");
+    }
+    if (demoBatchId !== undefined && (typeof demoBatchId !== "string" || demoBatchId.trim() === "")) {
+      throw new TypeError("INVALID_TENANT_SCOPE");
+    }
+
+    return Object.freeze(demoBatchId === undefined
+      ? { tenantId, tenantSlug }
+      : { tenantId, tenantSlug, demoBatchId });
+  } catch (error) {
+    if (error instanceof TypeError && error.message === "INVALID_TENANT_SCOPE") throw error;
     throw new TypeError("INVALID_TENANT_SCOPE");
   }
-  if (demoBatchId !== undefined && (typeof demoBatchId !== "string" || demoBatchId.trim() === "")) {
-    throw new TypeError("INVALID_TENANT_SCOPE");
-  }
-
-  return Object.freeze(demoBatchId === undefined
-    ? { tenantId, tenantSlug }
-    : { tenantId, tenantSlug, demoBatchId });
 }
