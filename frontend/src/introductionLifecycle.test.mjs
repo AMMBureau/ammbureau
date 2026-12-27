@@ -106,3 +106,14 @@ test("participant and terminal predicates fail closed for hostile inputs", () =>
   assert.equal(isIntroductionTerminal(new String("declined")), false);
   assert.equal(calls, 0);
 });
+
+test("introduction identity fields reject padding, control characters and oversized values", () => {
+  for (const invalid of [" member-a", "member-a ", "member" + String.fromCharCode(0) + "a", "x".repeat(129)]) {
+    assert.throws(() => transitionIntroduction({ ...base(), requesterId: invalid },
+      { type: "submit" }, invalid, { now }), /INVALID_REQUESTERID/);
+  }
+  for (const invalid of [" tenant-1", "tenant-1 ", "tenant" + String.fromCharCode(127) + "1", "x".repeat(129)]) {
+    assert.throws(() => transitionIntroduction({ ...base(), tenantId: invalid },
+      { type: "submit" }, "member-a", { now }), /INVALID_TENANTID/);
+  }
+});

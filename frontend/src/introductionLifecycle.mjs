@@ -4,7 +4,14 @@ const PARTICIPANT_STATUSES = new Set(["requested", "accepted", "meeting-proposed
 const TERMINAL_STATUSES = new Set(["declined", "withdrawn", "cancelled", "completed"]);
 
 function requireText(value, field) {
-  if (typeof value !== "string" || value.trim() === "") {
+  if (
+    typeof value !== "string" || value.length === 0 || value.length > 128 ||
+    value.trim() !== value ||
+    [...value].some((character) => {
+      const code = character.codePointAt(0);
+      return code <= 31 || code === 127;
+    })
+  ) {
     throw new TypeError(`INVALID_${field.toUpperCase()}`);
   }
 }
