@@ -43,6 +43,13 @@ function dateTime(value) {
   }
 }
 function present(value) { return value !== undefined && value !== null; }
+function hasControlCharacters(value) {
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    if (code <= 31 || code === 127) return true;
+  }
+  return false;
+}
 
 export function assertErasureLegalHoldLifecycle(record) {
   const state = snapshotRecord(record);
