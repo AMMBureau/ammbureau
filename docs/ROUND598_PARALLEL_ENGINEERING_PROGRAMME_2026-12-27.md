@@ -173,3 +173,16 @@ The lease-expiry field is now part of the persisted processing-state invariant a
 The new partial index is a query-performance prerequisite only. It does not create an atomic claim protocol, worker process, provider delivery or distributed coordination. Production rollout must use the reviewed MongoDB index migration process and explicitly address existing `processing` rows that predate `emailLeaseExpiresAt`. Candidate selection and claim must still be a tenant-scoped atomic compare-and-set.
 
 **Production remains NO-GO.** The notification delivery worker, full authenticated API/service graph, runtime tenant isolation, privacy execution, MAC vault/provider orchestration, and remaining programme workstreams are not production-certified.
+
+
+## Verified continuation — PR #717
+
+**Updated canonical main baseline:** `b21bf0da80007c4b3089a7e98eca5fb4f02b49a4`
+
+| PR | Result | Scope and evidence boundary |
+|---|---|---|
+| #717 | Merged as `b21bf0da80007c4b3089a7e98eca5fb4f02b49a4` | Adds fail-closed count bounds for erasure-plan categories (64), legal-hold references (100), blockers (100) and approvals (50), wired into the Mongoose model validation hook. Also bounds category keys, policy-basis text and blocker strings. All five exact-head checks passed: frontend build, tenant-query-safety, tenant/privacy contracts, recovery documentation and Round118/Round123 artifact integrity. |
+
+### Erasure preview boundary
+
+These limits constrain persisted preview resource growth. They do not execute erasure, evaluate or release legal holds, authorize reviewers, automate retention, propagate deletion to backups, or issue verified erasure receipts. The data-rights workflow remains preview-only and production NO-GO.
