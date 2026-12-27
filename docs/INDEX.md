@@ -1,3 +1,5 @@
+- [Round624 account-security timestamp integrity](./ROUND624_ACCOUNT_SECURITY_TIMESTAMP_INTEGRITY_2026-12-27.md) — PR #831 merged; canonical step-up and pending MFA expiry timestamp validation, regression coverage and explicit runtime limitations.
+
 - [Round623 AMG campaign input integrity hardening](./ROUND623_AMG_CAMPAIGN_INPUT_INTEGRITY_2026-12-27.md) — PR #828 merged; non-string currency coercion and hostile array Proxy reflection regression coverage, exact-head CI evidence and remaining AMG operational gates.
 
 - [Round605 parallel engineering checkpoint](./ROUND605_PARALLEL_ENGINEERING_CHECKPOINT_2026-12-27.md) — PR #764 append-only erasure-receipt guard, 18 parallel workstreams, recovery holds and production NO-GO boundary.
