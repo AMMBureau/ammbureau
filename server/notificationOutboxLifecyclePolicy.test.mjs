@@ -257,3 +257,23 @@ test("nested outbox query updates reject Date proxies and normalize revoked prox
     /OUTBOX_UPDATE_OBJECT_INVALID/,
   );
 });
+
+
+test("lifecycle validation normalizes hostile and revoked Proxy reflection failures", () => {
+  const cases = [
+    new Proxy({ ...base }, { getPrototypeOf() { throw new Error("prototype trap"); } }),
+    new Proxy({ ...base }, { getOwnPropertyDescriptor() { throw new Error("descriptor trap"); } }),
+  ];
+  for (const record of cases) {
+    assert.throws(
+      () => assertNotificationOutboxLifecycle(record),
+      (error) => error instanceof TypeError && error.message === "NOTIFICATION_OUTBOX_LIFECYCLE_RECORD_INVALID",
+    );
+  }
+  const revoked = Proxy.revocable({ ...base }, {});
+  revoked.revoke();
+  assert.throws(
+    () => assertNotificationOutboxLifecycle(revoked.proxy),
+    (error) => error instanceof TypeError && error.message === "NOTIFICATION_OUTBOX_LIFECYCLE_RECORD_INVALID",
+  );
+});
