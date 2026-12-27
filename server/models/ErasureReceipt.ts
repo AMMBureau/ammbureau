@@ -8,7 +8,7 @@ ErasureReceiptSchema.index({tenantId:1,requestId:1},{unique:true});
 ErasureReceiptSchema.pre('save', function () {
   assertAppendOnlyRecordMutationAllowed(this.isNew);
 });
-for (const operation of ['updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace', 'deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
+for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate', 'replaceOne', 'findOneAndReplace', 'deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'] as const) {
   ErasureReceiptSchema.pre(operation, function () {
     assertAppendOnlyRecordMutationForbidden();
   });

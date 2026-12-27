@@ -13,6 +13,7 @@ test('append-only consent and erasure evidence guards register before model comp
     assert.notEqual(compileAt, -1, model + ' model compilation exists');
     assert.ok(source.indexOf(schema + ".pre('save'") < compileAt, model + ' save guard precedes compilation');
     assert.ok(source.indexOf(schema + '.pre(operation') < compileAt, model + ' query guards precede compilation');
+    assert.ok(source.includes("for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate'"), model + ' deprecated update query is guarded');
     assert.ok(source.indexOf(schema + ".pre('deleteOne', { document: true, query: false }") < compileAt, model + ' document delete guard precedes compilation');
     assert.ok(source.indexOf(schema + ".static('bulkWrite'") < compileAt, model + ' bulkWrite guard precedes compilation');
     assert.ok(source.indexOf(schema + ".static('bulkSave'") < compileAt, model + ' bulkSave guard precedes compilation');
