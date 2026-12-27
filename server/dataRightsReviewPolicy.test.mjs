@@ -145,3 +145,21 @@ test("rejects C0 control characters and DEL in every reviewer identity field", (
     }
   }
 });
+
+
+test("normalizes hostile reviewer-context descriptor traps without invoking getters", () => {
+  const hostileDescriptor = new Proxy(valid(), {
+    getOwnPropertyDescriptor() { throw new Error("descriptor trap"); },
+  });
+  assert.throws(
+    () => assertIndependentDataRightsReviewer(hostileDescriptor),
+    /DATA_RIGHTS_REVIEW_CONTEXT_INVALID/,
+  );
+
+  const revokedArray = Proxy.revocable([], {});
+  revokedArray.revoke();
+  assert.throws(
+    () => assertIndependentDataRightsReviewer(revokedArray.proxy),
+    /DATA_RIGHTS_REVIEW_CONTEXT_INVALID/,
+  );
+});
