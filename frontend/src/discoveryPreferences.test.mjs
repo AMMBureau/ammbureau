@@ -86,3 +86,47 @@ test("storage proxies that reject method inspection fail closed", () => {
   assert.deepEqual(readCountryPreferences(denied), []);
   assert.equal(writeCountryPreferences(["UG"], denied), false);
 });
+
+
+import { COUNTRIES, searchCountries } from "./countries.mjs";
+
+test("global Discover catalogue retains all 249 assigned country and territory entries", () => {
+  assert.equal(COUNTRIES.length, 249);
+  for (const code of ["AF", "NG", "ES", "US", "HK", "PR", "AQ"]) {
+    assert.ok(COUNTRIES.some((country) => country.code === code), `missing catalogue entry: ${code}`);
+  }
+});
+
+test("country catalogue identifiers are unique uppercase two-letter codes", () => {
+  const codes = COUNTRIES.map(({ code }) => code);
+  assert.equal(new Set(codes).size, codes.length);
+  for (const code of codes) assert.match(code, /^[A-Z]{2}$/);
+});
+
+test("every catalogue entry has a non-empty display name", () => {
+  for (const country of COUNTRIES) {
+    assert.equal(typeof country.name, "string");
+    assert.ok(country.name.trim().length > 0);
+  }
+});
+
+test("unfiltered country search returns the complete catalogue", () => {
+  const results = searchCountries("");
+  assert.equal(results.length, COUNTRIES.length);
+  assert.deepEqual(results.map(({ code }) => code).sort(), COUNTRIES.map(({ code }) => code).sort());
+});
+
+test("country search covers African, diaspora and territory entries", () => {
+  assert.deepEqual(searchCountries("nigeria").map(({ code }) => code), ["NG"]);
+  assert.deepEqual(searchCountries("UG").map(({ code }) => code), ["UG"]);
+  assert.deepEqual(searchCountries("spain").map(({ code }) => code), ["ES"]);
+  assert.deepEqual(searchCountries("puerto rico").map(({ code }) => code), ["PR"]);
+  assert.deepEqual(searchCountries("hong kong").map(({ code }) => code), ["HK"]);
+});
+
+test("country search normalizes accents and common aliases", () => {
+  assert.deepEqual(searchCountries("cote divoire").map(({ code }) => code), ["CI"]);
+  assert.deepEqual(searchCountries("ivory coast").map(({ code }) => code), ["CI"]);
+  assert.deepEqual(searchCountries("usa").map(({ code }) => code), ["US"]);
+  assert.deepEqual(searchCountries("uk").map(({ code }) => code), ["GB"]);
+});
