@@ -187,3 +187,56 @@ test("preserves policy-owned signal-array validation errors using private brandi
       error.message === "Each account-integrity signal must be an own data element.",
   );
 });
+
+test("normalizes hostile and revoked top-level context reflection without inspecting thrown values", () => {
+  let prototypeReads = 0;
+  let propertyReads = 0;
+  const hostileThrown = new Proxy(new TypeError("attacker-controlled"), {
+    getPrototypeOf() {
+      prototypeReads += 1;
+      throw new Error("hostile thrown-object prototype trap");
+    },
+    get() {
+      propertyReads += 1;
+      throw new Error("hostile thrown-object property trap");
+    },
+  });
+  const revoked = Proxy.revocable({}, {});
+  revoked.revoke();
+
+  const contexts = [
+    new Proxy({ signals: [] }, { getPrototypeOf() { throw hostileThrown; } }),
+    new Proxy({ signals: [] }, { ownKeys() { throw hostileThrown; } }),
+    new Proxy({ signals: [] }, { getOwnPropertyDescriptor() { throw hostileThrown; } }),
+    revoked.proxy,
+  ];
+  for (const context of contexts) {
+    assert.throws(
+      () => evaluateAccountAbuseRisk(context),
+      (error) => error instanceof TypeError &&
+        error.message === "Account-integrity context must be a plain record.",
+    );
+  }
+  assert.equal(prototypeReads, 0);
+  assert.equal(propertyReads, 0);
+});
+
+test("preserves policy-owned top-level context validation errors", () => {
+  assert.throws(
+    () => evaluateAccountAbuseRisk({ extra: true }),
+    (error) => error instanceof TypeError &&
+      error.message === "Account-integrity context fields are invalid.",
+  );
+  let getterCalls = 0;
+  const accessor = {};
+  Object.defineProperty(accessor, "signals", {
+    enumerable: true,
+    get() { getterCalls += 1; return []; },
+  });
+  assert.throws(
+    () => evaluateAccountAbuseRisk(accessor),
+    (error) => error instanceof TypeError &&
+      error.message === "Account-integrity context fields are invalid.",
+  );
+  assert.equal(getterCalls, 0);
+});
