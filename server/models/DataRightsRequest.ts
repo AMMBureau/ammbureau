@@ -23,8 +23,9 @@ DataRightsRequestSchema.pre('validate', function (this: any) {
       approvedAt: this.approvedAt,
       completedAt: this.completedAt,
     });
-  } catch (error) {
-    this.invalidate('status', error instanceof Error ? error.message : 'Data-rights lifecycle evidence is invalid.');
+  } catch {
+    // Do not inspect a thrown value: hostile reflection errors can themselves be proxies.
+    this.invalidate('status', 'Data-rights lifecycle evidence is invalid.');
   }
   // Defence in depth: the subject cannot review or approve their own request.
   if (this.accountId && this.reviewedBy && String(this.accountId) === String(this.reviewedBy)) {
@@ -48,7 +49,7 @@ DataRightsRequestSchema.index({ tenantId: 1, accountId: 1, requestType: 1, statu
 for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
   DataRightsRequestSchema.pre(operation, function (this: any) {
     try { assertNoDataRightsLifecycleQueryUpdate(this.getUpdate()); }
-    catch (error) { throw new Error(error instanceof Error ? error.message : 'DATA_RIGHTS_QUERY_UPDATE_FORBIDDEN'); }
+    catch { throw new Error('DATA_RIGHTS_QUERY_UPDATE_FORBIDDEN'); }
   });
 }
 for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
