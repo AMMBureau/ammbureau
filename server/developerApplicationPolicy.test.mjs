@@ -286,3 +286,27 @@ test("preserves legitimate zero-width joiners in international application names
   assert.equal(result.ok, true);
   assert.equal(result.application.name, name);
 });
+
+
+test("rejects C1, bidi and Unicode line separators in redirect URIs", () => {
+  const controls = [
+    String.fromCharCode(0x0085),
+    String.fromCharCode(0x009f),
+    String.fromCharCode(0x061c),
+    String.fromCharCode(0x200e),
+    String.fromCharCode(0x202e),
+    String.fromCharCode(0x2066),
+    String.fromCharCode(0x2069),
+    String.fromCharCode(0x2028),
+    String.fromCharCode(0x2029),
+  ];
+  for (const control of controls) {
+    const uri = "https://partner.example/callback" + control + "path";
+    const result = createDeveloperApplicationDraft(validInput({
+      environment: "production",
+      redirectUris: [uri],
+    }), context());
+    assert.equal(result.ok, false, JSON.stringify(uri));
+    assert.equal(result.code, "invalid_redirect_uri");
+  }
+});
