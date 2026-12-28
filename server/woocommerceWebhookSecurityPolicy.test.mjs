@@ -201,3 +201,29 @@ test("rejects revoked allowed-topic array proxies without leaking reflection err
   assert.equal(result.ok, false);
   assert.equal(result.code, "invalid_record_shape");
 });
+
+
+test("rejects C1, bidi and Unicode line separators in trusted and source origins", () => {
+  const controls = [
+    String.fromCharCode(0x0085),
+    String.fromCharCode(0x009f),
+    String.fromCharCode(0x061c),
+    String.fromCharCode(0x200e),
+    String.fromCharCode(0x202e),
+    String.fromCharCode(0x2066),
+    String.fromCharCode(0x2069),
+    String.fromCharCode(0x2028),
+    String.fromCharCode(0x2029),
+  ];
+  for (const control of controls) {
+    const origin = "https://shop" + control + ".example.com/";
+    assert.equal(
+      verifyWooCommerceWebhook(signedInput({ source: origin }), context(), secret).code,
+      "store_origin_mismatch",
+    );
+    assert.equal(
+      verifyWooCommerceWebhook(signedInput(), context({ storeOrigin: origin }), secret).code,
+      "store_origin_mismatch",
+    );
+  }
+});
