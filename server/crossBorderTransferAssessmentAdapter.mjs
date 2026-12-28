@@ -106,7 +106,7 @@ function uniqueStrings(value, field) {
  * before calling this adapter. This function performs no database access.
  */
 export function toCrossBorderTransferPolicyAssessment(snapshot) {
-  plainRecord(snapshot, "INVALID_TRANSFER_ASSESSMENT_SNAPSHOT");
+  snapshot = plainRecord(snapshot, "INVALID_TRANSFER_ASSESSMENT_SNAPSHOT");
   rejectUnknownFields(snapshot, SNAPSHOT_FIELDS, "TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID");
   for (const field of REQUIRED) own(snapshot, field, "TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID");
 
@@ -145,12 +145,12 @@ export function toCrossBorderTransferPolicyAssessment(snapshot) {
 
   const consent = optional(snapshot, "consent");
   if (consent !== undefined) {
-    plainRecord(consent, "INVALID_CONSENT");
-    rejectUnknownFields(consent, CONSENT_FIELDS, "INVALID_CONSENT");
-    const consentStatus = requiredText(own(consent, "status", "INVALID_CONSENT_STATUS"), "consent_status", 32);
-    const consentCapturedAt = dateString(own(consent, "capturedAt", "INVALID_CONSENT_CAPTURED_AT"), "consent_captured_at");
-    const revokedAtValue = optional(consent, "revokedAt");
-    const revokedByValue = optional(consent, "revokedBy");
+    const consentSnapshot = plainRecord(consent, "INVALID_CONSENT");
+    rejectUnknownFields(consentSnapshot, CONSENT_FIELDS, "INVALID_CONSENT");
+    const consentStatus = requiredText(own(consentSnapshot, "status", "INVALID_CONSENT_STATUS"), "consent_status", 32);
+    const consentCapturedAt = dateString(own(consentSnapshot, "capturedAt", "INVALID_CONSENT_CAPTURED_AT"), "consent_captured_at");
+    const revokedAtValue = optional(consentSnapshot, "revokedAt");
+    const revokedByValue = optional(consentSnapshot, "revokedBy");
     const revokedAt = revokedAtValue == null ? null : dateString(revokedAtValue, "consent_revoked_at");
     const revokedBy = revokedByValue == null ? null : requiredText(revokedByValue, "consent_revoked_by", 128);
     assertTransferConsentLifecycle({
@@ -163,10 +163,10 @@ export function toCrossBorderTransferPolicyAssessment(snapshot) {
       approvedAt: output.approvedAt,
     });
     output.consentStatus = consentStatus;
-    output.consentScope = requiredText(own(consent, "scope", "INVALID_CONSENT_SCOPE"), "consent_scope", 64);
+    output.consentScope = requiredText(own(consentSnapshot, "scope", "INVALID_CONSENT_SCOPE"), "consent_scope", 64);
     output.consentRevoked = output.consentStatus === "revoked";
-    output.consentRecordId = requiredText(own(consent, "recordId", "INVALID_CONSENT_RECORD_ID"), "consent_record_id", 128);
-    output.consentNoticeVersion = requiredText(own(consent, "noticeVersion", "INVALID_CONSENT_NOTICE_VERSION"), "consent_notice_version", 128);
+    output.consentRecordId = requiredText(own(consentSnapshot, "recordId", "INVALID_CONSENT_RECORD_ID"), "consent_record_id", 128);
+    output.consentNoticeVersion = requiredText(own(consentSnapshot, "noticeVersion", "INVALID_CONSENT_NOTICE_VERSION"), "consent_notice_version", 128);
     output.consentCapturedAt = consentCapturedAt;
   }
   return Object.freeze(output);
