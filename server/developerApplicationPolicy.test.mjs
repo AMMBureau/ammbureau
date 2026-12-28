@@ -318,3 +318,22 @@ test("rejects C1, bidi and Unicode line separators in redirect URIs", () => {
     assert.equal(result.code, "invalid_redirect_uri");
   }
 });
+
+test("rejects encoded path separators, dot segments and double-decoding markers in redirect URIs", () => {
+  for (const uri of [
+    "https://partner.example/callback%2fadmin",
+    "https://partner.example/callback%2Fadmin",
+    "https://partner.example/callback%5cadmin",
+    "https://partner.example/%2e%2e/admin",
+    "https://partner.example/%2E%2E/admin",
+    "https://partner.example/callback%252fadmin",
+    "https://partner.example/callback%252e%252e/admin",
+  ]) {
+    const result = createDeveloperApplicationDraft(validInput({
+      environment: "production",
+      redirectUris: [uri],
+    }), context());
+    assert.equal(result.ok, false, uri);
+    assert.equal(result.code, "invalid_redirect_uri");
+  }
+});
