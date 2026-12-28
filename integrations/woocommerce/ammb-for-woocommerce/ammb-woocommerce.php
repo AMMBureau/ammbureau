@@ -31,7 +31,7 @@ add_action(
 				static function () {
 					if ( current_user_can( 'activate_plugins' ) ) {
 						echo '<div class="notice notice-warning"><p>' .
-							esc_html__( 'AMMB WooCommerce Integration requires WooCommerce to be installed and active.', 'ammb-woocommerce' ) .
+							esc_html__( 'AMMB WooCommerce Integration requires WooCommerce to be installed and active.', 'ammb-for-woocommerce' ) .
 							'</p></div>';
 					}
 				}
