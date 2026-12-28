@@ -65,3 +65,17 @@ test("legacy record classification normalizes revoked and hostile Proxy reflecti
   });
   assert.throws(() => classifyLegacyDataRightsRecord(hostile), /LEGACY_DATA_RIGHTS_RECORD_INVALID/);
 });
+
+test("legacy data-rights records require plain enumerable data fields", () => {
+  const hidden = { status: "pending" };
+  Object.defineProperty(hidden, "requestType", { value: "access_export", enumerable: false });
+  assert.throws(() => classifyLegacyDataRightsRecord(hidden), /LEGACY_DATA_RIGHTS_RECORD_FIELDS_INVALID/);
+
+  class LegacyRecord {
+    constructor() { this.requestType = "access_export"; this.status = "pending"; }
+  }
+  assert.throws(() => classifyLegacyDataRightsRecord(new LegacyRecord()), /LEGACY_DATA_RIGHTS_RECORD_MUST_BE_PLAIN/);
+
+  const inherited = Object.assign(Object.create({ requestType: "access_export" }), { status: "pending" });
+  assert.throws(() => classifyLegacyDataRightsRecord(inherited), /LEGACY_DATA_RIGHTS_RECORD_MUST_BE_PLAIN/);
+});
