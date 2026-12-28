@@ -401,6 +401,6 @@ test("rejects hostile onward-transfer array reflection with a stable fail-closed
   });
   assert.throws(
     () => toCrossBorderTransferPolicyAssessment(value),
-    /INVALID_TRANSFER_ONWARD_EDGES/,
+    /ONWARD_TRANSFER_EDGES_INVALID/,
   );
 });
