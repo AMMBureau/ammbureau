@@ -20,7 +20,15 @@ The exact PR head `0886d30b5448ce0537a0a52b042e84773ffbb7ac` passed:
 
 ## Post-merge verification
 
-At report preparation, five post-merge checks on `72d58a5200e5c9811a7d9855bf451d059891d0df` were queued: account-abuse policy, frontend build, tenant/privacy contracts, recovery documentation invariants and Round118/Round123 recovery artifact integrity. These are pending and are not represented as passed here.
+All five post-merge checks on `72d58a5200e5c9811a7d9855bf451d059891d0df` completed successfully:
+
+- Account-abuse risk policy.
+- Frontend dependency installation, type-check/build and contract tests.
+- Tenant isolation and privacy contract tests.
+- Recovery documentation invariants.
+- Round118/Round123 recovery artifact integrity.
+
+The account-abuse policy and frontend workflows are runs 52211162519 and 52211162504; the governance workflow is run 52211162708.
 
 ## Scope and limitations
 
