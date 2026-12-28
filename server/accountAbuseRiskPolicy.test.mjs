@@ -106,3 +106,40 @@ test("rejects oversized signal arrays before evaluating their contents", () => {
  const signals = Array.from({ length: 65 }, () => signal("credential_stuffing_pattern"));
  assert.throws(() => evaluateAccountAbuseRisk({ signals }), /array fields are invalid/);
 });
+
+test("normalizes hostile and revoked signal-record reflection without invoking getters", () => {
+  const revoked = Proxy.revocable({}, {});
+  revoked.revoke();
+  const cases = [
+    new Proxy(signal("credential_stuffing_pattern"), {
+      getPrototypeOf() { throw new Error("prototype trap"); },
+    }),
+    new Proxy(signal("credential_stuffing_pattern"), {
+      ownKeys() { throw new Error("ownKeys trap"); },
+    }),
+    new Proxy(signal("credential_stuffing_pattern"), {
+      getOwnPropertyDescriptor() { throw new Error("descriptor trap"); },
+    }),
+    new Proxy(signal("credential_stuffing_pattern"), {
+      ownKeys() { throw revoked.proxy; },
+    }),
+    revoked.proxy,
+  ];
+  for (const hostile of cases) {
+    assert.throws(
+      () => evaluateAccountAbuseRisk({ signals: [hostile] }),
+      (error) => error instanceof TypeError &&
+        error.message === "Each account-integrity signal must be a plain record.",
+    );
+  }
+});
+
+test("snapshots signal records without invoking Proxy get traps", () => {
+  let getCalls = 0;
+  const hostile = new Proxy(signal("credential_stuffing_pattern"), {
+    get() { getCalls += 1; throw new Error("signal getter must not execute"); },
+  });
+  const result = evaluateAccountAbuseRisk({ signals: [hostile] });
+  assert.equal(result.score, 35);
+  assert.equal(getCalls, 0);
+});
