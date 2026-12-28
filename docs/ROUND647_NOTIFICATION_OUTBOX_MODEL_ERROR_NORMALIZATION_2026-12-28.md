@@ -25,7 +25,7 @@ The first candidate run exposed an over-escaped test regex; the test was correct
 
 ## Post-merge verification
 
-Post-merge checks were queued at report preparation on `5a2fd885a8ce6b16544d6976790cd945be28ae9d`. They must be confirmed before being marked passed. Do not treat queued or in-progress checks as passed.
+All eight post-merge check groups on `5a2fd885a8ce6b16544d6976790cd945be28ae9d` completed successfully: notification outbox lifecycle policy, notification outbox worker policy, lifecycle model legacy-update guards, tenant-query safety, frontend build/contracts, tenant isolation/privacy contracts, recovery documentation invariants, and Round118/Round123 recovery artifact integrity.
 
 ## Scope and limitations
 
