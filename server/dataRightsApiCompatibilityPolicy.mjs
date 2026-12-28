@@ -65,9 +65,13 @@ export function assertDataRightsApiTypePersistable(apiType) {
 }
 
 export function classifyLegacyDataRightsRecord(record) {
-  if (!record || typeof record !== "object" || Array.isArray(record)) {
+  if (!record || typeof record !== "object") {
     throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_REQUIRED");
   }
+  let isArray;
+  try { isArray = Array.isArray(record); }
+  catch { throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_INVALID"); }
+  if (isArray) throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_REQUIRED");
   let typeDescriptor;
   let statusDescriptor;
   try {
