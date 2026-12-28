@@ -38,8 +38,10 @@
 ## Verification status
 
 - Source and tests are committed to the isolated branch.
-- Automated test execution and exact-head CI: pending PR workflow.
-- No test result is claimed until GitHub Actions reports it.
+- Added `.github/workflows/fmp-policy-tests.yml` to run the three focused Node test files on every relevant push and pull request.
+- Replaced floating-point intermediate multiplication in the shadow calculator with exact `BigInt` integer arithmetic and added a near-maximum-safe-integer regression test.
+- Exact-head FMP policy CI was triggered after these changes; result remains pending until GitHub Actions completes.
+- No test pass is claimed until the exact-head workflow reports success.
 - No live route, database persistence, authenticated partner portal, double-entry posting, independent audit, or payout adapter has been implemented in this slice.
 - FMP remains non-operational and synthetic-only. ROI-bearing products, partner wallet registration, custody, provider payout activation and automated payments remain **NO-GO**.
 
