@@ -337,3 +337,42 @@ test("rejects encoded path separators, dot segments and double-decoding markers 
     assert.equal(result.code, "invalid_redirect_uri");
   }
 });
+
+
+test("normalizes hostile thrown Proxy values from application and context reflection traps without inspecting them", () => {
+  let prototypeReads = 0;
+  let propertyReads = 0;
+  const hostileThrown = new Proxy(new TypeError("attacker-controlled"), {
+    getPrototypeOf() {
+      prototypeReads += 1;
+      throw new Error("hostile thrown-object prototype trap");
+    },
+    get() {
+      propertyReads += 1;
+      throw new Error("hostile thrown-object property trap");
+    },
+  });
+
+  for (const trap of ["getPrototypeOf", "ownKeys", "getOwnPropertyDescriptor"]) {
+    const application = new Proxy(validInput(), {
+      [trap]() { throw hostileThrown; },
+    });
+    assert.deepEqual(
+      createDeveloperApplicationDraft(application, context()),
+      { ok: false, code: "invalid_record_shape" },
+      `application ${trap} failure should normalize safely`,
+    );
+
+    const trustedContext = new Proxy(context(), {
+      [trap]() { throw hostileThrown; },
+    });
+    assert.deepEqual(
+      createDeveloperApplicationDraft(validInput(), trustedContext),
+      { ok: false, code: "invalid_record_shape" },
+      `context ${trap} failure should normalize safely`,
+    );
+  }
+
+  assert.equal(prototypeReads, 0);
+  assert.equal(propertyReads, 0);
+});
