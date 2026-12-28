@@ -9,7 +9,9 @@
     "WP_MEMORY_LIMIT": "512M",
     "WP_MAX_MEMORY_LIMIT": "512M"
   },
-  "plugins": [],
+  "plugins": [
+    "./ammb-woocommerce"
+  ],
   "mappings": {
     "wp-content/ammb-woocommerce-tests": "./tests"
   }
