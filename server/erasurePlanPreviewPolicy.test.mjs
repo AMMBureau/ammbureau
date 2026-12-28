@@ -110,3 +110,30 @@ test("date checks use intrinsic brand validation instead of instanceof Proxy tra
   }), /APPROVAL_EVIDENCE_INVALID/);
   assert.equal(getPrototypeCalls, 0);
 });
+
+
+test("approval actor identities reject C1 controls, bidi controls and Unicode line separators", () => {
+  const invalid = [
+    "actor" + String.fromCharCode(0x0085) + "-1",
+    "actor" + String.fromCharCode(0x009f) + "-1",
+    "actor" + String.fromCharCode(0x061c) + "-1",
+    "actor" + String.fromCharCode(0x200e) + "-1",
+    "actor" + String.fromCharCode(0x202e) + "-1",
+    "actor" + String.fromCharCode(0x2066) + "-1",
+    "actor" + String.fromCharCode(0x2069) + "-1",
+    "actor" + String.fromCharCode(0x2028) + "-1",
+    "actor" + String.fromCharCode(0x2029) + "-1",
+  ];
+  for (const approverId of invalid) {
+    assert.throws(() => assertErasurePlanPreviewOnly({
+      ...safe, approvals: [{ approverId, approvedAt: new Date() }],
+    }), /ERASURE_PLAN_APPROVAL_EVIDENCE_INVALID/);
+  }
+});
+
+test("approval actor identities preserve legitimate zero-width joiners", () => {
+  const approverId = "actor" + String.fromCharCode(0x200d) + "-1";
+  assert.equal(assertErasurePlanPreviewOnly({
+    ...safe, approvals: [{ approverId, approvedAt: new Date() }],
+  }), true);
+});
