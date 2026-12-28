@@ -122,3 +122,11 @@ The sources reviewed here do not determine the full Nigerian legal and tax treat
 - Build a dated competitor/pricing dataset and a bottom-up 36-month model from verified cost and conversion assumptions.
 - Build a source-linked funder/provider CRM without contacting, soliciting or applying to any party.
 - Obtain qualified local legal, tax, accounting and Sharia review before any offer or payment activation.
+
+
+## 7. Repository integration record
+
+- Merged through [PR #914](https://github.com/AMMBureau/ammbureau/pull/914).
+- Merge commit: `e71d639a1f0a86d2925de5c6a64e98644fd49ac3`.
+- Exact-head CI checks passed: recovery documentation invariants, tenant isolation/privacy contract tests and Round118/Round123 recovery artifact integrity.
+- This merge records a preliminary research artifact only. It does not close issue #911 or authorise any regulated activity, fundraising, provider onboarding, funds collection or payout.
