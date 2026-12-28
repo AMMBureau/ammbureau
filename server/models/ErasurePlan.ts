@@ -44,14 +44,18 @@ ErasurePlanSchema.pre('validate', function (this: any) {
         approvedAt: item.approvedAt,
       })),
     });
-  } catch (error) {
-    this.invalidate('status', error instanceof Error ? error.message : 'Erasure plan must remain preview-only.');
+  } catch {
+    // Do not inspect thrown values: hostile Proxy errors can execute secondary traps.
+    this.invalidate('status', 'Erasure plan must remain preview-only.');
   }
 });
 for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
   ErasurePlanSchema.pre(operation, function (this: any) {
     try { assertNoErasurePlanExecutionQueryUpdate(this.getUpdate()); }
-    catch (error) { throw new Error(error instanceof Error ? error.message : 'ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN'); }
+    catch {
+      // Normalize without reading attacker-controlled error prototypes or properties.
+      throw new Error('ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN');
+    }
   });
 }
 for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
