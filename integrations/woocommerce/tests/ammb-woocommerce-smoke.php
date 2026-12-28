@@ -51,7 +51,7 @@ if ( ! class_exists( '\AMMB\WooCommerce\Plugin' ) ) {
 
 call_user_func( $GLOBALS['ammb_test_hooks']['admin_menu'][0] );
 
-if ( empty( $GLOBALS['ammb_test_submenu'] ) || 'ammb-woocommerce' !== $GLOBALS['ammb_test_submenu']['slug'] ) {
+if ( empty( $GLOBALS['ammb_test_submenu'] ) || 'ammb-for-woocommerce' !== $GLOBALS['ammb_test_submenu']['slug'] ) {
 	fwrite( STDERR, "AMMB WooCommerce admin page was not registered.\n" );
 	exit( 1 );
 }
