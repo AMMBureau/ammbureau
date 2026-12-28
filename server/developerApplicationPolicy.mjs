@@ -38,7 +38,7 @@ function isIdentifier(value) {
 
 function isName(value) {
   return typeof value === "string" && value.length >= 2 && value.length <= 100 &&
-    value === value.trim() && !/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(value);
+    value === value.trim() && !/[\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\p{Zl}\p{Zp}]/u.test(value);
 }
 
 function readUniqueStringArray(value, allowed, maxItems) {
