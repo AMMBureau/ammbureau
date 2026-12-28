@@ -25,7 +25,7 @@ The first candidate run exposed two assertions relying on legacy error specifici
 
 ## Post-merge verification
 
-Post-merge checks were queued at report preparation on `5df49d9d3da0fe432b20d58736051826aae2dde9`. Confirm them before marking successful; queued or in-progress checks are not passes.
+All six post-merge check groups on `5df49d9d3da0fe432b20d58736051826aae2dde9` completed successfully: erasure safeguard policy, lifecycle model legacy-update guards, frontend build, tenant isolation/privacy, recovery documentation invariants and Round118/Round123 recovery artifact integrity.
 
 ## Scope and limitations
 
