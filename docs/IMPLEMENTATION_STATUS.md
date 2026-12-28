@@ -1,3 +1,14 @@
+# Round628 — data-rights identity Unicode integrity — 27 December 2026
+
+- PR #839 merged as `40b52e30bece7dcc19dbfd1214d96299d37cb2b4`; reviewer and persisted lifecycle identity fields reject Unicode control, bidi format, line and paragraph separator characters.
+- Exact-head audit/data-rights, recovery governance, frontend, erasure safeguard, tenant-query, lifecycle guard and reviewer-policy workflows all passed; all seven corresponding post-merge workflows passed.
+- PR #841 is a precision follow-up to preserve legitimate zero-width joiners while rejecting explicit bidi controls; pending exact-head verification.
+- Authenticated independent-review routes/workers, durable decision evidence, export/erasure execution and transactional audit/outbox remain outstanding. Production remains **NO-GO**.
+
+See [Round628 data-rights identity Unicode integrity](./ROUND628_DATA_RIGHTS_UNICODE_IDENTITY_INTEGRITY_2026-12-27.md).
+
+---
+
 # Round627 — WooCommerce webhook body pre-allocation limit — 27 December 2026
 
 - PR #837 merged as `96663ce7f14163e7c48e3c8686688804577eb8d6`.
