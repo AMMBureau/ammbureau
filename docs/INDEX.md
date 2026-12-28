@@ -912,3 +912,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round639 — account-abuse signal record snapshot hardening (28 December 2026)
 - [Round639 report](./ROUND639_ACCOUNT_ABUSE_SIGNAL_RECORD_SNAPSHOT_2026-12-28.md) — records PR #862, exact-head and post-merge checks, hostile/revoked Proxy signal-record snapshotting, preserved human-review-only scope, and remaining whole-ecosystem release blockers.
+
+
+## Round640 — notification outbox hostile-error classification (28 December 2026)
+- [Round640 report](./ROUND640_NOTIFICATION_OUTBOX_HOSTILE_ERROR_CLASSIFICATION_2026-12-28.md) — records PR #864, exact-head and post-merge checks, safe classification of hostile thrown values, and the remaining notification/runtime release boundary.
