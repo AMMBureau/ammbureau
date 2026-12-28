@@ -1,3 +1,11 @@
+const POLICY_ERROR_CODES = new WeakMap();
+
+function policyError(code) {
+  const error = new TypeError(code);
+  POLICY_ERROR_CODES.set(error, code);
+  return error;
+}
+
 const EDGE_FIELDS = new Set([
   "destinationCountry", "recipientId", "instrument", "legalBasis",
   "legalRuleSetVersion", "safeguardEvidenceId", "approvedBy", "approvedAt",
@@ -32,7 +40,7 @@ function snapshotEdges(edges) {
 
 function plainRecord(value, code) {
   try {
-    if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw policyError(code);
     const prototype = Object.getPrototypeOf(value);
     if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
     const snapshot = Object.create(null);
@@ -44,8 +52,8 @@ function plainRecord(value, code) {
     }
     return snapshot;
   } catch (error) {
-    if (error instanceof TypeError && error.message === code) throw error;
-    throw new TypeError(code);
+    if (POLICY_ERROR_CODES.get(error) === code) throw error;
+    throw policyError(code);
   }
 }
 

@@ -144,3 +144,19 @@ test("rejects edge collection symbols and non-index own properties", () => {
   extraEdges.metadata = "unexpected";
   assert.throws(() => assertOnwardTransferEvidence(extraEdges, "UG"), /ONWARD_TRANSFER_EDGES_INVALID/);
 });
+
+
+test("normalizes hostile thrown Proxy values without inspecting them during edge snapshot", () => {
+  let thrownReads = 0;
+  const hostileThrown = new Proxy({}, {
+    get() { thrownReads += 1; throw new Error("thrown value get trap"); },
+    getPrototypeOf() { thrownReads += 1; throw new Error("thrown value prototype trap"); },
+  });
+  for (const trap of ["ownKeys", "getPrototypeOf", "getOwnPropertyDescriptor"]) {
+    const hostile = new Proxy([edge()], { [trap]() { throw hostileThrown; } });
+    assert.throws(() => assertOnwardTransferEvidence(hostile, "UG"), /ONWARD_TRANSFER_EDGES_INVALID/);
+  }
+  const hostileRecord = new Proxy(edge(), { ownKeys() { throw hostileThrown; } });
+  assert.throws(() => assertOnwardTransferEvidence([hostileRecord], "UG"), /ONWARD_TRANSFER_EDGE_INVALID/);
+  assert.equal(thrownReads, 0);
+});
