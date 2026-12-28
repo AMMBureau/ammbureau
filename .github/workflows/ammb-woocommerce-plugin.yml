@@ -89,7 +89,7 @@ jobs:
           wp-env --config=wp-env.json run cli wp plugin is-active woocommerce
         working-directory: integrations/woocommerce
       - name: Activate AMMB WooCommerce integration
-        run: wp-env --config=wp-env.json run cli wp plugin activate ammb-woocommerce
+        run: wp-env --config=wp-env.json run cli wp plugin activate ammb-for-woocommerce
         working-directory: integrations/woocommerce
       - name: Verify real WordPress and WooCommerce runtime
         run: wp-env --config=wp-env.json run cli php -d memory_limit=512M /usr/local/bin/wp eval-file wp-content/ammb-woocommerce-tests/woocommerce-runtime-smoke.php
@@ -100,7 +100,7 @@ jobs:
       - name: Run WooCommerce integration Plugin Check
         run: |
           set -o pipefail
-          wp-env --config=wp-env.json run cli wp plugin check ammb-woocommerce --format=json | tee "$RUNNER_TEMP/ammb-woocommerce-plugin-check.log"
+          wp-env --config=wp-env.json run cli wp plugin check ammb-for-woocommerce --format=json | tee "$RUNNER_TEMP/ammb-woocommerce-plugin-check.log"
           if grep -Eq '"type"[[:space:]]*:[[:space:]]*"(ERROR|WARNING)"' "$RUNNER_TEMP/ammb-woocommerce-plugin-check.log"; then
             echo "Plugin Check reported errors or warnings."
             exit 1
