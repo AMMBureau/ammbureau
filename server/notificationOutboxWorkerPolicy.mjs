@@ -4,21 +4,29 @@ const MAX_LEASE_MS = 86_400_000;
 const MAX_ATTEMPTS = 100;
 const MAX_RETRY_DELAY_MS = 30 * 24 * 60 * 60 * 1000;
 
+const RECORD_VALIDATION_ERRORS = new WeakSet();
+
+function recordValidationError(message) {
+  const error = new TypeError(message);
+  RECORD_VALIDATION_ERRORS.add(error);
+  return error;
+}
+
 function snapshotRecord(record) {
   try {
     if (!record || typeof record !== "object" || Array.isArray(record)) {
-      throw new TypeError("NOTIFICATION_OUTBOX_RECORD_INVALID");
+      throw recordValidationError("NOTIFICATION_OUTBOX_RECORD_INVALID");
     }
     const prototype = Object.getPrototypeOf(record);
     if (prototype !== Object.prototype && prototype !== null) {
-      throw new TypeError("NOTIFICATION_OUTBOX_RECORD_INVALID");
+      throw recordValidationError("NOTIFICATION_OUTBOX_RECORD_INVALID");
     }
-    const snapshot = {};
+    const snapshot = Object.create(null);
     for (const key of Reflect.ownKeys(record)) {
-      if (typeof key !== "string") throw new TypeError("NOTIFICATION_OUTBOX_RECORD_INVALID");
+      if (typeof key !== "string") throw recordValidationError("NOTIFICATION_OUTBOX_RECORD_INVALID");
       const descriptor = Object.getOwnPropertyDescriptor(record, key);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
-        throw new TypeError("NOTIFICATION_OUTBOX_RECORD_ACCESSOR_INVALID");
+        throw recordValidationError("NOTIFICATION_OUTBOX_RECORD_ACCESSOR_INVALID");
       }
       Object.defineProperty(snapshot, key, {
         value: descriptor.value, enumerable: true, writable: true, configurable: true,
@@ -26,8 +34,9 @@ function snapshotRecord(record) {
     }
     return snapshot;
   } catch (error) {
-    if (error instanceof TypeError && /^NOTIFICATION_OUTBOX_RECORD_/.test(error.message)) throw error;
-    throw new TypeError("NOTIFICATION_OUTBOX_RECORD_INVALID");
+    if (error && (typeof error === "object" || typeof error === "function") &&
+        RECORD_VALIDATION_ERRORS.has(error)) throw error;
+    throw recordValidationError("NOTIFICATION_OUTBOX_RECORD_INVALID");
   }
 }
 
