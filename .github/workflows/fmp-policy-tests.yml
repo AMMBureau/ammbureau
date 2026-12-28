@@ -1,0 +1,35 @@
+name: AMMB FMP policy tests
+
+on:
+  push:
+    paths:
+      - "server/partnerSupportPackagePolicy.mjs"
+      - "server/partnerSupportPackagePolicy.test.mjs"
+      - "server/financeLedgerPolicy.mjs"
+      - "server/financeLedgerPolicy.test.mjs"
+      - "server/roiShadowCalculationPolicy.mjs"
+      - "server/roiShadowCalculationPolicy.test.mjs"
+      - ".github/workflows/fmp-policy-tests.yml"
+  pull_request:
+    paths:
+      - "server/partnerSupportPackagePolicy.mjs"
+      - "server/partnerSupportPackagePolicy.test.mjs"
+      - "server/financeLedgerPolicy.mjs"
+      - "server/financeLedgerPolicy.test.mjs"
+      - "server/roiShadowCalculationPolicy.mjs"
+      - "server/roiShadowCalculationPolicy.test.mjs"
+      - ".github/workflows/fmp-policy-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  fmp-policy-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test FMP support package, ledger and ROI shadow policies
+        run: node --test server/partnerSupportPackagePolicy.test.mjs server/financeLedgerPolicy.test.mjs server/roiShadowCalculationPolicy.test.mjs
