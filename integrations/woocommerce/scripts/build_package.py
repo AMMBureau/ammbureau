@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "ammb-woocommerce"
+PLUGIN = ROOT / "ammb-for-woocommerce"
 VERSION = "0.1.0"
 OUTPUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / f"ammb-woocommerce-{VERSION}.zip"
 REQUIRED = (
