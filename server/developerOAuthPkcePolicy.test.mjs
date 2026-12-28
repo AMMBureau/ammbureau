@@ -78,3 +78,34 @@ test("verifies the exact S256 verifier and rejects wrong or malformed verifiers"
   assert.equal(verifyPkceCodeVerifier(verifier, challenge.slice(0, -1) + "N"), false);
   assert.equal(verifyPkceCodeVerifier(null, challenge), false);
 });
+
+
+test("normalizes hostile thrown Proxy values from request reflection traps without inspecting them", () => {
+  let prototypeReads = 0;
+  let propertyReads = 0;
+  const hostileThrown = new Proxy(new TypeError("attacker-controlled"), {
+    getPrototypeOf() {
+      prototypeReads += 1;
+      throw new Error("hostile thrown-object prototype trap");
+    },
+    get() {
+      propertyReads += 1;
+      throw new Error("hostile thrown-object property trap");
+    },
+  });
+
+  for (const trap of ["getPrototypeOf", "ownKeys", "getOwnPropertyDescriptor"]) {
+    const input = new Proxy(request(), {
+      [trap]() { throw hostileThrown; },
+    });
+    assert.throws(
+      () => assertPkceAuthorizationRequest(input),
+      (error) => error instanceof TypeError &&
+        error.message === "OAUTH_PKCE_REQUEST_INVALID",
+      `expected ${trap} failures to normalize safely`,
+    );
+  }
+
+  assert.equal(prototypeReads, 0);
+  assert.equal(propertyReads, 0);
+});
