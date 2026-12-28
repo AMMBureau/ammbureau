@@ -12,47 +12,47 @@ const REQUIRED_FIELDS = Object.freeze([
   'requestTenantId',
 ]);
 
+const REVIEW_CONTEXT_ERRORS = new WeakSet();
+
+function reviewerContextError(message) {
+  const error = new TypeError(message);
+  REVIEW_CONTEXT_ERRORS.add(error);
+  return error;
+}
+
 function isKnownReviewerContextError(error) {
-  try {
-    return error instanceof TypeError &&
-      typeof error.message === "string" &&
-      error.message.startsWith("DATA_RIGHTS_REVIEW_CONTEXT");
-  } catch {
-    // A Proxy trap may throw an arbitrary object, including a revoked Proxy.
-    // Error classification must not re-trigger hostile reflection.
-    return false;
-  }
+  return REVIEW_CONTEXT_ERRORS.has(error);
 }
 
 function snapshotReviewerContext(context) {
   try {
     if (!context || typeof context !== "object" || Array.isArray(context)) {
-      throw new TypeError("DATA_RIGHTS_REVIEW_CONTEXT_REQUIRED");
+      throw reviewerContextError("DATA_RIGHTS_REVIEW_CONTEXT_REQUIRED");
     }
     const prototype = Object.getPrototypeOf(context);
     if (prototype !== Object.prototype && prototype !== null) {
-      throw new TypeError("DATA_RIGHTS_REVIEW_CONTEXT_MUST_BE_PLAIN");
+      throw reviewerContextError("DATA_RIGHTS_REVIEW_CONTEXT_MUST_BE_PLAIN");
     }
     const snapshot = Object.create(null);
     for (const key of Reflect.ownKeys(context)) {
       if (typeof key !== "string" || !REQUIRED_FIELDS.includes(key)) {
-        throw new TypeError("DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID");
+        throw reviewerContextError("DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID");
       }
       const descriptor = Object.getOwnPropertyDescriptor(context, key);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
-        throw new TypeError(`DATA_RIGHTS_REVIEW_CONTEXT_INVALID:${String(key)}`);
+        throw reviewerContextError(`DATA_RIGHTS_REVIEW_CONTEXT_INVALID:${String(key)}`);
       }
       Object.defineProperty(snapshot, key, {
         value: descriptor.value, enumerable: true, writable: false, configurable: false,
       });
     }
     if (REQUIRED_FIELDS.some((key) => !Object.hasOwn(snapshot, key))) {
-      throw new TypeError("DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID");
+      throw reviewerContextError("DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID");
     }
     return snapshot;
   } catch (error) {
     if (isKnownReviewerContextError(error)) throw error;
-    throw new TypeError("DATA_RIGHTS_REVIEW_CONTEXT_INVALID");
+    throw reviewerContextError("DATA_RIGHTS_REVIEW_CONTEXT_INVALID");
   }
 }
 
