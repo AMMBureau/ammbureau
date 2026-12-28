@@ -1,7 +1,7 @@
 const MAX_ERASURE_PLAN_APPROVALS = 50;
 const EXECUTION_FIELDS = new Set(["status","executorAvailable","retentionAutomationAvailable","backupPropagationAvailable","receiptGenerationAvailable","policyApproved","executedAt","executionReceipt","approvals"]);
 function isArray(value){try{return Array.isArray(value);}catch{return false;}}
-function isDate(value){try{return value instanceof Date;}catch{return false;}}
+function isDate(value){try{Date.prototype.getTime.call(value);return true;}catch{return false;}}
 function plain(v){
  try{
   if(!v||typeof v!=="object"||isArray(v))return false;
@@ -11,10 +11,16 @@ function plain(v){
 }
 function safeArrayShape(value){
  try{
-  if(!isArray(value)||Object.getPrototypeOf(value)!==Array.prototype)return false;
+  if(!isArray(value)||Object.getPrototypeOf(value)!==Array.prototype)return null;
+  const lengthDescriptor=Object.getOwnPropertyDescriptor(value,"length");
+  if(!lengthDescriptor||!Object.hasOwn(lengthDescriptor,"value")||
+     !Number.isSafeInteger(lengthDescriptor.value)||lengthDescriptor.value<0)return null;
+  const length=lengthDescriptor.value;
   const keys=Reflect.ownKeys(value);
-  return keys.includes("length")&&keys.every(key=>key==="length"||(typeof key==="string"&&/^(0|[1-9]\d*)$/.test(key)));
- }catch{return false;}
+  if(!keys.includes("length")||
+     !keys.every(key=>key==="length"||(typeof key==="string"&&/^(0|[1-9]\d*)$/.test(key)&&Number(key)<length)))return null;
+  return {length};
+ }catch{return null;}
 }
 function ownKeys(value,code){try{return Reflect.ownKeys(value);}catch{throw new TypeError(code);}}
 function descriptor(record,key,code){try{return Object.getOwnPropertyDescriptor(record,key);}catch{throw new TypeError(code);}}
@@ -49,9 +55,10 @@ export function assertErasurePlanPreviewOnly(record){
  const approvals=readData(record,"approvals");
  if(approvals!=null&&!isArray(approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_INVALID");
  if(isArray(approvals)){
-  if(!safeArrayShape(approvals))throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_INVALID");
-  if(approvals.length>MAX_ERASURE_PLAN_APPROVALS)throw new TypeError("ERASURE_PLAN_APPROVALS_LIMIT_EXCEEDED");
-  for(let index=0;index<approvals.length;index++){
+  const shape=safeArrayShape(approvals);
+  if(!shape)throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_INVALID");
+  if(shape.length>MAX_ERASURE_PLAN_APPROVALS)throw new TypeError("ERASURE_PLAN_APPROVALS_LIMIT_EXCEEDED");
+  for(let index=0;index<shape.length;index++){
    const entry=descriptor(approvals,String(index),"ERASURE_PLAN_APPROVALS_ARRAY_ENTRY_INVALID");
    if(!entry||!Object.hasOwn(entry,"value")||!entry.enumerable)throw new TypeError("ERASURE_PLAN_APPROVALS_ARRAY_ENTRY_INVALID");
    const approval=entry.value;
@@ -73,8 +80,9 @@ export function assertNoErasurePlanExecutionQueryUpdate(update){
   if(seen.has(v))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_CYCLE");
   seen.add(v);
   if(isArray(v)){
-   if(!safeArrayShape(v))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID");
-   for(let i=0;i<v.length;i++){const d=descriptor(v,String(i),"ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");if(!d||!Object.hasOwn(d,"value")||!d.enumerable)throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");inspect(d.value);}
+   const shape=safeArrayShape(v);
+   if(!shape)throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ARRAY_INVALID");
+   for(let i=0;i<shape.length;i++){const d=descriptor(v,String(i),"ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");if(!d||!Object.hasOwn(d,"value")||!d.enumerable)throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_ACCESSOR_INVALID");inspect(d.value);}
    seen.delete(v);return;
   }
   if(!plain(v))throw new TypeError("ERASURE_PLAN_QUERY_UPDATE_OBJECT_INVALID");
