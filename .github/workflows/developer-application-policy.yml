@@ -6,7 +6,9 @@ on:
       - main
     paths:
       - "server/developerApplicationPolicy.mjs"
-      - "server/developerApplicationPolicy.test.mjs"\n      - "server/developerOAuthPkcePolicy.mjs"\n      - "server/developerOAuthPkcePolicy.test.mjs"
+      - "server/developerApplicationPolicy.test.mjs"
+      - "server/developerOAuthPkcePolicy.mjs"
+      - "server/developerOAuthPkcePolicy.test.mjs"
       - ".github/workflows/developer-application-policy.yml"
   push:
     branches:
@@ -17,6 +19,8 @@ on:
     paths:
       - "server/developerApplicationPolicy.mjs"
       - "server/developerApplicationPolicy.test.mjs"
+      - "server/developerOAuthPkcePolicy.mjs"
+      - "server/developerOAuthPkcePolicy.test.mjs"
       - ".github/workflows/developer-application-policy.yml"
 
 permissions:
