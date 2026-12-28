@@ -42,7 +42,7 @@ function validIdentity(value) {
   value.length === 0 ||
   value.length > 128 ||
   value.trim() !== value ||
-  /[\\p{Cc}\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069\\p{Zl}\\p{Zp}]/u.test(value)
+  /[\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\p{Zl}\p{Zp}]/u.test(value)
  ) return false;
  return true;
 }
