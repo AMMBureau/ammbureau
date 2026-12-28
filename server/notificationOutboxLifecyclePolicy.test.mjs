@@ -33,7 +33,7 @@ test("rejects malformed nested update objects without invoking getters",()=>{
  class ProtectedUpdate { constructor(){this.emailStatus="sent";} }
  assert.throws(() => assertNoNotificationOutboxLifecycleQueryUpdate({$set:{metadata:new ProtectedUpdate()}}),/OUTBOX_UPDATE_OBJECT_INVALID/);
  const sparse=[];sparse.length=1;
- assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:{tags:sparse}}),/ACCESSOR_INVALID/);
+ assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:{tags:sparse}}),/OUTBOX_UPDATE_ARRAY_INVALID/);
  const cyclic={};cyclic.self=cyclic;
  assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:cyclic}),/CYCLE_INVALID/);
 });
