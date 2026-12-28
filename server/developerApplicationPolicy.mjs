@@ -67,10 +67,12 @@ function readUniqueStringArray(value, allowed, maxItems) {
 
 function isSafeRedirectUri(value, environment) {
   if (typeof value !== "string" || value.length > 2048 || value !== value.trim() ||
-      value.includes("*") || value.includes("\\") || /[\u0000-\u0020\u007f\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\p{Zl}\p{Zp}]/u.test(value) || /%(?:0[0-9a-f]|1[0-9a-f]|5c|7f|8[0-9a-f]|9[0-9a-f])/i.test(value) || /%(?:c2%8[0-9a-f]|c2%9[0-9a-f]|d8%9c|e2%80%(?:8[ef]|a[89a-f]|a[89])|e2%81%a[6-9])/i.test(value)) return false;
+      value.includes("*") || value.includes("\\") || /[\u0000-\u0020\u007f\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\p{Zl}\p{Zp}]/u.test(value) || /%(?:0[0-9a-f]|1[0-9a-f]|5c|7f)/i.test(value)) return false;
   try {
     const url = new URL(value);
     if (url.username || url.password || url.hash || url.search) return false;
+    const decodedPath = decodeURIComponent(url.pathname);
+    if (/[\\u0000-\\u0020\\u007f\\p{Cc}\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069\\p{Zl}\\p{Zp}]/u.test(decodedPath)) return false;
     if (url.protocol === "https:") return url.hostname.length > 0;
     const localHost = url.hostname === "localhost" || url.hostname === "127.0.0.1" || url.hostname === "[::1]";
     return environment === "sandbox" && localHost && url.protocol === "http:";
