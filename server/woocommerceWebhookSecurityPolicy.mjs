@@ -62,6 +62,7 @@ function readAllowedTopics(value) {
 
 function normalizeHttpsOrigin(value, allowLocalHttp) {
   if (typeof value !== "string" || value.length > 512 || value !== value.trim() ||
+      /[\u0000-\u0020\u007f\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\p{Zl}\p{Zp}]/u.test(value)) return null;
       /[\u0000-\u0020\u007f]/.test(value)) return null;
   try {
     const url = new URL(value);
