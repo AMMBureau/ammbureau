@@ -249,3 +249,12 @@ test("rejects C1 controls, bidi format controls and Unicode line separators in l
     }
   }
 });
+
+
+test("preserves legitimate zero-width joiners in lifecycle identities", () => {
+  const identity = "reviewer" + String.fromCharCode(0x200d) + "-1";
+  assert.equal(assertDataRightsLifecycle({
+    ...base(), status: "in_review",
+    reviewedBy: identity, reviewedAt: new Date("2026-12-20T10:00:00.000Z"),
+  }), true);
+});
