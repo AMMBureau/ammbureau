@@ -1,3 +1,14 @@
+# Round630 — provider webhook expired-lease recovery — 27 December 2026
+
+- PR #843 merged as `c8ecbb4d91e1c7faa5c44d32609caeea0d7feb2e`.
+- Expired `processing` leases can be reclaimed with a new lease and an incremented bounded attempt count; exhausted expired leases can be explicitly dead-lettered.
+- All seven exact-head checks passed: provider webhook policy (52202721765, 52202710787), frontend build (52202721745), navigation (52202721803), tenant/privacy contracts, recovery documentation invariants and recovery artifact integrity (52202721833).
+- This is still a pure lifecycle policy. Durable server-side lease CAS, persistence, authenticated worker processing, durable dead-lettering and transaction/outbox integration remain unimplemented/unverified. Production remains **NO-GO**.
+
+See [Round630 provider webhook expired-lease recovery](./ROUND630_PROVIDER_WEBHOOK_EXPIRED_LEASE_RECOVERY_2026-12-27.md).
+
+---
+
 # Round629 — international identifier precision and Developer Platform display-name integrity — 27 December 2026
 
 - PR #840 merged as `f9ece9397c8ee2e4cb1aace87213fb276b18488c`: developer application names reject control, explicit bidi-control and line/paragraph-separator characters while preserving U+200D zero-width joiners.
