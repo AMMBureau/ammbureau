@@ -1207,3 +1207,8 @@ See [Round610 whole-ecosystem report](./ROUND610_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH
 ## Round643 — account-abuse context reflection hardening — 28 December 2026
 
 [Round643 report](./ROUND643_ACCOUNT_ABUSE_CONTEXT_REFLECTION_2026-12-28.md) records PR #870, merged at `a15dbf86e2a00b59481d6d8d20a04fa7541a4afd`. The account-abuse policy now snapshots top-level context through own enumerable data descriptors and uses private WeakSet branding to normalize hostile/revoked Proxy reflection failures without inspecting attacker-controlled thrown-object properties or prototypes. Exact-head and all three post-merge workflow groups passed: account-abuse policy, frontend build/contracts, tenant/privacy contracts and recovery governance. This remains human-review-only policy input hardening; it does not add authenticated moderation workflow, persistence or automated enforcement.
+
+
+## Round644 — notification outbox worker hostile error classification — 28 December 2026
+
+[Round644 report](./ROUND644_NOTIFICATION_OUTBOX_WORKER_ERROR_BRANDING_2026-12-28.md) records PR #872, merged at `43ebc52206c8e6904fdbc08e7c98bb6a0c86d03e`. Worker record snapshot validation now uses private WeakSet branding rather than `instanceof TypeError` or attacker-controlled `.message` reads, normalizing hostile Proxy reflection failures without inspecting thrown-object properties or prototypes. Exact-head worker/outbox policy, frontend, tenant/privacy and recovery governance checks passed. Six post-merge checks were queued at report preparation and remain pending until confirmed. The pure worker transition policy still requires a durable atomic database claim/ack/fail implementation and does not itself deliver provider messages or ensure distributed exclusivity.
