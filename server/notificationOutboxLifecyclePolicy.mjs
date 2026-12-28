@@ -49,18 +49,24 @@ function inspect(value,seen){
  seen.add(value);
  if(Array.isArray(value)){
   if(Object.getPrototypeOf(value)!==Array.prototype)throw new TypeError("OUTBOX_UPDATE_ARRAY_INVALID");
-  for(const key of Reflect.ownKeys(value)){
+  const lengthDescriptor=Object.getOwnPropertyDescriptor(value,"length");
+  if(!lengthDescriptor||!Object.hasOwn(lengthDescriptor,"value")||
+     !Number.isSafeInteger(lengthDescriptor.value)||lengthDescriptor.value<0)throw new TypeError("OUTBOX_UPDATE_ARRAY_INVALID");
+  const length=lengthDescriptor.value;
+  const keys=Reflect.ownKeys(value);
+  if(keys.length!==length+1)throw new TypeError("OUTBOX_UPDATE_ARRAY_INVALID");
+  for(const key of keys){
    if(key==="length")continue;
-   if(typeof key!=="string"||!/^(0|[1-9]\d*)$/.test(key))throw new TypeError("OUTBOX_UPDATE_ARRAY_INVALID");
+   if(typeof key!=="string"||!/^(0|[1-9]\d*)$/.test(key)||Number(key)>=length)throw new TypeError("OUTBOX_UPDATE_ARRAY_INVALID");
   }
-  for(let i=0;i<value.length;i++){
+  for(let i=0;i<length;i++){
    const descriptor=Object.getOwnPropertyDescriptor(value,String(i));
    if(!descriptor||!Object.hasOwn(descriptor,"value")||!descriptor.enumerable)throw new TypeError("OUTBOX_UPDATE_ACCESSOR_INVALID");
    inspect(descriptor.value,seen);
   }
   seen.delete(value);return;
  }
- if(!plain(value))throw new TypeError("OUTBOX_UPDATE_OBJECT_INVALID");
+if(!plain(value))throw new TypeError("OUTBOX_UPDATE_OBJECT_INVALID");
  for(const key of Reflect.ownKeys(value)){
   if(typeof key!=="string")throw new TypeError("OUTBOX_UPDATE_SYMBOL_KEY_INVALID");
   const descriptor=Object.getOwnPropertyDescriptor(value,key);
