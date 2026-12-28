@@ -160,3 +160,26 @@ test("normalizes hostile thrown Proxy values without inspecting them during edge
   assert.throws(() => assertOnwardTransferEvidence([hostileRecord], "UG"), /ONWARD_TRANSFER_EDGE_INVALID/);
   assert.equal(thrownReads, 0);
 });
+
+
+test("rejects C1 controls, bidi format controls and Unicode line separators in onward-transfer text", () => {
+  const fields = [
+    "destinationCountry", "recipientId", "instrument", "legalBasis",
+    "legalRuleSetVersion", "safeguardEvidenceId", "approvedBy",
+  ];
+  const forbidden = ["\\u0085", "\\u009f", "\\u061c", "\\u200e", "\\u200f",
+    "\\u202e", "\\u2066", "\\u2069", "\\u2028", "\\u2029"];
+  for (const field of fields) {
+    for (const control of forbidden) {
+      assert.throws(
+        () => assertOnwardTransferEvidence([{ ...edge(), [field]: "safe" + control + "value" }], "UG"),
+        /ONWARD_TRANSFER_.*_INVALID/,
+      );
+    }
+  }
+  assert.throws(
+    () => assertOnwardTransferEvidence([edge()], "U\\u0085G"),
+    /ONWARD_TRANSFER_ORIGIN_COUNTRY_INVALID/,
+  );
+  assert.equal(assertOnwardTransferEvidence([{ ...edge(), recipientId: "family\\u200dmember" }], "UG"), true);
+});
