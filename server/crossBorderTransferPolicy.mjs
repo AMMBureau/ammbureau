@@ -16,6 +16,14 @@ const ASSESSMENT_FIELDS = new Set([
   "consentStatus", "consentScope", "consentRevoked", "consentRecordId", "consentNoticeVersion", "consentCapturedAt",
 ]);
 const CONTEXT_FIELDS = new Set(["actorTenantId", "authenticatedActorId", "now"]);
+const POLICY_ERROR_CODES = new WeakMap();
+
+function policyError(code) {
+  const error = new TypeError(code);
+  POLICY_ERROR_CODES.set(error, code);
+  return error;
+}
+
 const REQUIRED_EVIDENCE = Object.freeze([
   "legalAssessmentId",
   "recipientContractId",
@@ -25,20 +33,22 @@ const REQUIRED_EVIDENCE = Object.freeze([
 
 function plainRecord(value, code) {
   try {
-    if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw policyError(code);
     const prototype = Object.getPrototypeOf(value);
-    if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
+    if (prototype !== Object.prototype && prototype !== null) throw policyError(code);
     const snapshot = Object.create(null);
     for (const key of Reflect.ownKeys(value)) {
-      if (typeof key !== "string") throw new TypeError(code);
+      if (typeof key !== "string") throw policyError(code);
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
-      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw policyError(code);
       Object.defineProperty(snapshot, key, { value: descriptor.value, enumerable: true, writable: false, configurable: false });
     }
     return snapshot;
   } catch (error) {
-    if (error instanceof TypeError && error.message === code) throw error;
-    throw new TypeError(code);
+    // WeakMap lookup does not inspect a thrown object. In particular, never
+    // use instanceof, .message, or other property reads on hostile Proxy errors.
+    if (POLICY_ERROR_CODES.get(error) === code) throw error;
+    throw policyError(code);
   }
 }
 
@@ -74,28 +84,30 @@ function date(value, field) {
 }
 
 function uniqueTextArray(value, field) {
+  const invalidCode = `INVALID_${field.toUpperCase()}`;
+  const duplicateCode = `DUPLICATE_${field.toUpperCase()}`;
   try {
-    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new TypeError("invalid");
+    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw policyError(invalidCode);
     const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
-    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") || lengthDescriptor.value === 0) throw new TypeError("invalid");
+    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") || lengthDescriptor.value === 0) throw policyError(invalidCode);
     const length = lengthDescriptor.value;
     const keys = Reflect.ownKeys(value);
     const result = [];
     for (let index = 0; index < length; index += 1) {
       const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
-      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("invalid");
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw policyError(invalidCode);
       result.push(text(descriptor.value, field, 128));
     }
     for (const key of keys) {
       if (key === "length") continue;
-      if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length) throw new TypeError("invalid");
+      if (typeof key !== "string" || !/^(0|[1-9][0-9]*)$/.test(key) || Number(key) >= length) throw policyError(invalidCode);
     }
-    if (new Set(result).size !== result.length) throw new TypeError(`DUPLICATE_${field.toUpperCase()}`);
+    if (new Set(result).size !== result.length) throw policyError(duplicateCode);
     return result;
   } catch (error) {
-    if (error instanceof TypeError && error.message === `INVALID_${field.toUpperCase()}`) throw error;
-    if (error instanceof TypeError && error.message === `DUPLICATE_${field.toUpperCase()}`) throw error;
-    throw new TypeError(`INVALID_${field.toUpperCase()}`);
+    const policyCode = POLICY_ERROR_CODES.get(error);
+    if (policyCode === invalidCode || policyCode === duplicateCode) throw error;
+    throw policyError(invalidCode);
   }
 }
 
