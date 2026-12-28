@@ -100,7 +100,7 @@ function uniqueTextArray(value, field) {
     }
     for (const key of keys) {
       if (key === "length") continue;
-      if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length) throw policyError(invalidCode);
+      if (typeof key !== "string" || !/^(0|[1-9][0-9]*)$/.test(key) || Number(key) >= length) throw policyError(invalidCode);
     }
     if (new Set(result).size !== result.length) throw policyError(duplicateCode);
     return result;
