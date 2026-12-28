@@ -183,7 +183,7 @@ test("expired processing leases cannot retry or dead-letter a provider webhook",
 
   assert.throws(() => step(expired, "dead-letter", {
     reasonCode: "RETRIES_EXHAUSTED",
-  }, { leaseId: "lease-expired" }), /WEBHOOK_LEASE_INVALID/);
+  }, { leaseId: "lease-expired", maxAttempts: 3 }), /WEBHOOK_LEASE_INVALID/);
 });
 
 
@@ -278,4 +278,53 @@ test("webhook attempt accounting cannot be bypassed with coercible or fractional
     leaseId: "lease-coerced",
     leaseExpiresAt: "2026-12-20T12:05:00.000Z",
   }, { maxAttempts: 1 }), /INVALID_WEBHOOK_ATTEMPTS/);
+});
+
+
+test("expired processing leases can be reclaimed with a new lease and bounded attempt count", () => {
+  const queued = receive();
+  const first = step(queued, "claim", {
+    leaseId: "lease-first",
+    leaseExpiresAt: "2026-12-20T12:05:00.000Z",
+  }, { maxAttempts: 3 });
+  const expired = {
+    ...first,
+    lease: { ...first.lease, expiresAt: "2026-12-20T11:59:00.000Z" },
+  };
+  assert.throws(() => step(expired, "claim", {
+    leaseId: "lease-too-early",
+    leaseExpiresAt: "2026-12-20T12:06:00.000Z",
+  }, { maxAttempts: 3, now: "2026-12-20T11:58:00.000Z" }), /WEBHOOK_LEASE_NOT_EXPIRED/);
+
+  const reclaimed = step(expired, "claim", {
+    leaseId: "lease-second",
+    leaseExpiresAt: "2026-12-20T12:06:00.000Z",
+  }, { maxAttempts: 3, now: "2026-12-20T12:00:00.000Z" });
+  assert.equal(reclaimed.status, "processing");
+  assert.equal(reclaimed.attempts, 2);
+  assert.deepEqual(reclaimed.lease, {
+    id: "lease-second", workerId: worker.id, expiresAt: "2026-12-20T12:06:00.000Z",
+  });
+});
+
+test("exhausted expired processing leases can be explicitly dead-lettered", () => {
+  const queued = receive();
+  const first = step(queued, "claim", {
+    leaseId: "lease-first",
+    leaseExpiresAt: "2026-12-20T12:05:00.000Z",
+  }, { maxAttempts: 1 });
+  const expired = {
+    ...first,
+    lease: { ...first.lease, expiresAt: "2026-12-20T11:59:00.000Z" },
+  };
+  assert.throws(() => step(expired, "claim", {
+    leaseId: "lease-second",
+    leaseExpiresAt: "2026-12-20T12:06:00.000Z",
+  }, { maxAttempts: 1 }), /WEBHOOK_ATTEMPTS_EXHAUSTED/);
+  const dead = step(expired, "dead-letter", {
+    reasonCode: "ATTEMPTS_EXHAUSTED",
+  }, { maxAttempts: 1 });
+  assert.equal(dead.status, "dead_letter");
+  assert.equal(dead.attempts, 1);
+  assert.equal(dead.lease, null);
 });

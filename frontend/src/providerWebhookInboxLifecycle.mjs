@@ -71,8 +71,13 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
   switch(command?.type) {
     case "claim":
       system(actor);
-      if (!["queued", "retryable"].includes(record.status)) throw new Error("WEBHOOK_NOT_CLAIMABLE");
-      if (timestamp(record.nextAttemptAt, "next_attempt_at") > timestamp(now, "now")) throw new Error("WEBHOOK_RETRY_NOT_DUE");
+      const reclaimingExpiredLease = record.status === "processing";
+      if (!reclaimingExpiredLease && !["queued", "retryable"].includes(record.status)) throw new Error("WEBHOOK_NOT_CLAIMABLE");
+      if (reclaimingExpiredLease &&
+          (!record.lease || timestamp(record.lease.expiresAt, "lease_expires_at") > timestamp(now, "now"))) {
+        throw new Error("WEBHOOK_LEASE_NOT_EXPIRED");
+      }
+      if (!reclaimingExpiredLease && timestamp(record.nextAttemptAt, "next_attempt_at") > timestamp(now, "now")) throw new Error("WEBHOOK_RETRY_NOT_DUE");
       text(command.leaseId, "lease_id");
       if (timestamp(command.leaseExpiresAt, "lease_expires_at") <= timestamp(now, "now")) throw new Error("INVALID_WEBHOOK_LEASE");
       const limit = attemptLimit(context.maxAttempts);
@@ -95,7 +100,15 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
     case "dead-letter":
       system(actor);
       if (!["queued", "retryable", "processing"].includes(record.status)) throw new Error("WEBHOOK_DEAD_LETTER_NOT_ALLOWED");
-      if (record.status === "processing" && (record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id || timestamp(record.lease.expiresAt, "lease_expires_at") <= timestamp(now, "now"))) throw new Error("WEBHOOK_LEASE_INVALID");
+      if (record.status === "processing") {
+        const leaseExpired = record.lease && timestamp(record.lease.expiresAt, "lease_expires_at") <= timestamp(now, "now");
+        if (leaseExpired) {
+          const deadLetterLimit = attemptLimit(context.maxAttempts);
+          if (record.attempts < deadLetterLimit) throw new Error("WEBHOOK_LEASE_INVALID");
+        } else if (record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id) {
+          throw new Error("WEBHOOK_LEASE_INVALID");
+        }
+      }
       text(command.reasonCode, "reason_code");
       next.status = "dead_letter"; next.deadLetterReason = command.reasonCode; next.deadLetteredAt = now; next.lease = null; break;
     default: throw new Error("UNKNOWN_WEBHOOK_COMMAND");
