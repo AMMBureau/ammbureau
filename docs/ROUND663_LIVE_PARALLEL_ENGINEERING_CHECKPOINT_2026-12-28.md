@@ -4,11 +4,22 @@
 
 - Repository: `AMMBureau/ammbureau`
 - Default branch: `main`
-- Exact main commit inspected at initial checkpoint: `8f9ac6fee54fa7f9b150ad6710d95f6292b9389b`\n- Latest main commit at this checkpoint refresh: `2b171b528b6387ecefe777f683dbd34c4bf9306f`
+- Exact main commit inspected at initial checkpoint: `8f9ac6fee54fa7f9b150ad6710d95f6292b9389b`
+- Latest main commit at this checkpoint refresh: `2b171b528b6387ecefe777f683dbd34c4bf9306f`
 - Recursive tree: **870 tracked entries**, not truncated.
 - Main branch protection: **disabled** (`protected=false`; required status-check enforcement off).
 - Latest recovery-governance push run observed for this exact commit: [52291580552](https://github.com/AMMBureau/ammbureau/actions/runs/52291580552), completed successfully.
-- The successful recovery-governance workflow is not a full application build, security certification, or production acceptance.\n\n## Verified engineering progress after the initial checkpoint\n\nThree security remediations were merged after the initial baseline, each only after exact-head CI passed:\n\n- **PR #896** — hardened `server/crossBorderTransferPolicy.mjs` against hostile Proxy reflection failures using private WeakMap policy-error branding; added regression tests. Merge: `20fc28d958ae36c8430a436ed21c9c0bb6848074`. Exact-head policy, tenant-query, frontend build/test and recovery-governance workflows passed.\n- **PR #897** — applied safe error normalization to onward-transfer evidence and cross-border assessment adapter array validation; added hostile Proxy regression tests and preserved duplicate identifiers/canonical array-index checks. Merge: `3aa7e0235bc5dd885cfe5ee1d8836c533ebb7944`. All six exact-head workflows passed (onward evidence, cross-border policy, tenant query, lifecycle model guards, recovery governance and frontend build/tests).\n- **PR #898** — applied private WeakMap policy-error branding to legal-hold lifecycle record normalization; added hostile Proxy regression tests. Merge: `2b171b528b6387ecefe777f683dbd34c4bf9306f`. All four exact-head workflows passed (erasure safeguards, frontend build/tests, lifecycle model guards and recovery governance).\n\nThese changes harden pure policy boundaries; they do not supply authenticated application routes, durable registries, transactional audit, expiry workers or complete data-erasure execution. Post-merge workflows were triggered for PR #898 and were still running at the last observation. The frontend build/test workflow passed at the exact PR head; this remains an isolated preview workspace build, not a full application build.
+- The successful recovery-governance workflow is not a full application build, security certification, or production acceptance.
+
+## Verified engineering progress after the initial checkpoint
+
+Three security remediations were merged after the initial baseline, each only after exact-head CI passed:
+
+- **PR #896** — hardened `server/crossBorderTransferPolicy.mjs` against hostile Proxy reflection failures using private WeakMap policy-error branding; added regression tests. Merge: `20fc28d958ae36c8430a436ed21c9c0bb6848074`. Exact-head policy, tenant-query, frontend build/test and recovery-governance workflows passed.
+- **PR #897** — applied safe error normalization to onward-transfer evidence and cross-border assessment adapter array validation; added hostile Proxy regression tests and preserved duplicate identifiers/canonical array-index checks. Merge: `3aa7e0235bc5dd885cfe5ee1d8836c533ebb7944`. All six exact-head workflows passed (onward evidence, cross-border policy, tenant query, lifecycle model guards, recovery governance and frontend build/tests).
+- **PR #898** — applied private WeakMap policy-error branding to legal-hold lifecycle record normalization; added hostile Proxy regression tests. Merge: `2b171b528b6387ecefe777f683dbd34c4bf9306f`. All four exact-head workflows passed (erasure safeguards, frontend build/tests, lifecycle model guards and recovery governance).
+
+These changes harden pure policy boundaries; they do not supply authenticated application routes, durable registries, transactional audit, expiry workers or complete data-erasure execution. Post-merge workflows were triggered for PR #898 and were still running at the last observation. The frontend build/test workflow passed at the exact PR head; this remains an isolated preview workspace build, not a full application build.
 
 ## What is actually present on main
 
