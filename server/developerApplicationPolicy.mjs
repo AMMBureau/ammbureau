@@ -69,6 +69,11 @@ function isSafeRedirectUri(value, environment) {
   if (typeof value !== "string" || value.length > 2048 || value !== value.trim() ||
       value.includes("*") || value.includes("\\") || /[\u0000-\u0020\u007f\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\p{Zl}\p{Zp}]/u.test(value) || /%(?:0[0-9a-f]|1[0-9a-f]|2e|2f|25|5c|7f)/i.test(value)) return false;
   try {
+    // URL.username/password are empty for explicit empty user-info such as
+    // "https://@host/callback" and "https://:@host/callback". Reject the
+    // authority delimiter itself so those ambiguous forms cannot pass.
+    const authority = value.match(/^[A-Za-z][A-Za-z0-9+.-]*:\/\/([^/?#]*)/)?.[1];
+    if (!authority || authority.includes("@")) return false;
     const url = new URL(value);
     if (url.username || url.password || url.hash || url.search) return false;
     const decodedPath = decodeURIComponent(url.pathname);
