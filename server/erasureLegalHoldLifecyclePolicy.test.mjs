@@ -79,3 +79,19 @@ test("legal-hold model middleware never inspects thrown error objects", async ()
   assert.match(source, /catch\s*\{[\s\S]*?Legal-hold lifecycle evidence is invalid\./);
   assert.match(source, /catch\s*\{[\s\S]*?LEGAL_HOLD_QUERY_UPDATE_FORBIDDEN/);
 });
+
+
+test("normalizes hostile thrown Proxy values without inspecting them", () => {
+  let thrownReads = 0;
+  const hostileThrown = new Proxy({}, {
+    get() { thrownReads += 1; throw new Error("thrown value get trap"); },
+    getPrototypeOf() { thrownReads += 1; throw new Error("thrown value prototype trap"); },
+  });
+  for (const trap of ["getPrototypeOf", "ownKeys", "getOwnPropertyDescriptor"]) {
+    const hostile = new Proxy(active(), { [trap]() { throw hostileThrown; } });
+    assert.throws(() => assertErasureLegalHoldLifecycle(hostile), {
+      name: "TypeError", message: "ERASURE_HOLD_RECORD_INVALID",
+    });
+  }
+  assert.equal(thrownReads, 0);
+});
