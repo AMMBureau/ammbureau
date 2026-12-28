@@ -63,13 +63,13 @@ if ( current_user_can( 'manage_woocommerce' ) ) {
 	exit( 1 );
 }
 unset( $submenu['woocommerce'] );
-\\AMMB\\WooCommerce\\Plugin::register_admin_page();
+\AMMB\WooCommerce\Plugin::register_admin_page();
 if ( ! empty( $submenu['woocommerce'] ) ) {
 	fwrite( STDERR, "Lower-privilege user unexpectedly received the AMMB WooCommerce submenu.\n" );
 	exit( 1 );
 }
 ob_start();
-\\AMMB\\WooCommerce\\Plugin::render_admin_page();
+\AMMB\WooCommerce\Plugin::render_admin_page();
 $denied_output = ob_get_clean();
 if ( '' !== $denied_output ) {
 	fwrite( STDERR, "Lower-privilege user received AMMB WooCommerce admin output.\n" );
