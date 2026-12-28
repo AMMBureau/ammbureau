@@ -9,7 +9,7 @@ const entries = [
   ['ConsentRecord', 'retain-governance', 'Consent evidence is not removed by demo cleanup.'],
   ['CrossBorderTransferAssessment', 'retain-governance', 'Transfer assessment evidence is retained under privacy policy.'],
   ['DataRightsRequest', 'retain-governance', 'Data-rights request evidence is retained.'],
-  ['ErasureLegalHold', 'retain-governance', 'Legal holds are never removed by demo cleanup.'],
+  ['ErasureLegalHold', 'retain-governance', 'Legal holds are never removed by demo batch cleanup.'],
   ['ErasurePlan', 'retain-governance', 'Erasure plans are governed by the data-rights lifecycle.'],
   ['ErasureReceipt', 'retain-governance', 'Erasure receipts are retained as compliance evidence.'],
   ['Event', 'delete-demo-owned', 'Tenant-scoped demo event record.'],
@@ -32,19 +32,40 @@ export const DEMO_CLEANUP_MODEL_INVENTORY = Object.freeze(entries.map(([model, a
 const byModel = new Map(DEMO_CLEANUP_MODEL_INVENTORY.map(entry => [entry.model, entry]));
 const destructiveActions = new Set(['delete-demo-owned', 'delete-evidence-before-metadata']);
 const requiredString = value => typeof value === 'string' && value.trim().length > 0;
-export function evaluateDemoCleanupTarget({ model, record, expectedTenantId, expectedBatchId } = {}) {
-  const entry = byModel.get(model);
+
+function snapshotPlainDataRecord(value, allowedKeys) {
+  try {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) return null;
+    const keys = Reflect.ownKeys(value);
+    const snapshot = Object.create(null);
+    for (const key of keys) {
+      if (typeof key !== 'string' || (allowedKeys && !allowedKeys.has(key))) return null;
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, 'value') || !descriptor.enumerable) return null;
+      Object.defineProperty(snapshot, key, {
+        value: descriptor.value, enumerable: true, writable: false, configurable: false,
+      });
+    }
+    return snapshot;
+  } catch {
+    return null;
+  }
+}
+
+export function evaluateDemoCleanupTarget(input = {}) {
+  const request = snapshotPlainDataRecord(input, new Set(['model', 'record', 'expectedTenantId', 'expectedBatchId']));
+  if (!request || typeof request.model !== 'string') return Object.freeze({ allowed: false, code: 'DEMO_CLEANUP_REQUEST_INVALID' });
+  const entry = byModel.get(request.model);
   if (!entry) return Object.freeze({ allowed: false, code: 'DEMO_CLEANUP_MODEL_UNREGISTERED' });
-  if (!record || typeof record !== 'object' || Array.isArray(record)) return Object.freeze({ allowed: false, code: 'DEMO_CLEANUP_RECORD_INVALID' });
+  const record = snapshotPlainDataRecord(request.record);
+  if (!record) return Object.freeze({ allowed: false, code: 'DEMO_CLEANUP_RECORD_INVALID' });
   if (!destructiveActions.has(entry.action)) return Object.freeze({ allowed: false, code: 'DEMO_CLEANUP_ACTION_NOT_DESTRUCTIVE', action: entry.action });
   if (record.isDemoData !== true || !requiredString(record.demoBatchId) || !requiredString(record.tenantId)) {
     return Object.freeze({ allowed: false, code: 'DEMO_CLEANUP_PROVENANCE_REQUIRED' });
   }
-  if (!requiredString(expectedTenantId) || record.tenantId !== expectedTenantId) {
-    return Object.freeze({ allowed: false, code: 'DEMO_CLEANUP_TENANT_MISMATCH' });
-  }
-  if (!requiredString(expectedBatchId) || record.demoBatchId !== expectedBatchId) {
-    return Object.freeze({ allowed: false, code: 'DEMO_CLEANUP_BATCH_MISMATCH' });
-  }
+  if (!requiredString(request.expectedTenantId) || record.tenantId !== request.expectedTenantId) return Object.freeze({ allowed: false, code: 'DEMO_CLEANUP_TENANT_MISMATCH' });
+  if (!requiredString(request.expectedBatchId) || record.demoBatchId !== request.expectedBatchId) return Object.freeze({ allowed: false, code: 'DEMO_CLEANUP_BATCH_MISMATCH' });
   return Object.freeze({ allowed: true, action: entry.action, model: entry.model, tenantId: record.tenantId, demoBatchId: record.demoBatchId });
 }
