@@ -191,3 +191,48 @@ test("all worker transitions require an explicit caller-supplied clock", () => {
   assert.equal(first.emailLeaseExpiresAt.toISOString(), second.emailLeaseExpiresAt.toISOString());
   assert.equal(first.emailLastAttemptAt.toISOString(), second.emailLastAttemptAt.toISOString());
 });
+
+test("worker record normalization never inspects hostile thrown reflection values", () => {
+  let prototypeReads = 0;
+  let propertyReads = 0;
+  const hostileThrown = new Proxy(new TypeError("attacker-controlled"), {
+    getPrototypeOf() {
+      prototypeReads += 1;
+      throw new Error("hostile thrown-object prototype trap");
+    },
+    get() {
+      propertyReads += 1;
+      throw new Error("hostile thrown-object property trap");
+    },
+  });
+  for (const trap of ["getPrototypeOf", "ownKeys", "getOwnPropertyDescriptor"]) {
+    const record = new Proxy(base(), {
+      [trap]() { throw hostileThrown; },
+    });
+    assert.throws(
+      () => claimEmailNotification(record, "lease-hostile", { now }),
+      (error) => error instanceof TypeError &&
+        error.message === "NOTIFICATION_OUTBOX_RECORD_INVALID",
+    );
+  }
+  assert.equal(prototypeReads, 0);
+  assert.equal(propertyReads, 0);
+});
+
+test("worker record normalization preserves policy-owned validation errors", () => {
+  assert.throws(
+    () => claimEmailNotification(Object.create({ emailStatus: "pending" }), "lease-inherited", { now }),
+    (error) => error instanceof TypeError &&
+      error.message === "NOTIFICATION_OUTBOX_RECORD_INVALID",
+  );
+  const accessor = base();
+  Object.defineProperty(accessor, "emailStatus", {
+    enumerable: true,
+    get() { throw new Error("getter must not execute"); },
+  });
+  assert.throws(
+    () => claimEmailNotification(accessor, "lease-accessor", { now }),
+    (error) => error instanceof TypeError &&
+      error.message === "NOTIFICATION_OUTBOX_RECORD_ACCESSOR_INVALID",
+  );
+});
