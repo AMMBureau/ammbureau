@@ -1238,6 +1238,6 @@ See [Round610 whole-ecosystem report](./ROUND610_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH
 
 - PR #881 merged as `5df49d9d3da0fe432b20d58736051826aae2dde9`; approval and query-update arrays use own length descriptors, and Date validation uses intrinsic brand checks to avoid Proxy get/prototype traps.
 - Exact-head erasure safeguard, lifecycle model guards, frontend, tenant/privacy and recovery governance checks passed.
-- Post-merge checks were queued at report preparation and require confirmation. Erasure remains preview-only; no executor or operational data-rights workflow is claimed.
+- All six post-merge check groups subsequently completed successfully: erasure safeguard policy, lifecycle model guards, frontend build, tenant/privacy contracts, recovery documentation invariants and Round118/Round123 recovery artifact integrity. Erasure remains preview-only; no executor or operational data-rights workflow is claimed.
 
 See [Round649 erasure preview array descriptor guards](./ROUND649_ERASURE_PREVIEW_ARRAY_DESCRIPTOR_GUARDS_2026-12-28.md).
