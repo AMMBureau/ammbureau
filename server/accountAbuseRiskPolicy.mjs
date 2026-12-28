@@ -28,6 +28,47 @@ function readOwnDataProperty(record, key) {
   return descriptor.value;
 }
 
+function snapshotSignalArray(value) {
+  try {
+    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) {
+      throw new TypeError("Account-integrity signals must be a plain array.");
+    }
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
+    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+        !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0 ||
+        lengthDescriptor.value > 64) {
+      throw new TypeError("Account-integrity signals array fields are invalid.");
+    }
+    const length = lengthDescriptor.value;
+    const keys = Reflect.ownKeys(value);
+    if (keys.length !== length + 1) {
+      throw new TypeError("Account-integrity signals array fields are invalid.");
+    }
+    for (const key of keys) {
+      if (key === "length") continue;
+      if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length) {
+        throw new TypeError("Account-integrity signals array fields are invalid.");
+      }
+    }
+    const snapshot = [];
+    for (let index = 0; index < length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+        throw new TypeError("Each account-integrity signal must be an own data element.");
+      }
+      snapshot.push(descriptor.value);
+    }
+    return snapshot;
+  } catch (error) {
+    if (error instanceof TypeError && (
+      error.message === "Account-integrity signals must be a plain array." ||
+      error.message === "Account-integrity signals array fields are invalid." ||
+      error.message === "Each account-integrity signal must be an own data element."
+    )) throw error;
+    throw new TypeError("Account-integrity signals must be a plain array.");
+  }
+}
+
 export function evaluateAccountAbuseRisk(input = {}) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
     throw new TypeError('Account-integrity context must be a plain record.');
@@ -45,15 +86,7 @@ export function evaluateAccountAbuseRisk(input = {}) {
   }
   const signalsDescriptor = Object.getOwnPropertyDescriptor(input, 'signals');
   const signals = signalsDescriptor ? signalsDescriptor.value : [];
-  if (!Array.isArray(signals) || Object.getPrototypeOf(signals) !== Array.prototype) {
-    throw new TypeError('Account-integrity signals must be a plain array.');
-  }
-  for (const key of Reflect.ownKeys(signals)) {
-    if (key === 'length') continue;
-    if (typeof key !== 'string' || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= signals.length) {
-      throw new TypeError('Account-integrity signals array fields are invalid.');
-    }
-  }
+  const signals = signalsDescriptor ? snapshotSignalArray(signalsDescriptor.value) : [];
 
   const accepted = new Map();
   for (let index = 0; index < signals.length; index += 1) {
