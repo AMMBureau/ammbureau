@@ -298,7 +298,7 @@ test("nested outbox query array validation reads length through its own data des
   });
   assert.throws(
     () => assertNoNotificationOutboxLifecycleQueryUpdate({ $set: { tags: sparseProxy } }),
-    /OUTBOX_UPDATE_ACCESSOR_INVALID/,
+    /OUTBOX_UPDATE_ARRAY_INVALID/,
   );
   assert.equal(getCalls, 0);
 });
