@@ -302,3 +302,40 @@ test("nested outbox query array validation reads length through its own data des
   );
   assert.equal(getCalls, 0);
 });
+
+test("normalizes hostile thrown Proxy objects without re-inspecting them", () => {
+  const hostileThrown = new Proxy(new Error("attacker-controlled"), {
+    getPrototypeOf() { throw new Error("prototype trap during classification"); },
+    get() { throw new Error("property trap during classification"); },
+  });
+  const lifecycleRecord = new Proxy({ ...base }, {
+    getOwnPropertyDescriptor() { throw hostileThrown; },
+  });
+  assert.throws(
+    () => assertNotificationOutboxLifecycle(lifecycleRecord),
+    (error) => error instanceof TypeError &&
+      error.message === "NOTIFICATION_OUTBOX_LIFECYCLE_RECORD_INVALID",
+  );
+
+  const update = {
+    $set: new Proxy({ displayedAt: new Date("2026-01-01T00:00:00.000Z") }, {
+      ownKeys() { throw hostileThrown; },
+    }),
+  };
+  assert.throws(
+    () => assertNoNotificationOutboxLifecycleQueryUpdate(update),
+    (error) => error instanceof TypeError && error.message === "OUTBOX_UPDATE_OBJECT_INVALID",
+  );
+});
+
+test("preserves policy-owned validation errors without relying on instanceof or message reads", () => {
+  assert.throws(
+    () => assertNotificationOutboxLifecycle({ ...base, emailAttempts: -1 }),
+    (error) => error instanceof Error && error.message === "NOTIFICATION_OUTBOX_ATTEMPTS_INVALID",
+  );
+  assert.throws(
+    () => assertNoNotificationOutboxLifecycleQueryUpdate({ $set: { emailStatus: "sent" } }),
+    (error) => error instanceof Error &&
+      error.message === "NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN",
+  );
+});
