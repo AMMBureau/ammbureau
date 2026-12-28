@@ -286,3 +286,27 @@ test("normalizes hostile category-array Proxy errors without inspecting the thro
     );
   }
 });
+
+
+test("bounds proposal and assessed category/processor identifier arrays", () => {
+  const oversizedCategories = proposal();
+  oversizedCategories.dataCategories = Array.from({ length: 101 }, (_, index) => `category-${index}`);
+  assert.throws(
+    () => assertCrossBorderTransferAuthorized(oversizedCategories, assessment(), context()),
+    /INVALID_DATA_CATEGORY/,
+  );
+
+  const oversizedProcessors = proposal();
+  oversizedProcessors.processorIds = Array.from({ length: 101 }, (_, index) => `processor-${index}`);
+  assert.throws(
+    () => assertCrossBorderTransferAuthorized(oversizedProcessors, assessment(), context()),
+    /INVALID_PROCESSOR_ID/,
+  );
+
+  const oversizedAssessment = assessment();
+  oversizedAssessment.dataCategories = Array.from({ length: 101 }, (_, index) => `category-${index}`);
+  assert.throws(
+    () => assertCrossBorderTransferAuthorized(proposal(), oversizedAssessment, context()),
+    /INVALID_ASSESSED_DATA_CATEGORY/,
+  );
+});
