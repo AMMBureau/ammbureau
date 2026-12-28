@@ -940,3 +940,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round646 — data-rights API contract and persistence gap (28 December 2026)
 - [Round646 report](./ROUND646_DATA_RIGHTS_API_CONTRACT_GAP_2026-12-28.md) — request-type/state/identity contract mismatch and required authenticated integration work.
+
+
+## Round647 — notification outbox model error normalization (28 December 2026)
+- [Round647 report](./ROUND647_NOTIFICATION_OUTBOX_MODEL_ERROR_NORMALIZATION_2026-12-28.md) — records PR #877, model middleware hardening, exact-head verification and post-merge check status.

@@ -1222,3 +1222,8 @@ See [Round610 whole-ecosystem report](./ROUND610_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH
 ## Round646 — data-rights API contract and persistence gap — 28 December 2026
 
 [Round646 report](./ROUND646_DATA_RIGHTS_API_CONTRACT_GAP_2026-12-28.md) records the source-audited mismatch between frontend request types/states and the Mongoose persistence enum, plus the absence of a verified authenticated route/adapter in the repository tree. No lossy mapping or automatic migration was introduced. Versioned DTO, legacy migration, tenant-scoped routes, atomic audit/outbox integration and live acceptance remain outstanding. This is not an operational data-rights workflow.
+
+
+## Round647 — notification outbox model error normalization — 28 December 2026
+
+[Round647 report](./ROUND647_NOTIFICATION_OUTBOX_MODEL_ERROR_NORMALIZATION_2026-12-28.md) records PR #877, merged at `5a2fd885a8ce6b16544d6976790cd945be28ae9d`. NotificationOutbox Mongoose lifecycle/query middleware no longer inspects caught values with `instanceof Error` or `.message`; stable generic messages normalize hostile thrown values. Exact-head notification policy/worker, lifecycle model guards, tenant query, frontend, tenant/privacy and recovery checks passed. All eight post-merge check groups subsequently completed successfully: notification outbox lifecycle policy, notification outbox worker policy, lifecycle model legacy-update guards, tenant-query safety, frontend build/contracts, tenant isolation/privacy contracts, recovery documentation invariants and Round118/Round123 recovery artifact integrity. This does not deliver messages or provide atomic distributed worker execution.
