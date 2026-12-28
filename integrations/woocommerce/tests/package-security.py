@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BUILDER = ROOT / "scripts" / "build_package.py"
 VERIFIER = ROOT / "scripts" / "verify_package.py"
-PLUGIN = ROOT / "ammb-woocommerce"
+PLUGIN = ROOT / "ammb-for-woocommerce"
 
 
 def run(*args: str) -> subprocess.CompletedProcess[str]:
@@ -48,7 +48,7 @@ def main() -> int:
         with zipfile.ZipFile(clean_zip, "r") as source, zipfile.ZipFile(crafted, "w") as target:
             for entry in source.infolist():
                 target.writestr(entry, source.read(entry.filename))
-            link = zipfile.ZipInfo("ammb-woocommerce/includes/linked.php")
+            link = zipfile.ZipInfo("ammb-for-woocommerce/includes/linked.php")
             link.create_system = 3
             link.external_attr = (0o120777 & 0xFFFF) << 16
             target.writestr(link, "../outside.php")

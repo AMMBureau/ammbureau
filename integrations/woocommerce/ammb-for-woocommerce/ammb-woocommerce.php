@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: AMMB WooCommerce Integration
+ * Plugin Name: AMMB Integration for WooCommerce
  * Plugin URI: https://github.com/AMMBureau/ammbureau
  * Description: A privacy-first foundation for connecting WooCommerce stores to AMMB services.
  * Version: 0.1.0
@@ -10,7 +10,7 @@
  * Author: Africa Muslim Marriage Bureau
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: ammb-woocommerce
+ * Text Domain: ammb-for-woocommerce
  *
  * @package AMMBWooCommerce
  */
@@ -31,7 +31,7 @@ add_action(
 				static function () {
 					if ( current_user_can( 'activate_plugins' ) ) {
 						echo '<div class="notice notice-warning"><p>' .
-							esc_html__( 'AMMB WooCommerce Integration requires WooCommerce to be installed and active.', 'ammb-woocommerce' ) .
+							esc_html__( 'AMMB WooCommerce Integration requires WooCommerce to be installed and active.', 'ammb-for-woocommerce' ) .
 							'</p></div>';
 					}
 				}

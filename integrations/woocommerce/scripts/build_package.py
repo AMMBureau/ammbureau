@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "ammb-woocommerce"
+PLUGIN = ROOT / "ammb-for-woocommerce"
 VERSION = "0.1.0"
 OUTPUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / f"ammb-woocommerce-{VERSION}.zip"
 REQUIRED = (
@@ -52,7 +52,7 @@ def main() -> int:
             relative = path.relative_to(PLUGIN).as_posix()
             if relative.startswith(".") or "/." in relative:
                 raise SystemExit(f"Hidden files are not allowed in release packages: {relative}")
-            info = zipfile.ZipInfo(f"ammb-woocommerce/{relative}", date_time=(1980, 1, 1, 0, 0, 0))
+            info = zipfile.ZipInfo(f"ammb-for-woocommerce/{relative}", date_time=(1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.create_system = 3
             info.external_attr = (0o100644 & 0xFFFF) << 16

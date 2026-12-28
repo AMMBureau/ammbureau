@@ -63,3 +63,50 @@ jobs:
           name: ammb-woocommerce-0.1.0
           path: integrations/woocommerce/dist/ammb-woocommerce-0.1.0.zip
           if-no-files-found: error
+
+  wordpress-woocommerce-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install pinned wp-env
+        run: npm install --global @wordpress/env@12.4.1
+      - name: Start disposable WordPress
+        id: start-wordpress
+        run: wp-env --config=wp-env.json start --update
+        working-directory: integrations/woocommerce
+      - name: Install official WooCommerce
+        run: wp-env --config=wp-env.json run cli wp plugin install woocommerce
+        working-directory: integrations/woocommerce
+      - name: Activate and verify official WooCommerce
+        run: |
+          wp-env --config=wp-env.json run cli wp plugin activate woocommerce
+          wp-env --config=wp-env.json run cli wp plugin is-active woocommerce
+        working-directory: integrations/woocommerce
+      - name: Activate AMMB WooCommerce integration
+        run: wp-env --config=wp-env.json run cli wp plugin activate ammb-for-woocommerce
+        working-directory: integrations/woocommerce
+      - name: Verify real WordPress and WooCommerce runtime
+        run: wp-env --config=wp-env.json run cli php -d memory_limit=512M /usr/local/bin/wp eval-file wp-content/ammb-woocommerce-tests/woocommerce-runtime-smoke.php
+        working-directory: integrations/woocommerce
+      - name: Install official Plugin Check
+        run: wp-env --config=wp-env.json run cli wp plugin install plugin-check --activate
+        working-directory: integrations/woocommerce
+      - name: Run WooCommerce integration Plugin Check
+        run: |
+          set -o pipefail
+          wp-env --config=wp-env.json run cli wp plugin check ammb-for-woocommerce --format=json | tee "$RUNNER_TEMP/ammb-woocommerce-plugin-check.log"
+          if grep -Eq '"type"[[:space:]]*:[[:space:]]*"(ERROR|WARNING)"' "$RUNNER_TEMP/ammb-woocommerce-plugin-check.log"; then
+            echo "Plugin Check reported errors or warnings."
+            exit 1
+          fi
+        working-directory: integrations/woocommerce
+      - name: Stop disposable WordPress and WooCommerce
+        if: always() && steps.start-wordpress.outcome == 'success'
+        run: wp-env --config=wp-env.json stop
+        working-directory: integrations/woocommerce

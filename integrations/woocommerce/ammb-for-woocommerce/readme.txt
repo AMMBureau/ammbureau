@@ -1,8 +1,8 @@
-=== AMMB WooCommerce Integration ===
+=== AMMB Integration for WooCommerce ===
 Contributors: ammbureau
 Tags: woocommerce, integration, privacy
 Requires at least: 6.3
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.1.0
 License: GPL-2.0-or-later
@@ -19,7 +19,7 @@ AMMB remains authoritative for identity, tenant, consent, authorization, members
 == Installation ==
 
 1. Install and activate WooCommerce.
-2. Upload and activate the AMMB WooCommerce Integration plugin.
+2. Upload and activate the AMMB Integration for WooCommerce plugin.
 3. Open WooCommerce > AMMB Integration to view the current readiness boundary.
 
 == Privacy and security ==

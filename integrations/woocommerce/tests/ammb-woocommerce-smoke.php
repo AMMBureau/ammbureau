@@ -35,7 +35,7 @@ function add_submenu_page( $parent, $page_title, $menu_title, $capability, $slug
 
 class WooCommerce {}
 
-require __DIR__ . '/../ammb-woocommerce/ammb-woocommerce.php';
+require __DIR__ . '/../ammb-for-woocommerce/ammb-woocommerce.php';
 
 if ( empty( $GLOBALS['ammb_test_hooks']['plugins_loaded'] ) ) {
 	fwrite( STDERR, "Plugin did not register its bootstrap hook.\n" );
@@ -51,7 +51,7 @@ if ( ! class_exists( '\AMMB\WooCommerce\Plugin' ) ) {
 
 call_user_func( $GLOBALS['ammb_test_hooks']['admin_menu'][0] );
 
-if ( empty( $GLOBALS['ammb_test_submenu'] ) || 'ammb-woocommerce' !== $GLOBALS['ammb_test_submenu']['slug'] ) {
+if ( empty( $GLOBALS['ammb_test_submenu'] ) || 'ammb-for-woocommerce' !== $GLOBALS['ammb_test_submenu']['slug'] ) {
 	fwrite( STDERR, "AMMB WooCommerce admin page was not registered.\n" );
 	exit( 1 );
 }
