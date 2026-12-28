@@ -1,13 +1,14 @@
-# Round628 — data-rights identity Unicode integrity — 27 December 2026
+# Round629 — international identifier precision and Developer Platform display-name integrity — 27 December 2026
 
-- PR #839 merged as `40b52e30bece7dcc19dbfd1214d96299d37cb2b4`; reviewer and persisted lifecycle identity fields reject Unicode control, bidi format, line and paragraph separator characters.
-- Exact-head audit/data-rights, recovery governance, frontend, erasure safeguard, tenant-query, lifecycle guard and reviewer-policy workflows all passed; all seven corresponding post-merge workflows passed.
-- PR #841 is a precision follow-up to preserve legitimate zero-width joiners while rejecting explicit bidi controls; pending exact-head verification.
-- Authenticated independent-review routes/workers, durable decision evidence, export/erasure execution and transactional audit/outbox remain outstanding. Production remains **NO-GO**.
+- PR #840 merged as `f9ece9397c8ee2e4cb1aace87213fb276b18488c`: developer application names reject control, explicit bidi-control and line/paragraph-separator characters while preserving U+200D zero-width joiners.
+- PR #841 merged as `06cd589aab7892255c403022b7f87f58211c6671`: data-rights reviewer/lifecycle identity validation uses the same precise bidi-control denylist and preserves legitimate joiners.
+- PR #840 exact-head Developer application registration policy, frontend build/tests and recovery governance passed (runs 52202182212, 52202182216, 52202182209). PR #841 exact-head audit/data-rights, frontend, lifecycle, erasure, tenant-query, reviewer-policy and recovery-governance checks all passed (runs 52202217562, 52202217449, 52202217551, 52202217530, 52202217486, 52202217541, 52202217572).
+- Developer Platform remains a draft policy, not an authenticated/persistent OAuth platform. Data-rights enforcement remains unconnected to authenticated routes/workers and transactional audit/outbox. Production remains **NO-GO**.
 
 See [Round628 data-rights identity Unicode integrity](./ROUND628_DATA_RIGHTS_UNICODE_IDENTITY_INTEGRITY_2026-12-27.md).
 
 ---
+
 
 # Round627 — WooCommerce webhook body pre-allocation limit — 27 December 2026
 
