@@ -88,7 +88,6 @@ jobs:
           wp-env --config=wp-env.json run cli wp plugin activate woocommerce
           wp-env --config=wp-env.json run cli wp plugin is-active woocommerce
         working-directory: integrations/woocommerce
-        working-directory: integrations/woocommerce
       - name: Activate AMMB WooCommerce integration
         run: wp-env --config=wp-env.json run cli wp plugin activate ammb-woocommerce
         working-directory: integrations/woocommerce
