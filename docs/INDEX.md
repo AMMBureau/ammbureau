@@ -924,3 +924,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round642 — account-abuse signal-array error classification (28 December 2026)
 - [Round642 report](./ROUND642_ACCOUNT_ABUSE_ARRAY_ERROR_BRANDING_2026-12-28.md) — records PR #868, hostile thrown-object classification, exact-head verification, pending post-merge checks and the human-review-only operational boundary.
+
+
+## Round643 — account-abuse context reflection hardening (28 December 2026)
+- [Round643 report](./ROUND643_ACCOUNT_ABUSE_CONTEXT_REFLECTION_2026-12-28.md) — records PR #870, hostile top-level context reflection handling, exact-head and post-merge verification, and the human-review-only operational boundary.
