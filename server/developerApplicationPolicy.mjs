@@ -71,6 +71,8 @@ function isSafeRedirectUri(value, environment) {
   try {
     const url = new URL(value);
     if (url.username || url.password || url.hash || url.search) return false;
+    const decodedPath = decodeURIComponent(url.pathname);
+    if (/[\u0000-\u0020\u007f\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\p{Zl}\p{Zp}]/u.test(decodedPath)) return false;
     if (url.protocol === "https:") return url.hostname.length > 0;
     const localHost = url.hostname === "localhost" || url.hostname === "127.0.0.1" || url.hostname === "[::1]";
     return environment === "sandbox" && localHost && url.protocol === "http:";

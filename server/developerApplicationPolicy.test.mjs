@@ -126,6 +126,14 @@ test("rejects redirect URIs with backslash ambiguity or percent-encoded control 
     "https://partner.example/callback%0d%0aLocation:%20https://evil.example",
     "https://partner.example/callback%00",
     "https://partner.example/callback%7F",
+    "https://partner.example/callback%85",
+    "https://partner.example/callback%9F",
+    "https://partner.example/callback%C2%85",
+    "https://partner.example/callback%D8%9C",
+    "https://partner.example/callback%E2%80%AE",
+    "https://partner.example/callback%E2%80%A8",
+    "https://partner.example/callback%E2%80%A9",
+    "https://partner.example/callback%E2%81%A6",
   ]) {
     assert.equal(createDeveloperApplicationDraft(validInput({
       environment: "production", redirectUris: [uri],
