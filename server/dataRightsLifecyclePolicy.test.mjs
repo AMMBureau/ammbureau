@@ -258,3 +258,12 @@ test("preserves legitimate zero-width joiners in lifecycle identities", () => {
     reviewedBy: identity, reviewedAt: new Date("2026-12-20T10:00:00.000Z"),
   }), true);
 });
+
+test("data-rights model middleware never inspects thrown error objects", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./models/DataRightsRequest.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /error\s+instanceof\s+Error/);
+  assert.doesNotMatch(source, /error\.message/);
+  assert.match(source, /catch\s*\{[\s\S]*?Data-rights lifecycle evidence is invalid\./);
+  assert.match(source, /catch\s*\{\s*throw new Error\('DATA_RIGHTS_QUERY_UPDATE_FORBIDDEN'\)/);
+});
