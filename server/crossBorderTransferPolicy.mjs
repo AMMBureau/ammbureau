@@ -16,6 +16,7 @@ const ASSESSMENT_FIELDS = new Set([
   "consentStatus", "consentScope", "consentRevoked", "consentRecordId", "consentNoticeVersion", "consentCapturedAt",
 ]);
 const CONTEXT_FIELDS = new Set(["actorTenantId", "authenticatedActorId", "now"]);
+const MAX_TRANSFER_IDENTIFIERS = 100;
 const POLICY_ERROR_CODES = new WeakMap();
 
 function policyError(code) {
@@ -89,7 +90,9 @@ function uniqueTextArray(value, field) {
   try {
     if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw policyError(invalidCode);
     const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
-    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") || lengthDescriptor.value === 0) throw policyError(invalidCode);
+    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+        !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 1 ||
+        lengthDescriptor.value > MAX_TRANSFER_IDENTIFIERS) throw policyError(invalidCode);
     const length = lengthDescriptor.value;
     const keys = Reflect.ownKeys(value);
     const result = [];
