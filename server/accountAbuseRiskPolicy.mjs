@@ -41,9 +41,6 @@ function snapshotSignalArray(value) {
     }
     const length = lengthDescriptor.value;
     const keys = Reflect.ownKeys(value);
-    if (keys.length !== length + 1) {
-      throw new TypeError("Account-integrity signals array fields are invalid.");
-    }
     for (const key of keys) {
       if (key === "length") continue;
       if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length) {
@@ -57,6 +54,9 @@ function snapshotSignalArray(value) {
         throw new TypeError("Each account-integrity signal must be an own data element.");
       }
       snapshot.push(descriptor.value);
+    }
+    if (keys.length !== length + 1) {
+      throw new TypeError("Account-integrity signals array fields are invalid.");
     }
     return snapshot;
   } catch (error) {
