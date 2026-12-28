@@ -62,6 +62,10 @@ if ( current_user_can( 'manage_woocommerce' ) ) {
 	fwrite( STDERR, "Subscriber unexpectedly has WooCommerce management capability.\n" );
 	exit( 1 );
 }
+global $submenu;
+if ( ! is_array( $submenu ) ) {
+	$submenu = array();
+}
 unset( $submenu['woocommerce'] );
 \AMMB\WooCommerce\Plugin::register_admin_page();
 if ( ! empty( $submenu['woocommerce'] ) ) {
@@ -80,7 +84,6 @@ wp_set_current_user( $admin_id );
 // Invoke the real plugin registration callback under an authenticated admin
 // context and verify WordPress registers the expected WooCommerce submenu.
 \AMMB\WooCommerce\Plugin::register_admin_page();
-global $submenu;
 $registered = false;
 foreach ( isset( $submenu['woocommerce'] ) ? $submenu['woocommerce'] : array() as $item ) {
 	if ( isset( $item[2] ) && 'ammb-woocommerce' === $item[2] ) {
