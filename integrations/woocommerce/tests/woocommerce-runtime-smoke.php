@@ -41,7 +41,7 @@ if ( ! current_user_can( 'manage_woocommerce' ) ) {
 
 // Invoke the real plugin registration callback under an authenticated admin
 // context and verify WordPress registers the expected WooCommerce submenu.
-\\AMMB\\WooCommerce\\Plugin::register_admin_page();
+\AMMB\WooCommerce\Plugin::register_admin_page();
 global $submenu;
 $registered = false;
 foreach ( isset( $submenu['woocommerce'] ) ? $submenu['woocommerce'] : array() as $item ) {
@@ -56,7 +56,7 @@ if ( ! $registered ) {
 }
 
 ob_start();
-\\AMMB\\WooCommerce\\Plugin::render_admin_page();
+\AMMB\WooCommerce\Plugin::render_admin_page();
 $output = ob_get_clean();
 foreach (
 	array(
