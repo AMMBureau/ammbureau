@@ -217,3 +217,14 @@ For a conventional partner cash-on-cash report, separately disclose:
 
 For a portfolio with multiple partners, the total allocations for a project-period must not exceed the legally distributable pool. Restricted grant funds, sponsorship advances, member subscription receipts and unrelated project cash must never be used to manufacture an investor payout. A negative/zero distributable pool produces no profit-share distribution unless a separately reviewed contract provides otherwise.
 
+
+
+## 7. Country-level research artifacts and completion boundary
+
+The following preliminary jurisdiction dossier has since been added to the canonical repository:
+
+- [Round666 — Preliminary Spain/EU and Nigeria funding and payout jurisdiction dossier](./ROUND666_PRELIMINARY_SPAIN_EU_NIGERIA_FUNDING_JURISDICTION_DOSSIER_2026-12-28.md). Merged through [PR #914](https://github.com/AMMBureau/ammbureau/pull/914), merge commit `e71d639a1f0a86d2925de5c6a64e98644fd49ac3`.
+
+It covers narrow propositions from official EUR-Lex, ESMA, CNMV, Nigeria SEC and CBN sources. It remains preliminary desk research, not a local-counsel opinion or launch approval. It does not resolve Spanish/Nigerian tax, charity, payments, AML, privacy, FX/remittance and entity questions. Country coverage beyond Spain/EU and Nigeria, competitor pricing, verified willingness-to-pay, a bottom-up 36-month forecast, provider/funder due diligence and qualified legal/Sharia review remain open under issue #911.
+
+Do not infer that a support-package label determines regulatory classification. Do not solicit, collect, hold or pay investment capital based on these research artifacts. Automated partner wallet payouts remain NO-GO.
