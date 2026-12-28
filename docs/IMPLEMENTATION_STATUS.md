@@ -1182,3 +1182,8 @@ PR #570 (`fix/frontend-member-block-tenant-mismatch-deny`) adds frontend bilater
 ## Round610 — live whole-ecosystem implementation boundary — 25 December 2026
 
 See [Round610 whole-ecosystem report](./ROUND610_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_AUTONOMOUS_REMEDIATION_2026-12-25.md). It updates the 18-domain research scope, 16 parallel delivery tracks, module-by-module source/runtime classifications, latest observed PR #609 change and successful post-merge workflows. Frontend preview, selected server policy/model foundations and focused CI are verified; complete authenticated application, root/server build, live database, universal egress, MAC/MAD and production runtime remain unaccepted. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
+
+
+## Round639 — account-abuse signal record snapshot hardening — 28 December 2026
+
+[Round639 report](./ROUND639_ACCOUNT_ABUSE_SIGNAL_RECORD_SNAPSHOT_2026-12-28.md) records PR #862, merged at `a79f90f2eeca7a85e77e69c8df6c528c1689827c`. The account-abuse triage policy snapshots signal records from own enumerable data descriptors and normalizes hostile/revoked Proxy reflection failures without invoking ordinary getters. The corrected exact PR head passed all five checks (account-abuse policy, tenant/privacy contracts, frontend build/tests, recovery documentation invariants, and Round118/Round123 artifact integrity); all five post-merge checks passed as well. This is policy-level hardening only: human-review-only behavior remains unchanged; no authenticated signal ingestion, durable evidence workflow, or automated enforcement is added. Main remains unprotected and production remains **NO-GO**.
