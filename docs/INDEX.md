@@ -928,3 +928,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round643 — account-abuse context reflection hardening (28 December 2026)
 - [Round643 report](./ROUND643_ACCOUNT_ABUSE_CONTEXT_REFLECTION_2026-12-28.md) — records PR #870, hostile top-level context reflection handling, exact-head and post-merge verification, and the human-review-only operational boundary.
+
+
+## Round644 — notification outbox worker hostile error classification (28 December 2026)
+- [Round644 report](./ROUND644_NOTIFICATION_OUTBOX_WORKER_ERROR_BRANDING_2026-12-28.md) — records PR #872, hostile worker record reflection handling, exact-head verification, pending post-merge checks and operational limitations.
