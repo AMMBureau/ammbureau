@@ -11,7 +11,7 @@
   },
   "plugins": [],
   "mappings": {
-    "wp-content/plugins/ammb-woocommerce": "./ammb-woocommerce",
+    "wp-content/plugins/ammb-for-woocommerce": "./ammb-for-woocommerce",
     "wp-content/ammb-woocommerce-tests": "./tests"
   }
 }
