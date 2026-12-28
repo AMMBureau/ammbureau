@@ -251,3 +251,38 @@ test("normalizes hostile and revoked array reflection for every permission list"
     { ok: false, code: "invalid_record_shape" },
   );
 });
+
+
+test("rejects C1 controls, bidi format controls and Unicode line separators in application names", () => {
+  const values = [
+    "Partner" + String.fromCharCode(0x0085) + " portal",
+    "Partner" + String.fromCharCode(0x009f) + " portal",
+    "Partner" + String.fromCharCode(0x200e) + " portal",
+    "Partner" + String.fromCharCode(0x202e) + " portal",
+    "Partner" + String.fromCharCode(0x2066) + " portal",
+    "Partner" + String.fromCharCode(0x2069) + " portal",
+    "Partner" + String.fromCharCode(0x2028) + " portal",
+    "Partner" + String.fromCharCode(0x2029) + " portal",
+  ];
+  for (const name of values) {
+    const result = createDeveloperApplicationDraft(validInput({
+      name,
+      environment: "production",
+      redirectUris: ["https://partner.example/callback"],
+    }), context());
+    assert.equal(result.ok, false, JSON.stringify(name));
+    assert.equal(result.code, "invalid_application_details");
+  }
+});
+
+
+test("preserves legitimate zero-width joiners in international application names", () => {
+  const name = "AMMB " + String.fromCharCode(0x200d) + " partner";
+  const result = createDeveloperApplicationDraft(validInput({
+    name,
+    environment: "production",
+    redirectUris: ["https://partner.example/callback"],
+  }), context());
+  assert.equal(result.ok, true);
+  assert.equal(result.application.name, name);
+});
