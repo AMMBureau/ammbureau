@@ -1,3 +1,13 @@
+# Round635 — Developer Platform decoded OAuth redirect Unicode controls — 27 December 2026
+
+- PR #853 merged as `f77147fa2e2877046ff3d12fe8d019c712062c67`; OAuth redirect validation checks decoded paths for C0/C1, bidi and Unicode line/paragraph controls and rejects malformed percent-encoded UTF-8.
+- All six exact-head checks passed: developer application policy (52204074564, 52204086104), frontend build (52204086101), tenant/privacy, recovery documentation invariants and Round118/Round123 artifact integrity (52204086092).
+- This is policy hardening only. Authenticated OAuth endpoints, persistence, credential issuance, MAC vault integration and production approval remain outstanding. Production remains **NO-GO**.
+
+See [Round635 Developer Platform decoded redirect Unicode controls](./ROUND635_DEVELOPER_REDIRECT_DECODED_UNICODE_CONTROLS_2026-12-27.md).
+
+---
+
 # Round634 — AMMB Connect malformed UTF-8 rejection — 27 December 2026
 
 - PR #852 merged as `7196bb09121583627012d56b51c44c5ccadb5ca4`; public text normalization validates UTF-8 before Unicode filtering and rejects malformed/truncated sequences to the safe fallback.
