@@ -52,3 +52,16 @@ test("rejects accessor-backed and hostile proxy inputs without invoking getters"
   const hostile = new Proxy(input(), { ownKeys() { throw new Error("hostile"); } });
   assert.throws(() => calculateRevenueShareShadow(hostile), /INPUT_INVALID/);
 });
+
+test("uses exact integer arithmetic when the intermediate product exceeds safe Number precision", () => {
+  const eligibleNetReceiptsMinor = Number.MAX_SAFE_INTEGER;
+  const rateBps = 9_999;
+  const expected = Number((BigInt(eligibleNetReceiptsMinor) * BigInt(rateBps)) / 10_000n);
+  const result = calculateRevenueShareShadow(input({
+    eligibleNetReceiptsMinor,
+    rateBps,
+    capRemainingMinor: Number.MAX_SAFE_INTEGER,
+  }));
+  assert.equal(result.uncappedAccrualMinor, expected);
+  assert.equal(result.accruedMinor, expected);
+});
