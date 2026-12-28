@@ -19,7 +19,9 @@ The first draft run `52203459739` failed due to a duplicated expression in the o
 
 ## Post-merge verification
 
-Post-merge runs 52203623927 (frontend), 52203623961 (recovery governance) and 52203623940 (webhook policy) were triggered. At report preparation, webhook policy had passed; frontend and recovery governance were still running.
+Post-merge runs 52203623927 (frontend), 52203623961 (recovery governance) and 52203623940 (webhook policy) all completed successfully.
+
+The parallel WordPress public-text change PR #848 was also verified after merge: all PHP 7.4–8.6 checks, disposable WordPress runtime/Plugin Check/uninstall isolation, tenant/privacy contracts, recovery documentation invariants and recovery artifact integrity passed (run 52203415117 and 52203415076). Its documentation PR #850 post-merge tenant/privacy, recovery documentation and artifact integrity checks also passed.
 
 ## Scope boundary
 
