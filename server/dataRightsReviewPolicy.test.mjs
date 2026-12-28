@@ -203,3 +203,11 @@ test("rejects C1 controls, bidi format controls and Unicode line separators in r
     }
   }
 });
+
+
+test("preserves legitimate zero-width joiners in reviewer identities", () => {
+  const identity = "reviewer" + String.fromCharCode(0x200d) + "-1";
+  assert.deepEqual(assertIndependentDataRightsReviewer({
+    ...valid(), actorAccountId: identity,
+  }), { reviewerAccountId: identity, tenantId: "tenant-1" });
+});
