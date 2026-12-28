@@ -43,7 +43,7 @@ add_filter(
 	}
 );
 
-$option_name = \\AMMB\\Connect\\Plugin::OPTION_NAME;
+$option_name = \AMMB\Connect\Plugin::OPTION_NAME;
 $missing     = new stdClass();
 $original_one = get_option( $option_name, $missing );
 
@@ -54,19 +54,19 @@ restore_current_blog();
 try {
 	switch_to_blog( $site_one );
 	update_option( $option_name, array( 'portal_url' => 'https://portal-one.ammb.example/members' ) );
-	$one_output = \\AMMB\\Connect\\Plugin::render_shortcode();
+	$one_output = \AMMB\Connect\Plugin::render_shortcode();
 	if ( false === strpos( $one_output, 'href="https://portal-one.ammb.example/members"' ) ) {
 		throw new RuntimeException( 'Site one did not render its own AMMB portal setting.' );
 	}
 	restore_current_blog();
 
 	switch_to_blog( $site_two );
-	$two_before = \\AMMB\\Connect\\Plugin::render_shortcode();
+	$two_before = \AMMB\Connect\Plugin::render_shortcode();
 	if ( false !== strpos( $two_before, 'href=' ) ) {
 		throw new RuntimeException( 'Site two inherited site one AMMB portal settings.' );
 	}
 	update_option( $option_name, array( 'portal_url' => 'https://portal-two.ammb.example/members' ) );
-	$two_output = \\AMMB\\Connect\\Plugin::render_shortcode();
+	$two_output = \AMMB\Connect\Plugin::render_shortcode();
 	if ( false === strpos( $two_output, 'href="https://portal-two.ammb.example/members"' ) ||
 		false !== strpos( $two_output, 'portal-one.ammb.example' ) ) {
 		throw new RuntimeException( 'Site two did not render only its own AMMB portal setting.' );
@@ -74,7 +74,7 @@ try {
 	restore_current_blog();
 
 	switch_to_blog( $site_one );
-	$one_again = \\AMMB\\Connect\\Plugin::render_shortcode();
+	$one_again = \AMMB\Connect\Plugin::render_shortcode();
 	if ( false === strpos( $one_again, 'portal-one.ammb.example' ) ||
 		false !== strpos( $one_again, 'portal-two.ammb.example' ) ) {
 		throw new RuntimeException( 'Site one settings were contaminated by site two.' );
