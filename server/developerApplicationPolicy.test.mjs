@@ -88,6 +88,22 @@ test("rejects unsafe redirects including wildcard, credentials, query and fragme
   }), context()).ok, false);
 });
 
+test("rejects redirect URIs with empty user-info authority delimiters", () => {
+  for (const uri of [
+    "https://@partner.example/callback",
+    "https://:@partner.example/callback",
+    "https://:password@partner.example/callback",
+    "http://@localhost:3000/callback",
+  ]) {
+    const result = createDeveloperApplicationDraft(validInput({
+      environment: uri.startsWith("http:") ? "sandbox" : "production",
+      redirectUris: [uri],
+    }), context());
+    assert.equal(result.ok, false, uri);
+    assert.equal(result.code, "invalid_redirect_uri", uri);
+  }
+});
+
 test("rejects malformed, inherited, accessor-backed and hostile Proxy records", () => {
   assert.equal(createDeveloperApplicationDraft(null, context()).ok, false);
   const inherited = Object.assign(Object.create({ elevated: true }), validInput());
