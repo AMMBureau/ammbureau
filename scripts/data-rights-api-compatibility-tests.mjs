@@ -55,3 +55,13 @@ test("legacy record contract rejects accessor-backed fields without invoking get
   assert.throws(() => classifyLegacyDataRightsRecord(record), /LEGACY_DATA_RIGHTS_RECORD_FIELDS_INVALID/);
   assert.equal(getterCalls, 0);
 });
+
+test("legacy record classification normalizes revoked and hostile Proxy reflection", () => {
+  const revoked = Proxy.revocable({}, {});
+  revoked.revoke();
+  assert.throws(() => classifyLegacyDataRightsRecord(revoked.proxy), /LEGACY_DATA_RIGHTS_RECORD_INVALID/);
+  const hostile = new Proxy({ requestType: "access_export", status: "pending" }, {
+    getOwnPropertyDescriptor() { throw new Error("descriptor trap"); },
+  });
+  assert.throws(() => classifyLegacyDataRightsRecord(hostile), /LEGACY_DATA_RIGHTS_RECORD_INVALID/);
+});
