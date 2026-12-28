@@ -58,7 +58,7 @@ function plainRecord(value, code) {
 }
 
 function text(value, field, max = 256) {
-  if (typeof value !== "string" || value.length === 0 || value.length > max || value.trim() !== value || /[\u0000-\u001f\u007f]/.test(value)) {
+  if (typeof value !== "string" || value.length === 0 || value.length > max || value.trim() !== value || /[\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\p{Zl}\p{Zp}]/u.test(value)) {
     throw new TypeError(`ONWARD_TRANSFER_${field.toUpperCase()}_INVALID`);
   }
   return value;
