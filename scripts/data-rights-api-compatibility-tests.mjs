@@ -1,0 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  DATA_RIGHTS_API_CONTRACT_VERSION,
+  DATA_RIGHTS_API_REQUEST_TYPES,
+  assertDataRightsApiTypePersistable,
+  assertLegacyDataRightsRecordActionable,
+  classifyLegacyDataRightsStatus,
+  classifyLegacyDataRightsType,
+} from "../server/dataRightsApiCompatibilityPolicy.mjs";
+
+test("publishes an explicit versioned API request type contract", () => {
+  assert.equal(DATA_RIGHTS_API_CONTRACT_VERSION, 1);
+  assert.deepEqual(DATA_RIGHTS_API_REQUEST_TYPES, ["access", "export", "rectification", "erasure"]);
+});
+test("legacy access_export remains ambiguous and is never guessed as access or export", () => {
+  assert.deepEqual(classifyLegacyDataRightsType("access_export"), {
+    classification: "ambiguous_legacy", apiType: null, actionable: false,
+    reasonCode: "LEGACY_ACCESS_EXPORT_INTENT_AMBIGUOUS",
+  });
+});
+test("legacy account deletion is not silently equated with complete erasure", () => {
+  assert.deepEqual(classifyLegacyDataRightsType("account_deletion"), {
+    classification: "legacy_semantics_unverified", apiType: null, actionable: false,
+    reasonCode: "LEGACY_ACCOUNT_DELETION_SEMANTICS_UNVERIFIED",
+  });
+});
+test("unknown legacy request types and statuses fail closed", () => {
+  assert.equal(classifyLegacyDataRightsType("future_type").actionable, false);
+  assert.equal(classifyLegacyDataRightsStatus("processing").actionable, false);
+  assert.equal(classifyLegacyDataRightsStatus("failed").actionable, false);
+});
+test("no modern request type is persisted until the schema migration is implemented", () => {
+  for (const type of DATA_RIGHTS_API_REQUEST_TYPES) {
+    assert.throws(() => assertDataRightsApiTypePersistable(type), /DATA_RIGHTS_API_SCHEMA_MIGRATION_REQUIRED/);
+  }
+  assert.throws(() => assertDataRightsApiTypePersistable("legacy"), /DATA_RIGHTS_API_REQUEST_TYPE_UNSUPPORTED/);
+});
+test("legacy record adapter refuses ambiguous request types and all unmapped statuses", () => {
+  for (const requestType of ["access_export", "account_deletion"]) {
+    assert.throws(() => assertLegacyDataRightsRecordActionable({ requestType, status: "pending" }));
+  }
+  assert.throws(() => assertLegacyDataRightsRecordActionable({ requestType: "future", status: "pending" }));
+});
+test("legacy record contract rejects accessor-backed fields without invoking getters", () => {
+  let getterCalls = 0;
+  const record = { status: "pending" };
+  Object.defineProperty(record, "requestType", {
+    enumerable: true, get() { getterCalls += 1; throw new Error("getter executed"); },
+  });
+  assert.throws(() => assertLegacyDataRightsRecordActionable(record), /LEGACY_DATA_RIGHTS_RECORD_FIELDS_INVALID/);
+  assert.equal(getterCalls, 0);
+});
