@@ -916,3 +916,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round640 — notification outbox hostile-error classification (28 December 2026)
 - [Round640 report](./ROUND640_NOTIFICATION_OUTBOX_HOSTILE_ERROR_CLASSIFICATION_2026-12-28.md) — records PR #864, exact-head and post-merge checks, safe classification of hostile thrown values, and the remaining notification/runtime release boundary.
+
+
+## Round641 — data-rights reviewer error classification (28 December 2026)
+- [Round641 report](./ROUND641_DATA_RIGHTS_REVIEW_ERROR_BRANDING_2026-12-28.md) — records PR #866, hostile thrown-object error classification, exact-head verification, post-merge check status and the remaining backend privacy workflow boundary.
