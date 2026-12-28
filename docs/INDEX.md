@@ -932,3 +932,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round644 — notification outbox worker hostile error classification (28 December 2026)
 - [Round644 report](./ROUND644_NOTIFICATION_OUTBOX_WORKER_ERROR_BRANDING_2026-12-28.md) — records PR #872, hostile worker record reflection handling, exact-head verification, pending post-merge checks and operational limitations.
+
+
+## Round645 — data-rights model error normalization (28 December 2026)
+- [Round645 report](./ROUND645_DATA_RIGHTS_MODEL_ERROR_NORMALIZATION_2026-12-28.md) — records PR #874, exact-head checks, pending post-merge verification and data-rights implementation limitations.
