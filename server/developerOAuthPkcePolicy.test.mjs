@@ -74,6 +74,7 @@ test("verifies the exact S256 verifier and rejects wrong or malformed verifiers"
   assert.equal(verifyPkceCodeVerifier("a".repeat(42), challenge), false);
   assert.equal(verifyPkceCodeVerifier("a".repeat(129), challenge), false);
   assert.equal(verifyPkceCodeVerifier(verifier, "x".repeat(42)), false);
-  assert.equal(verifyPkceCodeVerifier(verifier, "x".repeat(43)), false);\n  assert.equal(verifyPkceCodeVerifier(verifier, challenge.slice(0, -1) + "N"), false);
+  assert.equal(verifyPkceCodeVerifier(verifier, "x".repeat(43)), false);
+  assert.equal(verifyPkceCodeVerifier(verifier, challenge.slice(0, -1) + "N"), false);
   assert.equal(verifyPkceCodeVerifier(null, challenge), false);
 });
