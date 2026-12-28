@@ -948,3 +948,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round648 — erasure model error normalization (28 December 2026)
 - [Round648 report](./ROUND648_ERASURE_MODEL_ERROR_NORMALIZATION_2026-12-28.md) — records PR #879, model middleware hardening, exact-head verification and post-merge check status.
+
+
+## Round649 — erasure preview array descriptor guards (28 December 2026)
+- [Round649 report](./ROUND649_ERASURE_PREVIEW_ARRAY_DESCRIPTOR_GUARDS_2026-12-28.md) — records PR #881, descriptor-based array and Date-brand validation, exact-head verification and post-merge check status.
