@@ -39,7 +39,7 @@ export function assertPkceAuthorizationRequest(input) {
   if (request.codeChallengeMethod !== "S256") {
     throw new Error("OAUTH_PKCE_S256_REQUIRED");
   }
-  if (typeof request.codeChallenge !== "string" || !CHALLENGE_PATTERN.test(request.codeChallenge)) {
+  if (!isCanonicalChallenge(request.codeChallenge)) {
     throw new TypeError("OAUTH_PKCE_CHALLENGE_INVALID");
   }
   if (typeof request.state !== "string" || !STATE_PATTERN.test(request.state)) {
@@ -56,7 +56,7 @@ export function assertPkceAuthorizationRequest(input) {
 /** Compare a submitted verifier to a previously stored S256 challenge. */
 export function verifyPkceCodeVerifier(verifier, expectedChallenge) {
   if (typeof verifier !== "string" || !VERIFIER_PATTERN.test(verifier) ||
-      typeof expectedChallenge !== "string" || !CHALLENGE_PATTERN.test(expectedChallenge)) {
+      !isCanonicalChallenge(expectedChallenge)) {
     return false;
   }
   const actual = createHash("sha256").update(verifier, "ascii").digest();
