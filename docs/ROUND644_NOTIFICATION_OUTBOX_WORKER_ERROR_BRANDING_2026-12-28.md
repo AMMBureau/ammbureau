@@ -23,16 +23,14 @@ Exact PR head `90cf617031a5c38c1f36a0027423211248564103` passed:
 
 ## Post-merge verification
 
-Post-merge checks were queued at report preparation on `43ebc52206c8e6904fdbc08e7c98bb6a0c86d03e` and are pending confirmation:
+All six post-merge checks on `43ebc52206c8e6904fdbc08e7c98bb6a0c86d03e` completed successfully:
 
 - Notification outbox worker policy.
 - Notification outbox lifecycle policy.
-- Frontend build.
-- Tenant isolation/privacy contracts.
+- Frontend dependency installation, type-check/build and contract tests.
+- Tenant isolation/privacy contract tests.
 - Recovery documentation invariants.
 - Round118/Round123 recovery artifact integrity.
-
-Do not treat queued or in-progress checks as passed.
 
 ## Scope and limitations
 
