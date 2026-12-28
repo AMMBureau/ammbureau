@@ -16,6 +16,14 @@ const ASSESSMENT_FIELDS = new Set([
   "consentStatus", "consentScope", "consentRevoked", "consentRecordId", "consentNoticeVersion", "consentCapturedAt",
 ]);
 const CONTEXT_FIELDS = new Set(["actorTenantId", "authenticatedActorId", "now"]);
+const POLICY_ERROR_CODES = new WeakMap();
+
+function policyError(code) {
+  const error = new TypeError(code);
+  POLICY_ERROR_CODES.set(error, code);
+  return error;
+}
+
 const REQUIRED_EVIDENCE = Object.freeze([
   "legalAssessmentId",
   "recipientContractId",
@@ -25,20 +33,22 @@ const REQUIRED_EVIDENCE = Object.freeze([
 
 function plainRecord(value, code) {
   try {
-    if (!value || typeof value !== "object" || Array.isArray(value)) throw new TypeError(code);
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw policyError(code);
     const prototype = Object.getPrototypeOf(value);
-    if (prototype !== Object.prototype && prototype !== null) throw new TypeError(code);
+    if (prototype !== Object.prototype && prototype !== null) throw policyError(code);
     const snapshot = Object.create(null);
     for (const key of Reflect.ownKeys(value)) {
-      if (typeof key !== "string") throw new TypeError(code);
+      if (typeof key !== "string") throw policyError(code);
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
-      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw policyError(code);
       Object.defineProperty(snapshot, key, { value: descriptor.value, enumerable: true, writable: false, configurable: false });
     }
     return snapshot;
   } catch (error) {
-    if (error instanceof TypeError && error.message === code) throw error;
-    throw new TypeError(code);
+    // WeakMap lookup does not inspect a thrown object. In particular, never
+    // use instanceof, .message, or other property reads on hostile Proxy errors.
+    if (POLICY_ERROR_CODES.get(error) === code) throw error;
+    throw policyError(code);
   }
 }
 
