@@ -8,6 +8,6 @@
 			</property>
 		</properties>
 	</rule>
-	<file>ammb-woocommerce</file>
+	<file>ammb-for-woocommerce</file>
 	<arg name="extensions" value="php" />
 </ruleset>
