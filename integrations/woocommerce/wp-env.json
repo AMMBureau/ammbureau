@@ -3,6 +3,12 @@
   "core": null,
   "phpVersion": "8.3",
   "testsEnvironment": false,
+  "config": {
+    "WP_DEBUG": false,
+    "WP_DEBUG_DISPLAY": false,
+    "WP_MEMORY_LIMIT": "512M",
+    "WP_MAX_MEMORY_LIMIT": "512M"
+  },
   "plugins": [],
   "mappings": {
     "wp-content/ammb-woocommerce-tests": "./tests"
