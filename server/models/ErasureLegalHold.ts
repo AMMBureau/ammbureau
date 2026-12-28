@@ -25,8 +25,9 @@ ErasureLegalHoldSchema.pre('validate', function (this: any) {
       releasedAt: this.releasedAt,
       releaseReason: this.releaseReason,
     });
-  } catch (error) {
-    this.invalidate('active', error instanceof Error ? error.message : 'Legal-hold lifecycle evidence is invalid.');
+  } catch {
+    // Do not inspect thrown values: hostile Proxy errors can execute secondary traps.
+    this.invalidate('active', 'Legal-hold lifecycle evidence is invalid.');
   }
 });
 ErasureLegalHoldSchema.index({ tenantId: 1, targetType: 1, targetId: 1, active: 1 });
@@ -34,7 +35,10 @@ ErasureLegalHoldSchema.index({ tenantId: 1, targetType: 1, targetId: 1, active: 
 for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
   ErasureLegalHoldSchema.pre(operation, function (this: any) {
     try { assertNoLegalHoldLifecycleQueryUpdate(this.getUpdate()); }
-    catch (error) { throw new Error(error instanceof Error ? error.message : 'LEGAL_HOLD_QUERY_UPDATE_FORBIDDEN'); }
+    catch {
+      // Normalize without reading attacker-controlled error prototypes or properties.
+      throw new Error('LEGAL_HOLD_QUERY_UPDATE_FORBIDDEN');
+    }
   });
 }
 for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {

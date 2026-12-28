@@ -69,3 +69,13 @@ test("legal-hold model guards legacy update query middleware", async () => {
   assert.match(source, /for \(const operation of \['update', 'updateOne', 'updateMany', 'findOneAndUpdate'\] as const\)/);
   assert.match(source, /assertNoLegalHoldLifecycleQueryUpdate\(this\.getUpdate\(\)\)/);
 });
+
+
+test("legal-hold model middleware never inspects thrown error objects", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./models/ErasureLegalHold.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /error\s+instanceof\s+Error/);
+  assert.doesNotMatch(source, /error\.message/);
+  assert.match(source, /catch\s*\{[\s\S]*?Legal-hold lifecycle evidence is invalid\./);
+  assert.match(source, /catch\s*\{[\s\S]*?LEGAL_HOLD_QUERY_UPDATE_FORBIDDEN/);
+});
