@@ -277,3 +277,28 @@ test("lifecycle validation normalizes hostile and revoked Proxy reflection failu
     (error) => error instanceof TypeError && error.message === "NOTIFICATION_OUTBOX_LIFECYCLE_RECORD_INVALID",
   );
 });
+
+
+test("nested outbox query array validation reads length through its own data descriptor", () => {
+  let getCalls = 0;
+  const values = new Proxy(["one", { label: "two" }], {
+    get(target, property, receiver) {
+      getCalls += 1;
+      if (property === "length") throw new Error("array length getter must not execute");
+      return Reflect.get(target, property, receiver);
+    },
+  });
+  assert.equal(assertNoNotificationOutboxLifecycleQueryUpdate({ $set: { tags: values } }), true);
+  assert.equal(getCalls, 0);
+
+  const sparse = [];
+  sparse.length = 2;
+  const sparseProxy = new Proxy(sparse, {
+    get() { getCalls += 1; throw new Error("array getter must not execute"); },
+  });
+  assert.throws(
+    () => assertNoNotificationOutboxLifecycleQueryUpdate({ $set: { tags: sparseProxy } }),
+    /OUTBOX_UPDATE_ACCESSOR_INVALID/,
+  );
+  assert.equal(getCalls, 0);
+});
