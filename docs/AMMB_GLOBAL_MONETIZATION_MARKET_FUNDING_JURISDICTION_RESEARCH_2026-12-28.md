@@ -189,3 +189,31 @@ This is a material expansion of the initial architecture, but it is **not the de
 **Production gate:** no ROI-bearing product or wallet payout may be enabled until the operating entity, instrument, jurisdictional legal opinions, tax/accounting policy, authorised provider, AML/KYC and sanctions controls, wallet verification, treasury segregation, audit trail, incident recovery and independent acceptance tests are approved.
 
 **Research completeness:** Phase 1 global desk research only. Country coverage is illustrative and incomplete; no claim of worldwide legal coverage, market validation or investment readiness is made.
+
+
+## 11. Contract-specific cash waterfall and ROI metrics
+
+The agreement must select one economic basis. Do not mix revenue share, profit share, principal repayment and ROI in a single ambiguous field.
+
+For a **project cash-participation agreement**, a candidate period waterfall is:
+
+`EligibleCash = CollectedEligibleRevenue - Refunds - Chargebacks - IndirectTaxes - PaymentAndFXCosts - DirectProjectCosts - ApprovedAttributableCosts - ContractuallyRequiredReserves`
+
+`DistributableCash = max(0, EligibleCash - PriorPeriodLossCarryForward)`
+
+`PartnerDistribution = min(DistributableCash × ContractualShare, RemainingContractCap)`
+
+This is only appropriate where the signed contract explicitly permits these deductions and the accounting policy defines each item. For a pure gross-receipts revenue-share, direct operating costs may not be deductible; for profit share, recognised expenses and reserves are relevant. The formula must match the legal instrument, not be selected opportunistically by the calculator.
+
+For a conventional partner cash-on-cash report, separately disclose:
+- Capital contributed and dates.
+- Principal returned and dates.
+- Profit distributions and dates.
+- Fees, taxes and withholding.
+- Outstanding contractual principal, if any.
+- Cumulative realised ROI, with its exact numerator and denominator.
+- IRR/XIRR only from actual dated cash flows and with clear sign convention.
+- Any unrealised forecast as a separate scenario, never as paid or earned entitlement.
+
+For a portfolio with multiple partners, the total allocations for a project-period must not exceed the legally distributable pool. Restricted grant funds, sponsorship advances, member subscription receipts and unrelated project cash must never be used to manufacture an investor payout. A negative/zero distributable pool produces no profit-share distribution unless a separately reviewed contract provides otherwise.
+
