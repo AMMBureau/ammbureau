@@ -23,25 +23,33 @@ const EVIDENCE_REF = /^[A-Za-z0-9._:-]{8,128}$/;
 function readOwnDataProperty(record, key) {
   const descriptor = Object.getOwnPropertyDescriptor(record, key);
   if (!descriptor || !Object.hasOwn(descriptor, 'value') || descriptor.enumerable !== true) {
-    throw new TypeError(`Each account-integrity signal requires an own data property: ${key} (enumerable required).`);
+    throw signalRecordValidationError(`Each account-integrity signal requires an own data property: ${key} (enumerable required).`);
   }
   return descriptor.value;
+}
+
+const SIGNAL_RECORD_VALIDATION_ERRORS = new WeakSet();
+
+function signalRecordValidationError(message) {
+  const error = new TypeError(message);
+  SIGNAL_RECORD_VALIDATION_ERRORS.add(error);
+  return error;
 }
 
 function snapshotSignalRecord(value) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value)) {
-      throw new TypeError("Each account-integrity signal must be an object.");
+      throw signalRecordValidationError("Each account-integrity signal must be an object.");
     }
     const prototype = Object.getPrototypeOf(value);
     if (prototype !== Object.prototype && prototype !== null) {
-      throw new TypeError("Each account-integrity signal must be a plain record.");
+      throw signalRecordValidationError("Each account-integrity signal must be a plain record.");
     }
     const allowed = new Set(["code", "corroborated", "evidenceRef"]);
     const keys = Reflect.ownKeys(value);
     for (const key of keys) {
       if (typeof key !== "string" || !allowed.has(key)) {
-        throw new TypeError("Each account-integrity signal has unknown fields.");
+        throw signalRecordValidationError("Each account-integrity signal has unknown fields.");
       }
     }
     const snapshot = Object.create(null);
@@ -59,8 +67,8 @@ function snapshotSignalRecord(value) {
     }
     return snapshot;
   } catch (error) {
-    if (error instanceof TypeError && typeof error.message === "string" &&
-        error.message.startsWith("Each account-integrity signal")) throw error;
+    if (error && (typeof error === "object" || typeof error === "function") &&
+        SIGNAL_RECORD_VALIDATION_ERRORS.has(error)) throw error;
     throw new TypeError("Each account-integrity signal must be a plain record.");
   }
 }
