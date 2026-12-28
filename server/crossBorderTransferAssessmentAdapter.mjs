@@ -64,7 +64,7 @@ function snapshotTransferEdges(value) {
     }
     for (const key of keys) {
       if (key === "length") continue;
-      if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length) {
+      if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length) {
         throw new TypeError("INVALID_TRANSFER_ONWARD_EDGES");
       }
     }
