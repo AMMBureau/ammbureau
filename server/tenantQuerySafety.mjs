@@ -173,7 +173,7 @@ function inspectTenantUpdate(update) {
 }
 
 
-const PROHIBITED_QUERY_OPERATORS = new Set(['$where']);
+const PROHIBITED_QUERY_OPERATORS = new Set(['$where', '$function', '$accumulator']);
 
 /**
  * Reject malformed/accessor-backed query filters before Mongoose inspects them.
