@@ -17,7 +17,7 @@ function safeArrayShape(value){
      !Number.isSafeInteger(lengthDescriptor.value)||lengthDescriptor.value<0)return null;
   const length=lengthDescriptor.value;
   const keys=Reflect.ownKeys(value);
-  if(keys.length!==length+1||!keys.includes("length")||
+  if(!keys.includes("length")||
      !keys.every(key=>key==="length"||(typeof key==="string"&&/^(0|[1-9]\d*)$/.test(key)&&Number(key)<length)))return null;
   return {length};
  }catch{return null;}
