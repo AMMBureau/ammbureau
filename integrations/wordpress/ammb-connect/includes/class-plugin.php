@@ -243,6 +243,9 @@ final class Plugin {
 		}
 
 		$value = trim( $value );
+		if ( 1 !== preg_match( '//u', $value ) ) {
+			return $fallback;
+		}
 		if ( '' === $value || strlen( $value ) > $max_bytes || 1 === preg_match( '/[\p{Cc}\x{061C}\x{200E}\x{200F}\x{202A}-\x{202E}\x{2066}-\x{2069}\p{Zl}\p{Zp}]/u', $value ) ) {
 			return $fallback;
 		}
