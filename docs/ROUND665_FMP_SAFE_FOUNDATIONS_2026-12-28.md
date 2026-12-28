@@ -3,12 +3,14 @@
 ## Execution baseline
 
 - Repository: `AMMBureau/ammbureau`
-- Base: `main` at `4933dbdf3ca6382890df858b753ea7b7a1f2bd45`
+- Initial base: `4933dbdf3ca6382890df858b753ea7b7a1f2bd45`
 - Work branch: `feature/fmp-safe-foundations-round665`
+- Merged PR: [#913](https://github.com/AMMBureau/ammbureau/pull/913)
+- Merge commit: `3eb72d556c7ed924f67e8b71b3c453964ca5c8d5`
 - Scope: isolated, pure policy primitives and Node test coverage for issue #910.
 - No production configuration, partner records, personal data, credentials, wallet destinations, provider connections or funds were accessed or changed.
 
-## Implemented on the feature branch
+## Implemented and merged
 
 1. `server/partnerSupportPackagePolicy.mjs`
    - Separates donation, grant, sponsorship, in-kind and recoverable-grant classification.
@@ -27,6 +29,7 @@
 3. `server/roiShadowCalculationPolicy.mjs`
    - Implements deterministic capped revenue-share accrual arithmetic in integer minor units.
    - Explicitly labels results `synthetic_shadow_only` and always returns `payoutInstructionCreated: false`.
+   - Uses exact `BigInt` multiplication/division for accrual calculations and rejects unsafe output overflow.
    - Rejects invalid currency, rate, amounts and untrusted record shapes.
    - It does not calculate an approved investment return, determine eligible receipts, create a payable, or initiate a transfer.
 
@@ -34,16 +37,28 @@
    - `server/partnerSupportPackagePolicy.test.mjs`
    - `server/financeLedgerPolicy.test.mjs`
    - `server/roiShadowCalculationPolicy.test.mjs`
+   - Includes a near-`Number.MAX_SAFE_INTEGER` exact-arithmetic regression test.
 
-## Verification status
+5. Added `.github/workflows/fmp-policy-tests.yml` to run the three focused Node test files on relevant pushes and pull requests.
 
-- Source and tests are committed to the isolated branch.
-- Added `.github/workflows/fmp-policy-tests.yml` to run the three focused Node test files on every relevant push and pull request.
-- Replaced floating-point intermediate multiplication in the shadow calculator with exact `BigInt` integer arithmetic and added a near-maximum-safe-integer regression test.
-- Exact-head FMP policy CI was triggered after these changes; result remains pending until GitHub Actions completes.
-- No test pass is claimed until the exact-head workflow reports success.
-- No live route, database persistence, authenticated partner portal, double-entry posting, independent audit, or payout adapter has been implemented in this slice.
+## Exact-head verification and merge
+
+All five checks on PR #913 head `1c243a2d17a65787f525a8eae826c93fcda96cc1` completed successfully:
+- Round118 and Round123 recovery artifact integrity — success.
+- Tenant isolation and privacy contract tests — success.
+- Frontend build — success.
+- FMP policy tests — success.
+- Recovery documentation invariants — success.
+
+PR #913 was squash-merged. Merge commit: `3eb72d556c7ed924f67e8b71b3c453964ca5c8d5`.
+
+## Remaining FMP work and safety boundary
+
+- No live route, database persistence, authenticated partner portal, double-entry posting, independent audit/outbox, or payout adapter has been implemented in this slice.
 - FMP remains non-operational and synthetic-only. ROI-bearing products, partner wallet registration, custody, provider payout activation and automated payments remain **NO-GO**.
+- Issue #910 remains open for the full FMP foundation, integration and acceptance work.
+- Phase 2 legal, tax, market, provider, funder and Sharia validation remains open under issue #911.
+- No production configuration, secrets, partner funds, investor solicitation or payout action was performed.
 
 ## Parallel work still outstanding
 
@@ -60,4 +75,4 @@
 
 ## Acceptance and release decision
 
-This is a bounded implementation slice, not completion of issue #910 or the wider engineering programme. Merge only after exact-head tests and review. Production remains **NO-GO**; no production deployment, destructive cleanup, real funds, investor solicitation, secrets or wallet payouts are authorized by this change.
+This is a bounded implementation slice, not completion of issue #910 or the wider engineering programme. Production remains **NO-GO**.
