@@ -86,7 +86,7 @@ wp_set_current_user( $admin_id );
 \AMMB\WooCommerce\Plugin::register_admin_page();
 $registered = false;
 foreach ( isset( $submenu['woocommerce'] ) ? $submenu['woocommerce'] : array() as $item ) {
-	if ( isset( $item[2] ) && 'ammb-woocommerce' === $item[2] ) {
+	if ( isset( $item[2] ) && 'ammb-for-woocommerce' === $item[2] ) {
 		$registered = true;
 		break;
 	}
