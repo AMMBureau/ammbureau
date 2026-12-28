@@ -1,3 +1,13 @@
+# Round631 — Developer Platform OAuth redirect URI Unicode controls — 27 December 2026
+
+- PR #844 merged as `5f1f2f4bec142ff4e9edafb6243b0967128ab309`; redirect URI validation rejects C1, bidi and Unicode line/paragraph controls while retaining precise Unicode compatibility.
+- All six exact-head checks passed: developer application policy (52202859411, 52202851377), frontend build (52202859326), tenant/privacy, recovery artifact integrity and documentation invariants (52202859336).
+- This is policy hardening only. Authenticated OAuth endpoints, persistence, credential issuance, MAC vault integration and production approval remain outstanding. Production remains **NO-GO**.
+
+See [Round631 Developer Platform redirect URI Unicode controls](./ROUND631_DEVELOPER_REDIRECT_URI_UNICODE_CONTROLS_2026-12-27.md).
+
+---
+
 # Round630 — provider webhook expired-lease recovery — 27 December 2026
 
 - PR #843 merged as `c8ecbb4d91e1c7faa5c44d32609caeea0d7feb2e`.
