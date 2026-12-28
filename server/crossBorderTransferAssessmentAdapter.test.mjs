@@ -373,3 +373,34 @@ test("uses the immutable nested-consent descriptor snapshot for every consent re
   assert.equal(mapped.consentStatus, "valid");
   assert.equal(statusDescriptorReads, 1);
 });
+
+
+test("snapshots onward-transfer arrays before validation and count checks", () => {
+  const value = snapshot();
+  let lengthReads = 0;
+  const target = [];
+  const changingEdges = new Proxy(target, {
+    get(object, key, receiver) {
+      if (key === "length") {
+        lengthReads += 1;
+        if (lengthReads > 1) throw new Error("untrusted length read");
+      }
+      return Reflect.get(object, key, receiver);
+    },
+  });
+  value.onwardTransfers = changingEdges;
+  const mapped = toCrossBorderTransferPolicyAssessment(value);
+  assert.equal(mapped.onwardTransfersApproved, true);
+  assert.equal(lengthReads, 0);
+});
+
+test("rejects hostile onward-transfer array reflection with a stable fail-closed error", () => {
+  const value = snapshot();
+  value.onwardTransfers = new Proxy([], {
+    ownKeys() { throw new Error("hostile ownKeys"); },
+  });
+  assert.throws(
+    () => toCrossBorderTransferPolicyAssessment(value),
+    /INVALID_TRANSFER_ONWARD_EDGES/,
+  );
+});
