@@ -35,6 +35,8 @@ on:
       - 'server/lifecycleQueryUpdatePolicy.test.mjs'
       - 'server/notificationOutboxLifecyclePolicy.mjs'
       - 'server/notificationOutboxLifecyclePolicy.test.mjs'
+      - 'server/demoDataCleanupInventoryPolicy.mjs'
+      - 'scripts/demo-data-cleanup-inventory-tests.mjs'
       - 'scripts/wali-relationship-expiry-model-tests.mjs'
       - '.github/workflows/tenant-query-safety.yml'
   push:
@@ -75,6 +77,8 @@ on:
       - 'server/lifecycleQueryUpdatePolicy.test.mjs'
       - 'server/notificationOutboxLifecyclePolicy.mjs'
       - 'server/notificationOutboxLifecyclePolicy.test.mjs'
+      - 'server/demoDataCleanupInventoryPolicy.mjs'
+      - 'scripts/demo-data-cleanup-inventory-tests.mjs'
       - 'scripts/wali-relationship-expiry-model-tests.mjs'
       - '.github/workflows/tenant-query-safety.yml'
 permissions:
@@ -108,4 +112,5 @@ jobs:
           server/dataRightsLifecyclePolicy.test.mjs
           server/lifecycleQueryUpdatePolicy.test.mjs
           server/notificationOutboxLifecyclePolicy.test.mjs
+          scripts/demo-data-cleanup-inventory-tests.mjs
           frontend/src/discoveryEligibilityPolicy.test.mjs
