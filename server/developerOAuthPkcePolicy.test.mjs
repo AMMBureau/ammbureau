@@ -27,7 +27,7 @@ test("rejects plain, missing and unsupported PKCE methods", () => {
 });
 
 test("rejects malformed challenges and missing or weak state", () => {
-  for (const value of ["", "abc", "x".repeat(42), "x".repeat(44), "a".repeat(43) + "=", "a".repeat(42) + "+"]) {
+  for (const value of ["", "abc", "x".repeat(42), "x".repeat(44), "a".repeat(43) + "=", "a".repeat(42) + "+"]) {\n  const nonCanonical = challenge.slice(0, -1) + "N";\n  assert.notEqual(Buffer.from(nonCanonical, "base64url").toString("base64url"), nonCanonical);\n  assert.throws(() => assertPkceAuthorizationRequest(request({ codeChallenge: nonCanonical })), /CHALLENGE_INVALID/);\n
     assert.throws(() => assertPkceAuthorizationRequest(request({ codeChallenge: value })), /CHALLENGE_INVALID/);
   }
   for (const state of ["", "short", "has space in it!!", "line\nbreak-state", "x".repeat(513)]) {
@@ -71,6 +71,6 @@ test("verifies the exact S256 verifier and rejects wrong or malformed verifiers"
   assert.equal(verifyPkceCodeVerifier("a".repeat(42), challenge), false);
   assert.equal(verifyPkceCodeVerifier("a".repeat(129), challenge), false);
   assert.equal(verifyPkceCodeVerifier(verifier, "x".repeat(42)), false);
-  assert.equal(verifyPkceCodeVerifier(verifier, "x".repeat(43)), false);
+  assert.equal(verifyPkceCodeVerifier(verifier, "x".repeat(43)), false);\n  assert.equal(verifyPkceCodeVerifier(verifier, challenge.slice(0, -1) + "N"), false);
   assert.equal(verifyPkceCodeVerifier(null, challenge), false);
 });
