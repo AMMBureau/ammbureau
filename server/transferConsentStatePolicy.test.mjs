@@ -158,3 +158,38 @@ test("rejects control characters in transfer-consent revocation actors", () => {
     }), /TRANSFER_CONSENT_REVOKER_INVALID/);
   }
 });
+
+
+test("rejects C1 controls, bidi formatting controls and Unicode line separators in revocation actors", () => {
+  const invalidActors = [
+    "privacy" + String.fromCharCode(0x0085) + "officer",
+    "privacy" + String.fromCharCode(0x009f) + "officer",
+    "privacy" + String.fromCharCode(0x061c) + "officer",
+    "privacy" + String.fromCharCode(0x200e) + "officer",
+    "privacy" + String.fromCharCode(0x202e) + "officer",
+    "privacy" + String.fromCharCode(0x2066) + "officer",
+    "privacy" + String.fromCharCode(0x2069) + "officer",
+    "privacy" + String.fromCharCode(0x2028) + "officer",
+    "privacy" + String.fromCharCode(0x2029) + "officer",
+  ];
+  for (const revokedBy of invalidActors) {
+    assert.throws(() => assertTransferConsentLifecycle({
+      ...valid(),
+      status: "revoked",
+      revokedAt: "2026-12-04T00:00:00.000Z",
+      revokedBy,
+      assessmentStatus: "revoked",
+    }), /TRANSFER_CONSENT_REVOKER_INVALID/);
+  }
+});
+
+test("preserves legitimate zero-width joiners in revocation actor identifiers", () => {
+  const revokedBy = "privacy" + String.fromCharCode(0x200d) + "officer";
+  assert.equal(assertTransferConsentLifecycle({
+    ...valid(),
+    status: "revoked",
+    revokedAt: "2026-12-04T00:00:00.000Z",
+    revokedBy,
+    assessmentStatus: "revoked",
+  }), true);
+});
