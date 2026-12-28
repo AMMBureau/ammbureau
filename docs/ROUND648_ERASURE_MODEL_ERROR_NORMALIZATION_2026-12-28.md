@@ -22,7 +22,15 @@ Exact PR head `5bfb175fe3a60dcc5a06d7cc1357f5698bf48c43` passed:
 
 ## Post-merge verification
 
-Post-merge checks were queued at report preparation on `75f87144008b4456381db14493753483e71017a8`. They must be confirmed before being marked passed. Do not treat queued or in-progress checks as passed.
+All seven post-merge check groups on `75f87144008b4456381db14493753483e71017a8` completed successfully:
+
+- Erasure safeguard policy and model-hook workflow.
+- Lifecycle model legacy-update guards.
+- Tenant-query safety.
+- Frontend build and contracts.
+- Tenant isolation/privacy contracts.
+- Recovery documentation invariants.
+- Round118/Round123 recovery artifact integrity.
 
 ## Scope and limitations
 
