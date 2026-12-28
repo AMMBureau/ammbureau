@@ -417,6 +417,9 @@ test('tenant query filters accept ordinary nested filters and supported scalar v
 
 test('tenant query filters reject JavaScript execution and malformed arrays', () => {
   assert.equal(hasUnsafeTenantFilter({ $where: 'this.tenantId == tenantId' }), true);
+  assert.equal(hasUnsafeTenantFilter({ $expr: { $function: { body: 'function() { return true; }', args: [], lang: 'js' } } }), true);
+  assert.equal(hasUnsafeTenantFilter({ $expr: { $accumulator: { init: 'function() {}', accumulate: 'function() {}', lang: 'js', args: [] } } }), true);
+  assert.equal(hasUnsafeTenantFilter({ $expr: { $eq: ['$tenantId', 'tenant-a'] } }), false);
   const sparse = []; sparse.length = 1;
   assert.equal(hasUnsafeTenantFilter({ age: { $in: sparse } }), true);
   const accessorArray = [];
