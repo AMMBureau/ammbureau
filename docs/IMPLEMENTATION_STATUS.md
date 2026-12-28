@@ -1,3 +1,14 @@
+# Round632 — AMMB Connect public-text Unicode controls — 27 December 2026
+
+- PR #848 merged as `b8782e6b7da7b99d0b30837aef976cf617425fab`; public shortcode/block text normalization rejects C1, bidi and Unicode line/paragraph controls while preserving U+200D.
+- All exact-head checks passed: PHP 7.4/8.2/8.3/8.4/8.5/8.6, disposable WordPress runtime, tenant/privacy contracts, recovery documentation invariants and Round118/Round123 artifact integrity (runs 52203128756 and 52203128743).
+- Post-merge PHP/privacy/recovery/artifact checks passed; post-merge WordPress runtime job remained in progress at report time.
+- This is a local connector text safeguard only. Account linking, authenticated API, synchronization, multisite and accessibility/localization acceptance remain outstanding. Production remains **NO-GO**.
+
+See [Round632 AMMB Connect public-text Unicode controls](./ROUND632_WORDPRESS_PUBLIC_TEXT_UNICODE_CONTROLS_2026-12-27.md).
+
+---
+
 # Round631 — Developer Platform OAuth redirect URI Unicode controls — 27 December 2026
 
 - PR #844 merged as `5f1f2f4bec142ff4e9edafb6243b0967128ab309`; redirect URI validation rejects C1, bidi and Unicode line/paragraph controls while retaining precise Unicode compatibility.
