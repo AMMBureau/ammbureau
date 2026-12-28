@@ -1232,3 +1232,12 @@ See [Round610 whole-ecosystem report](./ROUND610_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH
 ## Round648 — erasure model error normalization — 28 December 2026
 
 [Round648 report](./ROUND648_ERASURE_MODEL_ERROR_NORMALIZATION_2026-12-28.md) records PR #879, merged at `75f87144008b4456381db14493753483e71017a8`. ErasurePlan and ErasureLegalHold Mongoose lifecycle/query middleware no longer inspect caught values with `instanceof Error` or `.message`; stable generic messages normalize hostile thrown values. Exact-head erasure safeguards, lifecycle model guards, tenant query, frontend, tenant/privacy and recovery checks passed. All seven post-merge check groups subsequently completed successfully: erasure safeguard policy/model hook, lifecycle model guards, tenant-query safety, frontend build, tenant/privacy contracts, recovery documentation invariants and Round118/Round123 recovery artifact integrity. Erasure remains preview-only; no executor or live legal-hold/backup workflow is claimed.
+
+
+# Round649 — erasure preview array descriptor and Date-brand guards — 28 December 2026
+
+- PR #881 merged as `5df49d9d3da0fe432b20d58736051826aae2dde9`; approval and query-update arrays use own length descriptors, and Date validation uses intrinsic brand checks to avoid Proxy get/prototype traps.
+- Exact-head erasure safeguard, lifecycle model guards, frontend, tenant/privacy and recovery governance checks passed.
+- Post-merge checks were queued at report preparation and require confirmation. Erasure remains preview-only; no executor or operational data-rights workflow is claimed.
+
+See [Round649 erasure preview array descriptor guards](./ROUND649_ERASURE_PREVIEW_ARRAY_DESCRIPTOR_GUARDS_2026-12-28.md).
