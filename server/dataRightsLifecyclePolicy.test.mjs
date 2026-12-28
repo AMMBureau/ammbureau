@@ -220,3 +220,32 @@ test("rejects revoked Proxy Date evidence without leaking reflection exceptions"
     /DATA_RIGHTS_REVIEWER_TIMESTAMP_PAIR_REQUIRED/,
   );
 });
+
+
+test("rejects C1 controls, bidi format controls and Unicode line separators in lifecycle identities", () => {
+  const values = [
+    "identity" + String.fromCharCode(0x0085) + "-1",
+    "identity" + String.fromCharCode(0x009f) + "-1",
+    "identity" + String.fromCharCode(0x200e) + "-1",
+    "identity" + String.fromCharCode(0x202e) + "-1",
+    "identity" + String.fromCharCode(0x2066) + "-1",
+    "identity" + String.fromCharCode(0x2069) + "-1",
+    "identity" + String.fromCharCode(0x2028) + "-1",
+    "identity" + String.fromCharCode(0x2029) + "-1",
+  ];
+  for (const field of ["accountId", "reviewedBy", "approvedBy"]) {
+    for (const value of values) {
+      const record = {
+        ...base(),
+        status: "approved",
+        ...review(),
+        ...approval(),
+        [field]: value,
+      };
+      assert.throws(
+        () => assertDataRightsLifecycle(record),
+        new RegExp(`DATA_RIGHTS_IDENTITY_INVALID:${field}`),
+      );
+    }
+  }
+});

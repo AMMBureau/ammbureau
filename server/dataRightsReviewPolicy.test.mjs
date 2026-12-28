@@ -181,3 +181,25 @@ test("normalizes revoked Proxy objects thrown by hostile reflection traps", () =
     );
   }
 });
+
+
+test("rejects C1 controls, bidi format controls and Unicode line separators in reviewer identities", () => {
+  const values = [
+    "reviewer" + String.fromCharCode(0x0085) + "-1",
+    "reviewer" + String.fromCharCode(0x009f) + "-1",
+    "reviewer" + String.fromCharCode(0x200e) + "-1",
+    "reviewer" + String.fromCharCode(0x202e) + "-1",
+    "reviewer" + String.fromCharCode(0x2066) + "-1",
+    "reviewer" + String.fromCharCode(0x2069) + "-1",
+    "reviewer" + String.fromCharCode(0x2028) + "-1",
+    "reviewer" + String.fromCharCode(0x2029) + "-1",
+  ];
+  for (const field of ["actorAccountId", "subjectAccountId", "actorTenantId", "requestTenantId"]) {
+    for (const value of values) {
+      assert.throws(
+        () => assertIndependentDataRightsReviewer({ ...valid(), [field]: value }),
+        new RegExp(`DATA_RIGHTS_REVIEW_ID_INVALID:${field}`),
+      );
+    }
+  }
+});
