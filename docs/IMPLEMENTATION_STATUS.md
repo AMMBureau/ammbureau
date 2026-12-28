@@ -1,3 +1,13 @@
+# Round635 — Developer Platform decoded OAuth redirect Unicode controls — 27 December 2026
+
+- PR #853 merged as `f77147fa2e2877046ff3d12fe8d019c712062c67`; OAuth redirect validation checks decoded paths for C0/C1, bidi and Unicode line/paragraph controls and rejects malformed percent-encoded UTF-8.
+- All six exact-head checks passed: developer application policy (52204074564, 52204086104), frontend build (52204086101), tenant/privacy, recovery documentation invariants and Round118/Round123 artifact integrity (52204086092).
+- This is policy hardening only. Authenticated OAuth endpoints, persistence, credential issuance, MAC vault integration and production approval remain outstanding. Production remains **NO-GO**.
+
+See [Round635 Developer Platform decoded redirect Unicode controls](./ROUND635_DEVELOPER_REDIRECT_DECODED_UNICODE_CONTROLS_2026-12-27.md).
+
+---
+
 # Round633 — WooCommerce store-origin Unicode controls — 27 December 2026
 
 - PR #849 merged as `3e4c36e7dd96ea97c0c456cb8804dbfa58adc08e`; trusted store and provider source origins reject C1, bidi and Unicode line/paragraph controls.
