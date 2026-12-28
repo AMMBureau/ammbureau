@@ -34,15 +34,16 @@ jobs:
           tools: composer:v2
           coverage: none
 
+      - name: Configure Composer plugin permissions
+        run: composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+
       - name: Install pinned PHPCS and WordPress Coding Standards
         run: |
           composer global require --no-interaction --no-progress \
-            squizlabs/php_codesniffer:3.10.2 \
-            wp-coding-standards/wpcs:3.1.0
-          echo "$(composer global config bin-dir --absolute)" >> "$GITHUB_PATH"
-          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
-          composer global require --no-interaction --no-progress \
+            squizlabs/php_codesniffer:3.13.6 \
+            wp-coding-standards/wpcs:3.4.1 \
             dealerdirect/phpcodesniffer-composer-installer:1.0.0
+          echo "$(composer global config bin-dir --absolute)" >> "$GITHUB_PATH"
 
       - name: Verify standards installation
         run: phpcs -i
