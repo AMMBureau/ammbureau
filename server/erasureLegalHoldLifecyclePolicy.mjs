@@ -1,17 +1,25 @@
+const POLICY_ERRORS = new WeakMap();
+
+function policyError(code) {
+  const error = new TypeError(code);
+  POLICY_ERRORS.set(error, code);
+  return error;
+}
+
 const FIELDS = Object.freeze(["active","createdAt","expiresAt","releasedBy","releasedAt","releaseReason"]);
 
 function snapshotRecord(record) {
   try {
     if (!record || typeof record !== "object" || Array.isArray(record)) {
-      throw new TypeError("ERASURE_HOLD_RECORD_REQUIRED");
+      throw policyError("ERASURE_HOLD_RECORD_REQUIRED");
     }
     const prototype = Object.getPrototypeOf(record);
     if (prototype !== Object.prototype && prototype !== null) {
-      throw new TypeError("ERASURE_HOLD_RECORD_MUST_BE_PLAIN");
+      throw policyError("ERASURE_HOLD_RECORD_MUST_BE_PLAIN");
     }
     const keys = Reflect.ownKeys(record);
     if (keys.some((key) => typeof key !== "string" || !FIELDS.includes(key))) {
-      throw new TypeError("ERASURE_HOLD_FIELDS_INVALID");
+      throw policyError("ERASURE_HOLD_FIELDS_INVALID");
     }
     const snapshot = Object.create(null);
     for (const key of FIELDS) {
@@ -21,15 +29,16 @@ function snapshotRecord(record) {
         continue;
       }
       if (!Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
-        throw new TypeError(`ERASURE_HOLD_FIELD_INVALID:${key}`);
+        throw policyError(`ERASURE_HOLD_FIELD_INVALID:${key}`);
       }
       snapshot[key] = descriptor.value;
     }
     return snapshot;
   } catch (error) {
-    // Preserve deliberate validation errors; normalize hostile Proxy traps.
-    if (error instanceof TypeError && /^ERASURE_HOLD_/.test(error.message)) throw error;
-    throw new TypeError("ERASURE_HOLD_RECORD_INVALID");
+    // WeakMap lookup never reads properties from an attacker-controlled thrown value.
+    const code = POLICY_ERRORS.get(error);
+    if (code && code.startsWith("ERASURE_HOLD_")) throw error;
+    throw policyError("ERASURE_HOLD_RECORD_INVALID");
   }
 }
 
