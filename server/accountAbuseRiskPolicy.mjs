@@ -85,7 +85,6 @@ export function evaluateAccountAbuseRisk(input = {}) {
     }
   }
   const signalsDescriptor = Object.getOwnPropertyDescriptor(input, 'signals');
-  const signals = signalsDescriptor ? signalsDescriptor.value : [];
   const signals = signalsDescriptor ? snapshotSignalArray(signalsDescriptor.value) : [];
 
   const accepted = new Map();
