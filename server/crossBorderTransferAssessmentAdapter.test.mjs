@@ -308,3 +308,21 @@ test("snapshots processor and category arrays without invoking get traps", () =>
   assert.deepEqual(mapped.dataCategories, ["contact-details"]);
   assert.equal(reads, 0);
 });
+
+
+test("normalizes hostile thrown Proxy values in processor and category array validation", () => {
+  let thrownReads = 0;
+  const hostileThrown = new Proxy({}, {
+    get() { thrownReads += 1; throw new Error("thrown value get trap"); },
+    getPrototypeOf() { thrownReads += 1; throw new Error("thrown value prototype trap"); },
+  });
+  for (const trap of ["ownKeys", "getPrototypeOf", "getOwnPropertyDescriptor"]) {
+    const value = snapshot();
+    value.processorIds = new Proxy(["mail-provider-01"], { [trap]() { throw hostileThrown; } });
+    assert.throws(() => toCrossBorderTransferPolicyAssessment(value), /INVALID_PROCESSOR_ID/);
+  }
+  const duplicate = snapshot();
+  duplicate.processorIds = ["mail-provider-01", "mail-provider-01"];
+  assert.throws(() => toCrossBorderTransferPolicyAssessment(duplicate), /DUPLICATE_PROCESSOR_ID/);
+  assert.equal(thrownReads, 0);
+});
