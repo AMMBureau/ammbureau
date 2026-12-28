@@ -908,3 +908,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round665 — independent Round20/Round23/Iteration16 source reconciliation (27 December 2026)
 - [Round665 source reconciliation report](./recovery/ROUND20_ROUND23_ITERATION16_INDEPENDENT_RECONCILIATION_2026-12-27.md) — independently verifies all three archive SHA-256/ZIP CRCs, Round23's exact parent/overlay manifest, the 66 divergent shared paths and 119/49 unique-path split, 244/246/126 offline candidate test reruns, TS2688 build blockers and the missing distinct Round68 322-file payload. Evidence only; no source promotion.
+
+
+## Round639 — account-abuse signal record snapshot hardening (28 December 2026)
+- [Round639 report](./ROUND639_ACCOUNT_ABUSE_SIGNAL_RECORD_SNAPSHOT_2026-12-28.md) — records PR #862, exact-head and post-merge checks, hostile/revoked Proxy signal-record snapshotting, preserved human-review-only scope, and remaining whole-ecosystem release blockers.
