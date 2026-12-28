@@ -16,7 +16,10 @@ All required exact-head checks passed for PR head `0939859ca03706f46a2456b9b4f69
 
 ## Post-merge verification
 
-Post-merge checks were queued under runs 52204103658 (PHP/runtime) and 52204103557 (tenant/privacy/recovery). Results must be checked before recording post-merge success.
+All post-merge checks passed:
+
+- PHP 7.4, 8.2, 8.3, 8.4, 8.5 and 8.6 plus disposable WordPress runtime: run 52204103658.
+- Tenant isolation/privacy contracts, recovery documentation invariants and Round118/Round123 recovery artifact integrity: run 52204103557.
 
 ## Scope boundary
 
