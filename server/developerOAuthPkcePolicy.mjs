@@ -4,6 +4,11 @@ const REQUEST_FIELDS = new Set(["clientId", "codeChallenge", "codeChallengeMetho
 const VERIFIER_PATTERN = /^[A-Za-z0-9._~-]{43,128}$/;
 const CHALLENGE_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 const STATE_PATTERN = /^[\x21-\x7e]{16,512}$/;
+function isCanonicalChallenge(value) {
+  return typeof value === "string" && CHALLENGE_PATTERN.test(value) &&
+    Buffer.from(value, "base64url").toString("base64url") === value;
+}
+
 
 function snapshotRequest(value) {
   try {
