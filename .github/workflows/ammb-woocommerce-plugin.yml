@@ -73,10 +73,11 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Install pinned wp-env
         run: npm install --global @wordpress/env@12.4.1
-      - name: Start disposable WordPress with AMMB WooCommerce plugin
+      - name: Start disposable WordPress
+        id: start-wordpress
         run: wp-env --config=wp-env.json start --update
         working-directory: integrations/woocommerce
       - name: Install and activate official WooCommerce
@@ -101,6 +102,6 @@ jobs:
           fi
         working-directory: integrations/woocommerce
       - name: Stop disposable WordPress and WooCommerce
-        if: always()
+        if: always() && steps.start-wordpress.outcome == 'success'
         run: wp-env --config=wp-env.json stop
         working-directory: integrations/woocommerce
