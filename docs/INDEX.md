@@ -920,3 +920,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round641 — data-rights reviewer error classification (28 December 2026)
 - [Round641 report](./ROUND641_DATA_RIGHTS_REVIEW_ERROR_BRANDING_2026-12-28.md) — records PR #866, hostile thrown-object error classification, exact-head verification, post-merge check status and the remaining backend privacy workflow boundary.
+
+
+## Round642 — account-abuse signal-array error classification (28 December 2026)
+- [Round642 report](./ROUND642_ACCOUNT_ABUSE_ARRAY_ERROR_BRANDING_2026-12-28.md) — records PR #868, hostile thrown-object classification, exact-head verification, pending post-merge checks and the human-review-only operational boundary.
