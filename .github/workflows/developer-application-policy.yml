@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - "server/developerApplicationPolicy.mjs"
-      - "server/developerApplicationPolicy.test.mjs"
+      - "server/developerApplicationPolicy.test.mjs"\n      - "server/developerOAuthPkcePolicy.mjs"\n      - "server/developerOAuthPkcePolicy.test.mjs"
       - ".github/workflows/developer-application-policy.yml"
   push:
     branches:
@@ -34,4 +34,4 @@ jobs:
         with:
           node-version: 22
       - name: Run developer application policy tests
-        run: node --test server/developerApplicationPolicy.test.mjs
+        run: node --test server/developerApplicationPolicy.test.mjs server/developerOAuthPkcePolicy.test.mjs
