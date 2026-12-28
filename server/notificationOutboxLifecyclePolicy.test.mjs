@@ -33,7 +33,7 @@ test("rejects malformed nested update objects without invoking getters",()=>{
  class ProtectedUpdate { constructor(){this.emailStatus="sent";} }
  assert.throws(() => assertNoNotificationOutboxLifecycleQueryUpdate({$set:{metadata:new ProtectedUpdate()}}),/OUTBOX_UPDATE_OBJECT_INVALID/);
  const sparse=[];sparse.length=1;
- assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:{tags:sparse}}),/ACCESSOR_INVALID/);
+ assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:{tags:sparse}}),/OUTBOX_UPDATE_ARRAY_INVALID/);
  const cyclic={};cyclic.self=cyclic;
  assert.throws(()=>assertNoNotificationOutboxLifecycleQueryUpdate({$set:cyclic}),/CYCLE_INVALID/);
 });
@@ -276,4 +276,29 @@ test("lifecycle validation normalizes hostile and revoked Proxy reflection failu
     () => assertNotificationOutboxLifecycle(revoked.proxy),
     (error) => error instanceof TypeError && error.message === "NOTIFICATION_OUTBOX_LIFECYCLE_RECORD_INVALID",
   );
+});
+
+
+test("nested outbox query array validation reads length through its own data descriptor", () => {
+  let getCalls = 0;
+  const values = new Proxy(["one", { label: "two" }], {
+    get(target, property, receiver) {
+      getCalls += 1;
+      if (property === "length") throw new Error("array length getter must not execute");
+      return Reflect.get(target, property, receiver);
+    },
+  });
+  assert.equal(assertNoNotificationOutboxLifecycleQueryUpdate({ $set: { tags: values } }), true);
+  assert.equal(getCalls, 0);
+
+  const sparse = [];
+  sparse.length = 2;
+  const sparseProxy = new Proxy(sparse, {
+    get() { getCalls += 1; throw new Error("array getter must not execute"); },
+  });
+  assert.throws(
+    () => assertNoNotificationOutboxLifecycleQueryUpdate({ $set: { tags: sparseProxy } }),
+    /OUTBOX_UPDATE_ARRAY_INVALID/,
+  );
+  assert.equal(getCalls, 0);
 });
