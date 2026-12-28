@@ -143,3 +143,47 @@ test("snapshots signal records without invoking Proxy get traps", () => {
   assert.equal(result.score, 35);
   assert.equal(getCalls, 0);
 });
+
+test("normalizes hostile thrown array-reflection values without inspecting them", () => {
+  let prototypeReads = 0;
+  let propertyReads = 0;
+  const hostileThrown = new Proxy(new TypeError("attacker-controlled"), {
+    getPrototypeOf() {
+      prototypeReads += 1;
+      throw new Error("hostile thrown-object prototype trap");
+    },
+    get() {
+      propertyReads += 1;
+      throw new Error("hostile thrown-object property trap");
+    },
+  });
+
+  for (const trap of ["getPrototypeOf", "ownKeys", "getOwnPropertyDescriptor"]) {
+    const signals = new Proxy([signal("credential_stuffing_pattern")], {
+      [trap]() { throw hostileThrown; },
+    });
+    assert.throws(
+      () => evaluateAccountAbuseRisk({ signals }),
+      (error) => error instanceof TypeError &&
+        error.message === "Account-integrity signals must be a plain array.",
+    );
+  }
+
+  assert.equal(prototypeReads, 0);
+  assert.equal(propertyReads, 0);
+});
+
+test("preserves policy-owned signal-array validation errors using private branding", () => {
+  assert.throws(
+    () => evaluateAccountAbuseRisk({ signals: "not-an-array" }),
+    (error) => error instanceof TypeError &&
+      error.message === "Account-integrity signals must be a plain array.",
+  );
+  const sparse = [];
+  sparse.length = 1;
+  assert.throws(
+    () => evaluateAccountAbuseRisk({ signals: sparse }),
+    (error) => error instanceof TypeError &&
+      error.message === "Each account-integrity signal must be an own data element.",
+  );
+});
