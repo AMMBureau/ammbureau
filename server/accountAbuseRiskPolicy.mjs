@@ -56,7 +56,7 @@ function snapshotSignalRecord(value) {
     for (const key of ["code", "corroborated", "evidenceRef"]) {
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || descriptor.enumerable !== true) {
-        throw new TypeError(`Each account-integrity signal requires an own data property: ${key} (enumerable required).`);
+        throw signalRecordValidationError(`Each account-integrity signal requires an own data property: ${key} (enumerable required).`);
       }
       Object.defineProperty(snapshot, key, {
         value: descriptor.value,
