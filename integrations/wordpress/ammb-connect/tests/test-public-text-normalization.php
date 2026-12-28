@@ -39,6 +39,8 @@ function ammb_connect_test_public_text_normalization() {
 		array( "bidi\xE2\x80\xAEoverride", 'safe fallback' ),
 		array( "line\xE2\x80\xA8separator", 'safe fallback' ),
 		array( "paragraph\xE2\x80\xA9separator", 'safe fallback' ),
+		array( "invalid\xC3\x28utf8", 'safe fallback' ),
+		array( "truncated\xE2\x82", 'safe fallback' ),
 		array( "international\xE2\x80\x8Dname", "international\xE2\x80\x8Dname" ),
 		array( str_repeat( 'x', 33 ), 'safe fallback' ),
 		array( '', 'safe fallback' ),
