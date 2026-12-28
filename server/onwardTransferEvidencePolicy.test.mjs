@@ -167,8 +167,8 @@ test("rejects C1 controls, bidi format controls and Unicode line separators in o
     "destinationCountry", "recipientId", "instrument", "legalBasis",
     "legalRuleSetVersion", "safeguardEvidenceId", "approvedBy",
   ];
-  const forbidden = ["\\u0085", "\\u009f", "\\u061c", "\\u200e", "\\u200f",
-    "\\u202e", "\\u2066", "\\u2069", "\\u2028", "\\u2029"];
+  const forbidden = ["\u0085", "\u009f", "\u061c", "\u200e", "\u200f",
+    "\u202e", "\u2066", "\u2069", "\u2028", "\u2029"];
   for (const field of fields) {
     for (const control of forbidden) {
       assert.throws(
@@ -178,8 +178,8 @@ test("rejects C1 controls, bidi format controls and Unicode line separators in o
     }
   }
   assert.throws(
-    () => assertOnwardTransferEvidence([edge()], "U\\u0085G"),
+    () => assertOnwardTransferEvidence([edge()], "U\u0085G"),
     /ONWARD_TRANSFER_ORIGIN_COUNTRY_INVALID/,
   );
-  assert.equal(assertOnwardTransferEvidence([{ ...edge(), recipientId: "family\\u200dmember" }], "UG"), true);
+  assert.equal(assertOnwardTransferEvidence([{ ...edge(), recipientId: "family\u200dmember" }], "UG"), true);
 });
