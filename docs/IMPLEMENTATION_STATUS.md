@@ -1217,3 +1217,8 @@ See [Round610 whole-ecosystem report](./ROUND610_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH
 ## Round645 — data-rights model error normalization — 28 December 2026
 
 [Round645 report](./ROUND645_DATA_RIGHTS_MODEL_ERROR_NORMALIZATION_2026-12-28.md) records PR #874, merged at `8b61f74090519abccfb66c2d900247bcee456f7c`. DataRightsRequest Mongoose validation/query middleware now uses stable generic errors without inspecting caught values. Exact-head data-rights lifecycle/model, erasure safeguard and audit/data-rights policy checks passed. All eight post-merge check groups subsequently passed: data-rights lifecycle/model, erasure safeguard, audit/data-rights policy, lifecycle model guards, tenant-query safety, frontend build, tenant/privacy contracts and recovery governance. Authenticated workflow, durable processing, transactional audit, export/erasure execution and frontend/backend state-vocabulary reconciliation remain outstanding.
+
+
+## Round646 — data-rights API contract and persistence gap — 28 December 2026
+
+[Round646 report](./ROUND646_DATA_RIGHTS_API_CONTRACT_GAP_2026-12-28.md) records the source-audited mismatch between frontend request types/states and the Mongoose persistence enum, plus the absence of a verified authenticated route/adapter in the repository tree. No lossy mapping or automatic migration was introduced. Versioned DTO, legacy migration, tenant-scoped routes, atomic audit/outbox integration and live acceptance remain outstanding. This is not an operational data-rights workflow.
