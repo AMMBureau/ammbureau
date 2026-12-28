@@ -1,3 +1,13 @@
+# Round638 — Account-abuse signal-array descriptor validation — 27 December 2026
+
+- PR #859 merged as `b721790997296b39382de5b2fefa110ca79b820c`; account-abuse risk evaluation snapshots signal arrays using own data descriptors, rejects sparse/extra-key arrays and caps each evaluation at 64 entries.
+- Exact-head account-abuse policy, frontend, tenant/privacy and recovery checks passed (52205071645, 52205071632, 52205071625); post-merge account-abuse policy passed (52205155335).
+- Human-review triage policy only; no automatic enforcement, durable case workflow or production risk operations are claimed. Production remains **NO-GO**.
+
+See [Round638 account-abuse signal-array validation](./ROUND638_ACCOUNT_ABUSE_SIGNAL_ARRAY_GUARDS_2026-12-27.md).
+
+---
+
 # Round637 — Notification outbox nested-array descriptor validation — 27 December 2026
 
 - PR #857 merged as `76946506a5344d052259d1daee0eaeaef555bf1d`; nested query-update arrays are validated using their own length descriptor and own-key inventory, without ordinary property reads or untrusted `length` getter execution.
