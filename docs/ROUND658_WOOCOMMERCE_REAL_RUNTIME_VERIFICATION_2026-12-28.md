@@ -12,7 +12,7 @@ The runtime test verifies:
 - The page does not expose network request or credential markers.
 - Loading the page does not create credential, customer or order persistence options.
 
-The workflow also runs the official WordPress Plugin Check against the AMMB WooCommerce plugin and always stops the disposable environment.
+The installable plugin uses the WordPress.org-compliant display name **AMMB Integration for WooCommerce** and slug **ammb-for-woocommerce**. Its readme compatibility header tracks the runtime-tested WordPress version. The workflow runs official WordPress Plugin Check against that slug and always stops the disposable environment.
 
 ## Security and product boundary
 
