@@ -60,3 +60,13 @@ test("erasure-plan model guards legacy update query middleware", async () => {
   assert.match(source, /for \(const operation of \['update', 'updateOne', 'updateMany', 'findOneAndUpdate'\] as const\)/);
   assert.match(source, /assertNoErasurePlanExecutionQueryUpdate\(this\.getUpdate\(\)\)/);
 });
+
+
+test("erasure-plan model middleware never inspects thrown error objects", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./models/ErasurePlan.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /error\s+instanceof\s+Error/);
+  assert.doesNotMatch(source, /error\.message/);
+  assert.match(source, /catch\s*\{[\s\S]*?Erasure plan must remain preview-only\./);
+  assert.match(source, /catch\s*\{[\s\S]*?ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN/);
+});
