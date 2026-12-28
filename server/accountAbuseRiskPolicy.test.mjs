@@ -86,3 +86,23 @@ test("rejects sparse, accessor-backed and overridden signal arrays", () => {
  Object.setPrototypeOf(custom, { [Symbol.iterator]: function* () { yield signal("credential_stuffing_pattern"); } });
  assert.throws(() => evaluateAccountAbuseRisk({ signals: custom }), /plain array/);
 });
+
+
+test("snapshots Proxy signal arrays without invoking array property getters", () => {
+ let reads = 0;
+ const signals = new Proxy([signal("credential_stuffing_pattern")], {
+  get(target, property, receiver) {
+   reads += 1;
+   if (property === "length") throw new Error("signal array length getter must not execute");
+   return Reflect.get(target, property, receiver);
+  },
+ });
+ const result = evaluateAccountAbuseRisk({ signals });
+ assert.equal(result.score, 35);
+ assert.equal(reads, 0);
+});
+
+test("rejects oversized signal arrays before evaluating their contents", () => {
+ const signals = Array.from({ length: 65 }, () => signal("credential_stuffing_pattern"));
+ assert.throws(() => evaluateAccountAbuseRisk({ signals }), /array fields are invalid/);
+});
