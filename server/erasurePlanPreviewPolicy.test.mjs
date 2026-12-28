@@ -70,3 +70,43 @@ test("erasure-plan model middleware never inspects thrown error objects", async 
   assert.match(source, /catch\s*\{[\s\S]*?Erasure plan must remain preview-only\./);
   assert.match(source, /catch\s*\{[\s\S]*?ERASURE_PLAN_QUERY_UPDATE_FORBIDDEN/);
 });
+
+
+test("approval arrays use own length descriptors and never invoke Proxy get traps", () => {
+  const approvals = [{ approverId: "reviewer", approvedAt: new Date("2026-12-28T00:00:00.000Z") }];
+  let getCalls = 0;
+  const hostile = new Proxy(approvals, {
+    get(target, key, receiver) {
+      getCalls += 1;
+      if (key === "length") throw new Error("length getter must not execute");
+      return Reflect.get(target, key, receiver);
+    },
+  });
+  assert.equal(assertErasurePlanPreviewOnly({ ...safe, approvals: hostile }), true);
+  assert.equal(getCalls, 0);
+});
+
+test("query-update arrays use own length descriptors and never invoke Proxy get traps", () => {
+  const values = ["safe"];
+  let getCalls = 0;
+  const hostile = new Proxy(values, {
+    get(target, key, receiver) {
+      getCalls += 1;
+      if (key === "length") throw new Error("length getter must not execute");
+      return Reflect.get(target, key, receiver);
+    },
+  });
+  assert.equal(assertNoErasurePlanExecutionQueryUpdate({ $set: { blockers: hostile } }), true);
+  assert.equal(getCalls, 0);
+});
+
+test("date checks use intrinsic brand validation instead of instanceof Proxy traps", () => {
+  let getPrototypeCalls = 0;
+  const date = new Proxy(new Date("2026-12-28T00:00:00.000Z"), {
+    getPrototypeOf() { getPrototypeCalls += 1; throw new Error("prototype trap must not execute"); },
+  });
+  assert.throws(() => assertErasurePlanPreviewOnly({
+    ...safe, approvals: [{ approverId: "reviewer", approvedAt: date }],
+  }), /APPROVAL_EVIDENCE_INVALID/);
+  assert.equal(getPrototypeCalls, 0);
+});
