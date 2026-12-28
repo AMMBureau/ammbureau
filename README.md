@@ -1,3 +1,15 @@
+## Round665 — global monetization and partner ROI research — 28 December 2026
+
+**Phase 1 global desk research merged** in PR #909 (4933dbdf3ca6382890df858b753ea7b7a1f2bd45):
+- [Monetization, partner support and automated ROI architecture](docs/AMMB_GLOBAL_MONETIZATION_PARTNER_SUPPORT_AND_ROI_ARCHITECTURE_2026-12-28.md)
+- [Market, funding and jurisdiction evidence](docs/AMMB_GLOBAL_MONETIZATION_MARKET_FUNDING_JURISDICTION_RESEARCH_2026-12-28.md)
+
+The strategy separates donations/grants, sponsorships, in-kind support, recoverable grants and investment instruments; proposes a diversified revenue portfolio; records dated competitor-price observations and initial country screening for Ghana, Nigeria, Kenya, South Africa, EU/Spain, UK and US; and defines an FMP ledger, deterministic ROI shadow calculator and guarded payout architecture.
+
+**Research is not complete worldwide.** Country dossiers, tax/legal opinions, broader market sizing, willingness-to-pay interviews, a validated 36-month model, provider due diligence and qualified Sharia/accounting review remain outstanding. Track Phase 2 in [Issue #911](https://github.com/AMMBureau/ammbureau/issues/911).
+
+**FMP is not implemented or operational.** Track non-production support/ledger/ROI-shadow foundations in [Issue #910](https://github.com/AMMBureau/ammbureau/issues/910). No ROI rates or AMMB package prices are approved; investor onboarding, real wallet enrolment and automated partner payouts remain **NO-GO** pending all applicable legal, tax, accounting, compliance, provider, security and runtime gates. The overlapping proposal PR #908 was closed as superseded by PR #909.
+
 ## Round628 — autonomous global search requirement and implementation status — 25 December 2026
 
 AMMB Search is specified as **global autonomous discovery across eligible AMMB markets**, not merely country selection. The global default must not silently restrict results to the member's country; geography is an explicit filter subject to country legal/residency constraints, member consent, visibility and server authorization. The 249-entry country catalogue is reference data, not a global member index. Existing saved-search lifecycle is a private consent/tenant/owner contract, not live profile retrieval. The full architecture and acceptance requirements are in [Global Search and Discovery](docs/GLOBAL_SEARCH_AND_DISCOVERY_SPEC_2026-12-25.md), added to the [Round610 research register](docs/ROUND610_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_AUTONOMOUS_REMEDIATION_2026-12-25.md). Status: **specified, not implemented**; no authenticated global search endpoint/indexer/ranking pipeline is evidenced.
