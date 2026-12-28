@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BUILDER = ROOT / "scripts" / "build_package.py"
 VERIFIER = ROOT / "scripts" / "verify_package.py"
-PLUGIN = ROOT / "ammb-woocommerce"
+PLUGIN = ROOT / "ammb-for-woocommerce"
 
 
 def run(*args: str) -> subprocess.CompletedProcess[str]:
