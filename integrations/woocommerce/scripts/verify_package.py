@@ -8,9 +8,9 @@ import zipfile
 from pathlib import Path
 
 EXPECTED = {
-    "ammb-woocommerce/ammb-woocommerce.php",
-    "ammb-woocommerce/includes/class-plugin.php",
-    "ammb-woocommerce/readme.txt",
+    "ammb-for-woocommerce/ammb-woocommerce.php",
+    "ammb-for-woocommerce/includes/class-plugin.php",
+    "ammb-for-woocommerce/readme.txt",
 }
 FORBIDDEN_PARTS = {".git", ".github", "tests", "scripts", "__pycache__", "node_modules"}
 
@@ -43,15 +43,15 @@ def main() -> int:
                 or any(part in FORBIDDEN_PARTS for part in parts)
             ):
                 raise SystemExit(f"Unsafe or non-release path in package: {name}")
-            if not name.startswith("ammb-woocommerce/"):
+            if not name.startswith("ammb-for-woocommerce/"):
                 raise SystemExit(f"Unexpected top-level package path: {name}")
             if entry.is_dir() or (file_type and file_type != stat.S_IFREG):
                 raise SystemExit(f"Non-regular file entry is not allowed: {name}")
             if entry.flag_bits & 0x1:
                 raise SystemExit(f"Encrypted package entries are not allowed: {name}")
 
-        entrypoint = archive.read("ammb-woocommerce/ammb-woocommerce.php").decode("utf-8")
-        for marker in ("Plugin Name: AMMB WooCommerce Integration", "Version: 0.1.0", "Requires PHP: 7.4"):
+        entrypoint = archive.read("ammb-for-woocommerce/ammb-woocommerce.php").decode("utf-8")
+        for marker in ("Plugin Name: AMMB Integration for WooCommerce", "Version: 0.1.0", "Requires PHP: 7.4"):
             if marker not in entrypoint:
                 raise SystemExit(f"Plugin header missing expected marker: {marker}")
     print(f"Package verification passed: {package}")
