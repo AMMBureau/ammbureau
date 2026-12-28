@@ -69,9 +69,17 @@ export function classifyLegacyDataRightsRecord(record) {
     throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_REQUIRED");
   }
   let isArray;
-  try { isArray = Array.isArray(record); }
-  catch { throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_INVALID"); }
+  let prototype;
+  try {
+    isArray = Array.isArray(record);
+    prototype = Object.getPrototypeOf(record);
+  } catch {
+    throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_INVALID");
+  }
   if (isArray) throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_REQUIRED");
+  if (prototype !== Object.prototype && prototype !== null) {
+    throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_MUST_BE_PLAIN");
+  }
   let typeDescriptor;
   let statusDescriptor;
   try {
@@ -80,8 +88,8 @@ export function classifyLegacyDataRightsRecord(record) {
   } catch {
     throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_INVALID");
   }
-  if (!typeDescriptor || !Object.hasOwn(typeDescriptor, "value") ||
-      !statusDescriptor || !Object.hasOwn(statusDescriptor, "value")) {
+  if (!typeDescriptor || !Object.hasOwn(typeDescriptor, "value") || !typeDescriptor.enumerable ||
+      !statusDescriptor || !Object.hasOwn(statusDescriptor, "value") || !statusDescriptor.enumerable) {
     throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_FIELDS_INVALID");
   }
   const type = classifyLegacyDataRightsType(typeDescriptor.value);
