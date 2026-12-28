@@ -1,3 +1,14 @@
+# Round634 — AMMB Connect malformed UTF-8 rejection — 27 December 2026
+
+- PR #852 merged as `7196bb09121583627012d56b51c44c5ccadb5ca4`; public text normalization validates UTF-8 before Unicode filtering and rejects malformed/truncated sequences to the safe fallback.
+- All exact-head checks passed: PHP 7.4/8.2/8.3/8.4/8.5/8.6, disposable WordPress runtime, Plugin Check, uninstall isolation, tenant/privacy contracts and recovery governance (runs 52203800855 and 52203800881).
+- Post-merge PHP/runtime and tenant/privacy/recovery checks queued as 52204103658 and 52204103557; awaiting completion.
+- Scope is input normalization only; account linking, authenticated APIs, synchronization, multisite and accessibility/localization acceptance remain outstanding. Production remains **NO-GO**.
+
+See [Round634 AMMB Connect malformed UTF-8 rejection](./ROUND634_WORDPRESS_MALFORMED_UTF8_2026-12-27.md).
+
+---
+
 # Round633 — WooCommerce store-origin Unicode controls — 27 December 2026
 
 - PR #849 merged as `3e4c36e7dd96ea97c0c456cb8804dbfa58adc08e`; trusted store and provider source origins reject C1, bidi and Unicode line/paragraph controls.
