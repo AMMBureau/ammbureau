@@ -211,3 +211,40 @@ test("preserves legitimate zero-width joiners in reviewer identities", () => {
     ...valid(), actorAccountId: identity,
   }), { reviewerAccountId: identity, tenantId: "tenant-1" });
 });
+
+test("classifies only policy-branded context errors without inspecting hostile thrown objects", () => {
+  let prototypeReads = 0;
+  let propertyReads = 0;
+  const hostileThrown = new Proxy(new TypeError("attacker-controlled"), {
+    getPrototypeOf() {
+      prototypeReads += 1;
+      throw new Error("hostile thrown-object prototype trap");
+    },
+    get() {
+      propertyReads += 1;
+      throw new Error("hostile thrown-object property trap");
+    },
+  });
+
+  for (const trap of ["ownKeys", "getOwnPropertyDescriptor"]) {
+    const context = new Proxy(valid(), {
+      [trap]() { throw hostileThrown; },
+    });
+    assert.throws(
+      () => assertIndependentDataRightsReviewer(context),
+      (error) => error instanceof TypeError &&
+        error.message === "DATA_RIGHTS_REVIEW_CONTEXT_INVALID",
+    );
+  }
+
+  assert.equal(prototypeReads, 0);
+  assert.equal(propertyReads, 0);
+});
+
+test("preserves policy-owned context validation errors using private branding", () => {
+  assert.throws(
+    () => assertIndependentDataRightsReviewer({ ...valid(), unexpected: true }),
+    (error) => error instanceof TypeError &&
+      error.message === "DATA_RIGHTS_REVIEW_CONTEXT_FIELDS_INVALID",
+  );
+});
