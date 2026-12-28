@@ -37,11 +37,13 @@ function readData(record,key,errorCode="ERASURE_PLAN_FIELD_INVALID"){
 }
 function validDate(value){if(!isDate(value))return false;try{return Number.isFinite(Date.prototype.getTime.call(value));}catch{return false;}}
 function validIdentity(value) {
- if (typeof value !== "string" || value.length === 0 || value.length > 128 || value.trim() !== value) return false;
- for (const character of value) {
-  const code = character.codePointAt(0);
-  if (code <= 31 || code === 127) return false;
- }
+ if (
+  typeof value !== "string" ||
+  value.length === 0 ||
+  value.length > 128 ||
+  value.trim() !== value ||
+  /[\\p{Cc}\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069\\p{Zl}\\p{Zp}]/u.test(value)
+ ) return false;
  return true;
 }
 export function assertErasurePlanPreviewOnly(record){
