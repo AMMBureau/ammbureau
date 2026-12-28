@@ -45,12 +45,12 @@ function plainRecord(value, code) {
 function snapshotTransferEdges(value) {
   try {
     if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) {
-      throw new TypeError("INVALID_TRANSFER_ONWARD_EDGES");
+      throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
     }
     const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
     if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
         !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0 || lengthDescriptor.value > 50) {
-      throw new TypeError("INVALID_TRANSFER_ONWARD_EDGES");
+      throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
     }
     const length = lengthDescriptor.value;
     const keys = Reflect.ownKeys(value);
@@ -58,19 +58,19 @@ function snapshotTransferEdges(value) {
     for (let index = 0; index < length; index += 1) {
       const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
-        throw new TypeError("INVALID_TRANSFER_ONWARD_EDGES");
+        throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
       }
       output.push(descriptor.value);
     }
     for (const key of keys) {
       if (key === "length") continue;
       if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length) {
-        throw new TypeError("INVALID_TRANSFER_ONWARD_EDGES");
+        throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
       }
     }
     return output;
   } catch {
-    throw new TypeError("INVALID_TRANSFER_ONWARD_EDGES");
+    throw new TypeError("ONWARD_TRANSFER_EDGES_INVALID");
   }
 }
 
