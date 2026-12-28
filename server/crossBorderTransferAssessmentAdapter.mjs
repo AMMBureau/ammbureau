@@ -42,6 +42,38 @@ function plainRecord(value, code) {
     throw new TypeError(code);
   }
 }
+function snapshotTransferEdges(value) {
+  try {
+    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) {
+      throw new TypeError("INVALID_TRANSFER_ONWARD_EDGES");
+    }
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
+    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+        !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0 || lengthDescriptor.value > 50) {
+      throw new TypeError("INVALID_TRANSFER_ONWARD_EDGES");
+    }
+    const length = lengthDescriptor.value;
+    const keys = Reflect.ownKeys(value);
+    const output = [];
+    for (let index = 0; index < length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+        throw new TypeError("INVALID_TRANSFER_ONWARD_EDGES");
+      }
+      output.push(descriptor.value);
+    }
+    for (const key of keys) {
+      if (key === "length") continue;
+      if (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length) {
+        throw new TypeError("INVALID_TRANSFER_ONWARD_EDGES");
+      }
+    }
+    return output;
+  } catch {
+    throw new TypeError("INVALID_TRANSFER_ONWARD_EDGES");
+  }
+}
+
 function own(value, key, code) {
   const descriptor = Object.getOwnPropertyDescriptor(value, key);
   if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError(code);
@@ -110,7 +142,7 @@ export function toCrossBorderTransferPolicyAssessment(snapshot) {
   rejectUnknownFields(snapshot, SNAPSHOT_FIELDS, "TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID");
   for (const field of REQUIRED) own(snapshot, field, "TRANSFER_ASSESSMENT_SNAPSHOT_FIELDS_INVALID");
 
-  const onwardTransfers = own(snapshot, "onwardTransfers", "INVALID_ONWARD_TRANSFERS");
+  const onwardTransfers = snapshotTransferEdges(own(snapshot, "onwardTransfers", "INVALID_ONWARD_TRANSFERS"));
   assertOnwardTransferEvidence(onwardTransfers, own(snapshot, "originCountry", "INVALID_ORIGIN_COUNTRY"));
   if (onwardTransfers.length > 0 && own(snapshot, "onwardTransfersApproved", "INVALID_ONWARD_TRANSFER_APPROVAL") !== true) {
     throw new TypeError("ONWARD_TRANSFER_APPROVAL_REQUIRED");
