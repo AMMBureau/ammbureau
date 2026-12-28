@@ -274,3 +274,15 @@ test("rejects C1 controls, bidi format controls and Unicode line separators in a
     assert.equal(result.code, "invalid_application_details");
   }
 });
+
+
+test("preserves legitimate zero-width joiners in international application names", () => {
+  const name = "AMMB " + String.fromCharCode(0x200d) + " partner";
+  const result = createDeveloperApplicationDraft(validInput({
+    name,
+    environment: "production",
+    redirectUris: ["https://partner.example/callback"],
+  }), context());
+  assert.equal(result.ok, true);
+  assert.equal(result.application.name, name);
+});
