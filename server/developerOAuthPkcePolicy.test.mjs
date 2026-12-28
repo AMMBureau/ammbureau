@@ -26,11 +26,14 @@ test("rejects plain, missing and unsupported PKCE methods", () => {
   }
 });
 
-test("rejects malformed challenges and missing or weak state", () => {
-  for (const value of ["", "abc", "x".repeat(42), "x".repeat(44), "a".repeat(43) + "=", "a".repeat(42) + "+"]) {\n  const nonCanonical = challenge.slice(0, -1) + "N";\n  assert.notEqual(Buffer.from(nonCanonical, "base64url").toString("base64url"), nonCanonical);\n  assert.throws(() => assertPkceAuthorizationRequest(request({ codeChallenge: nonCanonical })), /CHALLENGE_INVALID/);\n
+test("rejects malformed and noncanonical challenges and missing or weak state", () => {
+  for (const value of ["", "abc", "x".repeat(42), "x".repeat(44), "a".repeat(43) + "=", "a".repeat(42) + "+"]) {
     assert.throws(() => assertPkceAuthorizationRequest(request({ codeChallenge: value })), /CHALLENGE_INVALID/);
   }
-  for (const state of ["", "short", "has space in it!!", "line\nbreak-state", "x".repeat(513)]) {
+  const nonCanonical = challenge.slice(0, -1) + "N";
+  assert.notEqual(Buffer.from(nonCanonical, "base64url").toString("base64url"), nonCanonical);
+  assert.throws(() => assertPkceAuthorizationRequest(request({ codeChallenge: nonCanonical })), /CHALLENGE_INVALID/);
+  for (const state of ["", "short", "has space in it!!", "line\\nbreak-state", "x".repeat(513)]) {
     assert.throws(() => assertPkceAuthorizationRequest(request({ state })), /STATE_REQUIRED_OR_INVALID/);
   }
 });
