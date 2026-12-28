@@ -84,3 +84,35 @@ This checkpoint is a verified status/continuity update. It does not claim that o
 
 - Recovery-governance workflow [52293796136](https://github.com/AMMBureau/ammbureau/actions/runs/52293796136) completed successfully for an earlier revision of this checkpoint branch (`82d801c529c3466551a68d462f9294a58b34a4e4`).
 - Subsequent edits corrected Markdown line breaks and refreshed the post-merge CI evidence. Those later documentation revisions require their own exact-head workflow validation before this checkpoint PR is eligible to merge.
+
+
+## Round663 live refresh — post-PR #900 — 28 December 2026
+
+This addendum supersedes earlier "latest main" references in this checkpoint where later merges are listed below. The repository history was advanced by three additional merges:
+
+- **PR #895** — merged the live parallel-engineering continuity checkpoint as `9afb16bf9444000f663c93bea88c87fdbc43908f`. Exact-head recovery-governance run [52294363801](https://github.com/AMMBureau/ammbureau/actions/runs/52294363801) passed.
+- **PR #899** — added hostile thrown-Proxy regression coverage to the Developer Platform OAuth PKCE policy. Merge: `0d45b86190ff702d892bfb874cfab1690852f29b`. Developer application registration policy, frontend build/tests and recovery governance post-merge runs [52314523214](https://github.com/AMMBureau/ammbureau/actions/runs/52314523214), [52314523263](https://github.com/AMMBureau/ammbureau/actions/runs/52314523263), [52314523193](https://github.com/AMMBureau/ammbureau/actions/runs/52314523193) completed successfully.
+- **PR #900** — added hostile thrown-Proxy regression coverage to developer application draft registration, testing both application input and trusted server context. Merge: `7730817aa0ab1576900707d6ce52dcdf8e7d97b4`. Exact-head developer application policy run [52314904122](https://github.com/AMMBureau/ammbureau/actions/runs/52314904122) passed. Post-merge runs were launched for frontend build/tests [52314972951](https://github.com/AMMBureau/ammbureau/actions/runs/52314972951), recovery governance [52314973020](https://github.com/AMMBureau/ammbureau/actions/runs/52314973020), and developer application policy [52314972985](https://github.com/AMMBureau/ammbureau/actions/runs/52314972985); their job steps completed successfully at the time of this refresh.
+
+These PRs are narrow test/security-boundary improvements, not delivery of the full Developer Platform OAuth server, credential lifecycle, authenticated application registration or MAC vault.
+
+### Current issue-level execution boundaries reaffirmed
+
+- **#654 / #646 WordPress:** AMMB Connect remains a local-only plugin shell. The next WP1 gate is real supported WordPress runtime coverage, Plugin Check, WordPress Coding Standards/PHPCS, lifecycle and multisite tests, accessibility/RTL checks and reproducible package inspection. No OAuth, remote API or member-data handling is in scope until separately gated.
+- **#110 MAC:** architecture and policy helpers exist; actual MAC source recovery, vault, provider adapters, environment sync and release orchestration remain prerequisites. Continue source-to-capability reconciliation; do not fabricate runtime contracts.
+- **#91 / #6 frontend and build:** isolated preview workspace CI passes, including lockfile install, TypeScript/Vite build and frontend contract tests on PR #900 merge. The full Round20/Round23/Iteration16 product frontend and root/server dependency graph are still not integrated or runtime-verified.
+- **#32 audit integrity:** selected immutable audit schema and intent candidates do not provide global transactional business mutation + outbox guarantees. Preserve open status pending reconciled routes/services and replica-set failure-injection acceptance.
+- **#420 data rights:** independent-review policy safeguards do not replace authenticated actor/subject/tenant derivation or route/service/worker enforcement.
+- **#453 cross-border transfers:** policy/model/adapter safeguards do not provide the authenticated registry or universal egress enforcement.
+- **#160 / #30 source recovery:** Round20, Round23 and Iteration16 baselines are checksum-verified, but the distinct Round68 322-file payload and exact Round72–76 patch bytes remain recovery gaps; preserve all parent and patch integrity constraints.
+- **#1 governance:** main branch protection remains disabled and requires repository-administrator configuration; the connected GitHub integration cannot configure it.
+
+### Current next actions
+
+1. Keep the recovered source integrity and requirement-crosswalk work separate from preview/UI work; no blind archive overlay or promotion across missing parent patches.
+2. Continue the WordPress WP1 validation lane without enabling remote data exchange.
+3. Continue Developer Platform and policy hardening only where a specific unhandled boundary is demonstrated; avoid repeated test-only work that does not advance service prerequisites.
+4. Recover the authentic MAC and complete application route/service/worker source before implementing dependent runtime operations.
+5. Keep all issue statuses open until their full acceptance evidence exists.
+
+**Production remains NO-GO.** No live provider deployment, secret provisioning, destructive cleanup, migration or external integration activation is authorized by these policy/test merges.
