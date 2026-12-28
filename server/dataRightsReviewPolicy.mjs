@@ -70,7 +70,7 @@ function requireOpaqueId(value, field) {
     value.length === 0 ||
     value.length > 128 ||
     value.trim() !== value ||
-    /[\u0000-\u001f\u007f]/.test(value)
+    /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(value)
   ) {
     throw new TypeError('DATA_RIGHTS_REVIEW_ID_INVALID:' + field);
   }
