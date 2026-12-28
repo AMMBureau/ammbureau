@@ -936,3 +936,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round645 — data-rights model error normalization (28 December 2026)
 - [Round645 report](./ROUND645_DATA_RIGHTS_MODEL_ERROR_NORMALIZATION_2026-12-28.md) — records PR #874, exact-head checks, pending post-merge verification and data-rights implementation limitations.
+
+
+## Round646 — data-rights API contract and persistence gap (28 December 2026)
+- [Round646 report](./ROUND646_DATA_RIGHTS_API_CONTRACT_GAP_2026-12-28.md) — request-type/state/identity contract mismatch and required authenticated integration work.
