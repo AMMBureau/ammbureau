@@ -28,6 +28,43 @@ function readOwnDataProperty(record, key) {
   return descriptor.value;
 }
 
+function snapshotSignalRecord(value) {
+  try {
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+      throw new TypeError("Each account-integrity signal must be an object.");
+    }
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) {
+      throw new TypeError("Each account-integrity signal must be a plain record.");
+    }
+    const allowed = new Set(["code", "corroborated", "evidenceRef"]);
+    const keys = Reflect.ownKeys(value);
+    for (const key of keys) {
+      if (typeof key !== "string" || !allowed.has(key)) {
+        throw new TypeError("Each account-integrity signal has unknown fields.");
+      }
+    }
+    const snapshot = Object.create(null);
+    for (const key of ["code", "corroborated", "evidenceRef"]) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || descriptor.enumerable !== true) {
+        throw new TypeError(`Each account-integrity signal requires an own data property: ${key} (enumerable required).`);
+      }
+      Object.defineProperty(snapshot, key, {
+        value: descriptor.value,
+        enumerable: true,
+        writable: false,
+        configurable: false,
+      });
+    }
+    return snapshot;
+  } catch (error) {
+    if (error instanceof TypeError && typeof error.message === "string" &&
+        error.message.startsWith("Each account-integrity signal")) throw error;
+    throw new TypeError("Each account-integrity signal must be a plain record.");
+  }
+}
+
 function snapshotSignalArray(value) {
   try {
     if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) {
@@ -93,24 +130,9 @@ export function evaluateAccountAbuseRisk(input = {}) {
     if (!signalDescriptor || !Object.hasOwn(signalDescriptor, 'value') || !signalDescriptor.enumerable) {
       throw new TypeError('Each account-integrity signal must be an own data element.');
     }
-    const signal = signalDescriptor.value;
-    if (!signal || typeof signal !== 'object' || Array.isArray(signal)) {
-      throw new TypeError('Each account-integrity signal must be an object.');
-    }
-    const prototype = Object.getPrototypeOf(signal);
-    if (prototype !== Object.prototype && prototype !== null) {
-      throw new TypeError('Each account-integrity signal must be a plain record.');
-    }
-    const signalFields = new Set(['code', 'corroborated', 'evidenceRef']);
-    for (const key of Reflect.ownKeys(signal)) {
-      if (typeof key !== 'string' || !signalFields.has(key)) {
-        throw new TypeError('Each account-integrity signal has unknown fields.');
-      }
-    }
-
-    // Do not accept inherited fields or accessors for security decisions.
-    // Reading only own data properties prevents prototype pollution and
-    // getter side effects from silently supplying evidence or corroboration.
+    // Snapshot once so hostile Proxy reflection traps cannot leak arbitrary
+    // exceptions into callers or change evidence between validation steps.
+    const signal = snapshotSignalRecord(signalDescriptor.value);
     const code = readOwnDataProperty(signal, 'code');
     const corroborated = readOwnDataProperty(signal, 'corroborated');
     const evidenceRef = readOwnDataProperty(signal, 'evidenceRef');
