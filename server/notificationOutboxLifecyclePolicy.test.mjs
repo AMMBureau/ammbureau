@@ -339,3 +339,13 @@ test("preserves policy-owned validation errors without relying on instanceof or 
       error.message === "NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN",
   );
 });
+
+
+test("notification outbox model middleware never inspects thrown error objects", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("./models/NotificationOutbox.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(source, /error\s+instanceof\s+Error/);
+  assert.doesNotMatch(source, /error\.message/);
+  assert.match(source, /catch\s*\{[\s\S]*?Notification outbox lifecycle evidence is invalid\./);
+  assert.match(source, /catch\s*\{[\s\S]*?NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN/);
+});
