@@ -43,7 +43,7 @@ add_filter(
 	}
 );
 
-$option_name = \\AMMB\\Connect\\Plugin::OPTION_NAME;
+$option_name = \AMMB\Connect\Plugin::OPTION_NAME;
 $missing     = new stdClass();
 $with_blog   = function ( $blog_id, $callback ) {
 	switch_to_blog( $blog_id );
@@ -72,7 +72,7 @@ try {
 		$site_one,
 		function () use ( $option_name ) {
 			update_option( $option_name, array( 'portal_url' => 'https://portal-one.ammb.example/members' ) );
-			return \\AMMB\\Connect\\Plugin::render_shortcode();
+			return \AMMB\Connect\Plugin::render_shortcode();
 		}
 	);
 	if ( false === strpos( $one_output, 'href="https://portal-one.ammb.example/members"' ) ) {
@@ -82,7 +82,7 @@ try {
 	$two_before = $with_blog(
 		$site_two,
 		function () use ( $option_name ) {
-			return \\AMMB\\Connect\\Plugin::render_shortcode();
+			return \AMMB\Connect\Plugin::render_shortcode();
 		}
 	);
 	if ( false !== strpos( $two_before, 'href=' ) ) {
@@ -93,7 +93,7 @@ try {
 		$site_two,
 		function () use ( $option_name ) {
 			update_option( $option_name, array( 'portal_url' => 'https://portal-two.ammb.example/members' ) );
-			return \\AMMB\\Connect\\Plugin::render_shortcode();
+			return \AMMB\Connect\Plugin::render_shortcode();
 		}
 	);
 	if ( false === strpos( $two_output, 'href="https://portal-two.ammb.example/members"' ) ||
@@ -104,7 +104,7 @@ try {
 	$one_again = $with_blog(
 		$site_one,
 		function () {
-			return \\AMMB\\Connect\\Plugin::render_shortcode();
+			return \AMMB\Connect\Plugin::render_shortcode();
 		}
 	);
 	if ( false === strpos( $one_again, 'portal-one.ammb.example' ) ||
