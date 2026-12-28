@@ -247,3 +247,42 @@ test("requires explicit consent to be captured no later than transfer assessment
     /TRANSFER_CONSENT_CAPTURED_AFTER_APPROVAL/,
   );
 });
+
+
+test("normalizes hostile Proxy trap errors without inspecting the thrown value", () => {
+  const hostileThrown = new Proxy({}, {
+    get() { throw new Error("thrown-value get trap must not run"); },
+    getPrototypeOf() { throw new Error("thrown-value prototype trap must not run"); },
+  });
+  const hostileRecords = [
+    new Proxy(proposal(), { getPrototypeOf() { throw hostileThrown; } }),
+    new Proxy(proposal(), { ownKeys() { throw hostileThrown; } }),
+    new Proxy(proposal(), { getOwnPropertyDescriptor() { throw hostileThrown; } }),
+  ];
+  for (const record of hostileRecords) {
+    assert.throws(
+      () => assertCrossBorderTransferAuthorized(record, assessment(), context()),
+      /INVALID_TRANSFER_PROPOSAL/,
+    );
+  }
+});
+
+test("normalizes hostile category-array Proxy errors without inspecting the thrown value", () => {
+  const hostileThrown = new Proxy({}, {
+    get() { throw new Error("thrown-value get trap must not run"); },
+    getPrototypeOf() { throw new Error("thrown-value prototype trap must not run"); },
+  });
+  const hostileArrays = [
+    new Proxy(["contact-details"], { getPrototypeOf() { throw hostileThrown; } }),
+    new Proxy(["contact-details"], { ownKeys() { throw hostileThrown; } }),
+    new Proxy(["contact-details"], { getOwnPropertyDescriptor() { throw hostileThrown; } }),
+  ];
+  for (const dataCategories of hostileArrays) {
+    const value = proposal();
+    value.dataCategories = dataCategories;
+    assert.throws(
+      () => assertCrossBorderTransferAuthorized(value, assessment(), context()),
+      /INVALID_DATA_CATEGORY/,
+    );
+  }
+});
