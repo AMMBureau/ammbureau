@@ -1202,3 +1202,8 @@ See [Round610 whole-ecosystem report](./ROUND610_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH
 ## Round642 — account-abuse signal-array error classification — 28 December 2026
 
 [Round642 report](./ROUND642_ACCOUNT_ABUSE_ARRAY_ERROR_BRANDING_2026-12-28.md) records PR #868, merged at `72d58a5200e5c9811a7d9855bf451d059891d0df`. The account-abuse triage policy now uses private WeakSet branding for its own signal-array validation errors, avoiding `instanceof TypeError` and attacker-controlled `.message` reads when normalizing hostile thrown Proxy objects. Exact-head account-abuse policy, frontend build/contracts and recovery governance workflows passed. All five post-merge checks subsequently completed successfully: account-abuse policy, frontend build/contracts, tenant/privacy contracts, recovery documentation invariants and Round118/Round123 recovery artifact integrity. Account-abuse remains human-review-only; no automated enforcement or full moderation runtime is claimed.
+
+
+## Round643 — account-abuse context reflection hardening — 28 December 2026
+
+[Round643 report](./ROUND643_ACCOUNT_ABUSE_CONTEXT_REFLECTION_2026-12-28.md) records PR #870, merged at `a15dbf86e2a00b59481d6d8d20a04fa7541a4afd`. The account-abuse policy now snapshots top-level context through own enumerable data descriptors and uses private WeakSet branding to normalize hostile/revoked Proxy reflection failures without inspecting attacker-controlled thrown-object properties or prototypes. Exact-head and all three post-merge workflow groups passed: account-abuse policy, frontend build/contracts, tenant/privacy contracts and recovery governance. This remains human-review-only policy input hardening; it does not add authenticated moderation workflow, persistence or automated enforcement.
