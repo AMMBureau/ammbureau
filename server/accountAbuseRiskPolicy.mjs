@@ -119,22 +119,50 @@ function snapshotSignalArray(value) {
   }
 }
 
-export function evaluateAccountAbuseRisk(input = {}) {
-  if (!input || typeof input !== 'object' || Array.isArray(input)) {
-    throw new TypeError('Account-integrity context must be a plain record.');
-  }
-  const inputPrototype = Object.getPrototypeOf(input);
-  if (inputPrototype !== Object.prototype && inputPrototype !== null) {
-    throw new TypeError('Account-integrity context must be a plain record.');
-  }
-  for (const key of Reflect.ownKeys(input)) {
-    const descriptor = Object.getOwnPropertyDescriptor(input, key);
-    if (key !== 'signals' || typeof key !== 'string' || !descriptor
-      || !Object.hasOwn(descriptor, 'value') || !descriptor.enumerable) {
-      throw new TypeError('Account-integrity context fields are invalid.');
+const SIGNAL_CONTEXT_VALIDATION_ERRORS = new WeakSet();
+
+function signalContextValidationError(message) {
+  const error = new TypeError(message);
+  SIGNAL_CONTEXT_VALIDATION_ERRORS.add(error);
+  return error;
+}
+
+function snapshotRiskContext(value) {
+  try {
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+      throw signalContextValidationError("Account-integrity context must be a plain record.");
     }
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) {
+      throw signalContextValidationError("Account-integrity context must be a plain record.");
+    }
+    const snapshot = Object.create(null);
+    for (const key of Reflect.ownKeys(value)) {
+      if (key !== "signals" || typeof key !== "string") {
+        throw signalContextValidationError("Account-integrity context fields are invalid.");
+      }
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
+        throw signalContextValidationError("Account-integrity context fields are invalid.");
+      }
+      Object.defineProperty(snapshot, key, {
+        value: descriptor.value,
+        enumerable: true,
+        writable: false,
+        configurable: false,
+      });
+    }
+    return snapshot;
+  } catch (error) {
+    if (error && (typeof error === "object" || typeof error === "function") &&
+        SIGNAL_CONTEXT_VALIDATION_ERRORS.has(error)) throw error;
+    throw signalContextValidationError("Account-integrity context must be a plain record.");
   }
-  const signalsDescriptor = Object.getOwnPropertyDescriptor(input, 'signals');
+}
+
+export function evaluateAccountAbuseRisk(input = {}) {
+  input = snapshotRiskContext(input);
+  const signalsDescriptor = Object.getOwnPropertyDescriptor(input, "signals");
   const signals = signalsDescriptor ? snapshotSignalArray(signalsDescriptor.value) : [];
 
   const accepted = new Map();
