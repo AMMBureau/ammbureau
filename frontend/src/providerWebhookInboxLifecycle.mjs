@@ -103,8 +103,8 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
       if (record.status === "processing") {
         const leaseExpired = record.lease && timestamp(record.lease.expiresAt, "lease_expires_at") <= timestamp(now, "now");
         if (leaseExpired) {
-          const limit = attemptLimit(context.maxAttempts);
-          if (record.attempts < limit) throw new Error("WEBHOOK_LEASE_INVALID");
+          const deadLetterLimit = attemptLimit(context.maxAttempts);
+          if (record.attempts < deadLetterLimit) throw new Error("WEBHOOK_LEASE_INVALID");
         } else if (record.lease?.workerId !== actor.id || context.leaseId !== record.lease.id) {
           throw new Error("WEBHOOK_LEASE_INVALID");
         }
