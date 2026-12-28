@@ -36,8 +36,10 @@ export function calculateRevenueShareShadow(input) {
   if (typeof value.currency !== "string" || !/^[A-Z]{3}$/.test(value.currency)) {
     throw new TypeError("FMP_ROI_CURRENCY_INVALID");
   }
-  const uncappedAccrualMinor = Math.floor((value.eligibleNetReceiptsMinor * value.rateBps) / 10_000);
-  if (!Number.isSafeInteger(uncappedAccrualMinor)) throw new RangeError("FMP_ROI_AMOUNT_OVERFLOW");
+  // BigInt prevents precision loss when the intermediate product exceeds Number.MAX_SAFE_INTEGER.
+  const exactAccrual = (BigInt(value.eligibleNetReceiptsMinor) * BigInt(value.rateBps)) / 10_000n;
+  if (exactAccrual > BigInt(Number.MAX_SAFE_INTEGER)) throw new RangeError("FMP_ROI_AMOUNT_OVERFLOW");
+  const uncappedAccrualMinor = Number(exactAccrual);
   const accruedMinor = Math.min(uncappedAccrualMinor, value.capRemainingMinor);
   return Object.freeze({
     mode: "synthetic_shadow_only",
