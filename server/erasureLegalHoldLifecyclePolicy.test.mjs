@@ -95,3 +95,34 @@ test("normalizes hostile thrown Proxy values without inspecting them", () => {
   }
   assert.equal(thrownReads, 0);
 });
+
+
+test("rejects C1, bidi formatting controls and Unicode line separators in release evidence", () => {
+  const invalidControls = [
+    String.fromCharCode(0x0085),
+    String.fromCharCode(0x009f),
+    String.fromCharCode(0x061c),
+    String.fromCharCode(0x200e),
+    String.fromCharCode(0x202e),
+    String.fromCharCode(0x2066),
+    String.fromCharCode(0x2069),
+    String.fromCharCode(0x2028),
+    String.fromCharCode(0x2029),
+  ];
+  for (const control of invalidControls) {
+    assert.throws(() => assertErasureLegalHoldLifecycle({
+      ...released(), releasedBy: "privacy" + control + "officer",
+    }), /ERASURE_HOLD_RELEASE_ACTOR_INVALID/);
+    assert.throws(() => assertErasureLegalHoldLifecycle({
+      ...released(), releaseReason: "Legal hold" + control + "review completed",
+    }), /ERASURE_HOLD_RELEASE_REASON_INVALID/);
+  }
+});
+
+test("preserves legitimate zero-width joiners in legal-hold release evidence", () => {
+  const joiner = String.fromCharCode(0x200d);
+  assert.equal(assertErasureLegalHoldLifecycle({
+    ...released(), releasedBy: "privacy" + joiner + "officer",
+    releaseReason: "Legal hold" + joiner + "review completed",
+  }), true);
+});
