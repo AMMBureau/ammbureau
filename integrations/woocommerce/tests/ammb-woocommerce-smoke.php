@@ -35,7 +35,7 @@ function add_submenu_page( $parent, $page_title, $menu_title, $capability, $slug
 
 class WooCommerce {}
 
-require __DIR__ . '/../ammb-woocommerce/ammb-woocommerce.php';
+require __DIR__ . '/../ammb-for-woocommerce/ammb-woocommerce.php';
 
 if ( empty( $GLOBALS['ammb_test_hooks']['plugins_loaded'] ) ) {
 	fwrite( STDERR, "Plugin did not register its bootstrap hook.\n" );
