@@ -1,3 +1,13 @@
+# Round637 — Notification outbox nested-array descriptor validation — 27 December 2026
+
+- PR #857 merged as `76946506a5344d052259d1daee0eaeaef555bf1d`; nested query-update arrays are validated using their own length descriptor and own-key inventory, without ordinary property reads or untrusted `length` getter execution.
+- All exact-head and post-merge checks passed, including outbox policy/worker, lifecycle model guards, frontend build, tenant-query safety, tenant/privacy and recovery governance.
+- Pure policy hardening only; no durable DB CAS, provider delivery or distributed worker exclusivity is claimed. Production remains **NO-GO**.
+
+See [Round637 notification outbox proxy-array validation](./ROUND637_NOTIFICATION_OUTBOX_PROXY_ARRAY_GUARDS_2026-12-27.md).
+
+---
+
 # Round635 — Developer Platform decoded OAuth redirect Unicode controls — 27 December 2026
 
 - PR #853 merged as `f77147fa2e2877046ff3d12fe8d019c712062c67`; OAuth redirect validation checks decoded paths for C0/C1, bidi and Unicode line/paragraph controls and rejects malformed percent-encoded UTF-8.
