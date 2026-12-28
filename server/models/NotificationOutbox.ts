@@ -29,14 +29,18 @@ NotificationOutboxSchema.pre('validate', function (this: any) {
       emailSentAt: this.emailSentAt,
       emailErrorCode: this.emailErrorCode,
     });
-  } catch (error) {
-    this.invalidate('emailStatus', error instanceof Error ? error.message : 'Notification outbox lifecycle evidence is invalid.');
+  } catch {
+    // Never inspect thrown values: a hostile Proxy can make prototype/property reads execute code.
+    this.invalidate('emailStatus', 'Notification outbox lifecycle evidence is invalid.');
   }
 });
 for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
   NotificationOutboxSchema.pre(operation, function (this: any) {
     try { assertNoNotificationOutboxLifecycleQueryUpdate(this.getUpdate()); }
-    catch (error) { throw new Error(error instanceof Error ? error.message : 'NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN'); }
+    catch {
+      // Normalize without reading attacker-controlled error prototypes or properties.
+      throw new Error('NOTIFICATION_OUTBOX_LIFECYCLE_QUERY_UPDATE_FORBIDDEN');
+    }
   });
 }
 for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
