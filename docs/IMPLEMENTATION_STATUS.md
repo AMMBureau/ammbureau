@@ -1,3 +1,13 @@
+# Round631 — Developer Platform OAuth redirect URI Unicode controls — 27 December 2026
+
+- PR #844 merged as `5f1f2f4bec142ff4e9edafb6243b0967128ab309`; redirect URI validation rejects C1, bidi and Unicode line/paragraph controls while retaining precise Unicode compatibility.
+- All six exact-head checks passed: developer application policy (52202859411, 52202851377), frontend build (52202859326), tenant/privacy, recovery artifact integrity and documentation invariants (52202859336).
+- This is policy hardening only. Authenticated OAuth endpoints, persistence, credential issuance, MAC vault integration and production approval remain outstanding. Production remains **NO-GO**.
+
+See [Round631 Developer Platform redirect URI Unicode controls](./ROUND631_DEVELOPER_REDIRECT_URI_UNICODE_CONTROLS_2026-12-27.md).
+
+---
+
 # Round629 — international identifier precision and Developer Platform display-name integrity — 27 December 2026
 
 - PR #840 merged as `f9ece9397c8ee2e4cb1aace87213fb276b18488c`: developer application names reject control, explicit bidi-control and line/paragraph-separator characters while preserving U+200D zero-width joiners.
