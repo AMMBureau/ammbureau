@@ -73,44 +73,49 @@ function snapshotSignalRecord(value) {
   }
 }
 
+const SIGNAL_ARRAY_VALIDATION_ERRORS = new WeakSet();
+
+function signalArrayValidationError(message) {
+  const error = new TypeError(message);
+  SIGNAL_ARRAY_VALIDATION_ERRORS.add(error);
+  return error;
+}
+
 function snapshotSignalArray(value) {
   try {
     if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) {
-      throw new TypeError("Account-integrity signals must be a plain array.");
+      throw signalArrayValidationError("Account-integrity signals must be a plain array.");
     }
     const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
     if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
         !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0 ||
         lengthDescriptor.value > 64) {
-      throw new TypeError("Account-integrity signals array fields are invalid.");
+      throw signalArrayValidationError("Account-integrity signals array fields are invalid.");
     }
     const length = lengthDescriptor.value;
     const keys = Reflect.ownKeys(value);
     for (const key of keys) {
       if (key === "length") continue;
       if (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length) {
-        throw new TypeError("Account-integrity signals array fields are invalid.");
+        throw signalArrayValidationError("Account-integrity signals array fields are invalid.");
       }
     }
     const snapshot = [];
     for (let index = 0; index < length; index += 1) {
       const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
-        throw new TypeError("Each account-integrity signal must be an own data element.");
+        throw signalArrayValidationError("Each account-integrity signal must be an own data element.");
       }
       snapshot.push(descriptor.value);
     }
     if (keys.length !== length + 1) {
-      throw new TypeError("Account-integrity signals array fields are invalid.");
+      throw signalArrayValidationError("Account-integrity signals array fields are invalid.");
     }
     return snapshot;
   } catch (error) {
-    if (error instanceof TypeError && (
-      error.message === "Account-integrity signals must be a plain array." ||
-      error.message === "Account-integrity signals array fields are invalid." ||
-      error.message === "Each account-integrity signal must be an own data element."
-    )) throw error;
-    throw new TypeError("Account-integrity signals must be a plain array.");
+    if (error && (typeof error === "object" || typeof error === "function") &&
+        SIGNAL_ARRAY_VALIDATION_ERRORS.has(error)) throw error;
+    throw signalArrayValidationError("Account-integrity signals must be a plain array.");
   }
 }
 
