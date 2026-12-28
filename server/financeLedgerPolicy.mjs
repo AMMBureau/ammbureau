@@ -31,7 +31,7 @@ function snapshotLines(value) {
     const length = lengthDescriptor.value;
     const keys = Reflect.ownKeys(value);
     if (keys.length !== length + 1 || keys.some(key => key !== "length" &&
-      (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length))) return null;
+      (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length))) return null;
     const lines = [];
     for (let index = 0; index < length; index += 1) {
       const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
