@@ -53,11 +53,7 @@ function dateTime(value) {
 }
 function present(value) { return value !== undefined && value !== null; }
 function hasControlCharacters(value) {
-  for (let index = 0; index < value.length; index += 1) {
-    const code = value.charCodeAt(index);
-    if (code <= 31 || code === 127) return true;
-  }
-  return false;
+  return /[\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\p{Zl}\p{Zp}]/u.test(value);
 }
 
 export function assertErasureLegalHoldLifecycle(record) {
