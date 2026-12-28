@@ -80,6 +80,15 @@ jobs:
             exit 1
           fi
         working-directory: integrations/wordpress
+      - name: Convert disposable WordPress site to multisite
+        run: wp-env --config=wp-env.json run cli wp core multisite-convert --title="AMMB Test Network" --base=/
+        working-directory: integrations/wordpress
+      - name: Create isolated second site
+        run: wp-env --config=wp-env.json run cli wp site create --slug=ammb-isolation-two --title="AMMB Isolation Two"
+        working-directory: integrations/wordpress
+      - name: Verify per-site settings isolation
+        run: wp-env --config=wp-env.json run cli wp eval-file wp-content/ammb-connect-tests/wordpress-multisite-smoke.php
+        working-directory: integrations/wordpress
       - name: Verify uninstall only removes AMMB option
         run: |
           wp-env --config=wp-env.json run cli wp plugin deactivate ammb-connect
@@ -89,3 +98,4 @@ jobs:
         if: always()
         run: wp-env --config=wp-env.json stop
         working-directory: integrations/wordpress
+
