@@ -43,63 +43,99 @@ add_filter(
 	}
 );
 
-$option_name = \AMMB\Connect\Plugin::OPTION_NAME;
+$option_name = \\AMMB\\Connect\\Plugin::OPTION_NAME;
 $missing     = new stdClass();
-$original_one = get_option( $option_name, $missing );
+$with_blog   = function ( $blog_id, $callback ) {
+	switch_to_blog( $blog_id );
+	try {
+		return $callback();
+	} finally {
+		restore_current_blog();
+	}
+};
 
-switch_to_blog( $site_two );
-$original_two = get_option( $option_name, $missing );
-restore_current_blog();
+$original_one = $with_blog(
+	$site_one,
+	function () use ( $option_name, $missing ) {
+		return get_option( $option_name, $missing );
+	}
+);
+$original_two = $with_blog(
+	$site_two,
+	function () use ( $option_name, $missing ) {
+		return get_option( $option_name, $missing );
+	}
+);
 
 try {
-	switch_to_blog( $site_one );
-	update_option( $option_name, array( 'portal_url' => 'https://portal-one.ammb.example/members' ) );
-	$one_output = \AMMB\Connect\Plugin::render_shortcode();
+	$one_output = $with_blog(
+		$site_one,
+		function () use ( $option_name ) {
+			update_option( $option_name, array( 'portal_url' => 'https://portal-one.ammb.example/members' ) );
+			return \\AMMB\\Connect\\Plugin::render_shortcode();
+		}
+	);
 	if ( false === strpos( $one_output, 'href="https://portal-one.ammb.example/members"' ) ) {
 		throw new RuntimeException( 'Site one did not render its own AMMB portal setting.' );
 	}
-	restore_current_blog();
 
-	switch_to_blog( $site_two );
-	$two_before = \AMMB\Connect\Plugin::render_shortcode();
+	$two_before = $with_blog(
+		$site_two,
+		function () use ( $option_name ) {
+			return \\AMMB\\Connect\\Plugin::render_shortcode();
+		}
+	);
 	if ( false !== strpos( $two_before, 'href=' ) ) {
 		throw new RuntimeException( 'Site two inherited site one AMMB portal settings.' );
 	}
-	update_option( $option_name, array( 'portal_url' => 'https://portal-two.ammb.example/members' ) );
-	$two_output = \AMMB\Connect\Plugin::render_shortcode();
+
+	$two_output = $with_blog(
+		$site_two,
+		function () use ( $option_name ) {
+			update_option( $option_name, array( 'portal_url' => 'https://portal-two.ammb.example/members' ) );
+			return \\AMMB\\Connect\\Plugin::render_shortcode();
+		}
+	);
 	if ( false === strpos( $two_output, 'href="https://portal-two.ammb.example/members"' ) ||
 		false !== strpos( $two_output, 'portal-one.ammb.example' ) ) {
 		throw new RuntimeException( 'Site two did not render only its own AMMB portal setting.' );
 	}
-	restore_current_blog();
 
-	switch_to_blog( $site_one );
-	$one_again = \AMMB\Connect\Plugin::render_shortcode();
+	$one_again = $with_blog(
+		$site_one,
+		function () {
+			return \\AMMB\\Connect\\Plugin::render_shortcode();
+		}
+	);
 	if ( false === strpos( $one_again, 'portal-one.ammb.example' ) ||
 		false !== strpos( $one_again, 'portal-two.ammb.example' ) ) {
 		throw new RuntimeException( 'Site one settings were contaminated by site two.' );
 	}
-	restore_current_blog();
 
 	if ( false !== get_site_option( $option_name, false ) ) {
 		throw new RuntimeException( 'AMMB Connect unexpectedly wrote a network-wide option.' );
 	}
 } finally {
-	switch_to_blog( $site_one );
-	if ( $original_one === $missing ) {
-		delete_option( $option_name );
-	} else {
-		update_option( $option_name, $original_one );
-	}
-	restore_current_blog();
-
-	switch_to_blog( $site_two );
-	if ( $original_two === $missing ) {
-		delete_option( $option_name );
-	} else {
-		update_option( $option_name, $original_two );
-	}
-	restore_current_blog();
+	$with_blog(
+		$site_one,
+		function () use ( $option_name, $original_one, $missing ) {
+			if ( $original_one === $missing ) {
+				delete_option( $option_name );
+			} else {
+				update_option( $option_name, $original_one );
+			}
+		}
+	);
+	$with_blog(
+		$site_two,
+		function () use ( $option_name, $original_two, $missing ) {
+			if ( $original_two === $missing ) {
+				delete_option( $option_name );
+			} else {
+				update_option( $option_name, $original_two );
+			}
+		}
+	);
 }
 
 echo "AMMB Connect multisite per-site settings isolation checks passed.\n";
