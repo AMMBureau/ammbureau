@@ -326,3 +326,50 @@ test("normalizes hostile thrown Proxy values in processor and category array val
   assert.throws(() => toCrossBorderTransferPolicyAssessment(duplicate), /DUPLICATE_PROCESSOR_ID/);
   assert.equal(thrownReads, 0);
 });
+
+
+test("uses the immutable top-level descriptor snapshot for every assessment read", () => {
+  const target = snapshot();
+  let tenantDescriptorReads = 0;
+  const changing = new Proxy(target, {
+    getOwnPropertyDescriptor(object, key) {
+      const descriptor = Reflect.getOwnPropertyDescriptor(object, key);
+      if (key === "tenantId" && descriptor) {
+        tenantDescriptorReads += 1;
+        return { ...descriptor, value: tenantDescriptorReads === 1 ? "tenant-01" : "attacker-tenant" };
+      }
+      return descriptor;
+    },
+  });
+
+  const mapped = toCrossBorderTransferPolicyAssessment(changing);
+  assert.equal(mapped.tenantId, "tenant-01");
+  assert.equal(tenantDescriptorReads, 1);
+});
+
+test("uses the immutable nested-consent descriptor snapshot for every consent read", () => {
+  const value = snapshot();
+  value.instrument = "explicit-consent";
+  const target = {
+    status: "valid",
+    scope: "cross-border-transfer",
+    recordId: "consent-01",
+    noticeVersion: "notice-2026-12",
+    capturedAt: "2026-12-01T00:00:00.000Z",
+  };
+  let statusDescriptorReads = 0;
+  value.consent = new Proxy(target, {
+    getOwnPropertyDescriptor(object, key) {
+      const descriptor = Reflect.getOwnPropertyDescriptor(object, key);
+      if (key === "status" && descriptor) {
+        statusDescriptorReads += 1;
+        return { ...descriptor, value: statusDescriptorReads === 1 ? "valid" : "revoked" };
+      }
+      return descriptor;
+    },
+  });
+
+  const mapped = toCrossBorderTransferPolicyAssessment(value);
+  assert.equal(mapped.consentStatus, "valid");
+  assert.equal(statusDescriptorReads, 1);
+});
