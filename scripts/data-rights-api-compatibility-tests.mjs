@@ -4,7 +4,7 @@ import {
   DATA_RIGHTS_API_CONTRACT_VERSION,
   DATA_RIGHTS_API_REQUEST_TYPES,
   assertDataRightsApiTypePersistable,
-  assertLegacyDataRightsRecordActionable,
+  classifyLegacyDataRightsRecord,
   classifyLegacyDataRightsStatus,
   classifyLegacyDataRightsType,
 } from "../server/dataRightsApiCompatibilityPolicy.mjs";
@@ -36,11 +36,15 @@ test("no modern request type is persisted until the schema migration is implemen
   }
   assert.throws(() => assertDataRightsApiTypePersistable("legacy"), /DATA_RIGHTS_API_REQUEST_TYPE_UNSUPPORTED/);
 });
-test("legacy record adapter refuses ambiguous request types and all unmapped statuses", () => {
+test("legacy records are classified read-only for manual review without lossy mapping", () => {
   for (const requestType of ["access_export", "account_deletion"]) {
-    assert.throws(() => assertLegacyDataRightsRecordActionable({ requestType, status: "pending" }));
+    const result = classifyLegacyDataRightsRecord({ requestType, status: "pending" });
+    assert.equal(result.actionable, false);
+    assert.equal(result.requiresManualReview, true);
+    assert.equal(result.requestType.apiType, null);
+    assert.equal(result.status.apiStatus, null);
   }
-  assert.throws(() => assertLegacyDataRightsRecordActionable({ requestType: "future", status: "pending" }));
+  assert.equal(classifyLegacyDataRightsRecord({ requestType: "future", status: "pending" }).actionable, false);
 });
 test("legacy record contract rejects accessor-backed fields without invoking getters", () => {
   let getterCalls = 0;
@@ -48,6 +52,6 @@ test("legacy record contract rejects accessor-backed fields without invoking get
   Object.defineProperty(record, "requestType", {
     enumerable: true, get() { getterCalls += 1; throw new Error("getter executed"); },
   });
-  assert.throws(() => assertLegacyDataRightsRecordActionable(record), /LEGACY_DATA_RIGHTS_RECORD_FIELDS_INVALID/);
+  assert.throws(() => classifyLegacyDataRightsRecord(record), /LEGACY_DATA_RIGHTS_RECORD_FIELDS_INVALID/);
   assert.equal(getterCalls, 0);
 });
