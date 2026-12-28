@@ -80,14 +80,20 @@ jobs:
         id: start-wordpress
         run: wp-env --config=wp-env.json start --update
         working-directory: integrations/woocommerce
-      - name: Install and activate official WooCommerce
-        run: wp-env --config=wp-env.json run cli wp plugin install woocommerce --activate
+      - name: Install official WooCommerce
+        run: wp-env --config=wp-env.json run cli wp plugin install woocommerce
+        working-directory: integrations/woocommerce
+      - name: Activate and verify official WooCommerce
+        run: |
+          wp-env --config=wp-env.json run cli wp plugin activate woocommerce
+          wp-env --config=wp-env.json run cli wp plugin is-active woocommerce
+        working-directory: integrations/woocommerce
         working-directory: integrations/woocommerce
       - name: Activate AMMB WooCommerce integration
         run: wp-env --config=wp-env.json run cli wp plugin activate ammb-woocommerce
         working-directory: integrations/woocommerce
       - name: Verify real WordPress and WooCommerce runtime
-        run: wp-env --config=wp-env.json run cli wp eval-file wp-content/ammb-woocommerce-tests/woocommerce-runtime-smoke.php
+        run: wp-env --config=wp-env.json run cli php -d memory_limit=512M /usr/local/bin/wp eval-file wp-content/ammb-woocommerce-tests/woocommerce-runtime-smoke.php
         working-directory: integrations/woocommerce
       - name: Install official Plugin Check
         run: wp-env --config=wp-env.json run cli wp plugin install plugin-check --activate
