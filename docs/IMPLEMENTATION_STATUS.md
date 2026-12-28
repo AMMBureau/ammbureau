@@ -1,3 +1,15 @@
+# Round633 — WooCommerce store-origin Unicode controls — 27 December 2026
+
+- PR #849 merged as `3e4c36e7dd96ea97c0c456cb8804dbfa58adc08e`; trusted store and provider source origins reject C1, bidi and Unicode line/paragraph controls.
+- Corrected PR head passed all six checks: webhook policy (16/16 tests), frontend build, tenant/privacy contracts, recovery documentation invariants and Round118/Round123 artifact integrity. Initial draft syntax failure was corrected before merge and recorded in the report.
+- All post-merge webhook policy, frontend, tenant/privacy, recovery documentation and recovery artifact checks passed (runs 52203623927, 52203623940 and 52203623961).
+- Parallel WordPress PR #848 post-merge PHP 7.4–8.6, disposable WordPress runtime, Plugin Check, uninstall isolation, tenant/privacy and recovery checks passed (52203415117, 52203415076); documentation PR #850 post-merge governance checks passed.
+- Durable webhook inbox, replay persistence, authenticated receiver, MAC secret adapter and transaction/outbox integration remain outstanding. Production remains **NO-GO**.
+
+See [Round633 WooCommerce store-origin Unicode controls](./ROUND633_WOOCOMMERCE_ORIGIN_UNICODE_CONTROLS_2026-12-27.md).
+
+---
+
 # Round632 — AMMB Connect public-text Unicode controls — 27 December 2026
 
 - PR #848 merged as `b8782e6b7da7b99d0b30837aef976cf617425fab`; public shortcode/block text normalization rejects C1, bidi and Unicode line/paragraph controls while preserving U+200D.
