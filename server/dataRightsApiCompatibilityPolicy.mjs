@@ -64,20 +64,29 @@ export function assertDataRightsApiTypePersistable(apiType) {
   throw new Error("DATA_RIGHTS_API_SCHEMA_MIGRATION_REQUIRED");
 }
 
-export function assertLegacyDataRightsRecordActionable(record) {
+export function classifyLegacyDataRightsRecord(record) {
   if (!record || typeof record !== "object" || Array.isArray(record)) {
     throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_REQUIRED");
   }
-  const typeDescriptor = Object.getOwnPropertyDescriptor(record, "requestType");
-  const statusDescriptor = Object.getOwnPropertyDescriptor(record, "status");
+  let typeDescriptor;
+  let statusDescriptor;
+  try {
+    typeDescriptor = Object.getOwnPropertyDescriptor(record, "requestType");
+    statusDescriptor = Object.getOwnPropertyDescriptor(record, "status");
+  } catch {
+    throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_INVALID");
+  }
   if (!typeDescriptor || !Object.hasOwn(typeDescriptor, "value") ||
       !statusDescriptor || !Object.hasOwn(statusDescriptor, "value")) {
     throw new TypeError("LEGACY_DATA_RIGHTS_RECORD_FIELDS_INVALID");
   }
   const type = classifyLegacyDataRightsType(typeDescriptor.value);
   const status = classifyLegacyDataRightsStatus(statusDescriptor.value);
-  if (!type.actionable || !status.actionable) {
-    throw new Error(type.reasonCode + ":" + status.reasonCode);
-  }
-  return true;
+  return Object.freeze({
+    contractVersion: DATA_RIGHTS_API_CONTRACT_VERSION,
+    requestType: type,
+    status,
+    actionable: false,
+    requiresManualReview: true,
+  });
 }
