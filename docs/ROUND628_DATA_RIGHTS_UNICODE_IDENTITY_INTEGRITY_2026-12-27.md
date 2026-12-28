@@ -19,9 +19,11 @@ Exact PR-head checks passed:
 
 All seven corresponding post-merge workflows on merge commit `40b52e30bece7dcc19dbfd1214d96299d37cb2b4` completed successfully (runs 52202096114, 52202096119, 52202096167, 52202096180, 52202096197, 52202096057 and 52202096209).
 
-## Precision follow-up
+## Precision follow-up — merged
 
-A follow-up PR #841 narrows the denylist to explicit bidi controls plus control/line separators, preserving legitimate zero-width joiners used in some writing systems. Do not describe that refinement as merged until its exact-head checks pass.
+- PR #841 merged as `06cd589aab7892255c403022b7f87f58211c6671` after all seven exact-head workflows passed (runs 52202217562, 52202217449, 52202217551, 52202217530, 52202217486, 52202217541 and 52202217572).
+- The final denylist rejects Unicode control characters, explicit bidirectional control/override/isolate characters and Unicode line/paragraph separators, while preserving legitimate zero-width joiners used in some writing systems.
+- PR #840 separately merged developer-application display-name validation, including a positive zero-width-joiner test; exact-head developer policy, frontend and recovery governance checks passed (runs 52202182212, 52202182216 and 52202182209).
 
 ## Scope boundary
 
