@@ -8,6 +8,7 @@ const INPUT_KEYS = [
 ];
 const DEPENDENCY_KEYS = [
   "connection", "runWithTenant", "AuditLog", "NotificationOutbox", "FinanceJournal",
+  "authorizeJournalPosting", "assertPeriodOpen",
 ];
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const IDEMPOTENCY = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,179}$/;
@@ -87,7 +88,9 @@ export async function appendShadowFinanceJournal(input, dependencies) {
       typeof args.sourceType !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$/.test(args.sourceType) ||
       typeof args.sourceId !== "string" || !IDENTIFIER.test(args.sourceId) ||
       typeof deps.FinanceJournal?.findOne !== "function" ||
-      typeof deps.FinanceJournal?.prototype?.save !== "function") {
+      typeof deps.FinanceJournal?.prototype?.save !== "function" ||
+      typeof deps.authorizeJournalPosting !== "function" ||
+      typeof deps.assertPeriodOpen !== "function") {
     throw new TypeError("FMP_JOURNAL_APPEND_ARGUMENTS_INVALID");
   }
 
@@ -142,7 +145,16 @@ export async function appendShadowFinanceJournal(input, dependencies) {
       outcome: "appended_or_replayed",
     },
     notifications: [],
-    mutate: async ({ session, tenantId }) => {
+    mutate: async ({ session, tenantId, actorId }) => {
+      const authorized = await deps.authorizeJournalPosting({
+        session, tenantId, actorId, sourceType: args.sourceType, sourceId: args.sourceId,
+      });
+      if (authorized !== true) throw new Error("FMP_JOURNAL_NOT_AUTHORIZED");
+      const periodOpen = await deps.assertPeriodOpen({
+        session, tenantId, currency: journal.currency, effectiveAt: new Date(effectiveAt),
+      });
+      if (periodOpen !== true) throw new Error("FMP_ACCOUNTING_PERIOD_CLOSED");
+
       const existing = await deps.FinanceJournal.findOne({
         tenantId,
         idempotencyKey: args.idempotencyKey,
