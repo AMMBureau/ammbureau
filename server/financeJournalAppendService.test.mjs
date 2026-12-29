@@ -40,7 +40,9 @@ function harness(seed = []) {
             item.tenantId === filter.tenantId &&
             (filter.idempotencyKey !== undefined
               ? item.idempotencyKey === filter.idempotencyKey
-              : item.journalId === filter.journalId)
+              : filter.reversalOfJournalId !== undefined
+                ? item.reversalOfJournalId === filter.reversalOfJournalId
+                : item.journalId === filter.journalId)
           ) ?? null;
         },
       };
@@ -197,6 +199,41 @@ test("supports explicit reversal references and rejects malformed reversal metad
     }), harness([original]).dependencies),
     /REVERSAL_CONTENT_MISMATCH/
   );
+});
+
+test("rejects a second reversal of the same original journal under a different idempotency key", async () => {
+  const original = {
+    tenantId: TENANT_ID,
+    journalId: "journal-original-single-reversal",
+    currency: "EUR",
+    lines: [
+      { accountCode: "cash", fundClass: "unrestricted", side: "debit", amountMinor: 1200 },
+      { accountCode: "revenue", fundClass: "unrestricted", side: "credit", amountMinor: 1200 },
+    ],
+  };
+  const priorReversal = {
+    tenantId: TENANT_ID,
+    journalId: "journal-prior-reversal",
+    reversalOfJournalId: original.journalId,
+    currency: "EUR",
+    lines: [
+      { accountCode: "cash", fundClass: "unrestricted", side: "credit", amountMinor: 1200 },
+      { accountCode: "revenue", fundClass: "unrestricted", side: "debit", amountMinor: 1200 },
+    ],
+  };
+  const h = harness([original, priorReversal]);
+  await assert.rejects(appendShadowFinanceJournal(input({
+    journalId: "journal-second-reversal",
+    idempotencyKey: "finance-second-reversal",
+    reversalOfJournalId: original.journalId,
+    reasonCode: "duplicate-request",
+    lines: [
+      { accountCode: "cash", fundClass: "unrestricted", side: "credit", amountMinor: 1200 },
+      { accountCode: "revenue", fundClass: "unrestricted", side: "debit", amountMinor: 1200 },
+    ],
+  }), h.dependencies), /FMP_JOURNAL_ALREADY_REVERSED/);
+  assert.equal(h.journals.length, 2);
+  assert.equal(h.audits.length, 0);
 });
 
 test("rejects malformed timestamps, actor identity, unbalanced lines and unknown fields", async () => {

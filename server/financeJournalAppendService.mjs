@@ -162,6 +162,12 @@ export async function appendShadowFinanceJournal(input, dependencies) {
       }
 
       if (hasReversal) {
+        const priorReversal = await deps.FinanceJournal.findOne({
+          tenantId,
+          reversalOfJournalId: args.reversalOfJournalId,
+        }).session(session);
+        if (priorReversal) throw new Error("FMP_JOURNAL_ALREADY_REVERSED");
+
         const originalDocument = await deps.FinanceJournal.findOne({
           tenantId,
           journalId: args.reversalOfJournalId,
