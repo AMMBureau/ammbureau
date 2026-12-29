@@ -29,6 +29,10 @@ FinanceJournalSchema.plugin(tenantIsolationPlugin);
 FinanceJournalSchema.index({ tenantId: 1, journalId: 1 }, { unique: true });
 FinanceJournalSchema.index({ tenantId: 1, idempotencyKey: 1 }, { unique: true });
 FinanceJournalSchema.index({ tenantId: 1, sourceType: 1, sourceId: 1 });
+FinanceJournalSchema.index(
+  { tenantId: 1, reversalOfJournalId: 1 },
+  { unique: true, partialFilterExpression: { reversalOfJournalId: { $type: 'string' } }, name: 'tenant_unique_finance_journal_reversal' }
+);
 
 FinanceJournalSchema.pre('validate', function () {
   try {
@@ -44,6 +48,14 @@ FinanceJournalSchema.pre('validate', function () {
     });
   } catch {
     this.invalidate('lines', 'Journal must balance independently within each fund class using integer minor units.');
+  }
+});
+FinanceJournalSchema.pre('validate', function () {
+  if (this.reversalOfJournalId && (!this.reasonCode || this.reversalOfJournalId === this.journalId)) {
+    this.invalidate('reversalOfJournalId', 'A reversal must reference a different original journal and include a reason code.');
+  }
+  if (!this.reversalOfJournalId && this.reasonCode) {
+    this.invalidate('reasonCode', 'A reversal reason code requires an original journal reference.');
   }
 });
 FinanceJournalSchema.pre('save', function () {
