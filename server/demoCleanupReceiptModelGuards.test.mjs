@@ -43,3 +43,8 @@ test('receipt model blocks updates, replacements, deletes, insertMany and bulk b
   assert.match(source, /DemoCleanupReceiptSchema\.static\('bulkSave'/);
   assert.match(source, /DEMO_CLEANUP_RECEIPT_APPEND_ONLY/);
 });
+
+test('receipt model declares the action/status contract exactly once', () => {
+  const declarations = source.match(/const STATUS_BY_ACTION:/g) || [];
+  assert.equal(declarations.length, 1, 'duplicate TypeScript const declarations break compilation');
+});
