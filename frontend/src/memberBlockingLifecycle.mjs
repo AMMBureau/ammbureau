@@ -64,6 +64,7 @@ export function createMemberBlock(command, actor, context = {}) {
     blockerMemberId: actorId,
     blockedMemberId,
     status: "active",
+    version: 0,
     reasonCode: reasonCode ?? "MEMBER_SAFETY_CHOICE",
     createdAt,
     lastAuditEventId: ownDataValue(context, "auditEventId"),
@@ -93,10 +94,15 @@ export function revokeMemberBlock(block, actor, context = {}) {
   actorScope(actor, values.tenantId);
   if (actor.id !== values.blockerMemberId) throw new Error("BLOCK_OWNER_REQUIRED");
   if (values.status !== "active") throw new Error("BLOCK_NOT_ACTIVE");
+  const currentVersion = ownOptionalDataValue(block, "version") ?? 0;
+  if (!Number.isSafeInteger(currentVersion) || currentVersion < 0) throw new Error("INVALID_BLOCK_VERSION");
+  const expectedVersion = ownOptionalDataValue(context, "expectedVersion");
+  if (!Number.isSafeInteger(expectedVersion) || expectedVersion < 0) throw new Error("EXPECTED_BLOCK_VERSION_REQUIRED");
+  if (expectedVersion !== currentVersion) throw new Error("BLOCK_VERSION_CONFLICT");
   text(commandReason(context), "reason_code");
   audit(context);
   const revokedAt = canonicalNow(context, "MEMBER_BLOCK_NOW_REQUIRED");
-  return { ...block, status: "revoked", revokedAt, revokeReasonCode: context.reasonCode, lastAuditEventId: context.auditEventId };
+  return { ...block, status: "revoked", version: currentVersion + 1, revokedAt, revokeReasonCode: context.reasonCode, lastAuditEventId: context.auditEventId };
 }
 function commandReason(context) { return context?.reasonCode; }
 
