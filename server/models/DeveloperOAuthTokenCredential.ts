@@ -22,7 +22,7 @@ const DeveloperOAuthTokenCredentialSchema = new Schema({
   expiresAtSeconds: { type: Number, required: true, immutable: true, min: 1, validate: Number.isSafeInteger },
   consumedAtSeconds: { type: Number, default: null, min: 0, validate: value => value === null || Number.isSafeInteger(value) },
   revokedAtSeconds: { type: Number, default: null, min: 0, validate: value => value === null || Number.isSafeInteger(value) },
-  rotationCounter: { type: Number, required: true, immutable: true, min: 0, max: 1000000, validate: Number.isSafeInteger, default: 0 },
+  rotationCounter: { type: Number, required: true, min: 0, max: 1000000, validate: Number.isSafeInteger, default: 0 },
   status: { type: String, required: true, enum: ['active', 'consumed', 'revoked'], default: 'active' },
 }, { timestamps: true, versionKey: 'version', optimisticConcurrency: true, strict: 'throw' });
 
