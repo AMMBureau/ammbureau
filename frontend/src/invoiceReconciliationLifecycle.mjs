@@ -91,6 +91,7 @@ export function transitionInvoice(invoice, event, context = {}) {
 }
 export function invoiceBalance(invoice) {
   invoice = snapshotPlainDataRecord(invoice, "invoice_balance");
+  if (!Object.hasOwn(invoice, "totalMinor")) throw new TypeError("INVALID_TOTAL_MINOR");
   const total = invoice.totalMinor ?? 0;
   const paid = invoice.paidMinor ?? 0;
   const refunded = invoice.refundedMinor ?? 0;
