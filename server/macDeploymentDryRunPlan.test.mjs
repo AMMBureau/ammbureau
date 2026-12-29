@@ -51,7 +51,7 @@ test("builds deterministic disconnected dry-run plans without resolving secrets 
   assert.match(first.planFingerprint, /^[a-f0-9]{64}$/);
   assert.deepEqual(first.configurationReferences, [
     { key: "DATABASE_URL", required: true, referenceProvided: true },
-    { key: "PUBLIC_ORIGIN", required: false, referenceConfigured: true },
+    { key: "PUBLIC_ORIGIN", required: false, referenceProvided: true },
   ]);
   assert.equal(JSON.stringify(first).includes("vault-ref:ammb.database-url"), false);
   assert.equal(first.steps.length, 7);
