@@ -15,7 +15,8 @@ test('partner support package schema is versioned and immutable', () => {
     'restriction', 'expiresAt', 'receiptRequired', 'reportingCadence', 'createdBy']) {
     assert.match(source, new RegExp(field + ':\\s*\\{[^}]*immutable:\\s*true'));
   }
-  assert.match(source, /deliverables:.*required: true, immutable: true, validate:/);\n  assert.match(source, /version: \{[^}]*validate: Number\.isSafeInteger/);
+  assert.match(source, /deliverables:.*required: true, immutable: true, validate:/);
+  assert.match(source, /version: \{[^}]*validate: Number\.isSafeInteger/);
   assert.match(source, /items\.length <= 20/);
   assert.match(source, /new Set\(items\)\.size === items\.length/);
 });
