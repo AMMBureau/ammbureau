@@ -59,6 +59,9 @@ DemoCleanupReceiptSchema.pre('validate', function () {
     this.invalidate('outcomeCount', 'Cleanup receipt outcome count must match its immutable outcomes.');
   }
   for (const outcome of this.outcomes || []) {
+    if (!STATUS_BY_ACTION[outcome.action]?.includes(outcome.status)) {
+      this.invalidate('outcomes', 'Cleanup outcome status is not valid for its action.');
+    }
     const mutating = ['deleted', 'revoked', 'cancelled'].includes(outcome.status);
     if (mutating && (!outcome.evidenceRef || outcome.reasonCode)) {
       this.invalidate('outcomes', 'Mutating cleanup outcomes require evidence and cannot carry a retention reason.');
