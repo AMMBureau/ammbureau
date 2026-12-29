@@ -7,8 +7,8 @@
 
 - Builds a replay-claim record bound to tenant, provider, endpoint and provider event ID.
 - Hashes raw request bytes with SHA-256; raw payload and signing key are not persisted in the claim object.
-- Sets a bounded seven-day retention timestamp.
-- Defines a unique compound index over tenant/provider/endpoint/event identity and a TTL index for expiry.
+- Sets a bounded seven-day retention timestamp as a BSON-compatible JavaScript Date, as required by MongoDB TTL indexes.
+- Defines a unique compound index over tenant/provider/endpoint/event identity and a TTL index on the Date-valued `expiresAt` field.
 - Defines fail-closed dispatch eligibility: dispatch is permitted only after the persistence layer reports a successful first insert; duplicate-key results are rejected.
 - Strictly validates identities, payload size, timestamps and result shape; rejects accessor properties and unknown fields.
 - Adds unit tests and recovery-governance CI coverage.
