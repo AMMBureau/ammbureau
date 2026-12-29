@@ -79,6 +79,7 @@ export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
     expectedState: "processing",
   });
 
+  let response;
   try {
     const payload = await deps.payloadStore.get({
       tenantId: delivery.tenantId,
@@ -87,19 +88,21 @@ export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
     if (!(Buffer.isBuffer(payload) || typeof payload === "string" || payload instanceof Uint8Array)) {
       throw Object.assign(new Error("payload_unavailable"), { retryable: false });
     }
-    const response = await deps.transport.sendSigned({
+    response = await deps.transport.sendSigned({
       providerId: delivery.providerId,
       endpointId: delivery.endpointId,
       eventId: delivery.eventId,
       payload,
       idempotencyKey: delivery.tenantId + ":" + delivery.deliveryId,
     });
-    const completed = await deps.repository.finish({
-      ...cas,
-      completedAtSeconds: args.nowSeconds,
-      responseStatus: Number.isInteger(response?.status) ? response.status : null,
-    });
-    return Object.freeze({ processed: true, delivered: completed === true });
+    if (!Number.isInteger(response?.status) || response.status < 100 || response.status > 599) {
+      throw Object.assign(new Error("provider_response_invalid"), { retryable: false });
+    }
+    if (response.status < 200 || response.status >= 300) {
+      const retryable = response.status === 408 || response.status === 425 ||
+        response.status === 429 || response.status >= 500;
+      throw Object.assign(new Error("provider_http_" + response.status), { retryable });
+    }
   } catch (error) {
     const retryable = error?.retryable === true;
     const transition = evaluateDeveloperWebhookDeliveryTransition({
@@ -126,4 +129,14 @@ export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
       persisted: updated === true,
     });
   }
-}
+
+  // Completion persistence is deliberately outside the transport catch. If
+  // finish fails after a successful remote send, do not mark the delivery as a
+  // provider failure and schedule a duplicate immediately; let lease recovery
+  // and the stable idempotency key reconcile the uncertain completion.
+  const completed = await deps.repository.finish({
+    ...cas,
+    completedAtSeconds: args.nowSeconds,
+    responseStatus: response.status,
+  });
+  return Object.freeze({ processed: true, delivered: completed === true });}
