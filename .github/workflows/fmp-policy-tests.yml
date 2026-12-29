@@ -5,8 +5,10 @@ on:
     paths:
       - "server/partnerSupportPackagePolicy.mjs"
       - "server/partnerSupportPackagePolicy.test.mjs"
+      - "server/models/RoiShadowSnapshot.ts"
+      - "server/roiShadowSnapshotModelGuards.test.mjs"
       - "server/models/PartnerSupportPackage.ts"
-      - "server/partnerSupportPackageModelGuards.test.mjs"
+      - "server/partnerSupportPackageModelGuards.test.mjs server/roiShadowSnapshotModelGuards.test.mjs"
       - "server/financeLedgerPolicy.mjs"
       - "server/financeLedgerPolicy.test.mjs"
       - "server/models/FinanceJournal.ts"
