@@ -65,11 +65,11 @@ export function evaluateDeveloperOAuthRefreshRotation(input) {
   const record = snapshot(args.record, [
     "tenantId", "clientId", "familyId", "tokenHash", "scopes",
     "issuedAtSeconds", "expiresAtSeconds", "consumedAtSeconds",
-    "revokedAtSeconds", "rotationCounter",
+    "revokedAtSeconds", "rotationCounter", "status",
   ], [
     "tenantId", "clientId", "familyId", "tokenHash", "scopes",
     "issuedAtSeconds", "expiresAtSeconds", "consumedAtSeconds",
-    "revokedAtSeconds", "rotationCounter",
+    "revokedAtSeconds", "rotationCounter", "status",
   ], "OAUTH_REFRESH_RECORD_INVALID");
   if (typeof record.tenantId !== "string" || !ID.test(record.tenantId) ||
       typeof record.clientId !== "string" || !ID.test(record.clientId) ||
@@ -78,10 +78,16 @@ export function evaluateDeveloperOAuthRefreshRotation(input) {
       !Number.isSafeInteger(record.issuedAtSeconds) || record.issuedAtSeconds < 0 ||
       !Number.isSafeInteger(record.expiresAtSeconds) || record.expiresAtSeconds <= record.issuedAtSeconds ||
       !Number.isSafeInteger(record.rotationCounter) || record.rotationCounter < 0 ||
+      !["active", "consumed", "revoked"].includes(record.status) ||
       (record.consumedAtSeconds !== null &&
         (!Number.isSafeInteger(record.consumedAtSeconds) || record.consumedAtSeconds < record.issuedAtSeconds)) ||
       (record.revokedAtSeconds !== null &&
         (!Number.isSafeInteger(record.revokedAtSeconds) || record.revokedAtSeconds < record.issuedAtSeconds))) {
+    throw new TypeError("OAUTH_REFRESH_RECORD_INVALID");
+  }
+  if ((record.status === "active" && (record.consumedAtSeconds !== null || record.revokedAtSeconds !== null)) ||
+      (record.status === "consumed" && (record.consumedAtSeconds === null || record.revokedAtSeconds !== null)) ||
+      (record.status === "revoked" && record.revokedAtSeconds === null)) {
     throw new TypeError("OAUTH_REFRESH_RECORD_INVALID");
   }
   const scopes = validScopes(record.scopes);
