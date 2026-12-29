@@ -1,8 +1,9 @@
 import { verifyPkceCodeVerifier } from "./developerOAuthPkcePolicy.mjs";
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
-const RECORD_KEYS = ["authorizationCodeId", "clientId", "tenantId", "redirectUri", "codeChallenge", "codeChallengeMethod", "scopes", "expiresAt", "consumedAt", "status"];
+const RECORD_KEYS = ["authorizationCodeId", "clientId", "tenantId", "redirectUri", "codeChallenge", "codeChallengeMethod", "scopes", "expiresAt", "consumedAt", "status", "version"];
 const REQUEST_KEYS = ["clientId", "tenantId", "redirectUri", "codeVerifier", "now"];
+const VERIFIED_REDEMPTIONS = new WeakSet();
 const ALLOWED_SCOPES = new Set([
   "profile:read:public",
   "chapters:read:public",
@@ -90,6 +91,7 @@ export function assertAuthorizationCodeRedemption(recordInput, requestInput) {
   if (record.clientId !== request.clientId) throw new Error("OAUTH_CODE_CLIENT_MISMATCH");
   if (record.tenantId !== request.tenantId) throw new Error("OAUTH_CODE_TENANT_MISMATCH");
   if (record.status !== "issued" || record.consumedAt !== null) throw new Error("OAUTH_CODE_ALREADY_CONSUMED_OR_INVALID");
+  if (!Number.isSafeInteger(record.version) || record.version < 0) throw new TypeError("OAUTH_CODE_VERSION_INVALID");
   if (record.codeChallengeMethod !== "S256" ||
       !verifyPkceCodeVerifier(request.codeVerifier, record.codeChallenge)) {
     throw new Error("OAUTH_CODE_PKCE_VERIFICATION_FAILED");
@@ -98,13 +100,14 @@ export function assertAuthorizationCodeRedemption(recordInput, requestInput) {
   const now = validDate(request.now, "OAUTH_CODE_NOW_INVALID");
   if (now >= expiresAt) throw new Error("OAUTH_CODE_EXPIRED");
   const scopes = snapshotScopes(record.scopes);
-  return Object.freeze({
+  const candidate = Object.freeze({
     authorizationCodeId: record.authorizationCodeId,
     clientId: record.clientId,
     tenantId: record.tenantId,
     redirectUri: record.redirectUri,
     scopes,
     expiresAt: record.expiresAt,
+    version: record.version,
     consumeCondition: Object.freeze({
       status: "issued",
       consumedAt: null,
@@ -114,4 +117,10 @@ export function assertAuthorizationCodeRedemption(recordInput, requestInput) {
     codeConsumed: false,
     tokensIssued: false,
   });
+  VERIFIED_REDEMPTIONS.add(candidate);
+  return candidate;
+}
+
+export function isAuthorizationCodeRedemptionCandidate(value) {
+  return Boolean(value && typeof value === "object" && VERIFIED_REDEMPTIONS.has(value));
 }

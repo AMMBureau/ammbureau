@@ -9,6 +9,7 @@ const entries = [
   ['ConsentRecord', 'retain-governance', 'Consent evidence is not removed by demo cleanup.'],
   ['CrossBorderTransferAssessment', 'retain-governance', 'Transfer assessment evidence is retained under privacy policy.'],
   ['DataRightsRequest', 'retain-governance', 'Data-rights request evidence is retained.'],
+  ['DeveloperAuthorizationCode', 'retain-governance', 'Persisted code hashes are retained only for bounded security/replay evidence; raw codes are never stored.'],
   ['ErasureLegalHold', 'retain-governance', 'Legal holds are never removed by demo batch cleanup.'],
   ['ErasurePlan', 'retain-governance', 'Erasure plans are governed by the data-rights lifecycle.'],
   ['ErasureReceipt', 'retain-governance', 'Erasure receipts are retained as compliance evidence.'],

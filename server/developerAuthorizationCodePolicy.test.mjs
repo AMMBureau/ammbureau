@@ -16,6 +16,7 @@ const record = (overrides = {}) => ({
   expiresAt: "2026-12-29T19:00:00.000Z",
   consumedAt: null,
   status: "issued",
+  version: 3,
   ...overrides,
 });
 const request = (overrides = {}) => ({
@@ -34,6 +35,7 @@ test("accepts valid, unexpired S256 redemption as an unconsumed candidate", () =
   assert.equal(result.atomicConsumptionRequired, true);
   assert.equal(result.codeConsumed, false);
   assert.equal(result.tokensIssued, false);
+  assert.equal(result.version, 3);
   assert.equal(Object.isFrozen(result), true);
   assert.equal(Object.isFrozen(result.consumeCondition), true);
 });
