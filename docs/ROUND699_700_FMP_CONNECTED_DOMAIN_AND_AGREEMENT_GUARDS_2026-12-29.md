@@ -32,3 +32,14 @@ Neither round implements a production agreement service, transactional compare-a
 - Round 699: merged code; post-merge CI still requires independent confirmation.
 - Round 700: draft PR; exact-head and post-merge checks must pass before promotion.
 - FMP real-money acceptance and payouts: not enabled by these changes.
+
+
+## Round 702 — dated synthetic XIRR reporting
+
+- Draft PR: replacement based on current main
+- Source: `server/xirrShadowCalculationPolicy.mjs`
+- Tests: `server/xirrShadowCalculationPolicy.test.mjs`
+
+The candidate calculates deterministic annualised XIRR for dated synthetic cash flows with bounded root solving, strict date/order and amount validation, and hostile-input rejection. The FMP workflow executes this test on push and pull requests.
+
+The result is explicitly `synthetic_shadow_only`; it is not an investment recommendation, legally approved ROI, accounting accrual, forecast, entitlement or payment instruction. No real-money payout is enabled. CI and merge status must be recorded only after checks finish.
