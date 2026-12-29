@@ -10,13 +10,13 @@ const verifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk";
 const challenge = createHash("sha256").update(verifier, "ascii").digest("base64url");
 const codeHash = createHash("sha256").update(code, "ascii").digest("hex");
 const now = "2026-12-29T18:00:00.000Z";
-function harness({ authorized = true, found = true, consumed = true, scopeTenantId = tenantId } = {}) {
+function harness({ authorized = true, found = true, consumed = true, scopeTenantId = tenantId, commitFailure = false } = {}) {
   const events = [];
   const credentials = [];
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
-      try { const result = await callback(); events.push("transaction:commit"); return result; }
+      try { const result = await callback(); if (commitFailure) throw new Error("transaction commit failed"); events.push("transaction:commit"); return result; }
       catch (error) { events.push("transaction:abort"); throw error; }
     },
     async endSession() { events.push("session:end"); },
@@ -145,6 +145,20 @@ test("token persistence failure aborts code redemption and prevents audit commit
   );
   assert.equal(h.credentials.length, 0);
   assert.equal(h.events.includes("audit"), false);
+  assert.equal(h.events.includes("transaction:abort"), true);
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+
+test("does not return issued tokens when the tenant transaction fails to commit", async () => {
+  const h = harness({ commitFailure: true });
+  await assert.rejects(
+    () => redeemDeveloperAuthorizationCode(input(), h.deps),
+    /transaction commit failed/
+  );
+  assert.equal(h.events.includes("credential:save"), true);
+  assert.equal(h.events.includes("audit"), true);
+  assert.equal(h.events.includes("transaction:commit"), false);
   assert.equal(h.events.includes("transaction:abort"), true);
   assert.equal(h.events.at(-1), "session:end");
 });
