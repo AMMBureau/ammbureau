@@ -45,13 +45,14 @@ for (const operation of ['deleteOne', 'deleteMany', 'findOneAndDelete', 'findOne
 DeveloperAuthorizationCodeSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('DeveloperAuthorizationCode'); });
 DeveloperAuthorizationCodeSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('DeveloperAuthorizationCode'); });
 
-DeveloperAuthorizationCodeSchema.static('consumeOneTime', function (input: any) {
+DeveloperAuthorizationCodeSchema.static('consumeOneTime', function (input: any, session?: any) {
   const scope = currentTenant();
   if (!scope) throw new Error('Tenant context is required for OAuth code consumption.');
   const command = buildAuthorizationCodeConsumption(input, scope.tenantId);
   const query = this.findOneAndUpdate(command.filter, command.update, {
     new: true, runValidators: true, context: 'query',
   });
+  if (session) query.session(session);
   approvedQueries.add(query);
   return query.exec();
 });
