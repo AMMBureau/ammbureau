@@ -66,3 +66,12 @@ Notification preference mutations now require the record version read by the cal
 - Tests: `frontend/src/memberBlockingLifecycle.test.mjs`
 
 New member blocks begin at version zero. Revocation requires the version the caller read and increments it on success; stale revocation attempts fail closed. The repository policy remains a pure lifecycle candidate. The API must persist with tenant-scoped atomic compare-and-set and enforce block state across discovery, introductions, messaging, media and notification fanout.
+
+
+## Round711 — introduction workflow optimistic concurrency
+
+- PR: pending CI
+- Source: `frontend/src/introductionLifecycle.mjs`
+- Tests: `frontend/src/introductionLifecycle.test.mjs`
+
+Every introduction transition now requires the version read by the caller, rejects stale versions and increments exactly once on success. This protects submission, acceptance/decline, withdrawal, meeting proposal/confirmation/cancellation and completion from concurrent stale writes. The API must atomically compare-and-set tenant, introduction identity and version, enforce block/consent/eligibility checks, and persist audit/outbox evidence in the same transaction. This pure policy does not provide durable persistence or messaging delivery.
