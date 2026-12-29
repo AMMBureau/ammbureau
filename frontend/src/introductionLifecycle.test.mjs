@@ -1,10 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isIntroductionParticipant, isIntroductionTerminal, transitionIntroduction } from "./introductionLifecycle.mjs";
+import { isIntroductionParticipant, isIntroductionTerminal, transitionIntroduction as applyIntroductionTransition } from "./introductionLifecycle.mjs";
 
 const base = () => ({ id: "intro-1", tenantId: "tenant-1", requesterId: "member-a", recipientId: "member-b", status: "draft", meetingProposal: null });
 const now = "2026-12-20T12:00:00.000Z";
 const future = "2026-12-22T10:00:00+00:00";
+
+const transitionIntroduction = (record, command, actorId, options = {}) => applyIntroductionTransition(record, { expectedVersion: record.version ?? 0, ...command }, actorId, options);
 
 test("requester submits and recipient accepts an introduction", () => {
   const requested = transitionIntroduction(base(), { type: "submit" }, "member-a", { now });
@@ -126,4 +128,17 @@ test("introduction lifecycle requires explicit caller time and detached input sn
   const hostileOptions = Object.defineProperty({}, "now", { enumerable: true, get() { calls += 1; return "2026-12-20T12:00:00.000Z"; } });
   assert.throws(() => transitionIntroduction(record, { type: "submit" }, "member-a", hostileOptions), /ACCESSOR_INTRODUCTION_OPTIONS_REJECTED/);
   assert.equal(calls, 0);
+});
+
+
+test("introduction mutations require the observed version and reject stale writes", () => {
+  const current = base();
+  assert.throws(() => applyIntroductionTransition(current, { type: "submit" }, "member-a", { now }), /EXPECTED_INTRODUCTION_VERSION_REQUIRED/);
+  assert.throws(() => applyIntroductionTransition(current, { type: "submit", expectedVersion: 1 }, "member-a", { now }), /INTRODUCTION_VERSION_CONFLICT/);
+  const requested = transitionIntroduction(current, { type: "submit" }, "member-a", { now });
+  assert.equal(requested.version, 1);
+  assert.equal(current.version, undefined);
+  assert.throws(() => applyIntroductionTransition(requested, { type: "accept", expectedVersion: 0 }, "member-b", { now }), /INTRODUCTION_VERSION_CONFLICT/);
+  const accepted = transitionIntroduction(requested, { type: "accept" }, "member-b", { now });
+  assert.equal(accepted.version, 2);
 });
