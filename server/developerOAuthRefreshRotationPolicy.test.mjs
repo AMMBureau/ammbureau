@@ -15,7 +15,7 @@ const record = (overrides = {}) => ({
   expiresAtSeconds: 2000,
   consumedAtSeconds: null,
   revokedAtSeconds: null,
-  rotationCounter: 0,
+  rotationCounter: 0,\n  status: "active",
   ...overrides,
 });
 const input = (overrides = {}) => ({
@@ -43,7 +43,7 @@ test("permits only a tenant/client-bound, active, unexpired token to rotate with
 
 test("detects reuse of an already consumed matching refresh token and requires family revocation", () => {
   const result = evaluateDeveloperOAuthRefreshRotation(input({
-    record: record({ consumedAtSeconds: 1150 }),
+    record: record({ consumedAtSeconds: 1150, status: "consumed" }),
   }));
   assert.equal(result.decision, "revoke_family");
   assert.equal(result.reason, "refresh_token_reuse_detected");
@@ -57,7 +57,7 @@ test("rejects wrong tenant/client/hash, revoked, expired and not-yet-valid token
   assert.equal(evaluateDeveloperOAuthRefreshRotation(input({ clientId: "client-b" })).decision, "reject");
   assert.equal(evaluateDeveloperOAuthRefreshRotation(input({ presentedTokenHash: "b".repeat(64) })).decision, "reject");
   assert.equal(evaluateDeveloperOAuthRefreshRotation(input({
-    record: record({ revokedAtSeconds: 1100 }),
+    record: record({ revokedAtSeconds: 1100, status: "revoked" }),
   })).reason, "refresh_token_revoked");
   assert.equal(evaluateDeveloperOAuthRefreshRotation(input({
     nowSeconds: 2000,
@@ -93,4 +93,21 @@ test("policy mandates atomic rotation and family-wide reuse revocation without s
   assert.equal(policy.reuseDetection, "revoke_entire_token_family");
   assert.equal(policy.rawRefreshTokenPersistenceAllowed, false);
   assert.equal(policy.scopeEscalationAllowed, false);
+});
+
+test("requires lifecycle status and timestamps to agree, while allowing consumed credentials to be family-revoked", () => {
+  assert.throws(() => evaluateDeveloperOAuthRefreshRotation(input({
+    record: record({ consumedAtSeconds: 1150 }),
+  })), /RECORD_INVALID/);
+  assert.throws(() => evaluateDeveloperOAuthRefreshRotation(input({
+    record: record({ status: "consumed" }),
+  })), /RECORD_INVALID/);
+  assert.throws(() => evaluateDeveloperOAuthRefreshRotation(input({
+    record: record({ status: "revoked", revokedAtSeconds: null }),
+  })), /RECORD_INVALID/);
+  const revokedConsumed = evaluateDeveloperOAuthRefreshRotation(input({
+    record: record({ consumedAtSeconds: 1150, revokedAtSeconds: 1160, status: "revoked" }),
+  }));
+  assert.equal(revokedConsumed.decision, "revoke_family");
+  assert.equal(revokedConsumed.familyRevocationRequired, true);
 });
