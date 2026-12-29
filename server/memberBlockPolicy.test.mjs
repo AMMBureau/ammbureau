@@ -80,6 +80,31 @@ test("inherited and custom-prototype records fail closed", () => {
   assert.equal(areAccountsBlockedByRecords([inherited], tenantId, accountAId, accountBId), true);
 });
 
+test("does not invoke proxy get traps when reading block record array length", () => {
+  let getCalls = 0;
+  const records = new Proxy([record()], {
+    get(target, key, receiver) {
+      getCalls += 1;
+      return Reflect.get(target, key, receiver);
+    },
+  });
+  assert.equal(areAccountsBlockedByRecords(records, tenantId, accountAId, accountBId), true);
+  assert.equal(getCalls, 0);
+});
+
+test("rejects arrays with extra keys and hostile length descriptors", () => {
+  const extraKey = [record()];
+  Object.defineProperty(extraKey, "extra", { value: true, enumerable: true });
+  assert.equal(areAccountsBlockedByRecords(extraKey, tenantId, accountAId, accountBId), true);
+  const hostileLength = new Proxy([record()], {
+    getOwnPropertyDescriptor(target, key) {
+      if (key === "length") throw new Error("length descriptor trap");
+      return Reflect.getOwnPropertyDescriptor(target, key);
+    },
+  });
+  assert.equal(areAccountsBlockedByRecords(hostileLength, tenantId, accountAId, accountBId), true);
+});
+
 test("hostile and revoked Proxy traps fail closed without escaping the block gate", () => {
   const valid = record();
   const handlers = [
