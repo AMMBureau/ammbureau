@@ -140,6 +140,7 @@ export async function commitTenantMutation(input, dependencies) {
   const deps = snapshotRecord(dependencies, new Set(["connection", "runWithTenant", "AuditLog", "NotificationOutbox", "WebhookDeliveryOutbox"]), "TENANT_MUTATION_DEPENDENCIES_INVALID");
   const scope = normalizeTenantScope(args.tenantScope);
   const actorType = args.actorType ?? "user";
+  const webhookOutboxRecords = prepareWebhookOutboxRecords(args.webhookOutboxRecords ?? []);
   const actorIdValid = actorType === "user"
     ? typeof args.actorId === "string" && OBJECT_ID.test(args.actorId)
     : ["application", "system"].includes(actorType) && args.actorId === undefined;
@@ -157,7 +158,6 @@ export async function commitTenantMutation(input, dependencies) {
   }
   const metadata = snapshotMetadata(args.metadata ?? Object.create(null));
   const notifications = prepareNotifications(args.notifications ?? []);
-  const webhookOutboxRecords = prepareWebhookOutboxRecords(args.webhookOutboxRecords ?? []);
   const ip = args.ip === undefined ? undefined : (typeof args.ip === "string" && args.ip.length <= 64 ? args.ip : (() => { throw new TypeError("TENANT_MUTATION_IP_INVALID"); })());
   const session = await deps.connection.startSession();
   if (!session || typeof session.withTransaction !== "function" || typeof session.endSession !== "function") {
