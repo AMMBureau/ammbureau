@@ -78,6 +78,8 @@ jobs:
         run: node --test server/developerWebhookReplayClaimPolicy.test.mjs
       - name: Verify Developer Platform opaque OAuth token credential policy
         run: node --test server/developerOAuthTokenCredentialPolicy.test.mjs
+      - name: Verify FMP controlled period-close readiness policy
+        run: node --test server/financePeriodCloseReadinessPolicy.test.mjs
       - name: Verify synthetic-only deterministic FMP ROI shadow calculations
         run: node --test server/roiShadowCalculator.test.mjs
       - name: Verify synthetic-only dated FMP XIRR shadow reports
