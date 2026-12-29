@@ -20,6 +20,10 @@ on:
     paths:
       - "server/woocommerceWebhookSecurityPolicy.mjs"
       - "server/woocommerceWebhookSecurityPolicy.test.mjs"
+      - "server/woocommerceWebhookReceiptService.mjs"
+      - "server/woocommerceWebhookReceiptService.test.mjs"
+      - "server/models/WooCommerceWebhookReceipt.ts"
+      - "server/woocommerceWebhookReceiptModelGuards.test.mjs"
       - ".github/workflows/woocommerce-webhook-security.yml"
 
 permissions:
