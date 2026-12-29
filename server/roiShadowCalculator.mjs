@@ -139,11 +139,13 @@ export function calculateSyntheticRoiShadow(input) {
       rawTarget = BigInt(partner.principalOutstandingMinor);
     }
 
+    const target = minBigInt(rawTarget, BigInt(partner.capRemainingMinor), availablePool);
     return {
       partnerId: partner.partnerId,
       contractVersion: partner.contractVersion,
       method: partner.method,
-      target: minBigInt(rawTarget, BigInt(partner.capRemainingMinor), availablePool),
+      target,
+      wasCapped: rawTarget > target,
     };
   });
 
@@ -197,7 +199,7 @@ export function calculateSyntheticRoiShadow(input) {
         method: item.method,
         targetMinor: Number(item.target),
         allocatedMinor: Number(item.allocated),
-        cappedOrProrated: item.allocated < item.target,
+        cappedOrProrated: item.wasCapped || item.allocated < item.target,
       }))),
   });
 }
