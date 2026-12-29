@@ -141,3 +141,38 @@ test("sparse and accessor-backed notification arrays fail before opening a sessi
   }, deps), /TENANT_MUTATION_NOTIFICATIONS_INVALID/);
   assert.deepEqual(events, []);
 });
+
+
+test("application actors can append audit evidence without inventing an Account identity", async () => {
+  const { deps, events, session } = harness();
+  deps.AuditLog.create = async (rows, options) => {
+    assert.equal(options.session, session);
+    assert.equal(rows[0].actorType, "application");
+    assert.equal(Object.hasOwn(rows[0], "actorId"), false);
+    events.push("audit:application");
+  };
+  const result = await commitTenantMutation({
+    tenantScope, actorType: "application", action: "woocommerce.webhook.received",
+    targetType: "WooCommerceWebhookReceipt", targetId: "delivery-501",
+    metadata: { topic: "order.updated" }, mutate: async ({ actorType, actorId }) => {
+      assert.equal(actorType, "application");
+      assert.equal(actorId, undefined);
+      return true;
+    },
+  }, deps);
+  assert.equal(result, true);
+  assert.ok(events.includes("audit:application"));
+});
+
+test("rejects missing user actors and Account IDs on non-user actor types", async () => {
+  const { deps, events } = harness();
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", mutate: async () => true,
+  }, deps), /ARGUMENTS_INVALID/);
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorType: "application", actorId, action: "woocommerce.webhook.received",
+    targetType: "WooCommerceWebhookReceipt", targetId: "delivery-501", mutate: async () => true,
+  }, deps), /ARGUMENTS_INVALID/);
+  assert.deepEqual(events, []);
+});
