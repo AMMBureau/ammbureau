@@ -139,4 +139,5 @@ export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
     completedAtSeconds: args.nowSeconds,
     responseStatus: response.status,
   });
-  return Object.freeze({ processed: true, delivered: completed === true });}
+  return Object.freeze({ processed: true, delivered: completed === true });
+}
