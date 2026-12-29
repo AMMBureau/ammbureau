@@ -43,10 +43,7 @@ DeveloperAuthorizationCodeSchema.static('bulkSave', function () { assertLifecycl
 DeveloperAuthorizationCodeSchema.static('consumeOneTime', function (input: any) {
   const scope = currentTenant();
   if (!scope) throw new Error('Tenant context is required for OAuth code consumption.');
-  const command = buildAuthorizationCodeConsumption({
-    ...input,
-    tenantId: scope.tenantId,
-  });
+  const command = buildAuthorizationCodeConsumption(input, scope.tenantId);
   return this.findOneAndUpdate(command.filter, command.update, {
     new: true, runValidators: true, context: 'query',
   });
