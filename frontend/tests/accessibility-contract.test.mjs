@@ -79,3 +79,9 @@ test('mobile navigation exposes a named modal dialog and a reachable close contr
 test('opening the mobile modal makes the background main landmark inert and hidden from assistive technology',()=>{
  assert.match(app,/main className="main" id="main-content" tabIndex=\{-1\} inert=\{mobile\} aria-hidden=\{mobile\?true:undefined\}/);
 });
+
+
+test('mobile focus containment includes native and editable focus targets while excluding disabled, inert and hidden content',()=>{
+ assert.match(app,/'button:not\(:disabled\), a\[href\], area\[href\], input:not\(:disabled\), select:not\(:disabled\), textarea:not\(:disabled\), \[contenteditable="true"\], audio\[controls\], video\[controls\], summary, \[tabindex\]:not\(\[tabindex="-1"\]\)'/);
+ assert.match(app,/item\.getClientRects\(\)\.length>0&&!item\.matches\(":disabled"\)&&!item\.closest\("\[inert\], \[aria-hidden='true'\]"\)/);
+});
