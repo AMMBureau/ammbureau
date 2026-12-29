@@ -21,12 +21,12 @@ const input = (overrides = {}) => ({
   ...overrides,
 });
 
-function harness({ existing = null, failCreate = false, failCleanup = false, raceDuplicate = null, duplicatePayloadRef = "encrypted-object-501" } = {}) {
+function harness({ existing = null, failCreate = false, failCleanup = false, commitFailure = false, raceDuplicate = null, duplicatePayloadRef = "encrypted-object-501" } = {}) {
   const events = [];
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
-      try { const result = await callback(); events.push("transaction:commit"); return result; }
+      try { const result = await callback(); if (commitFailure) throw new Error("transaction commit failed"); events.push("transaction:commit"); return result; }
       catch (error) { events.push("transaction:abort"); throw error; }
     },
     async endSession() { events.push("session:end"); },
@@ -95,6 +95,18 @@ test("verifies, encrypts and records a tenant-scoped immutable receipt with audi
   assert.ok(events.includes("receipt:create"));
   assert.ok(events.includes("audit"));
   assert.deepEqual(events.slice(-4), ["receipt:create", "audit", "transaction:commit", "session:end"]);
+});
+
+
+test("cleans encrypted payload and rejects success when receipt transaction commit fails", async () => {
+  const { deps, events } = harness({ commitFailure: true });
+  await assert.rejects(() => receiveWooCommerceWebhook(input(), deps), /transaction commit failed/);
+  assert.ok(events.includes("receipt:create"));
+  assert.ok(events.includes("audit"));
+  assert.ok(events.includes("transaction:abort"));
+  assert.ok(events.includes("payload:delete"));
+  assert.ok(events.includes("session:end"));
+  assert.equal(events.at(-1), "payload:delete");
 });
 
 test("returns an idempotent duplicate without persisting a second payload", async () => {
