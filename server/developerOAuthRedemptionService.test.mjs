@@ -36,6 +36,7 @@ function harness({ authorized = true, found = true, consumed = true, scopeTenant
       assert.equal(rows[0].action, "oauth.authorization_code.consume");
       assert.equal(rows[0].metadata.clientId, "application-123");
       assert.equal(JSON.stringify(rows).includes(code), false);
+      assert.equal(JSON.stringify(rows).includes("sensitive-client-assertion"), false);
       events.push("audit");
     } },
     NotificationOutbox: { async create() { throw new Error("unexpected notification"); } },
@@ -76,7 +77,7 @@ const input = (overrides = {}) => ({
 });
 
 test("authenticates client, validates PKCE and consumes code with transactional audit", async () => {
-  const { deps, events } = harness();
+  const { deps, events, credentials } = harness();
   const result = await redeemDeveloperAuthorizationCode(input(), deps);
   assert.equal(result.authorizationCodeConsumed, true);
   assert.equal(result.tokensIssued, true);
