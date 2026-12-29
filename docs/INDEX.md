@@ -964,3 +964,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round687 — demo cleanup inventory regression coverage (29 December 2026)
 - [Round687 report](./ROUND687_DEMO_CLEANUP_INVENTORY_REGRESSION_2026-12-29.md) — records PR #944, exact model-inventory coverage, fail-closed cleanup-scope tests, the corrected evidence-action expectation and remaining MAC/MAD live acceptance gates.
+
+
+## Round688 — parallel engineering evidence and artifact-hold revalidation (29 December 2026)
+- [Round688 report](./ROUND688_PARALLEL_ENGINEERING_EVIDENCE_AND_ARTIFACT_HOLD_2026-12-29.md) — records current-main CI evidence, the 913-entry tree, exact candidate PR dispositions, Round221 patch blob mismatch, parallel implementation acceptance lanes and production NO-GO gates.
