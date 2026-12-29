@@ -12,6 +12,7 @@ const entries = [
   ['ErasureLegalHold', 'retain-governance', 'Legal holds are never removed by demo batch cleanup.'],
   ['ErasurePlan', 'retain-governance', 'Erasure plans are governed by the data-rights lifecycle.'],
   ['ErasureReceipt', 'retain-governance', 'Erasure receipts are retained as compliance evidence.'],
+  ['FinanceJournal', 'retain-governance', 'Immutable financial journal evidence is retained; demo funds are never represented as settled money.'],
   ['Event', 'delete-demo-owned', 'Tenant-scoped demo event record.'],
   ['Introduction', 'delete-demo-owned', 'Tenant-scoped demo introduction record.'],
   ['MahrAgreement', 'delete-demo-owned', 'Tenant-scoped demo agreement record.'],
