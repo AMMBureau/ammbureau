@@ -1,7 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
 import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
-import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 const VerificationCaseSchema = new Schema({ accountId:{type:Schema.Types.ObjectId,ref:'Account',required:true,immutable:true},type:{type:String,enum:['identity','community_reference'],required:true},status:{type:String,enum:['pending','in_review','verified','rejected'],default:'pending'},submittedNote:{type:String,maxlength:1200},reviewerId:{type:Schema.Types.ObjectId,ref:'Account'},reviewNote:{type:String,maxlength:1000},reviewedAt:Date },{timestamps:true,versionKey:'version',optimisticConcurrency:true});
 import { assertNoVerificationLifecycleQueryUpdate } from "../lifecycleQueryUpdatePolicy.mjs";
 for (const operation of ["update", "updateOne", "updateMany", "findOneAndUpdate"] as const) {
