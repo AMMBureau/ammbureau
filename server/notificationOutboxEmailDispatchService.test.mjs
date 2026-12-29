@@ -52,8 +52,8 @@ test("provider failure records a sanitized retry transition", async () => {
   const { deps, calls } = harness({ send: async () => { throw new Error("secret provider response"); } });
   const result = await dispatchNotificationOutboxEmail(input, deps);
   assert.deepEqual(result, { delivered: false, retryScheduled: true });
-  assert.equal(calls[2].command.command, "fail");
-  assert.equal(calls[2].command.errorCode, "PROVIDER_DELIVERY_FAILED");
+  assert.equal(calls[3].command.command, "fail");
+  assert.equal(calls[3].command.errorCode, "PROVIDER_DELIVERY_FAILED");
   assert.ok(!JSON.stringify(calls).includes("secret provider response"));
 });
 
