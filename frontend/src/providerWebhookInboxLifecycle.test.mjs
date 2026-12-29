@@ -295,6 +295,10 @@ test("expired processing leases can be reclaimed with a new lease and bounded at
     leaseId: "lease-too-early",
     leaseExpiresAt: "2026-12-20T12:06:00.000Z",
   }, { maxAttempts: 3, now: "2026-12-20T11:58:00.000Z" }), /WEBHOOK_LEASE_NOT_EXPIRED/);
+  assert.throws(() => step(expired, "claim", {
+    leaseId: "lease-first",
+    leaseExpiresAt: "2026-12-20T12:06:00.000Z",
+  }, { maxAttempts: 3, now: "2026-12-20T12:00:00.000Z" }), /WEBHOOK_LEASE_ID_REUSE/);
 
   const reclaimed = step(expired, "claim", {
     leaseId: "lease-second",
