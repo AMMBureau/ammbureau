@@ -15,7 +15,8 @@ const record = (overrides = {}) => ({
   expiresAtSeconds: 2000,
   consumedAtSeconds: null,
   revokedAtSeconds: null,
-  rotationCounter: 0,\n  status: "active",
+  rotationCounter: 0,
+  status: "active",
   ...overrides,
 });
 const input = (overrides = {}) => ({
