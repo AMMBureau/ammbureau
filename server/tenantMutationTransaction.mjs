@@ -1,0 +1,128 @@
+import { normalizeTenantScope } from "./tenantScope.mjs";
+
+const AUDIT_ACTION = /^[a-z][a-z0-9_.:-]{1,79}$/;
+const TARGET_TYPE = /^[A-Za-z][A-Za-z0-9_.:-]{0,79}$/;
+const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
+const CATEGORIES = new Set(["introduction", "wali", "counseling", "event", "security", "system"]);
+const SECRET_KEY = /password|secret|token|authorization|cookie|credential|api.?key|private.?key/i;
+const MAX_NOTIFICATIONS = 100;
+
+function plainRecord(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
+}
+function snapshotRecord(value, allowedKeys, label) {
+  try {
+    if (!plainRecord(value)) throw new Error(label);
+    const output = Object.create(null);
+    for (const key of Reflect.ownKeys(value)) {
+      if (typeof key !== "string" || !allowedKeys.has(key)) throw new Error(label);
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new Error(label);
+      Object.defineProperty(output, key, { value: descriptor.value, enumerable: true });
+    }
+    return output;
+  } catch {
+    throw new TypeError(label);
+  }
+}
+function snapshotMetadata(value, depth = 0, seen = new WeakSet()) {
+  if (depth > 8) throw new TypeError("AUDIT_METADATA_DEPTH_EXCEEDED");
+  if (value === null || typeof value === "string" || typeof value === "boolean") return value;
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value !== "object") throw new TypeError("AUDIT_METADATA_VALUE_INVALID");
+  if (seen.has(value)) throw new TypeError("AUDIT_METADATA_CYCLE_INVALID");
+  seen.add(value);
+  try {
+    if (Array.isArray(value)) {
+      if (Object.getPrototypeOf(value) !== Array.prototype || value.length > 100) throw new TypeError("AUDIT_METADATA_ARRAY_INVALID");
+      const output = [];
+      for (let i = 0; i < value.length; i++) {
+        const descriptor = Object.getOwnPropertyDescriptor(value, String(i));
+        if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("AUDIT_METADATA_ACCESSOR_INVALID");
+        output.push(snapshotMetadata(descriptor.value, depth + 1, seen));
+      }
+      if (Reflect.ownKeys(value).length !== value.length + 1) throw new TypeError("AUDIT_METADATA_ARRAY_INVALID");
+      return output;
+    }
+    if (!plainRecord(value)) throw new TypeError("AUDIT_METADATA_OBJECT_INVALID");
+    const output = Object.create(null);
+    const keys = Reflect.ownKeys(value);
+    if (keys.length > 100) throw new TypeError("AUDIT_METADATA_SIZE_EXCEEDED");
+    for (const key of keys) {
+      if (typeof key !== "string" || SECRET_KEY.test(key)) throw new TypeError("AUDIT_METADATA_SENSITIVE_FIELD_FORBIDDEN");
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("AUDIT_METADATA_ACCESSOR_INVALID");
+      Object.defineProperty(output, key, { value: snapshotMetadata(descriptor.value, depth + 1, seen), enumerable: true });
+    }
+    return output;
+  } finally {
+    seen.delete(value);
+  }
+}
+function prepareNotifications(items) {
+  if (!Array.isArray(items) || items.length > MAX_NOTIFICATIONS) throw new TypeError("TENANT_MUTATION_NOTIFICATIONS_INVALID");
+  return items.map((item) => {
+    const value = snapshotRecord(item, new Set(["recipientAccountId", "category", "title", "body", "actionUrl", "idempotencyKey"]), "TENANT_MUTATION_NOTIFICATION_INVALID");
+    if (typeof value.recipientAccountId !== "string" || !OBJECT_ID.test(value.recipientAccountId) ||
+        !CATEGORIES.has(value.category) ||
+        typeof value.title !== "string" || value.title.trim() !== value.title || value.title.length < 1 || value.title.length > 140 ||
+        typeof value.body !== "string" || value.body.trim() !== value.body || value.body.length < 1 || value.body.length > 2000 ||
+        typeof value.idempotencyKey !== "string" || value.idempotencyKey.trim() !== value.idempotencyKey || value.idempotencyKey.length < 1 || value.idempotencyKey.length > 180 ||
+        (value.actionUrl !== undefined && (typeof value.actionUrl !== "string" || value.actionUrl.length > 300))) {
+      throw new TypeError("TENANT_MUTATION_NOTIFICATION_INVALID");
+    }
+    return Object.freeze(value);
+  });
+}
+
+/**
+ * Execute a tenant-owned domain mutation, append-only audit event and
+ * notification outbox inserts in one MongoDB transaction.
+ *
+ * Dependencies are injected so the application composition root must provide
+ * its authenticated tenant-context runner and canonical Mongoose models.
+ * The callback must perform only database work using the supplied session;
+ * external effects belong in an outbox worker after commit.
+ */
+export async function commitTenantMutation(input, dependencies) {
+  const args = snapshotRecord(input, new Set(["tenantScope", "actorId", "action", "targetType", "targetId", "metadata", "ip", "notifications", "mutate"]), "TENANT_MUTATION_INPUT_INVALID");
+  const deps = snapshotRecord(dependencies, new Set(["connection", "runWithTenant", "AuditLog", "NotificationOutbox"]), "TENANT_MUTATION_DEPENDENCIES_INVALID");
+  const scope = normalizeTenantScope(args.tenantScope);
+  if (!OBJECT_ID.test(scope.tenantId) || typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
+      typeof args.action !== "string" || !AUDIT_ACTION.test(args.action) ||
+      typeof args.targetType !== "string" || !TARGET_TYPE.test(args.targetType) ||
+      typeof args.targetId !== "string" || args.targetId.length < 1 || args.targetId.length > 128 ||
+      typeof args.mutate !== "function" || typeof deps.runWithTenant !== "function" ||
+      !deps.connection || typeof deps.connection.startSession !== "function" ||
+      !deps.AuditLog || typeof deps.AuditLog.create !== "function" ||
+      !deps.NotificationOutbox || typeof deps.NotificationOutbox.create !== "function") {
+    throw new TypeError("TENANT_MUTATION_ARGUMENTS_INVALID");
+  }
+  const metadata = snapshotMetadata(args.metadata ?? Object.create(null));
+  const notifications = prepareNotifications(args.notifications ?? []);
+  const ip = args.ip === undefined ? undefined : (typeof args.ip === "string" && args.ip.length <= 64 ? args.ip : (() => { throw new TypeError("TENANT_MUTATION_IP_INVALID"); })());
+  const session = await deps.connection.startSession();
+  if (!session || typeof session.withTransaction !== "function" || typeof session.endSession !== "function") {
+    try { await session?.endSession?.(); } catch {}
+    throw new TypeError("TENANT_MUTATION_SESSION_INVALID");
+  }
+  try {
+    return await session.withTransaction(async () => deps.runWithTenant(scope, async () => {
+      const result = await args.mutate(Object.freeze({ session, tenantId: scope.tenantId, actorId: args.actorId }));
+      await deps.AuditLog.create([{
+        tenantId: scope.tenantId, actorId: args.actorId, action: args.action,
+        targetType: args.targetType, targetId: args.targetId, metadata, ip,
+      }], { session });
+      if (notifications.length) {
+        await deps.NotificationOutbox.create(notifications.map((notification) => ({
+          ...notification, tenantId: scope.tenantId,
+        })), { session });
+      }
+      return result;
+    }));
+  } finally {
+    await session.endSession();
+  }
+}

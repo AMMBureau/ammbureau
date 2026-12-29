@@ -1,0 +1,105 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
+
+const tenantScope = { tenantId: "0123456789abcdef01234567", tenantSlug: "tenant-a" };
+const actorId = "abcdef0123456789abcdef01";
+const notification = {
+  recipientAccountId: "111111111111111111111111",
+  category: "security", title: "Security notice", body: "A security event occurred.",
+  idempotencyKey: "security:event:123",
+};
+
+function harness({ auditFails = false, outboxFails = false } = {}) {
+  const events = [];
+  const session = {
+    async withTransaction(callback) {
+      events.push("transaction:start");
+      try { const result = await callback(); events.push("transaction:commit"); return result; }
+      catch (error) { events.push("transaction:abort"); throw error; }
+    },
+    async endSession() { events.push("session:end"); },
+  };
+  const deps = {
+    connection: { async startSession() { events.push("session:start"); return session; } },
+    runWithTenant(scope, callback) {
+      events.push("tenant:" + scope.tenantId);
+      return callback();
+    },
+    AuditLog: { async create(rows, options) {
+      assert.equal(options.session, session);
+      events.push("audit:" + rows.length);
+      if (auditFails) throw new Error("audit unavailable");
+    } },
+    NotificationOutbox: { async create(rows, options) {
+      assert.equal(options.session, session);
+      assert.equal(rows[0].tenantId, tenantScope.tenantId);
+      events.push("outbox:" + rows.length);
+      if (outboxFails) throw new Error("outbox unavailable");
+    } },
+  };
+  return { deps, events, session };
+}
+
+test("domain mutation, audit and notification outbox share one tenant transaction", async () => {
+  const { deps, events, session } = harness();
+  const result = await commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", metadata: { changedFields: ["bio", "visibility"] },
+    notifications: [notification],
+    async mutate(context) {
+      assert.equal(context.session, session);
+      assert.equal(context.tenantId, tenantScope.tenantId);
+      events.push("domain");
+      return { saved: true };
+    },
+  }, deps);
+  assert.deepEqual(result, { saved: true });
+  assert.deepEqual(events, ["session:start", "transaction:start", "tenant:" + tenantScope.tenantId, "domain", "audit:1", "outbox:1", "transaction:commit", "session:end"]);
+});
+
+test("audit failure aborts the transaction and prevents outbox insertion", async () => {
+  const { deps, events } = harness({ auditFails: true });
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", mutate: async () => { events.push("domain"); return true; },
+    notifications: [notification],
+  }, deps), /audit unavailable/);
+  assert.ok(events.includes("transaction:abort"));
+  assert.ok(!events.some((event) => event.startsWith("outbox:")));
+  assert.equal(events.at(-1), "session:end");
+});
+
+test("outbox failure aborts the domain and audit transaction", async () => {
+  const { deps, events } = harness({ outboxFails: true });
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", mutate: async () => { events.push("domain"); return true; },
+    notifications: [notification],
+  }, deps), /outbox unavailable/);
+  assert.ok(events.includes("transaction:abort"));
+  assert.equal(events.at(-1), "session:end");
+});
+
+test("refuses secret-bearing audit metadata and invalid actor before opening a session", async () => {
+  const { deps, events } = harness();
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", metadata: { accessToken: "must-not-log" }, mutate: async () => true,
+  }, deps), /AUDIT_METADATA_SENSITIVE_FIELD_FORBIDDEN/);
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId: "not-an-object-id", action: "member.profile.updated",
+    targetType: "Member", targetId: "member-123", mutate: async () => true,
+  }, deps), /TENANT_MUTATION_ARGUMENTS_INVALID/);
+  assert.deepEqual(events, []);
+});
+
+test("always closes the session when the domain callback fails", async () => {
+  const { deps, events } = harness();
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", mutate: async () => { throw new Error("domain rejected"); },
+  }, deps), /domain rejected/);
+  assert.ok(events.includes("transaction:abort"));
+  assert.equal(events.at(-1), "session:end");
+});
