@@ -36,3 +36,14 @@ test("versioned lifecycle model schemas use optimistic document concurrency and 
     assert.match(source, /static\(['"]bulkSave['"]/);
   }
 });
+
+
+test("member, preference, data-rights and report models enable optimistic concurrency", async () => {
+  for (const name of ["Member", "NotificationPreference", "DataRightsRequest", "Report"]) {
+    const source = await readFile(new URL("./models/" + name + ".ts", import.meta.url), "utf8");
+    assert.match(source, /versionKey:\s*[\x27"]version[\x27"],\s*optimisticConcurrency:\s*true/);
+    assert.match(source, /REPLACEMENT_FORBIDDEN_USE_DOCUMENT_SAVE/);
+    assert.match(source, /static\([\x27"]bulkWrite[\x27"]/);
+    assert.match(source, /static\([\x27"]bulkSave[\x27"]/);
+  }
+});
