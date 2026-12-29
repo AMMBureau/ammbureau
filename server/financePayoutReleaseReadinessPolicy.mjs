@@ -25,7 +25,7 @@ function approvers(value) {
   try {
     if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new Error();
     const length = Object.getOwnPropertyDescriptor(value, "length")?.value;
-    if (!Number.isSafeInteger(length) || length < 2 || length > 8 ||
+    if (!Number.isSafeInteger(length) || length < 0 || length > 8 ||
         Reflect.ownKeys(value).length !== length + 1) throw new Error();
     const result = [];
     for (let i = 0; i < length; i += 1) {
