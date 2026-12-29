@@ -82,6 +82,8 @@ jobs:
         run: node --test server/developerWebhookReplayClaimService.test.mjs
       - name: Verify tenant transaction webhook outbox atomicity
         run: node --test server/tenantMutationTransaction.test.mjs
+      - name: Verify Developer Platform webhook delivery worker contract
+        run: node --test server/developerWebhookDeliveryWorker.test.mjs
       - name: Verify Developer Platform webhook delivery lifecycle policy
         run: node --test server/developerWebhookDeliveryLifecyclePolicy.test.mjs
       - name: Verify Developer Platform opaque OAuth token credential policy
