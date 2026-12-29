@@ -127,7 +127,7 @@ export function computeDemoCleanupPlanFingerprint(input) {
     return Object.freeze({ model: target.model, recordId: target.recordId, action: target.action });
   }).sort((a, b) => a.model.localeCompare(b.model) || a.recordId.localeCompare(b.recordId));
   const canonical = { version: 1, tenantId: request.tenantId, batchId: request.batchId, targets: normalized };
-  return createHash('sha256').update('AMMB-MAD-CLEANUP-PLAN-V1\\0', 'ascii')
+  return createHash('sha256').update('AMMB-MAD-CLEANUP-PLAN-V1\0', 'ascii')
     .update(JSON.stringify(canonical), 'utf8').digest('hex');
 }
 
