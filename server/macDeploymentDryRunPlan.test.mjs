@@ -50,7 +50,7 @@ test("builds deterministic disconnected dry-run plans without resolving secrets 
   assert.equal(first.planFingerprint, second.planFingerprint);
   assert.match(first.planFingerprint, /^[a-f0-9]{64}$/);
   assert.deepEqual(first.configurationReferences, [
-    { key: "DATABASE_URL", required: true, referenceConfigured: true },
+    { key: "DATABASE_URL", required: true, referenceProvided: true },
     { key: "PUBLIC_ORIGIN", required: false, referenceConfigured: true },
   ]);
   assert.equal(JSON.stringify(first).includes("vault-ref:ammb/database-url"), false);
@@ -63,6 +63,7 @@ test("changes the fingerprint when workload, target, provider or secret referenc
   const base = plan().planFingerprint;
   assert.notEqual(plan({ target: target({ region: "africa-west" }) }).planFingerprint, base);
   assert.notEqual(plan({ profile: profile({ profileId: "api-service" }) }).planFingerprint, base);
+  assert.notEqual(plan({ profile: profile({ requiredCapabilities: [{ id: "compute", reason: "Updated runtime" }] }) }).planFingerprint, base);
   assert.notEqual(plan({ configurationReferences: [
     { key: "DATABASE_URL", vaultRefId: "vault-ref:ammb/database-url-v2", required: true },
     { key: "PUBLIC_ORIGIN", vaultRefId: "vault-ref:ammb/public-origin", required: false },
