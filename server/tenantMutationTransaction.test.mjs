@@ -103,3 +103,41 @@ test("always closes the session when the domain callback fails", async () => {
   assert.ok(events.includes("transaction:abort"));
   assert.equal(events.at(-1), "session:end");
 });
+
+
+test("notification and audit metadata arrays are read through own data descriptors", async () => {
+  const { deps, events } = harness();
+  let notificationGets = 0;
+  let metadataGets = 0;
+  const notificationArray = new Proxy([notification], {
+    get() { notificationGets += 1; throw new Error("notification get trap"); },
+  });
+  const metadataArray = new Proxy(["bio"], {
+    get() { metadataGets += 1; throw new Error("metadata get trap"); },
+  });
+  const result = await commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", metadata: { changedFields: metadataArray },
+    notifications: notificationArray, mutate: async () => true,
+  }, deps);
+  assert.equal(result, true);
+  assert.equal(notificationGets, 0);
+  assert.equal(metadataGets, 0);
+  assert.ok(events.includes("outbox:1"));
+});
+
+test("sparse and accessor-backed notification arrays fail before opening a session", async () => {
+  const { deps, events } = harness();
+  const sparse = new Array(1);
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", notifications: sparse, mutate: async () => true,
+  }, deps), /TENANT_MUTATION_NOTIFICATIONS_INVALID/);
+  const accessor = [notification];
+  Object.defineProperty(accessor, "0", { enumerable: true, get() { throw new Error("must not run"); } });
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", notifications: accessor, mutate: async () => true,
+  }, deps), /TENANT_MUTATION_NOTIFICATIONS_INVALID/);
+  assert.deepEqual(events, []);
+});
