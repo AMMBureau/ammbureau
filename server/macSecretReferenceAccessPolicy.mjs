@@ -45,7 +45,7 @@ export function evaluateMacSecretReferenceUse(input) {
       !STATES.has(args.secretState) || !PURPOSES.has(args.purpose) ||
       args.requestedPurpose !== args.purpose ||
       !Number.isSafeInteger(args.nowSeconds) || args.nowSeconds < 0 ||
-      !Number.isSafeInteger(args.expiresAtSeconds) || args.expiresAtSeconds <= args.nowSeconds ||
+      !Number.isSafeInteger(args.expiresAtSeconds) || args.expiresAtSeconds < 1 ||
       typeof args.deploymentId !== "string" || !REF.test(args.deploymentId) ||
       typeof args.workloadId !== "string" || !ID.test(args.workloadId) ||
       typeof args.approvalEvidenceRef !== "string" || !REF.test(args.approvalEvidenceRef)) {
