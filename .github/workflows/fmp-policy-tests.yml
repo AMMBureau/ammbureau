@@ -24,7 +24,12 @@ on:
       - "server/financeLedgerCorrectionPolicy.mjs"
       - "server/financeLedgerCorrectionPolicy.test.mjs"
       - "server/xirrShadowCalculationPolicy.mjs"
-      - "server/xirrShadowCalculationPolicy.test.mjs server/roiShadowSnapshotModelGuards.test.mjs"
+      - "server/xirrShadowCalculationPolicy.test.mjs"
+      - "server/roiShadowSnapshotModelGuards.test.mjs"
+      - "server/financePayoutReleaseReadinessPolicy.mjs"
+      - "server/financePayoutReleaseReadinessPolicy.test.mjs"
+      - "server/financePeriodCloseReadinessPolicy.mjs"
+      - "server/financePeriodCloseReadinessPolicy.test.mjs"
       - ".github/workflows/fmp-policy-tests.yml"
   pull_request:
     paths:
@@ -50,6 +55,10 @@ on:
       - "server/financeLedgerCorrectionPolicy.test.mjs"
       - "server/xirrShadowCalculationPolicy.mjs"
       - "server/xirrShadowCalculationPolicy.test.mjs"
+      - "server/financePayoutReleaseReadinessPolicy.mjs"
+      - "server/financePayoutReleaseReadinessPolicy.test.mjs"
+      - "server/financePeriodCloseReadinessPolicy.mjs"
+      - "server/financePeriodCloseReadinessPolicy.test.mjs"
       - ".github/workflows/fmp-policy-tests.yml"
 
 permissions:
@@ -64,4 +73,4 @@ jobs:
         with:
           node-version: "22"
       - name: Test FMP partner, agreement, funding, revenue, governance, ledger and ROI policies
-        run: node --test server/partnerSupportPackagePolicy.test.mjs server/partnerSupportPackageModelGuards.test.mjs server/financeLedgerPolicy.test.mjs server/financeJournalModelGuards.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs server/fmpAgreementTransitionPolicy.test.mjs server/financeLedgerCorrectionPolicy.test.mjs server/xirrShadowCalculationPolicy.test.mjs
+        run: node --test server/financePayoutReleaseReadinessPolicy.test.mjs server/financePeriodCloseReadinessPolicy.test.mjs server/partnerSupportPackagePolicy.test.mjs server/partnerSupportPackageModelGuards.test.mjs server/financeLedgerPolicy.test.mjs server/financeJournalModelGuards.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs server/fmpAgreementTransitionPolicy.test.mjs server/financeLedgerCorrectionPolicy.test.mjs server/xirrShadowCalculationPolicy.test.mjs
