@@ -7,12 +7,12 @@ const tenantScope = { tenantId: "0123456789abcdef01234567", tenantSlug: "tenant-
 const recordId = "111111111111111111111111";
 const workerId = "mailer-worker-1";
 const now = "2026-12-29T18:00:00.000Z";
-function harness({ authorized = true, version = 2, status = "pending", attempts = 0, saveFails = false } = {}) {
+function harness({ authorized = true, version = 2, status = "pending", attempts = 0, saveFails = false, commitFailure = false } = {}) {
   const events = [];
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
-      try { const result = await callback(); events.push("transaction:commit"); return result; }
+      try { const result = await callback(); if (commitFailure) throw new Error("transaction commit failed"); events.push("transaction:commit"); return result; }
       catch (error) { events.push("transaction:abort"); throw error; }
     },
     async endSession() { events.push("session:end"); },
@@ -66,6 +66,18 @@ test("claims pending email work with versioned save and transactional audit", as
   assert.equal(result.version, 3);
   assert.deepEqual(events.slice(-4), ["record:save", "audit", "transaction:commit", "session:end"]);
   assert.equal(record.emailLeaseToken, "lease-current");
+});
+
+
+test("does not return a successful outbox transition when tenant transaction commit fails", async () => {
+  const { deps, events, record } = harness({ commitFailure: true });
+  await assert.rejects(() => transitionNotificationOutboxEmail(input("claim"), deps), /transaction commit failed/);
+  assert.equal(record.emailStatus, "processing");
+  assert.ok(events.includes("record:save"));
+  assert.ok(events.includes("audit"));
+  assert.ok(!events.includes("transaction:commit"));
+  assert.ok(events.includes("transaction:abort"));
+  assert.equal(events.at(-1), "session:end");
 });
 
 test("only the current unexpired lease can complete and mark delivery sent", async () => {
