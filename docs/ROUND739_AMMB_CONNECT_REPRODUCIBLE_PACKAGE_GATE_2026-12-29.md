@@ -41,3 +41,7 @@ The first two package-gate runs correctly failed closed rather than silently shi
 - CI then identified an obsolete excluded path that was not tracked; the nonexistent path was removed from the manifest.
 
 The current manifest therefore contains only tracked package inputs and tracked developer-test exclusions. The final exact-head package build and artifact upload must pass before this gate is accepted.
+
+## Final verification handoff
+
+PR #1007 is the fresh pull-request verification branch carrying the corrected Round739 package manifest. Acceptance still requires the WordPress runtime and reproducible package-artifact jobs to pass on that exact head; no merge or release is authorized by the package script alone.
