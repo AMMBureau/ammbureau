@@ -62,7 +62,7 @@ const input = (overrides = {}) => ({
 test("updates only the authenticated member with versioned save and atomic audit", async () => {
   const { deps, events, member } = harness();
   const result = await updateMemberProfile(input(), deps);
-  assert.deepEqual(result, { memberId, version: 5, updatedAt: undefined });
+  assert.deepEqual(result, { memberId, version: 5, updatedAt: "2026-12-29T18:00:00.000Z" });
   assert.equal(member.fields.displayName, "Amina");
   assert.deepEqual(events, ["session:start", "transaction:start", "tenant:" + tenantScope.tenantId, "authorize", "member:load", "member:set", "member:save", "audit", "transaction:commit", "session:end"]);
 });
