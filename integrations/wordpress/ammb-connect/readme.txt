@@ -31,3 +31,4 @@ This version makes no external HTTP requests and sends no telemetry. It stores o
 
 = 0.1.0 =
 * Initial local-only connector shell and public information shortcode.
+* Release archive is assembled from the repository's explicit package allowlist; no additional runtime capabilities are enabled.
