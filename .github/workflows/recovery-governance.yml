@@ -72,6 +72,8 @@ jobs:
         run: node --test server/macDeploymentDryRunPlan.test.mjs
       - name: Verify MAC scoped write-only secret reference policy
         run: node --test server/macSecretReferenceAccessPolicy.test.mjs
+      - name: Verify MAC secret approval evidence binding
+        run: node --test server/macSecretApprovalEvidencePolicy.test.mjs
       - name: Verify Developer Platform OAuth PKCE and transactional redemption
         run: node --test server/developerOAuthPkcePolicy.test.mjs server/developerAuthorizationCodePolicy.test.mjs server/developerAuthorizationCodeConsumptionPolicy.test.mjs server/developerOAuthRedemptionService.test.mjs
       - name: Verify Developer Platform raw-body webhook signature policy
