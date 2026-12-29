@@ -124,6 +124,11 @@ export function transitionIntroduction(record, command, actorId, options = {}) {
     default:
       throw new Error("UNKNOWN_INTRODUCTION_COMMAND");
   }
+  const currentVersion = record.version ?? 0;
+  if (!Number.isSafeInteger(currentVersion) || currentVersion < 0) throw new Error("INVALID_INTRODUCTION_VERSION");
+  if (!Number.isSafeInteger(command.expectedVersion) || command.expectedVersion < 0) throw new Error("EXPECTED_INTRODUCTION_VERSION_REQUIRED");
+  if (command.expectedVersion !== currentVersion) throw new Error("INTRODUCTION_VERSION_CONFLICT");
+  next.version = currentVersion + 1;
   return next;
 }
 
