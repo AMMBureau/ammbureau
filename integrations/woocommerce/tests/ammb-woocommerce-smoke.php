@@ -81,7 +81,7 @@ if ( false !== strpos( $output, 'wp_remote_' ) || false !== strpos( $output, 'Au
 $registered_hooks = array_keys( $GLOBALS['ammb_test_hooks'] );
 foreach ( array( 'woocommerce_checkout_order_processed', 'woocommerce_new_order', 'woocommerce_order_status_changed', 'rest_api_init', 'woocommerce_payment_complete', 'http_api_curl' ) as $forbidden_hook ) {
 	if ( in_array( $forbidden_hook, $registered_hooks, true ) ) {
-		fwrite( STDERR, "Unexpected operational integration hook registered: " . $forbidden_hook . "\\n" );
+		fwrite( STDERR, "Unexpected operational integration hook registered: " . $forbidden_hook . "\n" );
 		exit( 1 );
 	}
 }
@@ -92,13 +92,13 @@ ob_start();
 call_user_func( $GLOBALS['ammb_test_submenu']['callback'] );
 $denied_output = ob_get_clean();
 if ( '' !== $denied_output ) {
-	fwrite( STDERR, "Lower-privilege user received AMMB WooCommerce admin output.\\n" );
+	fwrite( STDERR, "Lower-privilege user received AMMB WooCommerce admin output.\n" );
 	exit( 1 );
 }
 
 if ( array_keys( $GLOBALS['ammb_test_hooks'] ) !== array( 'plugins_loaded', 'admin_menu' ) ) {
-	fwrite( STDERR, "Unexpected hooks registered by the local-only plugin foundation.\\n" );
+	fwrite( STDERR, "Unexpected hooks registered by the local-only plugin foundation.\n" );
 	exit( 1 );
 }
 
-echo "AMMB WooCommerce local-only bootstrap and capability smoke tests passed.\\n";
+echo "AMMB WooCommerce local-only bootstrap and capability smoke tests passed.\n";
