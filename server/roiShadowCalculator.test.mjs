@@ -37,7 +37,7 @@ test("calculates versioned profit-share shadow target from a bounded synthetic p
   assert.equal(result.profitBaseMinor, 70000);
   assert.equal(result.availablePoolMinor, 70000);
   assert.equal(result.allocations[0].targetMinor, 17500);
-  assert.equal(result.allocatedTotalMinor, 17250);
+  assert.equal(result.allocatedTotalMinor, 17500);
   assert.equal(result.unallocatedPoolMinor, 52500);
   assert.equal(Object.isFrozen(result), true);
   assert.equal(Object.isFrozen(result.allocations), true);
