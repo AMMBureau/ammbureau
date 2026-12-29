@@ -89,6 +89,20 @@ function harness(seed = []) {
       },
     },
     FinanceJournal,
+    authorizeJournalPosting: async ({ tenantId, actorId, sourceType, sourceId }) => {
+      assert.equal(tenantId, TENANT_ID);
+      assert.equal(actorId, ACTOR_ID);
+      assert.equal(sourceType, "test-import");
+      assert.equal(typeof sourceId, "string");
+      assert.ok(sourceId.length > 0);
+      return true;
+    },
+    assertPeriodOpen: async ({ tenantId, currency, effectiveAt }) => {
+      assert.equal(tenantId, TENANT_ID);
+      assert.equal(currency, "EUR");
+      assert.equal(effectiveAt.toISOString(), "2026-12-29T12:00:00.000Z");
+      return true;
+    },
   };
   return { dependencies, journals, audits, notifications, sessionEvents };
 }
@@ -264,4 +278,41 @@ test("does not trust caller mutation after journal snapshotting", async () => {
   const result = await promise;
   assert.equal(result.created, true);
   assert.equal(h.journals[0].lines[0].amountMinor, 1200);
+});
+
+test("requires source authorization and an open accounting period before insertion", async () => {
+  const denied = harness();
+  denied.dependencies.authorizeJournalPosting = async () => false;
+  await assert.rejects(
+    appendShadowFinanceJournal(input(), denied.dependencies),
+    /FMP_JOURNAL_NOT_AUTHORIZED/
+  );
+  assert.equal(denied.journals.length, 0);
+  assert.equal(denied.audits.length, 0);
+  assert.deepEqual(denied.sessionEvents.slice(-2), ["abort", "end"]);
+
+  const closed = harness();
+  closed.dependencies.assertPeriodOpen = async () => false;
+  await assert.rejects(
+    appendShadowFinanceJournal(input(), closed.dependencies),
+    /FMP_ACCOUNTING_PERIOD_CLOSED/
+  );
+  assert.equal(closed.journals.length, 0);
+  assert.equal(closed.audits.length, 0);
+  assert.deepEqual(closed.sessionEvents.slice(-2), ["abort", "end"]);
+});
+
+test("fails closed when journal authorization or period gates are not configured", async () => {
+  const h = harness();
+  const { authorizeJournalPosting, ...missingAuthorization } = h.dependencies;
+  await assert.rejects(
+    appendShadowFinanceJournal(input(), missingAuthorization),
+    /DEPENDENCIES_INVALID/
+  );
+  const { assertPeriodOpen, ...missingPeriod } = h.dependencies;
+  await assert.rejects(
+    appendShadowFinanceJournal(input(), missingPeriod),
+    /DEPENDENCIES_INVALID/
+  );
+  assert.equal(h.journals.length, 0);
 });
