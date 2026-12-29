@@ -96,3 +96,17 @@ test("rejects hostile accessor message data and records failure without executin
   assert.deepEqual(result, { delivered: false, retryScheduled: true });
   assert.equal(getterCalled, false);
 });
+
+test("rejects an accessor on the idempotency key without executing it", async () => {
+  let getterCalled = false;
+  const hostile = Object.defineProperties({}, {
+    recipient: { enumerable: true, value: message.recipient },
+    subject: { enumerable: true, value: message.subject },
+    text: { enumerable: true, value: message.text },
+    idempotencyKey: { enumerable: true, get() { getterCalled = true; throw new Error("getter"); } },
+  });
+  const { deps } = harness({ load: async () => hostile });
+  const result = await dispatchNotificationOutboxEmail(input, deps);
+  assert.deepEqual(result, { delivered: false, retryScheduled: true });
+  assert.equal(getterCalled, false);
+});
