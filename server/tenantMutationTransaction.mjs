@@ -27,6 +27,30 @@ function snapshotRecord(value, allowedKeys, label) {
     throw new TypeError(label);
   }
 }
+function snapshotArray(value, maxItems, label) {
+  try {
+    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new Error(label);
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(value, "length");
+    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+        !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0 ||
+        lengthDescriptor.value > maxItems) throw new Error(label);
+    const length = lengthDescriptor.value;
+    const keys = Reflect.ownKeys(value);
+    if (keys.length !== length + 1 || keys.some((key) => key !== "length" &&
+        (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length))) {
+      throw new Error(label);
+    }
+    const output = [];
+    for (let index = 0; index < length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new Error(label);
+      output.push(descriptor.value);
+    }
+    return output;
+  } catch {
+    throw new TypeError(label);
+  }
+}
 function snapshotMetadata(value, depth = 0, seen = new WeakSet()) {
   if (depth > 8) throw new TypeError("AUDIT_METADATA_DEPTH_EXCEEDED");
   if (value === null || typeof value === "string" || typeof value === "boolean") return value;
@@ -36,15 +60,8 @@ function snapshotMetadata(value, depth = 0, seen = new WeakSet()) {
   seen.add(value);
   try {
     if (Array.isArray(value)) {
-      if (Object.getPrototypeOf(value) !== Array.prototype || value.length > 100) throw new TypeError("AUDIT_METADATA_ARRAY_INVALID");
-      const output = [];
-      for (let i = 0; i < value.length; i++) {
-        const descriptor = Object.getOwnPropertyDescriptor(value, String(i));
-        if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("AUDIT_METADATA_ACCESSOR_INVALID");
-        output.push(snapshotMetadata(descriptor.value, depth + 1, seen));
-      }
-      if (Reflect.ownKeys(value).length !== value.length + 1) throw new TypeError("AUDIT_METADATA_ARRAY_INVALID");
-      return output;
+      const values = snapshotArray(value, 100, "AUDIT_METADATA_ARRAY_INVALID");
+      return values.map((item) => snapshotMetadata(item, depth + 1, seen));
     }
     if (!plainRecord(value)) throw new TypeError("AUDIT_METADATA_OBJECT_INVALID");
     const output = Object.create(null);
@@ -62,8 +79,8 @@ function snapshotMetadata(value, depth = 0, seen = new WeakSet()) {
   }
 }
 function prepareNotifications(items) {
-  if (!Array.isArray(items) || items.length > MAX_NOTIFICATIONS) throw new TypeError("TENANT_MUTATION_NOTIFICATIONS_INVALID");
-  return items.map((item) => {
+  const snapshot = snapshotArray(items, MAX_NOTIFICATIONS, "TENANT_MUTATION_NOTIFICATIONS_INVALID");
+  return snapshot.map((item) => {
     const value = snapshotRecord(item, new Set(["recipientAccountId", "category", "title", "body", "actionUrl", "idempotencyKey"]), "TENANT_MUTATION_NOTIFICATION_INVALID");
     if (typeof value.recipientAccountId !== "string" || !OBJECT_ID.test(value.recipientAccountId) ||
         !CATEGORIES.has(value.category) ||
