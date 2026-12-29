@@ -977,3 +977,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round688 — parallel engineering evidence and artifact-hold revalidation (29 December 2026)
 - [Round688 report](./ROUND688_PARALLEL_ENGINEERING_EVIDENCE_AND_ARTIFACT_HOLD_2026-12-29.md) — records current-main CI evidence, the 913-entry tree, exact candidate PR dispositions, Round221 patch blob mismatch, parallel implementation acceptance lanes and production NO-GO gates.
+
+
+## Round730 — parallel engineering programme checkpoint (29 December 2026)
+- [Round730 checkpoint](./ROUND730_PARALLEL_ENGINEERING_PROGRAMME_CHECKPOINT_2026-12-29.md) — records the audited 975-entry tree, five passing post-merge checks on PR #994's merge SHA, implementation-versus-operation boundaries, parallel acceptance lanes, and production NO-GO gates.
