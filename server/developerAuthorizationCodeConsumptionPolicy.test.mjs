@@ -27,7 +27,7 @@ test("builds an exact tenant/client/redirect/hash/expiry/version compare-and-set
 });
 
 test("rejects stale, replayed, cross-tenant or expired predicates", () => {
-  const command = buildAuthorizationCodeConsumption(input());
+  const command = buildAuthorizationCodeConsumption(input(), "abcdef0123456789abcdef01");
   for (const field of ["tenantId", "clientId", "redirectUri", "codeHash", "status", "consumedAt", "version"]) {
     const filter = { ...command.filter, [field]: field === "version" ? 2 : field === "status" ? "consumed" : field === "consumedAt" ? new Date() : "attacker" };
     assert.throws(() => assertSafeAuthorizationCodeConsumptionQuery(filter, command.update), /QUERY_FORBIDDEN/);
@@ -37,7 +37,7 @@ test("rejects stale, replayed, cross-tenant or expired predicates", () => {
 });
 
 test("rejects extra update fields, version bypasses and malformed inputs", () => {
-  const command = buildAuthorizationCodeConsumption(input());
+  const command = buildAuthorizationCodeConsumption(input(), "abcdef0123456789abcdef01");
   assert.throws(() => assertSafeAuthorizationCodeConsumptionQuery(command.filter, { ...command.update, $unset: { consumedAt: 1 } }), /UPDATE_INVALID/);
   assert.throws(() => assertSafeAuthorizationCodeConsumptionQuery(command.filter, { $set: { status: "consumed", consumedAt: input().now } }), /UPDATE_INVALID/);
   assert.throws(() => buildAuthorizationCodeConsumption({ ...input(), expectedVersion: -1 }, "abcdef0123456789abcdef01"), /INPUT_INVALID/);
