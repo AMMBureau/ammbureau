@@ -22,6 +22,26 @@ function snapshot(value, allowed, required, code) {
     throw new TypeError(code);
   }
 }
+function snapshotClientAuthentication(value) {
+  try {
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) throw new Error();
+    const keys = Reflect.ownKeys(value);
+    if (keys.length < 1 || keys.length > 8) throw new Error();
+    const output = Object.create(null);
+    for (const key of keys) {
+      if (typeof key !== "string" || !/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(key)) throw new Error();
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable ||
+          typeof descriptor.value !== "string" || descriptor.value.length > 8192) throw new Error();
+      output[key] = descriptor.value;
+    }
+    return Object.freeze(output);
+  } catch {
+    throw new TypeError("OAUTH_CLIENT_AUTHENTICATION_INPUT_INVALID");
+  }
+}
 function canonicalNow(value) {
   if (typeof value !== "string") throw new TypeError("OAUTH_REDEMPTION_TIME_INVALID");
   const timestamp = Date.parse(value);
@@ -60,6 +80,7 @@ export async function redeemDeveloperAuthorizationCode(input, dependencies) {
       typeof deps.DeveloperAuthorizationCode?.consumeOneTime !== "function") {
     throw new TypeError("OAUTH_REDEMPTION_ARGUMENTS_INVALID");
   }
+  const clientAuthentication = snapshotClientAuthentication(args.clientAuthentication);
   const now = canonicalNow(args.now);
   const codeHash = createHash("sha256").update(args.authorizationCode, "ascii").digest("hex");
   const targetId = codeHash;
@@ -74,7 +95,7 @@ export async function redeemDeveloperAuthorizationCode(input, dependencies) {
     mutate: async ({ session, tenantId }) => {
       const authorized = await deps.authorizeOAuthClient({
         session, tenantId, clientId: args.clientId,
-        authentication: args.clientAuthentication,
+        authentication: clientAuthentication,
       });
       if (authorized !== true) throw new Error("OAUTH_CLIENT_AUTHENTICATION_FAILED");
       const record = await deps.DeveloperAuthorizationCode.findOne({
