@@ -9,6 +9,8 @@ on:
       - "server/financeLedgerPolicy.test.mjs"
       - "server/roiShadowCalculationPolicy.mjs"
       - "server/roiShadowCalculationPolicy.test.mjs"
+      - "server/fmpPackageCatalogue.mjs"
+      - "server/fmpPackageCatalogue.test.mjs"
       - ".github/workflows/fmp-policy-tests.yml"
   pull_request:
     paths:
@@ -18,6 +20,8 @@ on:
       - "server/financeLedgerPolicy.test.mjs"
       - "server/roiShadowCalculationPolicy.mjs"
       - "server/roiShadowCalculationPolicy.test.mjs"
+      - "server/fmpPackageCatalogue.mjs"
+      - "server/fmpPackageCatalogue.test.mjs"
       - ".github/workflows/fmp-policy-tests.yml"
 
 permissions:
@@ -31,5 +35,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Test FMP support package, ledger and ROI shadow policies
-        run: node --test server/partnerSupportPackagePolicy.test.mjs server/financeLedgerPolicy.test.mjs server/roiShadowCalculationPolicy.test.mjs
+      - name: Test FMP support package, ledger, ROI shadow and catalogue policies
+        run: node --test server/partnerSupportPackagePolicy.test.mjs server/financeLedgerPolicy.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs
