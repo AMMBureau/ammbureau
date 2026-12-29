@@ -13,6 +13,20 @@ on:
       - "server/dataRightsReviewPolicy.test.mjs"
       - "server/dataRightsLifecyclePolicy.mjs"
       - "server/dataRightsLifecyclePolicy.test.mjs"
+      - "server/dataRightsRequestService.mjs"
+      - "server/dataRightsRequestService.test.mjs"
+      - "server/dataRightsErasurePreviewService.mjs"
+      - "server/dataRightsErasurePreviewService.test.mjs"
+      - "server/dataRightsRequestModelGuards.test.mjs"
+      - "server/erasureLegalHoldLifecyclePolicy.mjs"
+      - "server/erasureLegalHoldLifecyclePolicy.test.mjs"
+      - "server/erasurePlanCollectionBoundsPolicy.mjs"
+      - "server/erasurePlanCollectionBoundsPolicy.test.mjs"
+      - "server/erasurePlanPreviewPolicy.mjs"
+      - "server/erasurePlanPreviewPolicy.test.mjs"
+      - "server/models/DataRightsRequest.ts"
+      - "server/models/ErasureLegalHold.ts"
+      - "server/models/ErasurePlan.ts"
       - ".github/workflows/audit-data-rights-policy.yml"
   push:
     branches:
@@ -29,6 +43,20 @@ on:
       - "server/dataRightsReviewPolicy.test.mjs"
       - "server/dataRightsLifecyclePolicy.mjs"
       - "server/dataRightsLifecyclePolicy.test.mjs"
+      - "server/dataRightsRequestService.mjs"
+      - "server/dataRightsRequestService.test.mjs"
+      - "server/dataRightsErasurePreviewService.mjs"
+      - "server/dataRightsErasurePreviewService.test.mjs"
+      - "server/dataRightsRequestModelGuards.test.mjs"
+      - "server/erasureLegalHoldLifecyclePolicy.mjs"
+      - "server/erasureLegalHoldLifecyclePolicy.test.mjs"
+      - "server/erasurePlanCollectionBoundsPolicy.mjs"
+      - "server/erasurePlanCollectionBoundsPolicy.test.mjs"
+      - "server/erasurePlanPreviewPolicy.mjs"
+      - "server/erasurePlanPreviewPolicy.test.mjs"
+      - "server/models/DataRightsRequest.ts"
+      - "server/models/ErasureLegalHold.ts"
+      - "server/models/ErasurePlan.ts"
       - ".github/workflows/audit-data-rights-policy.yml"
 
 permissions:
@@ -53,3 +81,15 @@ jobs:
         run: node --test server/dataRightsReviewPolicy.test.mjs
       - name: Test data-rights lifecycle evidence and chronology
         run: node --test server/dataRightsLifecyclePolicy.test.mjs
+      - name: Test transactional request service
+        run: node --test server/dataRightsRequestService.test.mjs
+      - name: Test transactional erasure preview service
+        run: node --test server/dataRightsErasurePreviewService.test.mjs
+      - name: Test tenant-isolated request model guards
+        run: node --test server/dataRightsRequestModelGuards.test.mjs
+      - name: Test legal-hold lifecycle policy
+        run: node --test server/erasureLegalHoldLifecyclePolicy.test.mjs
+      - name: Test erasure-plan collection bounds
+        run: node --test server/erasurePlanCollectionBoundsPolicy.test.mjs
+      - name: Test preview-only erasure plan policy
+        run: node --test server/erasurePlanPreviewPolicy.test.mjs
