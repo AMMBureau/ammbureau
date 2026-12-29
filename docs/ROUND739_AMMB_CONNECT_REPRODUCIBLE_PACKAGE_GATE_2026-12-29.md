@@ -33,3 +33,11 @@ It does not include tests, development configuration, repository documentation, 
 ## Acceptance boundary
 
 This gate establishes a deterministic, explicitly bounded build artifact when CI passes. It does not establish WordPress.org manual approval, accessibility/keyboard/screen-reader acceptance, RTL/localization acceptance, OAuth/API readiness, member portal readiness or production readiness. AMMB Connect remains a local-only alpha and all remote member features remain disabled.
+
+## Manifest hardening observed during CI
+
+The first two package-gate runs correctly failed closed rather than silently shipping an unreviewed tree:
+- CI identified a tracked regression test that was not yet classified; it was explicitly added to the excluded developer-test list.
+- CI then identified an obsolete excluded path that was not tracked; the nonexistent path was removed from the manifest.
+
+The current manifest therefore contains only tracked package inputs and tracked developer-test exclusions. The final exact-head package build and artifact upload must pass before this gate is accepted.
