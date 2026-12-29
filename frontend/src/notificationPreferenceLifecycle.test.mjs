@@ -23,8 +23,8 @@ test("preference writes enforce tenant and member ownership", () => {
   assert.throws(() => step(base(), "marketing", "email", false, { ...actor, tenantId: "tenant-2" }), /TENANT_SCOPE_MISMATCH/);
 });
 test("unknown categories and channels fail closed", () => {
-  assert.throws(() => updateNotificationPreference(base(), { category: "all", channel: "email", enabled: false }, actor, context), /INVALID_NOTIFICATION_CATEGORY/);
-  assert.throws(() => updateNotificationPreference(base(), { category: "marketing", channel: "fax", enabled: false }, actor, context), /INVALID_NOTIFICATION_CHANNEL/);
+  assert.throws(() => updateNotificationPreference(base(), { category: "all", channel: "email", enabled: false, expectedVersion: 0 }, actor, context), /INVALID_NOTIFICATION_CATEGORY/);
+  assert.throws(() => updateNotificationPreference(base(), { category: "marketing", channel: "fax", enabled: false, expectedVersion: 0 }, actor, context), /INVALID_NOTIFICATION_CHANNEL/);
 });
 test("timestamps reject coercible objects and boxed strings without invoking hooks", () => {
   let calls = 0;
