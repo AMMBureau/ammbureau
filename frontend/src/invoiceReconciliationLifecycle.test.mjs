@@ -42,6 +42,12 @@ test("invoice reconciliation requires explicit canonical caller time and detache
   const event = { id: "issue-no-clock", type: "issue", dueAt: "2027-01-01T00:00:00.000Z" };
   assert.throws(() => transitionInvoice(invoice, event, { ...context, now: undefined }), /INVOICE_NOW_REQUIRED/);
   assert.throws(() => transitionInvoice(invoice, event, { ...context, now: "2026-12-20T12:00:00Z" }), /INVALID_NOW/);
+  for (const dueAt of ["2027-01-01T00:00:00Z", "2027-01-01T01:00:00+01:00", "2027-02-30T00:00:00.000Z", "January 1, 2027"]) {
+    assert.throws(
+      () => transitionInvoice(invoice, { ...event, dueAt }, context),
+      /INVALID_DUE_AT/,
+    );
+  }
   let calls = 0;
   const hostileEvent = Object.defineProperty({ ...event }, "type", { enumerable: true, get() { calls += 1; return "issue"; } });
   assert.throws(() => transitionInvoice(invoice, hostileEvent, context), /ACCESSOR_INVOICE_EVENT_REJECTED/);
