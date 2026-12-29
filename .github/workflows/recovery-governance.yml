@@ -70,6 +70,8 @@ jobs:
         run: node --test server/developerOAuthPkcePolicy.test.mjs server/developerAuthorizationCodePolicy.test.mjs server/developerAuthorizationCodeConsumptionPolicy.test.mjs server/developerOAuthRedemptionService.test.mjs
       - name: Verify synthetic-only deterministic FMP ROI shadow calculations
         run: node --test server/roiShadowCalculator.test.mjs
+      - name: Verify synthetic-only dated FMP XIRR shadow reports
+        run: node --test server/xirrShadowCalculator.test.mjs
       - name: Verify append-only evidence record policy
         run: node --test server/appendOnlyRecordPolicy.test.mjs
       - name: Verify append-only evidence model registration
