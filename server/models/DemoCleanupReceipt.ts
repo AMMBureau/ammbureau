@@ -31,6 +31,15 @@ const DemoCleanupReceiptSchema = new Schema({
   secretsIncluded: { type: Boolean, required: true, immutable: true, enum: [false], default: false },
 }, { timestamps: true, versionKey: false, strict: 'throw' });
 
+const STATUS_BY_ACTION: Record<string, readonly string[]> = Object.freeze({
+  'delete-demo-owned': ['deleted', 'blocked'],
+  'delete-evidence-before-metadata': ['deleted', 'blocked'],
+  'revoke-demo-owned': ['revoked', 'blocked'],
+  'cancel-demo-owned': ['cancelled', 'blocked'],
+  'retain-governance': ['retained', 'blocked'],
+  'never-delete': ['retained', 'blocked'],
+});
+
 DemoCleanupReceiptSchema.plugin(tenantIsolationPlugin);
 DemoCleanupReceiptSchema.index({ tenantId: 1, idempotencyKey: 1 }, { unique: true, name: 'tenant_unique_demo_cleanup_receipt_idempotency' });
 DemoCleanupReceiptSchema.index({ tenantId: 1, batchId: 1, completedAt: -1 });
