@@ -960,3 +960,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round686 — mobile focus containment and parallel audit review (29 December 2026)
 - [Round686 report](./ROUND686_MOBILE_FOCUS_AND_AUDIT_REVIEW_2026-12-29.md) — records PR #942 mobile focus containment coverage, exact-head checks, and the evidence-only disposition of audit/outbox PRs #37, #59 and #60.
+
+
+## Round687 — demo cleanup inventory regression coverage (29 December 2026)
+- [Round687 report](./ROUND687_DEMO_CLEANUP_INVENTORY_REGRESSION_2026-12-29.md) — records PR #944, exact model-inventory coverage, fail-closed cleanup-scope tests, the corrected evidence-action expectation and remaining MAC/MAD live acceptance gates.
