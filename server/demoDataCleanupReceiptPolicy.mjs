@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { computeDemoCleanupPlanFingerprint } from "./demoDataCleanupInventoryPolicy.mjs";
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const HASH = /^[a-f0-9]{64}$/;
@@ -88,6 +89,18 @@ export function buildDemoCleanupReceipt(input) {
   const planned = denseSnapshot(request.plannedTargets, 5000, "MAD_CLEANUP_RECEIPT_PLAN_INVALID");
   const outcomes = denseSnapshot(request.outcomes, 5000, "MAD_CLEANUP_RECEIPT_OUTCOMES_INVALID");
   if (planned.length !== outcomes.length) throw new TypeError("MAD_CLEANUP_RECEIPT_COVERAGE_INCOMPLETE");
+
+  const canonicalPlanFingerprint = computeDemoCleanupPlanFingerprint({
+    tenantId: request.tenantId,
+    batchId: request.batchId,
+    targets: planned.map(raw => snapshotRecord(raw,
+      ["model", "recordId", "action"],
+      ["model", "recordId", "action"],
+      "MAD_CLEANUP_RECEIPT_PLAN_INVALID")),
+  });
+  if (request.planFingerprint !== canonicalPlanFingerprint) {
+    throw new TypeError("MAD_CLEANUP_RECEIPT_PLAN_FINGERPRINT_MISMATCH");
+  }
 
   const planByKey = new Map();
   for (const raw of planned) {

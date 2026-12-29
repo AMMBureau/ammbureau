@@ -7,6 +7,7 @@ import {
   DEMO_CLEANUP_MODEL_INVENTORY,
   evaluateDemoCleanupTarget,
   buildDemoCleanupPreviewPlan,
+  computeDemoCleanupPlanFingerprint,
 } from './demoDataCleanupInventoryPolicy.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -178,4 +179,42 @@ test('rejects hostile, sparse, accessor and unexpected preview input without exe
   assert.throws(() => buildDemoCleanupPreviewPlan({
     expectedTenantId: 'tenant-1', expectedBatchId: 'batch-1', records: [], extra: true,
   }), /PREVIEW_REQUEST_INVALID/);
+});
+
+test('preview plan carries a deterministic tenant/batch/target-bound fingerprint', () => {
+  const plan = buildDemoCleanupPreviewPlan({
+    expectedTenantId: 'tenant-1',
+    expectedBatchId: 'batch-1',
+    records: [
+      { model: 'Member', record: demoRecord('member-2') },
+      { model: 'AuthToken', record: demoRecord('token-1') },
+    ],
+  });
+  assert.match(plan.planFingerprint, /^[a-f0-9]{64}$/);
+  assert.equal(plan.planFingerprint, computeDemoCleanupPlanFingerprint({
+    tenantId: plan.tenantId, batchId: plan.demoBatchId, targets: plan.targets,
+  }));
+  assert.notEqual(plan.planFingerprint, computeDemoCleanupPlanFingerprint({
+    tenantId: 'tenant-2', batchId: plan.demoBatchId, targets: plan.targets,
+  }));
+  assert.notEqual(plan.planFingerprint, computeDemoCleanupPlanFingerprint({
+    tenantId: plan.tenantId, batchId: 'batch-2', targets: plan.targets,
+  }));
+  assert.throws(() => computeDemoCleanupPlanFingerprint({
+    tenantId: plan.tenantId, batchId: plan.demoBatchId,
+    targets: [...plan.targets, plan.targets[0]],
+  }), /DUPLICATE_TARGET/);
+});
+
+test('empty no-op preview snapshots still receive a deterministic plan fingerprint', () => {
+  const plan = buildDemoCleanupPreviewPlan({
+    expectedTenantId: 'tenant-1',
+    expectedBatchId: 'empty-batch',
+    records: [],
+  });
+  assert.equal(plan.suppliedRecordCount, 0);
+  assert.match(plan.planFingerprint, /^[a-f0-9]{64}$/);
+  assert.equal(plan.planFingerprint, computeDemoCleanupPlanFingerprint({
+    tenantId: 'tenant-1', batchId: 'empty-batch', targets: [],
+  }));
 });
