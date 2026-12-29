@@ -16,7 +16,7 @@ const claimed = (overrides = {}) => ({
   ...overrides,
 });
 
-function harness({ claim = claimed(), sendError = null, finish = true, fail = true } = {}) {
+function harness({ claim = claimed(), sendError = null, response = { status: 202 }, finish = true, fail = true } = {}) {
   const calls = [];
   return {
     calls,
@@ -31,7 +31,7 @@ function harness({ claim = claimed(), sendError = null, finish = true, fail = tr
         async sendSigned(args) {
           calls.push(["send", { ...args, payload: "<redacted>" }]);
           if (sendError) throw sendError;
-          return { status: 202 };
+          return response;
         },
       },
     },
@@ -82,4 +82,40 @@ test("does not claim a worker dependency can provide caller-controlled destinati
   const sent = h.calls.find(x => x[0] === "send")[1];
   assert.equal(Object.hasOwn(sent, "url"), false);
   assert.equal(Object.hasOwn(sent, "tenantId"), false);
+});
+
+test("classifies retryable HTTP responses without marking delivery complete", async () => {
+  for (const status of [408, 425, 429, 500, 503]) {
+    const h = harness({ response: { status } });
+    const result = await runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000 }, h.deps);
+    assert.equal(result.state, "retry_wait", String(status));
+    assert.equal(h.calls.some(x => x[0] === "finish"), false);
+    assert.equal(h.calls.find(x => x[0] === "fail")[1].reasonCode, "provider_retryable_failure");
+  }
+});
+
+test("classifies permanent HTTP responses as dead-letter outcomes", async () => {
+  for (const status of [301, 302, 400, 401, 403, 404, 422]) {
+    const h = harness({ response: { status } });
+    const result = await runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000 }, h.deps);
+    assert.equal(result.state, "dead_letter", String(status));
+    assert.equal(h.calls.some(x => x[0] === "finish"), false);
+  }
+});
+
+test("does not turn successful remote delivery into a retry when completion persistence fails", async () => {
+  const h = harness();
+  h.deps.repository.finish = async args => {
+    h.calls.push(["finish", args]);
+    throw new Error("database_unavailable");
+  };
+  await assert.rejects(() => runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000 }, h.deps), /database_unavailable/);
+  assert.equal(h.calls.some(x => x[0] === "fail"), false);
+});
+
+test("rejects malformed transport response without completing delivery", async () => {
+  const h = harness({ response: { status: 700 } });
+  const result = await runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000 }, h.deps);
+  assert.equal(result.state, "dead_letter");
+  assert.equal(h.calls.some(x => x[0] === "finish"), false);
 });
