@@ -6,6 +6,9 @@ on:
       - "server/models/DemoCleanupReceipt.ts"
       - "server/demoCleanupReceiptModelGuards.test.mjs"
       - "server/demoDataCleanupReceiptPolicy.test.mjs"
+      - "server/demoDataCleanupInventoryPolicy.mjs"
+      - "server/demoDataCleanupInventoryPolicy.test.mjs"
+      - "server/demoDataCleanupReceiptPolicy.mjs"
       - "server/models/NotificationOutbox.ts"
       - "server/models/ConsentRecord.ts"
       - "server/models/DataRightsRequest.ts"
@@ -56,7 +59,7 @@ jobs:
         with:
           node-version: "22"
       - name: Test append-only MAD demo cleanup receipt policy and model guards
-        run: node --test server/demoDataCleanupReceiptPolicy.test.mjs server/demoCleanupReceiptModelGuards.test.mjs
+        run: node --test server/demoDataCleanupInventoryPolicy.test.mjs server/demoDataCleanupReceiptPolicy.test.mjs server/demoCleanupReceiptModelGuards.test.mjs
       - name: Test notification outbox lifecycle policy and model hook
         run: node --test server/notificationOutboxLifecyclePolicy.test.mjs
       - name: Test append-only consent and erasure evidence model registration
