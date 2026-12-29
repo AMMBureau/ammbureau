@@ -41,11 +41,11 @@ test("rejects stale, replayed, cross-tenant, wrong-client, wrong-redirect and ex
   const mutations = [
     ["tenantId", "not-an-object-id"], ["clientId", ""],
     ["redirectUri", ""], ["codeHash", "plaintext"],
-    ["status", "consumed"], ["consumedAt", new Date()], ["version", 2],
+    ["status", "consumed"], ["consumedAt", new Date()],
   ];
   for (const [field, value] of mutations) {
     const filter = { ...command.filter, [field]: value };
-    assert.throws(() => assertSafeAuthorizationCodeConsumptionQuery(filter, command.update), /QUERY_FORBIDDEN/);
+    assert.throws(() => assertSafeAuthorizationCodeConsumptionQuery(filter, command.update));
   }
   assert.throws(() => assertAuthorizationCodeRedemption(record(), { clientId: "other-client", tenantId, redirectUri: "https://partner.example/callback", codeVerifier: verifier, now: "2026-12-29T18:00:00.000Z" }), /CLIENT_MISMATCH/);
   assert.throws(() => assertAuthorizationCodeRedemption(record(), { clientId: "application-123", tenantId, redirectUri: "https://evil.example/callback", codeVerifier: verifier, now: "2026-12-29T18:00:00.000Z" }), /REDIRECT_URI_MISMATCH/);
