@@ -1,5 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
+import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
+import { assertNoWaliRelationshipLifecycleQueryUpdate } from '../lifecycleQueryUpdatePolicy.mjs';
 
 export const WALI_CONSENT_SCOPES = [
   'review-introductions',
@@ -18,7 +20,7 @@ const WaliRelationshipSchema = new Schema({
   consentExpiresAt: Date,
   requestedScopes: { type: [{ type: String, enum: WALI_CONSENT_SCOPES }], default: [] },
   grantedScopes: { type: [{ type: String, enum: WALI_CONSENT_SCOPES }], default: [] },
-}, { timestamps: true });
+}, { timestamps: true, versionKey: 'version', optimisticConcurrency: true });
 
 /**
  * Fails closed for missing/invalid expiry, wrong tenant, non-connected status,
@@ -48,5 +50,13 @@ WaliRelationshipSchema.methods.hasActiveConsent = function (
   return true;
 };
 
+for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
+  WaliRelationshipSchema.pre(operation, function () { assertNoWaliRelationshipLifecycleQueryUpdate(this.getUpdate()); });
+}
+for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
+  WaliRelationshipSchema.pre(operation, function () { throw new Error('WALIRELATIONSHIP_REPLACEMENT_FORBIDDEN_USE_DOCUMENT_SAVE'); });
+}
+WaliRelationshipSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('WaliRelationship'); });
+WaliRelationshipSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('WaliRelationship'); });
 WaliRelationshipSchema.plugin(tenantIsolationPlugin);
 export default mongoose.models.WaliRelationship || mongoose.model('WaliRelationship', WaliRelationshipSchema);

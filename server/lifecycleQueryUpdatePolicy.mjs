@@ -109,3 +109,17 @@ const REPORT_LIFECYCLE_FIELDS = new Set(["status","assignedTo","resolutionNote"]
 export function assertNoMemberLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, MEMBER_LIFECYCLE_FIELDS); }
 export function assertNoNotificationPreferenceQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, NOTIFICATION_PREFERENCE_FIELDS); }
 export function assertNoReportLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, REPORT_LIFECYCLE_FIELDS); }
+
+
+const APPOINTMENT_FIELDS = new Set(["counselorId","preferredAt","requestNote","status","counselorNote"]);
+const MODERATION_CASE_FIELDS = new Set(["status","priority","assignedTo","escalationLevel","escalatedAt","slaDueAt","slaBreachedAt","appealTokenHash","appealTokenExpiresAt","appealTokenUsedAt","resolution","resolutionNote","resolvedBy","resolvedAt","accountWasActiveBeforeEnforcement","suspensionExpiresAt","suspensionExpiredAt","suspensionExpiryClaimedAt","suspensionExpiryError","actions"]);
+const MODERATION_APPEAL_FIELDS = new Set(["status","reviewerId","reviewNote","reviewedAt"]);
+const WALI_RELATIONSHIP_FIELDS = new Set(["waliAccountId","waliEmail","waliName","relationship","status","consentAt","consentExpiresAt","requestedScopes","grantedScopes"]);
+const NIKAH_CHECKLIST_FIELDS = new Set(["tasks"]);
+const MAHR_AGREEMENT_FIELDS = new Set(["amountText","currency","conditions","status"]);
+export function assertNoAppointmentLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, APPOINTMENT_FIELDS); }
+export function assertNoModerationCaseLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, MODERATION_CASE_FIELDS); }
+export function assertNoModerationAppealLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, MODERATION_APPEAL_FIELDS); }
+export function assertNoWaliRelationshipLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, WALI_RELATIONSHIP_FIELDS); }
+export function assertNoNikahChecklistLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, NIKAH_CHECKLIST_FIELDS); }
+export function assertNoMahrAgreementLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, MAHR_AGREEMENT_FIELDS); }
