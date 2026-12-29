@@ -1,4 +1,4 @@
-const DATA_RIGHTS_FIELDS = new Set(["status","reviewedBy","reviewedAt","approvedBy","approvedAt","completedAt"]);
+const DATA_RIGHTS_FIELDS = new Set(["accountId","requestType","status","reviewedBy","reviewedAt","approvedBy","approvedAt","completedAt","resolutionNote"]);
 const LEGAL_HOLD_FIELDS = new Set(["active","releasedBy","releasedAt","releaseReason"]);
 
 function isPlain(value) {
