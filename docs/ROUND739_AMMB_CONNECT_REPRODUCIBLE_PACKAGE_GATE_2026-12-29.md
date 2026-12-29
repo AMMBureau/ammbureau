@@ -1,0 +1,35 @@
+# Round739 — reproducible AMMB Connect package gate
+
+**Date:** 29 December 2026  
+**Workstream:** AMMB Connect WP1.1 / issue #654  
+**Status:** Package build script and CI job added; exact PR-head validation pending.
+
+## Change
+
+Added `integrations/wordpress/package-ammb-connect.sh` and a dependent `package-artifact` job to `.github/workflows/ammb-wordpress-plugin.yml`.
+
+The package builder:
+- Requires the plugin header version and WordPress readme stable tag to match.
+- Uses an explicit six-file release allowlist for the v0.1.0 alpha plugin.
+- Explicitly excludes the plugin's developer README and smoke-test harness from the distributable ZIP.
+- Fails closed if any new file, unclassified file or symlink appears in the plugin tree until the manifest is reviewed.
+- Requires every included/excluded path to be tracked in Git.
+- Normalizes file modes and timestamps, sorts archive entries, builds the ZIP twice and requires byte-for-byte equality.
+- Tests ZIP integrity and exact archive entry names before copying the artifact to the requested destination.
+- Uploads the verified alpha package as a short-retention CI artifact after both the PHP/WPCS and real WordPress runtime jobs pass.
+
+## Package boundary
+
+The archive contains only:
+- `ammb-connect.php`
+- `includes/class-plugin.php`
+- `readme.txt`
+- `uninstall.php`
+- `blocks/portal/block.json`
+- `blocks/portal/index.js`
+
+It does not include tests, development configuration, repository documentation, secrets, member data or unrelated repository files.
+
+## Acceptance boundary
+
+This gate establishes a deterministic, explicitly bounded build artifact when CI passes. It does not establish WordPress.org manual approval, accessibility/keyboard/screen-reader acceptance, RTL/localization acceptance, OAuth/API readiness, member portal readiness or production readiness. AMMB Connect remains a local-only alpha and all remote member features remain disabled.
