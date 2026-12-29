@@ -17,6 +17,10 @@ on:
       - "server/developerOAuthTokenCredentialPolicy.test.mjs"
       - "server/developerOAuthRefreshRotationPolicy.mjs"
       - "server/developerOAuthRefreshRotationPolicy.test.mjs"
+      - "server/developerWebhookDeliveryLifecyclePolicy.mjs"
+      - "server/developerWebhookDeliveryLifecyclePolicy.test.mjs"
+      - "server/developerWebhookDeliveryWorker.mjs"
+      - "server/developerWebhookDeliveryWorker.test.mjs"
       - "server/models/DeveloperOAuthTokenCredential.ts"
       - "server/developerOAuthTokenCredentialModelGuards.test.mjs"
       - "server/models/DeveloperAuthorizationCode.ts"
@@ -40,6 +44,10 @@ on:
       - "server/developerOAuthTokenCredentialPolicy.test.mjs"
       - "server/developerOAuthRefreshRotationPolicy.mjs"
       - "server/developerOAuthRefreshRotationPolicy.test.mjs"
+      - "server/developerWebhookDeliveryLifecyclePolicy.mjs"
+      - "server/developerWebhookDeliveryLifecyclePolicy.test.mjs"
+      - "server/developerWebhookDeliveryWorker.mjs"
+      - "server/developerWebhookDeliveryWorker.test.mjs"
       - "server/models/DeveloperOAuthTokenCredential.ts"
       - "server/developerOAuthTokenCredentialModelGuards.test.mjs"
       - "server/models/DeveloperAuthorizationCode.ts"
@@ -69,3 +77,5 @@ jobs:
           server/developerOAuthTokenCredentialPolicy.test.mjs
           server/developerOAuthTokenCredentialModelGuards.test.mjs
           server/developerOAuthRefreshRotationPolicy.test.mjs
+          server/developerWebhookDeliveryLifecyclePolicy.test.mjs
+          server/developerWebhookDeliveryWorker.test.mjs

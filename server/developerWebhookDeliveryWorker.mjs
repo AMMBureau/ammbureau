@@ -1,6 +1,7 @@
 import { evaluateDeveloperWebhookDeliveryTransition } from "./developerWebhookDeliveryLifecyclePolicy.mjs";
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+const MAX_PAYLOAD_BYTES = 1_048_576;
 
 function plain(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
@@ -87,6 +88,12 @@ export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
     });
     if (!(Buffer.isBuffer(payload) || typeof payload === "string" || payload instanceof Uint8Array)) {
       throw Object.assign(new Error("payload_unavailable"), { retryable: false });
+    }
+    const payloadBytes = Buffer.isBuffer(payload) || payload instanceof Uint8Array
+      ? payload.byteLength
+      : Buffer.byteLength(payload, "utf8");
+    if (!Number.isSafeInteger(payloadBytes) || payloadBytes > MAX_PAYLOAD_BYTES) {
+      throw Object.assign(new Error("payload_size_limit_exceeded"), { retryable: false });
     }
     response = await deps.transport.sendSigned({
       providerId: delivery.providerId,

@@ -16,7 +16,7 @@ const claimed = (overrides = {}) => ({
   ...overrides,
 });
 
-function harness({ claim = claimed(), sendError = null, response = { status: 202 }, finish = true, fail = true } = {}) {
+function harness({ claim = claimed(), sendError = null, response = { status: 202 }, finish = true, fail = true, payload = Buffer.from("signed-payload") } = {}) {
   const calls = [];
   return {
     calls,
@@ -26,7 +26,7 @@ function harness({ claim = claimed(), sendError = null, response = { status: 202
         async finish(args) { calls.push(["finish", args]); return finish; },
         async fail(args) { calls.push(["fail", args]); return fail; },
       },
-      payloadStore: { async get(args) { calls.push(["payload", args]); return Buffer.from("signed-payload"); } },
+      payloadStore: { async get(args) { calls.push(["payload", args]); return payload; } },
       transport: {
         async sendSigned(args) {
           calls.push(["send", { ...args, payload: "<redacted>" }]);
@@ -118,4 +118,26 @@ test("rejects malformed transport response without completing delivery", async (
   const result = await runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000 }, h.deps);
   assert.equal(result.state, "dead_letter");
   assert.equal(h.calls.some(x => x[0] === "finish"), false);
+});
+
+test("rejects payloads above the one-megabyte byte limit before provider dispatch", async () => {
+  for (const payload of [
+    Buffer.alloc(1_048_577),
+    new Uint8Array(1_048_577),
+    "é".repeat(524_289),
+  ]) {
+    const h = harness({ payload });
+    const result = await runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000 }, h.deps);
+    assert.equal(result.delivered, false);
+    assert.equal(result.state, "dead_letter");
+    assert.equal(h.calls.some(call => call[0] === "send"), false);
+    assert.equal(h.calls.find(call => call[0] === "fail")[1].reasonCode, "provider_permanent_failure");
+  }
+});
+
+test("accepts payloads at the one-megabyte byte limit", async () => {
+  const h = harness({ payload: Buffer.alloc(1_048_576) });
+  const result = await runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000 }, h.deps);
+  assert.equal(result.delivered, true);
+  assert.equal(h.calls.some(call => call[0] === "send"), true);
 });
