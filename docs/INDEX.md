@@ -1,3 +1,4 @@
+- [Round763 FMP controlled payout release readiness](./ROUND763_FMP_PAYOUT_RELEASE_READINESS_2026-12-29.md) — wallet, partner, compliance, reconciliation, ROI, audit and dual-approval gates; no payment execution.
 - [Round762 MAC secret approval evidence verification](./ROUND762_MAC_SECRET_APPROVAL_EVIDENCE_2026-12-29.md) — exact-scope, dual-approver, expiry and revocation policy; vault/runtime execution remains gated.
 - [Round761 Developer Platform webhook delivery worker contract](./ROUND761_DEVELOPER_WEBHOOK_WORKER_CONTRACT_2026-12-29.md) — leased worker orchestration, tenant-bound payload retrieval and CAS completion/failure contract; runtime adapters remain.
 - [Round760 Developer Platform transactional webhook delivery outbox](./ROUND760_DEVELOPER_TRANSACTIONAL_WEBHOOK_OUTBOX_2026-12-29.md) — atomically persists replay claim, audit and encrypted-payload delivery reference; worker/runtime gates remain.
