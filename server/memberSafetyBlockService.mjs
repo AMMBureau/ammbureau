@@ -59,10 +59,12 @@ export async function setMemberSafetyBlock(input, dependencies) {
         session, tenantId, actorId, targetAccountId: args.targetAccountId,
       });
       if (allowed !== true) throw new Error("MEMBER_SAFETY_BLOCK_NOT_AUTHORIZED");
-      const target = await deps.Account.findOne({
-        _id: args.targetAccountId, tenantId, active: true,
-      }).select("_id").session(session);
-      if (!target) throw new Error("MEMBER_SAFETY_BLOCK_TARGET_NOT_FOUND");
+      if (args.operation === "block") {
+        const target = await deps.Account.findOne({
+          _id: args.targetAccountId, tenantId, active: true,
+        }).select("_id").session(session);
+        if (!target) throw new Error("MEMBER_SAFETY_BLOCK_TARGET_NOT_FOUND");
+      }
       const filter = {
         tenantId,
         blockerId: actorId,
@@ -71,7 +73,7 @@ export async function setMemberSafetyBlock(input, dependencies) {
       const existing = await deps.Block.findOne(filter).session(session);
       if (args.operation === "block") {
         if (existing) {
-          return Object.freeze({ blocked: true, changed: false, version: existing.version ?? 0 });
+          return Object.freeze({ blocked: true, changed: false, version: Number.isSafeInteger(existing.version) ? existing.version : null });
         }
         const [created] = await deps.Block.create([filter], { session });
         return Object.freeze({ blocked: true, changed: true, blockId: String(created._id), version: created.version ?? 0 });
