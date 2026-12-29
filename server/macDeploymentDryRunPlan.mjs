@@ -98,6 +98,10 @@ export function buildMacDeploymentDryRunPlan(input) {
     adapterVersion: compatibility.adapterVersion,
     connectionStatus: compatibility.connectionStatus,
     compatibility: compatibility.compatibility,
+    required: compatibility.required,
+    optional: compatibility.optional,
+    blockers: compatibility.blockers,
+    warnings: compatibility.warnings,
     target,
     configurationReferences: references.map(item => ({
       key: item.key,
