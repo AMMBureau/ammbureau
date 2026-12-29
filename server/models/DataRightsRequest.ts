@@ -10,7 +10,7 @@ const DataRightsRequestSchema = new Schema({
   reason: { type: String, maxlength: 1000 }, resolutionNote: { type: String, maxlength: 1000 },
   reviewedBy: { type: Schema.Types.ObjectId, ref: 'Account' }, reviewedAt: Date,
   approvedBy: { type: Schema.Types.ObjectId, ref: 'Account' }, approvedAt: Date, completedAt: Date,
-}, { timestamps: true });
+}, { timestamps: true, versionKey: 'version', optimisticConcurrency: true });
 DataRightsRequestSchema.plugin(tenantIsolationPlugin);
 DataRightsRequestSchema.pre('validate', function (this: any) {
   try {
