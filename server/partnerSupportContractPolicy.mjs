@@ -89,11 +89,6 @@ export function assertPartnerSupportContract(input) {
   if (!validTimestamp(value.expiresAt)) throw new TypeError("FMP_SUPPORT_EXPIRY_INVALID");
   if (typeof value.receiptRequired !== "boolean") throw new TypeError("FMP_SUPPORT_RECEIPT_FLAG_INVALID");
   if (!CADENCES.has(value.reportingCadence)) throw new TypeError("FMP_SUPPORT_REPORTING_CADENCE_INVALID");
-  if (value.category === "donation" && value.reportingCadence !== "none" &&
-      value.reportingCadence !== "at_completion") {
-    throw new Error("FMP_SUPPORT_DONATION_REPORTING_INVALID");
-  }
-
   const policy = assertNonReturnSupportPackage({
     category: value.category,
     financialReturnPromised: value.financialReturnPromised,
