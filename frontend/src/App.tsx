@@ -102,9 +102,9 @@ function App(){
    }
    if(event.key!=="Tab") return;
    const focusable=sidebarRef.current?.querySelectorAll<HTMLElement>(
-    'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    'button:not(:disabled), a[href], area[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [contenteditable="true"], audio[controls], video[controls], summary, [tabindex]:not([tabindex="-1"])'
    );
-   const items=Array.from(focusable??[]).filter(item=>item.getClientRects().length>0);
+   const items=Array.from(focusable??[]).filter(item=>item.getClientRects().length>0&&!item.matches(":disabled")&&!item.closest("[inert], [aria-hidden='true']"));
    if(items.length===0){event.preventDefault();return;}
    const first=items[0],last=items[items.length-1],active=document.activeElement;
    if(event.shiftKey&&(active===first||!sidebarRef.current?.contains(active))){event.preventDefault();last.focus();}
