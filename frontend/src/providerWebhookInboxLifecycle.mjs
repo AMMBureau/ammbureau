@@ -79,6 +79,7 @@ export function transitionProviderWebhook(record, command, actor, context = {}) 
       }
       if (!reclaimingExpiredLease && timestamp(record.nextAttemptAt, "next_attempt_at") > timestamp(now, "now")) throw new Error("WEBHOOK_RETRY_NOT_DUE");
       text(command.leaseId, "lease_id");
+      if (reclaimingExpiredLease && command.leaseId === record.lease.id) throw new Error("WEBHOOK_LEASE_ID_REUSE");
       if (timestamp(command.leaseExpiresAt, "lease_expires_at") <= timestamp(now, "now")) throw new Error("INVALID_WEBHOOK_LEASE");
       const limit = attemptLimit(context.maxAttempts);
       if (record.attempts >= limit) throw new Error("WEBHOOK_ATTEMPTS_EXHAUSTED");
