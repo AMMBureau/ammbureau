@@ -63,6 +63,7 @@ test("isConsentActive validates record and timestamps rather than coercing malfo
   assert.equal(isConsentActive(active, now), true);
   assert.throws(() => isConsentActive(active, new String(now)), /INVALID_NOW/);
   assert.throws(() => isConsentActive({ ...active, expiresAt: {} }, now), /INVALID_CONSENT_EXPIRY/);
+  assert.throws(() => isConsentActive({ ...active, expiresAt: "" }, now), /INVALID_CONSENT_EXPIRY/);
   const accessor = Object.defineProperty({ status: "active" }, "expiresAt", { enumerable: true, get() { throw new Error("getter must not run"); } });
   assert.throws(() => isConsentActive(accessor, now), /ACCESSOR_CONSENT_RECORD_REJECTED/);
 });
