@@ -63,7 +63,7 @@ test("rejects accessors without invoking them and exposes defensive index specs"
   assert.equal(reads, 0);
 
   const first = getDeveloperWebhookReplayIndexSpecs();
-  first[0].key.tenantId = 9;
+  assert.throws(() => { first[0].key.tenantId = 9; }, TypeError);
   const second = getDeveloperWebhookReplayIndexSpecs();
   assert.equal(second[0].key.tenantId, 1);
   assert.equal(second[0].unique, true);
