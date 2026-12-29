@@ -116,6 +116,27 @@ test("rejects credentials, paths, query strings and fragments in store origins",
   }
 });
 
+test("rejects empty user-info delimiters and backslash-normalized origins", () => {
+  for (const storeOrigin of [
+    "https://@shop.example.com/",
+    "https://:@shop.example.com/",
+    "https://:password@shop.example.com/",
+    "https:\\\\shop.example.com/",
+    "https://shop.example.com\\\\",
+  ]) {
+    assert.equal(
+      verifyWooCommerceWebhook(signedInput(), context({ storeOrigin }), secret).ok,
+      false,
+      storeOrigin,
+    );
+    assert.equal(
+      verifyWooCommerceWebhook(signedInput({ source: storeOrigin }), context(), secret).ok,
+      false,
+      storeOrigin,
+    );
+  }
+});
+
 test("rejects missing/weak secrets, oversized bodies and malformed delivery IDs", () => {
   assert.equal(verifyWooCommerceWebhook(signedInput(), context(), "weak").code, "invalid_secret");
   assert.equal(verifyWooCommerceWebhook(signedInput(), context(), "").code, "invalid_secret");

@@ -62,8 +62,12 @@ function readAllowedTopics(value) {
 
 function normalizeHttpsOrigin(value, allowLocalHttp) {
   if (typeof value !== "string" || value.length > 512 || value !== value.trim() ||
+      value.includes("\\") ||
       /[\u0000-\u0020\u007f\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\p{Zl}\p{Zp}]/u.test(value)) return null;
   try {
+    // Reject raw authority syntax that WHATWG URL parsing may normalize.
+    const authority = value.match(/^[A-Za-z][A-Za-z0-9+.-]*:\/\/([^/?#]*)/)?.[1];
+    if (!authority || authority.includes("@")) return null;
     const url = new URL(value);
     const localHost = url.hostname === "localhost" || url.hostname === "127.0.0.1" || url.hostname === "[::1]";
     if (url.username || url.password || url.search || url.hash || url.pathname !== "/" ||
