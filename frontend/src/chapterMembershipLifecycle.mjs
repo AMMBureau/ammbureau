@@ -25,7 +25,7 @@ export function createChapterMembership(chapter, command, actor, context = {}) {
   if (typeof now !== "string") throw new TypeError("INVALID_NOW");
   const parsedNow = Date.parse(now);
   if (!Number.isFinite(parsedNow) || new Date(parsedNow).toISOString() !== now) throw new TypeError("INVALID_NOW");
-  return { id: command.membershipId, tenantId: chapter.tenantId, chapterId: chapter.chapterId, memberId: command.memberId, role: "member", status: "invited", invitedBy: actor.id, invitedAt: now, updatedAt: now, lastAuditEventId: context.auditEventId };
+  return { id: command.membershipId, tenantId: chapter.tenantId, chapterId: chapter.chapterId, memberId: command.memberId, role: "member", status: "invited", version: 0, invitedBy: actor.id, invitedAt: now, updatedAt: now, lastAuditEventId: context.auditEventId };
 }
 export function transitionChapterMembership(record, command, actor, context = {}) {
   record = snapshotPlainDataRecord(record, "chapter_membership");
@@ -61,5 +61,10 @@ export function transitionChapterMembership(record, command, actor, context = {}
       text(command.reasonCode, "reason_code"); next.status = "revoked"; next.revocation = { reasonCode: command.reasonCode, actorId: actor.id, at: now }; break;
     default: throw new Error("UNKNOWN_CHAPTER_MEMBERSHIP_COMMAND");
   }
+  const currentVersion = record.version ?? 0;
+  if (!Number.isSafeInteger(currentVersion) || currentVersion < 0) throw new Error("INVALID_CHAPTER_MEMBERSHIP_VERSION");
+  if (!Number.isSafeInteger(command.expectedVersion) || command.expectedVersion < 0) throw new Error("EXPECTED_CHAPTER_MEMBERSHIP_VERSION_REQUIRED");
+  if (command.expectedVersion !== currentVersion) throw new Error("CHAPTER_MEMBERSHIP_VERSION_CONFLICT");
+  next.version = currentVersion + 1;
   return next;
 }
