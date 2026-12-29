@@ -33,7 +33,7 @@ function snapshotArray(value, min, max, code) {
     if (!Number.isSafeInteger(length) || length < min || length > max) throw new Error();
     const keys = Reflect.ownKeys(value);
     if (keys.length !== length + 1 || keys.some(key => key !== "length" &&
-      (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length))) throw new Error();
+      (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length))) throw new Error();
     const result = [];
     for (let index = 0; index < length; index += 1) {
       const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
@@ -47,7 +47,7 @@ function snapshotArray(value, min, max, code) {
 }
 
 function validDate(value) {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const parsed = Date.parse(value + "T00:00:00.000Z");
   return Number.isFinite(parsed) && new Date(parsed).toISOString().slice(0, 10) === value;
 }
