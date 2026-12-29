@@ -6,7 +6,7 @@ const admin = { id: "admin-1", tenantId: "tenant-1", chapterId: "chapter-1", rol
 const member = { id: "member-1", tenantId: "tenant-1", chapterId: "chapter-1", role: "member" };
 const chapter = { tenantId: "tenant-1", chapterId: "chapter-1" };
 const create = () => createChapterMembership(chapter, { membershipId: "membership-1", memberId: "member-1" }, admin, { ...context, memberTenantId: "tenant-1", memberEligible: true, existingMembership: false });
-const step = (record, type, actor, fields = {}, extra = {}) => transitionChapterMembership(record, { type, ...fields }, actor, { ...context, ...extra });
+const step = (record, type, actor, fields = {}, extra = {}) => transitionChapterMembership(record, { expectedVersion: record.version ?? 0, type, ...fields }, actor, { ...context, ...extra });
 test("invitation requires eligible same-tenant member and explicit consent to activate", () => {
   const invited = create();
   assert.equal(invited.status, "invited");
@@ -94,4 +94,16 @@ test("chapter membership snapshots reject accessors without invoking getters", (
     /ACCESSOR_CHAPTER_MEMBERSHIP_REJECTED/,
   );
   assert.equal(getterCalls, 0);
+});
+
+
+test("chapter membership transitions require the observed version and reject stale writers", () => {
+  const invited = create();
+  assert.equal(invited.version, 0);
+  assert.throws(() => transitionChapterMembership(invited, { type: "accept" }, member, { ...context, explicitConsent: true }), /EXPECTED_CHAPTER_MEMBERSHIP_VERSION_REQUIRED/);
+  assert.throws(() => transitionChapterMembership(invited, { type: "accept", expectedVersion: 1 }, member, { ...context, explicitConsent: true }), /CHAPTER_MEMBERSHIP_VERSION_CONFLICT/);
+  const active = step(invited, "accept", member, {}, { explicitConsent: true });
+  assert.equal(active.version, 1);
+  const suspended = step(active, "suspend", admin, { reasonCode: "POLICY_REVIEW" });
+  assert.equal(suspended.version, 2);
 });
