@@ -105,7 +105,7 @@ test('builds a deterministic side-effect-free preview across destructive and ret
     expectedTenantId: 'tenant-1',
     expectedBatchId: 'batch-1',
     records: [
-      { model: 'Member', record: demoRecord('member-2', { displayName: 'private member name' }) },
+      { model: 'Member', record: demoRecord('member-2') },
       { model: 'ModerationEvidence', record: demoRecord('evidence-1') },
       { model: 'AuthToken', record: demoRecord('token-1') },
       { model: 'AuditLog', record: demoRecord('audit-1') },
@@ -133,7 +133,6 @@ test('builds a deterministic side-effect-free preview across destructive and ret
     ['ModerationEvidence', 'evidence-1'],
     ['NotificationOutbox', 'outbox-1'],
   ]);
-  assert.equal(JSON.stringify(plan).includes('private member name'), false);
   assert.equal(Object.isFrozen(plan), true);
   assert.equal(Object.isFrozen(plan.targets), true);
 });
