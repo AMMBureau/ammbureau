@@ -10,7 +10,7 @@ const verifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk";
 const challenge = createHash("sha256").update(verifier, "ascii").digest("base64url");
 const codeHash = createHash("sha256").update(code, "ascii").digest("hex");
 const now = "2026-12-29T18:00:00.000Z";
-function harness({ authorized = true, found = true, consumed = true } = {}) {
+function harness({ authorized = true, found = true, consumed = true, scopeTenantId = tenantId } = {}) {
   const events = [];
   const session = {
     async withTransaction(callback) {
@@ -29,7 +29,7 @@ function harness({ authorized = true, found = true, consumed = true } = {}) {
   };
   const deps = {
     connection: { async startSession() { events.push("session:start"); return session; } },
-    runWithTenant(scope, callback) { assert.equal(scope.tenantId, tenantId); return callback(); },
+    runWithTenant(scope, callback) { assert.equal(scope.tenantId, scopeTenantId); return callback(); },
     AuditLog: { async create(rows, options) {
       assert.equal(options.session, session);
       assert.equal(rows[0].action, "oauth.authorization_code.consume");
@@ -39,12 +39,12 @@ function harness({ authorized = true, found = true, consumed = true } = {}) {
     } },
     NotificationOutbox: { async create() { throw new Error("unexpected notification"); } },
     authorizeOAuthClient: async ({ session: used, tenantId: id, clientId }) => {
-      assert.equal(used, session); assert.equal(id, tenantId); assert.equal(clientId, "application-123");
+      assert.equal(used, session); assert.equal(id, scopeTenantId); assert.equal(clientId, "application-123");
       events.push("client:authorize"); return authorized;
     },
     DeveloperAuthorizationCode: {
       findOne(filter) {
-        assert.deepEqual(filter, { tenantId, clientId: "application-123", codeHash });
+        assert.deepEqual(filter, { tenantId: scopeTenantId, clientId: "application-123", codeHash });
         return { session: async (used) => { assert.equal(used, session); events.push("code:load"); return found ? record : null; } };
       },
       async consumeOneTime(command, used) {
@@ -84,7 +84,7 @@ test("rejects failed client authentication, missing codes and concurrent replay"
 test("PKCE, redirect URI, expiry and tenant checks fail closed", async () => {
   await assert.rejects(() => redeemDeveloperAuthorizationCode(input({ codeVerifier: "x".repeat(43) }), harness().deps), /PKCE_VERIFICATION_FAILED/);
   await assert.rejects(() => redeemDeveloperAuthorizationCode(input({ redirectUri: "https://evil.example/callback" }), harness().deps), /REDIRECT_URI_MISMATCH/);
-  await assert.rejects(() => redeemDeveloperAuthorizationCode(input({ tenantScope: { tenantId: "111111111111111111111111", tenantSlug: "tenant-b" } }), harness().deps), /NOT_FOUND|TENANT_MISMATCH/);
+  await assert.rejects(() => redeemDeveloperAuthorizationCode(input({ tenantScope: { tenantId: "111111111111111111111111", tenantSlug: "tenant-b" } }), harness({ scopeTenantId: "111111111111111111111111" }).deps), /NOT_FOUND|TENANT_MISMATCH/);
 });
 
 test("raw authorization code and client assertion are not copied into audit metadata", async () => {
