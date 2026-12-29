@@ -90,8 +90,13 @@ export function transitionInvoice(invoice, event, context = {}) {
   return next;
 }
 export function invoiceBalance(invoice) {
-  const total = invoice?.totalMinor ?? 0;
-  const paid = invoice?.paidMinor ?? 0;
-  const refunded = invoice?.refundedMinor ?? 0;
-  return { outstandingMinor: Math.max(0, total - paid), refundableMinor: Math.max(0, paid - refunded) };
+  invoice = snapshotPlainDataRecord(invoice, "invoice_balance");
+  const total = invoice.totalMinor ?? 0;
+  const paid = invoice.paidMinor ?? 0;
+  const refunded = invoice.refundedMinor ?? 0;
+  money(total, "total_minor");
+  money(paid, "paid_minor");
+  money(refunded, "refunded_minor");
+  if (paid > total || refunded > paid) throw new Error("INVALID_INVOICE_BALANCE");
+  return { outstandingMinor: total - paid, refundableMinor: paid - refunded };
 }
