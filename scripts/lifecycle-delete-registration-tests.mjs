@@ -9,6 +9,7 @@ const models=[
  ["ErasurePlan","ErasurePlanSchema"],
  ["CrossBorderTransferAssessment","CrossBorderTransferAssessmentSchema"],
  ["ModerationAppeal","ModerationAppealSchema"],
+ ["PartnerSupportPackage","PartnerSupportPackageSchema"],
  ["DemoCleanupReceipt","DemoCleanupReceiptSchema"],
  ["ModerationCase","ModerationCaseSchema"],
  ["ModerationEvidence","ModerationEvidenceSchema"],
