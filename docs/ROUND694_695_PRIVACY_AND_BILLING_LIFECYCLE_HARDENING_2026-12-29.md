@@ -75,3 +75,12 @@ New member blocks begin at version zero. Revocation requires the version the cal
 - Tests: `frontend/src/memberProfileLifecycle.test.mjs`
 
 Every profile lifecycle mutation requires the version read by the caller, rejects stale versions and advances the version exactly once on success. This covers edits, review, publication, visibility, pause/resume, safety hiding and archive transitions. The server must atomically compare-and-set tenant, profile identity and version while committing mutation and durable audit/outbox evidence; this pure lifecycle contract does not provide persistence or authorization.
+
+
+## Round711 — introduction workflow optimistic concurrency
+
+- PR: pending CI
+- Source: `frontend/src/introductionLifecycle.mjs`
+- Tests: `frontend/src/introductionLifecycle.test.mjs`
+
+Every introduction transition requires the version read by the caller, rejects stale versions and increments exactly once on success. This protects submission, acceptance/decline, withdrawal, meeting proposal/confirmation/cancellation and completion from concurrent stale writes. The API must atomically compare-and-set tenant, introduction identity and version, enforce block/consent/eligibility checks, and persist audit/outbox evidence in the same transaction. This pure policy does not provide durable persistence or messaging delivery.
