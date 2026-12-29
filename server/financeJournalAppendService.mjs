@@ -84,7 +84,7 @@ export async function appendShadowFinanceJournal(input, dependencies) {
   if (typeof args.actorId !== "string" || !/^[a-fA-F0-9]{24}$/.test(args.actorId) ||
       typeof args.journalId !== "string" || !IDENTIFIER.test(args.journalId) ||
       typeof args.idempotencyKey !== "string" || !IDEMPOTENCY.test(args.idempotencyKey) ||
-      typeof args.sourceType !== "string" || !IDENTIFIER.test(args.sourceType) ||
+      typeof args.sourceType !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$/.test(args.sourceType) ||
       typeof args.sourceId !== "string" || !IDENTIFIER.test(args.sourceId) ||
       typeof deps.FinanceJournal?.findOne !== "function" ||
       typeof deps.FinanceJournal?.prototype?.save !== "function") {

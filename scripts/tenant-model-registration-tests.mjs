@@ -327,3 +327,27 @@ test('legacy Mongoose update queries pass through the same tenant scope and safe
   assert.match(source, /if \(hasUnsafeTenantUpdate\(update\)\)/);
   assert.match(source, /this\.where\(\{ tenantId: scope\.tenantId \}\)/);
 });
+
+test('FinanceJournal is tenant-isolated, append-only, idempotent and shadow-only', async () => {
+  const source = await readFile(path.join(modelsDir, 'FinanceJournal.ts'), 'utf8');
+  assert.match(source, /import\s*\{\s*tenantIsolationPlugin\s*\}\s*from\s*['"]\.\.\/tenantContext\.js['"]/);
+  assert.match(source, /FinanceJournalSchema\.plugin\(tenantIsolationPlugin\)/);
+  assert.match(source, /ledgerMode:\s*\{[^}]*enum:\s*\['shadow'\]/);
+  assert.match(source, /idempotencyKey:\s*\{[^}]*immutable:\s*true/);
+  assert.match(source, /payloadHash:\s*\{[^}]*immutable:\s*true/);
+  assert.match(source, /FinanceJournalSchema\.index\(\{\s*tenantId:\s*1,\s*idempotencyKey:\s*1\s*\},\s*\{\s*unique:\s*true\s*\}\)/);
+  assert.match(source, /tenant_unique_finance_journal_reversal/);
+  assert.match(source, /FINANCE_JOURNAL_APPEND_ONLY/);
+  assert.match(source, /['\"]insertMany['\"]/);
+  assert.match(source, /FinanceJournalSchema\.static\('bulkWrite'/);
+  assert.match(source, /reversalOfJournalId[\s\S]*?reasonCode/);
+});
+
+test('transactional FMP journal service uses the shared tenant mutation transaction', async () => {
+  const source = await readFile(path.join(root, 'server', 'financeJournalAppendService.mjs'), 'utf8');
+  assert.match(source, /import\s*\{\s*commitTenantMutation\s*\}\s*from\s*["']\.\/tenantMutationTransaction\.mjs["']/);
+  assert.match(source, /ledgerMode:\s*["']shadow["']/);
+  assert.match(source, /FMP_JOURNAL_IDEMPOTENCY_CONFLICT/);
+  assert.match(source, /FMP_JOURNAL_REVERSAL_CONTENT_MISMATCH/);
+  assert.match(source, /action:\s*["']finance\.shadow_journal\.append["']/);
+});
