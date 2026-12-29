@@ -70,3 +70,10 @@ test("rejects accessor-bearing approval identity arrays", () => {
   assert.throws(() => evaluateFinancePayoutReleaseReadiness(hostile), /APPROVERS_INVALID/);
   assert.equal(reads, 0);
 });
+
+test("reports zero approvers as a dual-control blocker instead of throwing", () => {
+  const result = evaluateFinancePayoutReleaseReadiness(input({ approvalActorIds: [] }));
+  assert.equal(result.eligibleForControlledRelease, false);
+  assert.equal(result.distinctApprovalCount, 0);
+  assert.ok(result.blockers.includes("independent_dual_approval_missing"));
+});
