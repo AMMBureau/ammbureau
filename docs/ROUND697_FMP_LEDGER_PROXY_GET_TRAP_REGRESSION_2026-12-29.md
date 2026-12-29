@@ -20,7 +20,7 @@ All exact PR-head checks passed:
 - Recovery documentation invariants.
 - Round118/Round123 recovery artifact integrity.
 
-Post-merge workflows were started for the FMP policy tests and recovery governance (run IDs 52577657399 and 52577657423). Their final conclusions must be checked separately; this report does not claim they passed.
+Post-merge FMP policy tests passed (run 52577657399), and post-merge recovery governance passed (run 52577657423).
 
 ## Scope and limitations
 
