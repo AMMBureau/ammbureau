@@ -38,7 +38,7 @@ function approvalIds(value) {
   try {
     if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new Error();
     const length = Object.getOwnPropertyDescriptor(value, "length")?.value;
-    if (!Number.isSafeInteger(length) || length < 2 || length > 8) throw new Error();
+    if (!Number.isSafeInteger(length) || length < 0 || length > 8) throw new Error();
     const keys = Reflect.ownKeys(value);
     if (keys.length !== length + 1) throw new Error();
     const ids = [];
