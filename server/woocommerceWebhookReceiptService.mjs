@@ -100,9 +100,7 @@ export async function receiveWooCommerceWebhook(input, dependencies) {
   try {
     const result = await commitTenantMutation({
       tenantScope: scope,
-      actorId: args.storeId.length === 24 && /^[a-fA-F0-9]{24}$/.test(args.storeId)
-        ? args.storeId
-        : "000000000000000000000000",
+      actorType: "application",
       action: "woocommerce.webhook.received",
       targetType: "WooCommerceWebhookReceipt",
       targetId: delivery.deliveryId,
