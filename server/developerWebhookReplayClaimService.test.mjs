@@ -10,11 +10,12 @@ const input = (overrides = {}) => ({
   eventId: "event-a",
   receivedAtSeconds: 1000,
   rawBody: Buffer.from("{\"type\":\"member.updated\"}"),
+  payloadRef: "encrypted-object:ref-1",
   ...overrides,
 });
 
 function deps({ duplicate = false, collision = false } = {}) {
-  const state = { claims: [], audits: [], sessions: 0, tenantCalls: 0 };
+  const state = { claims: [], audits: [], outbox: [], sessions: 0, tenantCalls: 0 };
   const connection = {
     async startSession() {
       state.sessions += 1;
@@ -48,6 +49,7 @@ function deps({ duplicate = false, collision = false } = {}) {
       async runWithTenant(_scope, fn) { state.tenantCalls += 1; return fn(); },
       AuditLog: { async create(rows) { state.audits.push(...rows); } },
       NotificationOutbox: { async create() {} },
+      WebhookDeliveryOutbox: { async create(rows) { state.outbox.push(...rows); } },
       ReplayClaim,
     },
   };
@@ -60,6 +62,10 @@ test("atomically inserts the tenant-scoped replay claim and audit record before 
   assert.equal(result.duplicate, false);
   assert.equal(d.state.claims.length, 1);
   assert.equal(d.state.audits.length, 1);
+  assert.equal(d.state.outbox.length, 1);
+  assert.equal(d.state.outbox[0].tenantId, "aaaaaaaaaaaaaaaaaaaaaaaa");
+  assert.equal(d.state.outbox[0].payloadRef, "encrypted-object:ref-1");
+  assert.equal(d.state.outbox[0].state, "queued");
   assert.equal(d.state.claims[0].tenantId, "aaaaaaaaaaaaaaaaaaaaaaaa");
   assert.equal(Object.hasOwn(d.state.claims[0], "rawBody"), false);
   assert.equal(d.state.claims[0].payloadSha256.length, 64);
