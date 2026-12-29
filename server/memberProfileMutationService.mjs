@@ -21,7 +21,7 @@ function snapshotRecord(value, allowedKeys, errorCode) {
     const prototype = Object.getPrototypeOf(value);
     if (prototype !== Object.prototype && prototype !== null) throw new Error(errorCode);
     const keys = Reflect.ownKeys(value);
-    if (keys.length !== allowedKeys.size || keys.some((key) => typeof key !== "string" || !allowedKeys.has(key))) throw new Error(errorCode);
+    if (keys.length > allowedKeys.size || keys.some((key) => typeof key !== "string" || !allowedKeys.has(key))) throw new Error(errorCode);
     const output = Object.create(null);
     for (const key of keys) {
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
