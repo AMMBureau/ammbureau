@@ -11,7 +11,7 @@ const INDEXES = [
     key: { tenantId: 1, reversalOfJournalId: 1 },
     options: {
       unique: true,
-      name: "uniq_finance_journal_tenant_single_reversal",
+      name: "tenant_unique_finance_journal_reversal",
       partialFilterExpression: { reversalOfJournalId: { $type: "string" } },
     },
   },

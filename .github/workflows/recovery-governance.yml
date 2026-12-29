@@ -63,7 +63,7 @@ jobs:
       - name: Verify transactional tenant-scoped FMP shadow journal append
         run: node --test server/financeJournalAppendService.test.mjs
       - name: Verify tenant-scoped FinanceJournal unique-index contract
-        run: node --test server/financeJournalIndexPolicy.test.mjs
+        run: node --test server/financeJournalIndexPolicy.test.mjs server/financeJournalModelGuards.test.mjs
       - name: Verify MAC provider capability negotiation and disconnected mode
         run: node --test server/macProviderCapabilityPolicy.test.mjs
       - name: Verify Developer Platform OAuth PKCE and transactional redemption

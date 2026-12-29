@@ -32,6 +32,9 @@ test("persistent journal schema is tenant-scoped, immutable and idempotency cons
   assert.match(source, /effectiveAt/);
   assert.match(source, /tenantId: 1, journalId: 1.*unique: true/);
   assert.match(source, /tenantId: 1, idempotencyKey: 1.*unique: true/);
+  assert.match(source, /tenantId: 1, reversalOfJournalId: 1/);
+  assert.match(source, /tenant_unique_finance_journal_reversal/);
+  assert.match(source, /partialFilterExpression: \{ reversalOfJournalId: \{ \$type: 'string' \} \}/);
   assert.match(source, /pre\('save'.*FINANCE_JOURNAL_APPEND_ONLY/s);
   assert.match(source, /insertMany/);
   assert.match(source, /bulkWrite/);
