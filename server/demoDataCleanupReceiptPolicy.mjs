@@ -109,6 +109,12 @@ export function buildDemoCleanupReceipt(input) {
       ["model", "recordId", "action", "status", "evidenceRef", "reasonCode"],
       ["model", "recordId", "action", "status"],
       "MAD_CLEANUP_RECEIPT_OUTCOME_INVALID");
+    if (typeof outcome.model !== "string" || !ID.test(outcome.model) ||
+        typeof outcome.recordId !== "string" || !ID.test(outcome.recordId) ||
+        typeof outcome.action !== "string" || !Object.hasOwn(STATUS_BY_ACTION, outcome.action) ||
+        typeof outcome.status !== "string") {
+      throw new TypeError("MAD_CLEANUP_RECEIPT_OUTCOME_INVALID");
+    }
     const key = outcome.model + ":" + outcome.recordId;
     const plannedTarget = planByKey.get(key);
     if (!plannedTarget || seen.has(key) || plannedTarget.action !== outcome.action) {
