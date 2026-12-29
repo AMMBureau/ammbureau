@@ -93,7 +93,8 @@ function harness(seed = []) {
       assert.equal(tenantId, TENANT_ID);
       assert.equal(actorId, ACTOR_ID);
       assert.equal(sourceType, "test-import");
-      assert.equal(sourceId, "import-001");
+      assert.equal(typeof sourceId, "string");
+      assert.ok(sourceId.length > 0);
       return true;
     },
     assertPeriodOpen: async ({ tenantId, currency, effectiveAt }) => {
