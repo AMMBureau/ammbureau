@@ -77,3 +77,18 @@ test("reports zero approvers as a dual-control blocker instead of throwing", () 
   assert.equal(result.distinctApprovalCount, 0);
   assert.ok(result.blockers.includes("independent_dual_approval_missing"));
 });
+
+test("repeated approval identities cannot satisfy independent dual control", () => {
+  for (const approvalActorIds of [
+    ["finance-approver-a", "finance-approver-a"],
+    ["finance-approver-a", "finance-approver-a", "finance-approver-a"],
+  ]) {
+    const result = evaluateFinancePayoutReleaseReadiness(input({ approvalActorIds }));
+    assert.equal(result.eligibleForControlledRelease, false);
+    assert.equal(result.distinctApprovalCount, 1);
+    assert.ok(result.blockers.includes("independent_dual_approval_missing"));
+    assert.equal(result.paymentQueued, false);
+    assert.equal(result.paymentSent, false);
+    assert.equal(result.walletDebited, false);
+  }
+});
