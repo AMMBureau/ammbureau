@@ -35,7 +35,7 @@ test("allows only an active, pinned, approved and unexpired reference for scoped
 test("denies revoked, pending or expired references and purpose substitution", () => {
   assert.equal(evaluateMacSecretReferenceUse(input({ secretState: "revoked" })).decision, "deny");
   assert.equal(evaluateMacSecretReferenceUse(input({ secretState: "rotation-pending" })).decision, "deny");
-  assert.equal(evaluateMacSecretReferenceUse(input({ expiresAtSeconds: 1000 })).reason, "MAC_SECRET_USE_INPUT_INVALID");
+  assert.equal(evaluateMacSecretReferenceUse(input({ expiresAtSeconds: 1000 })).reason, "secret_reference_expired");
   assert.throws(() => evaluateMacSecretReferenceUse(input({
     purpose: "provider-authentication",
     requestedPurpose: "deployment-injection",
