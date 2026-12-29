@@ -57,20 +57,25 @@ test('cleanup target requires exact demo provenance, tenant and batch scope', ()
   }).code, 'DEMO_CLEANUP_PROVENANCE_REQUIRED');
 });
 
-test('cleanup denies governance-retained, credential-revocation and outbox-cancellation records', () => {
+test('cleanup denies non-destructive lifecycle records and routes evidence through its ordered action', () => {
   const record = { isDemoData: true, demoBatchId: 'batch-1', tenantId: 'tenant-1' };
   for (const [model, action] of [
     ['AuditLog', 'retain-governance'],
     ['AuthToken', 'revoke-demo-owned'],
     ['NotificationOutbox', 'cancel-demo-owned'],
     ['Tenant', 'never-delete'],
-    ['ModerationEvidence', 'delete-evidence-before-metadata'],
   ]) {
     assert.equal(DEMO_CLEANUP_MODEL_INVENTORY.find((entry) => entry.model === model)?.action, action);
     assert.equal(evaluateDemoCleanupTarget({
       model, record, expectedTenantId: 'tenant-1', expectedBatchId: 'batch-1',
     }).code, 'DEMO_CLEANUP_ACTION_NOT_DESTRUCTIVE');
   }
+  assert.deepEqual(evaluateDemoCleanupTarget({
+    model: 'ModerationEvidence', record, expectedTenantId: 'tenant-1', expectedBatchId: 'batch-1',
+  }), {
+    allowed: true, action: 'delete-evidence-before-metadata', model: 'ModerationEvidence',
+    tenantId: 'tenant-1', demoBatchId: 'batch-1',
+  });
 });
 
 test('cleanup fails closed for accessor properties, hostile proxies and unregistered models', () => {
