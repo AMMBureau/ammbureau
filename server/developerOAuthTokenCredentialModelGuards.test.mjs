@@ -22,7 +22,7 @@ test('OAuth credentials persist only tenant-bound hashes and bounded grant metad
 test('OAuth credential lifecycle metadata is internally consistent and replay evidence is retained', () => {
   assert.match(source, /this\.expiresAtSeconds <= this\.issuedAtSeconds/);
   assert.match(source, /Access tokens cannot be consumed or rotated/);
-  assert.match(source, /A consumed refresh credential must have consumed status/);
+  assert.match(source, /A consumed refresh credential must be consumed or subsequently revoked/);
   assert.match(source, /A revoked OAuth credential must have revoked status/);
   assert.match(source, /do not add a TTL index/);
   assert.doesNotMatch(source, /expireAfterSeconds/);
