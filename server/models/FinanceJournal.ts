@@ -13,6 +13,9 @@ const JournalLineSchema = new Schema({
 const FinanceJournalSchema = new Schema({
   journalId: { type: String, required: true, immutable: true, trim: true, maxlength: 128 },
   idempotencyKey: { type: String, required: true, immutable: true, trim: true, maxlength: 180 },
+  payloadHash: { type: String, required: true, immutable: true, match: /^[a-f0-9]{64}$/ },
+  ledgerMode: { type: String, required: true, immutable: true, enum: ['shadow'], default: 'shadow' },
+  effectiveAt: { type: Date, required: true, immutable: true },
   currency: { type: String, required: true, immutable: true, match: /^[A-Z]{3}$/ },
   lines: { type: [JournalLineSchema], required: true, immutable: true },
   sourceType: { type: String, required: true, immutable: true, trim: true, maxlength: 80 },
