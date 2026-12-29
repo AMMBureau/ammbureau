@@ -57,3 +57,12 @@ Every consent mutation now requires the caller to submit the version it read. A 
 - Tests: `frontend/src/notificationPreferenceLifecycle.test.mjs`
 
 Notification preference mutations now require the record version read by the caller. Stale expected versions fail closed, and each successful mutation increments the version. Essential billing, security, safety and legal categories continue to require at least one enabled channel. The persistence service must atomically compare-and-set tenant, preference record identity and version; this pure policy does not provide durable storage or notification delivery.
+
+
+## Round710 — member profile optimistic concurrency
+
+- PR: pending CI
+- Source: `frontend/src/memberProfileLifecycle.mjs`
+- Tests: `frontend/src/memberProfileLifecycle.test.mjs`
+
+Every profile lifecycle mutation now requires the version read by the caller, rejects stale versions and advances the version exactly once on success. This applies across edits, review, publication, visibility, pause/resume, safety hiding and archive transitions. The server must atomically compare-and-set tenant, profile identity and version while committing the mutation with durable audit/outbox evidence; this pure frontend lifecycle contract does not provide persistence or authorization.
