@@ -3,6 +3,16 @@ import { verifyPkceCodeVerifier } from "./developerOAuthPkcePolicy.mjs";
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const RECORD_KEYS = ["authorizationCodeId", "clientId", "tenantId", "redirectUri", "codeChallenge", "codeChallengeMethod", "scopes", "expiresAt", "consumedAt", "status"];
 const REQUEST_KEYS = ["clientId", "tenantId", "redirectUri", "codeVerifier", "now"];
+const ALLOWED_SCOPES = new Set([
+  "profile:read:public",
+  "chapters:read:public",
+  "events:read:public",
+  "commerce:orders:read",
+  "commerce:orders:write",
+  "commerce:refunds:create",
+  "webhooks:manage",
+  "developer:usage:read",
+]);
 
 function snapshotRecord(value, keys, errorCode) {
   try {
@@ -41,7 +51,7 @@ function snapshotScopes(value) {
     for (let i = 0; i < length; i += 1) {
       const item = Object.getOwnPropertyDescriptor(value, String(i));
       if (!item || !Object.hasOwn(item, "value") || !item.enumerable ||
-          typeof item.value !== "string" || !/^[a-z]+:[a-z]+:[a-z]+$/.test(item.value) ||
+          typeof item.value !== "string" || !ALLOWED_SCOPES.has(item.value) ||
           result.includes(item.value)) throw new TypeError("OAUTH_CODE_SCOPES_INVALID");
       result.push(item.value);
     }
