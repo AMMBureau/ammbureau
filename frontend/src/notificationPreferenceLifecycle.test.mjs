@@ -4,11 +4,12 @@ import { updateNotificationPreference, shouldDeliverNotification, hasEssentialDe
 const actor = { id: "member-1", tenantId: "tenant-1", role: "member" };
 const context = { now: "2026-12-20T12:00:00.000Z", auditEventId: "audit-1" };
 const base = () => ({ id: "pref-1", tenantId: "tenant-1", memberId: "member-1", channelsByCategory: { security: { email: true, in_app: true }, marketing: { email: true } } });
-const step = (record, category, channel, enabled, who = actor, ctx = context) => updateNotificationPreference(record, { category, channel, enabled }, who, ctx);
+const step = (record, category, channel, enabled, who = actor, ctx = context) => updateNotificationPreference(record, { category, channel, enabled, expectedVersion: record.version ?? 0 }, who, ctx);
 test("members control marketing and product notification channels", () => {
   const updated = step(base(), "marketing", "email", false);
   assert.equal(shouldDeliverNotification(updated, "marketing", "email"), false);
   assert.equal(updated.lastAuditEventId, "audit-1");
+  assert.equal(updated.version, 1);
 });
 test("essential categories retain at least one delivery channel", () => {
   const oneChannel = step(base(), "security", "email", false);
@@ -45,10 +46,20 @@ test("record and nested preference accessors are rejected without invoking gette
 
 
 test("notification preference writes require explicit canonical caller time and detached inputs", () => {
-  assert.throws(() => updateNotificationPreference(base(), { category: "marketing", channel: "email", enabled: false }, actor, { auditEventId: "audit-1" }), /NOTIFICATION_PREFERENCE_NOW_REQUIRED/);
+  assert.throws(() => updateNotificationPreference(base(), { category: "marketing", channel: "email", enabled: false, expectedVersion: 0 }, actor, { auditEventId: "audit-1" }), /NOTIFICATION_PREFERENCE_NOW_REQUIRED/);
   assert.throws(() => step(base(), "marketing", "email", false, actor, { ...context, now: "2026-12-20T12:00:00Z" }), /INVALID_NOW/);
   let calls = 0;
   const hostileActor = Object.defineProperty({ id: "member-1", tenantId: "tenant-1" }, "id", { enumerable: true, get() { calls += 1; return "member-1"; } });
   assert.throws(() => step(base(), "marketing", "email", false, hostileActor), /ACCESSOR_NOTIFICATION_ACTOR_REJECTED/);
   assert.equal(calls, 0);
+});
+
+
+test("notification preference writes require the version read and reject stale updates", () => {
+  const current = base();
+  assert.throws(() => updateNotificationPreference(current, { category: "marketing", channel: "email", enabled: false }, actor, context), /EXPECTED_PREFERENCE_VERSION_REQUIRED/);
+  assert.throws(() => updateNotificationPreference(current, { category: "marketing", channel: "email", enabled: false, expectedVersion: 1 }, actor, context), /PREFERENCE_VERSION_CONFLICT/);
+  const next = step(current, "marketing", "email", false);
+  assert.equal(next.version, 1);
+  assert.equal(current.version, undefined);
 });
