@@ -1,0 +1,32 @@
+# Rounds 694–695 — Privacy and billing lifecycle hardening (29 December 2026)
+
+## Summary
+
+This checkpoint records two independent, source-backed lifecycle corrections merged into `main`.
+
+## Round694 — Consent expiry fail-closed correction
+
+- PR #952: https://github.com/AMMBureau/ammbureau/pull/952
+- Merge commit: `b44a3a5c43c74a600e4d35e293385e7e001a698d`
+- Files: `frontend/src/memberConsentLedger.mjs`, `frontend/src/memberConsentLedger.test.mjs`.
+- Defect: `isConsentActive` treated an empty `expiresAt` string as equivalent to no expiry.
+- Correction: only `null` and `undefined` represent an unbounded expiry; an empty string is malformed and rejected.
+- Exact-head CI passed: frontend navigation tests, frontend build, tenant isolation/privacy contracts, recovery documentation invariants, and Round118/Round123 artifact integrity.
+- Tracking: Issue #420 updated with the boundary and remaining requirements.
+
+## Round695 — Invoice due-date and balance validation
+
+- PR #953: https://github.com/AMMBureau/ammbureau/pull/953
+- Merge commit: `78048bcd1c761a56c5c32e65dde94ebd64ac3185`
+- Files: `frontend/src/invoiceReconciliationLifecycle.mjs`, `frontend/src/invoiceReconciliationLifecycle.test.mjs`.
+- Invoice issue and overdue transitions now require canonical UTC ISO timestamps for due dates.
+- Noncanonical offset timestamps, date-only strings, impossible calendar dates, and human-readable dates are rejected.
+- `invoiceBalance` now snapshots plain data, validates safe non-negative integer minor-unit amounts, enforces paid amount not exceeding total and refunded amount not exceeding paid amount, and rejects accessor-backed records.
+- Exact-head CI passed: frontend navigation tests, frontend build, tenant isolation/privacy contracts, recovery documentation invariants, and Round118/Round123 artifact integrity.
+- Tracking: Issue #910 updated with the implementation and explicit limitations.
+
+## Scope and non-claims
+
+These changes harden pure lifecycle contracts only. They do not establish authenticated server routes, tenant authorization, persistent consent/invoice services, provider webhook verification, durable idempotency, accounting journal posting, transactional audit/outbox, payment processing, wallet payouts, or live-money FMP operations. No contribution acceptance, investment solicitation, investor onboarding, ROI entitlement posting, wallet registration, or automated payout capability is enabled.
+
+Production remains NO-GO until the authenticated runtime, data persistence, tenant/privacy/security controls, provider integrations, failure recovery, and deployment acceptance gates are independently implemented and verified.
