@@ -78,6 +78,8 @@ jobs:
         run: node --test server/developerWebhookSignaturePolicy.test.mjs
       - name: Verify Developer Platform tenant-scoped webhook replay claim contract
         run: node --test server/developerWebhookReplayClaimPolicy.test.mjs
+      - name: Verify Developer Platform transactional webhook replay claim service
+        run: node --test server/developerWebhookReplayClaimService.test.mjs
       - name: Verify Developer Platform opaque OAuth token credential policy
         run: node --test server/developerOAuthTokenCredentialPolicy.test.mjs
       - name: Verify Developer Platform OAuth refresh rotation policy
