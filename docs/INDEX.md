@@ -1028,3 +1028,14 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round734 — idempotent notification email dispatch coordinator (29 December 2026)
 - [Round734 report](./ROUND734_IDEMPOTENT_NOTIFICATION_EMAIL_DISPATCH.md) — adds a lease-aware email dispatch coordinator requiring provider idempotency, using existing transactional outbox transitions and sanitizing provider failures; runtime provider integration remains separate.
+
+## Round766 — parallel engineering programme checkpoint (29 December 2026)
+- [Round766 checkpoint](./ROUND766_PARALLEL_ENGINEERING_PROGRAMME_CHECKPOINT_2026-12-29.md) — records the repository-wide parallel workstream audit, exact-main CI observations, implementation/operational boundaries and production release gates.
+
+
+## Round767 — MAD durable cleanup receipt model (29 December 2026)
+- [Round767 report](./ROUND767_MAD_DURABLE_CLEANUP_RECEIPT_MODEL_2026-12-29.md) — adds a tenant-isolated append-only receipt schema and model guards; authenticated persistence, transactional coupling and destructive cleanup remain unimplemented.
+
+
+## Round768 — FMP versioned support package model (29 December 2026)
+- [Round768 report](./ROUND768_FMP_VERSIONED_SUPPORT_PACKAGE_MODEL_2026-12-29.md) — adds a tenant-isolated immutable support-package version model with non-return and member-trust safeguards; no funds acceptance or payment execution is enabled.
