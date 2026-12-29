@@ -115,5 +115,5 @@ test("discovery visibility accepts only known boolean fields", async () => {
     patch: { discoveryFieldVisibility: { bio: true, country: false } },
   }), deps);
   assert.equal(result.version, 5);
-  assert.deepEqual(member.fields.discoveryFieldVisibility, { bio: true, country: false });
+  assert.deepEqual({ ...member.fields.discoveryFieldVisibility }, { bio: true, country: false });
 });
