@@ -1,3 +1,4 @@
+- [Round735 parallel whole-ecosystem engineering checkpoint](./ROUND735_PARALLEL_WHOLE_ECOSYSTEM_ENGINEERING_CHECKPOINT_2026-12-29.md) — 20 coordinated delivery lanes, current implementation/runtime boundaries, immediate priorities and production NO-GO gates.
 - [Round729 transactional developer OAuth redemption](./ROUND729_TRANSACTIONAL_OAUTH_REDEMPTION.md) — tenant-scoped, PKCE-validated one-time code consumption with transactional audit; token issuance remains separate.
 - [Round728 transactional notification outbox worker](./ROUND728_TRANSACTIONAL_OUTBOX_WORKER_SERVICE.md) — version-fenced tenant-scoped claim/complete/fail persistence with transactional audit; provider delivery and runtime acceptance remain separate.
 - [Round727 transactional data-rights erasure preview](./ROUND727_TRANSACTIONAL_ERASURE_PREVIEW.md) — PR #992 adds a tenant-scoped, audited, legal-hold-aware preview workflow; execution remains disabled pending full inventory and runtime acceptance.
