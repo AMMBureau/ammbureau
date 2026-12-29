@@ -7,6 +7,10 @@ on:
     paths:
       - "server/woocommerceWebhookSecurityPolicy.mjs"
       - "server/woocommerceWebhookSecurityPolicy.test.mjs"
+      - "server/woocommerceWebhookReceiptService.mjs"
+      - "server/woocommerceWebhookReceiptService.test.mjs"
+      - "server/models/WooCommerceWebhookReceipt.ts"
+      - "server/woocommerceWebhookReceiptModelGuards.test.mjs"
       - ".github/workflows/woocommerce-webhook-security.yml"
   push:
     branches:
@@ -33,4 +37,4 @@ jobs:
         with:
           node-version: 22
       - name: Run WooCommerce webhook security policy tests
-        run: node --test server/woocommerceWebhookSecurityPolicy.test.mjs
+        run: node --test server/woocommerceWebhookSecurityPolicy.test.mjs server/woocommerceWebhookReceiptService.test.mjs server/woocommerceWebhookReceiptModelGuards.test.mjs
