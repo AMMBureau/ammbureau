@@ -24,6 +24,7 @@ const entries = [
   ['ModerationCase', 'retain-governance', 'Moderation case evidence is retained under safeguarding policy.'],
   ['ModerationEvidence', 'delete-evidence-before-metadata', 'Encrypted object deletion must succeed before evidence metadata deletion.'],
   ['PartnerSupportPackage', 'retain-governance', 'Versioned partner support package definitions are retained as contractual governance evidence.'],
+  ['RoiShadowSnapshot', 'retain-governance', 'Immutable synthetic-only ROI calculation inputs and outputs are retained as financial governance evidence.'],
   ['NikahChecklist', 'delete-demo-owned', 'Tenant-scoped demo checklist record.'],
   ['NotificationOutbox', 'cancel-demo-owned', 'Cancel or suppress demo-owned pending delivery; do not erase delivery evidence.'],
   ['NotificationPreference', 'delete-demo-owned', 'Tenant-scoped demo preference record.'],

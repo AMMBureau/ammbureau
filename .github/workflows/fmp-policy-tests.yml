@@ -5,6 +5,8 @@ on:
     paths:
       - "server/partnerSupportPackagePolicy.mjs"
       - "server/partnerSupportPackagePolicy.test.mjs"
+      - "server/models/RoiShadowSnapshot.ts"
+      - "server/roiShadowSnapshotModelGuards.test.mjs"
       - "server/models/PartnerSupportPackage.ts"
       - "server/partnerSupportPackageModelGuards.test.mjs"
       - "server/financeLedgerPolicy.mjs"
@@ -22,10 +24,14 @@ on:
       - "server/financeLedgerCorrectionPolicy.mjs"
       - "server/financeLedgerCorrectionPolicy.test.mjs"
       - "server/xirrShadowCalculationPolicy.mjs"
-      - "server/xirrShadowCalculationPolicy.test.mjs"
+      - "server/xirrShadowCalculationPolicy.test.mjs server/roiShadowSnapshotModelGuards.test.mjs"
       - ".github/workflows/fmp-policy-tests.yml"
   pull_request:
     paths:
+      - "server/models/RoiShadowSnapshot.ts"
+      - "server/roiShadowSnapshotModelGuards.test.mjs"
+      - "server/models/PartnerSupportPackage.ts"
+      - "server/partnerSupportPackageModelGuards.test.mjs"
       - "server/partnerSupportPackagePolicy.mjs"
       - "server/partnerSupportPackagePolicy.test.mjs"
       - "server/financeLedgerPolicy.mjs"

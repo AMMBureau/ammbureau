@@ -1039,3 +1039,4 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round768 — FMP versioned support package model (29 December 2026)
 - [Round768 report](./ROUND768_FMP_VERSIONED_SUPPORT_PACKAGE_MODEL_2026-12-29.md) — adds a tenant-isolated immutable support-package version model with non-return and member-trust safeguards; no funds acceptance or payment execution is enabled.
+\n- [Round769 FMP immutable synthetic ROI shadow snapshots](./ROUND769_FMP_IMMUTABLE_ROI_SHADOW_SNAPSHOTS_2026-12-29.md) — persists bounded, tenant-isolated synthetic calculation inputs and outputs as append-only evidence; no writer, statement or payout execution.\n
