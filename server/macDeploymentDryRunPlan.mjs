@@ -130,7 +130,7 @@ export function buildMacDeploymentDryRunPlan(input) {
     configurationReferences: Object.freeze(references.map(item => Object.freeze({
       key: item.key,
       required: item.required,
-      referenceConfigured: true,
+      referenceProvided: true,
     }))),
     steps: Object.freeze(steps),
     remoteExecutionAuthorization: "not-authorized",
