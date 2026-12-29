@@ -60,6 +60,8 @@ jobs:
         run: node --test server/partnerSupportPackagePolicy.test.mjs server/partnerSupportContractPolicy.test.mjs server/financeLedgerPolicy.test.mjs
       - name: Verify append-only FMP journal reversal policy
         run: node --test server/financeJournalReversalPolicy.test.mjs
+      - name: Verify transactional tenant-scoped FMP shadow journal append
+        run: node --test server/financeJournalAppendService.test.mjs
       - name: Verify synthetic-only deterministic FMP ROI shadow calculations
         run: node --test server/roiShadowCalculator.test.mjs
       - name: Verify append-only evidence record policy
