@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const source = await readFile(new URL('./models/DeveloperOAuthTokenCredential.ts', import.meta.url), 'utf8');
+
+test('OAuth credentials persist only tenant-bound hashes and bounded grant metadata', () => {
+  assert.match(source, /tenantIsolationPlugin/);
+  assert.match(source, /tokenHash:.*match: \/\^\[a-f0-9\]\{64\}\$/);
+  assert.match(source, /tenantId: 1, tokenHash: 1/);
+  assert.match(source, /unique: true, name: 'tenant_unique_developer_oauth_token_hash'/);
+  assert.match(source, /familyId/);
+  assert.match(source, /clientId/);
+  assert.match(source, /tokenKind:.*enum: \['access', 'refresh'\]/);
+  assert.match(source, /scopes:.*required: true, immutable: true/);
+  assert.match(source, /expiresAtSeconds/);
+  assert.doesNotMatch(source, /accessToken\s*:/);
+  assert.doesNotMatch(source, /refreshToken\s*:/);
+  assert.doesNotMatch(source, /rawToken\s*:/);
+});
+
+test('OAuth credential lifecycle metadata is internally consistent and replay evidence is retained', () => {
+  assert.match(source, /this\.expiresAtSeconds <= this\.issuedAtSeconds/);
+  assert.match(source, /Access tokens cannot be consumed or rotated/);
+  assert.match(source, /A consumed refresh credential must have consumed status/);
+  assert.match(source, /A revoked OAuth credential must have revoked status/);
+  assert.match(source, /do not add a TTL index/);
+  assert.doesNotMatch(source, /expireAfterSeconds/);
+});
+
+test('OAuth credential updates and deletion require a future controlled CAS service', () => {
+  for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate',
+    'replaceOne', 'findOneAndReplace', 'deleteOne', 'deleteMany',
+    'findOneAndDelete', 'findOneAndRemove', 'insertMany']) {
+    assert.ok(source.includes("'" + operation + "'"), 'missing lifecycle guard for ' + operation);
+  }
+  assert.match(source, /OAUTH_TOKEN_CREDENTIAL_LIFECYCLE_REQUIRES_CONTROLLED_CAS/);
+  assert.match(source, /OAUTH_TOKEN_CREDENTIAL_DELETE_FORBIDDEN/);
+  assert.match(source, /DeveloperOAuthTokenCredentialSchema\.static\('bulkWrite'/);
+});

@@ -7,6 +7,10 @@ on:
     paths:
       - "server/developerApplicationPolicy.mjs"
       - "server/developerApplicationPolicy.test.mjs"
+      - "server/models/DeveloperOAuthTokenCredential.ts"
+      - "server/developerOAuthTokenCredentialModelGuards.test.mjs"
+      - "server/developerOAuthTokenCredentialPolicy.mjs"
+      - "server/developerOAuthTokenCredentialPolicy.test.mjs"
       - "server/developerOAuthPkcePolicy.mjs"
       - "server/developerOAuthPkcePolicy.test.mjs server/developerAuthorizationCodePolicy.test.mjs"
       - "server/developerAuthorizationCodePolicy.mjs"
@@ -42,4 +46,4 @@ jobs:
         with:
           node-version: 22
       - name: Run developer application policy tests
-        run: node --test server/developerApplicationPolicy.test.mjs server/developerOAuthPkcePolicy.test.mjs
+        run: node --test server/developerApplicationPolicy.test.mjs server/developerOAuthPkcePolicy.test.mjs server/developerOAuthTokenCredentialPolicy.test.mjs server/developerOAuthTokenCredentialModelGuards.test.mjs

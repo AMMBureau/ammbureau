@@ -11,6 +11,7 @@ const entries = [
   ['DataRightsRequest', 'retain-governance', 'Data-rights request evidence is retained.'],
   ['DemoCleanupReceipt', 'retain-governance', 'Append-only demo cleanup receipt evidence is retained under audit policy.'],
   ['DeveloperAuthorizationCode', 'retain-governance', 'Persisted code hashes are retained only for bounded security/replay evidence; raw codes are never stored.'],
+  ['DeveloperOAuthTokenCredential', 'retain-governance', 'Hash-only OAuth credential and token-family lifecycle evidence is retained under security policy; raw tokens are never stored.'],
   ['ErasureLegalHold', 'retain-governance', 'Legal holds are never removed by demo batch cleanup.'],
   ['ErasurePlan', 'retain-governance', 'Erasure plans are governed by the data-rights lifecycle.'],
   ['ErasureReceipt', 'retain-governance', 'Erasure receipts are retained as compliance evidence.'],
