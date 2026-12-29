@@ -37,6 +37,19 @@ test("does not claim a future retry or a terminal delivery", () => {
   })).reason, "terminal_state");
 });
 
+test("reclaims an expired worker lease but not an active lease", () => {
+  const reclaimed = evaluateDeveloperWebhookDeliveryTransition(input({
+    state: "processing", attemptCount: 1, leaseUntilSeconds: 999, outcome: "claim",
+  }));
+  assert.equal(reclaimed.accepted, true);
+  assert.equal(reclaimed.nextState, "processing");
+  assert.equal(reclaimed.attemptCount, 2);
+  assert.equal(reclaimed.leaseUntilSeconds, 1060);
+  assert.equal(evaluateDeveloperWebhookDeliveryTransition(input({
+    state: "processing", attemptCount: 1, leaseUntilSeconds: 1100, outcome: "claim",
+  })).reason, "active_lease");
+});
+
 test("uses bounded exponential backoff and dead-letters after the attempt limit", () => {
   const retry = evaluateDeveloperWebhookDeliveryTransition(input({
     state: "processing", attemptCount: 2, leaseUntilSeconds: 1100, outcome: "retryable_failure",
