@@ -15,7 +15,8 @@
 - [Round777 FMP independent payout approval identity regression](./ROUND777_FMP_INDEPENDENT_PAYOUT_APPROVAL_IDENTITY_2026-12-29.md) — ensures repeated use of one actor identity cannot satisfy the dual-approval release gate.
 - [Round776 Developer webhook worker HTTP and completion classification](./ROUND776_DEVELOPER_WEBHOOK_WORKER_HTTP_COMPLETION_CLASSIFICATION_2026-12-29.md) — treats non-2xx provider responses as retry/dead-letter outcomes and keeps uncertain completion persistence out of the provider-failure path.
 - [Round775 Developer OAuth policy workflow repair](./ROUND775_DEVELOPER_OAUTH_POLICY_WORKFLOW_REPAIR_2026-12-29.md) — repairs literal escaped-newline path entries, adds complete OAuth policy/service coverage to both trigger filters and the test command.
-- [Round773 Developer OAuth refresh credential state consistency](./ROUND773_DEVELOPER_OAUTH_REFRESH_CREDENTIAL_STATE_CONSISTENCY_2026-12-29.md) — aligns lifecycle status with consumed/revoked timestamps and preserves evidence when consumed tokens are later family-revoked; runtime rotation remains disabled.\n- [Round764 MAD cleanup receipt identity hardening](./ROUND764_MAD_CLEANUP_RECEIPT_IDENTITY_HARDENING_2026-12-29.md) — validates outcome identity before key construction to prevent hostile coercion; no cleanup execution.
+- [Round773 Developer OAuth refresh credential state consistency](./ROUND773_DEVELOPER_OAUTH_REFRESH_CREDENTIAL_STATE_CONSISTENCY_2026-12-29.md) — aligns lifecycle status with consumed/revoked timestamps and preserves evidence when consumed tokens are later family-revoked; runtime rotation remains disabled.
+- [Round764 MAD cleanup receipt identity hardening](./ROUND764_MAD_CLEANUP_RECEIPT_IDENTITY_HARDENING_2026-12-29.md) — validates outcome identity before key construction to prevent hostile coercion; no cleanup execution.
 - [Round765 FMP payout dual-approval blocker correction](./ROUND765_FMP_PAYOUT_DUAL_APPROVAL_BLOCKER_FIX_2026-12-29.md) — reports insufficient approvers as a readiness blocker rather than an exception.
 - [Round763 FMP controlled payout release readiness](./ROUND763_FMP_PAYOUT_RELEASE_READINESS_2026-12-29.md) — wallet, partner, compliance, reconciliation, ROI, audit and dual-approval gates; no payment execution.
 - [Round762 MAC secret approval evidence verification](./ROUND762_MAC_SECRET_APPROVAL_EVIDENCE_2026-12-29.md) — exact-scope, dual-approver, expiry and revocation policy; vault/runtime execution remains gated.
@@ -77,7 +78,9 @@
 
 - [Round599 parallel engineering execution checkpoint](./ROUND599_PARALLEL_ENGINEERING_EXECUTION_CHECKPOINT_2026-12-27.md) — records PR #727 and #732–#739 exact-head status, completed PR #739 verification, 14 parallel delivery lanes, the missing inspected server bootstrap dependency and production NO-GO boundary.
 
-- [Round598 parallel engineering programme](./ROUND598_PARALLEL_ENGINEERING_PROGRAMME_2026-12-27.md) — records verified merges #665/#670/#671/#672, the WooCommerce webhook candidate #673, the 18 parallel delivery lanes, shared architecture and production NO-GO gates.\n\n- [AMMB Developer Platform and WooCommerce product scope](./DEVELOPER_PLATFORM_AND_WOOCOMMERCE_PRODUCT_SCOPE.md) — full developer portal/API/sandbox/SDK/webhook/marketplace direction and first-class WooCommerce plugin/integration requirements, shared security dependencies and acceptance gates.
+- [Round598 parallel engineering programme](./ROUND598_PARALLEL_ENGINEERING_PROGRAMME_2026-12-27.md) — records verified merges #665/#670/#671/#672, the WooCommerce webhook candidate #673, the 18 parallel delivery lanes, shared architecture and production NO-GO gates.
+
+- [AMMB Developer Platform and WooCommerce product scope](./DEVELOPER_PLATFORM_AND_WOOCOMMERCE_PRODUCT_SCOPE.md) — full developer portal/API/sandbox/SDK/webhook/marketplace direction and first-class WooCommerce plugin/integration requirements, shared security dependencies and acceptance gates.
 
 - [Round597 parallel engineering continuation](./ROUND597_PARALLEL_ENGINEERING_CONTINUATION_2026-12-27.md) — merged AMG and transfer-consent increments, WordPress candidate CI status, 249-entry Discover preview boundary, parallel delivery tracks and release holds.
 
@@ -1056,4 +1059,14 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round768 — FMP versioned support package model (29 December 2026)
 - [Round768 report](./ROUND768_FMP_VERSIONED_SUPPORT_PACKAGE_MODEL_2026-12-29.md) — adds a tenant-isolated immutable support-package version model with non-return and member-trust safeguards; no funds acceptance or payment execution is enabled.
-\n- [Round769 FMP immutable synthetic ROI shadow snapshots](./ROUND769_FMP_IMMUTABLE_ROI_SHADOW_SNAPSHOTS_2026-12-29.md) — persists bounded, tenant-isolated synthetic calculation inputs and outputs as append-only evidence; no writer, statement or payout execution.\n\n- [Round770 Developer Platform hash-only OAuth credential model](./ROUND770_DEVELOPER_HASH_ONLY_OAUTH_CREDENTIAL_MODEL_2026-12-29.md) — tenant-scoped token-hash persistence and replay-evidence retention; authenticated issuance and refresh CAS remain disabled.\n\n- [Round771 MAC composed secret-injection authorization](./ROUND771_MAC_COMPOSED_SECRET_INJECTION_AUTHORIZATION_2026-12-29.md) — combines exact secret-reference and dual-approval gates; nonce consumption, vault access and deployment execution remain unimplemented.\n\n- [Round772 MAD cleanup receipt model compilation repair](./ROUND772_MAD_CLEANUP_RECEIPT_MODEL_COMPILATION_REPAIR_2026-12-29.md) — removes duplicate action/status declaration and adds a regression guard; cleanup execution remains disabled.\n
+
+- [Round769 FMP immutable synthetic ROI shadow snapshots](./ROUND769_FMP_IMMUTABLE_ROI_SHADOW_SNAPSHOTS_2026-12-29.md) — persists bounded, tenant-isolated synthetic calculation inputs and outputs as append-only evidence; no writer, statement or payout execution.
+
+- [Round770 Developer Platform hash-only OAuth credential model](./ROUND770_DEVELOPER_HASH_ONLY_OAUTH_CREDENTIAL_MODEL_2026-12-29.md) — tenant-scoped token-hash persistence and replay-evidence retention; authenticated issuance and refresh CAS remain disabled.
+
+- [Round771 MAC composed secret-injection authorization](./ROUND771_MAC_COMPOSED_SECRET_INJECTION_AUTHORIZATION_2026-12-29.md) — combines exact secret-reference and dual-approval gates; nonce consumption, vault access and deployment execution remain unimplemented.
+
+- [Round772 MAD cleanup receipt model compilation repair](./ROUND772_MAD_CLEANUP_RECEIPT_MODEL_COMPILATION_REPAIR_2026-12-29.md) — removes duplicate action/status declaration and adds a regression guard; cleanup execution remains disabled.
+
+## Round792 — parallel programme audit and documentation index integrity repair (29 December 2026)
+- [Round792 report](./ROUND792_PARALLEL_PROGRAMME_AUDIT_AND_INDEX_INTEGRITY_2026-12-29.md) — records the fresh repository-wide open-work inventory, CI scope boundaries, module operational limits and repairs literal escaped newline separators in this index.
