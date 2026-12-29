@@ -97,3 +97,16 @@ test("model exposes the atomic consume only with the transaction session", async
   assert.match(source, /consumeOneTime', function \(input: any, session\?: any\)/);
   assert.match(source, /if \(session\) query\.session\(session\)/);
 });
+
+test("rejects accessor-based client authentication without invoking getters", async () => {
+  let reads = 0;
+  const authentication = {};
+  Object.defineProperty(authentication, "assertion", {
+    enumerable: true, get() { reads += 1; return "attacker-controlled"; },
+  });
+  await assert.rejects(
+    () => redeemDeveloperAuthorizationCode(input({ clientAuthentication: authentication }), harness().deps),
+    /AUTHENTICATION_INPUT_INVALID/,
+  );
+  assert.equal(reads, 0);
+});
