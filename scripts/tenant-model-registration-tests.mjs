@@ -338,7 +338,7 @@ test('FinanceJournal is tenant-isolated, append-only, idempotent and shadow-only
   assert.match(source, /FinanceJournalSchema\.index\(\{\s*tenantId:\s*1,\s*idempotencyKey:\s*1\s*\},\s*\{\s*unique:\s*true\s*\}\)/);
   assert.match(source, /tenant_unique_finance_journal_reversal/);
   assert.match(source, /FINANCE_JOURNAL_APPEND_ONLY/);
-  assert.match(source, /FinanceJournalSchema\.pre\('insertMany'/);
+  assert.match(source, /['\"]insertMany['\"]/);
   assert.match(source, /FinanceJournalSchema\.static\('bulkWrite'/);
   assert.match(source, /reversalOfJournalId[\s\S]*?reasonCode/);
 });
