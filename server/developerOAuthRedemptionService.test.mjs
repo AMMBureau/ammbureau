@@ -129,3 +129,29 @@ test("rejects accessor-based client authentication without invoking getters", as
   );
   assert.equal(reads, 0);
 });
+
+test("token persistence failure aborts code redemption and prevents audit commit", async () => {
+  const h = harness();
+  h.deps.DeveloperOAuthTokenCredential = class {
+    constructor(fields) { this.fields = fields; }
+    async save() { throw new Error("credential persistence failed"); }
+  };
+  await assert.rejects(
+    () => redeemDeveloperAuthorizationCode(input(), h.deps),
+    /credential persistence failed/
+  );
+  assert.equal(h.credentials.length, 0);
+  assert.equal(h.events.includes("audit"), false);
+  assert.equal(h.events.includes("transaction:abort"), true);
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("fails closed when the credential persistence model is unavailable", async () => {
+  const h = harness();
+  const { DeveloperOAuthTokenCredential, ...missing } = h.deps;
+  await assert.rejects(
+    () => redeemDeveloperAuthorizationCode(input(), missing),
+    /DEPENDENCIES_INVALID/
+  );
+  assert.equal(h.events.length, 0);
+});
