@@ -57,3 +57,12 @@ Every consent mutation now requires the caller to submit the version it read. A 
 - Tests: `frontend/src/notificationPreferenceLifecycle.test.mjs`
 
 Notification preference mutations now require the record version read by the caller. Stale expected versions fail closed, and each successful mutation increments the version. Essential billing, security, safety and legal categories continue to require at least one enabled channel. The persistence service must atomically compare-and-set tenant, preference record identity and version; this pure policy does not provide durable storage or notification delivery.
+
+
+## Round709 — member safety block optimistic concurrency
+
+- PR: pending CI
+- Source: `frontend/src/memberBlockingLifecycle.mjs`
+- Tests: `frontend/src/memberBlockingLifecycle.test.mjs`
+
+New member blocks begin at version zero. Revocation requires the version the caller read and increments it on success; stale revocation attempts fail closed. The repository policy remains a pure lifecycle candidate. The API must persist with tenant-scoped atomic compare-and-set and enforce block state across discovery, introductions, messaging, media and notification fanout.
