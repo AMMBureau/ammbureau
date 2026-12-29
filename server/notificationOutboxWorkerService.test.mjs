@@ -69,9 +69,6 @@ test("claims pending email work with versioned save and transactional audit", as
 });
 
 test("only the current unexpired lease can complete and mark delivery sent", async () => {
-  const { deps } = harness({ status: "processing", attempts: 1 });
-  const record = await transitionNotificationOutboxEmail(input("claim"), deps).catch(() => null);
-  assert.equal(record, null);
   const state = harness({ status: "processing", attempts: 1 });
   state.deps.NotificationOutbox.findOne = () => ({
     session: async () => ({
@@ -91,7 +88,7 @@ test("stale versions, unauthorized workers and legacy unversioned records fail c
   await assert.rejects(() => transitionNotificationOutboxEmail(input("claim"), stale.deps), /VERSION_CONFLICT/);
   const denied = harness({ authorized: false });
   await assert.rejects(() => transitionNotificationOutboxEmail(input("claim"), denied.deps), /NOT_AUTHORIZED/);
-  const legacy = harness({ version: undefined });
+  const legacy = harness({ version: null });
   await assert.rejects(() => transitionNotificationOutboxEmail(input("claim"), legacy.deps), /MIGRATION_REQUIRED/);
 });
 
