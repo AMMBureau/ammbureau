@@ -80,6 +80,8 @@ jobs:
         run: node --test server/erasurePlanPreviewPolicy.test.mjs
       - name: Verify lifecycle bulk-write denial policy
         run: node --test server/lifecycleBulkWritePolicy.test.mjs
+      - name: Verify MAD demo cleanup inventory and preview-only planning
+        run: node --test server/demoDataCleanupInventoryPolicy.test.mjs
       - name: Verify lifecycle bulk-write guard registration
         run: node --test scripts/lifecycle-bulk-write-registration-tests.mjs
       - name: Verify lifecycle delete guard registration
