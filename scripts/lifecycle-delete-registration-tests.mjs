@@ -12,6 +12,7 @@ const models=[
  ["PartnerSupportPackage","PartnerSupportPackageSchema"],
  ["RoiShadowSnapshot","RoiShadowSnapshotSchema"],
  ["DemoCleanupReceipt","DemoCleanupReceiptSchema"],
+ ["DeveloperOAuthTokenCredential","DeveloperOAuthTokenCredentialSchema"],
  ["ModerationCase","ModerationCaseSchema"],
  ["ModerationEvidence","ModerationEvidenceSchema"],
  ["Report","ReportSchema"],
