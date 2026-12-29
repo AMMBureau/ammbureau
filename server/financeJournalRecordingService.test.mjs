@@ -16,6 +16,7 @@ const input = (overrides = {}) => ({
 });
 function harness({ existing = null, authorized = true, periodOpen = true } = {}) {
   const events = [];
+  let stored = existing;
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
@@ -38,7 +39,7 @@ function harness({ existing = null, authorized = true, periodOpen = true } = {})
       findOne(filter) {
         assert.equal(filter.tenantId, tenantScope.tenantId);
         assert.equal(filter.idempotencyKey, "source:invoice:501");
-        return { session: async () => existing };
+        return { session: async () => stored };
       },
       async create(rows, options) {
         assert.equal(options.session, session);
@@ -46,7 +47,8 @@ function harness({ existing = null, authorized = true, periodOpen = true } = {})
         assert.equal(rows[0].tenantId, tenantScope.tenantId);
         assert.equal(rows[0].payloadHash.length, 64);
         events.push("journal:create");
-        return [{ journalId: rows[0].journalId }];
+        stored = { journalId: rows[0].journalId, payloadHash: rows[0].payloadHash };
+        return [stored];
       },
     },
     authorizeJournalPosting: async ({ tenantId, actorId: actor }) => {
@@ -80,9 +82,10 @@ test("records balanced journal evidence as shadow-only with transactional audit"
 test("same idempotency key and payload returns the existing journal without a second insert", async () => {
   const { deps, events } = harness();
   const first = await recordShadowFinanceJournal(input(), deps);
-  const createdHash = events.includes("journal:create");
+  const second = await recordShadowFinanceJournal(input(), deps);
   assert.equal(first.duplicate, false);
-  assert.equal(createdHash, true);
+  assert.equal(second.duplicate, true);
+  assert.equal(events.filter((event) => event === "journal:create").length, 1);
 });
 
 test("rejects closed periods and unauthorized actors before journal insertion", async () => {
