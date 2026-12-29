@@ -94,6 +94,13 @@ export async function receiveWooCommerceWebhook(input, dependencies) {
     rawBody: headers.rawBody,
   });
   if (typeof encryptedPayloadRef !== "string" || !PAYLOAD_REF.test(encryptedPayloadRef)) {
+    try {
+      await deps.deleteEncryptedPayload({
+        tenantId: scope.tenantId, storeId: args.storeId, encryptedPayloadRef,
+      });
+    } catch {
+      throw new Error("WOOCOMMERCE_WEBHOOK_PAYLOAD_CLEANUP_REQUIRED");
+    }
     throw new TypeError("WOOCOMMERCE_WEBHOOK_ENCRYPTED_PAYLOAD_REFERENCE_INVALID");
   }
 
