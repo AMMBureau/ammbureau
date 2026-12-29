@@ -23,10 +23,10 @@ function validDate(value) {
 }
 
 /** Build the exact single-record compare-and-set used to consume an issued OAuth code. */
-export function buildAuthorizationCodeConsumption(input) {
-  const value = snapshot(input, ["authorizationCodeId", "tenantId", "clientId", "redirectUri", "codeHash", "expectedVersion", "now"], "OAUTH_CODE_CONSUMPTION_INPUT_INVALID");
+export function buildAuthorizationCodeConsumption(input, trustedTenantId) {
+  const value = snapshot(input, ["authorizationCodeId", "clientId", "redirectUri", "codeHash", "expectedVersion", "now"], "OAUTH_CODE_CONSUMPTION_INPUT_INVALID");
   if (typeof value.authorizationCodeId !== "string" || !OBJECT_ID.test(value.authorizationCodeId) ||
-      typeof value.tenantId !== "string" || !OBJECT_ID.test(value.tenantId) ||
+      typeof trustedTenantId !== "string" || !OBJECT_ID.test(trustedTenantId) ||
       typeof value.clientId !== "string" || !ID.test(value.clientId) ||
       typeof value.redirectUri !== "string" || value.redirectUri.length < 1 || value.redirectUri.length > 2048 ||
       typeof value.codeHash !== "string" || !/^[a-f0-9]{64}$/.test(value.codeHash) ||
@@ -37,7 +37,7 @@ export function buildAuthorizationCodeConsumption(input) {
   return Object.freeze({
     filter: Object.freeze({
       _id: value.authorizationCodeId,
-      tenantId: value.tenantId,
+      tenantId: trustedTenantId,
       clientId: value.clientId,
       redirectUri: value.redirectUri,
       codeHash: value.codeHash,
