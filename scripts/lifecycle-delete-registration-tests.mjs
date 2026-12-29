@@ -10,6 +10,7 @@ const models=[
  ["CrossBorderTransferAssessment","CrossBorderTransferAssessmentSchema"],
  ["ModerationAppeal","ModerationAppealSchema"],
  ["PartnerSupportPackage","PartnerSupportPackageSchema"],
+ ["DemoCleanupReceipt","DemoCleanupReceiptSchema"],
  ["ModerationCase","ModerationCaseSchema"],
  ["ModerationEvidence","ModerationEvidenceSchema"],
  ["Report","ReportSchema"],
