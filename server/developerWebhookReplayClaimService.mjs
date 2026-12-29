@@ -93,7 +93,12 @@ export async function claimDeveloperWebhookDelivery(input, dependencies) {
           payloadSha256: claim.payloadSha256,
         });
       },
-    }, deps);
+    }, {
+      connection: deps.connection,
+      runWithTenant: deps.runWithTenant,
+      AuditLog: deps.AuditLog,
+      NotificationOutbox: deps.NotificationOutbox,
+    });
     return Object.freeze({ accepted: true, duplicate: false, ...result });
   } catch (error) {
     if (!isDuplicateKey(error)) throw error;
