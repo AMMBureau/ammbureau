@@ -51,7 +51,7 @@ test("verification lifecycle rejects hostile commands and noncanonical UTC times
   assert.throws(() => applyVerificationTransition(base(), command, reviewer, context), /ACCESSOR_VERIFICATION_COMMAND_REJECTED/);
   assert.equal(calls, 0);
   for (const now of ["2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "December 20, 2026"]) {
-    assert.throws(() => transitionVerificationCase(base(), { type: "start-review" }, reviewer, { ...context, now }), /INVALID_NOW/);
+    assert.throws(() => applyVerificationTransition(base(), { type: "start-review", expectedVersion: 0 }, reviewer, { ...context, now }), /INVALID_NOW/);
   }
 });
 
