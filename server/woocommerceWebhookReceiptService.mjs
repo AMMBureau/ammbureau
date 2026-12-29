@@ -154,17 +154,42 @@ export async function receiveWooCommerceWebhook(input, dependencies) {
     });
     return Object.freeze({ accepted: true, duplicate: false, ...result });
   } catch (error) {
+    if (error && typeof error === "object" && error.code === 11000) {
+      let duplicate;
+      try {
+        duplicate = await deps.runWithTenant(scope, () =>
+          deps.WooCommerceWebhookReceipt.findOne({ tenantId: scope.tenantId, dedupeKey: delivery.dedupeKey }));
+      } catch {
+        try {
+          await deps.deleteEncryptedPayload({
+            tenantId: scope.tenantId, storeId: args.storeId, encryptedPayloadRef,
+          });
+        } catch {
+          throw new Error("WOOCOMMERCE_WEBHOOK_PAYLOAD_CLEANUP_REQUIRED");
+        }
+        throw error;
+      }
+      if (duplicate) {
+        // A storage adapter may deduplicate objects by the receipt dedupe key.
+        // Never delete an object that the winning receipt already references.
+        if (duplicate.encryptedPayloadRef !== encryptedPayloadRef) {
+          try {
+            await deps.deleteEncryptedPayload({
+              tenantId: scope.tenantId, storeId: args.storeId, encryptedPayloadRef,
+            });
+          } catch {
+            throw new Error("WOOCOMMERCE_WEBHOOK_PAYLOAD_CLEANUP_REQUIRED");
+          }
+        }
+        return duplicateResult(duplicate, delivery);
+      }
+    }
     try {
       await deps.deleteEncryptedPayload({
         tenantId: scope.tenantId, storeId: args.storeId, encryptedPayloadRef,
       });
     } catch {
       throw new Error("WOOCOMMERCE_WEBHOOK_PAYLOAD_CLEANUP_REQUIRED");
-    }
-    if (error && typeof error === "object" && error.code === 11000) {
-      const duplicate = await deps.runWithTenant(scope, () =>
-        deps.WooCommerceWebhookReceipt.findOne({ tenantId: scope.tenantId, dedupeKey: delivery.dedupeKey }));
-      if (duplicate) return duplicateResult(duplicate, delivery);
     }
     throw error;
   }
