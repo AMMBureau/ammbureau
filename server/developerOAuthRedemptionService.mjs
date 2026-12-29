@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
 import { assertAuthorizationCodeRedemption } from "./developerAuthorizationCodePolicy.mjs";
+import { mintDeveloperOAuthTokenPair } from "./developerOAuthTokenCredentialPolicy.mjs";
 
 const CODE = /^[A-Za-z0-9_-]{32,512}$/;
 function snapshot(value, allowed, required, code) {
@@ -66,7 +67,7 @@ export async function redeemDeveloperAuthorizationCode(input, dependencies) {
   ], "OAUTH_REDEMPTION_INPUT_INVALID");
   const deps = snapshot(dependencies, [
     "connection", "runWithTenant", "AuditLog", "NotificationOutbox",
-    "DeveloperAuthorizationCode", "authorizeOAuthClient",
+    "DeveloperAuthorizationCode", "DeveloperOAuthTokenCredential", "authorizeOAuthClient",
   ], [
     "connection", "runWithTenant", "AuditLog", "NotificationOutbox",
     "DeveloperAuthorizationCode", "authorizeOAuthClient",
@@ -77,7 +78,8 @@ export async function redeemDeveloperAuthorizationCode(input, dependencies) {
       typeof args.codeVerifier !== "string" || args.codeVerifier.length < 43 || args.codeVerifier.length > 128 ||
       typeof deps.authorizeOAuthClient !== "function" ||
       typeof deps.DeveloperAuthorizationCode?.findOne !== "function" ||
-      typeof deps.DeveloperAuthorizationCode?.consumeOneTime !== "function") {
+      typeof deps.DeveloperAuthorizationCode?.consumeOneTime !== "function" ||
+      typeof deps.DeveloperOAuthTokenCredential !== "function") {
     throw new TypeError("OAUTH_REDEMPTION_ARGUMENTS_INVALID");
   }
   const clientAuthentication = snapshotClientAuthentication(args.clientAuthentication);
@@ -125,13 +127,41 @@ export async function redeemDeveloperAuthorizationCode(input, dependencies) {
         candidate, codeHash, now: new Date(now),
       }, session);
       if (!consumed) throw new Error("OAUTH_CODE_REPLAY_OR_CONCURRENT_REDEMPTION");
+      const nowSeconds = Math.floor(Date.parse(now) / 1000);
+      const issued = mintDeveloperOAuthTokenPair({
+        tenantId,
+        clientId: args.clientId,
+        scopes: candidate.scopes,
+        nowSeconds,
+      });
+      const persistence = issued.persistence;
+      const credentials = [
+        {
+          tenantId, clientId: args.clientId, familyId: persistence.familyId,
+          tokenHash: persistence.accessTokenHash, tokenKind: "access",
+          scopes: persistence.scopes, issuedAtSeconds: persistence.issuedAtSeconds,
+          expiresAtSeconds: persistence.accessExpiresAtSeconds, consumedAtSeconds: null,
+          revokedAtSeconds: null, rotationCounter: 0, status: "active",
+        },
+        {
+          tenantId, clientId: args.clientId, familyId: persistence.familyId,
+          tokenHash: persistence.refreshTokenHash, tokenKind: "refresh",
+          scopes: persistence.scopes, issuedAtSeconds: persistence.issuedAtSeconds,
+          expiresAtSeconds: persistence.refreshExpiresAtSeconds, consumedAtSeconds: null,
+          revokedAtSeconds: null, rotationCounter: 0, status: "active",
+        },
+      ];
+      for (const credential of credentials) {
+        await new deps.DeveloperOAuthTokenCredential(credential).save({ session });
+      }
       return Object.freeze({
         authorizationCodeId: String(consumed._id),
         clientId: args.clientId,
         tenantId,
         scopes: Object.freeze([...candidate.scopes]),
         authorizationCodeConsumed: true,
-        tokensIssued: false,
+        tokensIssued: true,
+        tokenResponse: issued.tokenResponse,
       });
     },
   }, {
