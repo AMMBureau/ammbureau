@@ -75,3 +75,7 @@ test('mobile navigation exposes a named modal dialog and a reachable close contr
  assert.match(app,/aria-label="Open menu" aria-controls="primary-navigation" aria-expanded=\{mobile\}/);
  assert.match(app,/className="scrim" type="button" aria-label="Close navigation"/);
 });
+
+test('opening the mobile modal makes the background main landmark inert and hidden from assistive technology',()=>{
+ assert.match(app,/main className="main" id="main-content" tabIndex=\{-1\} inert=\{mobile\} aria-hidden=\{mobile\?true:undefined\}/);
+});
