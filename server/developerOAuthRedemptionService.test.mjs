@@ -12,6 +12,7 @@ const codeHash = createHash("sha256").update(code, "ascii").digest("hex");
 const now = "2026-12-29T18:00:00.000Z";
 function harness({ authorized = true, found = true, consumed = true, scopeTenantId = tenantId } = {}) {
   const events = [];
+  const credentials = [];
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
@@ -35,12 +36,21 @@ function harness({ authorized = true, found = true, consumed = true, scopeTenant
       assert.equal(rows[0].action, "oauth.authorization_code.consume");
       assert.equal(rows[0].metadata.clientId, "application-123");
       assert.equal(JSON.stringify(rows).includes(code), false);
+      assert.equal(JSON.stringify(rows).includes("sensitive-client-assertion"), false);
       events.push("audit");
     } },
     NotificationOutbox: { async create() { throw new Error("unexpected notification"); } },
     authorizeOAuthClient: async ({ session: used, tenantId: id, clientId }) => {
       assert.equal(used, session); assert.equal(id, scopeTenantId); assert.equal(clientId, "application-123");
       events.push("client:authorize"); return authorized;
+    },
+    DeveloperOAuthTokenCredential: class {
+      constructor(fields) { this.fields = fields; }
+      async save(options) {
+        assert.equal(options.session, session);
+        credentials.push(this.fields);
+        events.push("credential:save");
+      }
     },
     DeveloperAuthorizationCode: {
       findOne(filter) {
@@ -56,7 +66,7 @@ function harness({ authorized = true, found = true, consumed = true, scopeTenant
       },
     },
   };
-  return { deps, events };
+  return { deps, events, credentials };
 }
 const input = (overrides = {}) => ({
   tenantScope, clientId: "application-123",
@@ -67,12 +77,24 @@ const input = (overrides = {}) => ({
 });
 
 test("authenticates client, validates PKCE and consumes code with transactional audit", async () => {
-  const { deps, events } = harness();
+  const { deps, events, credentials } = harness();
   const result = await redeemDeveloperAuthorizationCode(input(), deps);
   assert.equal(result.authorizationCodeConsumed, true);
-  assert.equal(result.tokensIssued, false);
+  assert.equal(result.tokensIssued, true);
+  assert.match(result.tokenResponse.access_token, /^ammb_at_[A-Za-z0-9_-]{43}$/);
+  assert.match(result.tokenResponse.refresh_token, /^ammb_rt_[A-Za-z0-9_-]{64}$/);
+  assert.equal(result.tokenResponse.token_type, "Bearer");
+  assert.equal(credentials.length, 2);
+  assert.deepEqual(credentials.map(x => x.tokenKind), ["access", "refresh"]);
+  assert.equal(credentials[0].familyId, credentials[1].familyId);
+  assert.equal(credentials.every(x => !Object.hasOwn(x, "accessToken") && !Object.hasOwn(x, "refreshToken")), true);
+  assert.equal(credentials.some(x => JSON.stringify(x).includes(result.tokenResponse.access_token)), false);
+  assert.equal(credentials.some(x => JSON.stringify(x).includes(result.tokenResponse.refresh_token)), false);
   assert.deepEqual(result.scopes, ["events:read:public"]);
-  assert.deepEqual(events.slice(-3), ["audit", "transaction:commit", "session:end"]);
+  assert.equal(events.filter(event => event === "credential:save").length, 2);
+  assert.ok(events.indexOf("audit") > events.lastIndexOf("credential:save"));
+  assert.ok(events.indexOf("transaction:commit") > events.indexOf("audit"));
+  assert.equal(events.at(-1), "session:end");
 });
 
 test("rejects failed client authentication, missing codes and concurrent replay", async () => {
@@ -109,4 +131,30 @@ test("rejects accessor-based client authentication without invoking getters", as
     /AUTHENTICATION_INPUT_INVALID/,
   );
   assert.equal(reads, 0);
+});
+
+test("token persistence failure aborts code redemption and prevents audit commit", async () => {
+  const h = harness();
+  h.deps.DeveloperOAuthTokenCredential = class {
+    constructor(fields) { this.fields = fields; }
+    async save() { throw new Error("credential persistence failed"); }
+  };
+  await assert.rejects(
+    () => redeemDeveloperAuthorizationCode(input(), h.deps),
+    /credential persistence failed/
+  );
+  assert.equal(h.credentials.length, 0);
+  assert.equal(h.events.includes("audit"), false);
+  assert.equal(h.events.includes("transaction:abort"), true);
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("fails closed when the credential persistence model is unavailable", async () => {
+  const h = harness();
+  const { DeveloperOAuthTokenCredential, ...missing } = h.deps;
+  await assert.rejects(
+    () => redeemDeveloperAuthorizationCode(input(), missing),
+    /DEPENDENCIES_INVALID/
+  );
+  assert.equal(h.events.length, 0);
 });
