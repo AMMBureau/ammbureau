@@ -3,6 +3,12 @@ const STATUSES = new Set(["draft", "open", "paid", "partially_refunded", "refund
 function text(value, field) { if (typeof value !== "string" || value.trim() === "") throw new TypeError(`INVALID_${field.toUpperCase()}`); }
 function audit(context) { text(context?.auditEventId, "audit_event_id"); }
 function money(value, field) { if (!Number.isSafeInteger(value) || value < 0) throw new TypeError(`INVALID_${field.toUpperCase()}`); }
+function timestamp(value, field) {
+  if (typeof value !== "string") throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  const parsed = Date.parse(value);
+  if (!Number.isFinite(parsed) || new Date(parsed).toISOString() !== value) throw new TypeError(`INVALID_${field.toUpperCase()}`);
+  return value;
+}
 
 /**
  * Pure invoice reconciliation contract. It never accepts card/bank credentials.
@@ -42,8 +48,8 @@ export function transitionInvoice(invoice, event, context = {}) {
     case "issue":
       if (invoice.status !== "draft") throw new Error("INVOICE_ISSUE_NOT_ALLOWED");
       if (invoice.totalMinor <= 0) throw new Error("INVOICE_TOTAL_MUST_BE_POSITIVE");
-      text(event.dueAt, "due_at");
-      if (!Number.isFinite(Date.parse(event.dueAt)) || Date.parse(event.dueAt) <= Date.parse(now)) throw new Error("INVALID_INVOICE_DUE_DATE");
+      timestamp(event.dueAt, "due_at");
+      if (Date.parse(event.dueAt) <= Date.parse(now)) throw new Error("INVALID_INVOICE_DUE_DATE");
       next.status = "open"; next.issuedAt = now; next.dueAt = event.dueAt; break;
     case "payment-captured":
       if (!["open", "overdue", "paid", "partially_refunded"].includes(invoice.status)) throw new Error("PAYMENT_CAPTURE_NOT_ALLOWED");
@@ -72,7 +78,9 @@ export function transitionInvoice(invoice, event, context = {}) {
       next.status = event.outcome === "won" ? ((invoice.refundedMinor ?? 0) === (invoice.paidMinor ?? 0) ? "refunded" : ((invoice.refundedMinor ?? 0) > 0 ? "partially_refunded" : "paid")) : "void";
       next.dispute = { ...invoice.dispute, outcome: event.outcome, resolvedAt: now }; break;
     case "mark-overdue":
-      if (invoice.status !== "open" || !invoice.dueAt || Date.parse(invoice.dueAt) > Date.parse(now)) throw new Error("INVOICE_NOT_OVERDUE");
+      if (invoice.status !== "open" || !invoice.dueAt) throw new Error("INVOICE_NOT_OVERDUE");
+      timestamp(invoice.dueAt, "due_at");
+      if (Date.parse(invoice.dueAt) > Date.parse(now)) throw new Error("INVOICE_NOT_OVERDUE");
       next.status = "overdue"; next.overdueAt = now; break;
     case "void":
       if (!["draft", "open", "overdue"].includes(invoice.status) || (invoice.paidMinor ?? 0) > 0) throw new Error("INVOICE_VOID_NOT_ALLOWED");
@@ -82,8 +90,13 @@ export function transitionInvoice(invoice, event, context = {}) {
   return next;
 }
 export function invoiceBalance(invoice) {
-  const total = invoice?.totalMinor ?? 0;
-  const paid = invoice?.paidMinor ?? 0;
-  const refunded = invoice?.refundedMinor ?? 0;
-  return { outstandingMinor: Math.max(0, total - paid), refundableMinor: Math.max(0, paid - refunded) };
+  invoice = snapshotPlainDataRecord(invoice, "invoice_balance");
+  const total = invoice.totalMinor ?? 0;
+  const paid = invoice.paidMinor ?? 0;
+  const refunded = invoice.refundedMinor ?? 0;
+  money(total, "total_minor");
+  money(paid, "paid_minor");
+  money(refunded, "refunded_minor");
+  if (paid > total || refunded > paid) throw new Error("INVALID_INVOICE_BALANCE");
+  return { outstandingMinor: total - paid, refundableMinor: paid - refunded };
 }
