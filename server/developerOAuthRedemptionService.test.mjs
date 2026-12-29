@@ -12,6 +12,7 @@ const codeHash = createHash("sha256").update(code, "ascii").digest("hex");
 const now = "2026-12-29T18:00:00.000Z";
 function harness({ authorized = true, found = true, consumed = true, scopeTenantId = tenantId } = {}) {
   const events = [];
+  const credentials = [];
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
@@ -42,6 +43,14 @@ function harness({ authorized = true, found = true, consumed = true, scopeTenant
       assert.equal(used, session); assert.equal(id, scopeTenantId); assert.equal(clientId, "application-123");
       events.push("client:authorize"); return authorized;
     },
+    DeveloperOAuthTokenCredential: class {
+      constructor(fields) { this.fields = fields; }
+      async save(options) {
+        assert.equal(options.session, session);
+        credentials.push(this.fields);
+        events.push("credential:save");
+      }
+    },
     DeveloperAuthorizationCode: {
       findOne(filter) {
         assert.deepEqual(filter, { tenantId: scopeTenantId, clientId: "application-123", codeHash });
@@ -56,7 +65,7 @@ function harness({ authorized = true, found = true, consumed = true, scopeTenant
       },
     },
   };
-  return { deps, events };
+  return { deps, events, credentials };
 }
 const input = (overrides = {}) => ({
   tenantScope, clientId: "application-123",
@@ -70,9 +79,19 @@ test("authenticates client, validates PKCE and consumes code with transactional 
   const { deps, events } = harness();
   const result = await redeemDeveloperAuthorizationCode(input(), deps);
   assert.equal(result.authorizationCodeConsumed, true);
-  assert.equal(result.tokensIssued, false);
+  assert.equal(result.tokensIssued, true);
+  assert.match(result.tokenResponse.access_token, /^ammb_at_[A-Za-z0-9_-]{43}$/);
+  assert.match(result.tokenResponse.refresh_token, /^ammb_rt_[A-Za-z0-9_-]{64}$/);
+  assert.equal(result.tokenResponse.token_type, "Bearer");
+  assert.equal(credentials.length, 2);
+  assert.deepEqual(credentials.map(x => x.tokenKind), ["access", "refresh"]);
+  assert.equal(credentials[0].familyId, credentials[1].familyId);
+  assert.equal(credentials.every(x => !Object.hasOwn(x, "accessToken") && !Object.hasOwn(x, "refreshToken")), true);
+  assert.equal(credentials.some(x => JSON.stringify(x).includes(result.tokenResponse.access_token)), false);
+  assert.equal(credentials.some(x => JSON.stringify(x).includes(result.tokenResponse.refresh_token)), false);
   assert.deepEqual(result.scopes, ["events:read:public"]);
-  assert.deepEqual(events.slice(-3), ["audit", "transaction:commit", "session:end"]);
+  assert.deepEqual(events.slice(-4), ["credential:save", "credential:save", "audit", "transaction:commit"]);
+  assert.equal(events.at(-1), "transaction:commit");
 });
 
 test("rejects failed client authentication, missing codes and concurrent replay", async () => {
