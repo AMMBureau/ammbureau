@@ -70,7 +70,8 @@ test('mobile navigation exposes a named modal dialog and a reachable close contr
  assert.match(app,/role=\{mobile\?"dialog":undefined\}/);
  assert.match(app,/aria-modal=\{mobile\?true:undefined\}/);
  assert.match(app,/aria-label="Primary navigation"/);
- assert.match(app,/ref=\{closeMenuButtonRef\}/);\n assert.match(app,/aria-label="Close menu"/);
+ assert.match(app,/ref=\{closeMenuButtonRef\}/);
+ assert.match(app,/aria-label="Close menu"/);
  assert.match(app,/aria-label="Open menu" aria-controls="primary-navigation" aria-expanded=\{mobile\}/);
  assert.match(app,/className="scrim" type="button" aria-label="Close navigation"/);
 });
