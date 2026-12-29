@@ -21,4 +21,4 @@ This protects encrypted object lifecycle around the receipt unique-key race. It 
 
 - PR #997 merged to `main` at `4ad5eb50c30ed04da140a38d08c1b6f98accff30`.
 - All four PR-head checks passed: recovery documentation invariants, tenant isolation/privacy contracts, Round118/Round123 recovery artifact integrity, and frontend build.
-- Post-merge checks were queued at the time this evidence note was prepared; verify them before release acceptance.
+- All four post-merge checks also passed on the merge commit.
