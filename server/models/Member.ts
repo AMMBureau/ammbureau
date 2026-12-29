@@ -1,5 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
+import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
+import { assertNoMemberLifecycleQueryUpdate } from '../lifecycleQueryUpdatePolicy.mjs';
 const DiscoveryFieldVisibilitySchema = new Schema({ age: { type: Boolean, default: false }, gender: { type: Boolean, default: false }, country: { type: Boolean, default: false }, region: { type: Boolean, default: false }, language: { type: Boolean, default: false }, bio: { type: Boolean, default: false }, deenValues: { type: Boolean, default: false }, familyBackground: { type: Boolean, default: false }, marriageGoals: { type: Boolean, default: false } }, { _id: false, strict: 'throw' });
 const MemberSchema = new Schema({
   accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true, immutable: true },
@@ -17,7 +19,15 @@ const MemberSchema = new Schema({
   verificationStatus: { type: String, enum: ['not_started','pending','verified','rejected'], default: 'not_started' },
   waliStatus: { type: String, enum: ['not_invited','invited','connected'], default: 'not_invited' },
   chapterId: { type: Schema.Types.ObjectId, ref: 'Chapter' },
-}, { timestamps: true });
+}, { timestamps: true, versionKey: 'version', optimisticConcurrency: true });
+for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate'] as const) {
+  MemberSchema.pre(operation, function () { assertNoMemberLifecycleQueryUpdate(this.getUpdate()); });
+}
+for (const operation of ['replaceOne', 'findOneAndReplace'] as const) {
+  MemberSchema.pre(operation, function () { throw new Error('MEMBER_REPLACEMENT_FORBIDDEN_USE_DOCUMENT_SAVE'); });
+}
+MemberSchema.static('bulkWrite', function () { assertLifecycleBulkWriteForbidden('Member'); });
+MemberSchema.static('bulkSave', function () { assertLifecycleBulkWriteForbidden('Member'); });
 MemberSchema.plugin(tenantIsolationPlugin);
 MemberSchema.index({ tenantId: 1, accountId: 1 }, { unique: true });
 export default mongoose.models.Member || mongoose.model('Member', MemberSchema);
