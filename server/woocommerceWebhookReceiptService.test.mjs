@@ -105,7 +105,8 @@ test("cleans encrypted payload and rejects success when receipt transaction comm
   assert.ok(events.includes("audit"));
   assert.ok(events.includes("transaction:abort"));
   assert.ok(events.includes("payload:delete"));
-  assert.equal(events.at(-1), "session:end");
+  assert.ok(events.includes("session:end"));
+  assert.equal(events.at(-1), "payload:delete");
 });
 
 test("returns an idempotent duplicate without persisting a second payload", async () => {
