@@ -3,7 +3,8 @@ import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
 import { verifyWooCommerceWebhook } from "./woocommerceWebhookSecurityPolicy.mjs";
 
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
-const PAYLOAD_REF = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,499}$/;\nconst MAX_WEBHOOK_BODY_BYTES = 1_048_576;
+const PAYLOAD_REF = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,499}$/;
+const MAX_WEBHOOK_BODY_BYTES = 1_048_576;
 
 function snapshotRecord(value, allowed, code, exact = true) {
   try {
