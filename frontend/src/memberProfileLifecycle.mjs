@@ -39,7 +39,6 @@ export function transitionMemberProfile(profile, command, actor, context = {}) {
       if (!Array.isArray(command.changedFields) || command.changedFields.length === 0 || command.changedFields.some((field) => !EDITABLE_FIELDS.has(field))) throw new Error("PROFILE_FIELD_NOT_ALLOWED");
       next.status = profile.status === "published" ? "changes_requested" : "draft";
       next.changedFields = [...new Set(command.changedFields)];
-      next.version = (Number.isInteger(profile.version) && profile.version > 0 ? profile.version : 0) + 1;
       break;
     }
     case "submit-review":
@@ -90,6 +89,11 @@ export function transitionMemberProfile(profile, command, actor, context = {}) {
       next.status = "archived"; next.visibility = "private"; next.archivedAt = now; break;
     default: throw new Error("UNKNOWN_PROFILE_COMMAND");
   }
+  const currentVersion = profile.version ?? 0;
+  if (!Number.isSafeInteger(currentVersion) || currentVersion < 0) throw new Error("INVALID_PROFILE_VERSION");
+  if (!Number.isSafeInteger(command.expectedVersion) || command.expectedVersion < 0) throw new Error("EXPECTED_PROFILE_VERSION_REQUIRED");
+  if (command.expectedVersion !== currentVersion) throw new Error("PROFILE_VERSION_CONFLICT");
+  next.version = currentVersion + 1;
   return next;
 }
 export function isProfileDiscoverable(profile) {
