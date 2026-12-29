@@ -13,6 +13,8 @@ on:
       - "server/fmpPackageCatalogue.test.mjs"
       - "server/fmpConnectedDomainPolicy.mjs"
       - "server/fmpConnectedDomainPolicy.test.mjs"
+      - "server/fmpAgreementTransitionPolicy.mjs"
+      - "server/fmpAgreementTransitionPolicy.test.mjs"
       - ".github/workflows/fmp-policy-tests.yml"
   pull_request:
     paths:
@@ -40,4 +42,4 @@ jobs:
         with:
           node-version: "22"
       - name: Test FMP partner, agreement, funding, revenue, governance, ledger and ROI policies
-        run: node --test server/partnerSupportPackagePolicy.test.mjs server/financeLedgerPolicy.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs
+        run: node --test server/partnerSupportPackagePolicy.test.mjs server/financeLedgerPolicy.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs server/fmpAgreementTransitionPolicy.test.mjs
