@@ -14,13 +14,13 @@ const input = (overrides = {}) => ({
   ],
   ...overrides,
 });
-function harness({ existing = null, authorized = true, periodOpen = true } = {}) {
+function harness({ existing = null, authorized = true, periodOpen = true, commitFailure = false } = {}) {
   const events = [];
   let stored = existing;
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
-      try { const result = await callback(); events.push("transaction:commit"); return result; }
+      try { const result = await callback(); if (commitFailure) throw new Error("transaction commit failed"); events.push("transaction:commit"); return result; }
       catch (error) { events.push("transaction:abort"); throw error; }
     },
     async endSession() { events.push("session:end"); },
@@ -77,6 +77,17 @@ test("records balanced journal evidence as shadow-only with transactional audit"
   assert.ok(events.includes("journal:create"));
   assert.ok(events.includes("audit"));
   assert.deepEqual(events.slice(-3), ["audit", "transaction:commit", "session:end"]);
+});
+
+
+test("does not return journal success when the tenant transaction fails at commit", async () => {
+  const { deps, events } = harness({ commitFailure: true });
+  await assert.rejects(() => recordShadowFinanceJournal(input(), deps), /transaction commit failed/);
+  assert.ok(events.includes("journal:create"));
+  assert.ok(events.includes("audit"));
+  assert.ok(!events.includes("transaction:commit"));
+  assert.ok(events.includes("transaction:abort"));
+  assert.equal(events.at(-1), "session:end");
 });
 
 test("same idempotency key and payload returns the existing journal without a second insert", async () => {
