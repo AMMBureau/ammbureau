@@ -58,6 +58,7 @@ test("rejects incorrect PKCE verifier and non-S256 records", () => {
 test("rejects malformed dates, duplicate scopes and malformed identifiers", () => {
   assert.throws(() => assertAuthorizationCodeRedemption(record({ expiresAt: "tomorrow" }), request()), /EXPIRY_INVALID/);
   assert.throws(() => assertAuthorizationCodeRedemption(record({ scopes: ["events:read:public", "events:read:public"] }), request()), /SCOPES_INVALID/);
+  assert.throws(() => assertAuthorizationCodeRedemption(record({ scopes: ["admin:write:all"] }), request()), /SCOPES_INVALID/);
   assert.throws(() => assertAuthorizationCodeRedemption(record({ clientId: "bad id" }), request()), /RECORD_ID_INVALID/);
 });
 
