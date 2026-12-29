@@ -28,7 +28,7 @@ test('receipt schema enforces evidence, reason and protected-retention outcome r
   assert.match(source, /\['retained', 'blocked'\].includes\(outcome\.status\)/);
   assert.match(source, /outcome\.action === 'never-delete'/);
   assert.match(source, /outcome\.action === 'retain-governance'/);
-  assert.match(source, /outcomeCount must match its immutable outcomes/);
+  assert.match(source, /Cleanup receipt outcome count must match its immutable outcomes/);
   assert.match(source, /STATUS_BY_ACTION\[outcome\.action\].*includes\(outcome\.status\)/);
 });
 
