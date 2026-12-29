@@ -54,3 +54,32 @@ test("links partner, agreement and funding within one tenant", () => {
   assert.throws(() => validateFmpWorkflowLinkage({partner, agreement, funding:{...funding, tenantId:"tenant-2"}}), /FMP_TENANT_BOUNDARY_VIOLATION/);
   assert.throws(() => validateFmpWorkflowLinkage({partner:{...partner, stage:"prospect"}, agreement, funding}), /FMP_PARTNER_NOT_APPROVED/);
 });
+
+
+test("normalizes hostile proxy reflection failures to stable FMP validation errors", () => {
+  const valid = {
+    partnerId: "partner-1", tenantId: "tenant-1", displayName: "Foundation A",
+    stage: "approved", riskTier: "low", dueDiligenceComplete: true,
+  };
+  const hostile = new Proxy(valid, {
+    get() { throw new Error("get trap must not execute"); },
+    getPrototypeOf() { throw new Error("prototype trap failure"); },
+  });
+  assert.throws(() => validateFmpPartner(hostile), {
+    name: "TypeError", message: "FMP_PARTNER_INVALID",
+  });
+
+  let getterCalls = 0;
+  const accessor = { ...valid };
+  Object.defineProperty(accessor, "displayName", {
+    enumerable: true, get() { getterCalls += 1; throw new Error("getter must not execute"); },
+  });
+  assert.throws(() => validateFmpPartner(accessor), /FMP_PARTNER_INVALID/);
+  assert.equal(getterCalls, 0);
+
+  const revoked = Proxy.revocable(valid, {});
+  revoked.revoke();
+  assert.throws(() => validateFmpPartner(revoked.proxy), {
+    name: "TypeError", message: "FMP_PARTNER_INVALID",
+  });
+});
