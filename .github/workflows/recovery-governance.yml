@@ -62,6 +62,8 @@ jobs:
         run: node --test server/financeJournalReversalPolicy.test.mjs
       - name: Verify transactional tenant-scoped FMP shadow journal append
         run: node --test server/financeJournalAppendService.test.mjs
+      - name: Verify MAC provider capability negotiation and disconnected mode
+        run: node --test server/macProviderCapabilityPolicy.test.mjs
       - name: Verify synthetic-only deterministic FMP ROI shadow calculations
         run: node --test server/roiShadowCalculator.test.mjs
       - name: Verify append-only evidence record policy
