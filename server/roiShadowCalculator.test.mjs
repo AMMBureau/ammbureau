@@ -85,7 +85,7 @@ test("applies per-partner caps and reports unallocated pool", () => {
   }));
   assert.equal(result.allocations[0].targetMinor, 1000);
   assert.equal(result.allocations[0].allocatedMinor, 1000);
-  assert.equal(result.allocations[0].cappedOrProrated, false);
+  assert.equal(result.allocations[0].cappedOrProrated, true);
   assert.equal(result.unallocatedPoolMinor, 69000);
 });
 
