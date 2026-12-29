@@ -3,7 +3,6 @@ import { tenantIsolationPlugin } from '../tenantContext.js';
 import { currentTenant } from '../tenantContext.js';
 import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 import { assertSafeAuthorizationCodeConsumptionQuery, buildAuthorizationCodeConsumption } from '../developerAuthorizationCodeConsumptionPolicy.mjs';
-import { isAuthorizationCodeRedemptionCandidate } from '../developerAuthorizationCodePolicy.mjs';
 
 const approvedQueries = new WeakSet<object>();
 
@@ -49,9 +48,6 @@ DeveloperAuthorizationCodeSchema.static('bulkSave', function () { assertLifecycl
 DeveloperAuthorizationCodeSchema.static('consumeOneTime', function (input: any) {
   const scope = currentTenant();
   if (!scope) throw new Error('Tenant context is required for OAuth code consumption.');
-  if (!input || typeof input !== 'object' || !isAuthorizationCodeRedemptionCandidate(input.candidate)) {
-    throw new Error('OAUTH_CODE_PKCE_REDEMPTION_CANDIDATE_REQUIRED');
-  }
   const command = buildAuthorizationCodeConsumption(input, scope.tenantId);
   const query = this.findOneAndUpdate(command.filter, command.update, {
     new: true, runValidators: true, context: 'query',
