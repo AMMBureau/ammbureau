@@ -30,3 +30,12 @@ This checkpoint records two independent, source-backed lifecycle corrections mer
 These changes harden pure lifecycle contracts only. They do not establish authenticated server routes, tenant authorization, persistent consent/invoice services, provider webhook verification, durable idempotency, accounting journal posting, transactional audit/outbox, payment processing, wallet payouts, or live-money FMP operations. No contribution acceptance, investment solicitation, investor onboarding, ROI entitlement posting, wallet registration, or automated payout capability is enabled.
 
 Production remains NO-GO until the authenticated runtime, data persistence, tenant/privacy/security controls, provider integrations, failure recovery, and deployment acceptance gates are independently implemented and verified.
+
+
+## Round706 — invoice balance requires an explicit total
+
+- PR: pending CI
+- Source: `frontend/src/invoiceReconciliationLifecycle.mjs`
+- Tests: `frontend/src/invoiceReconciliationLifecycle.test.mjs`
+
+The balance helper no longer treats a missing `totalMinor` property as a legitimate zero-value invoice. It now requires an explicit total and continues to validate safe integer minor units and paid/refunded bounds. Missing optional paid/refunded amounts still default to zero for a newly issued invoice. This is a pure reporting contract; it does not post journals, process payments or move funds.
