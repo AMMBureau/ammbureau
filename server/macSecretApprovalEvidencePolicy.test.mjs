@@ -76,3 +76,14 @@ test("rejects malformed and accessor-bearing evidence without invoking getters",
     /APPROVAL_EVIDENCE_INVALID/);
   assert.equal(reads, 0);
 });
+
+test("rejects accessor-bearing approver arrays without invoking getters", () => {
+  const hostile = approval();
+  let reads = 0;
+  Object.defineProperty(hostile.approverIds, "0", {
+    enumerable: true, configurable: true, get() { reads += 1; return "finance-admin-a"; },
+  });
+  assert.throws(() => evaluateMacSecretApprovalEvidence(input({ approval: hostile })),
+    /APPROVAL_EVIDENCE_INVALID/);
+  assert.equal(reads, 0);
+});
