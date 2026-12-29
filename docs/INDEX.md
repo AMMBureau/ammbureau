@@ -985,3 +985,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round731 — database-backed bilateral member safety gate (29 December 2026)
 - [Round731 report](./ROUND731_DATABASE_BACKED_MEMBER_SAFETY_GATE.md) — adds a tenant-scoped database query helper that checks both directions of member blocks and fails closed; consumer wiring and two-tenant runtime verification remain required.
+
+
+## Round732 — WooCommerce duplicate receipt payload race safety (29 December 2026)
+- [Round732 report](./ROUND732_WOOCOMMERCE_DUPLICATE_PAYLOAD_RACE.md) — prevents duplicate-key cleanup from deleting an encrypted object still referenced by the winning webhook receipt; adds race-path regression tests.
