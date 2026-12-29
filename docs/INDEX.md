@@ -956,3 +956,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round685 — live parallel engineering programme reconciliation (29 December 2026)
 - [Round685 programme reconciliation](./ROUND685_PARALLEL_ENGINEERING_PROGRAMME_RECONCILIATION_2026-12-29.md) — records verified PR #940 merge and post-merge checks, Round221/PR #149 artifact hash conflict, Round68 historical payload search boundary, parallel workstream acceptance gates and release constraints.
+
+
+## Round686 — mobile focus containment and parallel audit review (29 December 2026)
+- [Round686 report](./ROUND686_MOBILE_FOCUS_AND_AUDIT_REVIEW_2026-12-29.md) — records PR #942 mobile focus containment coverage, exact-head checks, and the evidence-only disposition of audit/outbox PRs #37, #59 and #60.
