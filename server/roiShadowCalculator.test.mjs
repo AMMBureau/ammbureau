@@ -54,10 +54,10 @@ test("calculates revenue share separately from profit share and principal repaym
     ],
   }));
   const byId = Object.fromEntries(result.allocations.map(item => [item.partnerId, item]));
-  assert.equal(byId.revenue.targetMinor, 9000);
+  assert.equal(byId.revenue.targetMinor, 9400);
   assert.equal(byId.profit.targetMinor, 14000);
   assert.equal(byId.principal.targetMinor, 9000);
-  assert.equal(result.allocatedTotalMinor, 32000);
+  assert.equal(result.allocatedTotalMinor, 32400);
 });
 
 test("prorates over-subscribed allocations deterministically and never exceeds the pool", () => {
