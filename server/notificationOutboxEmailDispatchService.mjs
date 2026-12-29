@@ -30,14 +30,14 @@ function canonicalDate(value, code) {
   return value;
 }
 
-function normalizeMessage(value, expectedIdempotencyKey) {
+function normalizeMessage(value) {
   const message = snapshot(value, ["recipient", "subject", "text", "idempotencyKey"], "OUTBOX_EMAIL_MESSAGE_INVALID");
   if (typeof message.recipient !== "string" || message.recipient.length > 320 ||
       !EMAIL.test(message.recipient) ||
       typeof message.subject !== "string" || message.subject.trim() !== message.subject ||
       message.subject.length < 1 || message.subject.length > 200 ||
       typeof message.text !== "string" || message.text.length < 1 || message.text.length > 20_000 ||
-      typeof message.idempotencyKey !== "string" || message.idempotencyKey !== expectedIdempotencyKey) {
+      typeof message.idempotencyKey !== "string" || message.idempotencyKey.trim() !== message.idempotencyKey || message.idempotencyKey.length < 1 || message.idempotencyKey.length > 180) {
     throw new TypeError("OUTBOX_EMAIL_MESSAGE_INVALID");
   }
   return Object.freeze({
@@ -99,7 +99,7 @@ export async function dispatchNotificationOutboxEmail(input, dependencies) {
     const loaded = await deps.loadEmailMessage({
       tenantScope: args.tenantScope, recordId: args.recordId,
     });
-    message = normalizeMessage(loaded, loaded?.idempotencyKey);
+    message = normalizeMessage(loaded);
     const sent = await deps.sendEmail(message);
     if (sent !== true) throw new Error("OUTBOX_PROVIDER_DELIVERY_UNCONFIRMED");
   } catch {
