@@ -110,8 +110,8 @@ export function calculateSyntheticXirrShadow(input) {
 
   const scale = flows.reduce((max, flow) => Math.max(max, Math.abs(flow.amountMinor)), 0);
   const baseMillis = flows[0].millis;
-  const lower = Math.log1p(MIN_RATE);
-  const upper = Math.log1p(MAX_RATE);
+  let lower = Math.log1p(MIN_RATE);
+  let upper = Math.log1p(MAX_RATE);
   let lowerValue = npvAtLogGrowth(lower, flows, baseMillis, scale);
   let upperValue = npvAtLogGrowth(upper, flows, baseMillis, scale);
   if (!Number.isFinite(lowerValue) || !Number.isFinite(upperValue) ||
