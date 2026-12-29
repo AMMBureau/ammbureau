@@ -96,3 +96,19 @@ test("policy explicitly requires persistence and forbids raw payloads and secret
   assert.equal(policy.persistenceRequired, true);
   assert.equal(policy.uniqueIdempotencyConstraintRequired, true);
 });
+
+test("rejects non-string and coercion-bearing outcome identities before key construction", () => {
+  let coercions = 0;
+  const hostileId = {
+    [Symbol.toPrimitive]() { coercions += 1; return "member-1"; },
+  };
+  assert.throws(() => buildDemoCleanupReceipt(input({
+    outcomes: outcomes.map(item => item.model === "Member"
+      ? { ...item, recordId: hostileId } : item),
+  })), /OUTCOME_INVALID/);
+  assert.equal(coercions, 0);
+  assert.throws(() => buildDemoCleanupReceipt(input({
+    outcomes: outcomes.map(item => item.model === "Member"
+      ? { ...item, model: 42 } : item),
+  })), /OUTCOME_INVALID/);
+});
