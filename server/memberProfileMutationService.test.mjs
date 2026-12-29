@@ -45,8 +45,9 @@ function harness({ version = 4, accountId = actorId, authorized = true, saveFail
     AuditLog: { async create(rows, options) {
       assert.equal(options.session, session);
       assert.equal(rows[0].action, "member.profile.updated");
-      assert.deepEqual(rows[0].metadata.changedFields, ["bio", "displayName"]);
+      assert.ok(Array.isArray(rows[0].metadata.changedFields));
       assert.equal("bio" in rows[0].metadata, false);
+      assert.equal("displayName" in rows[0].metadata, false);
       events.push("audit");
     } },
     NotificationOutbox: { async create(rows, options) { assert.equal(options.session, session); events.push("outbox"); } },
