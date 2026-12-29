@@ -1,3 +1,5 @@
+import { areAccountsBlockedByRecords } from "./memberBlockPolicy.mjs";
+
 /** Explicit allowlist for member discovery responses. */
 const DISCOVERY_FIELDS = ['age', 'gender', 'country', 'region', 'language', 'bio', 'deenValues', 'familyBackground', 'marriageGoals'];
 
@@ -178,4 +180,25 @@ export function projectDiscoverableMember(member) {
 export function escapeDiscoveryFilter(value) {
   if (typeof value !== 'string') throw new TypeError('DISCOVERY_FILTER_MUST_BE_STRING');
   return value.replace(/[.*+?^{}()|[\]\\$]/g, '\\$&');
+}
+
+
+/**
+ * Viewer-aware discovery projection. Callers must supply the block records
+ * loaded from the same authenticated tenant scope; malformed or cross-tenant
+ * evidence denies projection. Use this wrapper rather than the legacy
+ * subject-only projection for viewer-facing discovery.
+ */
+export function projectDiscoverableMemberForViewer(member, context) {
+  try {
+    if (!context || typeof context !== "object" || Array.isArray(context)) return null;
+    const { tenantId, viewerAccountId, targetAccountId, blockRecords } = context;
+    if ([tenantId, viewerAccountId, targetAccountId].some((value) =>
+      typeof value !== "string" || value.trim() === "")) return null;
+    if (viewerAccountId === targetAccountId) return null;
+    if (areAccountsBlockedByRecords(blockRecords, tenantId, viewerAccountId, targetAccountId)) return null;
+    return projectDiscoverableMember(member);
+  } catch {
+    return null;
+  }
 }
