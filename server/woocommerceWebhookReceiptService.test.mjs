@@ -128,3 +128,13 @@ test("rejects trusted store context from another tenant or store", async () => {
   await assert.rejects(() => receiveWooCommerceWebhook(input(), deps), /STORE_SCOPE_MISMATCH/);
   assert.ok(!events.includes("payload:persist"));
 });
+
+
+test("rejects oversized raw body before encrypted storage or transaction", async () => {
+  const { deps, events } = harness();
+  const oversized = headers();
+  oversized.rawBody = Buffer.alloc(1_048_577);
+  await assert.rejects(() => receiveWooCommerceWebhook(input({ headers: oversized }), deps), /BODY_INVALID/);
+  assert.ok(!events.includes("payload:persist"));
+  assert.ok(!events.includes("session:start"));
+});
