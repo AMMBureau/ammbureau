@@ -72,5 +72,10 @@ export function transitionVerificationCase(record, command, actor, context = {})
       next.status = "expired"; next.expiredAt = now; break;
     default: throw new Error("UNKNOWN_VERIFICATION_COMMAND");
   }
+  const currentVersion = record.version ?? 0;
+  if (!Number.isSafeInteger(currentVersion) || currentVersion < 0) throw new Error("INVALID_VERIFICATION_VERSION");
+  if (!Number.isSafeInteger(command.expectedVersion) || command.expectedVersion < 0) throw new Error("EXPECTED_VERIFICATION_VERSION_REQUIRED");
+  if (command.expectedVersion !== currentVersion) throw new Error("VERIFICATION_VERSION_CONFLICT");
+  next.version = currentVersion + 1;
   return next;
 }
