@@ -28,7 +28,7 @@ export function createEventRegistration(event, command, actor, context = {}) {
   if (!Number.isInteger(event.capacity) || event.capacity < 1 || !Number.isInteger(context.confirmedCount) || context.confirmedCount < 0) throw new Error("INVALID_EVENT_CAPACITY");
   const status = context.confirmedCount < event.capacity ? "confirmed" : event.waitlistEnabled === true ? "waitlisted" : null;
   if (!status) throw new Error("EVENT_FULL");
-  return { id: command.registrationId, tenantId: event.tenantId, chapterId: event.chapterId, eventId: event.id, memberId: actor.id, status, registeredAt: now, updatedAt: now, idempotencyKey: command.idempotencyKey, lastAuditEventId: context.auditEventId };
+  return { id: command.registrationId, tenantId: event.tenantId, chapterId: event.chapterId, eventId: event.id, memberId: actor.id, status, version: 0, registeredAt: now, updatedAt: now, idempotencyKey: command.idempotencyKey, lastAuditEventId: context.auditEventId };
 }
 export function transitionEventRegistration(event, registration, command, actor, context = {}) {
   event = snapshotPlainDataRecord(event, "event");
@@ -63,5 +63,10 @@ export function transitionEventRegistration(event, registration, command, actor,
       next.status = "no_show"; next.markedNoShowAt = now; next.markedNoShowBy = actor.id; break;
     default: throw new Error("UNKNOWN_REGISTRATION_COMMAND");
   }
+  const currentVersion = registration.version ?? 0;
+  if (!Number.isSafeInteger(currentVersion) || currentVersion < 0) throw new Error("INVALID_EVENT_REGISTRATION_VERSION");
+  if (!Number.isSafeInteger(command.expectedVersion) || command.expectedVersion < 0) throw new Error("EXPECTED_EVENT_REGISTRATION_VERSION_REQUIRED");
+  if (command.expectedVersion !== currentVersion) throw new Error("EVENT_REGISTRATION_VERSION_CONFLICT");
+  next.version = currentVersion + 1;
   return next;
 }
