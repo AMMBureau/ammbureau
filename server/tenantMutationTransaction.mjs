@@ -104,10 +104,15 @@ function prepareNotifications(items) {
  * external effects belong in an outbox worker after commit.
  */
 export async function commitTenantMutation(input, dependencies) {
-  const args = snapshotRecord(input, new Set(["tenantScope", "actorId", "action", "targetType", "targetId", "metadata", "ip", "notifications", "mutate"]), "TENANT_MUTATION_INPUT_INVALID");
+  const args = snapshotRecord(input, new Set(["tenantScope", "actorType", "actorId", "action", "targetType", "targetId", "metadata", "ip", "notifications", "mutate"]), "TENANT_MUTATION_INPUT_INVALID");
   const deps = snapshotRecord(dependencies, new Set(["connection", "runWithTenant", "AuditLog", "NotificationOutbox"]), "TENANT_MUTATION_DEPENDENCIES_INVALID");
   const scope = normalizeTenantScope(args.tenantScope);
-  if (!OBJECT_ID.test(scope.tenantId) || typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
+  const actorType = args.actorType ?? "user";
+  const actorIdValid = actorType === "user"
+    ? typeof args.actorId === "string" && OBJECT_ID.test(args.actorId)
+    : ["application", "system"].includes(actorType) && args.actorId === undefined;
+  if (!OBJECT_ID.test(scope.tenantId) || !actorIdValid ||
+      !["user", "application", "system"].includes(actorType) ||
       typeof args.action !== "string" || !AUDIT_ACTION.test(args.action) ||
       typeof args.targetType !== "string" || !TARGET_TYPE.test(args.targetType) ||
       typeof args.targetId !== "string" || args.targetId.length < 1 || args.targetId.length > 128 ||
@@ -127,9 +132,9 @@ export async function commitTenantMutation(input, dependencies) {
   }
   try {
     return await session.withTransaction(async () => deps.runWithTenant(scope, async () => {
-      const result = await args.mutate(Object.freeze({ session, tenantId: scope.tenantId, actorId: args.actorId }));
+      const result = await args.mutate(Object.freeze({ session, tenantId: scope.tenantId, actorType, actorId: args.actorId }));
       await deps.AuditLog.create([{
-        tenantId: scope.tenantId, actorId: args.actorId, action: args.action,
+        tenantId: scope.tenantId, actorType, ...(args.actorId ? { actorId: args.actorId } : {}), action: args.action,
         targetType: args.targetType, targetId: args.targetId, metadata, ip,
       }], { session });
       if (notifications.length) {
