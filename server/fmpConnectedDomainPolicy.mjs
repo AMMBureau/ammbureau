@@ -6,18 +6,24 @@ const FUNDING_TYPES = new Set(["donation", "grant", "sponsorship", "in_kind", "r
 const GOVERNANCE_DECISIONS = new Set(["approve", "reject", "request_changes", "suspend", "release_hold"]);
 
 function record(input, keys, code) {
-  if (!input || typeof input !== "object" || Array.isArray(input)) throw new TypeError(code);
-  const proto = Object.getPrototypeOf(input);
-  if (proto !== Object.prototype && proto !== null) throw new TypeError(code);
-  const own = Reflect.ownKeys(input);
-  if (own.length !== keys.length || own.some(k => typeof k !== "string" || !keys.includes(k))) throw new TypeError(code);
-  const out = Object.create(null);
-  for (const key of keys) {
-    const d = Object.getOwnPropertyDescriptor(input, key);
-    if (!d || !Object.hasOwn(d, "value") || !d.enumerable) throw new TypeError(code);
-    out[key] = d.value;
+  try {
+    if (!input || typeof input !== "object" || Array.isArray(input)) throw new TypeError(code);
+    const proto = Object.getPrototypeOf(input);
+    if (proto !== Object.prototype && proto !== null) throw new TypeError(code);
+    const own = Reflect.ownKeys(input);
+    if (own.length !== keys.length || own.some(k => typeof k !== "string" || !keys.includes(k))) throw new TypeError(code);
+    const out = Object.create(null);
+    for (const key of keys) {
+      const d = Object.getOwnPropertyDescriptor(input, key);
+      if (!d || !Object.hasOwn(d, "value") || !d.enumerable) throw new TypeError(code);
+      out[key] = d.value;
+    }
+    return out;
+  } catch {
+    // Proxies can throw from prototype/key/descriptor traps. Normalize all hostile
+    // reflection failures to the domain's stable validation error.
+    throw new TypeError(code);
   }
-  return out;
 }
 
 function id(value, code) {
