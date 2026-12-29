@@ -78,9 +78,11 @@ export async function redeemDeveloperAuthorizationCode(input, dependencies) {
       typeof args.codeVerifier !== "string" || args.codeVerifier.length < 43 || args.codeVerifier.length > 128 ||
       typeof deps.authorizeOAuthClient !== "function" ||
       typeof deps.DeveloperAuthorizationCode?.findOne !== "function" ||
-      typeof deps.DeveloperAuthorizationCode?.consumeOneTime !== "function" ||
-      typeof deps.DeveloperOAuthTokenCredential !== "function") {
+      typeof deps.DeveloperAuthorizationCode?.consumeOneTime !== "function") {
     throw new TypeError("OAUTH_REDEMPTION_ARGUMENTS_INVALID");
+  }
+  if (typeof deps.DeveloperOAuthTokenCredential !== "function") {
+    throw new TypeError("OAUTH_REDEMPTION_DEPENDENCIES_INVALID");
   }
   const clientAuthentication = snapshotClientAuthentication(args.clientAuthentication);
   const now = canonicalNow(args.now);
