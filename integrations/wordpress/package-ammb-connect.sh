@@ -35,6 +35,7 @@ PACKAGE_FILES=(
 EXCLUDED_FILES=(
   "$PLUGIN_REL/README.md"
   "$PLUGIN_REL/tests/smoke.php"
+  "$PLUGIN_REL/tests/test-public-text-normalization.php"
 )
 
 is_expected_path() {
