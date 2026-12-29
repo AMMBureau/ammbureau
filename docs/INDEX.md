@@ -981,3 +981,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round730 — parallel engineering programme checkpoint (29 December 2026)
 - [Round730 checkpoint](./ROUND730_PARALLEL_ENGINEERING_PROGRAMME_CHECKPOINT_2026-12-29.md) — records the audited 975-entry tree, five passing post-merge checks on PR #994's merge SHA, implementation-versus-operation boundaries, parallel acceptance lanes, and production NO-GO gates.
+
+
+## Round731 — database-backed bilateral member safety gate (29 December 2026)
+- [Round731 report](./ROUND731_DATABASE_BACKED_MEMBER_SAFETY_GATE.md) — adds a tenant-scoped database query helper that checks both directions of member blocks and fails closed; consumer wiring and two-tenant runtime verification remain required.
