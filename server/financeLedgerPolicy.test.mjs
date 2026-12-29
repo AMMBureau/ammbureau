@@ -58,6 +58,25 @@ test("rejects duplicate lines, invalid sides, currencies and malformed records",
   assert.throws(() => assertBalancedJournal({ ...journal(), unexpected: true }), /JOURNAL_INVALID/);
 });
 
+test("journal snapshots never invoke get traps on journal, lines, or line records", () => {
+  let getCalls = 0;
+  const observeGets = value => new Proxy(value, {
+    get(target, key, receiver) {
+      getCalls += 1;
+      return Reflect.get(target, key, receiver);
+    },
+  });
+  const inputValue = journal({
+    lines: observeGets(journal().lines.map(line => observeGets(line))),
+  });
+  const observed = observeGets(inputValue);
+
+  const result = assertBalancedJournal(observed);
+  assert.equal(result.journalId, "journal-001");
+  assert.equal(result.lines.length, 2);
+  assert.equal(getCalls, 0);
+});
+
 test("rejects aggregate overflow and sparse/accessor-backed/hostile line arrays", () => {
   assert.throws(() => assertBalancedJournal(journal({ lines: [
     { accountCode: "cash1", fundClass: "unrestricted", side: "debit", amountMinor: Number.MAX_SAFE_INTEGER },
