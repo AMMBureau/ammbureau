@@ -21,6 +21,26 @@ function snapshot(value, allowed, required, code) {
   }
 }
 
+function approverIds(value) {
+  try {
+    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) throw new Error();
+    const length = Object.getOwnPropertyDescriptor(value, "length")?.value;
+    if (!Number.isSafeInteger(length) || length < 2 || length > 8) throw new Error();
+    const keys = Reflect.ownKeys(value);
+    if (keys.length !== length + 1) throw new Error();
+    const result = [];
+    for (let index = 0; index < length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable ||
+          typeof descriptor.value !== "string" || !ID.test(descriptor.value)) throw new Error();
+      result.push(descriptor.value);
+    }
+    return result;
+  } catch {
+    throw new TypeError("MAC_APPROVAL_EVIDENCE_INVALID");
+  }
+}
+
 /**
  * Verify a trusted, already-authenticated approval evidence snapshot before
  * MAC may consider a secret-reference use. This is a pure policy: the caller
@@ -67,14 +87,10 @@ export function evaluateMacSecretApprovalEvidence(input) {
       !Number.isSafeInteger(approval.expiresAtSeconds) || approval.expiresAtSeconds <= approval.issuedAtSeconds ||
       (approval.revokedAtSeconds !== null &&
         (!Number.isSafeInteger(approval.revokedAtSeconds) || approval.revokedAtSeconds < approval.issuedAtSeconds)) ||
-      typeof approval.nonceRef !== "string" || !REF.test(approval.nonceRef) ||
-      !Array.isArray(approval.approverIds) || Object.getPrototypeOf(approval.approverIds) !== Array.prototype ||
-      approval.approverIds.length < 2 || approval.approverIds.length > 8 ||
-      Reflect.ownKeys(approval.approverIds).length !== approval.approverIds.length + 1 ||
-      approval.approverIds.some(id => typeof id !== "string" || !ID.test(id))) {
+      typeof approval.nonceRef !== "string" || !REF.test(approval.nonceRef)) {
     throw new TypeError("MAC_APPROVAL_EVIDENCE_INVALID");
   }
-  const approvers = new Set(approval.approverIds);
+  const approvers = new Set(approverIds(approval.approverIds));
   const reject = reason => Object.freeze({
     decision: "deny", reason, evidenceRef: approval.evidenceRef,
     secretMaterialReturned: false, secretReadPerformed: false, remoteActionPerformed: false,
