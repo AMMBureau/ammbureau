@@ -44,8 +44,9 @@ DeveloperOAuthTokenCredentialSchema.pre('validate', function () {
   if (this.tokenKind === 'access' && (this.consumedAtSeconds !== null || this.rotationCounter !== 0)) {
     this.invalidate('tokenKind', 'Access tokens cannot be consumed or rotated as refresh credentials.');
   }
-  if (this.tokenKind === 'refresh' && this.consumedAtSeconds !== null && this.status !== 'consumed') {
-    this.invalidate('status', 'A consumed refresh credential must have consumed status.');
+  if (this.tokenKind === 'refresh' && this.consumedAtSeconds !== null &&
+      this.status !== 'consumed' && this.status !== 'revoked') {
+    this.invalidate('status', 'A consumed refresh credential must be consumed or subsequently revoked.');
   }
   if (this.revokedAtSeconds !== null && this.status !== 'revoked') {
     this.invalidate('status', 'A revoked OAuth credential must have revoked status.');
