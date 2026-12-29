@@ -8,16 +8,23 @@ import { evaluateMacSecretReferenceUse } from "./macSecretReferenceAccessPolicy.
  * call or secret material access occurs here.
  */
 export function evaluateMacApprovedSecretInjection(input) {
-  if (!input || typeof input !== "object" || Array.isArray(input) ||
-      Object.getPrototypeOf(input) !== Object.prototype ||
-      Reflect.ownKeys(input).length !== 3 ||
-      !Reflect.ownKeys(input).every(key => ["reference", "approval", "nowSeconds"].includes(key)) ||
-      !Object.hasOwn(input, "reference") || !Object.hasOwn(input, "approval") ||
-      !Object.hasOwn(input, "nowSeconds") ||
-      !Number.isSafeInteger(input.nowSeconds) || input.nowSeconds < 0) {
+  let outer;
+  try {
+    if (!input || typeof input !== "object" || Array.isArray(input) ||
+        Object.getPrototypeOf(input) !== Object.prototype) throw new Error();
+    const keys = Reflect.ownKeys(input);
+    if (keys.length !== 3 || keys.some(key => !["reference", "approval", "nowSeconds"].includes(key))) throw new Error();
+    outer = Object.create(null);
+    for (const key of keys) {
+      const descriptor = Object.getOwnPropertyDescriptor(input, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new Error();
+      outer[key] = descriptor.value;
+    }
+    if (!Number.isSafeInteger(outer.nowSeconds) || outer.nowSeconds < 0) throw new Error();
+  } catch {
     throw new TypeError("MAC_SECRET_INJECTION_INPUT_INVALID");
   }
-  const reference = evaluateMacSecretReferenceUse(input.reference);
+  const reference = evaluateMacSecretReferenceUse(outer.reference);
   if (reference.decision !== "allow_scoped_injection") {
     return Object.freeze({
       decision: "deny", reason: reference.reason,
@@ -32,7 +39,7 @@ export function evaluateMacApprovedSecretInjection(input) {
     purpose: reference.purpose,
     deploymentId: reference.deploymentId,
     workloadId: reference.workloadId,
-    nowSeconds: input.nowSeconds,
+    nowSeconds: outer.nowSeconds,
     approval: input.approval,
   });
   if (approval.decision !== "allow_scoped_injection") {
