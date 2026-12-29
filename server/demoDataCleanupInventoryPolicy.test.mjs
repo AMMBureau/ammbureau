@@ -205,3 +205,16 @@ test('preview plan carries a deterministic tenant/batch/target-bound fingerprint
     targets: [...plan.targets, plan.targets[0]],
   }), /DUPLICATE_TARGET/);
 });
+
+test('empty no-op preview snapshots still receive a deterministic plan fingerprint', () => {
+  const plan = buildDemoCleanupPreviewPlan({
+    expectedTenantId: 'tenant-1',
+    expectedBatchId: 'empty-batch',
+    records: [],
+  });
+  assert.equal(plan.suppliedRecordCount, 0);
+  assert.match(plan.planFingerprint, /^[a-f0-9]{64}$/);
+  assert.equal(plan.planFingerprint, computeDemoCleanupPlanFingerprint({
+    tenantId: 'tenant-1', batchId: 'empty-batch', targets: [],
+  }));
+});
