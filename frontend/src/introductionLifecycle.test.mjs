@@ -71,7 +71,7 @@ test("lifecycle rejects inherited records and accessor-backed commands without i
   const accessorCommand = Object.defineProperty({}, "type", {
     enumerable: true, get() { calls += 1; return "submit"; },
   });
-  assert.throws(() => transitionIntroduction(base(), accessorCommand, "member-a", { now }), /ACCESSOR_INTRODUCTION_COMMAND_REJECTED/);
+  assert.throws(() => applyIntroductionTransition(base(), accessorCommand, "member-a", { now }), /ACCESSOR_INTRODUCTION_COMMAND_REJECTED/);
   assert.equal(calls, 0);
 });
 
