@@ -110,3 +110,18 @@ test("missing block on unblock is an idempotent no-op", async () => {
   assert.equal(result.blocked, false);
   assert.equal(result.changed, false);
 });
+
+
+test("allows revocation of an existing block after the target account becomes inactive", async () => {
+  const existing = { _id: "existing", version: 4, async deleteOne({ session }) { assert.ok(session); } };
+  const { deps } = harness({ existing, target: false });
+  const result = await setMemberSafetyBlock(input("unblock", { expectedVersion: 4 }), deps);
+  assert.equal(result.changed, true);
+  assert.equal(result.blocked, false);
+});
+test("does not invent a version for a legacy block record", async () => {
+  const { deps } = harness({ existing: { _id: "legacy" } });
+  const result = await setMemberSafetyBlock(input("block"), deps);
+  assert.equal(result.changed, false);
+  assert.equal(result.version, null);
+});
