@@ -19,3 +19,11 @@ Authenticated server consumers must pass identities derived from trusted session
 ## Verification
 
 The unit tests cover bilateral query construction, both block directions, malformed/cross-tenant records, database failure and accessor rejection. CI results must be appended after the PR checks complete.
+
+
+## Merge and CI evidence
+
+- PR #996 merged to `main` at `f1498d23984b4c5e22500e310b2516ff53442af1`.
+- All four PR-head checks passed: tenant isolation/privacy contracts, Round118/Round123 recovery artifact integrity, recovery documentation invariants, and frontend build.
+- All four post-merge checks passed on the merge commit.
+- Consumer wiring across discovery, introductions, messaging, media, search and notification fanout remains required; the helper alone does not establish end-to-end enforcement.
