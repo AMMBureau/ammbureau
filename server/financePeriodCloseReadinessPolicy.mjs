@@ -45,8 +45,7 @@ function approvalIds(value) {
     for (let index = 0; index < length; index += 1) {
       const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable ||
-          typeof descriptor.value !== "string" || !ID.test(descriptor.value) ||
-          ids.includes(descriptor.value)) throw new Error();
+          typeof descriptor.value !== "string" || !ID.test(descriptor.value)) throw new Error();
       ids.push(descriptor.value);
     }
     return ids;
