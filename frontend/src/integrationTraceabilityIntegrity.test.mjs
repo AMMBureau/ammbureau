@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -87,5 +87,24 @@ test("all surfaces remain in declared non-production integration states", () => 
     assert.ok(allowedStates.has(entry.integration_state), entry.label ?? entry.name);
     assert.notEqual(entry.integration_state, "operational");
     assert.notEqual(entry.integration_state, "production_ready");
+  }
+});
+
+
+test("every declared frontend and server evidence reference resolves to a tracked file", () => {
+  const frontendRoot = resolve(here);
+  const serverRoot = resolve(here, "../../server");
+
+  for (const entry of entries) {
+    for (const [field, root] of [
+      ["frontend_contracts", frontendRoot],
+      ["server_evidence", serverRoot],
+    ]) {
+      for (const artifactPath of entry[field]) {
+        const target = resolve(root, artifactPath);
+        assert.equal(existsSync(target), true, `${entry.label ?? entry.name}: missing ${field} artifact ${artifactPath}`);
+        assert.equal(statSync(target).isFile(), true, `${entry.label ?? entry.name}: non-file ${field} artifact ${artifactPath}`);
+      }
+    }
   }
 });
