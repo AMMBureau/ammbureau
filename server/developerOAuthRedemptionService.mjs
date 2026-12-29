@@ -53,9 +53,10 @@ function canonicalNow(value) {
 }
 
 /**
- * Atomically consume one tenant-owned authorization code and append audit evidence.
- * Client authentication and PKCE validation precede the one-time CAS. This service
- * intentionally stops after consumption: it does not mint or return access tokens.
+ * Atomically consume one tenant-owned authorization code, persist hash-only access
+ * and refresh credentials, and append audit evidence. Client authentication and PKCE
+ * validation precede the one-time CAS. Raw tokens are returned only after the tenant
+ * transaction commits successfully; they are never persisted or included in audit data.
  */
 export async function redeemDeveloperAuthorizationCode(input, dependencies) {
   const args = snapshot(input, [
