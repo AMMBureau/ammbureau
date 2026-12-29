@@ -24,7 +24,7 @@ on:
       - "server/financeLedgerCorrectionPolicy.mjs"
       - "server/financeLedgerCorrectionPolicy.test.mjs"
       - "server/xirrShadowCalculationPolicy.mjs"
-      - "server/xirrShadowCalculationPolicy.test.mjs"
+      - "server/xirrShadowCalculationPolicy.test.mjs server/roiShadowSnapshotModelGuards.test.mjs"
       - ".github/workflows/fmp-policy-tests.yml"
   pull_request:
     paths:
