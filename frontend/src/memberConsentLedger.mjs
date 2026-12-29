@@ -89,6 +89,6 @@ export function isConsentActive(record, now) {
   if (now === undefined) throw new TypeError("CONSENT_NOW_REQUIRED");
   const current = timestamp(now, "now");
   if (record.status !== "active") return false;
-  if (record.expiresAt === null || record.expiresAt === undefined || record.expiresAt === "") return true;
+  if (record.expiresAt === null || record.expiresAt === undefined) return true;
   return Date.parse(timestamp(record.expiresAt, "consent_expiry")) > Date.parse(current);
 }
