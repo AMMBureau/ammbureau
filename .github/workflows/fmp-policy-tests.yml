@@ -5,6 +5,8 @@ on:
     paths:
       - "server/partnerSupportPackagePolicy.mjs"
       - "server/partnerSupportPackagePolicy.test.mjs"
+      - "server/models/PartnerSupportPackage.ts"
+      - "server/partnerSupportPackageModelGuards.test.mjs"
       - "server/financeLedgerPolicy.mjs"
       - "server/financeLedgerPolicy.test.mjs"
       - "server/models/FinanceJournal.ts"
@@ -56,4 +58,4 @@ jobs:
         with:
           node-version: "22"
       - name: Test FMP partner, agreement, funding, revenue, governance, ledger and ROI policies
-        run: node --test server/partnerSupportPackagePolicy.test.mjs server/financeLedgerPolicy.test.mjs server/financeJournalModelGuards.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs server/fmpAgreementTransitionPolicy.test.mjs server/financeLedgerCorrectionPolicy.test.mjs server/xirrShadowCalculationPolicy.test.mjs
+        run: node --test server/partnerSupportPackagePolicy.test.mjs server/partnerSupportPackageModelGuards.test.mjs server/financeLedgerPolicy.test.mjs server/financeJournalModelGuards.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs server/fmpAgreementTransitionPolicy.test.mjs server/financeLedgerCorrectionPolicy.test.mjs server/xirrShadowCalculationPolicy.test.mjs
