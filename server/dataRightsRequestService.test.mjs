@@ -67,7 +67,7 @@ test("starts independent review with tenant-scoped save, audit and notification 
   const result = await transitionDataRightsRequest(input(reviewerId, "start-review"), deps);
   assert.deepEqual(result, { requestId, status: "in_review", version: 3 });
   assert.equal(String(request.reviewedBy), reviewerId);
-  assert.deepEqual(events.slice(-4), ["request:save", "outbox", "transaction:commit", "session:end"]);
+  assert.deepEqual(events.slice(-5), ["request:save", "outbox", "audit", "transaction:commit", "session:end"]);
   assert.ok(events.includes("audit"));
 });
 
