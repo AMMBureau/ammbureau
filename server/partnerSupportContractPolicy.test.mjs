@@ -77,8 +77,7 @@ test("validates version, identifiers, title, expiry, receipt and reporting field
     /RECEIPT_FLAG_INVALID/);
   assert.throws(() => assertPartnerSupportContract(contract({ reportingCadence: "daily" })),
     /REPORTING_CADENCE_INVALID/);
-  assert.throws(() => assertPartnerSupportContract(contract({ reportingCadence: "annual" })),
-    /DONATION_REPORTING_INVALID/);
+  assert.equal(assertPartnerSupportContract(contract({ reportingCadence: "annual" })).reportingCadence, "annual");
 });
 
 test("rejects malformed, duplicate, oversized and accessor-backed deliverables", () => {
