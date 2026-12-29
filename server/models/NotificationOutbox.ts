@@ -15,7 +15,7 @@ const NotificationOutboxSchema = new Schema({
   emailLeaseToken: { type: String, maxlength: 64 }, emailLeaseExpiresAt: Date, emailSentAt: Date, emailNextAttemptAt: Date,
   emailErrorCode: { type: String, maxlength: 80 },
   isDemoData: { type: Boolean, default: false, index: true }, demoBatchId: { type: String, index: true },
-}, { timestamps: true });
+}, { timestamps: true, versionKey: 'version', optimisticConcurrency: true });
 NotificationOutboxSchema.plugin(tenantIsolationPlugin);
 NotificationOutboxSchema.pre('validate', function (this: any) {
   try {
