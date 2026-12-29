@@ -38,7 +38,9 @@ function harness(seed = []) {
           assert.equal(session.active, true);
           return journals.find(item =>
             item.tenantId === filter.tenantId &&
-            item.idempotencyKey === filter.idempotencyKey
+            (filter.idempotencyKey !== undefined
+              ? item.idempotencyKey === filter.idempotencyKey
+              : item.journalId === filter.journalId)
           ) ?? null;
         },
       };
