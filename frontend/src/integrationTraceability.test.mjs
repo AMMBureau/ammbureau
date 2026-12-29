@@ -5,7 +5,6 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const frontendRoot = resolve(here, "..");
 const registry = JSON.parse(readFileSync(resolve(here, "integrationTraceability.json"), "utf8"));
 const appSource = readFileSync(resolve(here, "App.tsx"), "utf8");
 const allowedStates = new Set([
@@ -36,11 +35,11 @@ test("all traceability states remain explicitly non-production", () => {
 test("every referenced frontend and server artifact exists in the canonical tree", () => {
   for (const entry of [...registry.navigation_areas, ...registry.adjacent_ecosystem_surfaces]) {
     for (const relativePath of entry.frontend_contracts) {
-      assert.ok(existsSync(resolve(frontendRoot, relativePath)), relativePath);
-      assert.ok(existsSync(resolve(frontendRoot, relativePath.replace(/\.mjs$/, ".test.mjs"))), relativePath);
+      assert.ok(existsSync(resolve(here, relativePath)), relativePath);
+      assert.ok(existsSync(resolve(here, relativePath.replace(/\.mjs$/, ".test.mjs"))), relativePath);
     }
     for (const relativePath of entry.server_evidence) {
-      assert.ok(existsSync(resolve(frontendRoot, "../server", relativePath)), relativePath);
+      assert.ok(existsSync(resolve(here, "../../server", relativePath)), relativePath);
     }
   }
 });
