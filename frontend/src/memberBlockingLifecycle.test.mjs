@@ -116,7 +116,7 @@ test("member block creation and revocation require explicit canonical caller tim
   const { now: omittedCreateTime, ...createContext } = context;
   assert.throws(() => createMemberBlock(command, member, createContext), /MEMBER_BLOCK_NOW_REQUIRED/);
   const active = block();
-  assert.throws(() => revokeMemberBlock(active, member, { auditEventId: "audit-1", reasonCode: "REQUEST" }), /MEMBER_BLOCK_NOW_REQUIRED/);
+  assert.throws(() => revokeMemberBlock(active, member, { auditEventId: "audit-1", expectedVersion: 0, reasonCode: "REQUEST" }), /MEMBER_BLOCK_NOW_REQUIRED/);
   assert.throws(() => createMemberBlock(command, member, { ...context, now: "2026-12-20T12:00:00Z" }), /INVALID_NOW/);
 });
 
