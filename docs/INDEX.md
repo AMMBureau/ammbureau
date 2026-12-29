@@ -993,3 +993,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round733 — verified merge and CI evidence (29 December 2026)
 - [Round731 and Round732 evidence updates](./ROUND731_DATABASE_BACKED_MEMBER_SAFETY_GATE.md) and [Round732 WooCommerce race report](./ROUND732_WOOCOMMERCE_DUPLICATE_PAYLOAD_RACE.md) — record merge SHAs and PR-head check results for #996 and #997; #997 post-merge checks require separate verification.
+
+
+## Round734 — idempotent notification email dispatch coordinator (29 December 2026)
+- [Round734 report](./ROUND734_IDEMPOTENT_NOTIFICATION_EMAIL_DISPATCH.md) — adds a lease-aware email dispatch coordinator requiring provider idempotency, using existing transactional outbox transitions and sanitizing provider failures; runtime provider integration remains separate.
