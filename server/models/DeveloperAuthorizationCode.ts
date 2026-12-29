@@ -1,7 +1,11 @@
 import mongoose, { Schema } from 'mongoose';
-import { currentTenant, tenantIsolationPlugin } from '../tenantContext.js';
+import { tenantIsolationPlugin } from '../tenantContext.js';
+import { currentTenant } from '../tenantContext.js';
 import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 import { assertSafeAuthorizationCodeConsumptionQuery, buildAuthorizationCodeConsumption } from '../developerAuthorizationCodeConsumptionPolicy.mjs';
+import { isAuthorizationCodeRedemptionCandidate } from '../developerAuthorizationCodePolicy.mjs';
+
+const approvedQueries = new WeakSet<object>();
 
 const DeveloperAuthorizationCodeSchema = new Schema({
   clientId: { type: String, required: true, immutable: true, maxlength: 128 },
@@ -19,12 +23,14 @@ DeveloperAuthorizationCodeSchema.plugin(tenantIsolationPlugin);
 DeveloperAuthorizationCodeSchema.index({ tenantId: 1, codeHash: 1 }, { unique: true });
 DeveloperAuthorizationCodeSchema.index({ tenantId: 1, clientId: 1, status: 1, expiresAt: 1 });
 
+DeveloperAuthorizationCodeSchema.pre('insertMany', function () { throw new Error('OAUTH_CODE_ISSUANCE_REQUIRES_CONTROLLED_CREATE'); });
 DeveloperAuthorizationCodeSchema.pre('save', function () {
   if (!this.isNew && (this.isModified('status') || this.isModified('consumedAt'))) {
     throw new Error('OAUTH_CODE_CONSUMPTION_REQUIRES_ATOMIC_COMPARE_AND_SET');
   }
 });
 DeveloperAuthorizationCodeSchema.pre('findOneAndUpdate', function () {
+  if (!approvedQueries.has(this)) throw new Error('OAUTH_CODE_LIFECYCLE_MUTATION_REQUIRES_ATOMIC_CONSUME');
   assertSafeAuthorizationCodeConsumptionQuery(this.getFilter(), this.getUpdate());
 });
 for (const operation of ['update', 'updateOne', 'updateMany', 'replaceOne', 'findOneAndReplace'] as const) {
@@ -43,10 +49,15 @@ DeveloperAuthorizationCodeSchema.static('bulkSave', function () { assertLifecycl
 DeveloperAuthorizationCodeSchema.static('consumeOneTime', function (input: any) {
   const scope = currentTenant();
   if (!scope) throw new Error('Tenant context is required for OAuth code consumption.');
+  if (!input || typeof input !== 'object' || !isAuthorizationCodeRedemptionCandidate(input.candidate)) {
+    throw new Error('OAUTH_CODE_PKCE_REDEMPTION_CANDIDATE_REQUIRED');
+  }
   const command = buildAuthorizationCodeConsumption(input, scope.tenantId);
-  return this.findOneAndUpdate(command.filter, command.update, {
+  const query = this.findOneAndUpdate(command.filter, command.update, {
     new: true, runValidators: true, context: 'query',
   });
+  approvedQueries.add(query);
+  return query.exec();
 });
 
 export default mongoose.models.DeveloperAuthorizationCode ||
