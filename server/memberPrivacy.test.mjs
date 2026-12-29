@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { projectDiscoverableMember, escapeDiscoveryFilter } from "./memberPrivacy.mjs";
+import { projectDiscoverableMember, projectDiscoverableMemberForViewer, escapeDiscoveryFilter } from "./memberPrivacy.mjs";
 
 function eligibleMember() {
   return {
@@ -191,4 +191,43 @@ test("discovery filter escaping quotes every regular-expression metacharacter", 
   const input = ".*+?^${}()|[]\\";
   assert.equal(escapeDiscoveryFilter(input), "\\.\\*\\+\\?\\^\\$\\{\\}\\(\\)\\|\\[\\]\\\\");
   assert.throws(() => escapeDiscoveryFilter(42), /DISCOVERY_FILTER_MUST_BE_STRING/);
+});
+
+
+test("viewer-aware discovery projection denies bilateral blocks before projecting consented fields", () => {
+  const member = {
+    _id: "member-1", displayName: "Amina", profileVisibility: "members",
+    discoveryFieldVisibility: { country: true }, country: "Uganda",
+  };
+  const context = {
+    tenantId: "tenant-1", viewerAccountId: "account-a", targetAccountId: "account-b",
+    blockRecords: [],
+  };
+  assert.deepEqual(projectDiscoverableMemberForViewer(member, context), {
+    _id: "member-1", displayName: "Amina", country: "Uganda",
+  });
+  assert.equal(projectDiscoverableMemberForViewer(member, {
+    ...context, blockRecords: [{
+      tenantId: "tenant-1", blockerId: "account-b", blockedAccountId: "account-a",
+    }],
+  }), null);
+  assert.equal(projectDiscoverableMemberForViewer(member, {
+    ...context, blockRecords: [{
+      tenantId: "tenant-2", blockerId: "account-c", blockedAccountId: "account-d",
+    }],
+  }), null);
+  assert.equal(projectDiscoverableMemberForViewer(member, {
+    ...context, blockRecords: null,
+  }), null);
+});
+
+test("viewer-aware discovery projection denies self, missing context and malformed records", () => {
+  const member = { displayName: "Amina", profileVisibility: "members" };
+  assert.equal(projectDiscoverableMemberForViewer(member, null), null);
+  assert.equal(projectDiscoverableMemberForViewer(member, {
+    tenantId: "tenant-1", viewerAccountId: "account-a", targetAccountId: "account-a", blockRecords: [],
+  }), null);
+  assert.equal(projectDiscoverableMemberForViewer(member, {
+    tenantId: "tenant-1", viewerAccountId: "account-a", targetAccountId: "account-b", blockRecords: [null],
+  }), null);
 });
