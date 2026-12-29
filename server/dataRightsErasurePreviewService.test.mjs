@@ -14,12 +14,12 @@ const category = {
   countCoverage: "database_count", source: "member_inventory",
   status: "reviewed", sharedData: false, proposedAction: "manual_review",
 };
-function harness({ status = "approved", holds = [], complete = true, authorized = true, saveFails = false } = {}) {
+function harness({ status = "approved", holds = [], complete = true, authorized = true, saveFails = false, commitFailure = false } = {}) {
   const events = [];
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
-      try { const result = await callback(); events.push("transaction:commit"); return result; }
+      try { const result = await callback(); if (commitFailure) throw new Error("transaction commit failed"); events.push("transaction:commit"); return result; }
       catch (error) { events.push("transaction:abort"); throw error; }
     },
     async endSession() { events.push("session:end"); },
@@ -84,6 +84,17 @@ test("creates tenant-scoped preview with audit in one transaction and no executi
     executionEnabled: false, exportExecuted: false, erasureExecuted: false,
   });
   assert.deepEqual(events.slice(-4), ["plan:create", "audit", "transaction:commit", "session:end"]);
+});
+
+
+test("does not return an erasure preview success result when tenant transaction commit fails", async () => {
+  const { deps, events } = harness({ commitFailure: true });
+  await assert.rejects(() => createErasurePreview(input(), deps), /transaction commit failed/);
+  assert.ok(events.includes("plan:create"));
+  assert.ok(events.includes("audit"));
+  assert.ok(!events.includes("transaction:commit"));
+  assert.ok(events.includes("transaction:abort"));
+  assert.equal(events.at(-1), "session:end");
 });
 
 test("active legal holds block preview and are retained as tenant-scoped evidence", async () => {
