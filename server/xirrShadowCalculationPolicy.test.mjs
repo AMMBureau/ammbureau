@@ -96,5 +96,5 @@ test("rejects cash-flow schedules whose XIRR root is outside the supported brack
   assert.throws(() => calculateXirrShadow(flows({ cashFlows: [
     { date: "2025-01-01", amountMinor: -Number.MAX_SAFE_INTEGER },
     { date: "2026-01-01", amountMinor: 1 },
-  ] })), /ROOT_NOT_BRACKETED/);
+  ] })), /LOWER_BOUND_NOT_BRACKETED/);
 });
