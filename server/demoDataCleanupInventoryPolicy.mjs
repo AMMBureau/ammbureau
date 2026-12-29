@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 // Declarative safety inventory for demo-data cleanup. This module does not perform I/O.
 const entries = [
   ['Account', 'revoke-demo-owned', 'Demo-created credentials must be revoked, never bulk-deleted.'],
@@ -100,6 +102,36 @@ function snapshotDenseArray(value, maxLength) {
 }
 
 /**
+ * Recompute the canonical fingerprint for the exact tenant/batch target set.
+ * A caller-supplied fingerprint is not accepted as proof of plan identity.
+ */
+export function computeDemoCleanupPlanFingerprint(input) {
+  const request = snapshotPlainDataRecord(input, new Set(['tenantId', 'batchId', 'targets']));
+  if (!request || !requiredString(request.tenantId) || request.tenantId.length > 128 ||
+      !requiredString(request.batchId) || request.batchId.length > 128) {
+    throw new TypeError('DEMO_CLEANUP_FINGERPRINT_INPUT_INVALID');
+  }
+  const targets = snapshotDenseArray(request.targets, 5000);
+  if (!targets || targets.length < 1) throw new TypeError('DEMO_CLEANUP_FINGERPRINT_TARGETS_INVALID');
+  const seen = new Set();
+  const normalized = targets.map(raw => {
+    const target = snapshotPlainDataRecord(raw, new Set(['model', 'recordId', 'action']));
+    if (!target || typeof target.model !== 'string' || !byModel.has(target.model) ||
+        !requiredString(target.recordId) || target.recordId.length > 128 ||
+        byModel.get(target.model).action !== target.action) {
+      throw new TypeError('DEMO_CLEANUP_FINGERPRINT_TARGET_INVALID');
+    }
+    const identity = target.model + ':' + target.recordId;
+    if (seen.has(identity)) throw new TypeError('DEMO_CLEANUP_FINGERPRINT_DUPLICATE_TARGET');
+    seen.add(identity);
+    return Object.freeze({ model: target.model, recordId: target.recordId, action: target.action });
+  }).sort((a, b) => a.model.localeCompare(b.model) || a.recordId.localeCompare(b.recordId));
+  const canonical = { version: 1, tenantId: request.tenantId, batchId: request.batchId, targets: normalized };
+  return createHash('sha256').update('AMMB-MAD-CLEANUP-PLAN-V1\0', 'ascii')
+    .update(JSON.stringify(canonical), 'utf8').digest('hex');
+}
+
+/**
  * Build a side-effect-free preview from a caller-supplied, already inventoried
  * batch snapshot. This is not an authoritative database/object-store inventory
  * and never authorizes or performs deletion, revocation or cancellation.
@@ -162,7 +194,13 @@ export function buildDemoCleanupPreviewPlan(input) {
 
   const actionCounts = Object.create(null);
   for (const target of targets) actionCounts[target.action] = (actionCounts[target.action] ?? 0) + 1;
+  const planFingerprint = computeDemoCleanupPlanFingerprint({
+    tenantId: request.expectedTenantId,
+    batchId: request.expectedBatchId,
+    targets,
+  });
   return Object.freeze({
+    planFingerprint,
     mode: 'preview_only',
     sideEffects: false,
     executable: false,
