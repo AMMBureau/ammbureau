@@ -1,0 +1,39 @@
+name: AMMB MAD cleanup inventory and receipt policy
+
+on:
+  push:
+    paths:
+      - "server/demoDataCleanupInventoryPolicy.mjs"
+      - "server/demoDataCleanupInventoryPolicy.test.mjs"
+      - "server/demoDataCleanupReceiptPolicy.mjs"
+      - "server/demoDataCleanupReceiptPolicy.test.mjs"
+      - "server/models/DemoCleanupReceipt.ts"
+      - "server/demoCleanupReceiptModelGuards.test.mjs"
+      - ".github/workflows/mad-cleanup-policy.yml"
+  pull_request:
+    paths:
+      - "server/demoDataCleanupInventoryPolicy.mjs"
+      - "server/demoDataCleanupInventoryPolicy.test.mjs"
+      - "server/demoDataCleanupReceiptPolicy.mjs"
+      - "server/demoDataCleanupReceiptPolicy.test.mjs"
+      - "server/models/DemoCleanupReceipt.ts"
+      - "server/demoCleanupReceiptModelGuards.test.mjs"
+      - ".github/workflows/mad-cleanup-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  mad-cleanup-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run cleanup inventory, receipt and immutable model guards
+        run: >-
+          node --test
+          server/demoDataCleanupInventoryPolicy.test.mjs
+          server/demoDataCleanupReceiptPolicy.test.mjs
+          server/demoCleanupReceiptModelGuards.test.mjs
