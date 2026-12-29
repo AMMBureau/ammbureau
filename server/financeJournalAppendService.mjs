@@ -41,6 +41,12 @@ function canonicalTimestamp(value) {
   return value;
 }
 
+function canonicalLineSet(lines) {
+  return lines.map(line => JSON.stringify([
+    line.accountCode, line.fundClass, line.side, line.amountMinor,
+  ])).sort();
+}
+
 function canonicalPayloadHash(value) {
   const canonical = {
     journalId: value.journalId,
@@ -153,6 +159,35 @@ export async function appendShadowFinanceJournal(input, dependencies) {
           created: false,
           idempotentReplay: true,
         });
+      }
+
+      if (hasReversal) {
+        const originalDocument = await deps.FinanceJournal.findOne({
+          tenantId,
+          journalId: args.reversalOfJournalId,
+        }).session(session);
+        if (!originalDocument) throw new Error("FMP_JOURNAL_REVERSAL_ORIGINAL_NOT_FOUND");
+        const original = assertBalancedJournal({
+          journalId: originalDocument.journalId,
+          currency: originalDocument.currency,
+          lines: (originalDocument.lines ?? []).map(line => ({
+            accountCode: line.accountCode,
+            fundClass: line.fundClass,
+            side: line.side,
+            amountMinor: line.amountMinor,
+          })),
+        });
+        const expectedReversalLines = original.lines.map(line => ({
+          accountCode: line.accountCode,
+          fundClass: line.fundClass,
+          side: line.side === "debit" ? "credit" : "debit",
+          amountMinor: line.amountMinor,
+        }));
+        if (original.currency !== journal.currency ||
+            JSON.stringify(canonicalLineSet(expectedReversalLines)) !==
+              JSON.stringify(canonicalLineSet(journal.lines))) {
+          throw new Error("FMP_JOURNAL_REVERSAL_CONTENT_MISMATCH");
+        }
       }
 
       const document = new deps.FinanceJournal({
