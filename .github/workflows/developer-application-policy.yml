@@ -7,14 +7,19 @@ on:
     paths:
       - "server/developerApplicationPolicy.mjs"
       - "server/developerApplicationPolicy.test.mjs"
-      - "server/models/DeveloperOAuthTokenCredential.ts"
-      - "server/developerOAuthTokenCredentialModelGuards.test.mjs"\n      - "server/developerOAuthRefreshRotationPolicy.mjs"\n      - "server/developerOAuthRefreshRotationPolicy.test.mjs"
-      - "server/developerOAuthTokenCredentialPolicy.mjs"
-      - "server/developerOAuthTokenCredentialPolicy.test.mjs"\n      - "server/developerOAuthRefreshRotationPolicy.mjs"\n      - "server/developerOAuthRefreshRotationPolicy.test.mjs"
       - "server/developerOAuthPkcePolicy.mjs"
-      - "server/developerOAuthPkcePolicy.test.mjs"\n      - "server/developerAuthorizationCodePolicy.test.mjs"
+      - "server/developerOAuthPkcePolicy.test.mjs"
       - "server/developerAuthorizationCodePolicy.mjs"
       - "server/developerAuthorizationCodePolicy.test.mjs"
+      - "server/developerOAuthRedemptionService.mjs"
+      - "server/developerOAuthRedemptionService.test.mjs"
+      - "server/developerOAuthTokenCredentialPolicy.mjs"
+      - "server/developerOAuthTokenCredentialPolicy.test.mjs"
+      - "server/developerOAuthRefreshRotationPolicy.mjs"
+      - "server/developerOAuthRefreshRotationPolicy.test.mjs"
+      - "server/models/DeveloperOAuthTokenCredential.ts"
+      - "server/developerOAuthTokenCredentialModelGuards.test.mjs"
+      - "server/models/DeveloperAuthorizationCode.ts"
       - ".github/workflows/developer-application-policy.yml"
   push:
     branches:
@@ -29,6 +34,15 @@ on:
       - "server/developerOAuthPkcePolicy.test.mjs"
       - "server/developerAuthorizationCodePolicy.mjs"
       - "server/developerAuthorizationCodePolicy.test.mjs"
+      - "server/developerOAuthRedemptionService.mjs"
+      - "server/developerOAuthRedemptionService.test.mjs"
+      - "server/developerOAuthTokenCredentialPolicy.mjs"
+      - "server/developerOAuthTokenCredentialPolicy.test.mjs"
+      - "server/developerOAuthRefreshRotationPolicy.mjs"
+      - "server/developerOAuthRefreshRotationPolicy.test.mjs"
+      - "server/models/DeveloperOAuthTokenCredential.ts"
+      - "server/developerOAuthTokenCredentialModelGuards.test.mjs"
+      - "server/models/DeveloperAuthorizationCode.ts"
       - ".github/workflows/developer-application-policy.yml"
 
 permissions:
@@ -37,7 +51,7 @@ permissions:
 jobs:
   developer-application-policy:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -45,5 +59,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run developer application policy tests
-        run: node --test server/developerApplicationPolicy.test.mjs server/developerOAuthPkcePolicy.test.mjs server/developerOAuthTokenCredentialPolicy.test.mjs server/developerOAuthTokenCredentialModelGuards.test.mjs
+      - name: Run developer application and OAuth policy tests
+        run: >-
+          node --test
+          server/developerApplicationPolicy.test.mjs
+          server/developerOAuthPkcePolicy.test.mjs
+          server/developerAuthorizationCodePolicy.test.mjs
+          server/developerOAuthRedemptionService.test.mjs
+          server/developerOAuthTokenCredentialPolicy.test.mjs
+          server/developerOAuthTokenCredentialModelGuards.test.mjs
+          server/developerOAuthRefreshRotationPolicy.test.mjs
