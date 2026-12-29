@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { claimDeveloperWebhookDelivery } from "./developerWebhookReplayClaimService.mjs";
 
-const scope = { tenantId: "tenant-a", tenantSlug: "tenant-a" };
+const scope = { tenantId: "aaaaaaaaaaaaaaaaaaaaaaaa", tenantSlug: "aaaaaaaaaaaaaaaaaaaaaaaa" };
 const input = (overrides = {}) => ({
   tenantScope: scope,
   providerId: "provider-a",
@@ -60,7 +60,7 @@ test("atomically inserts the tenant-scoped replay claim and audit record before 
   assert.equal(result.duplicate, false);
   assert.equal(d.state.claims.length, 1);
   assert.equal(d.state.audits.length, 1);
-  assert.equal(d.state.claims[0].tenantId, "tenant-a");
+  assert.equal(d.state.claims[0].tenantId, "aaaaaaaaaaaaaaaaaaaaaaaa");
   assert.equal(Object.hasOwn(d.state.claims[0], "rawBody"), false);
   assert.equal(d.state.claims[0].payloadSha256.length, 64);
 });
@@ -69,7 +69,7 @@ test("returns a duplicate only when the existing event identity has the same pay
   const d = deps({ duplicate: true });
   const original = await import("./developerWebhookReplayClaimPolicy.mjs");
   const digest = original.buildDeveloperWebhookReplayClaim({
-    tenantId: "tenant-a", providerId: "provider-a", endpointId: "endpoint-a",
+    tenantId: "aaaaaaaaaaaaaaaaaaaaaaaa", providerId: "provider-a", endpointId: "endpoint-a",
     eventId: "event-a", receivedAtSeconds: 1000, rawBody: input().rawBody,
   }).payloadSha256;
   d.value.ReplayClaim.findOne = async () => ({ payloadSha256: digest });
@@ -87,7 +87,7 @@ test("rejects event-id collisions with a different payload digest", async () => 
 test("rejects malformed and oversized payloads before transaction", async () => {
   const d = deps();
   await assert.rejects(() => claimDeveloperWebhookDelivery(input({
-    tenantScope: { tenantId: "tenant-b", tenantSlug: "tenant-b" },
+    tenantScope: { tenantId: "bbbbbbbbbbbbbbbbbbbbbbbb", tenantSlug: "bbbbbbbbbbbbbbbbbbbbbbbb" },
     rawBody: Buffer.alloc(1_048_577),
   }), d.value), /ARGUMENTS_INVALID/);
   assert.equal(d.state.sessions, 0);
