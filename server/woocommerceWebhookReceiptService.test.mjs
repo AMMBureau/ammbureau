@@ -38,6 +38,8 @@ function harness({ existing = null, failCreate = false, failCleanup = false } = 
     AuditLog: { async create(rows, options) {
       assert.equal(options.session, session);
       assert.equal(rows[0].action, "woocommerce.webhook.received");
+      assert.equal(rows[0].actorType, "application");
+      assert.equal(Object.hasOwn(rows[0], "actorId"), false);
       assert.equal("rawBody" in rows[0].metadata, false);
       events.push("audit");
     } },
