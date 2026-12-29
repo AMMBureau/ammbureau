@@ -72,3 +72,103 @@ export function evaluateDemoCleanupTarget(input = {}) {
   if (!requiredString(request.expectedBatchId) || record.demoBatchId !== request.expectedBatchId) return Object.freeze({ allowed: false, code: 'DEMO_CLEANUP_BATCH_MISMATCH' });
   return Object.freeze({ allowed: true, action: entry.action, model: entry.model, tenantId: record.tenantId, demoBatchId: record.demoBatchId });
 }
+
+
+function snapshotDenseArray(value, maxLength) {
+  try {
+    if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) return null;
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(value, 'length');
+    const length = lengthDescriptor?.value;
+    if (!Number.isSafeInteger(length) || length < 0 || length > maxLength) return null;
+    const keys = Reflect.ownKeys(value);
+    if (keys.length !== length + 1 || keys.some(key => key !== 'length' &&
+      (typeof key !== 'string' || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length))) return null;
+    const values = [];
+    for (let index = 0; index < length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor || !Object.hasOwn(descriptor, 'value') || !descriptor.enumerable) return null;
+      values.push(descriptor.value);
+    }
+    return values;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Build a side-effect-free preview from a caller-supplied, already inventoried
+ * batch snapshot. This is not an authoritative database/object-store inventory
+ * and never authorizes or performs deletion, revocation or cancellation.
+ */
+export function buildDemoCleanupPreviewPlan(input) {
+  const request = snapshotPlainDataRecord(input, new Set([
+    'expectedTenantId', 'expectedBatchId', 'records',
+  ]));
+  if (!request || !requiredString(request.expectedTenantId) ||
+      request.expectedTenantId.length > 128 || !requiredString(request.expectedBatchId) ||
+      request.expectedBatchId.length > 128) {
+    throw new TypeError('DEMO_CLEANUP_PREVIEW_REQUEST_INVALID');
+  }
+  const rawRecords = snapshotDenseArray(request.records, 5000);
+  if (!rawRecords) throw new TypeError('DEMO_CLEANUP_PREVIEW_RECORDS_INVALID');
+
+  const seen = new Set();
+  const targets = rawRecords.map(raw => {
+    const item = snapshotPlainDataRecord(raw, new Set(['model', 'record']));
+    if (!item || typeof item.model !== 'string') {
+      throw new TypeError('DEMO_CLEANUP_PREVIEW_ITEM_INVALID');
+    }
+    const entry = byModel.get(item.model);
+    if (!entry) throw new Error('DEMO_CLEANUP_MODEL_UNREGISTERED');
+    const record = snapshotPlainDataRecord(item.record, new Set([
+      'id', 'tenantId', 'demoBatchId', 'isDemoData',
+    ]));
+    if (!record || !requiredString(record.id) || record.id.length > 128) {
+      throw new TypeError('DEMO_CLEANUP_PREVIEW_RECORD_INVALID');
+    }
+    if (record.isDemoData !== true || !requiredString(record.tenantId) ||
+        !requiredString(record.demoBatchId)) {
+      throw new Error('DEMO_CLEANUP_PROVENANCE_REQUIRED');
+    }
+    if (record.tenantId !== request.expectedTenantId) {
+      throw new Error('DEMO_CLEANUP_TENANT_MISMATCH');
+    }
+    if (record.demoBatchId !== request.expectedBatchId) {
+      throw new Error('DEMO_CLEANUP_BATCH_MISMATCH');
+    }
+    const identity = item.model + ':' + record.id;
+    if (seen.has(identity)) throw new Error('DEMO_CLEANUP_DUPLICATE_TARGET');
+    seen.add(identity);
+
+    if (destructiveActions.has(entry.action)) {
+      const evaluation = evaluateDemoCleanupTarget({
+        model: item.model,
+        record,
+        expectedTenantId: request.expectedTenantId,
+        expectedBatchId: request.expectedBatchId,
+      });
+      if (evaluation.allowed !== true) throw new Error(evaluation.code);
+    }
+    return Object.freeze({
+      model: item.model,
+      recordId: record.id,
+      action: entry.action,
+    });
+  }).sort((a, b) => a.model.localeCompare(b.model) || a.recordId.localeCompare(b.recordId));
+
+  const actionCounts = Object.create(null);
+  for (const target of targets) actionCounts[target.action] = (actionCounts[target.action] ?? 0) + 1;
+  return Object.freeze({
+    mode: 'preview_only',
+    sideEffects: false,
+    executable: false,
+    tenantId: request.expectedTenantId,
+    demoBatchId: request.expectedBatchId,
+    suppliedRecordCount: targets.length,
+    actionCounts: Object.freeze({ ...actionCounts }),
+    targets: Object.freeze(targets),
+    coverage: 'caller_supplied_record_snapshot_only',
+    externalEvidenceInventoryRequired: true,
+    durableCleanupReceiptRequired: true,
+  });
+}
