@@ -112,7 +112,7 @@ export function computeDemoCleanupPlanFingerprint(input) {
     throw new TypeError('DEMO_CLEANUP_FINGERPRINT_INPUT_INVALID');
   }
   const targets = snapshotDenseArray(request.targets, 5000);
-  if (!targets || targets.length < 1) throw new TypeError('DEMO_CLEANUP_FINGERPRINT_TARGETS_INVALID');
+  if (!targets) throw new TypeError('DEMO_CLEANUP_FINGERPRINT_TARGETS_INVALID');
   const seen = new Set();
   const normalized = targets.map(raw => {
     const target = snapshotPlainDataRecord(raw, new Set(['model', 'recordId', 'action']));
