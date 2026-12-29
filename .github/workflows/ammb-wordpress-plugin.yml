@@ -99,3 +99,19 @@ jobs:
         run: wp-env --config=wp-env.json stop
         working-directory: integrations/wordpress
 
+  package-artifact:
+    name: Reproducible AMMB Connect release package
+    runs-on: ubuntu-latest
+    needs: [php-checks, wordpress-runtime]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Build and verify deterministic plugin ZIP
+        run: bash integrations/wordpress/package-ammb-connect.sh "$RUNNER_TEMP/ammb-connect.zip"
+      - name: Upload verified alpha package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ammb-connect-alpha-package
+          path: ${{ runner.temp }}/ammb-connect.zip
+          if-no-files-found: error
+          retention-days: 14
