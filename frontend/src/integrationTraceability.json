@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "20bd20aeedbb0478dd37b478dd53c6e919fc4141",
+  "purpose": "Evidence-backed map from current preview navigation and adjacent ecosystem surfaces to frontend lifecycle contracts and server policy/model artifacts. Presence is not operational integration.",
+  "global_gates": {
+    "authenticated_api_bootstrap": "NOT_ESTABLISHED",
+    "server_route_registration_graph": "NOT_ESTABLISHED",
+    "authenticated_browser_session": "NOT_CONNECTED_IN_PREVIEW",
+    "server_authoritative_tenant_role_chapter_scope": "REQUIRES_RUNTIME_VERIFICATION",
+    "consent_and_object_level_authorization": "REQUIRES_ROUTE_LEVEL_VERIFICATION",
+    "persisted_end_to_end_workflows": "NOT_ESTABLISHED",
+    "production_release": "NO-GO"
+  },
+  "navigation_areas": [
+    {
+      "label": "Overview",
+      "integration_state": "preview_only",
+      "frontend_contracts": [],
+      "server_evidence": [],
+      "missing_acceptance": [
+        "authenticated aggregate API",
+        "tenant-scoped dashboard data",
+        "loading/empty/error states",
+        "browser E2E"
+      ]
+    },
+    {
+      "label": "My profile",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "memberProfileLifecycle.mjs",
+        "memberConsentLedger.mjs",
+        "memberMediaLifecycle.mjs",
+        "memberBlockingLifecycle.mjs",
+        "dataRightsLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/Member.ts",
+        "models/ConsentRecord.ts",
+        "models/Block.ts",
+        "memberPrivacy.mjs",
+        "dataRightsLifecyclePolicy.mjs"
+      ],
+      "missing_acceptance": [
+        "authenticated member ownership checks",
+        "field-level consent enforcement",
+        "media storage/scanning lifecycle",
+        "data-rights API and erasure runtime"
+      ]
+    },
+    {
+      "label": "Discover",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "countries.mjs",
+        "discoveryPreferences.mjs",
+        "discoveryEligibilityPolicy.mjs",
+        "savedSearchLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/Member.ts",
+        "models/SavedSearch.ts"
+      ],
+      "missing_acceptance": [
+        "server-side eligibility and consent filtering",
+        "tenant/chapter scoped search API",
+        "persisted preference synchronization",
+        "negative authorization tests"
+      ]
+    },
+    {
+      "label": "Introductions",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "introductionLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/Introduction.ts"
+      ],
+      "missing_acceptance": [
+        "authenticated introduction routes",
+        "participant ownership and state transition enforcement",
+        "transactional notifications and audit events"
+      ]
+    },
+    {
+      "label": "Wali & family",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "waliConsentLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/WaliRelationship.ts",
+        "models/ConsentRecord.ts"
+      ],
+      "missing_acceptance": [
+        "invitation and identity binding",
+        "consent grant/revocation API",
+        "step-up and supervised communication authorization"
+      ]
+    },
+    {
+      "label": "Verification",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "verificationCaseLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/VerificationCase.ts"
+      ],
+      "missing_acceptance": [
+        "provider and reviewer routes",
+        "evidence upload/scanning/retention",
+        "reviewer authorization and appeal transitions"
+      ]
+    },
+    {
+      "label": "Reports",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "safetyCaseLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/Report.ts",
+        "models/ModerationCase.ts",
+        "models/ModerationEvidence.ts"
+      ],
+      "missing_acceptance": [
+        "report submission API",
+        "evidence access controls",
+        "case ownership, retention and escalation E2E"
+      ]
+    },
+    {
+      "label": "Services",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "chapterServiceDirectoryLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/Chapter.ts",
+        "models/Appointment.ts"
+      ],
+      "missing_acceptance": [
+        "provider directory persistence and moderation",
+        "booking/appointment API",
+        "provider permissions and tenant/chapter scope"
+      ]
+    },
+    {
+      "label": "Chapters",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "chapterMembershipLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/Chapter.ts",
+        "tenantScope.mjs"
+      ],
+      "missing_acceptance": [
+        "chapter discovery/membership routes",
+        "membership approval and role policy",
+        "cross-tenant negative E2E"
+      ]
+    },
+    {
+      "label": "Events",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "chapterEventLifecycle.mjs",
+        "eventAttendanceLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/Event.ts",
+        "models/Chapter.ts"
+      ],
+      "missing_acceptance": [
+        "event CRUD and attendance routes",
+        "capacity/idempotency enforcement",
+        "tenant-scoped notifications and audit"
+      ]
+    },
+    {
+      "label": "Notifications",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "notificationOutboxLifecycle.mjs",
+        "notificationPreferenceLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/NotificationOutbox.ts",
+        "models/NotificationPreference.ts",
+        "notificationOutboxLifecyclePolicy.mjs",
+        "notificationOutboxWorkerPolicy.mjs"
+      ],
+      "missing_acceptance": [
+        "authenticated preference API",
+        "durable worker and provider adapters",
+        "replica-set retry/lease/crash tests",
+        "delivery status and privacy controls"
+      ]
+    },
+    {
+      "label": "MAC",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "deploymentProviderContract.mjs",
+        "tenantLifecycle.mjs",
+        "tenantStaffAccessLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/Tenant.ts",
+        "tenantScope.mjs"
+      ],
+      "missing_acceptance": [
+        "MAC source and vault contract recovery",
+        "write-only secret provisioning",
+        "provider adapters and environment sync",
+        "release approval and rollback E2E"
+      ]
+    },
+    {
+      "label": "MAD",
+      "integration_state": "policy_and_model_foundations_only",
+      "frontend_contracts": [
+        "membershipEntitlementLifecycle.mjs",
+        "invoiceReconciliationLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "financeLedgerPolicy.mjs",
+        "demoDataCleanupInventoryPolicy.mjs"
+      ],
+      "missing_acceptance": [
+        "complete demo-data lifecycle UI/API",
+        "reversible enable/disable/hide controls",
+        "guarded deletion and audit",
+        "billing entitlement runtime and reconciliation"
+      ]
+    },
+    {
+      "label": "Audit trail",
+      "integration_state": "policy_and_model_foundations_only",
+      "frontend_contracts": [],
+      "server_evidence": [
+        "models/AuditLog.ts",
+        "auditLogIntegrityPolicy.mjs",
+        "appendOnlyRecordPolicy.mjs"
+      ],
+      "missing_acceptance": [
+        "complete mutation call-site inventory",
+        "atomic mutation/audit/outbox coupling",
+        "tamper-evidence verification API",
+        "operator access and replica-set failure tests"
+      ]
+    },
+    {
+      "label": "Platform settings",
+      "integration_state": "preview_only",
+      "frontend_contracts": [
+        "tenantLifecycle.mjs",
+        "tenantStaffAccessLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/Tenant.ts",
+        "tenantScope.mjs"
+      ],
+      "missing_acceptance": [
+        "authenticated settings routes",
+        "step-up and least-privilege policy",
+        "validated configuration persistence and audit"
+      ]
+    },
+    {
+      "label": "Moderation",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "safetyCaseLifecycle.mjs",
+        "supportCaseLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "models/ModerationCase.ts",
+        "models/ModerationEvidence.ts",
+        "models/ModerationAppeal.ts"
+      ],
+      "missing_acceptance": [
+        "moderation queue and action APIs",
+        "evidence chain of custody",
+        "appeal separation of duties",
+        "retention and reviewer audit E2E"
+      ]
+    },
+    {
+      "label": "Help & support",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "supportCaseLifecycle.mjs"
+      ],
+      "server_evidence": [],
+      "missing_acceptance": [
+        "authenticated support case API",
+        "safe attachment and redaction lifecycle",
+        "tenant-scoped agent handoff and audit"
+      ]
+    }
+  ],
+  "adjacent_ecosystem_surfaces": [
+    {
+      "name": "Autonomous AI agent workspace",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "agentExecutionLifecycle.mjs",
+        "agentPolicyContract.mjs"
+      ],
+      "server_evidence": [],
+      "missing_acceptance": [
+        "authenticated agent session/task APIs",
+        "tool permission and approval runtime",
+        "memory consent and source citations",
+        "human handoff, usage controls and admin observability"
+      ]
+    },
+    {
+      "name": "Developer Platform",
+      "integration_state": "policy_foundations_only",
+      "frontend_contracts": [],
+      "server_evidence": [
+        "developerApplicationPolicy.mjs",
+        "developerOAuthPkcePolicy.mjs"
+      ],
+      "missing_acceptance": [
+        "developer portal and team persistence",
+        "OAuth credential lifecycle",
+        "sandbox, quotas, SDK and app review",
+        "webhook delivery and operational monitoring"
+      ]
+    },
+    {
+      "name": "WooCommerce / WordPress",
+      "integration_state": "policy_foundations_only",
+      "frontend_contracts": [
+        "providerWebhookInboxLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "woocommerceWebhookSecurityPolicy.mjs"
+      ],
+      "missing_acceptance": [
+        "installable plugin end-to-end lifecycle",
+        "store identity/tenant binding",
+        "durable signed webhook inbox/outbox",
+        "credential rotation and compatibility E2E"
+      ]
+    },
+    {
+      "name": "Billing and entitlements",
+      "integration_state": "client_lifecycle_contract_only",
+      "frontend_contracts": [
+        "membershipEntitlementLifecycle.mjs",
+        "invoiceReconciliationLifecycle.mjs"
+      ],
+      "server_evidence": [
+        "financeLedgerPolicy.mjs"
+      ],
+      "missing_acceptance": [
+        "payment provider integration",
+        "subscription and refund APIs",
+        "ledger-backed reconciliation",
+        "jurisdictional tax and entitlement acceptance"
+      ]
+    }
+  ],
+  "interpretation": "All listed surfaces remain non-production until the corresponding authenticated routes, server-side authorization, persistence, operational workers/providers and acceptance tests are demonstrated. A client lifecycle module, model, policy or unit test alone does not satisfy those gates."
+}
