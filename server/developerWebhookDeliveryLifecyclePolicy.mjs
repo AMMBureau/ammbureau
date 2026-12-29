@@ -48,8 +48,13 @@ export function evaluateDeveloperWebhookDeliveryTransition(input) {
     return Object.freeze({ accepted: true, nextState: "cancelled", attemptCount: a.attemptCount, persistenceMustBeAtomic: true });
   }
   if (a.outcome === "claim") {
-    if (!["queued", "retry_wait"].includes(a.state)) return deny("not_claimable_state");
-    if (a.nextAttemptAtSeconds !== null && a.nextAttemptAtSeconds > a.nowSeconds) return deny("retry_not_due");
+    const reclaimExpiredLease = a.state === "processing" &&
+      a.leaseUntilSeconds !== null && a.leaseUntilSeconds <= a.nowSeconds;
+    if (!["queued", "retry_wait"].includes(a.state) && !reclaimExpiredLease) {
+      return deny(a.state === "processing" ? "active_lease" : "not_claimable_state");
+    }
+    if (["queued", "retry_wait"].includes(a.state) &&
+        a.nextAttemptAtSeconds !== null && a.nextAttemptAtSeconds > a.nowSeconds) return deny("retry_not_due");
     if (a.attemptCount >= a.maxAttempts) {
       return Object.freeze({ accepted: true, nextState: "dead_letter", attemptCount: a.attemptCount, reason: "attempt_limit_reached", persistenceMustBeAtomic: true });
     }
