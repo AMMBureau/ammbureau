@@ -33,6 +33,10 @@ export function transitionMemberConsent(record, command, actor, context = {}) {
   scope(record, actor);
   if (!STATUSES.has(record.status)) throw new Error("INVALID_CONSENT_STATUS");
   audit(context);
+  const currentVersion = record.version ?? 0;
+  if (!Number.isSafeInteger(currentVersion) || currentVersion < 0) throw new Error("INVALID_CONSENT_VERSION");
+  if (!Number.isSafeInteger(command.expectedVersion) || command.expectedVersion < 0) throw new Error("EXPECTED_CONSENT_VERSION_REQUIRED");
+  if (command.expectedVersion !== currentVersion) throw new Error("CONSENT_VERSION_CONFLICT");
   if (context.now === undefined) throw new TypeError("CONSENT_NOW_REQUIRED");
   const now = timestamp(context.now, "now");
   const next = { ...record, updatedAt: now, lastAuditEventId: context.auditEventId };
@@ -46,11 +50,9 @@ export function transitionMemberConsent(record, command, actor, context = {}) {
       if (!BASES.has(command.legalBasis)) throw new Error("INVALID_LAWFUL_BASIS");
       if (command.specialCategory === true && !["consent", "vital-interests", "legal-obligation", "public-task"].includes(command.specialCategoryCondition)) throw new Error("SPECIAL_CATEGORY_CONDITION_REQUIRED");
       if (command.legalBasis === "consent" && command.explicitConsent !== true) throw new Error("EXPLICIT_CONSENT_REQUIRED");
-      if (record.version !== undefined && (!Number.isSafeInteger(record.version) || record.version < 0)) throw new Error("INVALID_CONSENT_VERSION");
       next.status = "active"; next.purpose = command.purpose; next.legalBasis = command.legalBasis;
       next.noticeVersion = command.noticeVersion; next.policyVersion = command.policyVersion;
       next.evidenceRef = command.evidenceRef; next.grantedAt = now;
-      next.version = (record.version ?? 0) + 1;
       next.withdrawnAt = null; next.expiresAt = command.expiresAt ?? null;
       if (next.expiresAt !== null) {
         timestamp(next.expiresAt, "consent_expiry");
@@ -82,6 +84,7 @@ export function transitionMemberConsent(record, command, actor, context = {}) {
       next.status = "superseded"; next.supersededAt = now; next.replacementConsentId = command.replacementConsentId; break;
     default: throw new Error("UNKNOWN_CONSENT_COMMAND");
   }
+  next.version = currentVersion + 1;
   return next;
 }
 export function isConsentActive(record, now) {
