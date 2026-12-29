@@ -27,6 +27,9 @@ test("persistent journal schema is tenant-scoped, immutable and idempotency cons
   assert.match(source, /tenantIsolationPlugin/);
   assert.match(source, /assertBalancedJournal/);
   assert.match(source, /idempotencyKey/);
+  assert.match(source, /payloadHash/);
+  assert.match(source, /ledgerMode:.*shadow/);
+  assert.match(source, /effectiveAt/);
   assert.match(source, /tenantId: 1, journalId: 1.*unique: true/);
   assert.match(source, /tenantId: 1, idempotencyKey: 1.*unique: true/);
   assert.match(source, /pre\('save'.*FINANCE_JOURNAL_APPEND_ONLY/s);
