@@ -46,12 +46,11 @@ function canonicalPayloadHash(value) {
     journalId: value.journalId,
     effectiveAt: value.effectiveAt,
     currency: value.currency,
-    lines: [...value.lines].sort((a, b) =>
-      [a.accountCode, a.fundClass, a.side, a.amountMinor]
-        .join("\u0000").localeCompare(
-          [b.accountCode, b.fundClass, b.side, b.amountMinor].join("\u0000")
-        )
-    ),
+    lines: [...value.lines].sort((a, b) => {
+      const left = JSON.stringify([a.accountCode, a.fundClass, a.side, a.amountMinor]);
+      const right = JSON.stringify([b.accountCode, b.fundClass, b.side, b.amountMinor]);
+      return left < right ? -1 : left > right ? 1 : 0;
+    }),
     sourceType: value.sourceType,
     sourceId: value.sourceId,
     reversalOfJournalId: value.reversalOfJournalId ?? null,
