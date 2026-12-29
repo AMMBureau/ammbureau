@@ -45,8 +45,12 @@ function canonicalDate(value) {
   }
   return new Date(milliseconds);
 }
-function duplicateResult(deliveryId, dedupeKey) {
-  return Object.freeze({ accepted: true, duplicate: true, deliveryId, dedupeKey });
+function duplicateResult(existing, delivery) {
+  if (!existing || existing.bodySha256 !== delivery.bodySha256 ||
+      existing.storeId !== delivery.storeId || existing.topic !== delivery.topic) {
+    throw new Error("WOOCOMMERCE_WEBHOOK_DELIVERY_ID_COLLISION");
+  }
+  return Object.freeze({ accepted: true, duplicate: true, deliveryId: delivery.deliveryId, dedupeKey: delivery.dedupeKey });
 }
 
 /**
@@ -90,7 +94,7 @@ export async function receiveWooCommerceWebhook(input, dependencies) {
 
   const existing = await deps.runWithTenant(scope, () =>
     deps.WooCommerceWebhookReceipt.findOne({ tenantId: scope.tenantId, dedupeKey: delivery.dedupeKey }));
-  if (existing) return duplicateResult(delivery.deliveryId, delivery.dedupeKey);
+  if (existing) return duplicateResult(existing, delivery);
 
   const encryptedPayloadRef = await deps.persistEncryptedPayload({
     tenantId: scope.tenantId,
@@ -160,7 +164,7 @@ export async function receiveWooCommerceWebhook(input, dependencies) {
     if (error && typeof error === "object" && error.code === 11000) {
       const duplicate = await deps.runWithTenant(scope, () =>
         deps.WooCommerceWebhookReceipt.findOne({ tenantId: scope.tenantId, dedupeKey: delivery.dedupeKey }));
-      if (duplicate) return duplicateResult(delivery.deliveryId, delivery.dedupeKey);
+      if (duplicate) return duplicateResult(duplicate, delivery);
     }
     throw error;
   }
