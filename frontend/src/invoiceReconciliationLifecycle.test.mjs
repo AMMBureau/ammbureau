@@ -9,6 +9,12 @@ test("issue, capture, partial refund and full refund reconcile integer minor uni
   const paid = step(open, "payment-captured", { amountMinor: 10000, currency: "EUR", transactionRef: "txn-1" });
   assert.equal(paid.status, "paid");
   assert.deepEqual(invoiceBalance(paid), { outstandingMinor: 0, refundableMinor: 10000 });
+  assert.throws(() => invoiceBalance({ totalMinor: "10000", paidMinor: 0, refundedMinor: 0 }), /INVALID_TOTAL_MINOR/);
+  assert.throws(() => invoiceBalance({ totalMinor: 10000, paidMinor: 10001, refundedMinor: 0 }), /INVALID_INVOICE_BALANCE/);
+  let getterCalls = 0;
+  const hostileBalance = Object.defineProperty({ totalMinor: 10000, paidMinor: 0, refundedMinor: 0 }, "totalMinor", { enumerable: true, get() { getterCalls += 1; return 10000; } });
+  assert.throws(() => invoiceBalance(hostileBalance), /ACCESSOR_INVOICE_BALANCE_REJECTED/);
+  assert.equal(getterCalls, 0);
   const partial = step(paid, "refund-issued", { amountMinor: 2500, refundRef: "refund-1" });
   assert.equal(partial.status, "partially_refunded");
   const full = step(partial, "refund-issued", { amountMinor: 7500, refundRef: "refund-2" });
