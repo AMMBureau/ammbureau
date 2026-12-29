@@ -12,7 +12,9 @@ on:
       - "server/fmpPackageCatalogue.mjs"
       - "server/fmpPackageCatalogue.test.mjs"
       - "server/fmpConnectedDomainPolicy.mjs"
-      - "server/fmpConnectedDomainPolicy.test.mjs"
+      - "server/fmpConnectedDomainPolicy.test.mjs server/financeLedgerCorrectionPolicy.test.mjs"
+      - "server/financeLedgerCorrectionPolicy.mjs"
+      - "server/financeLedgerCorrectionPolicy.test.mjs"
       - ".github/workflows/fmp-policy-tests.yml"
   pull_request:
     paths:
