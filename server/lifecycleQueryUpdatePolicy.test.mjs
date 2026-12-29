@@ -3,11 +3,14 @@ import assert from "node:assert/strict";
 import { assertNoDataRightsLifecycleQueryUpdate, assertNoLegalHoldLifecycleQueryUpdate, assertNoMemberLifecycleQueryUpdate, assertNoNotificationPreferenceQueryUpdate, assertNoReportLifecycleQueryUpdate } from "./lifecycleQueryUpdatePolicy.mjs";
 
 test("allows unrelated data-rights metadata updates", () => {
-  assert.equal(assertNoDataRightsLifecycleQueryUpdate({ $set: { reason: "member request", resolutionNote: "review pending" } }), true);
+  assert.equal(assertNoDataRightsLifecycleQueryUpdate({ $set: { reason: "member request" } }), true);
 });
 
 test("blocks direct and dotted data-rights lifecycle mutations across operators", () => {
   for (const update of [
+    { $set: { accountId: "subject" } },
+    { $set: { requestType: "account_deletion" } },
+    { $set: { resolutionNote: "review complete" } },
     { $set: { status: "approved" } },
     { $unset: { reviewedBy: 1 } },
     { $inc: { completedAt: 1 } },

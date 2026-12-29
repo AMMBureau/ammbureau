@@ -5,7 +5,7 @@ import { assertDataRightsLifecycle } from '../dataRightsLifecyclePolicy.mjs';
 import { assertNoDataRightsLifecycleQueryUpdate } from '../lifecycleQueryUpdatePolicy.mjs';
 const DataRightsRequestSchema = new Schema({
   accountId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, index: true, immutable: true },
-  requestType: { type: String, enum: ['access_export', 'account_deletion'], required: true },
+  requestType: { type: String, immutable: true, enum: ['access_export', 'account_deletion'], required: true },
   status: { type: String, enum: ['pending', 'in_review', 'approved', 'rejected', 'completed', 'cancelled'], default: 'pending', index: true },
   reason: { type: String, maxlength: 1000 }, resolutionNote: { type: String, maxlength: 1000 },
   reviewedBy: { type: Schema.Types.ObjectId, ref: 'Account' }, reviewedAt: Date,
