@@ -41,7 +41,7 @@ test("requires governance, counterparty signature and state evidence at the appr
     fromState: "approved", toState: "signed", governanceDecisionId: "decision-1",
   })), /COUNTERPARTY_SIGNATURE_REQUIRED/);
   assert.throws(() => assertFmpAgreementTransition(transition({
-    fromState: "signed", toState: "active", governanceDecisionId: "decision-1',
+    fromState: "signed", toState: "active", governanceDecisionId: "decision-1",
   })), /STATE_EVIDENCE_REQUIRED/);
 });
 
