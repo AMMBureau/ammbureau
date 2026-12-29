@@ -38,3 +38,12 @@ Verified existing protections include pure-policy rejection of self-review and t
 The WooCommerce plugin remains local-only. A pure webhook signature policy is not a webhook receiver, durable replay/idempotency system or event-processing runtime. Remaining dependencies include authenticated Developer Platform applications, MAC vault provisioning and rotation, durable inbox/outbox, tenant-safe event processing, privacy/consent and cross-border enforcement, and end-to-end recovery tests.
 
 No credentials or secret values were added to the repository. No live store, payment, order/customer sync, Telegram or production deployment was enabled. Production remains **NO-GO** pending full runtime, security, privacy, operational and release acceptance.
+
+
+## Round705 — webhook lease-token fencing
+
+- PR: pending CI
+- Source: `frontend/src/providerWebhookInboxLifecycle.mjs`
+- Regression coverage: `frontend/src/providerWebhookInboxLifecycle.test.mjs`
+
+Expired processing-lease reclamation now rejects reuse of the previous lease identifier. A stale worker holding an old token must not be able to complete or retry work after a reclaim using that same token. The server persistence layer still must perform lease compare-and-set/fencing atomically; this pure lifecycle guard is not a distributed lock or durable worker implementation.
