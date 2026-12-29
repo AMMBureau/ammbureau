@@ -5,7 +5,7 @@ const context = { now: "2026-12-20T12:00:00.000Z", auditEventId: "audit-1" };
 const member = { id: "member-1", tenantId: "tenant-1", role: "member" };
 const reviewer = { id: "reviewer-1", tenantId: "tenant-1", role: "profile-reviewer" };
 const base = () => ({ id: "profile-1", tenantId: "tenant-1", memberId: "member-1", status: "draft", visibility: "private", version: 1 });
-const step = (profile, type, command = {}, actor = member, extra = {}) => transitionMemberProfile(profile, { type, ...command }, actor, { ...context, ...extra });
+const step = (profile, type, command = {}, actor = member, extra = {}) => transitionMemberProfile(profile, { type, expectedVersion: profile.version ?? 0, ...command }, actor, { ...context, ...extra });
 test("profile edit, review, publication and visibility require consent and verification", () => {
   const saved = step(base(), "save-draft", { changedFields: ["biography", "languages"] });
   const submitted = step(saved, "submit-review", {}, member, { requiredFieldsComplete: true, ageAndIdentityVerified: true, memberConsentActive: true });
@@ -64,7 +64,7 @@ test("member profile transitions require explicit caller time", () => {
     /MEMBER_PROFILE_NOW_REQUIRED/,
   );
   const first = step(base(), "save-draft", { changedFields: ["biography"] });
-  const second = transitionMemberProfile(base(), { type: "save-draft", changedFields: ["biography"] }, member, {
+  const second = transitionMemberProfile(base(), { type: "save-draft", changedFields: ["biography"], expectedVersion: 1 }, member, {
     now: new Date(context.now).toISOString(), auditEventId: "audit-1",
   });
   assert.deepEqual(first, second);
@@ -81,4 +81,16 @@ test("member profile snapshots every trust-boundary record before reading fields
   });
   assert.throws(() => transitionMemberProfile(base(), { type: "save-draft", changedFields: ["biography"] }, member, hostileContext), /ACCESSOR_MEMBER_PROFILE_CONTEXT_REJECTED/);
   assert.equal(calls, 0);
+});
+
+
+test("profile mutations require the observed version and reject stale writes", () => {
+  const current = base();
+  assert.throws(() => transitionMemberProfile(current, { type: "save-draft", changedFields: ["biography"] }, member, context), /EXPECTED_PROFILE_VERSION_REQUIRED/);
+  assert.throws(() => transitionMemberProfile(current, { type: "save-draft", changedFields: ["biography"], expectedVersion: 2 }, member, context), /PROFILE_VERSION_CONFLICT/);
+  const next = step(current, "save-draft", { changedFields: ["biography"] });
+  assert.equal(next.version, 2);
+  assert.equal(current.version, 1);
+  const paused = step({ ...next, status: "published", visibility: "members" }, "pause", { reasonCode: "MEMBER_REQUEST" });
+  assert.equal(paused.version, 3);
 });
