@@ -19,7 +19,7 @@ const event = (overrides = {}) => ({
 test("builds tenant/provider/endpoint/event-scoped replay claim with bounded retention", () => {
   const claim = buildDeveloperWebhookReplayClaim(event());
   assert.equal(claim.tenantId, "tenant-a");
-  assert.equal(claim.expiresAtSeconds, 1_800_000_000 + 604_800);
+  assert.equal(claim.expiresAt.getTime(), (1_800_000_000 + 604_800) * 1000);
   assert.match(claim.payloadSha256, /^[a-f0-9]{64}$/);
   assert.equal(claim.claimState, "claimed");
   assert.equal(Object.hasOwn(claim, "rawBody"), false);
@@ -67,5 +67,5 @@ test("rejects accessors without invoking them and exposes defensive index specs"
   const second = getDeveloperWebhookReplayIndexSpecs();
   assert.equal(second[0].key.tenantId, 1);
   assert.equal(second[0].unique, true);
-  assert.equal(second[1].expireAfterSeconds, 0);
+  assert.equal(second[1].key.expiresAt, 1);\n  assert.equal(second[1].expireAfterSeconds, 0);
 });
