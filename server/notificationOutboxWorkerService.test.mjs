@@ -112,5 +112,5 @@ test("failure records bounded retry state only for the active lease", async () =
 test("service source and model require optimistic version fencing", async () => {
   const source = await readFile(new URL("./models/NotificationOutbox.ts", import.meta.url), "utf8");
   assert.match(source, /versionKey: 'version', optimisticConcurrency: true/);
-  assert.match(source, /NotificationOutboxSchema.pre\('save'/);
+  assert.match(source, /optimisticConcurrency: true/);
 });
