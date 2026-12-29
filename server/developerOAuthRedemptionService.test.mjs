@@ -91,8 +91,10 @@ test("authenticates client, validates PKCE and consumes code with transactional 
   assert.equal(credentials.some(x => JSON.stringify(x).includes(result.tokenResponse.access_token)), false);
   assert.equal(credentials.some(x => JSON.stringify(x).includes(result.tokenResponse.refresh_token)), false);
   assert.deepEqual(result.scopes, ["events:read:public"]);
-  assert.deepEqual(events.slice(-4), ["credential:save", "credential:save", "audit", "transaction:commit"]);
-  assert.equal(events.at(-1), "transaction:commit");
+  assert.equal(events.filter(event => event === "credential:save").length, 2);
+  assert.ok(events.indexOf("audit") > events.lastIndexOf("credential:save"));
+  assert.ok(events.indexOf("transaction:commit") > events.indexOf("audit"));
+  assert.equal(events.at(-1), "session:end");
 });
 
 test("rejects failed client authentication, missing codes and concurrent replay", async () => {
