@@ -24,7 +24,7 @@ const DemoCleanupReceiptSchema = new Schema({
   receiptHash: { type: String, required: true, immutable: true, match: /^[a-f0-9]{64}$/ },
   actorId: { type: Schema.Types.ObjectId, ref: 'Account', required: true, immutable: true },
   completedAt: { type: Date, required: true, immutable: true },
-  outcomeCount: { type: Number, required: true, immutable: true, min: 0, max: 5000, validate: Number.isSafeInteger },
+  outcomeCount: { type: Number, required: true, immutable: true, min: 1, max: 5000, validate: Number.isSafeInteger },
   outcomes: { type: [CleanupOutcomeSchema], required: true, immutable: true },
   appendOnly: { type: Boolean, required: true, immutable: true, enum: [true], default: true },
   rawPayloadsIncluded: { type: Boolean, required: true, immutable: true, enum: [false], default: false },
