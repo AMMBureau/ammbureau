@@ -26,6 +26,10 @@ export function updateNotificationPreference(record, command, actor, context = {
   text(actor.id, "actor_id"); text(actor.tenantId, "actor_tenant_id");
   if (actor.tenantId !== record.tenantId) throw new Error("TENANT_SCOPE_MISMATCH");
   if (actor.id !== record.memberId) throw new Error("PREFERENCE_OWNER_REQUIRED");
+  const currentVersion = record.version ?? 0;
+  if (!Number.isSafeInteger(currentVersion) || currentVersion < 0) throw new Error("INVALID_PREFERENCE_VERSION");
+  if (!Number.isSafeInteger(command.expectedVersion) || command.expectedVersion < 0) throw new Error("EXPECTED_PREFERENCE_VERSION_REQUIRED");
+  if (command.expectedVersion !== currentVersion) throw new Error("PREFERENCE_VERSION_CONFLICT");
   if (!CATEGORIES.has(command.category)) throw new Error("INVALID_NOTIFICATION_CATEGORY");
   if (!CHANNELS.has(command.channel)) throw new Error("INVALID_NOTIFICATION_CHANNEL");
   if (typeof command.enabled !== "boolean") throw new TypeError("INVALID_ENABLED_VALUE");
@@ -41,6 +45,7 @@ export function updateNotificationPreference(record, command, actor, context = {
   const now = timestamp(context.now);
   return {
     ...record,
+    version: currentVersion + 1,
     channelsByCategory: { ...channels, [command.category]: categoryPrefs },
     updatedAt: now,
     lastAuditEventId: context.auditEventId,

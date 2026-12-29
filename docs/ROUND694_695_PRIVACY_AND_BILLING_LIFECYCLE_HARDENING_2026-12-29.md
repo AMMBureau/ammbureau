@@ -48,3 +48,12 @@ The balance helper no longer treats a missing `totalMinor` property as a legitim
 - Tests: `frontend/src/memberConsentLedger.test.mjs`
 
 Every consent mutation now requires the caller to submit the version it read. A stale expected version fails with `CONSENT_VERSION_CONFLICT`; every successful grant, withdrawal, expiry or supersession increments the version. The policy returns a candidate state only: the persistence service must still commit it with an atomic compare-and-set on tenant and consent-record identity. This does not replace authenticated authorization, durable audit/outbox coupling or jurisdiction-specific lawful-basis review.
+
+
+## Round708 — notification preference optimistic concurrency
+
+- PR: pending CI
+- Source: `frontend/src/notificationPreferenceLifecycle.mjs`
+- Tests: `frontend/src/notificationPreferenceLifecycle.test.mjs`
+
+Notification preference mutations now require the record version read by the caller. Stale expected versions fail closed, and each successful mutation increments the version. Essential billing, security, safety and legal categories continue to require at least one enabled channel. The persistence service must atomically compare-and-set tenant, preference record identity and version; this pure policy does not provide durable storage or notification delivery.
