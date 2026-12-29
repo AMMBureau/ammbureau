@@ -22,7 +22,7 @@ test("calculates a reproducible Actual/365 Fixed annualized shadow rate", () => 
   assert.equal(result.baseDate, "2025-01-01");
   assert.equal(result.terminalDate, "2026-01-01");
   assert.equal(result.cashFlowCount, 2);
-  assert.equal(result, calculateSyntheticXirrShadow(scenario()));
+  assert.deepEqual(result, calculateSyntheticXirrShadow(scenario()));
 });
 
 test("is independent of cash-flow input order", () => {
