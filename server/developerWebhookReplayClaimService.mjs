@@ -80,7 +80,7 @@ export async function claimDeveloperWebhookDelivery(input, dependencies) {
       },
       notifications: [],
       webhookOutboxRecords: [{
-        deliveryId: args.tenantScope.tenantId + ":" + args.providerId + ":" + args.endpointId + ":" + args.eventId,
+        deliveryId: scope.tenantId + ":" + args.providerId + ":" + args.endpointId + ":" + args.eventId,
         providerId: args.providerId,
         endpointId: args.endpointId,
         eventId: args.eventId,
