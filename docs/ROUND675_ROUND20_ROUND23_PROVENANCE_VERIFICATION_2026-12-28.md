@@ -75,3 +75,15 @@ All three files match the patch manifest's exact size and SHA-256. The Round20 `
 | Production release | **NO-GO** |
 
 No secrets, credentials, member data, external services or production systems were accessed or changed in this verification.
+
+
+## Round23 offline verification rerun (28 December 2026)
+
+The extracted Round23 candidate was tested in an isolated working directory using Node.js v22.16.0 and npm 10.9.2:
+
+- `npm run test:offline`: **246 passed, 0 failed, 0 skipped**.
+- JavaScript syntax checks: **71 files checked, 0 failures**.
+- `npm run build`: **BLOCKED**, exit 2; TypeScript reports `TS2688: Cannot find type definition file for 'vite/client'`.
+- `npm run runtime:preflight`: **0/15 passed, 15 blocked**. Project-local Vite, TypeScript, React, React DOM, Express, Mongoose, Vitest and tsx are absent; supported dependency lockfile is absent; Docker, Podman, mongod, mongosh and ClamAV are unavailable; npm registry DNS returned `ECONNREFUSED`.
+
+The 246 passing tests are candidate-local offline contract/security tests only. They do not prove TypeScript compilation, production bundling, API startup, database behavior, HTTP runtime security, provider delivery, browser E2E or production readiness. The build and runtime blockers remain open and are not waived by the offline test result.
