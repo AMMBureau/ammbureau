@@ -94,6 +94,8 @@ jobs:
         run: node --test server/developerOAuthRefreshRotationPolicy.test.mjs
       - name: Verify FMP controlled period-close readiness policy
         run: node --test server/financePeriodCloseReadinessPolicy.test.mjs
+      - name: Verify FMP controlled payout release readiness policy
+        run: node --test server/financePayoutReleaseReadinessPolicy.test.mjs
       - name: Verify MAD append-only cleanup receipt policy
         run: node --test server/demoDataCleanupReceiptPolicy.test.mjs
       - name: Verify synthetic-only deterministic FMP ROI shadow calculations
