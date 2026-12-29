@@ -39,3 +39,12 @@ Production remains NO-GO until the authenticated runtime, data persistence, tena
 - Tests: `frontend/src/invoiceReconciliationLifecycle.test.mjs`
 
 The balance helper no longer treats a missing `totalMinor` property as a legitimate zero-value invoice. It now requires an explicit total and continues to validate safe integer minor units and paid/refunded bounds. Missing optional paid/refunded amounts still default to zero for a newly issued invoice. This is a pure reporting contract; it does not post journals, process payments or move funds.
+
+
+## Round707 — consent optimistic concurrency
+
+- PR: pending CI
+- Source: `frontend/src/memberConsentLedger.mjs`
+- Tests: `frontend/src/memberConsentLedger.test.mjs`
+
+Every consent mutation now requires the caller to submit the version it read. A stale expected version fails with `CONSENT_VERSION_CONFLICT`; every successful grant, withdrawal, expiry or supersession increments the version. The policy returns a candidate state only: the persistence service must still commit it with an atomic compare-and-set on tenant and consent-record identity. This does not replace authenticated authorization, durable audit/outbox coupling or jurisdiction-specific lawful-basis review.
