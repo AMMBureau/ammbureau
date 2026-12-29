@@ -1,7 +1,7 @@
 # Round756 — Developer Platform OAuth refresh rotation and reuse policy
 
 **Date:** 29 December 2026  
-**Status:** Pure refresh-rotation decision policy implemented; live token rotation and revocation are not implemented.
+**Status:** Pure refresh-rotation decision policy implemented and lifecycle-state consistency hardened; live token rotation and revocation are not implemented.
 
 ## Implemented
 
@@ -18,3 +18,7 @@
 This policy does not look up tokens, mint credentials, atomically consume a refresh token, persist replacement credentials, revoke a family, authenticate an OAuth client, or return an OAuth token response. Its decisions are safe only when the caller has already authenticated the client and performed a tenant-scoped lookup by a cryptographic token hash.
 
 Production implementation requires: a tenant/client/family-bound token-family schema; unique token-hash index; atomic transaction that consumes the old refresh token and persists the replacement access/refresh hashes; CAS on rotation counter and unconsumed state; transactionally revoke all family members on reuse; replay-safe response handling; client authentication and grant revalidation; scope intersection with current client/user grants; concurrency tests for simultaneous refresh requests and old-token reuse; audit evidence without raw tokens; retention/TTL handling; and end-to-end tests. Until these gates pass, Developer Platform OAuth token issuance/refresh/revocation remains non-operational and must not be exposed as a live endpoint.
+
+## Round773 state-integrity correction
+
+The evaluator now requires the persisted lifecycle status to agree with consumption/revocation timestamps. An active credential must be unconsumed and unrevoked; a consumed credential must carry a consumption timestamp; a revoked credential must carry a revocation timestamp. A consumed token may subsequently be revoked as part of family-wide reuse response, so the model now permits the combined consumed-plus-revoked evidence with final status `revoked`. Inconsistent combinations fail closed. This remains a pure policy/model validation change and does not implement transactional refresh execution.
