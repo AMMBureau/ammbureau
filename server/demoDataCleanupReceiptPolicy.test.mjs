@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { computeDemoCleanupPlanFingerprint } from "./demoDataCleanupInventoryPolicy.mjs";
 import {
   buildDemoCleanupReceipt,
   getDemoCleanupReceiptPolicy,
@@ -22,7 +23,7 @@ const outcomes = [
 const input = (overrides = {}) => ({
   tenantId: "tenant-a",
   batchId: "batch-1",
-  planFingerprint: "a".repeat(64),
+  planFingerprint: computeDemoCleanupPlanFingerprint({ tenantId: "tenant-a", batchId: "batch-1", targets: plannedTargets }),
   idempotencyKey: "cleanup-tenant-a-batch-1",
   actorId: "operator-1",
   completedAt: "2026-12-29T20:00:00.000Z",
@@ -107,4 +108,19 @@ test("rejects non-string and coercion-bearing outcome identities before key cons
   assert.throws(() => buildDemoCleanupReceipt(input({
     outcomes: outcomes.map(item => item.model === "Member" ? { ...item, model: 42 } : item),
   })), /OUTCOME_INVALID/);
+});
+
+test("receipt rejects a valid-shaped fingerprint that belongs to a different preview plan", () => {
+  const differentPlanFingerprint = computeDemoCleanupPlanFingerprint({
+    tenantId: "tenant-a",
+    batchId: "batch-1",
+    targets: [...plannedTargets, { model: "Event", recordId: "event-extra", action: "delete-demo-owned" }],
+  });
+  assert.match(differentPlanFingerprint, /^[a-f0-9]{64}$/);
+  assert.throws(() => buildDemoCleanupReceipt(input({
+    planFingerprint: differentPlanFingerprint,
+  })), /PLAN_FINGERPRINT_MISMATCH/);
+  assert.throws(() => buildDemoCleanupReceipt(input({
+    batchId: "batch-other",
+  })), /PLAN_FINGERPRINT_MISMATCH/);
 });
