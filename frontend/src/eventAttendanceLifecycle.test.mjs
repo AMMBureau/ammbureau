@@ -6,7 +6,7 @@ const member = { id: "member-1", tenantId: "tenant-1", chapterId: "chapter-1", r
 const organizer = { id: "organizer-1", tenantId: "tenant-1", chapterId: "chapter-1", role: "chapter-organizer" };
 const event = () => ({ id: "event-1", tenantId: "tenant-1", chapterId: "chapter-1", status: "published", startsAt: "2026-12-21T12:00:00.000Z", endsAt: "2026-12-21T14:00:00.000Z", capacity: 1, waitlistEnabled: true });
 const create = (extra = {}) => { const { event: eventOverrides = {}, ...contextOverrides } = extra; return createEventRegistration({ ...event(), ...eventOverrides }, { registrationId: "registration-1", memberId: "member-1", idempotencyKey: "idem-1" }, member, { ...context, registrationOpen: true, memberEligible: true, alreadyRegistered: false, confirmedCount: 0, ...contextOverrides }); };
-const step = (registration, type, actor, fields = {}, extra = {}) => transitionEventRegistration(event(), registration, { type, ...fields }, actor, { ...context, ...extra });
+const step = (registration, type, actor, fields = {}, extra = {}) => transitionEventRegistration(event(), registration, { expectedVersion: registration.version ?? 0, type, ...fields }, actor, { ...context, ...extra });
 test("event registration confirms within capacity and queues overflow on waitlist", () => {
   assert.equal(create().status, "confirmed");
   assert.equal(create({ confirmedCount: 1 }).status, "waitlisted");
@@ -43,4 +43,16 @@ test("event attendance requires explicit canonical caller time and detached inpu
   assert.equal(calls, 0);
   const registration = create();
   assert.throws(() => transitionEventRegistration(eventRecord, registration, { type: "cancel" }, member, { auditEventId: "audit-1" }), /EVENT_ATTENDANCE_NOW_REQUIRED/);
+});
+
+
+test("event registration transitions require observed versions and reject stale writes", () => {
+  const current = create();
+  assert.equal(current.version, 0);
+  assert.throws(() => transitionEventRegistration(event(), current, { type: "cancel" }, member, context), /EXPECTED_EVENT_REGISTRATION_VERSION_REQUIRED/);
+  assert.throws(() => transitionEventRegistration(event(), current, { type: "cancel", expectedVersion: 1 }, member, context), /EVENT_REGISTRATION_VERSION_CONFLICT/);
+  const cancelled = step(current, "cancel", member);
+  assert.equal(cancelled.version, 1);
+  assert.equal(current.status, "confirmed");
+  assert.equal(current.version, 0);
 });
