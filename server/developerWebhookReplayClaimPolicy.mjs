@@ -53,7 +53,7 @@ export function buildDeveloperWebhookReplayClaim(input) {
   }
 
   const expiresAtSeconds = event.receivedAtSeconds + RETENTION_SECONDS;
-  if (!Number.isSafeInteger(expiresAtSeconds)) {
+  if (!Number.isSafeInteger(expiresAtSeconds) || expiresAtSeconds > 8_640_000_000_000) {
     throw new TypeError("DEVELOPER_WEBHOOK_REPLAY_EXPIRY_INVALID");
   }
   const payloadSha256 = createHash("sha256").update(event.rawBody).digest("hex");
@@ -64,7 +64,7 @@ export function buildDeveloperWebhookReplayClaim(input) {
     endpointId: event.endpointId,
     eventId: event.eventId,
     receivedAtSeconds: event.receivedAtSeconds,
-    expiresAtSeconds,
+    expiresAt: new Date(expiresAtSeconds * 1000),
     payloadSha256,
     claimState: "claimed",
   });
@@ -91,7 +91,7 @@ export function getDeveloperWebhookReplayIndexSpecs() {
       unique: true,
     },
     {
-      key: { expiresAtSeconds: 1 },
+      key: { expiresAt: 1 },
       name: "ttl_developer_webhook_replay_expiry",
       expireAfterSeconds: 0,
     },
