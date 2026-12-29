@@ -21,7 +21,7 @@ const input = (overrides = {}) => ({
   ...overrides,
 });
 
-function harness({ existing = null, failCreate = false, failCleanup = false } = {}) {
+function harness({ existing = null, failCreate = false, failCleanup = false, raceDuplicate = null, duplicatePayloadRef = "encrypted-object-501" } = {}) {
   const events = [];
   const session = {
     async withTransaction(callback) {
@@ -48,7 +48,7 @@ function harness({ existing = null, failCreate = false, failCleanup = false } = 
       async findOne(filter) {
         assert.equal(filter.tenantId, tenantScope.tenantId);
         events.push("receipt:lookup");
-        return existing;
+        return events.filter((event) => event === "receipt:lookup").length > 1 ? raceDuplicate : existing;
       },
       async create(rows, options) {
         assert.equal(options.session, session);
@@ -56,6 +56,7 @@ function harness({ existing = null, failCreate = false, failCleanup = false } = 
         assert.equal(rows[0].bodySha256.length, 64);
         assert.equal("rawBody" in rows[0], false);
         events.push("receipt:create");
+        if (failCreate === "duplicate") { const error = new Error("duplicate receipt"); error.code = 11000; throw error; }
         if (failCreate) throw new Error("receipt write failed");
         return [{ _id: "222222222222222222222222" }];
       },
@@ -148,4 +149,42 @@ test("rejects reused delivery IDs when the body hash, store or topic differs", a
   });
   await assert.rejects(() => receiveWooCommerceWebhook(input(), deps), /DELIVERY_ID_COLLISION/);
   assert.ok(!events.includes("payload:persist"));
+});
+
+test("preserves a deduplicated encrypted payload when a concurrent receipt wins with the same object reference", async () => {
+  const winner = {
+    _id: "winner",
+    bodySha256: createHash("sha256").update(rawBody).digest("hex"),
+    storeId, topic: "order.updated",
+    encryptedPayloadRef: "encrypted-object-501",
+  };
+  const { deps, events } = harness({ failCreate: "duplicate", raceDuplicate: winner });
+  const result = await receiveWooCommerceWebhook(input(), deps);
+  assert.equal(result.duplicate, true);
+  assert.ok(!events.includes("payload:delete"));
+});
+
+test("cleans a distinct losing encrypted object after a concurrent receipt wins", async () => {
+  const winner = {
+    _id: "winner",
+    bodySha256: createHash("sha256").update(rawBody).digest("hex"),
+    storeId, topic: "order.updated",
+    encryptedPayloadRef: "winner-encrypted-object",
+  };
+  const { deps, events } = harness({
+    failCreate: "duplicate", raceDuplicate: winner, duplicatePayloadRef: "loser-encrypted-object",
+  });
+  const result = await receiveWooCommerceWebhook(input(), deps);
+  assert.equal(result.duplicate, true);
+  assert.ok(events.includes("payload:delete"));
+});
+
+test("preserves a shared object reference even when the duplicate delivery identity collides", async () => {
+  const winner = {
+    _id: "winner", bodySha256: "b".repeat(64), storeId, topic: "order.updated",
+    encryptedPayloadRef: "encrypted-object-501",
+  };
+  const { deps, events } = harness({ failCreate: "duplicate", raceDuplicate: winner });
+  await assert.rejects(() => receiveWooCommerceWebhook(input(), deps), /DELIVERY_ID_COLLISION/);
+  assert.ok(!events.includes("payload:delete"));
 });
