@@ -66,6 +66,8 @@ jobs:
         run: node --test server/financeJournalIndexPolicy.test.mjs server/financeJournalModelGuards.test.mjs
       - name: Verify MAC provider capability negotiation and disconnected mode
         run: node --test server/macProviderCapabilityPolicy.test.mjs
+      - name: Verify MAC disconnected deployment dry-run planning
+        run: node --test server/macDeploymentDryRunPlan.test.mjs
       - name: Verify Developer Platform OAuth PKCE and transactional redemption
         run: node --test server/developerOAuthPkcePolicy.test.mjs server/developerAuthorizationCodePolicy.test.mjs server/developerAuthorizationCodeConsumptionPolicy.test.mjs server/developerOAuthRedemptionService.test.mjs
       - name: Verify synthetic-only deterministic FMP ROI shadow calculations
