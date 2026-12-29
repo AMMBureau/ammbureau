@@ -10,7 +10,7 @@ const notification = {
   idempotencyKey: "security:event:123",
 };
 
-function harness({ auditFails = false, outboxFails = false } = {}) {
+function harness({ auditFails = false, outboxFails = false, webhookOutboxFails = false } = {}) {
   const events = [];
   const session = {
     async withTransaction(callback) {
@@ -30,6 +30,12 @@ function harness({ auditFails = false, outboxFails = false } = {}) {
       assert.equal(options.session, session);
       events.push("audit:" + rows.length);
       if (auditFails) throw new Error("audit unavailable");
+    } },
+    WebhookDeliveryOutbox: { async create(rows, options) {
+      assert.equal(options.session, session);
+      assert.equal(rows[0].tenantId, tenantScope.tenantId);
+      events.push("webhook-outbox:" + rows.length);
+      if (webhookOutboxFails) throw new Error("webhook outbox unavailable");
     } },
     NotificationOutbox: { async create(rows, options) {
       assert.equal(options.session, session);
@@ -174,5 +180,57 @@ test("rejects missing user actors and Account IDs on non-user actor types", asyn
     tenantScope, actorType: "application", actorId, action: "woocommerce.webhook.received",
     targetType: "WooCommerceWebhookReceipt", targetId: "delivery-501", mutate: async () => true,
   }, deps), /ARGUMENTS_INVALID/);
+  assert.deepEqual(events, []);
+});
+
+
+test("webhook delivery outbox and domain mutation share one transaction", async () => {
+  const { deps, events, session } = harness();
+  const result = await commitTenantMutation({
+    tenantScope, actorType: "application", action: "developer.webhook.replay_claimed",
+    targetType: "DeveloperWebhookReplayClaim", targetId: "event-123",
+    webhookOutboxRecords: [{
+      deliveryId: "tenant:event-123", providerId: "provider-a", endpointId: "endpoint-a",
+      eventId: "event-123", payloadRef: "encrypted-payload:opaque-ref",
+      availableAtSeconds: 1000, maxAttempts: 8,
+    }],
+    mutate: async ({ session: active }) => { assert.equal(active, session); events.push("claim"); return true; },
+  }, deps);
+  assert.equal(result, true);
+  assert.deepEqual(events, [
+    "session:start", "transaction:start", "tenant:" + tenantScope.tenantId,
+    "claim", "audit:1", "webhook-outbox:1", "transaction:commit", "session:end",
+  ]);
+});
+
+test("webhook outbox failure aborts the claim and audit transaction", async () => {
+  const { deps, events } = harness({ webhookOutboxFails: true });
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorType: "application", action: "developer.webhook.replay_claimed",
+    targetType: "DeveloperWebhookReplayClaim", targetId: "event-123",
+    webhookOutboxRecords: [{
+      deliveryId: "tenant:event-123", providerId: "provider-a", endpointId: "endpoint-a",
+      eventId: "event-123", payloadRef: "encrypted-payload:opaque-ref",
+      availableAtSeconds: 1000, maxAttempts: 8,
+    }],
+    mutate: async () => true,
+  }, deps), /webhook outbox unavailable/);
+  assert.ok(events.includes("transaction:abort"));
+  assert.ok(!events.includes("transaction:commit"));
+  assert.equal(events.at(-1), "session:end");
+});
+
+test("rejects malformed webhook outbox records before opening a session", async () => {
+  const { deps, events } = harness();
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorType: "application", action: "developer.webhook.replay_claimed",
+    targetType: "DeveloperWebhookReplayClaim", targetId: "event-123",
+    webhookOutboxRecords: [{
+      deliveryId: "tenant:event-123", providerId: "provider-a", endpointId: "endpoint-a",
+      eventId: "event-123", payloadRef: "encrypted-payload:opaque-ref",
+      availableAtSeconds: -1, maxAttempts: 8,
+    }],
+    mutate: async () => true,
+  }, deps), /TENANT_MUTATION_WEBHOOK_OUTBOX_RECORD_INVALID/);
   assert.deepEqual(events, []);
 });

@@ -37,10 +37,10 @@ function isDuplicateKey(error) {
  */
 export async function claimDeveloperWebhookDelivery(input, dependencies) {
   const args = snapshot(input, [
-    "tenantScope", "providerId", "endpointId", "eventId", "receivedAtSeconds", "rawBody",
+    "tenantScope", "providerId", "endpointId", "eventId", "receivedAtSeconds", "rawBody", "payloadRef",
   ], "DEVELOPER_WEBHOOK_CLAIM_INPUT_INVALID");
   const deps = snapshot(dependencies, [
-    "connection", "runWithTenant", "AuditLog", "NotificationOutbox", "ReplayClaim",
+    "connection", "runWithTenant", "AuditLog", "NotificationOutbox", "ReplayClaim", "WebhookDeliveryOutbox",
   ], "DEVELOPER_WEBHOOK_CLAIM_DEPENDENCIES_INVALID");
   const scope = normalizeTenantScope(args.tenantScope);
   if (typeof args.providerId !== "string" || !ID.test(args.providerId) ||
@@ -50,7 +50,10 @@ export async function claimDeveloperWebhookDelivery(input, dependencies) {
       !Number.isSafeInteger(args.receivedAtSeconds) || args.receivedAtSeconds < 0 ||
       typeof deps.runWithTenant !== "function" || !deps.ReplayClaim ||
       typeof deps.ReplayClaim.create !== "function" ||
-      typeof deps.ReplayClaim.findOne !== "function") {
+      typeof deps.ReplayClaim.findOne !== "function" ||
+      typeof args.payloadRef !== "string" || args.payloadRef.trim() !== args.payloadRef ||
+      args.payloadRef.length < 1 || args.payloadRef.length > 256 ||
+      !deps.WebhookDeliveryOutbox || typeof deps.WebhookDeliveryOutbox.create !== "function") {
     throw new TypeError("DEVELOPER_WEBHOOK_CLAIM_ARGUMENTS_INVALID");
   }
   const claim = buildDeveloperWebhookReplayClaim({
@@ -76,6 +79,15 @@ export async function claimDeveloperWebhookDelivery(input, dependencies) {
         expiresAt: claim.expiresAt.toISOString(),
       },
       notifications: [],
+      webhookOutboxRecords: [{
+        deliveryId: scope.tenantId + ":" + args.providerId + ":" + args.endpointId + ":" + args.eventId,
+        providerId: args.providerId,
+        endpointId: args.endpointId,
+        eventId: args.eventId,
+        payloadRef: args.payloadRef,
+        availableAtSeconds: args.receivedAtSeconds,
+        maxAttempts: 8,
+      }],
       mutate: async ({ session, tenantId }) => {
         const [created] = await deps.ReplayClaim.create([{
           tenantId,
@@ -98,6 +110,7 @@ export async function claimDeveloperWebhookDelivery(input, dependencies) {
       runWithTenant: deps.runWithTenant,
       AuditLog: deps.AuditLog,
       NotificationOutbox: deps.NotificationOutbox,
+      WebhookDeliveryOutbox: deps.WebhookDeliveryOutbox,
     });
     return Object.freeze({ accepted: true, duplicate: false, ...result });
   } catch (error) {

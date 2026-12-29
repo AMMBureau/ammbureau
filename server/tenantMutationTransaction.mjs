@@ -6,6 +6,7 @@ const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const CATEGORIES = new Set(["introduction", "wali", "counseling", "event", "security", "system"]);
 const SECRET_KEY = /password|secret|token|authorization|cookie|credential|api.?key|private.?key/i;
 const MAX_NOTIFICATIONS = 100;
+const MAX_WEBHOOK_OUTBOX_RECORDS = 100;
 
 function plainRecord(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
@@ -78,6 +79,37 @@ function snapshotMetadata(value, depth = 0, seen = new WeakSet()) {
     seen.delete(value);
   }
 }
+function prepareWebhookOutboxRecords(items) {
+  const snapshot = snapshotArray(items, MAX_WEBHOOK_OUTBOX_RECORDS, "TENANT_MUTATION_WEBHOOK_OUTBOX_INVALID");
+  return snapshot.map((item) => {
+    const value = snapshotRecord(item, new Set([
+      "deliveryId", "providerId", "endpointId", "eventId", "payloadRef",
+      "availableAtSeconds", "maxAttempts",
+    ]), "TENANT_MUTATION_WEBHOOK_OUTBOX_RECORD_INVALID");
+    for (const key of ["deliveryId", "providerId", "endpointId", "eventId", "payloadRef"]) {
+      if (typeof value[key] !== "string" || value[key].trim() !== value[key] ||
+          value[key].length < 1 || value[key].length > 256) {
+        throw new TypeError("TENANT_MUTATION_WEBHOOK_OUTBOX_RECORD_INVALID");
+      }
+    }
+    if (!Number.isSafeInteger(value.availableAtSeconds) || value.availableAtSeconds < 0 || value.availableAtSeconds > 8_640_000_000_000 ||
+        !Number.isSafeInteger(value.maxAttempts) || value.maxAttempts < 1 || value.maxAttempts > 12) {
+      throw new TypeError("TENANT_MUTATION_WEBHOOK_OUTBOX_RECORD_INVALID");
+    }
+    return Object.freeze({
+      deliveryId: value.deliveryId,
+      providerId: value.providerId,
+      endpointId: value.endpointId,
+      eventId: value.eventId,
+      payloadRef: value.payloadRef,
+      state: "queued",
+      attemptCount: 0,
+      maxAttempts: value.maxAttempts,
+      availableAt: new Date(value.availableAtSeconds * 1000),
+    });
+  });
+}
+
 function prepareNotifications(items) {
   const snapshot = snapshotArray(items, MAX_NOTIFICATIONS, "TENANT_MUTATION_NOTIFICATIONS_INVALID");
   return snapshot.map((item) => {
@@ -104,10 +136,11 @@ function prepareNotifications(items) {
  * external effects belong in an outbox worker after commit.
  */
 export async function commitTenantMutation(input, dependencies) {
-  const args = snapshotRecord(input, new Set(["tenantScope", "actorType", "actorId", "action", "targetType", "targetId", "metadata", "ip", "notifications", "mutate"]), "TENANT_MUTATION_INPUT_INVALID");
-  const deps = snapshotRecord(dependencies, new Set(["connection", "runWithTenant", "AuditLog", "NotificationOutbox"]), "TENANT_MUTATION_DEPENDENCIES_INVALID");
+  const args = snapshotRecord(input, new Set(["tenantScope", "actorType", "actorId", "action", "targetType", "targetId", "metadata", "ip", "notifications", "webhookOutboxRecords", "mutate"]), "TENANT_MUTATION_INPUT_INVALID");
+  const deps = snapshotRecord(dependencies, new Set(["connection", "runWithTenant", "AuditLog", "NotificationOutbox", "WebhookDeliveryOutbox"]), "TENANT_MUTATION_DEPENDENCIES_INVALID");
   const scope = normalizeTenantScope(args.tenantScope);
   const actorType = args.actorType ?? "user";
+  const webhookOutboxRecords = prepareWebhookOutboxRecords(args.webhookOutboxRecords ?? []);
   const actorIdValid = actorType === "user"
     ? typeof args.actorId === "string" && OBJECT_ID.test(args.actorId)
     : ["application", "system"].includes(actorType) && args.actorId === undefined;
@@ -119,7 +152,8 @@ export async function commitTenantMutation(input, dependencies) {
       typeof args.mutate !== "function" || typeof deps.runWithTenant !== "function" ||
       !deps.connection || typeof deps.connection.startSession !== "function" ||
       !deps.AuditLog || typeof deps.AuditLog.create !== "function" ||
-      !deps.NotificationOutbox || typeof deps.NotificationOutbox.create !== "function") {
+      !deps.NotificationOutbox || typeof deps.NotificationOutbox.create !== "function" ||
+      (webhookOutboxRecords.length && (!deps.WebhookDeliveryOutbox || typeof deps.WebhookDeliveryOutbox.create !== "function"))) {
     throw new TypeError("TENANT_MUTATION_ARGUMENTS_INVALID");
   }
   const metadata = snapshotMetadata(args.metadata ?? Object.create(null));
@@ -137,6 +171,11 @@ export async function commitTenantMutation(input, dependencies) {
         tenantId: scope.tenantId, actorType, ...(args.actorId ? { actorId: args.actorId } : {}), action: args.action,
         targetType: args.targetType, targetId: args.targetId, metadata, ip,
       }], { session });
+      if (webhookOutboxRecords.length) {
+        await deps.WebhookDeliveryOutbox.create(webhookOutboxRecords.map((record) => ({
+          ...record, tenantId: scope.tenantId,
+        })), { session });
+      }
       if (notifications.length) {
         await deps.NotificationOutbox.create(notifications.map((notification) => ({
           ...notification, tenantId: scope.tenantId,

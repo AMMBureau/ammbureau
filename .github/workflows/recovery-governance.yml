@@ -80,6 +80,8 @@ jobs:
         run: node --test server/developerWebhookReplayClaimPolicy.test.mjs
       - name: Verify Developer Platform transactional webhook replay claim service
         run: node --test server/developerWebhookReplayClaimService.test.mjs
+      - name: Verify tenant transaction webhook outbox atomicity
+        run: node --test server/tenantMutationTransaction.test.mjs
       - name: Verify Developer Platform webhook delivery lifecycle policy
         run: node --test server/developerWebhookDeliveryLifecyclePolicy.test.mjs
       - name: Verify Developer Platform opaque OAuth token credential policy
