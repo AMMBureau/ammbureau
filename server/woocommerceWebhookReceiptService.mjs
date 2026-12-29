@@ -3,7 +3,7 @@ import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
 import { verifyWooCommerceWebhook } from "./woocommerceWebhookSecurityPolicy.mjs";
 
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
-const PAYLOAD_REF = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,499}$/;
+const PAYLOAD_REF = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,499}$/;\nconst MAX_WEBHOOK_BODY_BYTES = 1_048_576;
 
 function snapshotRecord(value, allowed, code, exact = true) {
   try {
@@ -26,8 +26,13 @@ function snapshotRecord(value, allowed, code, exact = true) {
 function snapshotHeaders(value) {
   const headers = snapshotRecord(value, ["signature", "deliveryId", "topic", "source", "rawBody"], "WOOCOMMERCE_WEBHOOK_HEADERS_INVALID");
   let rawBody;
-  if (typeof headers.rawBody === "string") rawBody = Buffer.from(headers.rawBody, "utf8");
-  else if (Buffer.isBuffer(headers.rawBody)) rawBody = Buffer.from(headers.rawBody);
+  if (typeof headers.rawBody === "string") {
+    if (Buffer.byteLength(headers.rawBody, "utf8") > MAX_WEBHOOK_BODY_BYTES) throw new TypeError("WOOCOMMERCE_WEBHOOK_BODY_INVALID");
+    rawBody = Buffer.from(headers.rawBody, "utf8");
+  } else if (Buffer.isBuffer(headers.rawBody)) {
+    if (headers.rawBody.byteLength > MAX_WEBHOOK_BODY_BYTES) throw new TypeError("WOOCOMMERCE_WEBHOOK_BODY_INVALID");
+    rawBody = Buffer.from(headers.rawBody);
+  }
   else throw new TypeError("WOOCOMMERCE_WEBHOOK_BODY_INVALID");
   return Object.freeze({ ...headers, rawBody });
 }
