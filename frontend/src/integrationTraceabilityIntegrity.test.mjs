@@ -12,7 +12,7 @@ function assertSafeRelativeArtifactPath(value, root, label) {
   assert.equal(typeof value, "string", label);
   assert.ok(value.length > 0, label);
   assert.equal(isAbsolute(value), false, label);
-  assert.equal(value.includes("\\\\"), false, label);
+  assert.equal(value.includes("\\"), false, label);
   assert.equal(value.split("/").includes(".."), false, label);
   const target = resolve(root, value);
   const fromRoot = relative(root, target);
