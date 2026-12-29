@@ -37,7 +37,7 @@ function snapshotArray(value, maxItems, label) {
     const length = lengthDescriptor.value;
     const keys = Reflect.ownKeys(value);
     if (keys.length !== length + 1 || keys.some((key) => key !== "length" &&
-        (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length))) {
+        (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length))) {
       throw new Error(label);
     }
     const output = [];
