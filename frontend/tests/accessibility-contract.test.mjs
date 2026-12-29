@@ -65,3 +65,12 @@ test("navigation search exposes a labelled clear action and restores input focus
  assert.match(app,/setQuery\("".*navSearchRef\.current\?\.focus\(\)/);
  assert.match(css,/\.nav-search-clear: hover|\.nav-search-clear:hover/);
 });
+
+test('mobile navigation exposes a named modal dialog and a reachable close control',()=>{
+ assert.match(app,/role=\{mobile\?"dialog":undefined\}/);
+ assert.match(app,/aria-modal=\{mobile\?true:undefined\}/);
+ assert.match(app,/aria-label="Primary navigation"/);
+ assert.match(app,/ref=\{closeMenuButtonRef\}[^>]*aria-label="Close menu"/);
+ assert.match(app,/aria-label="Open menu" aria-controls="primary-navigation" aria-expanded=\{mobile\}/);
+ assert.match(app,/className="scrim" type="button" aria-label="Close navigation"/);
+});
