@@ -20,8 +20,8 @@ const input = (overrides = {}) => ({
   ...overrides,
 });
 
-function harness() {
-  const journals = [];
+function harness(seed = []) {
+  const journals = [...seed];
   const audits = [];
   const notifications = [];
   const sessionEvents = [];
@@ -151,20 +151,49 @@ test("scopes idempotency lookup to the tenant and canonicalizes line order", asy
 });
 
 test("supports explicit reversal references and rejects malformed reversal metadata", async () => {
-  const h = harness();
+  const original = {
+    tenantId: TENANT_ID,
+    journalId: "journal-original-001",
+    currency: "EUR",
+    lines: [
+      { accountCode: "cash", fundClass: "unrestricted", side: "debit", amountMinor: 1200 },
+      { accountCode: "revenue", fundClass: "unrestricted", side: "credit", amountMinor: 1200 },
+    ],
+  };
+  const h = harness([original]);
   const result = await appendShadowFinanceJournal(input({
     journalId: "journal-shadow-reversal-001",
     idempotencyKey: "finance-reversal-001",
     reversalOfJournalId: "journal-original-001",
     reasonCode: "duplicate-import",
+    lines: [
+      { accountCode: "cash", fundClass: "unrestricted", side: "credit", amountMinor: 1200 },
+      { accountCode: "revenue", fundClass: "unrestricted", side: "debit", amountMinor: 1200 },
+    ],
   }), h.dependencies);
   assert.equal(result.created, true);
-  assert.equal(h.journals[0].reversalOfJournalId, "journal-original-001");
+  assert.equal(h.journals[1].reversalOfJournalId, "journal-original-001");
   await assert.rejects(
     appendShadowFinanceJournal(input({
+      journalId: "journal-shadow-reversal-002",
+      idempotencyKey: "finance-reversal-002",
       reversalOfJournalId: "journal-original-002",
+      reasonCode: "duplicate-import",
+      lines: [
+        { accountCode: "cash", fundClass: "unrestricted", side: "credit", amountMinor: 1200 },
+        { accountCode: "revenue", fundClass: "unrestricted", side: "debit", amountMinor: 1200 },
+      ],
     }), harness().dependencies),
-    /FMP_JOURNAL_REVERSAL_REFERENCE_INVALID/
+    /REVERSAL_ORIGINAL_NOT_FOUND/
+  );
+  await assert.rejects(
+    appendShadowFinanceJournal(input({
+      journalId: "journal-shadow-reversal-003",
+      idempotencyKey: "finance-reversal-003",
+      reversalOfJournalId: "journal-original-001",
+      reasonCode: "duplicate-import",
+    }), harness([original]).dependencies),
+    /REVERSAL_CONTENT_MISMATCH/
   );
 });
 
