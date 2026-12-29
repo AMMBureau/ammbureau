@@ -14,8 +14,13 @@ function add_action( $hook, $callback ) {
 }
 
 function current_user_can( $capability ) {
-	return in_array( $capability, array( 'activate_plugins', 'manage_woocommerce' ), true );
+	return ! empty( $GLOBALS['ammb_test_capabilities'][ $capability ] );
 }
+
+$GLOBALS['ammb_test_capabilities'] = array(
+	'activate_plugins'    => true,
+	'manage_woocommerce' => true,
+);
 
 function __( $text, $domain = 'default' ) {
 	return $text;
@@ -51,7 +56,7 @@ if ( ! class_exists( '\AMMB\WooCommerce\Plugin' ) ) {
 
 call_user_func( $GLOBALS['ammb_test_hooks']['admin_menu'][0] );
 
-if ( empty( $GLOBALS['ammb_test_submenu'] ) || 'ammb-for-woocommerce' !== $GLOBALS['ammb_test_submenu']['slug'] ) {
+if ( empty( $GLOBALS['ammb_test_submenu'] ) || 'ammb-for-woocommerce' !== $GLOBALS['ammb_test_submenu']['slug'] || 'manage_woocommerce' !== $GLOBALS['ammb_test_submenu']['capability'] ) {
 	fwrite( STDERR, "AMMB WooCommerce admin page was not registered.\n" );
 	exit( 1 );
 }
@@ -72,4 +77,28 @@ if ( false !== strpos( $output, 'wp_remote_' ) || false !== strpos( $output, 'Au
 	exit( 1 );
 }
 
-echo "AMMB WooCommerce local-only bootstrap smoke test passed.\n";
+// The foundation must not register order/customer, REST, payment or outbound-delivery hooks.
+$registered_hooks = array_keys( $GLOBALS['ammb_test_hooks'] );
+foreach ( array( 'woocommerce_checkout_order_processed', 'woocommerce_new_order', 'woocommerce_order_status_changed', 'rest_api_init', 'woocommerce_payment_complete', 'http_api_curl' ) as $forbidden_hook ) {
+	if ( in_array( $forbidden_hook, $registered_hooks, true ) ) {
+		fwrite( STDERR, "Unexpected operational integration hook registered: " . $forbidden_hook . "\n" );
+		exit( 1 );
+	}
+}
+
+// A user without the WooCommerce management capability must receive no admin output.
+$GLOBALS['ammb_test_capabilities']['manage_woocommerce'] = false;
+ob_start();
+call_user_func( $GLOBALS['ammb_test_submenu']['callback'] );
+$denied_output = ob_get_clean();
+if ( '' !== $denied_output ) {
+	fwrite( STDERR, "Lower-privilege user received AMMB WooCommerce admin output.\n" );
+	exit( 1 );
+}
+
+if ( array_keys( $GLOBALS['ammb_test_hooks'] ) !== array( 'plugins_loaded', 'admin_menu' ) ) {
+	fwrite( STDERR, "Unexpected hooks registered by the local-only plugin foundation.\n" );
+	exit( 1 );
+}
+
+echo "AMMB WooCommerce local-only bootstrap and capability smoke tests passed.\n";
