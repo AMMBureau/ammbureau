@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { receiveWooCommerceWebhook } from "./woocommerceWebhookReceiptService.mjs";
 
 const secret = "test-only-secret-material-with-32-bytes-minimum";
@@ -97,7 +97,7 @@ test("verifies, encrypts and records a tenant-scoped immutable receipt with audi
 });
 
 test("returns an idempotent duplicate without persisting a second payload", async () => {
-  const { deps, events } = harness({ existing: { _id: "existing" } });
+  const { deps, events } = harness({ existing: { _id: "existing", bodySha256: createHash("sha256").update(rawBody).digest("hex"), storeId, topic: "order.updated" } });
   const result = await receiveWooCommerceWebhook(input(), deps);
   assert.equal(result.duplicate, true);
   assert.ok(!events.includes("payload:persist"));
@@ -139,4 +139,13 @@ test("rejects oversized raw body before encrypted storage or transaction", async
   await assert.rejects(() => receiveWooCommerceWebhook(input({ headers: oversized }), deps), /BODY_INVALID/);
   assert.ok(!events.includes("payload:persist"));
   assert.ok(!events.includes("session:start"));
+});
+
+
+test("rejects reused delivery IDs when the body hash, store or topic differs", async () => {
+  const { deps, events } = harness({
+    existing: { _id: "existing", bodySha256: "b".repeat(64), storeId, topic: "order.updated" },
+  });
+  await assert.rejects(() => receiveWooCommerceWebhook(input(), deps), /DELIVERY_ID_COLLISION/);
+  assert.ok(!events.includes("payload:persist"));
 });
