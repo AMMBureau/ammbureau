@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   DEMO_CLEANUP_MODEL_INVENTORY,
   evaluateDemoCleanupTarget,
+  buildDemoCleanupPreviewPlan,
 } from './demoDataCleanupInventoryPolicy.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -92,4 +93,90 @@ test('cleanup fails closed for accessor properties, hostile proxies and unregist
   assert.equal(evaluateDemoCleanupTarget({
     model: 'UnknownModel', record: {}, expectedTenantId: 'tenant-1', expectedBatchId: 'batch-1',
   }).code, 'DEMO_CLEANUP_MODEL_UNREGISTERED');
+});
+
+
+const demoRecord = (id, overrides = {}) => ({
+  id, tenantId: 'tenant-1', demoBatchId: 'batch-1', isDemoData: true, ...overrides,
+});
+
+test('builds a deterministic side-effect-free preview across destructive and retained lifecycle classes', () => {
+  const plan = buildDemoCleanupPreviewPlan({
+    expectedTenantId: 'tenant-1',
+    expectedBatchId: 'batch-1',
+    records: [
+      { model: 'Member', record: demoRecord('member-2', { displayName: 'private member name' }) },
+      { model: 'ModerationEvidence', record: demoRecord('evidence-1') },
+      { model: 'AuthToken', record: demoRecord('token-1') },
+      { model: 'AuditLog', record: demoRecord('audit-1') },
+      { model: 'NotificationOutbox', record: demoRecord('outbox-1') },
+    ],
+  });
+  assert.equal(plan.mode, 'preview_only');
+  assert.equal(plan.sideEffects, false);
+  assert.equal(plan.executable, false);
+  assert.equal(plan.coverage, 'caller_supplied_record_snapshot_only');
+  assert.equal(plan.externalEvidenceInventoryRequired, true);
+  assert.equal(plan.durableCleanupReceiptRequired, true);
+  assert.equal(plan.suppliedRecordCount, 5);
+  assert.deepEqual(plan.actionCounts, {
+    'delete-demo-owned': 1,
+    'delete-evidence-before-metadata': 1,
+    'revoke-demo-owned': 1,
+    'retain-governance': 1,
+    'cancel-demo-owned': 1,
+  });
+  assert.deepEqual(plan.targets.map(item => [item.model, item.recordId]), [
+    ['AuditLog', 'audit-1'],
+    ['AuthToken', 'token-1'],
+    ['Member', 'member-2'],
+    ['ModerationEvidence', 'evidence-1'],
+    ['NotificationOutbox', 'outbox-1'],
+  ]);
+  assert.equal(JSON.stringify(plan).includes('private member name'), false);
+  assert.equal(Object.isFrozen(plan), true);
+  assert.equal(Object.isFrozen(plan.targets), true);
+});
+
+test('rejects unknown, duplicate, non-demo, cross-tenant and cross-batch preview targets', () => {
+  const base = { expectedTenantId: 'tenant-1', expectedBatchId: 'batch-1' };
+  assert.throws(() => buildDemoCleanupPreviewPlan({
+    ...base, records: [{ model: 'UnknownModel', record: demoRecord('x') }],
+  }), /MODEL_UNREGISTERED/);
+  assert.throws(() => buildDemoCleanupPreviewPlan({
+    ...base, records: [
+      { model: 'Member', record: demoRecord('same') },
+      { model: 'Member', record: demoRecord('same') },
+    ],
+  }), /DUPLICATE_TARGET/);
+  assert.throws(() => buildDemoCleanupPreviewPlan({
+    ...base, records: [{ model: 'Member', record: demoRecord('real', { isDemoData: false }) }],
+  }), /PROVENANCE_REQUIRED/);
+  assert.throws(() => buildDemoCleanupPreviewPlan({
+    ...base, records: [{ model: 'Member', record: demoRecord('foreign', { tenantId: 'tenant-2' }) }],
+  }), /TENANT_MISMATCH/);
+  assert.throws(() => buildDemoCleanupPreviewPlan({
+    ...base, records: [{ model: 'Member', record: demoRecord('other-batch', { demoBatchId: 'batch-2' }) }],
+  }), /BATCH_MISMATCH/);
+});
+
+test('rejects hostile, sparse, accessor and unexpected preview input without executing getters', () => {
+  const sparse = [];
+  sparse.length = 1;
+  assert.throws(() => buildDemoCleanupPreviewPlan({
+    expectedTenantId: 'tenant-1', expectedBatchId: 'batch-1', records: sparse,
+  }), /RECORDS_INVALID/);
+  const record = demoRecord('accessor');
+  Object.defineProperty(record, 'tenantId', { enumerable: true, get() {
+    throw new Error('must not execute');
+  } });
+  assert.throws(() => buildDemoCleanupPreviewPlan({
+    expectedTenantId: 'tenant-1', expectedBatchId: 'batch-1',
+    records: [{ model: 'Member', record }],
+  }), /PREVIEW_RECORD_INVALID/);
+  const hostile = new Proxy({}, { ownKeys() { throw new Error('hostile'); } });
+  assert.throws(() => buildDemoCleanupPreviewPlan(hostile), /PREVIEW_REQUEST_INVALID/);
+  assert.throws(() => buildDemoCleanupPreviewPlan({
+    expectedTenantId: 'tenant-1', expectedBatchId: 'batch-1', records: [], extra: true,
+  }), /PREVIEW_REQUEST_INVALID/);
 });
