@@ -84,3 +84,20 @@ export function assertNoLegalHoldLifecycleQueryUpdate(update) {
   inspect(update, LEGAL_HOLD_FIELDS, new WeakSet());
   return true;
 }
+
+
+const INTRODUCTION_LIFECYCLE_FIELDS = new Set(["status","waliDecision","waliReviewedAt","consentedAt","waliId","meetingAt"]);
+const VERIFICATION_LIFECYCLE_FIELDS = new Set(["status","reviewerId","reviewNote","reviewedAt"]);
+const CHAPTER_LIFECYCLE_FIELDS = new Set(["active"]);
+const EVENT_LIFECYCLE_FIELDS = new Set(["registrations","capacity","active"]);
+
+function assertNoVersionedLifecycleQueryUpdate(update, fields) {
+  if (!isPlain(update)) throw new TypeError("VERSIONED_LIFECYCLE_QUERY_UPDATE_INVALID");
+  inspect(update, fields, new WeakSet());
+  return true;
+}
+
+export function assertNoIntroductionLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, INTRODUCTION_LIFECYCLE_FIELDS); }
+export function assertNoVerificationLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, VERIFICATION_LIFECYCLE_FIELDS); }
+export function assertNoChapterLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, CHAPTER_LIFECYCLE_FIELDS); }
+export function assertNoEventLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, EVENT_LIFECYCLE_FIELDS); }
