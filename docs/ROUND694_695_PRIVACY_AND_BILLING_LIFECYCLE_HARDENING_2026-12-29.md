@@ -48,3 +48,12 @@ The balance helper no longer treats a missing `totalMinor` property as a legitim
 - Tests: `frontend/src/memberConsentLedger.test.mjs`
 
 Every consent mutation now requires the caller to submit the version it read. A stale expected version fails with `CONSENT_VERSION_CONFLICT`; every successful grant, withdrawal, expiry or supersession increments the version. The policy returns a candidate state only: the persistence service must still commit it with an atomic compare-and-set on tenant and consent-record identity. This does not replace authenticated authorization, durable audit/outbox coupling or jurisdiction-specific lawful-basis review.
+
+
+## Round709 — member safety block optimistic concurrency
+
+- PR: pending CI
+- Source: `frontend/src/memberBlockingLifecycle.mjs`
+- Tests: `frontend/src/memberBlockingLifecycle.test.mjs`
+
+New member blocks begin at version zero. Revocation requires the version the caller read and increments it on success; stale revocation attempts fail closed. The repository policy remains a pure lifecycle candidate. The API must persist with tenant-scoped atomic compare-and-set and enforce block state across discovery, introductions, messaging, media and notification fanout.
