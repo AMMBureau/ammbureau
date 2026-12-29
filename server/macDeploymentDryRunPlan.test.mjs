@@ -25,8 +25,8 @@ const target = (overrides = {}) => ({
   ...overrides,
 });
 const refs = () => [
-  { key: "DATABASE_URL", vaultRefId: "vault-ref:ammb/database-url", required: true },
-  { key: "PUBLIC_ORIGIN", vaultRefId: "vault-ref:ammb/public-origin", required: false },
+  { key: "DATABASE_URL", vaultRefId: "vault-ref:ammb.database-url", required: true },
+  { key: "PUBLIC_ORIGIN", vaultRefId: "vault-ref:ammb.public-origin", required: false },
 ];
 const plan = (overrides = {}) => buildMacDeploymentDryRunPlan({
   profile: profile(),
@@ -53,7 +53,7 @@ test("builds deterministic disconnected dry-run plans without resolving secrets 
     { key: "DATABASE_URL", required: true, referenceProvided: true },
     { key: "PUBLIC_ORIGIN", required: false, referenceConfigured: true },
   ]);
-  assert.equal(JSON.stringify(first).includes("vault-ref:ammb/database-url"), false);
+  assert.equal(JSON.stringify(first).includes("vault-ref:ammb.database-url"), false);
   assert.equal(first.steps.length, 7);
   assert.ok(first.steps.every(step => step.completed === false));
   assert.equal(Object.isFrozen(first), true);
@@ -65,8 +65,8 @@ test("changes the fingerprint when workload, target, provider or secret referenc
   assert.notEqual(plan({ profile: profile({ profileId: "api-service" }) }).planFingerprint, base);
   assert.notEqual(plan({ profile: profile({ requiredCapabilities: [{ id: "compute", reason: "Updated runtime" }] }) }).planFingerprint, base);
   assert.notEqual(plan({ configurationReferences: [
-    { key: "DATABASE_URL", vaultRefId: "vault-ref:ammb/database-url-v2", required: true },
-    { key: "PUBLIC_ORIGIN", vaultRefId: "vault-ref:ammb/public-origin", required: false },
+    { key: "DATABASE_URL", vaultRefId: "vault-ref:ammb.database-url-v2", required: true },
+    { key: "PUBLIC_ORIGIN", vaultRefId: "vault-ref:ammb.public-origin", required: false },
   ] }).planFingerprint, base);
   assert.notEqual(plan({ provider: provider({ adapterVersion: "1.2.4" }) }).planFingerprint, base);
 });
