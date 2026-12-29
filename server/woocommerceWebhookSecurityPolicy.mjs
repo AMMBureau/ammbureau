@@ -63,7 +63,7 @@ function readAllowedTopics(value) {
 function normalizeHttpsOrigin(value, allowLocalHttp) {
   if (typeof value !== "string" || value.length > 512 || value !== value.trim() ||
       value.includes("\\") ||
-      /[\\u0000-\\u0020\\u007f\\p{Cc}\\u061c\\u200e\\u200f\\u202a-\\u202e\\u2066-\\u2069\\p{Zl}\\p{Zp}]/u.test(value)) return null;
+      /[\u0000-\u0020\u007f\p{Cc}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\p{Zl}\p{Zp}]/u.test(value)) return null;
   try {
     // Reject raw authority syntax that WHATWG URL parsing may normalize.
     const authority = value.match(/^[A-Za-z][A-Za-z0-9+.-]*:\/\/([^/?#]*)/)?.[1];
