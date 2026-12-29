@@ -33,7 +33,7 @@ function snapshotArray(value, maximum, code) {
     if (!Number.isSafeInteger(length) || length < 0 || length > maximum) throw new Error();
     const keys = Reflect.ownKeys(value);
     if (keys.length !== length + 1 || keys.some((key) => key !== "length" &&
-        (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length))) throw new Error();
+        (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length))) throw new Error();
     const result = [];
     for (let index = 0; index < length; index += 1) {
       const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
@@ -153,8 +153,7 @@ export async function createErasurePreview(input, dependencies) {
       }).session(session);
       const holdRows = snapshotArray(holds, MAX_HOLDS, "ERASURE_PREVIEW_HOLDS_INVALID");
       const holdIds = holdRows.map((hold) => {
-        const row = snapshotRecord(hold, ["_id"], "ERASURE_PREVIEW_HOLD_INVALID");
-        const id = String(row._id);
+        const id = String(hold && hold._id);
         if (!OBJECT_ID.test(id)) throw new TypeError("ERASURE_PREVIEW_HOLD_INVALID");
         return id;
       });
