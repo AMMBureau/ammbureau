@@ -44,7 +44,7 @@ function snapshotScopes(value) {
     const length = descriptor.value;
     const keys = Reflect.ownKeys(value);
     if (keys.length !== length + 1 || keys.some(key => key !== "length" &&
-        (typeof key !== "string" || !/^(0|[1-9]\\d*)$/.test(key) || Number(key) >= length))) {
+        (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length))) {
       throw new TypeError("OAUTH_CODE_SCOPES_INVALID");
     }
     const result = [];
