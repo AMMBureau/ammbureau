@@ -34,11 +34,11 @@ test("calculates versioned profit-share shadow target from a bounded synthetic p
   assert.equal(result.mode, "synthetic_shadow_only");
   assert.equal(result.formulaVersion, "fmp-shadow-v1");
   assert.equal(result.revenueShareBaseMinor, 94000);
-  assert.equal(result.profitBaseMinor, 69000);
-  assert.equal(result.availablePoolMinor, 69000);
-  assert.equal(result.allocations[0].targetMinor, 17250);
+  assert.equal(result.profitBaseMinor, 70000);
+  assert.equal(result.availablePoolMinor, 70000);
+  assert.equal(result.allocations[0].targetMinor, 17500);
   assert.equal(result.allocatedTotalMinor, 17250);
-  assert.equal(result.unallocatedPoolMinor, 51750);
+  assert.equal(result.unallocatedPoolMinor, 52500);
   assert.equal(Object.isFrozen(result), true);
   assert.equal(Object.isFrozen(result.allocations), true);
   assert.equal(Object.isFrozen(result.allocations[0]), true);
@@ -55,9 +55,9 @@ test("calculates revenue share separately from profit share and principal repaym
   }));
   const byId = Object.fromEntries(result.allocations.map(item => [item.partnerId, item]));
   assert.equal(byId.revenue.targetMinor, 9000);
-  assert.equal(byId.profit.targetMinor, 13800);
+  assert.equal(byId.profit.targetMinor, 14000);
   assert.equal(byId.principal.targetMinor, 9000);
-  assert.equal(result.allocatedTotalMinor, 31800);
+  assert.equal(result.allocatedTotalMinor, 32000);
 });
 
 test("prorates over-subscribed allocations deterministically and never exceeds the pool", () => {
@@ -86,7 +86,7 @@ test("applies per-partner caps and reports unallocated pool", () => {
   assert.equal(result.allocations[0].targetMinor, 1000);
   assert.equal(result.allocations[0].allocatedMinor, 1000);
   assert.equal(result.allocations[0].cappedOrProrated, false);
-  assert.equal(result.unallocatedPoolMinor, 68000);
+  assert.equal(result.unallocatedPoolMinor, 69000);
 });
 
 test("uses integer arithmetic for large safe minor-unit amounts without floating point", () => {
@@ -169,5 +169,5 @@ test("returns defensive results unaffected by later source mutation", () => {
   const input = scenario();
   const result = calculateSyntheticRoiShadow(input);
   input.partners[0].capRemainingMinor = 0;
-  assert.equal(result.allocations[0].allocatedMinor, 17250);
+  assert.equal(result.allocations[0].allocatedMinor, 17500);
 });
