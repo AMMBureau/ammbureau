@@ -40,7 +40,7 @@ export function evaluateMacApprovedSecretInjection(input) {
     deploymentId: reference.deploymentId,
     workloadId: reference.workloadId,
     nowSeconds: outer.nowSeconds,
-    approval: input.approval,
+    approval: outer.approval,
   });
   if (approval.decision !== "allow_scoped_injection") {
     return Object.freeze({
