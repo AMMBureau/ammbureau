@@ -124,17 +124,15 @@ export function calculateSyntheticXirrShadow(input) {
     const middleValue = npvAtLogGrowth(middle, flows, baseMillis, scale);
     if (!Number.isFinite(middleValue)) throw new Error("FMP_XIRR_NUMERIC_FAILURE");
     if (middleValue === 0) {
+      lower = middle;
+      upper = middle;
       lowerValue = 0;
       upperValue = 0;
       break;
     }
     if (Math.sign(middleValue) === Math.sign(lowerValue)) {
-      // Move the lower bracket while preserving opposite endpoint signs.
       lowerValue = middleValue;
-      // Store the midpoint in the lower endpoint for the next iteration.
-      // The scalar bracket is represented below by mutable local variables.
-      var nextLower = middle;
-      lower = nextLower;
+      lower = middle;
     } else {
       upper = middle;
       upperValue = middleValue;
