@@ -7,7 +7,6 @@ import {
 
 const input = () => ({
   authorizationCodeId: "0123456789abcdef01234567",
-  tenantId: "abcdef0123456789abcdef01",
   clientId: "application-123",
   redirectUri: "https://partner.example/callback",
   codeHash: "a".repeat(64),
@@ -16,7 +15,7 @@ const input = () => ({
 });
 
 test("builds an exact tenant/client/redirect/hash/expiry/version compare-and-set", () => {
-  const command = buildAuthorizationCodeConsumption(input());
+  const command = buildAuthorizationCodeConsumption(input(), "abcdef0123456789abcdef01");
   assert.equal(command.filter.status, "issued");
   assert.equal(command.filter.consumedAt, null);
   assert.equal(command.filter.version, 3);
@@ -41,17 +40,17 @@ test("rejects extra update fields, version bypasses and malformed inputs", () =>
   const command = buildAuthorizationCodeConsumption(input());
   assert.throws(() => assertSafeAuthorizationCodeConsumptionQuery(command.filter, { ...command.update, $unset: { consumedAt: 1 } }), /UPDATE_INVALID/);
   assert.throws(() => assertSafeAuthorizationCodeConsumptionQuery(command.filter, { $set: { status: "consumed", consumedAt: input().now } }), /UPDATE_INVALID/);
-  assert.throws(() => buildAuthorizationCodeConsumption({ ...input(), expectedVersion: -1 }), /INPUT_INVALID/);
-  assert.throws(() => buildAuthorizationCodeConsumption({ ...input(), codeHash: "plaintext-code" }), /INPUT_INVALID/);
+  assert.throws(() => buildAuthorizationCodeConsumption({ ...input(), expectedVersion: -1 }, "abcdef0123456789abcdef01"), /INPUT_INVALID/);
+  assert.throws(() => buildAuthorizationCodeConsumption({ ...input(), codeHash: "plaintext-code" }, "abcdef0123456789abcdef01"), /INPUT_INVALID/);
 });
 
 test("rejects accessors and hostile proxies without reading untrusted getters", () => {
   let calls = 0;
   const hostile = input();
   Object.defineProperty(hostile, "clientId", { enumerable: true, get() { calls += 1; return "application-123"; } });
-  assert.throws(() => buildAuthorizationCodeConsumption(hostile), /INPUT_INVALID/);
+  assert.throws(() => buildAuthorizationCodeConsumption(hostile, "abcdef0123456789abcdef01"), /INPUT_INVALID/);
   const proxy = new Proxy(input(), { ownKeys() { throw new Error("hostile"); } });
-  assert.throws(() => buildAuthorizationCodeConsumption(proxy), /INPUT_INVALID/);
+  assert.throws(() => buildAuthorizationCodeConsumption(proxy, "abcdef0123456789abcdef01"), /INPUT_INVALID/);
   assert.equal(calls, 0);
 });
 
