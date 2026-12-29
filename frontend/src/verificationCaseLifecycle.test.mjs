@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { transitionVerificationCase } from "./verificationCaseLifecycle.mjs";
+import { transitionVerificationCase as applyVerificationTransition } from "./verificationCaseLifecycle.mjs";
 const context = { now: "2026-12-20T12:00:00.000Z", auditEventId: "audit-1" };
 const member = { id: "member-1", tenantId: "tenant-1", role: "member" };
 const reviewer = { id: "reviewer-1", tenantId: "tenant-1", role: "verification-reviewer" };
 const independent = { id: "reviewer-2", tenantId: "tenant-1", role: "independent-reviewer" };
 const base = () => ({ id: "verification-1", tenantId: "tenant-1", memberId: "member-1", verificationType: "identity", status: "submitted" });
-const step = (record, type, actor, fields = {}, extra = {}) => transitionVerificationCase(record, { type, ...fields }, actor, { ...context, ...extra });
+const step = (record, type, actor, fields = {}, extra = {}) => applyVerificationTransition(record, { expectedVersion: record.version ?? 0, type, ...fields }, actor, { ...context, ...extra });
 test("reviewer can request information and member can resubmit opaque evidence references", () => {
   const reviewing = step(base(), "start-review", reviewer);
   const waiting = step(reviewing, "request-information", reviewer, { reasonCode: "DOCUMENT_UNCLEAR", dueAt: "2026-12-25T12:00:00.000Z" });
@@ -32,7 +32,7 @@ test("tenant, expiry and audit boundaries fail closed", () => {
   assert.throws(() => step(base(), "start-review", { ...reviewer, tenantId: "tenant-2" }), /TENANT_SCOPE_MISMATCH/);
   assert.throws(() => step({ ...base(), expiresAt: "2026-12-21T12:00:00.000Z" }, "expire", { id: "system", tenantId: "tenant-1", role: "system" }), /VERIFICATION_NOT_EXPIRED/);
   assert.equal(step({ ...base(), expiresAt: "2026-12-19T12:00:00.000Z" }, "expire", { id: "system", tenantId: "tenant-1", role: "system" }).status, "expired");
-  assert.throws(() => transitionVerificationCase(base(), { type: "start-review" }, reviewer, { now: context.now }), /INVALID_AUDIT_EVENT_ID/);
+  assert.throws(() => applyVerificationTransition(base(), { type: "start-review", expectedVersion: 0 }, reviewer, { now: context.now }), /INVALID_AUDIT_EVENT_ID/);
 });
 
 
@@ -48,7 +48,7 @@ test("verification lifecycle rejects inherited and accessor-backed inputs withou
 test("verification lifecycle rejects hostile commands and noncanonical UTC timestamps", () => {
   let calls = 0;
   const command = Object.defineProperty({ type: "start-review" }, "type", { enumerable: true, get() { calls += 1; return "start-review"; } });
-  assert.throws(() => transitionVerificationCase(base(), command, reviewer, context), /ACCESSOR_VERIFICATION_COMMAND_REJECTED/);
+  assert.throws(() => applyVerificationTransition(base(), command, reviewer, context), /ACCESSOR_VERIFICATION_COMMAND_REJECTED/);
   assert.equal(calls, 0);
   for (const now of ["2026-12-20T12:00:00Z", "2026-12-20T12:00:00+00:00", "December 20, 2026"]) {
     assert.throws(() => transitionVerificationCase(base(), { type: "start-review" }, reviewer, { ...context, now }), /INVALID_NOW/);
@@ -59,9 +59,22 @@ test("verification lifecycle rejects hostile commands and noncanonical UTC times
 test("verification case transitions require explicit caller time and detached inputs", () => {
   const record = { id: "verification-1", tenantId: "tenant-1", memberId: "member-1", verificationType: "identity", status: "submitted" };
   const actor = { id: "reviewer-1", tenantId: "tenant-1", role: "verification-reviewer" };
-  assert.throws(() => transitionVerificationCase(record, { type: "start-review" }, actor, { auditEventId: "audit-1" }), /VERIFICATION_CASE_NOW_REQUIRED/);
+  assert.throws(() => applyVerificationTransition(record, { type: "start-review", expectedVersion: 0 }, actor, { auditEventId: "audit-1" }), /VERIFICATION_CASE_NOW_REQUIRED/);
   let calls = 0;
   const hostileContext = Object.defineProperty({ auditEventId: "audit-1" }, "now", { enumerable: true, get() { calls += 1; return "2026-12-20T12:00:00.000Z"; } });
-  assert.throws(() => transitionVerificationCase(record, { type: "start-review" }, actor, hostileContext), /ACCESSOR_VERIFICATION_CONTEXT_REJECTED/);
+  assert.throws(() => applyVerificationTransition(record, { type: "start-review", expectedVersion: 0 }, actor, hostileContext), /ACCESSOR_VERIFICATION_CONTEXT_REJECTED/);
   assert.equal(calls, 0);
+});
+
+
+test("verification mutations require observed versions and reject stale review writes", () => {
+  const current = base();
+  assert.throws(() => applyVerificationTransition(current, { type: "start-review" }, reviewer, context), /EXPECTED_VERIFICATION_VERSION_REQUIRED/);
+  assert.throws(() => applyVerificationTransition(current, { type: "start-review", expectedVersion: 1 }, reviewer, context), /VERIFICATION_VERSION_CONFLICT/);
+  const reviewing = step(current, "start-review", reviewer);
+  assert.equal(reviewing.version, 1);
+  assert.equal(current.version, undefined);
+  assert.throws(() => applyVerificationTransition(reviewing, { type: "approve", expectedVersion: 0, reasonCode: "MATCHED", evidenceRefs: ["vault-1"] }, reviewer, context), /VERIFICATION_VERSION_CONFLICT/);
+  const approved = step(reviewing, "approve", reviewer, { reasonCode: "MATCHED", evidenceRefs: ["vault-1"] });
+  assert.equal(approved.version, 2);
 });
