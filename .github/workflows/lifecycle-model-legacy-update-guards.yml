@@ -3,7 +3,7 @@ name: AMMB lifecycle model legacy update guards
 on:
   push:
     paths:
-      - "server/models/NotificationOutbox.ts"
+      - "server/models/DemoCleanupReceipt.ts"\n      - "server/demoCleanupReceiptModelGuards.test.mjs"\n      - "server/demoDataCleanupReceiptPolicy.test.mjs"\n      - "server/models/NotificationOutbox.ts"
       - "server/models/ConsentRecord.ts"
       - "server/models/DataRightsRequest.ts"
       - "server/models/ErasureLegalHold.ts"
@@ -49,7 +49,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Test notification outbox lifecycle policy and model hook
+      - name: Test append-only MAD demo cleanup receipt policy and model guards\n        run: node --test server/demoDataCleanupReceiptPolicy.test.mjs server/demoCleanupReceiptModelGuards.test.mjs\n      - name: Test notification outbox lifecycle policy and model hook
         run: node --test server/notificationOutboxLifecyclePolicy.test.mjs
       - name: Test append-only consent and erasure evidence model registration
         run: node --test scripts/append-only-evidence-registration-tests.mjs
