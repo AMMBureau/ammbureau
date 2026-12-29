@@ -989,3 +989,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round732 — WooCommerce duplicate receipt payload race safety (29 December 2026)
 - [Round732 report](./ROUND732_WOOCOMMERCE_DUPLICATE_PAYLOAD_RACE.md) — prevents duplicate-key cleanup from deleting an encrypted object still referenced by the winning webhook receipt; adds race-path regression tests.
+
+
+## Round733 — verified merge and CI evidence (29 December 2026)
+- [Round731 and Round732 evidence updates](./ROUND731_DATABASE_BACKED_MEMBER_SAFETY_GATE.md) and [Round732 WooCommerce race report](./ROUND732_WOOCOMMERCE_DUPLICATE_PAYLOAD_RACE.md) — record merge SHAs and PR-head check results for #996 and #997; #997 post-merge checks require separate verification.
