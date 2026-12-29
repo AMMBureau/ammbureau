@@ -101,3 +101,11 @@ export function assertNoIntroductionLifecycleQueryUpdate(update) { return assert
 export function assertNoVerificationLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, VERIFICATION_LIFECYCLE_FIELDS); }
 export function assertNoChapterLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, CHAPTER_LIFECYCLE_FIELDS); }
 export function assertNoEventLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, EVENT_LIFECYCLE_FIELDS); }
+
+
+const MEMBER_LIFECYCLE_FIELDS = new Set(["displayName","age","gender","country","region","language","bio","deenValues","familyBackground","marriageGoals","preferences","profileVisibility","discoveryFieldVisibility","discoveryBioVisible","discoveryDeenVisible","discoveryFamilyVisible","discoveryGoalsVisible","photoConsent","photoConsentAt","photoConsentRevokedAt","verificationStatus","waliStatus","chapterId"]);
+const NOTIFICATION_PREFERENCE_FIELDS = new Set(["emailEnabled","introductionUpdates","waliUpdates","counselingUpdates","eventUpdates","updatedAt"]);
+const REPORT_LIFECYCLE_FIELDS = new Set(["status","assignedTo","resolutionNote"]);
+export function assertNoMemberLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, MEMBER_LIFECYCLE_FIELDS); }
+export function assertNoNotificationPreferenceQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, NOTIFICATION_PREFERENCE_FIELDS); }
+export function assertNoReportLifecycleQueryUpdate(update) { return assertNoVersionedLifecycleQueryUpdate(update, REPORT_LIFECYCLE_FIELDS); }

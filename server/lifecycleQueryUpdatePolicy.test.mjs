@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { assertNoDataRightsLifecycleQueryUpdate, assertNoLegalHoldLifecycleQueryUpdate } from "./lifecycleQueryUpdatePolicy.mjs";
+import { assertNoDataRightsLifecycleQueryUpdate, assertNoLegalHoldLifecycleQueryUpdate, assertNoMemberLifecycleQueryUpdate, assertNoNotificationPreferenceQueryUpdate, assertNoReportLifecycleQueryUpdate } from "./lifecycleQueryUpdatePolicy.mjs";
 
 test("allows unrelated data-rights metadata updates", () => {
   assert.equal(assertNoDataRightsLifecycleQueryUpdate({ $set: { reason: "member request", resolutionNote: "review pending" } }), true);
@@ -130,4 +130,26 @@ test("rejects malformed lifecycle $rename maps and invalid destinations", () => 
     () => assertNoLegalHoldLifecycleQueryUpdate({ $rename: { note: "nested.releasedAt" } }),
     /LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE/,
   );
+});
+
+
+test("member profile, privacy and verification mutations require document saves", () => {
+  for (const field of ["bio", "profileVisibility", "discoveryFieldVisibility", "photoConsent", "photoConsentRevokedAt", "verificationStatus", "waliStatus", "chapterId"]) {
+    assert.throws(() => assertNoMemberLifecycleQueryUpdate({ $set: { [field]: "changed" } }), /LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE/);
+  }
+  assert.equal(assertNoMemberLifecycleQueryUpdate({ $set: { updatedAt: new Date() } }), true);
+});
+
+test("notification preference mutations reject stale-query bypass fields", () => {
+  for (const field of ["emailEnabled", "introductionUpdates", "waliUpdates", "counselingUpdates", "eventUpdates"]) {
+    assert.throws(() => assertNoNotificationPreferenceQueryUpdate({ $set: { [field]: false } }), /LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE/);
+  }
+  assert.equal(assertNoNotificationPreferenceQueryUpdate({ $set: { lastViewedAt: new Date() } }), true);
+});
+
+test("moderation report state transitions require document saves", () => {
+  for (const field of ["status", "assignedTo", "resolutionNote"]) {
+    assert.throws(() => assertNoReportLifecycleQueryUpdate({ $set: { [field]: "changed" } }), /LIFECYCLE_QUERY_UPDATE_FORBIDDEN_USE_DOCUMENT_SAVE/);
+  }
+  assert.equal(assertNoReportLifecycleQueryUpdate({ $set: { internalTag: "triage" } }), true);
 });
