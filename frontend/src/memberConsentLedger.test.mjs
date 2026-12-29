@@ -112,7 +112,7 @@ test("consent transitions and activity checks require explicit caller time", () 
     policyVersion: "p", evidenceRef: "e",
   };
   assert.throws(
-    () => transitionMemberConsent(base(), { type: "grant", ...command }, member, { auditEventId: "audit-1" }),
+    () => transitionMemberConsent(base(), { type: "grant", expectedVersion: 0, ...command }, member, { auditEventId: "audit-1" }),
     /CONSENT_NOW_REQUIRED/,
   );
   const active = grant();
