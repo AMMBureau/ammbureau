@@ -1,0 +1,129 @@
+import { evaluateDeveloperWebhookDeliveryTransition } from "./developerWebhookDeliveryLifecyclePolicy.mjs";
+
+const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+
+function plain(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const proto = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
+}
+
+function record(value, allowed, code) {
+  try {
+    if (!plain(value)) throw new Error();
+    const keys = Reflect.ownKeys(value);
+    if (keys.some(key => typeof key !== "string" || !allowed.includes(key))) throw new Error();
+    const out = Object.create(null);
+    for (const key of keys) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new Error();
+      out[key] = descriptor.value;
+    }
+    return out;
+  } catch {
+    throw new TypeError(code);
+  }
+}
+
+/**
+ * Process at most one due webhook delivery.
+ *
+ * Repository contract: claimDue must atomically compare state/due-time/lease,
+ * increment attempts and persist a bounded lease before returning a record.
+ * finish/fail must compare tenant, delivery, lease token and attempt count.
+ * Transport must resolve providerId+endpointId from trusted server-side config,
+ * sign requests and enforce destination allow-lists; this service never accepts
+ * a caller-supplied URL or logs payload bytes.
+ */
+export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
+  const args = record(input, ["nowSeconds"], "WEBHOOK_WORKER_INPUT_INVALID");
+  const deps = record(dependencies, [
+    "repository", "payloadStore", "transport", "clock",
+  ], "WEBHOOK_WORKER_DEPENDENCIES_INVALID");
+  if (!Number.isSafeInteger(args.nowSeconds) || args.nowSeconds < 0 ||
+      !deps.repository || typeof deps.repository.claimDue !== "function" ||
+      typeof deps.repository.finish !== "function" || typeof deps.repository.fail !== "function" ||
+      !deps.payloadStore || typeof deps.payloadStore.get !== "function" ||
+      !deps.transport || typeof deps.transport.sendSigned !== "function") {
+    throw new TypeError("WEBHOOK_WORKER_DEPENDENCIES_INVALID");
+  }
+
+  const claimed = await deps.repository.claimDue({
+    nowSeconds: args.nowSeconds,
+    leaseSeconds: 60,
+  });
+  if (claimed === null) return Object.freeze({ processed: false, reason: "no_due_delivery" });
+
+  const delivery = record(claimed, [
+    "tenantId", "deliveryId", "providerId", "endpointId", "eventId",
+    "payloadRef", "attemptCount", "maxAttempts", "leaseToken", "leaseUntilSeconds",
+  ], "WEBHOOK_WORKER_CLAIM_INVALID");
+  if (typeof delivery.tenantId !== "string" || !ID.test(delivery.tenantId) ||
+      typeof delivery.deliveryId !== "string" || !ID.test(delivery.deliveryId) ||
+      typeof delivery.providerId !== "string" || !ID.test(delivery.providerId) ||
+      typeof delivery.endpointId !== "string" || !ID.test(delivery.endpointId) ||
+      typeof delivery.eventId !== "string" || !ID.test(delivery.eventId) ||
+      typeof delivery.payloadRef !== "string" || delivery.payloadRef.length < 1 || delivery.payloadRef.length > 256 ||
+      typeof delivery.leaseToken !== "string" || delivery.leaseToken.length < 16 || delivery.leaseToken.length > 256 ||
+      !Number.isSafeInteger(delivery.attemptCount) || delivery.attemptCount < 1 ||
+      !Number.isSafeInteger(delivery.maxAttempts) || delivery.maxAttempts < delivery.attemptCount ||
+      !Number.isSafeInteger(delivery.leaseUntilSeconds) || delivery.leaseUntilSeconds <= args.nowSeconds) {
+    throw new TypeError("WEBHOOK_WORKER_CLAIM_INVALID");
+  }
+
+  const cas = Object.freeze({
+    tenantId: delivery.tenantId,
+    deliveryId: delivery.deliveryId,
+    leaseToken: delivery.leaseToken,
+    expectedAttemptCount: delivery.attemptCount,
+    expectedState: "processing",
+  });
+
+  try {
+    const payload = await deps.payloadStore.get({
+      tenantId: delivery.tenantId,
+      payloadRef: delivery.payloadRef,
+    });
+    if (!(Buffer.isBuffer(payload) || typeof payload === "string" || payload instanceof Uint8Array)) {
+      throw Object.assign(new Error("payload_unavailable"), { retryable: false });
+    }
+    const response = await deps.transport.sendSigned({
+      providerId: delivery.providerId,
+      endpointId: delivery.endpointId,
+      eventId: delivery.eventId,
+      payload,
+      idempotencyKey: delivery.tenantId + ":" + delivery.deliveryId,
+    });
+    const completed = await deps.repository.finish({
+      ...cas,
+      completedAtSeconds: args.nowSeconds,
+      responseStatus: Number.isInteger(response?.status) ? response.status : null,
+    });
+    return Object.freeze({ processed: true, delivered: completed === true });
+  } catch (error) {
+    const retryable = error?.retryable === true;
+    const transition = evaluateDeveloperWebhookDeliveryTransition({
+      tenantId: delivery.tenantId,
+      deliveryId: delivery.deliveryId,
+      state: "processing",
+      attemptCount: delivery.attemptCount,
+      maxAttempts: delivery.maxAttempts,
+      nowSeconds: args.nowSeconds,
+      leaseUntilSeconds: delivery.leaseUntilSeconds,
+      nextAttemptAtSeconds: null,
+      outcome: retryable ? "retryable_failure" : "permanent_failure",
+    });
+    const updated = await deps.repository.fail({
+      ...cas,
+      nextState: transition.nextState,
+      nextAttemptAtSeconds: transition.nextAttemptAtSeconds ?? null,
+      reasonCode: retryable ? "provider_retryable_failure" : "provider_permanent_failure",
+    });
+    return Object.freeze({
+      processed: true,
+      delivered: false,
+      state: transition.nextState,
+      persisted: updated === true,
+    });
+  }
+}
