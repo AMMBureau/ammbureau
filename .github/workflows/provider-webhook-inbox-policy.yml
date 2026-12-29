@@ -8,16 +8,25 @@ on:
       - "frontend/src/plainDataContract.mjs"
       - "frontend/src/providerWebhookInboxLifecycle.mjs"
       - "frontend/src/providerWebhookInboxLifecycle.test.mjs"
+      - "server/developerWebhookDeliveryWorker.mjs"
+      - "server/developerWebhookDeliveryWorker.test.mjs"
+      - "server/developerWebhookDeliveryLifecyclePolicy.mjs"
+      - "server/developerWebhookDeliveryLifecyclePolicy.test.mjs"
       - ".github/workflows/provider-webhook-inbox-policy.yml"
   push:
     branches:
       - main
       - "frontend/**"
       - "security/**"
+      - "server/**"
     paths:
       - "frontend/src/plainDataContract.mjs"
       - "frontend/src/providerWebhookInboxLifecycle.mjs"
       - "frontend/src/providerWebhookInboxLifecycle.test.mjs"
+      - "server/developerWebhookDeliveryWorker.mjs"
+      - "server/developerWebhookDeliveryWorker.test.mjs"
+      - "server/developerWebhookDeliveryLifecyclePolicy.mjs"
+      - "server/developerWebhookDeliveryLifecyclePolicy.test.mjs"
       - ".github/workflows/provider-webhook-inbox-policy.yml"
 
 permissions:
@@ -35,4 +44,4 @@ jobs:
         with:
           node-version: 22
       - name: Run provider webhook inbox lifecycle tests
-        run: node --test frontend/src/providerWebhookInboxLifecycle.test.mjs
+        run: node --test frontend/src/providerWebhookInboxLifecycle.test.mjs server/developerWebhookDeliveryLifecyclePolicy.test.mjs server/developerWebhookDeliveryWorker.test.mjs
