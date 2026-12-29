@@ -1,0 +1,199 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { appendShadowFinanceJournal } from "./financeJournalAppendService.mjs";
+
+const TENANT_ID = "aaaaaaaaaaaaaaaaaaaaaaaa";
+const ACTOR_ID = "bbbbbbbbbbbbbbbbbbbbbbbb";
+const input = (overrides = {}) => ({
+  tenantScope: { tenantId: TENANT_ID, tenantSlug: "ammb-test" },
+  actorId: ACTOR_ID,
+  journalId: "journal-shadow-001",
+  idempotencyKey: "finance-import-001",
+  effectiveAt: "2026-12-29T12:00:00.000Z",
+  currency: "EUR",
+  lines: [
+    { accountCode: "cash", fundClass: "unrestricted", side: "debit", amountMinor: 1200 },
+    { accountCode: "revenue", fundClass: "unrestricted", side: "credit", amountMinor: 1200 },
+  ],
+  sourceType: "test-import",
+  sourceId: "import-001",
+  ...overrides,
+});
+
+function harness() {
+  const journals = [];
+  const audits = [];
+  const notifications = [];
+  const sessionEvents = [];
+  class FinanceJournal {
+    constructor(value) { Object.assign(this, value); }
+    async save({ session }) {
+      assert.equal(session.active, true);
+      journals.push({ ...this, lines: this.lines.map(line => ({ ...line })) });
+      return this;
+    }
+    static findOne(filter) {
+      return {
+        session: async session => {
+          assert.equal(session.active, true);
+          return journals.find(item =>
+            item.tenantId === filter.tenantId &&
+            item.idempotencyKey === filter.idempotencyKey
+          ) ?? null;
+        },
+      };
+    }
+  }
+  const connection = {
+    async startSession() {
+      const session = {
+        active: true,
+        async withTransaction(callback) {
+          sessionEvents.push("begin");
+          try {
+            const result = await callback();
+            sessionEvents.push("commit");
+            return result;
+          } catch (error) {
+            sessionEvents.push("abort");
+            throw error;
+          }
+        },
+        async endSession() {
+          session.active = false;
+          sessionEvents.push("end");
+        },
+      };
+      return session;
+    },
+  };
+  const dependencies = {
+    connection,
+    runWithTenant: async (scope, callback) => {
+      assert.equal(scope.tenantId, TENANT_ID);
+      return callback();
+    },
+    AuditLog: {
+      async create(records, { session }) {
+        assert.equal(session.active, true);
+        audits.push(...records);
+      },
+    },
+    NotificationOutbox: {
+      async create(records) {
+        notifications.push(...records);
+      },
+    },
+    FinanceJournal,
+  };
+  return { dependencies, journals, audits, notifications, sessionEvents };
+}
+
+test("appends a balanced immutable shadow journal and audit event transactionally", async () => {
+  const h = harness();
+  const result = await appendShadowFinanceJournal(input(), h.dependencies);
+  assert.equal(result.created, true);
+  assert.equal(result.idempotentReplay, false);
+  assert.equal(result.ledgerMode, "shadow");
+  assert.equal(h.journals.length, 1);
+  assert.equal(h.journals[0].tenantId, TENANT_ID);
+  assert.equal(h.journals[0].createdBy, ACTOR_ID);
+  assert.equal(h.journals[0].ledgerMode, "shadow");
+  assert.equal(h.journals[0].lines.reduce((sum, line) =>
+    sum + (line.side === "debit" ? line.amountMinor : -line.amountMinor), 0), 0);
+  assert.equal(h.audits.length, 1);
+  assert.equal(h.audits[0].action, "finance.shadow_journal.append");
+  assert.equal(h.audits[0].metadata.payloadHash, result.payloadHash);
+  assert.deepEqual(h.sessionEvents, ["begin", "commit", "end"]);
+  assert.equal(h.notifications.length, 0);
+});
+
+test("replays the same tenant idempotency key without creating a second journal", async () => {
+  const h = harness();
+  const first = await appendShadowFinanceJournal(input(), h.dependencies);
+  const second = await appendShadowFinanceJournal(input(), h.dependencies);
+  assert.equal(first.created, true);
+  assert.equal(second.created, false);
+  assert.equal(second.idempotentReplay, true);
+  assert.equal(second.payloadHash, first.payloadHash);
+  assert.equal(h.journals.length, 1);
+  assert.equal(h.audits.length, 2);
+});
+
+test("rejects idempotency-key reuse with a different canonical payload", async () => {
+  const h = harness();
+  await appendShadowFinanceJournal(input(), h.dependencies);
+  await assert.rejects(
+    appendShadowFinanceJournal(input({ sourceId: "different-import" }), h.dependencies),
+    /FMP_JOURNAL_IDEMPOTENCY_CONFLICT/
+  );
+  assert.equal(h.journals.length, 1);
+  assert.equal(h.audits.length, 1);
+  assert.deepEqual(h.sessionEvents.slice(-2), ["abort", "end"]);
+});
+
+test("scopes idempotency lookup to the tenant and canonicalizes line order", async () => {
+  const h = harness();
+  const original = input({
+    lines: [
+      { accountCode: "cash-a", fundClass: "unrestricted", side: "debit", amountMinor: 100 },
+      { accountCode: "revenue-a", fundClass: "unrestricted", side: "credit", amountMinor: 100 },
+      { accountCode: "cash-b", fundClass: "restricted", side: "debit", amountMinor: 50 },
+      { accountCode: "grant-b", fundClass: "restricted", side: "credit", amountMinor: 50 },
+    ],
+  });
+  const reversed = { ...original, lines: [...original.lines].reverse() };
+  const first = await appendShadowFinanceJournal(original, h.dependencies);
+  const second = await appendShadowFinanceJournal(reversed, h.dependencies);
+  assert.equal(first.payloadHash, second.payloadHash);
+  assert.equal(second.idempotentReplay, true);
+  assert.equal(h.journals.length, 1);
+});
+
+test("supports explicit reversal references and rejects malformed reversal metadata", async () => {
+  const h = harness();
+  const result = await appendShadowFinanceJournal(input({
+    journalId: "journal-shadow-reversal-001",
+    idempotencyKey: "finance-reversal-001",
+    reversalOfJournalId: "journal-original-001",
+    reasonCode: "duplicate-import",
+  }), h.dependencies);
+  assert.equal(result.created, true);
+  assert.equal(h.journals[0].reversalOfJournalId, "journal-original-001");
+  await assert.rejects(
+    appendShadowFinanceJournal(input({
+      reversalOfJournalId: "journal-original-002",
+    }), harness().dependencies),
+    /FMP_JOURNAL_REVERSAL_REFERENCE_INVALID/
+  );
+});
+
+test("rejects malformed timestamps, actor identity, unbalanced lines and unknown fields", async () => {
+  const h = harness();
+  await assert.rejects(appendShadowFinanceJournal(input({
+    effectiveAt: "2026-02-30T00:00:00.000Z",
+  }), h.dependencies), /EFFECTIVE_AT_INVALID/);
+  await assert.rejects(appendShadowFinanceJournal(input({
+    actorId: "not-an-object-id",
+  }), h.dependencies), /ARGUMENTS_INVALID/);
+  await assert.rejects(appendShadowFinanceJournal(input({
+    lines: [
+      { accountCode: "cash", fundClass: "unrestricted", side: "debit", amountMinor: 1200 },
+      { accountCode: "revenue", fundClass: "unrestricted", side: "credit", amountMinor: 1199 },
+    ],
+  }), h.dependencies), /FUND_IMBALANCE/);
+  await assert.rejects(appendShadowFinanceJournal(input({ clientTenantId: TENANT_ID }), h.dependencies),
+    /INPUT_INVALID/);
+  assert.equal(h.journals.length, 0);
+  assert.equal(h.audits.length, 0);
+});
+
+test("does not trust caller mutation after journal snapshotting", async () => {
+  const h = harness();
+  const value = input();
+  const promise = appendShadowFinanceJournal(value, h.dependencies);
+  value.lines[0].amountMinor = 999999;
+  const result = await promise;
+  assert.equal(result.created, true);
+  assert.equal(h.journals[0].lines[0].amountMinor, 1200);
+});
