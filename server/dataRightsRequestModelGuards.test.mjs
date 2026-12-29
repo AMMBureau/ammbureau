@@ -23,21 +23,16 @@ test("model validation binds reviewer and approver identities to the persisted r
 
 test("query mutations cannot bypass data-rights lifecycle validation", () => {
   assert.match(source, /assertNoDataRightsLifecycleQueryUpdate/);
-  for (const operation of ["update", "updateOne", "updateMany", "findOneAndUpdate"]) {
-    assert.match(source, new RegExp("pre\\(['\"]" + operation + "['\"]"));
-  }
-  for (const operation of ["replaceOne", "findOneAndReplace"]) {
-    assert.match(source, new RegExp("pre\\(['\"]" + operation + "['\"]"));
-  }
+  assert.match(source, /for \(const operation of \['update', 'updateOne', 'updateMany', 'findOneAndUpdate'\] as const\)/);
+  assert.match(source, /DataRightsRequestSchema\.pre\(operation/);
+  assert.match(source, /for \(const operation of \['replaceOne', 'findOneAndReplace'\] as const\)/);
   assert.match(source, /DATA_RIGHTS_REPLACEMENT_FORBIDDEN_USE_DOCUMENT_SAVE/);
 });
 
 test("bulk lifecycle writes and hard deletes are denied by the model contract", () => {
   assert.match(source, /static\(['"]bulkWrite['"]/);
   assert.match(source, /static\(['"]bulkSave['"]/);
-  for (const operation of ["deleteOne", "deleteMany", "findOneAndDelete", "findOneAndRemove"]) {
-    assert.match(source, new RegExp("pre\\(['\"]" + operation + "['\"]"));
-  }
+  assert.match(source, /for \(const operation of \['deleteOne', 'deleteMany', 'findOneAndDelete', 'findOneAndRemove'\] as const\)/);
   assert.match(source, /DATARIGHTSREQUEST_LIFECYCLE_DELETE_FORBIDDEN/);
 });
 
