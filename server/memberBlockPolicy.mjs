@@ -33,13 +33,17 @@ export function areAccountsBlockedByRecords(records, tenantId, accountAId, accou
     }
 
     if (Object.getPrototypeOf(records) !== Array.prototype) return true;
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(records, "length");
+    if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, "value") ||
+        !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value < 0) return true;
+    const length = lengthDescriptor.value;
     const keys = Reflect.ownKeys(records);
-    if (keys.some((key) => key !== "length" &&
-        (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key)))) {
+    if (keys.length !== length + 1 || keys.some((key) => key !== "length" &&
+        (typeof key !== "string" || !/^(0|[1-9]\d*)$/.test(key) || Number(key) >= length))) {
       return true;
     }
 
-    for (let index = 0; index < records.length; index += 1) {
+    for (let index = 0; index < length; index += 1) {
       const itemDescriptor = Object.getOwnPropertyDescriptor(records, String(index));
       if (!itemDescriptor || !Object.hasOwn(itemDescriptor, "value") ||
           !itemDescriptor.enumerable || !isPlainRecord(itemDescriptor.value)) {
