@@ -18,7 +18,7 @@ test("calculates a reproducible Actual/365 Fixed annualized shadow rate", () => 
   const result = calculateSyntheticXirrShadow(scenario());
   assert.equal(result.mode, "synthetic_shadow_only");
   assert.equal(result.dayCountConvention, "Actual/365 Fixed");
-  assert.equal(result.annualizedRatePpm, 999336);
+  assert.equal(result.annualizedRatePpm, 100000);
   assert.equal(result.baseDate, "2025-01-01");
   assert.equal(result.terminalDate, "2026-01-01");
   assert.equal(result.cashFlowCount, 2);
