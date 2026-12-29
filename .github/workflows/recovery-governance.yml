@@ -58,6 +58,8 @@ jobs:
         run: node --test server/auditLogIntegrityPolicy.test.mjs
       - name: Verify FMP partner support and finance ledger policies
         run: node --test server/partnerSupportPackagePolicy.test.mjs server/partnerSupportContractPolicy.test.mjs server/financeLedgerPolicy.test.mjs
+      - name: Verify synthetic-only deterministic FMP ROI shadow calculations
+        run: node --test server/roiShadowCalculator.test.mjs
       - name: Verify append-only evidence record policy
         run: node --test server/appendOnlyRecordPolicy.test.mjs
       - name: Verify append-only evidence model registration
