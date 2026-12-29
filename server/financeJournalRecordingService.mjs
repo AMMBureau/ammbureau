@@ -1,0 +1,138 @@
+import { createHash } from "node:crypto";
+import { assertBalancedJournal } from "./financeLedgerPolicy.mjs";
+import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
+
+const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
+const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+const IDEMPOTENCY = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,179}$/;
+function snapshotRecord(value, allowed, code) {
+  try {
+    if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
+    const proto = Object.getPrototypeOf(value);
+    if (proto !== Object.prototype && proto !== null) throw new Error();
+    const keys = Reflect.ownKeys(value);
+    if (keys.length !== allowed.length || keys.some((key) => typeof key !== "string" || !allowed.includes(key))) throw new Error();
+    const output = Object.create(null);
+    for (const key of keys) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new Error();
+      output[key] = descriptor.value;
+    }
+    return output;
+  } catch { throw new TypeError(code); }
+}
+function canonicalDate(value) {
+  if (typeof value !== "string") throw new TypeError("FMP_JOURNAL_EFFECTIVE_AT_INVALID");
+  const milliseconds = Date.parse(value);
+  if (!Number.isFinite(milliseconds) || new Date(milliseconds).toISOString() !== value) {
+    throw new TypeError("FMP_JOURNAL_EFFECTIVE_AT_INVALID");
+  }
+  return new Date(milliseconds);
+}
+
+/**
+ * Persist a balanced shadow-ledger journal with tenant-scoped idempotency,
+ * period and actor authorization, and transactional audit. This service
+ * deliberately cannot create a live posting or any payment/payout instruction.
+ */
+export async function recordShadowFinanceJournal(input, dependencies) {
+  const args = snapshotRecord(input, [
+    "tenantScope", "actorId", "journalId", "idempotencyKey", "currency",
+    "lines", "sourceType", "sourceId", "effectiveAt",
+  ], "FMP_JOURNAL_RECORD_INPUT_INVALID");
+  const deps = snapshotRecord(dependencies, [
+    "connection", "runWithTenant", "AuditLog", "NotificationOutbox",
+    "FinanceJournal", "authorizeJournalPosting", "assertPeriodOpen",
+  ], "FMP_JOURNAL_RECORD_DEPENDENCIES_INVALID");
+  if (typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
+      typeof args.journalId !== "string" || !IDENTIFIER.test(args.journalId) ||
+      typeof args.idempotencyKey !== "string" || !IDEMPOTENCY.test(args.idempotencyKey) ||
+      typeof args.sourceType !== "string" || !IDENTIFIER.test(args.sourceType) ||
+      typeof args.sourceId !== "string" || !IDENTIFIER.test(args.sourceId) ||
+      !deps.FinanceJournal || typeof deps.FinanceJournal.findOne !== "function" ||
+      typeof deps.FinanceJournal.create !== "function" ||
+      typeof deps.authorizeJournalPosting !== "function" ||
+      typeof deps.assertPeriodOpen !== "function") {
+    throw new TypeError("FMP_JOURNAL_RECORD_ARGUMENTS_INVALID");
+  }
+  const effectiveAt = canonicalDate(args.effectiveAt);
+  const journal = assertBalancedJournal({
+    journalId: args.journalId, currency: args.currency, lines: args.lines,
+  });
+  const canonical = {
+    journalId: journal.journalId,
+    idempotencyKey: args.idempotencyKey,
+    currency: journal.currency,
+    lines: journal.lines,
+    sourceType: args.sourceType,
+    sourceId: args.sourceId,
+    effectiveAt: effectiveAt.toISOString(),
+    ledgerMode: "shadow",
+  };
+  const payloadHash = createHash("sha256").update(JSON.stringify(canonical)).digest("hex");
+  const fundClasses = [...new Set(journal.lines.map((line) => line.fundClass))].sort();
+
+  return commitTenantMutation({
+    tenantScope: args.tenantScope,
+    actorId: args.actorId,
+    action: "finance.journal.shadow_recorded",
+    targetType: "FinanceJournal",
+    targetId: journal.journalId,
+    metadata: {
+      idempotencyKey: args.idempotencyKey,
+      payloadHash,
+      currency: journal.currency,
+      sourceType: args.sourceType,
+      sourceId: args.sourceId,
+      fundClasses,
+      ledgerMode: "shadow",
+    },
+    notifications: [],
+    mutate: async ({ session, tenantId, actorId }) => {
+      const authorized = await deps.authorizeJournalPosting({
+        session, tenantId, actorId, sourceType: args.sourceType, sourceId: args.sourceId,
+      });
+      if (authorized !== true) throw new Error("FMP_JOURNAL_NOT_AUTHORIZED");
+      const periodOpen = await deps.assertPeriodOpen({
+        session, tenantId, currency: journal.currency, effectiveAt,
+      });
+      if (periodOpen !== true) throw new Error("FMP_ACCOUNTING_PERIOD_CLOSED");
+      const existing = await deps.FinanceJournal.findOne({
+        tenantId, idempotencyKey: args.idempotencyKey,
+      }).session(session);
+      if (existing) {
+        if (existing.payloadHash !== payloadHash || existing.journalId !== journal.journalId) {
+          throw new Error("FMP_JOURNAL_IDEMPOTENCY_CONFLICT");
+        }
+        return Object.freeze({
+          journalId: existing.journalId,
+          duplicate: true,
+          ledgerMode: "shadow",
+          persisted: true,
+          livePosting: false,
+          payoutInstructionCreated: false,
+        });
+      }
+      const [created] = await deps.FinanceJournal.create([{
+        ...canonical,
+        payloadHash,
+        createdBy: actorId,
+        effectiveAt,
+        tenantId,
+      }], { session });
+      return Object.freeze({
+        journalId: created.journalId,
+        duplicate: false,
+        ledgerMode: "shadow",
+        persisted: true,
+        livePosting: false,
+        payoutInstructionCreated: false,
+      });
+    },
+  }, {
+    connection: deps.connection,
+    runWithTenant: deps.runWithTenant,
+    AuditLog: deps.AuditLog,
+    NotificationOutbox: deps.NotificationOutbox,
+  });
+}
