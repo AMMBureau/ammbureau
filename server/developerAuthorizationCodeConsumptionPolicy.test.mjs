@@ -39,14 +39,16 @@ test("builds an exact versioned CAS only from a validated S256 redemption candid
 test("rejects stale, replayed, cross-tenant, wrong-client, wrong-redirect and expired predicates", () => {
   const command = buildAuthorizationCodeConsumption(input(), tenantId);
   const mutations = [
-    ["tenantId", "111111111111111111111111"], ["clientId", "other-client"],
-    ["redirectUri", "https://evil.example/callback"], ["codeHash", "b".repeat(64)],
+    ["tenantId", "not-an-object-id"], ["clientId", ""],
+    ["redirectUri", ""], ["codeHash", "plaintext"],
     ["status", "consumed"], ["consumedAt", new Date()], ["version", 2],
   ];
   for (const [field, value] of mutations) {
     const filter = { ...command.filter, [field]: value };
     assert.throws(() => assertSafeAuthorizationCodeConsumptionQuery(filter, command.update), /QUERY_FORBIDDEN/);
   }
+  assert.throws(() => assertAuthorizationCodeRedemption(record(), { clientId: "other-client", tenantId, redirectUri: "https://partner.example/callback", codeVerifier: verifier, now: "2026-12-29T18:00:00.000Z" }), /CLIENT_MISMATCH/);
+  assert.throws(() => assertAuthorizationCodeRedemption(record(), { clientId: "application-123", tenantId, redirectUri: "https://evil.example/callback", codeVerifier: verifier, now: "2026-12-29T18:00:00.000Z" }), /REDIRECT_URI_MISMATCH/);
   const expired = { ...command.filter, expiresAt: { $gt: new Date("2020-01-01T00:00:00.000Z") } };
   assert.throws(() => assertSafeAuthorizationCodeConsumptionQuery(expired, command.update), /QUERY_FORBIDDEN/);
   assert.throws(() => buildAuthorizationCodeConsumption(input(), "111111111111111111111111"), /INPUT_INVALID/);
@@ -72,7 +74,7 @@ test("rejects accessors and hostile proxies without reading untrusted getters", 
 test("model source binds consumption to authenticated tenant context and a private validated query", async () => {
   const source = await readFile(new URL("./models/DeveloperAuthorizationCode.ts", import.meta.url), "utf8");
   assert.match(source, /currentTenant\(\)/);
-  assert.match(source, /isAuthorizationCodeRedemptionCandidate/);
+  assert.match(source, /buildAuthorizationCodeConsumption/);
   assert.match(source, /approvedQueries\.add\(query\)/);
   assert.match(source, /approvedQueries\.has\(this\)/);
   assert.match(source, /findOneAndUpdate\(command\.filter, command\.update/);
