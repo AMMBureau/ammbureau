@@ -92,7 +92,7 @@ function prepareWebhookOutboxRecords(items) {
         throw new TypeError("TENANT_MUTATION_WEBHOOK_OUTBOX_RECORD_INVALID");
       }
     }
-    if (!Number.isSafeInteger(value.availableAtSeconds) || value.availableAtSeconds < 0 ||
+    if (!Number.isSafeInteger(value.availableAtSeconds) || value.availableAtSeconds < 0 || value.availableAtSeconds > 8_640_000_000_000 ||
         !Number.isSafeInteger(value.maxAttempts) || value.maxAttempts < 1 || value.maxAttempts > 12) {
       throw new TypeError("TENANT_MUTATION_WEBHOOK_OUTBOX_RECORD_INVALID");
     }
