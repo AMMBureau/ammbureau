@@ -23,10 +23,10 @@ No application runtime code changed.
 
 ## Exact commits and CI
 
-- MAD workflow: `76593a088d5310aefa9e7538e78459f878318fd8`; [policy run 52645491415](https://github.com/AMMBureau/ammbureau/actions/runs/52645491415) queued at report creation; [recovery governance 52645491476](https://github.com/AMMBureau/ammbureau/actions/runs/52645491476) queued at report creation.
-- FMP workflow: `5d03ba49c992a0a639c78f302638fdfeebca589f`; [policy run 52645474575](https://github.com/AMMBureau/ammbureau/actions/runs/52645474575) queued at report creation; [recovery governance 52645474388](https://github.com/AMMBureau/ammbureau/actions/runs/52645474388) in progress at report creation.
-- Cross-border workflow: `dede3fd78e5e98c10d37d1f02f4265d7a3edf5a9`; [policy run 52645480905](https://github.com/AMMBureau/ammbureau/actions/runs/52645480905) in progress at report creation; [recovery governance 52645480963](https://github.com/AMMBureau/ammbureau/actions/runs/52645480963) queued at report creation.
-- Developer Platform workflow: `79cd2dce760faa529550c1b976bbdadd0fcad4dd`; [policy run 52645486235](https://github.com/AMMBureau/ammbureau/actions/runs/52645486235) in progress at report creation; [recovery governance 52645486193](https://github.com/AMMBureau/ammbureau/actions/runs/52645486193) queued at report creation.
+- MAD workflow: `76593a088d5310aefa9e7538e78459f878318fd8`; [policy run 52645491415](https://github.com/AMMBureau/ammbureau/actions/runs/52645491415) passed; [recovery governance 52645491476](https://github.com/AMMBureau/ammbureau/actions/runs/52645491476) passed all jobs.
+- FMP workflow: `5d03ba49c992a0a639c78f302638fdfeebca589f`; [policy run 52645474575](https://github.com/AMMBureau/ammbureau/actions/runs/52645474575) passed; [recovery governance 52645474388](https://github.com/AMMBureau/ammbureau/actions/runs/52645474388) passed all jobs.
+- Cross-border workflow: `dede3fd78e5e98c10d37d1f02f4265d7a3edf5a9`; [policy run 52645480905](https://github.com/AMMBureau/ammbureau/actions/runs/52645480905) passed; [recovery governance 52645480963](https://github.com/AMMBureau/ammbureau/actions/runs/52645480963) passed all jobs.
+- Developer Platform workflow: `79cd2dce760faa529550c1b976bbdadd0fcad4dd`; [policy run 52645486235](https://github.com/AMMBureau/ammbureau/actions/runs/52645486235) passed; [recovery governance 52645486193](https://github.com/AMMBureau/ammbureau/actions/runs/52645486193) passed all jobs.
 - Audit/data-rights workflow: `4add3e6de57f3b0c921556b93b4815663dd19707`; [policy run 52645288052](https://github.com/AMMBureau/ammbureau/actions/runs/52645288052) passed; [recovery governance 52645287864](https://github.com/AMMBureau/ammbureau/actions/runs/52645287864) passed.
 
 ## Operational boundaries
