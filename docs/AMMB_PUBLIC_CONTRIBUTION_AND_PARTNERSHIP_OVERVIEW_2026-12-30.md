@@ -119,3 +119,15 @@ Jurisdiction awareness is intended to apply across the **entire AMMB ecosystem**
 Depending on the activity and the people or organisations involved, these requirements may include privacy and data protection, identity and safeguarding, consumer protection, financial promotion and financial services, payments, tax, accounting, records retention, accessibility, commerce, sanctions screening, and cross-border data or payment rules. Relevant factors may include a person's or tenant's location, the place a service is provided, the locations of counterparties and recipients, and the providers or networks used.
 
 The target design includes a shared jurisdiction and policy registry, effective-dated rules, consistent policy checks across modules, auditable decisions, change monitoring, and safe handling when rules are unclear or conflict. Where required jurisdiction or eligibility checks cannot be established, the relevant action should be held or restricted rather than proceeding on an assumption. Automated checks support compliance but do not replace qualified legal and compliance review. Availability of services and packages may therefore differ by jurisdiction.
+
+
+## 11. Official AMMB public channels
+
+The following links were supplied by AMMB as its official public channels. They are provided for general updates, community engagement, and programme information. Their publication does not mean that contributions, financial arrangements, or wallet payouts are currently available through these channels.
+
+- **YouTube:** https://www.youtube.com/@AFRICAMUSLIMMARRIAGEBUREA
+- **TikTok:** https://www.tiktok.com/@africa.muslim.mar?lang=en
+- **Telegram community/group:** https://t.me/+fS1X3SoQBOowNjM0
+- **Telegram broadcast channel:** https://t.me/+kD4NlSQotGUzMTM0
+
+For any future contribution or partnership, use only a separately announced and verified AMMB process with definitive terms. Do not send passwords, private keys, seed phrases, or other credentials through social media or messaging channels.
