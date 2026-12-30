@@ -7,6 +7,8 @@ on:
       - "server/partnerSupportPackagePolicy.test.mjs"
       - "server/models/RoiShadowSnapshot.ts"
       - "server/roiShadowSnapshotModelGuards.test.mjs"
+      - "server/roiShadowSnapshotRecordingService.mjs"
+      - "server/roiShadowSnapshotRecordingService.test.mjs"
       - "server/models/PartnerSupportPackage.ts"
       - "server/partnerSupportPackageModelGuards.test.mjs"
       - "server/financeLedgerPolicy.mjs"
@@ -30,6 +32,8 @@ on:
       - "server/xirrShadowCalculationPolicy.mjs"
       - "server/xirrShadowCalculationPolicy.test.mjs"
       - "server/roiShadowSnapshotModelGuards.test.mjs"
+      - "server/roiShadowSnapshotRecordingService.mjs"
+      - "server/roiShadowSnapshotRecordingService.test.mjs"
       - "server/financePayoutReleaseReadinessPolicy.mjs"
       - "server/financePayoutReleaseReadinessPolicy.test.mjs"
       - "server/financePeriodCloseReadinessPolicy.mjs"
@@ -39,6 +43,8 @@ on:
     paths:
       - "server/models/RoiShadowSnapshot.ts"
       - "server/roiShadowSnapshotModelGuards.test.mjs"
+      - "server/roiShadowSnapshotRecordingService.mjs"
+      - "server/roiShadowSnapshotRecordingService.test.mjs"
       - "server/models/PartnerSupportPackage.ts"
       - "server/partnerSupportPackageModelGuards.test.mjs"
       - "server/partnerSupportPackagePolicy.mjs"
@@ -81,4 +87,4 @@ jobs:
         with:
           node-version: "22"
       - name: Test FMP partner, agreement, funding, revenue, governance, ledger and ROI policies
-        run: node --test server/financeJournalRecordingService.test.mjs server/financeJournalAppendService.test.mjs server/financePayoutReleaseReadinessPolicy.test.mjs server/financePeriodCloseReadinessPolicy.test.mjs server/partnerSupportPackagePolicy.test.mjs server/partnerSupportPackageModelGuards.test.mjs server/financeLedgerPolicy.test.mjs server/financeJournalModelGuards.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs server/fmpAgreementTransitionPolicy.test.mjs server/financeLedgerCorrectionPolicy.test.mjs server/xirrShadowCalculationPolicy.test.mjs
+        run: node --test server/roiShadowSnapshotRecordingService.test.mjs server/financeJournalRecordingService.test.mjs server/financeJournalAppendService.test.mjs server/financePayoutReleaseReadinessPolicy.test.mjs server/financePeriodCloseReadinessPolicy.test.mjs server/partnerSupportPackagePolicy.test.mjs server/partnerSupportPackageModelGuards.test.mjs server/financeLedgerPolicy.test.mjs server/financeJournalModelGuards.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs server/fmpAgreementTransitionPolicy.test.mjs server/financeLedgerCorrectionPolicy.test.mjs server/xirrShadowCalculationPolicy.test.mjs
