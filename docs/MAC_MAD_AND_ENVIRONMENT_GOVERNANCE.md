@@ -36,3 +36,23 @@ Disabling generation does not delete existing batches. Hiding does not delete da
 Round42 offline suite: **300 passed, 0 failed, 0 skipped**, including a clean-extraction retest. Vercel API tests use mocked HTTP responses only. No live Vercel API request, Atlas connection, database mutation or deployment was performed.
 
 Runtime preflight remains **0/15 passed; 15 blocked**. The build remains blocked by missing `vite/client` types. The application source remains isolated in a recovery candidate and is not merged into canonical `main`. Production remains **NO-GO**.
+
+## Round795 — transactional MAD cleanup receipt recording foundation (30 December 2026)
+
+The canonical `main` branch now includes `server/demoCleanupReceiptRecordingService.mjs`. It:
+
+- Normalizes tenant scope and requires a valid authenticated actor ObjectId.
+- Recomputes the canonical fingerprint from the exact tenant, batch and planned target set; it does not trust a caller-supplied plan hash.
+- Validates complete outcome coverage, action/status compatibility, evidence references and retention/block reasons through `buildDemoCleanupReceipt`.
+- Persists the immutable `DemoCleanupReceipt` and append-only audit event through `commitTenantMutation` in one tenant transaction.
+- Replays the same receipt for an identical tenant/idempotency-key/hash and rejects reuse of the same key for different receipt content.
+- Never performs cleanup side effects. `cleanupExecuted` is explicitly false; the service does not delete records or objects, revoke credentials, or cancel delivery jobs.
+
+The MAD cleanup policy workflow now runs the recording-service tests and includes the service/test in both push and pull-request path filters.
+
+Exact-head verification:
+- MAD inventory/receipt policy: passed — [run 52644257996](https://github.com/AMMBureau/ammbureau/actions/runs/52644257996).
+- Recovery governance, all three jobs: passed — [run 52644258107](https://github.com/AMMBureau/ammbureau/actions/runs/52644258107).
+- Frontend build/contracts and recovery governance on service/test head: passed — [run 52644237025](https://github.com/AMMBureau/ammbureau/actions/runs/52644237025) and [run 52644237095](https://github.com/AMMBureau/ammbureau/actions/runs/52644237095).
+
+This is durable receipt persistence source plus policy CI, not a destructive cleanup executor. Production cleanup remains disabled until the authoritative full-batch inventory, dependency ordering, external evidence verification, legal-hold enforcement, object-store deletion protocol, credential revocation, notification cancellation, compensation/retry design, MongoDB replica-set idempotency/concurrency tests, application composition-root registration and operational approvals are complete. The side-effect-free preview and receipt records do not establish that any cleanup operation actually occurred.
