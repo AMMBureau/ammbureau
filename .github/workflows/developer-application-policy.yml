@@ -11,6 +11,8 @@ on:
       - "server/developerOAuthPkcePolicy.test.mjs"
       - "server/developerAuthorizationCodePolicy.mjs"
       - "server/developerAuthorizationCodePolicy.test.mjs"
+      - "server/developerAuthorizationCodeConsumptionPolicy.mjs"
+      - "server/developerAuthorizationCodeConsumptionPolicy.test.mjs"
       - "server/developerOAuthRedemptionService.mjs"
       - "server/developerOAuthRedemptionService.test.mjs"
       - "server/developerOAuthTokenCredentialPolicy.mjs"
@@ -38,6 +40,8 @@ on:
       - "server/developerOAuthPkcePolicy.test.mjs"
       - "server/developerAuthorizationCodePolicy.mjs"
       - "server/developerAuthorizationCodePolicy.test.mjs"
+      - "server/developerAuthorizationCodeConsumptionPolicy.mjs"
+      - "server/developerAuthorizationCodeConsumptionPolicy.test.mjs"
       - "server/developerOAuthRedemptionService.mjs"
       - "server/developerOAuthRedemptionService.test.mjs"
       - "server/developerOAuthTokenCredentialPolicy.mjs"
@@ -73,6 +77,7 @@ jobs:
           server/developerApplicationPolicy.test.mjs
           server/developerOAuthPkcePolicy.test.mjs
           server/developerAuthorizationCodePolicy.test.mjs
+          server/developerAuthorizationCodeConsumptionPolicy.test.mjs
           server/developerOAuthRedemptionService.test.mjs
           server/developerOAuthTokenCredentialPolicy.test.mjs
           server/developerOAuthTokenCredentialModelGuards.test.mjs
