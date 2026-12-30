@@ -8,6 +8,8 @@ on:
       - "server/memberPrivacy.mjs"
       - "server/memberPrivacy.d.mts"
       - "server/memberPrivacy.test.mjs"
+      - "server/memberBlockPolicy.mjs"
+      - "server/memberBlockPolicy.test.mjs"
       - ".github/workflows/member-discovery-privacy.yml"
   push:
     branches:
@@ -19,6 +21,8 @@ on:
       - "server/memberPrivacy.mjs"
       - "server/memberPrivacy.d.mts"
       - "server/memberPrivacy.test.mjs"
+      - "server/memberBlockPolicy.mjs"
+      - "server/memberBlockPolicy.test.mjs"
       - ".github/workflows/member-discovery-privacy.yml"
 
 permissions:
@@ -37,3 +41,5 @@ jobs:
           node-version: 22
       - name: Test member discovery privacy projection
         run: node --test server/memberPrivacy.test.mjs
+      - name: Test bilateral member-block access gate used by discovery
+        run: node --test server/memberBlockPolicy.test.mjs
