@@ -9,6 +9,8 @@ on:
       - "server/auditLogIntegrityPolicy.test.mjs"
       - "server/models/AuditLog.ts"
       - "scripts/audit-log-registration-tests.mjs"
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - "server/dataRightsReviewPolicy.mjs"
       - "server/dataRightsReviewPolicy.test.mjs"
       - "server/dataRightsLifecyclePolicy.mjs"
@@ -39,6 +41,8 @@ on:
       - "server/auditLogIntegrityPolicy.test.mjs"
       - "server/models/AuditLog.ts"
       - "scripts/audit-log-registration-tests.mjs"
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - "server/dataRightsReviewPolicy.mjs"
       - "server/dataRightsReviewPolicy.test.mjs"
       - "server/dataRightsLifecyclePolicy.mjs"
@@ -81,6 +85,8 @@ jobs:
         run: node --test server/dataRightsReviewPolicy.test.mjs
       - name: Test data-rights lifecycle evidence and chronology
         run: node --test server/dataRightsLifecyclePolicy.test.mjs
+      - name: Test shared tenant mutation transaction and fail-closed audit/outbox behavior
+        run: node --test server/tenantMutationTransaction.test.mjs
       - name: Test transactional request service
         run: node --test server/dataRightsRequestService.test.mjs
       - name: Test transactional erasure preview service
