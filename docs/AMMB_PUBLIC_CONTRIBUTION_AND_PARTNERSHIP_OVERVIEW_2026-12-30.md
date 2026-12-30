@@ -1,0 +1,112 @@
+# AMMB Contribution & Partnership Programme
+## A transparent framework for supporting the Africa Muslim Marriage Bureau
+
+**Public information document | 30 December 2026**  
+**Programme concept and architecture overview — not an offer of investment or financial product**
+
+## 1. About AMMB
+
+The Africa Muslim Marriage Bureau (AMMB) is developing an ecosystem intended to support Muslim marriage-related connections and services across African communities and the wider diaspora. Building and maintaining a trusted, secure, accessible service requires sustained investment in technology, safety, verification, operations, community development, and responsible governance.
+
+AMMB is developing a structured contribution and partnership framework so that individuals, organisations, institutions, and other eligible partners can understand how support may be provided and how it will be recorded and managed.
+
+## 2. Our principles
+
+The proposed framework is guided by:
+- **Transparency:** clear package descriptions, terms, eligibility, and records.
+- **Accountability:** contribution evidence, traceable records, and reconciliation.
+- **Responsible stewardship:** contributions are handled according to documented purposes and applicable controls.
+- **Fairness:** any benefit or return is governed by explicit, approved terms rather than informal promises.
+- **Automation with safeguards:** routine calculations and eligible wallet disbursements are designed to run automatically, while required compliance and security controls remain in force.
+- **Privacy and security:** personal, financial, and wallet information is protected; secrets are not exposed in public materials or source repositories.
+
+## 3. The five-part framework
+
+### A. Contribution Packages (CP)
+
+A structured catalogue through which prospective supporters can review available ways to contribute. Each package, once approved for publication, should explain its purpose, contribution amount or range, eligibility, any recognition or non-financial benefits, restrictions, and applicable terms.
+
+AMMB distinguishes non-return support from separately reviewed financing or return-bearing arrangements. A support contribution must not be assumed to earn a financial return.
+
+### B. Autonomous Contribution Calculator (ACC)
+
+A proposed system for recording and validating contributions, matching them to the relevant package or agreement, preventing duplicate records, and maintaining an auditable contribution history.
+
+### C. Autonomous Return on Contribution (AROC)
+
+A proposed governance framework for determining whether a particular agreement includes any return or other financial entitlement, and for defining the applicable conditions, limits, timing, and exclusions. AROC does not mean every contribution receives a return.
+
+### D. Autonomous Return on Contribution Calculator (AROCC)
+
+A proposed calculation service that applies approved, version-controlled terms to determine whether an amount is due and, if so, calculate it consistently. Calculations are intended to be reproducible and auditable.
+
+### E. Autonomous Disbursement to Wallet (ADW)
+
+A proposed automated service for sending eligible, verified payouts to an approved recipient wallet through supported providers and networks. Its target operating rule is **no manual routine disbursement**: eligible payouts are intended to proceed automatically from validated payable instruction through submission, settlement verification, reconciliation, and recipient notification.
+
+Automation does not override mandatory legal, sanctions, contractual, provider, security, or compliance controls. If a required check fails or cannot be completed, the system is designed to hold or reject the transfer rather than treat it as paid.
+
+## 4. How the proposed process fits together
+
+1. A prospective supporter reviews the published package and its terms.
+2. The contribution is made through an approved channel and recorded.
+3. ACC validates and reconciles the contribution record.
+4. Where a separately approved agreement provides for a return or entitlement, AROC determines the applicable rules.
+5. AROCC calculates any amount due under those approved terms.
+6. ADW validates the payable instruction and wallet destination, then automatically submits an eligible payout.
+7. Settlement is verified, records are reconciled, and the recipient is notified.
+
+A contribution does not automatically pass through every stage. Return and payout stages apply only where a valid agreement and all applicable eligibility conditions support them.
+
+## 5. Partnership opportunities
+
+Subject to programme approval and publication of specific terms, AMMB may engage with:
+- individuals and community supporters;
+- businesses and service providers;
+- community organisations and institutions;
+- technology and infrastructure partners;
+- sponsors and programme collaborators;
+- eligible funding or development partners.
+
+Potential collaboration areas may include technology development, member safety and verification, accessibility and localisation, community outreach, infrastructure, education, and operational capacity.
+
+No partnership, package, benefit, or financial arrangement should be considered available until AMMB publishes its definitive terms and confirms the relevant onboarding process.
+
+## 6. Transparency, records, and safeguards
+
+The framework is being designed to support:
+- traceable contribution records and evidence;
+- clear, versioned package and agreement terms;
+- separation of non-return support from return-bearing arrangements;
+- reproducible calculations and auditable decisions;
+- verified recipient wallet destinations;
+- supported network, asset, and provider allowlists;
+- automated duplicate-payment prevention and reconciliation;
+- secure signing and custody arrangements that do not expose private keys or seed phrases;
+- appropriate compliance checks, monitoring, exception handling, and reporting.
+
+Final controls will depend on the approved operating model, providers, jurisdictions, and applicable law.
+
+## 7. Important status and risk disclosure
+
+**This document describes a programme design under development. It is not evidence that the five components are implemented, connected to live payment providers, or operating in production.** AMMB must complete implementation, testing, security review, provider onboarding, legal and compliance assessment, and operational acceptance before representing any part of the framework as live.
+
+Nothing in this document is:
+- an invitation or offer to invest, lend, purchase a security, or enter a financial product;
+- a promise or guarantee of profit, yield, repayment, capital protection, or a particular payment date;
+- a statement that AMMB is licensed, regulated, insured, audited, or authorised to provide custody or financial services;
+- a substitute for definitive package terms, signed agreements, or independent professional advice.
+
+Any future return-bearing arrangement will require separate review and explicit written terms, including risk disclosures and eligibility conditions. Returns, where legally permitted and contractually agreed, may be variable or unavailable; capital may be at risk. Prospective participants should not commit funds on the basis of this overview.
+
+## 8. What happens next
+
+AMMB's planned next steps are to finalise package classifications and terms; define contribution evidence and accounting controls; complete return eligibility and calculation rules; select and validate wallet/payment providers and custody arrangements; complete legal, tax, compliance, and security reviews; and test the complete process in a controlled environment before any production launch.
+
+## 9. Enquiries
+
+For partnership or programme enquiries, contact AMMB through its officially published channels. Please do not send private keys, seed phrases, passwords, or other credentials to AMMB representatives.
+
+---
+
+**Document control:** Public overview of the proposed AMMB Contribution & Partnership Programme. Definitive terms of any package or agreement, if and when approved, will take precedence over this overview. This document should be reviewed by AMMB's legal/compliance and governance reviewers before external distribution.
