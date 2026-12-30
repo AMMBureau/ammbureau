@@ -95,3 +95,21 @@ Production launch is NO-GO until implementation passes security, legal/complianc
 ## 10. Change control
 
 Changes to package categories, return mechanics, calculation rules, wallet custody, provider adapters, compliance gates, or payout state transitions require versioned documentation, tests, audit evidence, and approval under AMMB governance. Never overwrite historical financial or payout evidence; preserve immutable records and append corrections.
+
+
+## 11. Ecosystem-wide autonomous jurisdiction awareness
+
+Jurisdiction awareness is a **cross-ecosystem architectural requirement**, not a feature confined to contribution, return, or wallet-disbursement workflows. Every relevant AMMB module, service, tenant, integration, data flow, and automated agent must determine which jurisdictions apply to the activity and parties involved, and apply the relevant versioned policy set.
+
+The jurisdiction-aware capability must support, as applicable, privacy and data protection, identity and safeguarding, consumer protection, financial promotion and financial services, payments and wallet activity, tax and accounting, records retention and erasure, employment and contractor obligations, accessibility, content and communications, marketplace/commerce, sanctions and restricted-party screening, and cross-border transfers. It must consider the relevant facts (such as user/tenant location, service location, recipient and counterparty locations, transaction route, data-subject location, and provider/network footprint) rather than assuming one global rule applies.
+
+Required design characteristics:
+- A central jurisdiction and policy registry with versioned rules, effective dates, authoritative source references, scope, owners, and review dates.
+- A policy decision interface that modules can call consistently, with explainable outcomes and traceable evidence.
+- Rules for conflicts of law, multiple applicable jurisdictions, territorial scope, and cross-border data or payment flows.
+- Automated monitoring for rule changes, expiry, provider restrictions, and policy drift, with controlled rollout and rollback.
+- Default-deny or safe-hold behaviour when jurisdiction, legal basis, eligibility, or required controls cannot be determined; no automated agent may invent legal clearance.
+- Tenant- and activity-specific enforcement, data minimisation, access controls, retention schedules, and audit trails.
+- Human legal/compliance escalation only for genuinely unresolved interpretation or approval matters; routine checks and enforcement should be automated where reliable.
+
+No single registry or automated rule engine can guarantee legal compliance. Jurisdiction rules, legal interpretations, and operational controls must be validated by qualified reviewers for each intended market and kept current. Public launch and regulated activity remain subject to the applicable release gates.
