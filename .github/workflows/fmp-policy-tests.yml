@@ -5,6 +5,8 @@ on:
     paths:
       - "server/partnerSupportPackagePolicy.mjs"
       - "server/partnerSupportPackagePolicy.test.mjs"
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - "server/models/RoiShadowSnapshot.ts"
       - "server/roiShadowSnapshotModelGuards.test.mjs"
       - "server/roiShadowSnapshotRecordingService.mjs"
@@ -41,6 +43,8 @@ on:
       - ".github/workflows/fmp-policy-tests.yml"
   pull_request:
     paths:
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - "server/models/RoiShadowSnapshot.ts"
       - "server/roiShadowSnapshotModelGuards.test.mjs"
       - "server/roiShadowSnapshotRecordingService.mjs"
@@ -86,5 +90,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Run shared tenant mutation transaction and audit/outbox rollback tests
+        run: node --test server/tenantMutationTransaction.test.mjs
       - name: Test FMP partner, agreement, funding, revenue, governance, ledger and ROI policies
         run: node --test server/roiShadowSnapshotRecordingService.test.mjs server/financeJournalRecordingService.test.mjs server/financeJournalAppendService.test.mjs server/financePayoutReleaseReadinessPolicy.test.mjs server/financePeriodCloseReadinessPolicy.test.mjs server/partnerSupportPackagePolicy.test.mjs server/partnerSupportPackageModelGuards.test.mjs server/financeLedgerPolicy.test.mjs server/financeJournalModelGuards.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs server/fmpAgreementTransitionPolicy.test.mjs server/financeLedgerCorrectionPolicy.test.mjs server/xirrShadowCalculationPolicy.test.mjs
