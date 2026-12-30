@@ -1087,3 +1087,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round797 — shared transaction CI fan-out across dependent domains (30 December 2026)
 - [Round797 report](./ROUND797_SHARED_TRANSACTION_CI_FANOUT_2026-12-30.md) — extends shared tenant mutation transaction coverage to MAD, FMP, cross-border transfer and Developer Platform workflows; policy runs tracked individually.
+
+
+## Round800 — audit model transitive dependency CI coverage (30 December 2026)
+- [Round800 report](./ROUND800_AUDIT_MODEL_TRANSITIVE_DEPENDENCY_CI_COVERAGE_2026-12-30.md) — adds AuditLog/NotificationOutbox model integration tests and shared tenant-context/lifecycle dependency coverage to the audit/data-rights workflow.
