@@ -15,9 +15,10 @@ A follow-up dependency audit identified two more gaps in focused policy workflow
 ## Verification
 
 - Member discovery privacy policy passed on exact workflow commit: [run 52648298815](https://github.com/AMMBureau/ammbureau/actions/runs/52648298815).
-- Recovery governance for the member-discovery workflow commit was in progress when this report was written: [run 52648298842](https://github.com/AMMBureau/ammbureau/actions/runs/52648298842).
-- WooCommerce webhook security policy was running on exact workflow commit: [run 52648317474](https://github.com/AMMBureau/ammbureau/actions/runs/52648317474).
-- Recovery governance for the WooCommerce workflow commit was running: [run 52648317496](https://github.com/AMMBureau/ammbureau/actions/runs/52648317496).
+- Recovery governance for the member-discovery workflow commit passed: [run 52648298842](https://github.com/AMMBureau/ammbureau/actions/runs/52648298842).
+- WooCommerce webhook security policy passed on exact workflow commit: [run 52648317474](https://github.com/AMMBureau/ammbureau/actions/runs/52648317474).
+- Recovery governance for the WooCommerce workflow commit passed: [run 52648317496](https://github.com/AMMBureau/ammbureau/actions/runs/52648317496).
+- Recovery governance for the Round799 report commit [52648375209](https://github.com/AMMBureau/ammbureau/actions/runs/52648375209) was still in progress at this update.
 
 ## Scope and release boundary
 
