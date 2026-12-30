@@ -11,6 +11,8 @@ on:
       - "scripts/audit-log-registration-tests.mjs"
       - "server/tenantMutationTransaction.mjs"
       - "server/tenantMutationTransaction.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
       - "server/dataRightsReviewPolicy.mjs"
       - "server/dataRightsReviewPolicy.test.mjs"
       - "server/dataRightsLifecyclePolicy.mjs"
@@ -43,6 +45,8 @@ on:
       - "scripts/audit-log-registration-tests.mjs"
       - "server/tenantMutationTransaction.mjs"
       - "server/tenantMutationTransaction.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
       - "server/dataRightsReviewPolicy.mjs"
       - "server/dataRightsReviewPolicy.test.mjs"
       - "server/dataRightsLifecyclePolicy.mjs"
@@ -87,6 +91,8 @@ jobs:
         run: node --test server/dataRightsLifecyclePolicy.test.mjs
       - name: Test shared tenant mutation transaction and fail-closed audit/outbox behavior
         run: node --test server/tenantMutationTransaction.test.mjs
+      - name: Test tenant-scope normalization used by the transaction boundary
+        run: node --test server/tenantScope.test.mjs
       - name: Test transactional request service
         run: node --test server/dataRightsRequestService.test.mjs
       - name: Test transactional erasure preview service
