@@ -1073,3 +1073,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round793 — transactional synthetic ROI snapshot recording (30 December 2026)
 - [Round793 report](./ROUND793_FMP_TRANSACTIONAL_ROI_SNAPSHOT_RECORDING_2026-12-30.md) — adds tenant-scoped idempotent, append-only synthetic ROI snapshot persistence with transactional audit; source CI passes, while authenticated route and MongoDB replica-set acceptance remain open.
+
+## Round794 — parallel CI dependency coverage repairs (30 December 2026)
+- [Round794 report](./ROUND794_PARALLEL_CI_DEPENDENCY_COVERAGE_REPAIRS_2026-12-30.md) — closes Developer OAuth authorization-code CAS and cross-border consent/onward-transfer workflow trigger/test omissions; exact focused workflows passed, while full module operationalization remains open.
