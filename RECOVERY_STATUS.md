@@ -351,3 +351,12 @@ Historical source archive tests and documentation CI are not live runtime accept
 - Recovery governance run [52649125972](https://github.com/AMMBureau/ammbureau/actions/runs/52649125972) was queued when this entry was authored; verify its final result separately.
 - This is CI coverage only. Global transactional audit adoption, reconciled canonical server routes, MongoDB replica-set acceptance and failure-injection runtime tests remain outstanding. Issue #32 remains open; production remains **NO-GO**.
 - Detailed evidence: [Round800 report](docs/ROUND800_AUDIT_MODEL_TRANSITIVE_DEPENDENCY_CI_COVERAGE_2026-12-30.md).
+
+
+## Round801 — FMP model transitive lifecycle dependency CI coverage — 30 December 2026
+
+- Updated `.github/workflows/fmp-policy-tests.yml` to watch `tenantContext.ts`, `lifecycleBulkWritePolicy.mjs` and its test on both push and pull-request events, and run the shared lifecycle bulk-write denial test.
+- Change commit: `972ef98fc7b5b627550179e0522517846562d6bb`.
+- FMP policy run [52711509161](https://github.com/AMMBureau/ammbureau/actions/runs/52711509161) and recovery governance [52711509168](https://github.com/AMMBureau/ammbureau/actions/runs/52711509168) were queued when this entry was authored; verify final results separately.
+- CI coverage only: authenticated FMP routes, live funds acceptance, accounting settlement, wallet/bank custody, payout execution and MongoDB replica-set acceptance remain outstanding. Live financial movement remains disabled; production remains **NO-GO**.
+- Detailed evidence: [Round801 report](docs/ROUND801_FMP_MODEL_TRANSITIVE_LIFECYCLE_CI_COVERAGE_2026-12-30.md).
