@@ -1091,3 +1091,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round800 — audit model transitive dependency CI coverage (30 December 2026)
 - [Round800 report](./ROUND800_AUDIT_MODEL_TRANSITIVE_DEPENDENCY_CI_COVERAGE_2026-12-30.md) — adds AuditLog/NotificationOutbox model integration tests and shared tenant-context/lifecycle dependency coverage to the audit/data-rights workflow.
+
+
+## Round801 — FMP model transitive lifecycle dependency CI coverage (30 December 2026)
+- [Round801 report](./ROUND801_FMP_MODEL_TRANSITIVE_LIFECYCLE_CI_COVERAGE_2026-12-30.md) — extends FMP workflow triggers and tests to cover shared tenant-isolation and append-only lifecycle dependencies imported by FinanceJournal, ROI Snapshot and Partner Support Package models.
