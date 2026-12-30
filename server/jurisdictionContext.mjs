@@ -64,7 +64,7 @@ function isoDate(value) {
  * Callers must obtain facts from trusted, permitted sources and invoke a
  * fail-closed policy decision point before any material side effect.
  */
-export function normalizeJurisdictionContext(input) {
+function normalizeJurisdictionContextInternal(input) {
   const context = ownDataRecord(input);
   exactFields(context, CONTEXT_FIELDS);
 
@@ -116,4 +116,14 @@ export function normalizeJurisdictionContext(input) {
 
   normalized.facts = Object.freeze(normalizedFacts);
   return Object.freeze(normalized);
+}
+
+
+export function normalizeJurisdictionContext(input) {
+  try {
+    return normalizeJurisdictionContextInternal(input);
+  } catch {
+    // Normalize nested-array and Proxy reflection failures to one stable denial.
+    throw invalid();
+  }
 }
