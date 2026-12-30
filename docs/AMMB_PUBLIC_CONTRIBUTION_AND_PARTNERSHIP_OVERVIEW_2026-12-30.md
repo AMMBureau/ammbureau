@@ -110,3 +110,12 @@ For partnership or programme enquiries, contact AMMB through its officially publ
 ---
 
 **Document control:** Public overview of the proposed AMMB Contribution & Partnership Programme. Definitive terms of any package or agreement, if and when approved, will take precedence over this overview. This document should be reviewed by AMMB's legal/compliance and governance reviewers before external distribution.
+
+
+## 10. An autonomous, jurisdiction-aware ecosystem
+
+Jurisdiction awareness is intended to apply across the **entire AMMB ecosystem**, not only to contributions or wallet payments. AMMB's modules, automated agents, integrations, data flows, and partner processes must identify the jurisdictions relevant to each activity and apply the appropriate versioned requirements.
+
+Depending on the activity and the people or organisations involved, these requirements may include privacy and data protection, identity and safeguarding, consumer protection, financial promotion and financial services, payments, tax, accounting, records retention, accessibility, commerce, sanctions screening, and cross-border data or payment rules. Relevant factors may include a person's or tenant's location, the place a service is provided, the locations of counterparties and recipients, and the providers or networks used.
+
+The target design includes a shared jurisdiction and policy registry, effective-dated rules, consistent policy checks across modules, auditable decisions, change monitoring, and safe handling when rules are unclear or conflict. Where required jurisdiction or eligibility checks cannot be established, the relevant action should be held or restricted rather than proceeding on an assumption. Automated checks support compliance but do not replace qualified legal and compliance review. Availability of services and packages may therefore differ by jurisdiction.
