@@ -7,6 +7,10 @@ on:
     paths:
       - "server/auditLogIntegrityPolicy.mjs"
       - "server/auditLogIntegrityPolicy.test.mjs"
+      - "server/auditOutboxModelGuards.test.mjs"
+      - "server/lifecycleBulkWritePolicy.mjs"
+      - "server/lifecycleBulkWritePolicy.test.mjs"
+      - "server/tenantContext.ts"
       - "server/models/AuditLog.ts"
       - "scripts/audit-log-registration-tests.mjs"
       - "server/tenantMutationTransaction.mjs"
@@ -41,6 +45,10 @@ on:
     paths:
       - "server/auditLogIntegrityPolicy.mjs"
       - "server/auditLogIntegrityPolicy.test.mjs"
+      - "server/auditOutboxModelGuards.test.mjs"
+      - "server/lifecycleBulkWritePolicy.mjs"
+      - "server/lifecycleBulkWritePolicy.test.mjs"
+      - "server/tenantContext.ts"
       - "server/models/AuditLog.ts"
       - "scripts/audit-log-registration-tests.mjs"
       - "server/tenantMutationTransaction.mjs"
@@ -83,6 +91,10 @@ jobs:
           node-version: 22
       - name: Test append-only audit policy and model guards
         run: node --test server/auditLogIntegrityPolicy.test.mjs
+      - name: Test AuditLog and NotificationOutbox model integration guards
+        run: node --test server/auditOutboxModelGuards.test.mjs
+      - name: Test shared lifecycle bulk-write denial policy
+        run: node --test server/lifecycleBulkWritePolicy.test.mjs
       - name: Verify AuditLog middleware registration precedes model compilation
         run: node --test scripts/audit-log-registration-tests.mjs
       - name: Test independent data-rights reviewer identity
