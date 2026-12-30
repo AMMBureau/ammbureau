@@ -9,6 +9,9 @@ on:
       - "server/tenantMutationTransaction.test.mjs"
       - "server/tenantScope.mjs"
       - "server/tenantScope.test.mjs"
+      - "server/lifecycleBulkWritePolicy.mjs"
+      - "server/lifecycleBulkWritePolicy.test.mjs"
+      - "server/tenantContext.ts"
       - "server/models/RoiShadowSnapshot.ts"
       - "server/roiShadowSnapshotModelGuards.test.mjs"
       - "server/roiShadowSnapshotRecordingService.mjs"
@@ -49,6 +52,9 @@ on:
       - "server/tenantMutationTransaction.test.mjs"
       - "server/tenantScope.mjs"
       - "server/tenantScope.test.mjs"
+      - "server/lifecycleBulkWritePolicy.mjs"
+      - "server/lifecycleBulkWritePolicy.test.mjs"
+      - "server/tenantContext.ts"
       - "server/models/RoiShadowSnapshot.ts"
       - "server/roiShadowSnapshotModelGuards.test.mjs"
       - "server/roiShadowSnapshotRecordingService.mjs"
@@ -98,5 +104,7 @@ jobs:
         run: node --test server/tenantMutationTransaction.test.mjs
       - name: Test tenant-scope normalization used by the transaction boundary
         run: node --test server/tenantScope.test.mjs
+      - name: Test shared append-only lifecycle bulk-write policy
+        run: node --test server/lifecycleBulkWritePolicy.test.mjs
       - name: Test FMP partner, agreement, funding, revenue, governance, ledger and ROI policies
         run: node --test server/roiShadowSnapshotRecordingService.test.mjs server/financeJournalRecordingService.test.mjs server/financeJournalAppendService.test.mjs server/financePayoutReleaseReadinessPolicy.test.mjs server/financePeriodCloseReadinessPolicy.test.mjs server/partnerSupportPackagePolicy.test.mjs server/partnerSupportPackageModelGuards.test.mjs server/financeLedgerPolicy.test.mjs server/financeJournalModelGuards.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs server/fmpAgreementTransitionPolicy.test.mjs server/financeLedgerCorrectionPolicy.test.mjs server/xirrShadowCalculationPolicy.test.mjs
