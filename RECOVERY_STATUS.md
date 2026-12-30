@@ -342,3 +342,12 @@ Historical source archive tests and documentation CI are not live runtime accept
 - PR-head checks passed: frontend production build/type-check, frontend contract tests, navigation unit tests, tenant isolation/privacy contracts and recovery documentation invariants.
 - Post-merge checks on the merge commit were queued at the time of this record; do not treat them as complete until verified.
 - Scope is limited to the isolated frontend preview navigation helper. It does not integrate the recovered full application, enable live authenticated navigation, or establish production readiness. Full source recovery/reconciliation, root application/API integration, authenticated runtime, MAC/MAD, autonomous agent lifecycle and main branch protection remain outstanding. Production remains **NO-GO**.
+
+
+## Round800 — audit model transitive dependency CI coverage — 30 December 2026
+
+- Updated `.github/workflows/audit-data-rights-policy.yml` to watch the AuditLog model's shared tenant-context and lifecycle bulk-write dependencies, run the shared lifecycle policy test, and execute AuditLog/NotificationOutbox model integration guards.
+- Exact-head audit/data-rights policy run [52649126168](https://github.com/AMMBureau/ammbureau/actions/runs/52649126168) passed on commit `43089c31e67de73161ea1b4a2106d199c0f88793`.
+- Recovery governance run [52649125972](https://github.com/AMMBureau/ammbureau/actions/runs/52649125972) was queued when this entry was authored; verify its final result separately.
+- This is CI coverage only. Global transactional audit adoption, reconciled canonical server routes, MongoDB replica-set acceptance and failure-injection runtime tests remain outstanding. Issue #32 remains open; production remains **NO-GO**.
+- Detailed evidence: [Round800 report](docs/ROUND800_AUDIT_MODEL_TRANSITIVE_DEPENDENCY_CI_COVERAGE_2026-12-30.md).
