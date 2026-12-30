@@ -24,7 +24,7 @@ All five focused domain policy workflows passed on their exact commits:
 - [Cross-border transfer policy](https://github.com/AMMBureau/ammbureau/actions/runs/52646558173)
 - [Developer Platform policy](https://github.com/AMMBureau/ammbureau/actions/runs/52646564777)
 
-Recovery governance checks passed for audit/data-rights and FMP at the time of this report. MAD, cross-border transfer and Developer Platform recovery governance checks were still queued/in progress and must not be represented as passed until their exact runs complete successfully. The final report/index/recovery-status commits also require their own governance checks.
+All five corresponding recovery governance checks subsequently passed on the exact workflow commits: audit/data-rights [52646539221](https://github.com/AMMBureau/ammbureau/actions/runs/52646539221), MAD [52646544553](https://github.com/AMMBureau/ammbureau/actions/runs/52646544553), FMP [52646551779](https://github.com/AMMBureau/ammbureau/actions/runs/52646551779), cross-border transfer [52646558099](https://github.com/AMMBureau/ammbureau/actions/runs/52646558099), and Developer Platform [52646564792](https://github.com/AMMBureau/ammbureau/actions/runs/52646564792). Recovery governance for the initial report commit [52646649535](https://github.com/AMMBureau/ammbureau/actions/runs/52646649535) and index commit [52646687968](https://github.com/AMMBureau/ammbureau/actions/runs/52646687968) also passed. The latest RECOVERY_STATUS commit governance run [52646695991](https://github.com/AMMBureau/ammbureau/actions/runs/52646695991) was still in progress at this update.
 
 ## Scope and release boundary
 
