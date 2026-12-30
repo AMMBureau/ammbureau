@@ -5,6 +5,8 @@ on:
     paths:
       - "server/tenantMutationTransaction.mjs"
       - "server/tenantMutationTransaction.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
       - "server/demoDataCleanupInventoryPolicy.mjs"
       - "server/demoDataCleanupInventoryPolicy.test.mjs"
       - "server/demoDataCleanupReceiptPolicy.mjs"
@@ -18,6 +20,8 @@ on:
     paths:
       - "server/tenantMutationTransaction.mjs"
       - "server/tenantMutationTransaction.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
       - "server/demoDataCleanupInventoryPolicy.mjs"
       - "server/demoDataCleanupInventoryPolicy.test.mjs"
       - "server/demoDataCleanupReceiptPolicy.mjs"
@@ -41,6 +45,8 @@ jobs:
           node-version: "22"
       - name: Run shared tenant mutation transaction and audit/outbox rollback tests
         run: node --test server/tenantMutationTransaction.test.mjs
+      - name: Test tenant-scope normalization used by the transaction boundary
+        run: node --test server/tenantScope.test.mjs
       - name: Run cleanup inventory, receipt and immutable model guards
         run: >-
           node --test
