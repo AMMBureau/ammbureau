@@ -10,12 +10,12 @@ const notification = {
   idempotencyKey: "security:event:123",
 };
 
-function harness({ auditFails = false, outboxFails = false, webhookOutboxFails = false } = {}) {
+function harness({ auditFails = false, outboxFails = false, webhookOutboxFails = false, commitFails = false } = {}) {
   const events = [];
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
-      try { const result = await callback(); events.push("transaction:commit"); return result; }
+      try { const result = await callback(); if (commitFails) throw new Error("transaction commit unavailable"); events.push("transaction:commit"); return result; }
       catch (error) { events.push("transaction:abort"); throw error; }
     },
     async endSession() { events.push("session:end"); },
@@ -233,4 +233,19 @@ test("rejects malformed webhook outbox records before opening a session", async 
     mutate: async () => true,
   }, deps), /TENANT_MUTATION_WEBHOOK_OUTBOX_RECORD_INVALID/);
   assert.deepEqual(events, []);
+});
+
+
+test("transaction commit failure rejects the result and always closes the session", async () => {
+  const { deps, events } = harness({ commitFails: true });
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123",
+    mutate: async () => { events.push("domain"); return { saved: true }; },
+  }, deps), /transaction commit unavailable/);
+  assert.ok(events.includes("domain"));
+  assert.ok(events.includes("audit:1"));
+  assert.ok(!events.includes("transaction:commit"));
+  assert.ok(events.includes("transaction:abort"));
+  assert.equal(events.at(-1), "session:end");
 });
