@@ -5,6 +5,8 @@ on:
     branches:
       - main
     paths:
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - "server/crossBorderTransferPolicy.mjs"
       - "server/crossBorderTransferPolicy.test.mjs"
       - "server/onwardTransferEvidencePolicy.mjs"
@@ -21,6 +23,8 @@ on:
       - main
       - "security/**"
     paths:
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - "server/crossBorderTransferPolicy.mjs"
       - "server/crossBorderTransferPolicy.test.mjs"
       - "server/onwardTransferEvidencePolicy.mjs"
@@ -47,6 +51,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Run shared tenant mutation transaction and audit/outbox rollback tests
+        run: node --test server/tenantMutationTransaction.test.mjs
       - name: Run onward-transfer evidence policy tests
         run: node --test server/onwardTransferEvidencePolicy.test.mjs
       - name: Run transfer-consent lifecycle policy tests
