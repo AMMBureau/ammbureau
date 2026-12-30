@@ -25,7 +25,7 @@ FMP must not be described as fully operational until the authenticated applicati
 | FMP-FUNDING | Grants, donations, sponsorships, in-kind and other funding records | Classification/evidence policy merged; no live funding acceptance or complete persistence verified |
 | FMP-REVENUE | Revenue sources, attribution, fees, refunds and eligible net receipts | Attribution policy foundation merged; no complete live revenue workflow verified |
 | FMP-LEDGER | Double-entry accounting, journals, period close and reconciliation | Earlier policy work exists; complete accounting ledger and reconciliation not verified |
-| FMP-ROI | Contract-specific return calculations and statements | Shadow calculation foundation only; no live ROI entitlement or posting |
+| FMP-ROI | Contract-specific return calculations and statements | Synthetic-only calculators plus tenant-scoped append-only snapshot recording foundation merged; no live ROI entitlement, payable balance, statement workflow or posting |
 | FMP-PAYOUTS | Beneficiary verification, payment instructions and settlement | Disabled; no live payout adapter or transfer |
 | FMP-COMPLIANCE | Jurisdiction, financial promotion, AML/KYC and contractual controls | Policy controls exist; complete jurisdictional and operational compliance not verified |
 | FMP-REPORTING | Partner statements, financial reports and audit exports | Not operationally activated |
@@ -57,6 +57,24 @@ It introduced:
 The validators cover partner qualification and due-diligence gates, agreement approval evidence, funding evidence, revenue net-receipt calculations, governance decisions, dual approval for hold release, and tenant-safe partner/agreement/funding linkage.
 
 The exact-head FMP policy, recovery governance, and frontend build/test workflows completed successfully before merge. This confirms the tested changes passed those workflows; it does not establish full FMP runtime readiness.
+
+
+### 3.3 Tenant-scoped synthetic ROI snapshot persistence
+
+On 30 December 2026, the canonical main branch added:
+
+- `server/roiShadowSnapshotRecordingService.mjs` — calculates using the existing `fmp-shadow-v1` synthetic-only engine, hashes the exact scenario and result, looks up prior identical snapshots, versions changed inputs, and inserts the immutable `RoiShadowSnapshot` document.
+- `server/roiShadowSnapshotRecordingService.test.mjs` — covers persistence, same-input idempotent replay, changed-input versioning, audit-failure rollback, malformed actor/input rejection and hostile top-level records.
+- `.github/workflows/fmp-policy-tests.yml` — now runs the recording-service tests as part of FMP policy CI and watches both source/test paths.
+
+The snapshot insert and append-only audit event execute through `commitTenantMutation` in the same tenant transaction. The model's unique tenant/scenario/formula/version index remains the concurrent-writer guard. Identical scenario input replays the existing snapshot; changed input creates the next append-only version. The service requires authenticated caller-supplied tenant scope and actor identity.
+
+**Exact-head CI on `1b8456d381d3cd8bf08405f3547b08428c27d21d`:**
+- FMP policy tests: passed, 84/84 tests — [run 52642499695](https://github.com/AMMBureau/ammbureau/actions/runs/52642499695).
+- Frontend build and contract tests: passed — [run 52642499858](https://github.com/AMMBureau/ammbureau/actions/runs/52642499858).
+- Recovery governance: passed all three jobs — [run 52642499517](https://github.com/AMMBureau/ammbureau/actions/runs/52642499517).
+
+These are CI and source-contract results, not a live MongoDB replica-set transaction/concurrency test, authenticated route integration, partner statement, legal entitlement, accounting approval or payout. The feature is an internal synthetic snapshot foundation only; no real funds or payment execution are enabled.
 
 ## 4. Financial and automation principles
 
@@ -136,7 +154,7 @@ Do not collect or commit secrets, bank credentials, wallet private keys, identit
 
 ## 8. Next engineering priorities
 
-1. Inspect repository conventions and implement persistent FMP repositories/services behind tenant-scoped authorization.
+1. Connect the ROI snapshot service to an authenticated tenant/role-authorized application route and run MongoDB replica-set concurrency, unique-index and audit rollback acceptance.
 2. Build CRM and partner enquiry workflows connected to the package catalogue.
 3. Implement agreement records, versioning, approval and signature evidence.
 4. Implement funding records for non-return support types with restrictions and evidence.
