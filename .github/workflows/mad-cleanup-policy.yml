@@ -9,6 +9,8 @@ on:
       - "server/demoDataCleanupReceiptPolicy.test.mjs"
       - "server/models/DemoCleanupReceipt.ts"
       - "server/demoCleanupReceiptModelGuards.test.mjs"
+      - "server/demoCleanupReceiptRecordingService.mjs"
+      - "server/demoCleanupReceiptRecordingService.test.mjs"
       - ".github/workflows/mad-cleanup-policy.yml"
   pull_request:
     paths:
@@ -18,6 +20,8 @@ on:
       - "server/demoDataCleanupReceiptPolicy.test.mjs"
       - "server/models/DemoCleanupReceipt.ts"
       - "server/demoCleanupReceiptModelGuards.test.mjs"
+      - "server/demoCleanupReceiptRecordingService.mjs"
+      - "server/demoCleanupReceiptRecordingService.test.mjs"
       - ".github/workflows/mad-cleanup-policy.yml"
 
 permissions:
@@ -37,3 +41,4 @@ jobs:
           server/demoDataCleanupInventoryPolicy.test.mjs
           server/demoDataCleanupReceiptPolicy.test.mjs
           server/demoCleanupReceiptModelGuards.test.mjs
+          server/demoCleanupReceiptRecordingService.test.mjs
