@@ -7,6 +7,12 @@ on:
     paths:
       - "server/memberBlockPolicy.mjs"
       - "server/memberBlockPolicy.test.mjs"
+      - "server/memberSafetyBlockService.mjs"
+      - "server/memberSafetyBlockService.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - ".github/workflows/member-block-policy-security.yml"
   push:
     branches:
@@ -34,4 +40,4 @@ jobs:
         with:
           node-version: 22
       - name: Test bilateral block and tenant denial policy
-        run: node --test server/memberBlockPolicy.test.mjs
+        run: node --test server/memberBlockPolicy.test.mjs server/memberSafetyBlockService.test.mjs server/tenantScope.test.mjs server/tenantMutationTransaction.test.mjs
