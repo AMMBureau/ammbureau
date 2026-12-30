@@ -1,4 +1,6 @@
 import { buildDemoCleanupReceipt } from "./demoDataCleanupReceiptPolicy.mjs";
+import { computeDemoCleanupPlanFingerprint } from "./demoDataCleanupInventoryPolicy.mjs";
+import { normalizeTenantScope } from "./tenantScope.mjs";
 import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
 
 const INPUT_KEYS = [
@@ -46,12 +48,16 @@ export async function recordDemoCleanupReceipt(input, dependencies) {
     throw new TypeError("MAD_CLEANUP_RECEIPT_SERVICE_ARGUMENTS_INVALID");
   }
 
-  const receipt = buildDemoCleanupReceipt({
-    tenantId: args.tenantScope?.tenantId,
+  const tenantId = normalizeTenantScope(args.tenantScope).tenantId;
+  const planFingerprint = computeDemoCleanupPlanFingerprint({
+    tenantId,
     batchId: args.batchId,
-    planFingerprint: args.plannedTargets?.length >= 0
-      ? undefined
-      : undefined,
+    targets: args.plannedTargets,
+  });
+  const receipt = buildDemoCleanupReceipt({
+    tenantId,
+    batchId: args.batchId,
+    planFingerprint,
     idempotencyKey: args.idempotencyKey,
     actorId: args.actorId,
     completedAt: args.completedAt,
