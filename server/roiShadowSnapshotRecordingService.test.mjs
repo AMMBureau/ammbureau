@@ -70,6 +70,7 @@ function harness(seed = [], { commitFailure = false } = {}) {
           async withTransaction(callback) {
             events.push("transaction:start");
             const initialSnapshotCount = snapshots.length;
+            const initialAuditCount = audits.length;
             try {
               const result = await callback();
               if (commitFailure) throw new Error("transaction commit failed");
@@ -77,6 +78,7 @@ function harness(seed = [], { commitFailure = false } = {}) {
               return result;
             } catch (error) {
               snapshots.splice(initialSnapshotCount);
+              audits.splice(initialAuditCount);
               events.push("transaction:abort");
               throw error;
             }
@@ -148,6 +150,7 @@ test("fails closed on audit persistence errors", async () => {
   await assert.rejects(() => recordSyntheticRoiShadowSnapshot(input(), h.dependencies), /audit unavailable/);
   assert.ok(h.events.includes("transaction:abort"));
   assert.equal(h.snapshots.length, 0, "aborted transaction must not leave a persisted snapshot");
+  assert.equal(h.audits.length, 0, "aborted transaction must not leave an audit receipt");
   assert.equal(h.events.at(-1), "session:end");
 });
 
