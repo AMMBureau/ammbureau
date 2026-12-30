@@ -1070,3 +1070,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round792 — parallel programme audit and documentation index integrity repair (29 December 2026)
 - [Round792 report](./ROUND792_PARALLEL_PROGRAMME_AUDIT_AND_INDEX_INTEGRITY_2026-12-29.md) — records the fresh repository-wide open-work inventory, CI scope boundaries, module operational limits and repairs literal escaped newline separators in this index.
+
+## Round793 — transactional synthetic ROI snapshot recording (30 December 2026)
+- [Round793 report](./ROUND793_FMP_TRANSACTIONAL_ROI_SNAPSHOT_RECORDING_2026-12-30.md) — adds tenant-scoped idempotent, append-only synthetic ROI snapshot persistence with transactional audit; source CI passes, while authenticated route and MongoDB replica-set acceptance remain open.
