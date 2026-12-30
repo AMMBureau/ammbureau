@@ -7,6 +7,8 @@ on:
     paths:
       - "server/tenantMutationTransaction.mjs"
       - "server/tenantMutationTransaction.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
       - "server/crossBorderTransferPolicy.mjs"
       - "server/crossBorderTransferPolicy.test.mjs"
       - "server/onwardTransferEvidencePolicy.mjs"
@@ -25,6 +27,8 @@ on:
     paths:
       - "server/tenantMutationTransaction.mjs"
       - "server/tenantMutationTransaction.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
       - "server/crossBorderTransferPolicy.mjs"
       - "server/crossBorderTransferPolicy.test.mjs"
       - "server/onwardTransferEvidencePolicy.mjs"
@@ -53,6 +57,8 @@ jobs:
           node-version: 22
       - name: Run shared tenant mutation transaction and audit/outbox rollback tests
         run: node --test server/tenantMutationTransaction.test.mjs
+      - name: Test tenant-scope normalization used by the transaction boundary
+        run: node --test server/tenantScope.test.mjs
       - name: Run onward-transfer evidence policy tests
         run: node --test server/onwardTransferEvidencePolicy.test.mjs
       - name: Run transfer-consent lifecycle policy tests
