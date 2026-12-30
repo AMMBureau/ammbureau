@@ -1076,3 +1076,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round794 — parallel CI dependency coverage repairs (30 December 2026)
 - [Round794 report](./ROUND794_PARALLEL_CI_DEPENDENCY_COVERAGE_REPAIRS_2026-12-30.md) — closes Developer OAuth authorization-code CAS and cross-border consent/onward-transfer workflow trigger/test omissions; exact focused workflows passed, while full module operationalization remains open.
+
+## Round795 — transactional MAD cleanup receipt persistence (30 December 2026)
+- [Round795 report](./ROUND795_MAD_TRANSACTIONAL_CLEANUP_RECEIPT_PERSISTENCE_2026-12-30.md) — adds authenticated-context tenant-scoped receipt persistence with canonical plan fingerprinting, idempotent replay and transactional append-only audit; CI passes, destructive cleanup remains disabled.
