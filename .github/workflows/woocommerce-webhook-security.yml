@@ -11,6 +11,10 @@ on:
       - "server/woocommerceWebhookReceiptService.test.mjs"
       - "server/models/WooCommerceWebhookReceipt.ts"
       - "server/woocommerceWebhookReceiptModelGuards.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - ".github/workflows/woocommerce-webhook-security.yml"
   push:
     branches:
@@ -24,6 +28,10 @@ on:
       - "server/woocommerceWebhookReceiptService.test.mjs"
       - "server/models/WooCommerceWebhookReceipt.ts"
       - "server/woocommerceWebhookReceiptModelGuards.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - ".github/workflows/woocommerce-webhook-security.yml"
 
 permissions:
@@ -42,3 +50,5 @@ jobs:
           node-version: 22
       - name: Run WooCommerce webhook security policy tests
         run: node --test server/woocommerceWebhookSecurityPolicy.test.mjs server/woocommerceWebhookReceiptService.test.mjs server/woocommerceWebhookReceiptModelGuards.test.mjs
+      - name: Test tenant-scope normalization and transactional commit boundary
+        run: node --test server/tenantScope.test.mjs server/tenantMutationTransaction.test.mjs
