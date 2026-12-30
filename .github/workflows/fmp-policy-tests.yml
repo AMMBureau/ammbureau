@@ -7,6 +7,8 @@ on:
       - "server/partnerSupportPackagePolicy.test.mjs"
       - "server/tenantMutationTransaction.mjs"
       - "server/tenantMutationTransaction.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
       - "server/models/RoiShadowSnapshot.ts"
       - "server/roiShadowSnapshotModelGuards.test.mjs"
       - "server/roiShadowSnapshotRecordingService.mjs"
@@ -45,6 +47,8 @@ on:
     paths:
       - "server/tenantMutationTransaction.mjs"
       - "server/tenantMutationTransaction.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
       - "server/models/RoiShadowSnapshot.ts"
       - "server/roiShadowSnapshotModelGuards.test.mjs"
       - "server/roiShadowSnapshotRecordingService.mjs"
@@ -92,5 +96,7 @@ jobs:
           node-version: "22"
       - name: Run shared tenant mutation transaction and audit/outbox rollback tests
         run: node --test server/tenantMutationTransaction.test.mjs
+      - name: Test tenant-scope normalization used by the transaction boundary
+        run: node --test server/tenantScope.test.mjs
       - name: Test FMP partner, agreement, funding, revenue, governance, ledger and ROI policies
         run: node --test server/roiShadowSnapshotRecordingService.test.mjs server/financeJournalRecordingService.test.mjs server/financeJournalAppendService.test.mjs server/financePayoutReleaseReadinessPolicy.test.mjs server/financePeriodCloseReadinessPolicy.test.mjs server/partnerSupportPackagePolicy.test.mjs server/partnerSupportPackageModelGuards.test.mjs server/financeLedgerPolicy.test.mjs server/financeJournalModelGuards.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs server/fmpAgreementTransitionPolicy.test.mjs server/financeLedgerCorrectionPolicy.test.mjs server/xirrShadowCalculationPolicy.test.mjs
