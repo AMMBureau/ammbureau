@@ -1079,3 +1079,6 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round795 — transactional MAD cleanup receipt persistence (30 December 2026)
 - [Round795 report](./ROUND795_MAD_TRANSACTIONAL_CLEANUP_RECEIPT_PERSISTENCE_2026-12-30.md) — adds authenticated-context tenant-scoped receipt persistence with canonical plan fingerprinting, idempotent replay and transactional append-only audit; CI passes, destructive cleanup remains disabled.
+
+## Round796 — shared tenant-transaction CI dependency coverage (30 December 2026)
+- [Round796 report](./ROUND796_SHARED_TENANT_TRANSACTION_CI_COVERAGE_2026-12-30.md) — adds the shared transactional audit/outbox helper and its failure/rollback tests to the audit/data-rights workflow filters and test steps.
