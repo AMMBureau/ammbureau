@@ -1,6 +1,6 @@
 ## Round797 — shared transaction CI fan-out across dependent domains — 30 December 2026
 
-[Round797 report](docs/ROUND797_SHARED_TRANSACTION_CI_FANOUT_2026-12-30.md) records CI dependency coverage across MAD, FMP, cross-border transfer, Developer Platform and audit/data-rights. Workflow commits: MAD `76593a088d5310aefa9e7538e78459f878318fd8`, FMP `5d03ba49c992a0a639c78f302638fdfeebca589f`, cross-border `dede3fd78e5e98c10d37d1f02f4265d7a3edf5a9`, Developer Platform `79cd2dce760faa529550c1b976bbdadd0fcad4dd`. Exact workflow runs are linked in the report; their states were queued/in progress at report creation except audit/data-rights Round796, which passed. This is CI coverage, not domain runtime completion; production remains **NO-GO**.
+[Round797 report](docs/ROUND797_SHARED_TRANSACTION_CI_FANOUT_2026-12-30.md) records CI dependency coverage across MAD, FMP, cross-border transfer, Developer Platform and audit/data-rights. Workflow commits: MAD `76593a088d5310aefa9e7538e78459f878318fd8`, FMP `5d03ba49c992a0a639c78f302638fdfeebca589f`, cross-border `dede3fd78e5e98c10d37d1f02f4265d7a3edf5a9`, Developer Platform `79cd2dce760faa529550c1b976bbdadd0fcad4dd`. All four domain policy runs and all four corresponding recovery governance runs subsequently passed on their exact workflow commits; audit/data-rights Round796 also passed. This is CI coverage, not domain runtime completion; production remains **NO-GO**.
 
 ## Round796 — shared tenant-transaction CI dependency coverage — 30 December 2026
 
