@@ -30,7 +30,7 @@ const input = (overrides = {}) => ({
   ...overrides,
 });
 
-function harness(seed = []) {
+function harness(seed = [], { commitFailure = false } = {}) {
   const snapshots = [...seed];
   const audits = [];
   const events = [];
@@ -70,12 +70,15 @@ function harness(seed = []) {
           async withTransaction(callback) {
             events.push("transaction:start");
             const initialSnapshotCount = snapshots.length;
+            const initialAuditCount = audits.length;
             try {
               const result = await callback();
+              if (commitFailure) throw new Error("transaction commit failed");
               events.push("transaction:commit");
               return result;
             } catch (error) {
               snapshots.splice(initialSnapshotCount);
+              audits.splice(initialAuditCount);
               events.push("transaction:abort");
               throw error;
             }
@@ -147,6 +150,7 @@ test("fails closed on audit persistence errors", async () => {
   await assert.rejects(() => recordSyntheticRoiShadowSnapshot(input(), h.dependencies), /audit unavailable/);
   assert.ok(h.events.includes("transaction:abort"));
   assert.equal(h.snapshots.length, 0, "aborted transaction must not leave a persisted snapshot");
+  assert.equal(h.audits.length, 0, "aborted transaction must not leave an audit receipt");
   assert.equal(h.events.at(-1), "session:end");
 });
 
@@ -158,4 +162,16 @@ test("rejects malformed actor, non-synthetic input and hostile top-level records
     /SYNTHETIC_ONLY_REQUIRED/);
   const hostile = new Proxy(input(), { ownKeys() { throw new Error("hostile"); } });
   await assert.rejects(() => recordSyntheticRoiShadowSnapshot(hostile, h.dependencies), /INPUT_INVALID/);
+});
+
+
+test("does not return ROI snapshot success when the tenant transaction fails at commit", async () => {
+  const h = harness([], { commitFailure: true });
+  await assert.rejects(() => recordSyntheticRoiShadowSnapshot(input(), h.dependencies), /transaction commit failed/);
+  assert.ok(h.events.includes("snapshot:save"));
+  assert.ok(h.events.includes("audit"));
+  assert.ok(!h.events.includes("transaction:commit"));
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.snapshots.length, 0, "aborted transaction must not leave a persisted snapshot");
+  assert.equal(h.events.at(-1), "session:end");
 });
