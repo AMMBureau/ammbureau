@@ -5,6 +5,8 @@ on:
     branches:
       - main
     paths:
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - "server/developerApplicationPolicy.mjs"
       - "server/developerApplicationPolicy.test.mjs"
       - "server/developerOAuthPkcePolicy.mjs"
@@ -34,6 +36,8 @@ on:
       - "security/**"
       - "ci/**"
     paths:
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - "server/developerApplicationPolicy.mjs"
       - "server/developerApplicationPolicy.test.mjs"
       - "server/developerOAuthPkcePolicy.mjs"
@@ -71,6 +75,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Run shared tenant mutation transaction and audit/outbox rollback tests
+        run: node --test server/tenantMutationTransaction.test.mjs
       - name: Run developer application and OAuth policy tests
         run: >-
           node --test
