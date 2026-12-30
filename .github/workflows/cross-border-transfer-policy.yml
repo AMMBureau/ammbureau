@@ -7,6 +7,10 @@ on:
     paths:
       - "server/crossBorderTransferPolicy.mjs"
       - "server/crossBorderTransferPolicy.test.mjs"
+      - "server/onwardTransferEvidencePolicy.mjs"
+      - "server/onwardTransferEvidencePolicy.test.mjs"
+      - "server/transferConsentStatePolicy.mjs"
+      - "server/transferConsentStatePolicy.test.mjs"
       - "server/crossBorderTransferAssessmentAdapter.mjs"
       - "server/crossBorderTransferAssessmentAdapter.test.mjs"
       - "server/crossBorderTransferAssessmentModelGuards.test.mjs"
@@ -19,6 +23,10 @@ on:
     paths:
       - "server/crossBorderTransferPolicy.mjs"
       - "server/crossBorderTransferPolicy.test.mjs"
+      - "server/onwardTransferEvidencePolicy.mjs"
+      - "server/onwardTransferEvidencePolicy.test.mjs"
+      - "server/transferConsentStatePolicy.mjs"
+      - "server/transferConsentStatePolicy.test.mjs"
       - "server/crossBorderTransferAssessmentAdapter.mjs"
       - "server/crossBorderTransferAssessmentAdapter.test.mjs"
       - "server/crossBorderTransferAssessmentModelGuards.test.mjs"
@@ -39,6 +47,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Run onward-transfer evidence policy tests
+        run: node --test server/onwardTransferEvidencePolicy.test.mjs
+      - name: Run transfer-consent lifecycle policy tests
+        run: node --test server/transferConsentStatePolicy.test.mjs
       - name: Run cross-border transfer authorization policy tests
         run: node --test server/crossBorderTransferPolicy.test.mjs
       - name: Run persisted assessment adapter tests
