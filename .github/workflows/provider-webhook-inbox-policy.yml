@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "frontend/src/plainDataContract.mjs"
+      - "frontend/src/plainDataContract.test.mjs"
       - "frontend/src/providerWebhookInboxLifecycle.mjs"
       - "frontend/src/providerWebhookInboxLifecycle.test.mjs"
       - "server/developerWebhookDeliveryWorker.mjs"
@@ -21,6 +22,7 @@ on:
       - "server/**"
     paths:
       - "frontend/src/plainDataContract.mjs"
+      - "frontend/src/plainDataContract.test.mjs"
       - "frontend/src/providerWebhookInboxLifecycle.mjs"
       - "frontend/src/providerWebhookInboxLifecycle.test.mjs"
       - "server/developerWebhookDeliveryWorker.mjs"
@@ -45,3 +47,5 @@ jobs:
           node-version: 22
       - name: Run provider webhook inbox lifecycle tests
         run: node --test frontend/src/providerWebhookInboxLifecycle.test.mjs server/developerWebhookDeliveryLifecyclePolicy.test.mjs server/developerWebhookDeliveryWorker.test.mjs
+      - name: Test plain-data contract dependency used by provider inbox
+        run: node --test frontend/src/plainDataContract.test.mjs
