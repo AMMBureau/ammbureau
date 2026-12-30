@@ -3,6 +3,8 @@ name: AMMB MAD cleanup inventory and receipt policy
 on:
   push:
     paths:
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - "server/demoDataCleanupInventoryPolicy.mjs"
       - "server/demoDataCleanupInventoryPolicy.test.mjs"
       - "server/demoDataCleanupReceiptPolicy.mjs"
@@ -14,6 +16,8 @@ on:
       - ".github/workflows/mad-cleanup-policy.yml"
   pull_request:
     paths:
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
       - "server/demoDataCleanupInventoryPolicy.mjs"
       - "server/demoDataCleanupInventoryPolicy.test.mjs"
       - "server/demoDataCleanupReceiptPolicy.mjs"
@@ -35,6 +39,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Run shared tenant mutation transaction and audit/outbox rollback tests
+        run: node --test server/tenantMutationTransaction.test.mjs
       - name: Run cleanup inventory, receipt and immutable model guards
         run: >-
           node --test
