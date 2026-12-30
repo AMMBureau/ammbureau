@@ -60,32 +60,38 @@ function harness(seed = []) {
       };
     }
   }
-  const session = {
-    active: true,
-    async withTransaction(callback) {
-      events.push("transaction:start");
-      const initialSnapshotCount = snapshots.length;
-      try {
-        const result = await callback();
-        events.push("transaction:commit");
-        return result;
-      } catch (error) {
-        snapshots.splice(initialSnapshotCount);
-        events.push("transaction:abort");
-        throw error;
-      }
-    },
-    async endSession() { this.active = false; events.push("session:end"); },
-  };
+  let activeSession;
   const dependencies = {
-    connection: { async startSession() { events.push("session:start"); return session; } },
+    connection: {
+      async startSession() {
+        events.push("session:start");
+        activeSession = {
+          active: true,
+          async withTransaction(callback) {
+            events.push("transaction:start");
+            const initialSnapshotCount = snapshots.length;
+            try {
+              const result = await callback();
+              events.push("transaction:commit");
+              return result;
+            } catch (error) {
+              snapshots.splice(initialSnapshotCount);
+              events.push("transaction:abort");
+              throw error;
+            }
+          },
+          async endSession() { this.active = false; events.push("session:end"); },
+        };
+        return activeSession;
+      },
+    },
     runWithTenant: async (scope, callback) => {
       assert.equal(scope.tenantId, tenantId);
       return callback();
     },
     AuditLog: {
       async create(rows, { session: auditSession }) {
-        assert.equal(auditSession, session);
+        assert.equal(auditSession, activeSession);
         assert.equal(rows[0].action, "finance.roi.shadow_snapshot_recorded");
         assert.equal(rows[0].metadata.mode, "synthetic_shadow_only");
         audits.push(...rows);
