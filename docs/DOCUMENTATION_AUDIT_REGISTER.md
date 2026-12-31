@@ -186,3 +186,52 @@ Added `server/fmpAgreementLifecycleService.mjs` and service tests. The injected 
 ## Round820 — whole-ecosystem status and Telegram provisioning reconciliation (30 December 2026)
 
 Corrected stale current-status wording in the root README and Telegram/MAC provisioning guide. FMP is now described accurately as partially implemented but non-operational; Developer OAuth refresh rotation is recorded as an injected/unmounted foundation. The Telegram guide now reflects partial frontend/server/integration source on main while distinguishing it from a complete authenticated runtime, MAC vault adapter and write-only provisioning route. No secret values were accessed or provisioned; Telegram remains disabled. All 97 requirements remain unaccepted and production remains NO-GO. See [Round820](./ROUND820_WHOLE_ECOSYSTEM_STATUS_AND_TELEGRAM_PROVISIONING_RECONCILIATION_2026-12-30.md).
+
+
+---
+
+## Round820 — live source-truth and documentation inventory recheck (30 December 2026)
+
+**Verified canonical `main` HEAD:** `a3b0edaab4c6b1bceb91f8ec606152cf114a4d29`  
+**Scope:** recursive `docs/` inventory, current frontend/server source boundary, recovery-status contradiction check, and merged OAuth refresh-rotation evidence.
+
+### Inventory snapshot
+
+- Files beneath `docs/`: **711** (including `docs/index.html`).
+- Markdown files: **670**.
+- Eligible searchable Markdown/JSON/CSV/patch documents: **685**.
+- Numbered `ROUND*` report/manifest files: **516**.
+- The 685-entry portal catalogue remains consistent with `docs/README.md`; public HTML and portal exclusions remain intentional.
+
+### Material contradiction found and corrected
+
+The opening section of `docs/recovery/RECOVERY_STATUS.md` incorrectly described the canonical main branch as having no frontend workspace/lockfile and repeated the old Round163 build blocker as current. The live tree now contains `frontend/package.json`, `frontend/package-lock.json`, `frontend/src/App.tsx`, `frontend/src/main.tsx`, lifecycle modules and tests. The frontend README records a React/Vite preview shell, `npm ci` workflow, successful isolated build and 10/10 frontend tests at its referenced merge head. The Round819 merged commit also passed the frontend build workflow.
+
+The correction is deliberately bounded: the frontend is still a preview/contracts workspace, not the recovered complete Round23 application; account/tenant/role labels are not authentication or authorization; no live member API workflow is established. The root has no root `package.json`/lockfile or integrated application entrypoint, and no conventional server bootstrap/route entrypoint was found in the current `server/` file inventory. Thus the older Round163 candidate build blocker is historical candidate evidence, not the status of the present isolated frontend workspace.
+
+### Round819 merge evidence
+
+PR [#1089](https://github.com/AMMBureau/ammbureau/pull/1089) is merged. Merge commit: `a3b0edaab4c6b1bceb91f8ec606152cf114a4d29`. The exact merge-commit push workflows for frontend build/tests, Developer application registration policy, documentation library integrity, tenant query safety and recovery governance all completed successfully. This confirms those workflows only; it does not mount OAuth refresh rotation behind a production endpoint or establish MongoDB replica-set acceptance.
+
+### Semantic audit coverage and remaining work
+
+This pass rechecked the current canonical register, implementation status, FMP status, documentation README/index/portal, Round812/Round814/Round816/Round819 reports, the 97-requirement register, global ecosystem research register, monetization architecture, MAC architecture, Round803 source-boundary report and recovery status. It found and corrected the recovery-status contradiction above. The recursive inventory includes 516 numbered Round report/manifest files; this pass has **not** semantically reconciled every one of those files, every recovery archive member, or every historical handoff. No-omission semantic review remains open and must proceed in recorded batches, with each document reconciled to source, exact-head CI, issues and newer evidence. Do not mark the audit complete on the basis of inventory or automated scans alone.
+
+### Release boundary
+
+The 97 requirements remain **UNVERIFIED — NOT ACCEPTED**. Authenticated application bootstrap/routes, recovered frontend parity, tenant/runtime acceptance, privacy erasure execution, full FMP/Developer Platform/MAC/MAD workflows, legal/jurisdictional approval and production operations remain open. Production remains **NO-GO**.
+
+
+### Round820 corpus scan rerun — exact PR-head evidence
+
+On exact branch head `dff9842a84e1e5edb8d931a274a46f468d6a5a53`, the documentation-integrity workflow completed successfully:
+
+- Text files scanned: **711**.
+- High-confidence credential-pattern findings: **0**.
+- Local Markdown/HTML link candidates checked: **959**.
+- Unresolved local links: **0**.
+- Catalogue entries / eligible repository documents / unique paths: **685 / 685 / 685**, with no validator errors.
+
+The earlier first-run seven warnings were triaged. Two documentation links incorrectly prefixed a repository-relative path with `docs/`; these were corrected. The Round186 checksum link used an obsolete filename and was corrected to the actual `-rebuilt.zip.sha256` artifact. The missing Round412 research report is now described as a historical reference rather than linked as if the file existed. The portal's dynamic `$2` replacement token is excluded as a non-path placeholder, and embedded relative references in historical `.patch` artifacts are no longer treated as live repository links. The scanner's local-link counter was also corrected to count all candidates, not only unresolved paths.
+
+This is a successful credential-pattern and relative-link scan, not proof that no secret of any form exists or that the content of all documents is accurate. The semantic reconciliation of the 516 numbered Round reports/manifests and every recovery archive member remains open.
