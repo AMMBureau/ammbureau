@@ -53,10 +53,10 @@ body,#root{min-width:0;max-width:100%;overflow-x:clip}
 .app,.main,.content,.topbar,.top-left,.top-actions,.page-heading,.section-grid,.panel,.module-panel{min-width:0;max-width:100%}
 .main{min-height:100vh;min-height:100dvh}
 .sidebar{padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
-.topbar{gap:10px;padding-left:clamp(12px,3vw,36px);padding-right:clamp(12px,3vw,36px)}
+.topbar{gap:10px;padding-left:max(clamp(12px,3vw,36px),env(safe-area-inset-left));padding-right:max(clamp(12px,3vw,36px),env(safe-area-inset-right))}
 .crumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top-actions{flex:0 0 auto;min-width:0}
-.content{width:100%;overflow-wrap:anywhere}
+.content{width:100%;padding-left:max(38px,env(safe-area-inset-left));padding-right:max(38px,env(safe-area-inset-right));overflow-wrap:anywhere}
 .page-heading>div,.panel-title>div,.module-panel>div:last-child{min-width:0}
 .page-heading p,.panel-title p,.module-panel p,.stat-card small,.update small,.task small{overflow-wrap:anywhere}
 .stat-grid,.section-grid{min-width:0}
@@ -64,12 +64,12 @@ body,#root{min-width:0;max-width:100%;overflow-x:clip}
 .country-toolbar,.country-search,.country-list{min-width:0;max-width:100%}
 .country-search input{min-width:0}
 @media(max-width:520px){
- .topbar{gap:6px;padding-left:10px;padding-right:10px}
+ .topbar{gap:6px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
  .top-left,.top-actions{gap:4px}
  .crumb{max-width:min(38vw,150px)}
  .user-chip{gap:5px;padding-left:6px}
  .user-chip .avatar{width:30px;height:30px}
- .content{padding-left:clamp(12px,4vw,18px);padding-right:clamp(12px,4vw,18px)}
+ .content{padding-left:max(clamp(12px,4vw,18px),env(safe-area-inset-left));padding-right:max(clamp(12px,4vw,18px),env(safe-area-inset-right))}
  .welcome{gap:8px;padding:20px 16px}
  .welcome-art{flex:0 0 76px;width:76px}
  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -88,7 +88,7 @@ body,#root{min-width:0;max-width:100%;overflow-x:clip}
 }
 @media(max-width:380px){
  .crumb{max-width:min(28vw,90px)}
- .topbar{gap:4px;padding-left:10px;padding-right:10px}
+ .topbar{gap:4px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
  .top-left,.top-actions{gap:3px}
  .user-chip{gap:4px;padding-left:4px}
 }
