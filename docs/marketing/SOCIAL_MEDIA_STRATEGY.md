@@ -10,11 +10,12 @@ Pre-launch awareness only. This is not a service acquisition campaign. Do not so
 | Channel | Link | Recorded status |
 |---|---|---|
 | Telegram community/group | https://t.me/+fS1X3SoQBOowNjM0 | Owner says created; not independently verified |
-| Telegram announcement channel | https://t.me/+kD4NlSQotGUzMTM0 | Owner says created; not independently verified |
+| Telegram announcement channel | https://t.me/+kD4NlSQotGUzMT | Owner says created; not independently verified |
 | TikTok | https://www.tiktok.com/@africa.muslim.mar?lang=en | Owner says created; not independently verified |
+| YouTube | https://www.youtube.com/@AFRICAMUSLIMMARRIAGEBUREA | Owner supplied; not independently verified |
 | GitHub | https://github.com/AMMBureau/ammbureau | Project repository |
 
-Do not invent Facebook, Instagram, YouTube, LinkedIn or X handles. Create them only after checking name availability and securing the accounts.
+The YouTube handle above was supplied by the project owner and has not been independently verified. Do not invent Facebook, Instagram, LinkedIn or X handles; create them only after checking name availability and securing the accounts.
 
 ## Platform roles
 - Telegram channel: authoritative announcements and development updates.
