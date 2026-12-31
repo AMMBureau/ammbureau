@@ -42,7 +42,7 @@ function harness({ existing = null, authorized = true, target = true, commitFail
     NotificationOutbox: { async create() { throw new Error("no notification expected"); } },
     Account: { findOne(filter) {
       assert.deepEqual(filter, { _id: targetAccountId, tenantId: tenantScope.tenantId, active: true });
-      return { select() { return { maxTimeMS(value) {
+      return { maxTimeMS() { return this; }, session: async () => null, select() { return { maxTimeMS(value) {
         queryBounds.push(value);
         return { session: async () => target ? { _id: targetAccountId } : null };
       } }; } };
