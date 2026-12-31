@@ -83,9 +83,10 @@ for (const file of files) {
     for (const match of source.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) linkMatches.push({ raw: match[1], index: match.index });
   }
   for (const link of linkMatches) {
+    if (localTarget(link.raw) === null) continue;
+    localLinksChecked += 1;
     const resolved = resolveTarget(file, link.raw);
     if (!resolved) continue;
-    localLinksChecked += 1;
     brokenLinks.push({
       path: relative,
       line: lineAt(source, link.index),
