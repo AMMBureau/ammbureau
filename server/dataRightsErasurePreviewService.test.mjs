@@ -16,6 +16,7 @@ const category = {
 };
 function harness({ status = "approved", holds = [], complete = true, authorized = true, saveFails = false, commitFailure = false } = {}) {
   const events = [];
+  const queryBounds = [];
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
@@ -37,16 +38,16 @@ function harness({ status = "approved", holds = [], complete = true, authorized 
     NotificationOutbox: { async create() { throw new Error("no notification expected"); } },
     DataRightsRequest: { findOne(filter) {
       assert.deepEqual(filter, { _id: requestId, tenantId: tenantScope.tenantId });
-      return { session: async (used) => {
+      return { maxTimeMS(value) { queryBounds.push(value); return { session: async (used) => {
         assert.equal(used, session); events.push("request:load");
         return { _id: requestId, accountId: subjectId, requestType: "account_deletion",
           status, reviewedBy: reviewerId, approvedBy: approverId };
-      } };
+      } }; } };
     } },
     ErasureLegalHold: { find(filter) {
       assert.equal(filter.tenantId, tenantScope.tenantId);
       assert.equal(filter.targetId, subjectId);
-      return { session: async (used) => { assert.equal(used, session); events.push("holds:load"); return holds; } };
+      return { maxTimeMS(value) { queryBounds.push(value); return { session: async (used) => { assert.equal(used, session); events.push("holds:load"); return holds; } }; } };
     } },
     ErasurePlan: { async create(rows, options) {
       assert.equal(options.session, session);
@@ -71,13 +72,14 @@ function harness({ status = "approved", holds = [], complete = true, authorized 
       return { categories: [category], complete, blockers: [], inventoryVersion: "inventory-v1" };
     },
   };
-  return { deps, events, session };
+  return { deps, events, session, queryBounds };
 }
 const input = () => ({ tenantScope, actorId, requestId, now });
 
 test("creates tenant-scoped preview with audit in one transaction and no execution", async () => {
-  const { deps, events, session } = harness();
+  const { deps, events, session, queryBounds } = harness();
   const result = await createErasurePreview(input(), deps);
+  assert.deepEqual(queryBounds, [10000, 10000]);
   assert.deepEqual(result, {
     planId: "666666666666666666666666", requestId, status: "preview_only",
     categoryCount: 1, activeHoldCount: 0, inventoryComplete: true,
