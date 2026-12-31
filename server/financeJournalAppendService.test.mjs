@@ -20,7 +20,7 @@ const input = (overrides = {}) => ({
   ...overrides,
 });
 
-function harness(seed = []) {
+function harness(seed = [], { commitFailure = false } = {}) {
   const journals = [...seed];
   const audits = [];
   const notifications = [];
@@ -54,11 +54,18 @@ function harness(seed = []) {
         active: true,
         async withTransaction(callback) {
           sessionEvents.push("begin");
+          const journalCount = journals.length;
+          const auditCount = audits.length;
+          const notificationCount = notifications.length;
           try {
             const result = await callback();
+            if (commitFailure) throw new Error("transaction commit failed");
             sessionEvents.push("commit");
             return result;
           } catch (error) {
+            journals.length = journalCount;
+            audits.length = auditCount;
+            notifications.length = notificationCount;
             sessionEvents.push("abort");
             throw error;
           }
@@ -315,4 +322,17 @@ test("fails closed when journal authorization or period gates are not configured
     /DEPENDENCIES_INVALID/
   );
   assert.equal(h.journals.length, 0);
+});
+
+
+test("does not report journal success or retain journal/audit/outbox writes when transaction commit fails", async () => {
+  const h = harness([], { commitFailure: true });
+  await assert.rejects(
+    appendShadowFinanceJournal(input(), h.dependencies),
+    /transaction commit failed/
+  );
+  assert.equal(h.journals.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.equal(h.notifications.length, 0);
+  assert.deepEqual(h.sessionEvents, ["begin", "abort", "end"]);
 });
