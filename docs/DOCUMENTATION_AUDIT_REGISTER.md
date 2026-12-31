@@ -179,3 +179,10 @@ Reconciled the stale Round699–Round702 report against GitHub PR and exact merg
 ## Round818 — FMP agreement lifecycle service foundation (30 December 2026)
 
 Added `server/fmpAgreementLifecycleService.mjs` and service tests. The injected service composes the pure transition policy with the shared tenant transaction helper, tenant-scoped reads, optimistic compare-and-set, actor authorization, governance/signature/evidence verifiers, an activation gate and append-only audit. It does not sign, accept funds, post journals or pay partners. No model schema, authenticated route or composition-root mount is added; the service is not operational. In-memory tests do not establish MongoDB replica-set or production runtime acceptance. See [Round818](./ROUND818_FMP_AGREEMENT_LIFECYCLE_SERVICE_FOUNDATION_2026-12-30.md).
+
+
+---
+
+## Round820 — whole-ecosystem status and Telegram provisioning reconciliation (30 December 2026)
+
+Corrected stale current-status wording in the root README and Telegram/MAC provisioning guide. FMP is now described accurately as partially implemented but non-operational; Developer OAuth refresh rotation is recorded as an injected/unmounted foundation. The Telegram guide now reflects partial frontend/server/integration source on main while distinguishing it from a complete authenticated runtime, MAC vault adapter and write-only provisioning route. No secret values were accessed or provisioned; Telegram remains disabled. All 97 requirements remain unaccepted and production remains NO-GO. See [Round820](./ROUND820_WHOLE_ECOSYSTEM_STATUS_AND_TELEGRAM_PROVISIONING_RECONCILIATION_2026-12-30.md).

@@ -1,3 +1,26 @@
+## Round820 — whole-ecosystem operational boundary and MAC/Telegram status — 30 December 2026
+
+This is the current top-level status summary; older dated sections below remain historical evidence.
+
+### Current implementation boundary
+
+- **Frontend:** canonical main contains a React/Vite preview and lifecycle/accessibility contracts. Navigation and role visibility are previews, not authorization. The full recovered Round20/Round23 frontend is not integrated as a complete product.
+- **Backend:** selected tenant, privacy, audit/outbox, profile/safety, webhook, finance, agreement and OAuth policy/model/service foundations exist. A complete authenticated server bootstrap, route inventory, production composition and operational worker ecosystem are not established.
+- **FMP:** partially implemented but not operational. Current foundations include support-package/connected-domain/agreement policies, an injected tenant-transaction agreement lifecycle service, shadow finance-journal and synthetic ROI snapshots, and payout-readiness/dual-approval policies. No production agreement route, legal approval, fund acceptance, live accounting, ROI entitlement, wallet enrolment or partner payout is enabled. Continue tracking in [Issue #910](https://github.com/AMMBureau/ammbureau/issues/910).
+- **Developer Platform:** OAuth application/PKCE/authorization-code foundations, hash-only token credential model and an injected one-time refresh-rotation service exist. Refresh rotation includes tenant/client/family/hash/rotation/version CAS and active-family revocation on reuse/race. It is not mounted behind a live authenticated token endpoint; production client-auth/scope adapters, developer portal, onboarding and runtime acceptance remain open.
+- **MAC:** provider capability, secret-reference access and approval-evidence policies exist. No designated vault adapter, write-only secret-provisioning route or live provider deployment registry is verified. Telegram bot provisioning and activation remain disabled.
+- **MAD:** demo-data policy, dry-run planning, cleanup inventory and receipt-recording foundations exist. No authenticated destructive cleanup executor or production storage lifecycle is accepted.
+- **Privacy/cross-border:** data-rights request and erasure-preview foundations, legal-hold controls and transfer assessment policies exist. Operational erasure execution and universal egress enforcement remain open.
+- **WordPress/WooCommerce:** plugin/webhook foundations and CI coverage exist; complete AMMB identity/tenant lifecycle and production end-to-end integration are not established.
+- **Requirements and release:** 97 requirements remain UNVERIFIED — NOT ACCEPTED; 0/97 production-certified. Production remains **NO-GO** pending full authenticated runtime, security, privacy, safeguarding, jurisdictional, resilience and operational acceptance.
+
+### Recent merged engineering evidence
+
+- PR #1088 — FMP tenant-scoped agreement lifecycle service foundation; tests cover authorization, governance/signature/evidence gates, CAS conflicts and transaction commit rollback. The service remains injected/unmounted.
+- PR #1089 — Developer OAuth refresh-rotation service and controlled credential-model CAS/revocation statics; Developer application/OAuth suite passed 95/95 tests. The service remains unmounted.
+- PRs #1086–#1087 — recovery-status and FMP merged-PR documentation corrections.
+- PRs #1084–#1085 — whole documentation-corpus credential/link scan and recorded scan result. The first scan found no high-confidence credential-value matches; historical local-link warnings remain a separate triage task.
+
 ## Round665 — global monetization and partner ROI research — 28 December 2026
 
 **Phase 1 global desk research merged** in PR #909 (4933dbdf3ca6382890df858b753ea7b7a1f2bd45):
@@ -8,7 +31,7 @@ The strategy separates donations/grants, sponsorships, in-kind support, recovera
 
 **Research is not complete worldwide.** Country dossiers, tax/legal opinions, broader market sizing, willingness-to-pay interviews, a validated 36-month model, provider due diligence and qualified Sharia/accounting review remain outstanding. Track Phase 2 in [Issue #911](https://github.com/AMMBureau/ammbureau/issues/911).
 
-**FMP is not implemented or operational.** Track non-production support/ledger/ROI-shadow foundations in [Issue #910](https://github.com/AMMBureau/ammbureau/issues/910). No ROI rates or AMMB package prices are approved; investor onboarding, real wallet enrolment and automated partner payouts remain **NO-GO** pending all applicable legal, tax, accounting, compliance, provider, security and runtime gates. The overlapping proposal PR #908 was closed as superseded by PR #909.
+**FMP is partially implemented but not operational.** The repository contains support-package/connected-domain/agreement policies, an injected tenant-transaction agreement lifecycle service, shadow finance-journal and synthetic ROI snapshot foundations, and payout-readiness/dual-approval policies. No ROI rates or AMMB package prices are approved; investor onboarding, real wallet enrolment, production accounting and automated partner payouts remain **NO-GO** pending all applicable legal, tax, accounting, compliance, provider, security and runtime gates. Track the remaining work in [Issue #910](https://github.com/AMMBureau/ammbureau/issues/910). The overlapping proposal PR #908 was closed as superseded by PR #909.
 
 ## Round628 — autonomous global search requirement and implementation status — 25 December 2026
 

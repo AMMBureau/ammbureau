@@ -1,3 +1,9 @@
+## Round820 — whole-ecosystem status and Telegram/MAC provisioning boundary — 30 December 2026
+
+[Round820 report](docs/ROUND820_WHOLE_ECOSYSTEM_STATUS_AND_TELEGRAM_PROVISIONING_RECONCILIATION_2026-12-30.md) updates the root README and Telegram provisioning guide. Main contains frontend preview, server policy/model/service foundations and integration workspaces, but not a complete authenticated application runtime. FMP is partially implemented but not operational; Developer OAuth refresh rotation is injected/unmounted; MAC has secret-reference/approval policies but no designated vault adapter or write-only provisioning route. No Telegram secrets were requested, generated, stored or exposed; Telegram remains disabled. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
+
+---
+
 ## Round816 — recovery status and source-lineage reconciliation — 30 December 2026
 
 [Round816 report](docs/ROUND816_RECOVERY_STATUS_LEDGER_RECONCILIATION_2026-12-30.md) corrects the stale recovery ledger: Round163 is the latest documented isolated frontend-candidate behavior; Round161 is the last separately hash-identified package. Round162/163 follow-on changes have focused test reports but no separately recorded combined archive hash. The build remains blocked by missing `vite/client`; candidate source is not integrated into main.
