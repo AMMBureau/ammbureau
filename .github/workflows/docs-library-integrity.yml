@@ -11,6 +11,7 @@ on:
     paths:
       - "docs/**"
       - "scripts/validate-docs-library.mjs"
+      - "scripts/audit-docs-corpus.mjs"
       - ".github/workflows/docs-library-integrity.yml"
 
 permissions:
