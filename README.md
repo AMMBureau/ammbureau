@@ -1,3 +1,7 @@
+## Round823 — data-rights and erasure documentation status reconciliation — 30 December 2026
+
+The current data-rights request and transactional erasure-preview services are present in canonical main and included in audit/data-rights CI. Selected request transitions commit domain state, append-only audit and subject notification outbox in one tenant transaction. Erasure remains preview-only. Authenticated routes/workers, trusted production reviewer authorization, replica-set acceptance, export/deletion/anonymization, backup propagation, live notification delivery and independent legal/privacy acceptance remain open. No production erasure is enabled; all 97 requirements remain UNVERIFIED — NOT ACCEPTED.
+
 ## Round822 — public-channel link correction and Metricool privacy audit — 30 December 2026
 
 - Corrected the owner-supplied Telegram channel URL across the public landing, community, FAQ and participation pages and the marketing channel register/guidelines/launch copy.
