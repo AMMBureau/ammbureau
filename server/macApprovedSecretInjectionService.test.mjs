@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { injectApprovedMacSecret } from "./macApprovedSecretInjectionService.mjs";
 
-const tenantId = "tenant-a";
+const tenantId = "111111111111111111111111";
 const tenantScope = Object.freeze({ tenantId, tenantSlug: "alpha" });
 const providerKey = "telegram";
 const secretRefId = "vault:telegram:bot-token";
