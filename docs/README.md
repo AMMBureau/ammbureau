@@ -4,8 +4,8 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **696** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
-- **4.08 MiB** of indexed source content (4,278,419 bytes, approximately 4,178 KiB).
+- **697** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **4.09 MiB** of indexed source content (4,286,262 bytes, approximately 4,186 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
 
