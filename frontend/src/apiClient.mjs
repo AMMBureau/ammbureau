@@ -18,6 +18,18 @@ export class ApiError extends Error {
 }
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+const DEFAULT_REQUEST_TIMEOUT_MS = 15000;
+const MAX_REQUEST_TIMEOUT_MS = 120000;
+
+function createRequestDeadline(callerSignal, timeoutMs) {
+  const controller = new AbortController();
+  let timedOut = false;
+  const abortFromCaller = () => controller.abort(callerSignal?.reason);
+  if (callerSignal?.aborted) abortFromCaller();
+  else callerSignal?.addEventListener("abort", abortFromCaller, { once: true });
+  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, timeoutMs);
+  return { signal: controller.signal, didTimeout: () => timedOut, cleanup: () => { clearTimeout(timer); callerSignal?.removeEventListener("abort", abortFromCaller); } };
+}
 const ALLOWED_METHODS = new Set(["GET", "POST", "PUT", "PATCH", "DELETE"]);
 const FORBIDDEN_HEADERS = new Set([
   "authorization",
@@ -152,7 +164,7 @@ export function createApiClient(options = {}) {
   if (typeof basePath !== "string" || !basePath.startsWith("/") || basePath.startsWith("//") || basePath.includes("?") || basePath.includes("#")) {
     throw new ApiError("Invalid API base path.", { code: "INVALID_API_BASE" });
   }
-  if (typeof csrfToken !== "function") {
+  if (!Number.isSafeInteger(requestTimeoutMs) || requestTimeoutMs < 1 || requestTimeoutMs > MAX_REQUEST_TIMEOUT_MS) {\n    throw new ApiError("Request timeout must be an integer between 1 and 120000 milliseconds.", { code: "INVALID_API_TIMEOUT" });\n  }\n  if (typeof csrfToken !== "function") {
     throw new ApiError("CSRF token provider must be a function.", { code: "INVALID_CSRF_PROVIDER" });
   }
 
@@ -208,42 +220,39 @@ export function createApiClient(options = {}) {
       }
       if (idempotencyKey !== undefined) requestHeaders["Idempotency-Key"] = idempotencyKey;
 
-      let response;
+      const deadline = createRequestDeadline(signal, requestTimeoutMs);
       try {
-        response = await fetchImpl(url, {
-          method: verb,
-          headers: requestHeaders,
-          body: serializedBody,
-          signal,
-          credentials: "same-origin",
-          cache: "no-store",
-          redirect: "error",
-          referrerPolicy: "same-origin",
-        });
-      } catch (error) {
-        if (error?.name === "AbortError") throw error;
-        throw new ApiError("The API request could not be completed.", { code: "NETWORK_ERROR" });
-      }
-
-      if (response.status === 204) return null;
-      const contentType = response.headers?.get?.("content-type") ?? "";
-      let payload = null;
-      if (contentType.toLowerCase().includes("application/json")) {
+        let response;
         try {
-          payload = await response.json();
-        } catch {
-          throw new ApiError("The API returned invalid JSON.", { status: response.status, code: "INVALID_API_RESPONSE" });
+          response = await fetchImpl(url, {
+            method: verb, headers: requestHeaders, body: serializedBody,
+            signal: deadline.signal, credentials: "same-origin", cache: "no-store",
+            redirect: "error", referrerPolicy: "same-origin",
+          });
+        } catch (error) {
+          if (deadline.didTimeout()) throw new ApiError("The API request timed out. Please try again.", { code: "API_TIMEOUT" });
+          if (signal?.aborted) throw error;
+          throw new ApiError("The API request could not be completed.", { code: "NETWORK_ERROR" });
         }
-      }
-      if (!response.ok) {
-        const message = typeof payload?.message === "string" ? payload.message : "The API request was rejected.";
-        const code = typeof payload?.code === "string" ? payload.code : "API_ERROR";
-        throw new ApiError(message, { status: response.status, code, details: payload?.details ?? null });
-      }
-      if (!contentType.toLowerCase().includes("application/json")) {
-        throw new ApiError("The API returned an unexpected content type.", { status: response.status, code: "INVALID_API_RESPONSE" });
-      }
-      return payload;
+        if (response.status === 204) return null;
+        const contentType = response.headers?.get?.("content-type") ?? "";
+        let payload = null;
+        if (contentType.toLowerCase().includes("application/json")) {
+          try { payload = await response.json(); }
+          catch (error) {
+            if (deadline.didTimeout()) throw new ApiError("The API response timed out while being read. Please try again.", { code: "API_TIMEOUT" });
+            if (signal?.aborted) throw error;
+            throw new ApiError("The API returned invalid JSON.", { status: response.status, code: "INVALID_API_RESPONSE" });
+          }
+        }
+        if (!response.ok) {
+          const message = typeof payload?.message === "string" ? payload.message : "The API request was rejected.";
+          const code = typeof payload?.code === "string" ? payload.code : "API_ERROR";
+          throw new ApiError(message, { status: response.status, code, details: payload?.details ?? null });
+        }
+        if (!contentType.toLowerCase().includes("application/json")) throw new ApiError("The API returned an unexpected content type.", { status: response.status, code: "INVALID_API_RESPONSE" });
+        return payload;
+      } finally { deadline.cleanup(); }
     },
   });
 }
