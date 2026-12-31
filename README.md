@@ -1,3 +1,11 @@
+## Round822 — public-channel link correction and Metricool privacy audit — 30 December 2026
+
+- Corrected the owner-supplied Telegram channel URL across the public landing, community, FAQ and participation pages and the marketing channel register/guidelines/launch copy.
+- Added the owner-supplied Telegram community, Telegram channel, TikTok and YouTube links to the four public destinations. The YouTube handle is owner-supplied and is marked not independently verified in the marketing register. The bot link remains unpublished because MAC provisioning is not operational.
+- Reviewed all 24 public HTML pages. Each retains a development-stage disclosure; no live matchmaking, member-payment or promised-financial-return claim was found in the reviewed pages.
+- Redacted the Metricool account-owner email from the repository record while retaining non-secret connection-state evidence.
+- Added a CI validator for the public-page development disclosures, exact official-link destinations, stale Telegram URL variant and Metricool email redaction. URL consistency is checked against owner-supplied values; external invite destinations were not independently verified.
+
 ## Round821 — MAC approved secret injection service foundation — 30 December 2026
 
 The canonical repository now includes an injected service foundation for one-time, dual-approved, tenant/provider/reference-version/deployment/workload-bound secret injection. It composes the MAC reference and approval policies, checks durable revocation, consumes an approval nonce in a tenant transaction before external calls, resolves a secret only through a narrowly scoped vault-injection adapter, passes it to a provider adapter, and records a sanitized outcome receipt in a second transaction. Raw secret material is never returned, persisted or audited.
