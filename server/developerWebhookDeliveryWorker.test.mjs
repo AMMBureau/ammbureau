@@ -47,6 +47,35 @@ test("claims, loads and sends only after a committed lease, then completes with 
   assert.equal(h.calls[3][1].leaseToken, "lease-token-123456789");
 });
 
+test("bounds provider transport duration, aborts the send and records a retryable failure", async () => {
+  const h = harness();
+  let receivedSignal;
+  h.deps.transport.sendSigned = async args => {
+    receivedSignal = args.signal;
+    return new Promise((resolve, reject) => {
+      args.signal.addEventListener("abort", () => reject(new Error("transport_aborted")), { once: true });
+    });
+  };
+  const result = await runDeveloperWebhookDeliveryOnce(
+    { nowSeconds: 1000, transportTimeoutMs: 5 }, h.deps,
+  );
+  assert.equal(receivedSignal.aborted, true);
+  assert.equal(result.delivered, false);
+  assert.equal(result.state, "retry_wait");
+  assert.equal(h.calls.find(x => x[0] === "fail")[1].reasonCode, "provider_retryable_failure");
+});
+
+test("rejects invalid provider transport deadlines before claiming a delivery", async () => {
+  for (const transportTimeoutMs of [0, -1, 30_001, 1.5, "1000"]) {
+    const h = harness();
+    await assert.rejects(
+      () => runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000, transportTimeoutMs }, h.deps),
+      /WEBHOOK_WORKER_DEPENDENCIES_INVALID/,
+    );
+    assert.deepEqual(h.calls, []);
+  }
+});
+
 test("returns cleanly when no due delivery exists", async () => {
   const h = harness({ claim: null });
   assert.deepEqual(await runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000 }, h.deps),
