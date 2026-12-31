@@ -4,8 +4,8 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **681** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
-- **3.97 MiB** of indexed source content (4,167,276 bytes, approximately 4,070 KiB).
+- **682** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **3.98 MiB** of indexed source content (4,171,308 bytes, approximately 4,074 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
 
@@ -32,7 +32,7 @@ Some browsers restrict JavaScript `fetch()` when an HTML file is opened using th
 
 ## Organization and no-omission policy
 
-The portal is a discovery and presentation layer; it does not move or rename the existing source documents. All 680 eligible Markdown, JSON, CSV and patch documents are indexed exactly once. The 24 HTML pages under `public/` form a separate public-information site; the standalone parallel-engineering HTML report and `index.html` portal are also intentionally outside the searchable Markdown-oriented catalogue. Physical reorganization is deliberately kept separate: moving hundreds of historical records without first rewriting and validating their relative links, evidence references, workflow paths and recovery lineage could break the canonical record. The searchable portal is the authoritative file catalogue; `INDEX.md` is a curated chronological engineering index, not an exhaustive file listing. Never delete or overwrite historical evidence to make the folder structure look cleaner.
+The portal is a discovery and presentation layer; it does not move or rename the existing source documents. All 680 eligible Markdown, JSON, CSV and patch documents are indexed exactly once. The 24 HTML pages under `public/` form a separate public-information site; the standalone parallel-engineering HTML report and `index.html` portal are also intentionally outside the searchable Markdown-oriented catalogue. Physical reorganization is deliberately kept separate: moving hundreds of historical records without first rewriting and validating their relative links, evidence references, workflow paths and recovery lineage could break the canonical record. The searchable portal is the authoritative file catalogue; `INDEX.md` is a curated chronological engineering index, not an exhaustive file listing. CI also scans every text file under `docs/` for high-confidence credential values and checks relative Markdown/HTML links. Never delete or overwrite historical evidence to make the folder structure look cleaner.
 
 ## Accessibility
 
