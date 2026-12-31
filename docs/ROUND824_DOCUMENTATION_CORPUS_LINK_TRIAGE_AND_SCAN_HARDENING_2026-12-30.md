@@ -15,10 +15,10 @@ The Round814 scan processed the documentation corpus and found no high-confidenc
 
 ## Scanner hardening
 
-Updated `scripts/audit-docs-corpus.mjs` so `.patch` payloads and the generated `docs/index.html` remain included in the text/security scan but are not parsed as ordinary Markdown/HTML local-link sources. All actual documentation links continue to be resolved against the repository tree.
+Updated `scripts/audit-docs-corpus.mjs` so `.patch` payloads and the generated `docs/index.html` remain included in the text/security scan but are not parsed as ordinary Markdown/HTML local-link sources. All actual documentation links continue to be resolved against the repository tree. A second review found the `localLinksChecked` counter incremented only for unresolved links, causing a misleading zero when every link resolved. The counter now increments for every repository-relative candidate before target resolution.
 
 ## Verification status
 
-The three real broken links are corrected. The exact-head documentation CI re-run is pending in this PR; zero unresolved links will be claimed only after the new scan passes. The earlier zero high-confidence credential-value result remains scoped to the first scan and does not establish that all secrets or sensitive data are absent.
+The three real broken links are corrected. The first corrected scan validated the catalogue (690/690 eligible files), scanned 716 text files, found zero high-confidence credential matches, and validated 24 public pages plus four official-link destinations. Its local-link counter was defective and reported zero; the corrected counter is now in CI. Zero unresolved links will be claimed only after that exact-head run completes. The credential scan is pattern-based and does not establish that all secrets or sensitive data are absent.
 
 Production remains **NO-GO**. Historical missing source archives remain unresolved and are not recreated from guessed content.
