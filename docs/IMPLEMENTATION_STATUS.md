@@ -1,3 +1,9 @@
+# Round837 — erasure-preview legal-hold result bound — 31 December 2026
+
+PR #1132 merged as `c5f29f18f121e31285751b0902424a85a507f014`. Active legal-hold lookup in the erasure-preview service now applies a 10-second MongoDB server-side execution deadline and a result limit of 101 (the 100-record cap plus one overflow-detection row). Missing limit/deadline/session adapter support fails closed. Regression tests assert the exact bounds and the no-plan/no-audit failure path. Exact-head audit/data-rights policy, frontend build/tests and recovery governance/tenant privacy/artifact checks all passed. See [Round837](./ROUND837_ERASURE_PREVIEW_LEGAL_HOLD_RESULT_BOUND_2026-12-31.md).
+
+This bounds only this legal-hold query's server-side execution and result cardinality. It does not bound connection selection, network latency, external callbacks or total transaction duration. Erasure remains preview-only; export, deletion, anonymization and retention execution remain disabled.
+
 # Round836 — data-rights query deadlines and post-merge acceptance — 31 December 2026
 
 PR #1130 merged as `5b55c5438d7232dd39239297c4297a847e63fdbd`. Data-rights request review and erasure-preview request/legal-hold MongoDB lookups now enforce 10-second server-side execution bounds; adapters fail closed when maxTimeMS/session chaining is unavailable. Exact-head audit/data-rights policy, frontend build/tests, tenant/privacy and recovery governance checks passed. Canonical-main post-merge checks remain to be verified separately. See [Round836](./ROUND836_DATA_RIGHTS_QUERY_DEADLINES_AND_PARALLEL_ENGINEERING_CHECKPOINT_2026-12-31.md).
