@@ -157,6 +157,7 @@ export function createApiClient(options = {}) {
     fetchImpl = globalThis.fetch,
     basePath = "/api",
     csrfToken = () => null,
+    requestTimeoutMs = DEFAULT_REQUEST_TIMEOUT_MS,
   } = options;
   if (typeof fetchImpl !== "function") {
     throw new ApiError("A Fetch-compatible implementation is required.", { code: "FETCH_UNAVAILABLE" });
