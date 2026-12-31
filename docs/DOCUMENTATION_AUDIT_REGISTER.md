@@ -1,3 +1,13 @@
+## Round831 current-source and coverage addendum — 30 December 2026
+
+At base commit `752d426abae80718b087f41017a330cbf08fe401`, the recursive repository tree contained 1,191 entries / 1,154 files, including 722 files under `docs/`, 87 under `frontend/`, 208 under `server/`, 24 under `integrations/`, and 31 workflow files. Round830 is present in the curated index and implementation ledger; the root README and recovery-status opening sections were stale at Round826 and are aligned by Round831.
+
+The current source boundary remains a frontend preview plus backend policy/model/service foundations and integration workspaces, not a complete authenticated product runtime. Automated corpus checks are commit-specific; do not carry old counts forward after new files are added. Human semantic review of every historical document/archive member, full archive hashes/replay, complete 97-requirement evidence mapping and runtime acceptance remain open. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
+
+See [Round831](./ROUND831_LIVE_REPOSITORY_STATUS_AND_PARALLEL_ENGINEERING_CHECKPOINT_2026-12-30.md).
+
+---
+
 # AMMBureau Documentation Audit Register
 
 **Audit snapshot:** 31 December 2026 (Round826 addendum; original baseline retained below)  
