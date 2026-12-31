@@ -17,6 +17,7 @@ const category = {
 function harness({ status = "approved", holds = [], complete = true, authorized = true, saveFails = false, commitFailure = false } = {}) {
   const events = [];
   const queryBounds = [];
+  const queryLimits = [];
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
@@ -47,7 +48,7 @@ function harness({ status = "approved", holds = [], complete = true, authorized 
     ErasureLegalHold: { find(filter) {
       assert.equal(filter.tenantId, tenantScope.tenantId);
       assert.equal(filter.targetId, subjectId);
-      return { maxTimeMS(value) { queryBounds.push(value); return { session: async (used) => { assert.equal(used, session); events.push("holds:load"); return holds; } }; } };
+      return { limit(value) { queryLimits.push(value); return { maxTimeMS(maxTime) { queryBounds.push(maxTime); return { session: async (used) => { assert.equal(used, session); events.push("holds:load"); return holds; } }; } }; } };
     } },
     ErasurePlan: { async create(rows, options) {
       assert.equal(options.session, session);
@@ -72,14 +73,15 @@ function harness({ status = "approved", holds = [], complete = true, authorized 
       return { categories: [category], complete, blockers: [], inventoryVersion: "inventory-v1" };
     },
   };
-  return { deps, events, session, queryBounds };
+  return { deps, events, session, queryBounds, queryLimits };
 }
 const input = () => ({ tenantScope, actorId, requestId, now });
 
 test("creates tenant-scoped preview with audit in one transaction and no execution", async () => {
-  const { deps, events, session, queryBounds } = harness();
+  const { deps, events, session, queryBounds, queryLimits } = harness();
   const result = await createErasurePreview(input(), deps);
   assert.deepEqual(queryBounds, [10000, 10000]);
+  assert.deepEqual(queryLimits, [101]);
   assert.deepEqual(result, {
     planId: "666666666666666666666666", requestId, status: "preview_only",
     categoryCount: 1, activeHoldCount: 0, inventoryComplete: true,
@@ -144,4 +146,12 @@ test("rejects oversized and sparse inventory collections", async () => {
     categories: new Array(1), complete: true, blockers: [], inventoryVersion: "inventory-v1",
   });
   await assert.rejects(() => createErasurePreview(input(), deps), /CATEGORIES_INVALID/);
+});
+ 
+test("fails closed when the legal-hold query cannot enforce a result limit", async () => {
+  const { deps, events } = harness();
+  deps.ErasureLegalHold.find = () => ({ maxTimeMS() { return { session: async () => [] }; } });
+  await assert.rejects(() => createErasurePreview(input(), deps), /QUERY_ADAPTER_INVALID/);
+  assert.ok(!events.includes("plan:create"));
+  assert.ok(!events.includes("audit"));
 });
