@@ -88,6 +88,9 @@ test("rejects invalid worker operation deadlines before claiming a delivery", as
   for (const args of [
     { transportTimeoutMs: 0 }, { transportTimeoutMs: -1 }, { transportTimeoutMs: 30_001 },
     { transportTimeoutMs: 1.5 }, { transportTimeoutMs: "1000" },
+    { repositoryTimeoutMs: 0 }, { repositoryTimeoutMs: -1 },
+    { repositoryTimeoutMs: 30_001 }, { repositoryTimeoutMs: 1.5 },
+    { repositoryTimeoutMs: "1000" },
     { payloadLoadTimeoutMs: 0 }, { payloadLoadTimeoutMs: -1 },
     { payloadLoadTimeoutMs: 30_001 }, { payloadLoadTimeoutMs: 1.5 },
     { payloadLoadTimeoutMs: "1000" },
@@ -99,6 +102,50 @@ test("rejects invalid worker operation deadlines before claiming a delivery", as
     );
     assert.deepEqual(h.calls, []);
   }
+});
+
+test("bounds a stalled atomic repository claim and exposes cancellation", async () => {
+  const h = harness();
+  let signal;
+  h.deps.repository.claimDue = async args => {
+    signal = args.signal;
+    return new Promise(() => {});
+  };
+  await assert.rejects(
+    () => runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000, repositoryTimeoutMs: 5 }, h.deps),
+    error => error.message === "repository_claim_timeout",
+  );
+  assert.equal(signal.aborted, true);
+  assert.deepEqual(h.calls.map(call => call[0]), []);
+});
+
+test("bounds completion persistence and leaves uncertain successful sends for lease reconciliation", async () => {
+  const h = harness();
+  let signal;
+  h.deps.repository.finish = async args => {
+    signal = args.signal;
+    return new Promise(() => {});
+  };
+  await assert.rejects(
+    () => runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000, repositoryTimeoutMs: 5 }, h.deps),
+    error => error.message === "repository_completion_timeout",
+  );
+  assert.equal(signal.aborted, true);
+  assert.equal(h.calls.some(call => call[0] === "fail"), false);
+});
+
+test("bounds retry-failure persistence and does not report a scheduled retry without confirmation", async () => {
+  const h = harness({ sendError: Object.assign(new Error("temporary"), { retryable: true }) });
+  let signal;
+  h.deps.repository.fail = async args => {
+    signal = args.signal;
+    return new Promise(() => {});
+  };
+  await assert.rejects(
+    () => runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000, repositoryTimeoutMs: 5 }, h.deps),
+    error => error.message === "repository_failure_persistence_timeout",
+  );
+  assert.equal(signal.aborted, true);
 });
 
 test("returns cleanly when no due delivery exists", async () => {
