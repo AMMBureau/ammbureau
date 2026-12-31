@@ -32,6 +32,7 @@ function harness({
   commitFailure = false,
 } = {}) {
   const events = [];
+  const queryBounds = [];
   const audits = [];
   const credentials = [];
   const records = [
@@ -83,10 +84,10 @@ function harness({
     static findOne(filter) {
       assert.deepEqual(filter, { tenantId, clientId, tokenHash, tokenKind: "refresh" });
       events.push("credential:lookup");
-      return { session: async usedSession => {
+      return { maxTimeMS(value) { queryBounds.push(value); return { session: async usedSession => {
         assert.equal(usedSession, session);
         return recordFound ? records[0] : null;
-      } };
+      } }; } };
     }
     static async consumeOneTime(command, usedSession) {
       assert.equal(usedSession, session);
@@ -144,13 +145,14 @@ function harness({
       return scopesAuthorized;
     },
   };
-  return { deps, events, audits, credentials, records, get sessions() { return sessions; } };
+  return { deps, events, audits, credentials, records, queryBounds, get sessions() { return sessions; } };
 }
 
 test("rotates an active one-time refresh credential and persists only new hashes in the same family", async () => {
   const h = harness();
   const result = await rotateDeveloperOAuthRefreshToken(input(), h.deps);
   assert.equal(result.decision, "rotate");
+  assert.deepEqual(h.queryBounds, [10_000]);
   assert.equal(result.tokensIssued, true);
   assert.equal(result.familyId, familyId);
   assert.equal(result.rotationCounter, 1);
@@ -258,4 +260,14 @@ test("rejects accessor-backed inputs without invoking getters or opening a sessi
   await assert.rejects(() => rotateDeveloperOAuthRefreshToken(bad, h.deps), /OAUTH_REFRESH_SERVICE_INPUT_INVALID/);
   assert.equal(reads, 0);
   assert.equal(h.sessions, 0);
+});
+
+test("fails closed when the refresh credential lookup cannot enforce a deadline", async () => {
+  const h = harness();
+  h.deps.DeveloperOAuthTokenCredential.findOne = () => ({ session: async () => null });
+  await assert.rejects(() => rotateDeveloperOAuthRefreshToken(input(), h.deps),
+    /OAUTH_REFRESH_CREDENTIAL_QUERY_INVALID/);
+  assert.equal(h.credentials.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
 });
