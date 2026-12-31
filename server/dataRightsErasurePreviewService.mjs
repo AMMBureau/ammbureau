@@ -6,6 +6,7 @@ const COUNT_COVERAGE = new Set(["database_count", "database_count_metadata_only"
 const MAX_CATEGORIES = 64;
 const MAX_HOLDS = 100;
 const MAX_BLOCKERS = 100;
+const ERASURE_PREVIEW_QUERY_MAX_TIME_MS = 10_000;
 
 function snapshotRecord(value, allowed, code, required = allowed) {
   try {
@@ -116,9 +117,17 @@ export async function createErasurePreview(input, dependencies) {
     metadata: { requestId: args.requestId, executionEnabled: false },
     notifications: [],
     mutate: async ({ session, tenantId, actorId }) => {
-      const request = await deps.DataRightsRequest.findOne({
+      const requestQuery = deps.DataRightsRequest.findOne({
         _id: args.requestId, tenantId,
-      }).session(session);
+      });
+      if (!requestQuery || typeof requestQuery.maxTimeMS !== "function") {
+        throw new TypeError("ERASURE_PREVIEW_QUERY_ADAPTER_INVALID");
+      }
+      const boundedRequestQuery = requestQuery.maxTimeMS(ERASURE_PREVIEW_QUERY_MAX_TIME_MS);
+      if (!boundedRequestQuery || typeof boundedRequestQuery.session !== "function") {
+        throw new TypeError("ERASURE_PREVIEW_QUERY_ADAPTER_INVALID");
+      }
+      const request = await boundedRequestQuery.session(session);
       if (!request) throw new Error("ERASURE_PREVIEW_REQUEST_NOT_FOUND");
       if (request.requestType !== "account_deletion" || request.status !== "approved" ||
           !request.approvedBy || !request.reviewedBy ||
@@ -144,13 +153,21 @@ export async function createErasurePreview(input, dependencies) {
       const blockers = snapshotArray(inventory.blockers, MAX_BLOCKERS, "ERASURE_PREVIEW_BLOCKERS_INVALID")
         .map((item) => requireText(item, 240, "ERASURE_PREVIEW_BLOCKER_INVALID"));
       const inventoryVersion = requireText(inventory.inventoryVersion, 80, "ERASURE_PREVIEW_INVENTORY_VERSION_INVALID");
-      const holds = await deps.ErasureLegalHold.find({
+      const holdQuery = deps.ErasureLegalHold.find({
         tenantId,
         targetType: "account",
         targetId: subjectAccountId,
         active: true,
         $or: [{ expiresAt: null }, { expiresAt: { $gt: now } }],
-      }).session(session);
+      });
+      if (!holdQuery || typeof holdQuery.maxTimeMS !== "function") {
+        throw new TypeError("ERASURE_PREVIEW_QUERY_ADAPTER_INVALID");
+      }
+      const boundedHoldQuery = holdQuery.maxTimeMS(ERASURE_PREVIEW_QUERY_MAX_TIME_MS);
+      if (!boundedHoldQuery || typeof boundedHoldQuery.session !== "function") {
+        throw new TypeError("ERASURE_PREVIEW_QUERY_ADAPTER_INVALID");
+      }
+      const holds = await boundedHoldQuery.session(session);
       const holdRows = snapshotArray(holds, MAX_HOLDS, "ERASURE_PREVIEW_HOLDS_INVALID");
       const holdIds = holdRows.map((hold) => {
         const id = String(hold && hold._id);

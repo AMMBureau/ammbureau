@@ -2,6 +2,7 @@ import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
 
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const COMMANDS = new Set(["start-review", "reject", "approve", "cancel"]);
+const DATA_RIGHTS_QUERY_MAX_TIME_MS = 10_000;
 
 function snapshotRecord(value, allowed, code, required = []) {
   try {
@@ -79,9 +80,17 @@ export async function transitionDataRightsRequest(input, dependencies) {
     metadata: { command: args.command, expectedVersion: args.expectedVersion },
     notifications: [],
     mutate: async ({ session, tenantId, actorId }) => {
-      const request = await deps.DataRightsRequest.findOne({
+      const requestQuery = deps.DataRightsRequest.findOne({
         _id: args.requestId, tenantId,
-      }).session(session);
+      });
+      if (!requestQuery || typeof requestQuery.maxTimeMS !== "function") {
+        throw new TypeError("DATA_RIGHTS_QUERY_ADAPTER_INVALID");
+      }
+      const boundedRequestQuery = requestQuery.maxTimeMS(DATA_RIGHTS_QUERY_MAX_TIME_MS);
+      if (!boundedRequestQuery || typeof boundedRequestQuery.session !== "function") {
+        throw new TypeError("DATA_RIGHTS_QUERY_ADAPTER_INVALID");
+      }
+      const request = await boundedRequestQuery.session(session);
       if (!request) throw new Error("DATA_RIGHTS_REQUEST_NOT_FOUND");
       const subjectAccountId = String(request.accountId);
       if (!["start-review", "reject", "approve", "cancel"].includes(args.command)) {
