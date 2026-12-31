@@ -2,7 +2,7 @@
 
 - Triaged seven unresolved local-link warnings from the first whole-corpus scan: three actual path errors corrected; two historical patch-payload path strings and one generated portal `$2` placeholder excluded from link resolution.
 - Patch payloads and the generated HTML portal remain included in secret scanning; actual Markdown/HTML documentation links continue to be resolved against the repository tree.
-- Exact-head CI revalidation is pending; zero unresolved links will be claimed only after the new scan passes.
+- Exact-head CI passed on commit 4c2d512a102068f876938fb66099e1bfa7325481: 716 text files scanned, 0 high-confidence credential findings, 971 repository-relative local links checked and 0 unresolved local links. The documentation catalogue validator passed with 690/690 entries and no path or byte-size errors; the public-link validator passed for all 24 public pages and four official-link destinations.
 - See [Round824](./ROUND824_DOCUMENTATION_CORPUS_LINK_TRIAGE_AND_SCAN_HARDENING_2026-12-30.md).
 
 ---
