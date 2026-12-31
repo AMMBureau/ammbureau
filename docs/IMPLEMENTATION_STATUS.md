@@ -1,3 +1,12 @@
+# Round814 — documentation corpus security and link scan — 30 December 2026
+
+- Added `scripts/audit-docs-corpus.mjs` to scan every text file under `docs/`, including public HTML and standalone programme HTML, for high-confidence credential values and unresolved relative links.
+- The scanner reports credential locations only (path/line/rule), never matched values; credential findings fail CI. Unresolved local links are warning-only for historical-reference triage.
+- Extended `.github/workflows/docs-library-integrity.yml` to run the corpus scan alongside exact catalogue validation. First-run results are pending exact-head CI.
+- This is not a full semantic/legal review of every historical document and does not change runtime or production status. Production remains **NO-GO**.
+
+---
+
 # Round813 — service-level transaction commit-failure regression coverage — 30 December 2026
 
 - Added service-level commit-boundary regressions for MAD cleanup receipt recording, data-rights request transitions, Developer Platform webhook replay claims, member profile mutation and member safety blocks.

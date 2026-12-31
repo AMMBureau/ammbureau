@@ -5,11 +5,13 @@ on:
     paths:
       - "docs/**"
       - "scripts/validate-docs-library.mjs"
+      - "scripts/audit-docs-corpus.mjs"
       - ".github/workflows/docs-library-integrity.yml"
   pull_request:
     paths:
       - "docs/**"
       - "scripts/validate-docs-library.mjs"
+      - "scripts/audit-docs-corpus.mjs"
       - ".github/workflows/docs-library-integrity.yml"
 
 permissions:
@@ -25,3 +27,5 @@ jobs:
           node-version: 20
       - name: Validate documentation catalogue against repository files
         run: node scripts/validate-docs-library.mjs
+      - name: Scan the complete documentation corpus for secret values and unresolved relative links
+        run: node scripts/audit-docs-corpus.mjs
