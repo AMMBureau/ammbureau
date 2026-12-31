@@ -39,7 +39,7 @@ function harness({ existing = null, authorized = true, periodOpen = true, commit
       findOne(filter) {
         assert.equal(filter.tenantId, tenantScope.tenantId);
         assert.equal(filter.idempotencyKey, "source:invoice:501");
-        return { session: async () => stored };
+        return { maxTimeMS(ms) { assert.equal(ms, 10_000); return this; }, session: async () => stored };
       },
       async create(rows, options) {
         assert.equal(options.session, session);
