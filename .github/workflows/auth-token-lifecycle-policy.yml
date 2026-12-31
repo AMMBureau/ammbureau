@@ -6,12 +6,14 @@ on:
       - "server/models/AuthToken.ts"
       - "server/authTokenLifecyclePolicy.mjs"
       - "server/authTokenLifecyclePolicy.test.mjs"
+      - "server/tenantContext.ts"
       - ".github/workflows/auth-token-lifecycle-policy.yml"
   pull_request:
     paths:
       - "server/models/AuthToken.ts"
       - "server/authTokenLifecyclePolicy.mjs"
       - "server/authTokenLifecyclePolicy.test.mjs"
+      - "server/tenantContext.ts"
       - ".github/workflows/auth-token-lifecycle-policy.yml"
 
 permissions:
