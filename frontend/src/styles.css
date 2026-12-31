@@ -101,3 +101,12 @@ body,#root{min-width:0;max-width:100%;overflow-x:clip}
 @media(min-width:521px) and (max-width:760px){
  .content{padding-left:max(15px,env(safe-area-inset-left));padding-right:max(15px,env(safe-area-inset-right))}
 }
+
+
+/* Keep the 320px top bar usable when device safe-area insets reduce its inner width. */
+@media(max-width:380px){
+ .top-left{flex:1 1 0;min-width:0}
+ .crumb{flex:1 1 0;min-width:0;max-width:min(28vw,90px)}
+ .top-actions{flex:0 1 auto}
+ .user-chip{flex:0 1 auto;min-width:0}
+}
