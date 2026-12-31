@@ -79,3 +79,16 @@ body,#root{min-width:0;max-width:100%;overflow-x:clip}
  footer{overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Mobile interaction sizing: preserve usable touch targets without widening the 320px shell. */
+@media(max-width:760px){
+ .icon-btn,.nav-link,.primary-btn,.secondary-btn,.light-btn,.task,.text-btn,.selected-country-chip,.country-option{min-height:44px}
+ .icon-btn{min-width:44px}
+ .country-option{align-items:center}
+}
+@media(max-width:380px){
+ .crumb{max-width:min(28vw,90px)}
+ .topbar{gap:4px;padding-left:10px;padding-right:10px}
+ .top-left,.top-actions{gap:3px}
+ .user-chip{gap:4px;padding-left:4px}
+}
