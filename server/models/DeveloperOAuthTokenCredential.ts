@@ -3,6 +3,10 @@ import { tenantIsolationPlugin } from '../tenantContext.js';
 import { currentTenant } from '../tenantContext.js';
 import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 
+const OAUTH_TOKEN_MUTATION_QUERY_MAX_TIME_MS = 10_000;
+const OAUTH_FAMILY_REVOCATION_QUERY_MAX_TIME_MS = OAUTH_TOKEN_MUTATION_QUERY_MAX_TIME_MS;
+const MAX_OAUTH_FAMILY_CREDENTIALS = 100;
+
 const ALLOWED_SCOPES = [
   'profile:read:public', 'chapters:read:public', 'events:read:public',
   'commerce:orders:read', 'commerce:orders:write', 'commerce:refunds:create',
@@ -108,7 +112,7 @@ DeveloperOAuthTokenCredentialSchema.static('consumeOneTime', async function (thi
   }, {
     $set: { status: 'consumed', consumedAtSeconds: args.nowSeconds, updatedAt: new Date(args.nowSeconds * 1000) },
     $inc: { version: 1 },
-  }, { session: args.session, returnDocument: 'after' });
+  }, { session: args.session, returnDocument: 'after', maxTimeMS: OAUTH_TOKEN_MUTATION_QUERY_MAX_TIME_MS });
   if (result && Object.prototype.hasOwnProperty.call(result, 'value')) return result.value ?? null;
   return result ?? null;
 });
@@ -117,7 +121,7 @@ DeveloperOAuthTokenCredentialSchema.static('revokeFamily', async function (this:
   const args = snapshotRefreshMutationInput(input, [
     'tenantId', 'clientId', 'familyId', 'nowSeconds',
   ], session);
-  const rows = await this.collection.find({
+  const query = this.collection.find({
     tenantId: args.tenantObjectId,
     clientId: args.clientId,
     familyId: args.familyId,
@@ -125,8 +129,17 @@ DeveloperOAuthTokenCredentialSchema.static('revokeFamily', async function (this:
   }, {
     session: args.session,
     projection: { _id: 1, status: 1, tokenKind: 1, consumedAtSeconds: 1, revokedAtSeconds: 1, version: 1 },
-  }).toArray();
-  if (!Array.isArray(rows) || rows.length > 100) {
+  });
+  if (!query || typeof query.limit !== 'function' ||
+      typeof query.maxTimeMS !== 'function' || typeof query.toArray !== 'function') {
+    throw new TypeError('OAUTH_TOKEN_FAMILY_QUERY_ADAPTER_INVALID');
+  }
+  const boundedQuery = query.limit(MAX_OAUTH_FAMILY_CREDENTIALS + 1);
+  if (!boundedQuery || typeof boundedQuery.maxTimeMS !== 'function') {
+    throw new TypeError('OAUTH_TOKEN_FAMILY_QUERY_ADAPTER_INVALID');
+  }
+  const rows = await boundedQuery.maxTimeMS(OAUTH_FAMILY_REVOCATION_QUERY_MAX_TIME_MS).toArray();
+  if (!Array.isArray(rows) || rows.length > MAX_OAUTH_FAMILY_CREDENTIALS) {
     throw new Error('OAUTH_TOKEN_FAMILY_REVOCATION_LIMIT_EXCEEDED');
   }
   let revokedCount = 0;
@@ -148,7 +161,7 @@ DeveloperOAuthTokenCredentialSchema.static('revokeFamily', async function (this:
     }, {
       $set: { status: 'revoked', revokedAtSeconds: args.nowSeconds, updatedAt: new Date(args.nowSeconds * 1000) },
       $inc: { version: 1 },
-    }, { session: args.session });
+    }, { session: args.session, maxTimeMS: OAUTH_TOKEN_MUTATION_QUERY_MAX_TIME_MS });
     const matched = result?.matchedCount ?? result?.result?.n ?? 0;
     if (matched !== 1) throw new Error('OAUTH_TOKEN_FAMILY_REVOCATION_CONFLICT');
     revokedCount += 1;
