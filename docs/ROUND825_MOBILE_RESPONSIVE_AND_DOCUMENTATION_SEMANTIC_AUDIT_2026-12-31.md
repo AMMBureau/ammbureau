@@ -89,3 +89,20 @@ All 97 original requirements remain UNVERIFIED — NOT ACCEPTED unless individua
 - [PR #1099 — majority-acknowledged audit transactions](https://github.com/AMMBureau/ammbureau/pull/1099)
 - [Engineering programme issue #91](https://github.com/AMMBureau/ammbureau/issues/91)
 - [Audit-integrity issue #32](https://github.com/AMMBureau/ammbureau/issues/32)
+
+
+## Round825 exact-head corpus verification
+
+After adding this report to the searchable catalogue and reconciling `docs/README.md` and the catalogue byte-size metadata, the documentation workflow passed on canonical main commit `029b42d42e95eeed0054ca36f6018b3a2873fc21`.
+
+Exact workflow: [Documentation library integrity](https://github.com/AMMBureau/ammbureau/actions/runs/52883664957).
+
+Verified results:
+- 691/691 eligible searchable catalogue files; 691 unique paths; no catalogue errors.
+- 717 text files scanned.
+- 972 repository-relative link candidates checked; zero unresolved local links.
+- Zero high-confidence credential-pattern findings.
+- 24 public pages and four official-link destinations validated.
+- Public development disclosures, owner-supplied official channel register and Metricool privacy redaction checks passed.
+
+This supersedes the earlier Round824 baseline figures for current-main inventory counts. The scanner remains pattern-based and does not establish that all secrets or sensitive data are absent. Human semantic review of every historical document remains a continuing task.
