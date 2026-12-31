@@ -12,8 +12,10 @@ const notification = {
 
 function harness({ auditFails = false, outboxFails = false, webhookOutboxFails = false, commitFails = false } = {}) {
   const events = [];
+  let transactionOptions;
   const session = {
-    async withTransaction(callback) {
+    async withTransaction(callback, options) {
+      transactionOptions = options;
       events.push("transaction:start");
       try { const result = await callback(); if (commitFails) throw new Error("transaction commit unavailable"); events.push("transaction:commit"); return result; }
       catch (error) { events.push("transaction:abort"); throw error; }
@@ -44,8 +46,21 @@ function harness({ auditFails = false, outboxFails = false, webhookOutboxFails =
       if (outboxFails) throw new Error("outbox unavailable");
     } },
   };
-  return { deps, events, session };
+  return { deps, events, session, get transactionOptions() { return transactionOptions; } };
 }
+
+test("uses snapshot reads and majority-acknowledged primary transaction commits", async () => {
+  const { deps, transactionOptions } = harness();
+  await commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", mutate: async () => true,
+  }, deps);
+  assert.deepEqual(transactionOptions, {
+    readConcern: { level: "snapshot" },
+    writeConcern: { w: "majority" },
+    readPreference: "primary",
+  });
+});
 
 test("domain mutation, audit and notification outbox share one tenant transaction", async () => {
   const { deps, events, session } = harness();
