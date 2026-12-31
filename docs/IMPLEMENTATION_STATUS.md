@@ -1,3 +1,11 @@
+# Round844 — Round843 post-merge corpus and recovery validation — 31 December 2026
+
+PR #1147 merged as `32e0523393d5fc71b7d2e691e62d8567d20a734e`. Canonical-main documentation integrity run 52911297422 and recovery governance run 52911297410 passed. Whole-corpus results: 735 text files, 709/709 eligible catalogue entries, 1,014 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated; owner-supplied channel and Metricool privacy checks passed. See [Round844](./ROUND844_POSTMERGE_CORPUS_VALIDATION_2026-12-31.md).
+
+This is automated integrity/link/pattern validation, not semantic/legal review of every historical document or proof of complete source recovery. Round843 records five merged backend query/aggregation responsiveness fixes across FMP, member profile, member safety and active-request preflight.
+
+Main branch protection remains disabled; all 97 security requirements remain UNVERIFIED — NOT ACCEPTED; complete authenticated runtime, physical-device acceptance and historical recovery lineage remain outstanding. Production remains NO-GO.
+
 # Round843 — Parallel backend query responsiveness and corpus audit — 31 December 2026
 
 PRs #1142–#1146 merged five independent backend query-bound remediations across FMP journal append/reversal, member profile, member safety block/access gate, and active-request index preflight. Each enforces a 10-second MongoDB server-side query/aggregation execution deadline, with a one-result cap on the bilateral block access gate. Exact-head policy, frontend, tenant/privacy and recovery checks passed. Full details and precise scope limitations: [Round843](./ROUND843_PARALLEL_BACKEND_QUERY_BOUNDS_AND_CORPUS_AUDIT_2026-12-31.md).
