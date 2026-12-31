@@ -1,3 +1,9 @@
+# Round842 — Round841 post-merge corpus and recovery validation — 31 December 2026
+
+PR #1140 merged as `d5c70e86715f8d06011f3570b69b51c5d6a5bbdd`. Canonical-main documentation integrity run 52909341673 and recovery governance run 52909341646 passed. Whole-corpus results: 733 text files, 707/707 eligible catalogue entries, 1,010 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated; owner-supplied channel and Metricool privacy checks passed. See [Round842](./ROUND842_POSTMERGE_CORPUS_VALIDATION_2026-12-31.md).
+
+This is automated integrity/link/pattern validation, not semantic/legal review of every historical document or proof of complete source recovery. Main branch protection remains disabled; all 97 security requirements remain UNVERIFIED — NOT ACCEPTED; complete authenticated runtime, physical-device acceptance and historical recovery lineage remain outstanding. Production remains NO-GO.
+
 # Round841 — WooCommerce webhook receipt query deadlines — 31 December 2026
 
 PR #1139 merged as `e3d481d16d5d130767a7765d32a6a32a84fe4f9f`. Both tenant-scoped WooCommerce receipt deduplication reads—the initial lookup and duplicate-key race recovery—now enforce a 10-second MongoDB server-side execution deadline and fail closed when the adapter cannot enforce it. Regression tests assert exact bounds and unsupported-adapter failure before encrypted-payload storage or audit. Exact-head webhook security, frontend, tenant/privacy and recovery checks passed. Canonical-main post-merge runs are recorded in [Round841](./ROUND841_WOOCOMMERCE_RECEIPT_QUERY_DEADLINES_2026-12-31.md) and pending verification at time of this checkpoint.
