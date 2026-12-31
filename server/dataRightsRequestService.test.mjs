@@ -13,6 +13,7 @@ function harness({ status = "pending", version = 2, reviewedBy, accountId = subj
   const events = [];
   const audits = [];
   const outbox = [];
+  const queryBounds = [];
   let request;
   const session = {
     async withTransaction(callback) {
@@ -52,7 +53,7 @@ function harness({ status = "pending", version = 2, reviewedBy, accountId = subj
     DataRightsRequest: {
       findOne(filter) {
         assert.deepEqual(filter, { _id: requestId, tenantId: tenantScope.tenantId });
-        return { session: async (usedSession) => { assert.equal(usedSession, session); events.push("request:load"); return request; } };
+        return { maxTimeMS(value) { queryBounds.push(value); return { session: async (usedSession) => { assert.equal(usedSession, session); events.push("request:load"); return request; } }; } };
       },
     },
     authorizeDataRightsActor: async (context) => {
@@ -74,15 +75,16 @@ function harness({ status = "pending", version = 2, reviewedBy, accountId = subj
       events.push("outbox");
     } },
   };
-  return { deps, events, request, session, audits, outbox };
+  return { deps, events, request, session, audits, outbox, queryBounds };
 }
 const input = (actorId, command, overrides = {}) => ({
   tenantScope, actorId, requestId, expectedVersion: 2, command, now, ...overrides,
 });
 
 test("starts independent review with tenant-scoped save, audit and notification in one transaction", async () => {
-  const { deps, events, request } = harness();
+  const { deps, events, request, queryBounds } = harness();
   const result = await transitionDataRightsRequest(input(reviewerId, "start-review"), deps);
+  assert.deepEqual(queryBounds, [10000]);
   assert.deepEqual(result, { requestId, status: "in_review", version: 3 });
   assert.equal(String(request.reviewedBy), reviewerId);
   assert.deepEqual(events.slice(-5), ["request:save", "outbox", "audit", "transaction:commit", "session:end"]);
