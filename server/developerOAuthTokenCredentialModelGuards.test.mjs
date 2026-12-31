@@ -46,6 +46,9 @@ test('refresh rotation and family revocation use tenant-scoped session-bound com
   assert.match(source, /this\.collection\.findOneAndUpdate/);
   assert.match(source, /this\.collection\.find\(/);
   assert.match(source, /this\.collection\.updateOne/);
+  assert.match(source, /const OAUTH_TOKEN_MUTATION_QUERY_MAX_TIME_MS = 10_000/);
+  assert.match(source, /returnDocument: 'after', maxTimeMS: OAUTH_TOKEN_MUTATION_QUERY_MAX_TIME_MS/);
+  assert.match(source, /session: args\.session, maxTimeMS: OAUTH_TOKEN_MUTATION_QUERY_MAX_TIME_MS/);
   assert.match(source, /expectedRotationCounter/);
   assert.match(source, /expectedVersion/);
   assert.match(source, /OAUTH_TOKEN_FAMILY_REVOCATION_CONFLICT/);
