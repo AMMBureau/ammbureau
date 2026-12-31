@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const css = await readFile(new URL("../src/styles.css", import.meta.url), "utf8");
+const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 
 test("responsive shell constrains horizontal overflow at narrow viewports", () => {
   for (const rule of [
@@ -57,4 +58,11 @@ test("320px safe-area insets allow the breadcrumb and account controls to shrink
 test("fixed navigation drawer respects horizontal safe areas on landscape notched devices", () => {
   assert.match(css, /\.sidebar\{padding-left:max\(16px,env\(safe-area-inset-left\)\);padding-right:max\(16px,env\(safe-area-inset-right\)\)\}/);
   assert.match(css, /\.sidebar\{padding-top:max\(24px,env\(safe-area-inset-top\)\);padding-bottom:max\(24px,env\(safe-area-inset-bottom\)\)/);
+});
+
+
+test("notched mobile viewports opt into safe-area insets and protect top and bottom content", () => {
+  assert.match(html, /name="viewport" content="width=device-width, initial-scale=1\.0, viewport-fit=cover"/);
+  assert.match(css, /@media\(max-width:760px\)\{\s*\.topbar\{height:auto;min-height:64px;padding-top:env\(safe-area-inset-top\);padding-bottom:env\(safe-area-inset-bottom\)\}/);
+  assert.match(css, /\.content\{padding-bottom:max\(20px,env\(safe-area-inset-bottom\)\)\}/);
 });
