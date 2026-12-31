@@ -4,6 +4,14 @@ on:
     paths:
       - 'server/notificationOutboxWorkerPolicy.mjs'
       - 'server/notificationOutboxWorkerPolicy.test.mjs'
+      - 'server/notificationOutboxWorkerService.mjs'
+      - 'server/notificationOutboxWorkerService.test.mjs'
+      - 'server/notificationOutboxEmailDispatchService.mjs'
+      - 'server/notificationOutboxEmailDispatchService.test.mjs'
+      - 'server/tenantMutationTransaction.mjs'
+      - 'server/tenantMutationTransaction.test.mjs'
+      - 'server/tenantScope.mjs'
+      - 'server/tenantScope.test.mjs'
       - 'server/notificationOutboxLifecyclePolicy.mjs'
       - 'server/notificationOutboxLifecyclePolicy.test.mjs'
       - '.github/workflows/notification-outbox-worker-policy.yml'
@@ -15,6 +23,14 @@ on:
     paths:
       - 'server/notificationOutboxWorkerPolicy.mjs'
       - 'server/notificationOutboxWorkerPolicy.test.mjs'
+      - 'server/notificationOutboxWorkerService.mjs'
+      - 'server/notificationOutboxWorkerService.test.mjs'
+      - 'server/notificationOutboxEmailDispatchService.mjs'
+      - 'server/notificationOutboxEmailDispatchService.test.mjs'
+      - 'server/tenantMutationTransaction.mjs'
+      - 'server/tenantMutationTransaction.test.mjs'
+      - 'server/tenantScope.mjs'
+      - 'server/tenantScope.test.mjs'
       - 'server/notificationOutboxLifecyclePolicy.mjs'
       - 'server/notificationOutboxLifecyclePolicy.test.mjs'
       - '.github/workflows/notification-outbox-worker-policy.yml'
@@ -31,8 +47,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run dependency-free outbox lifecycle and worker tests
+      - name: Run notification outbox lifecycle, worker service and email dispatch regressions
         run: >-
           node --test
           server/notificationOutboxLifecyclePolicy.test.mjs
           server/notificationOutboxWorkerPolicy.test.mjs
+          server/notificationOutboxWorkerService.test.mjs
+          server/notificationOutboxEmailDispatchService.test.mjs
+          server/tenantMutationTransaction.test.mjs
+          server/tenantScope.test.mjs
