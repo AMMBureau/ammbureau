@@ -13,6 +13,7 @@ const now = "2026-12-29T18:00:00.000Z";
 function harness({ authorized = true, found = true, consumed = true, scopeTenantId = tenantId, commitFailure = false } = {}) {
   const events = [];
   const credentials = [];
+  const queryBounds = [];
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
@@ -55,7 +56,7 @@ function harness({ authorized = true, found = true, consumed = true, scopeTenant
     DeveloperAuthorizationCode: {
       findOne(filter) {
         assert.deepEqual(filter, { tenantId: scopeTenantId, clientId: "application-123", codeHash });
-        return { session: async (used) => { assert.equal(used, session); events.push("code:load"); return found ? record : null; } };
+        return { maxTimeMS(value) { queryBounds.push(value); return { session: async (used) => { assert.equal(used, session); events.push("code:load"); return found ? record : null; } }; } };
       },
       async consumeOneTime(command, used) {
         assert.equal(used, session);
@@ -66,7 +67,7 @@ function harness({ authorized = true, found = true, consumed = true, scopeTenant
       },
     },
   };
-  return { deps, events, credentials };
+  return { deps, events, credentials, queryBounds };
 }
 const input = (overrides = {}) => ({
   tenantScope, clientId: "application-123",
@@ -80,6 +81,7 @@ test("authenticates client, validates PKCE and consumes code with transactional 
   const { deps, events, credentials } = harness();
   const result = await redeemDeveloperAuthorizationCode(input(), deps);
   assert.equal(result.authorizationCodeConsumed, true);
+  assert.deepEqual(queryBounds, [10_000]);
   assert.equal(result.tokensIssued, true);
   assert.match(result.tokenResponse.access_token, /^ammb_at_[A-Za-z0-9_-]{43}$/);
   assert.match(result.tokenResponse.refresh_token, /^ammb_rt_[A-Za-z0-9_-]{64}$/);
@@ -171,4 +173,14 @@ test("fails closed when the credential persistence model is unavailable", async 
     /DEPENDENCIES_INVALID/
   );
   assert.equal(h.events.length, 0);
+});
+
+test("fails closed when the authorization-code lookup cannot enforce a deadline", async () => {
+  const h = harness();
+  h.deps.DeveloperAuthorizationCode.findOne = () => ({ session: async () => null });
+  await assert.rejects(() => redeemDeveloperAuthorizationCode(input(), h.deps),
+    /OAUTH_REDEMPTION_CODE_QUERY_INVALID/);
+  assert.equal(h.credentials.length, 0);
+  assert.equal(h.events.includes("audit"), false);
+  assert.equal(h.events.includes("transaction:abort"), true);
 });
