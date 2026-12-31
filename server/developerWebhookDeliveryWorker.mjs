@@ -2,6 +2,8 @@ import { evaluateDeveloperWebhookDeliveryTransition } from "./developerWebhookDe
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const MAX_PAYLOAD_BYTES = 1_048_576;
+const DEFAULT_TRANSPORT_TIMEOUT_MS = 10_000;
+const MAX_TRANSPORT_TIMEOUT_MS = 30_000;
 
 function plain(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
@@ -37,11 +39,13 @@ function record(value, allowed, code) {
  * a caller-supplied URL or logs payload bytes.
  */
 export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
-  const args = record(input, ["nowSeconds"], "WEBHOOK_WORKER_INPUT_INVALID");
+  const args = record(input, ["nowSeconds", "transportTimeoutMs"], "WEBHOOK_WORKER_INPUT_INVALID");
   const deps = record(dependencies, [
     "repository", "payloadStore", "transport", "clock",
   ], "WEBHOOK_WORKER_DEPENDENCIES_INVALID");
-  if (!Number.isSafeInteger(args.nowSeconds) || args.nowSeconds < 0 ||
+  const transportTimeoutMs = args.transportTimeoutMs ?? DEFAULT_TRANSPORT_TIMEOUT_MS;
+  if (!Number.isSafeInteger(transportTimeoutMs) || transportTimeoutMs < 1 || transportTimeoutMs > MAX_TRANSPORT_TIMEOUT_MS ||
+      !Number.isSafeInteger(args.nowSeconds) || args.nowSeconds < 0 ||
       !deps.repository || typeof deps.repository.claimDue !== "function" ||
       typeof deps.repository.finish !== "function" || typeof deps.repository.fail !== "function" ||
       !deps.payloadStore || typeof deps.payloadStore.get !== "function" ||
@@ -95,13 +99,30 @@ export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
     if (!Number.isSafeInteger(payloadBytes) || payloadBytes > MAX_PAYLOAD_BYTES) {
       throw Object.assign(new Error("payload_size_limit_exceeded"), { retryable: false });
     }
-    response = await deps.transport.sendSigned({
-      providerId: delivery.providerId,
-      endpointId: delivery.endpointId,
-      eventId: delivery.eventId,
-      payload,
-      idempotencyKey: delivery.tenantId + ":" + delivery.deliveryId,
+    const controller = new AbortController();
+    let timeoutHandle;
+    const timeout = new Promise((_, reject) => {
+      timeoutHandle = setTimeout(() => {
+        controller.abort();
+        reject(Object.assign(new Error("provider_transport_timeout"), { retryable: true }));
+      }, transportTimeoutMs);
+      timeoutHandle.unref?.();
     });
+    try {
+      response = await Promise.race([
+        deps.transport.sendSigned({
+          providerId: delivery.providerId,
+          endpointId: delivery.endpointId,
+          eventId: delivery.eventId,
+          payload,
+          idempotencyKey: delivery.tenantId + ":" + delivery.deliveryId,
+          signal: controller.signal,
+        }),
+        timeout,
+      ]);
+    } finally {
+      clearTimeout(timeoutHandle);
+    }
     if (!Number.isInteger(response?.status) || response.status < 100 || response.status > 599) {
       throw Object.assign(new Error("provider_response_invalid"), { retryable: false });
     }
