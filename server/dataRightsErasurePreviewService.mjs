@@ -160,10 +160,14 @@ export async function createErasurePreview(input, dependencies) {
         active: true,
         $or: [{ expiresAt: null }, { expiresAt: { $gt: now } }],
       });
-      if (!holdQuery || typeof holdQuery.maxTimeMS !== "function") {
+      if (!holdQuery || typeof holdQuery.limit !== "function") {
         throw new TypeError("ERASURE_PREVIEW_QUERY_ADAPTER_INVALID");
       }
-      const boundedHoldQuery = holdQuery.maxTimeMS(ERASURE_PREVIEW_QUERY_MAX_TIME_MS);
+      const limitedHoldQuery = holdQuery.limit(MAX_HOLDS + 1);
+      if (!limitedHoldQuery || typeof limitedHoldQuery.maxTimeMS !== "function") {
+        throw new TypeError("ERASURE_PREVIEW_QUERY_ADAPTER_INVALID");
+      }
+      const boundedHoldQuery = limitedHoldQuery.maxTimeMS(ERASURE_PREVIEW_QUERY_MAX_TIME_MS);
       if (!boundedHoldQuery || typeof boundedHoldQuery.session !== "function") {
         throw new TypeError("ERASURE_PREVIEW_QUERY_ADAPTER_INVALID");
       }
