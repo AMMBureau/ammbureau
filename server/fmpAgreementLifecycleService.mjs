@@ -189,6 +189,7 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
         returnDocument: "after",
         runValidators: true,
         upsert: false,
+        maxTimeMS: 10_000,
         session,
       });
       if (!updated) throw new Error("FMP_AGREEMENT_VERSION_CONFLICT");
