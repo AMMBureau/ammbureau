@@ -2,9 +2,13 @@
 
 The searchable web documentation portal is [index.html](./index.html).
 
+## Latest audit and engineering checkpoint
+
+- Round836 records the merged data-rights query deadline remediation and next parallel engineering workstreams. The Round835 corpus scan is the last completed whole-corpus baseline; Round836 requires a fresh scan after its new documentation file is catalogued.
+
 ## Inventory snapshot
 
-- **701** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **702** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - **4.12 MiB** of indexed source content (4,317,814 bytes, approximately 4,217 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
