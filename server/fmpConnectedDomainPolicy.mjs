@@ -103,10 +103,11 @@ export function validateFmpGovernanceDecision(input) {
 }
 
 /** Cross-module reference check for an enquiry-to-agreement-to-funding chain. */
-export function validateFmpWorkflowLinkage({ partner, agreement, funding }) {
-  const p = validateFmpPartner(partner);
-  const a = validateFmpAgreement(agreement);
-  const f = validateFmpFundingRecord(funding);
+export function validateFmpWorkflowLinkage(input) {
+  const v = record(input, ["partner", "agreement", "funding"], "FMP_WORKFLOW_INPUT_INVALID");
+  const p = validateFmpPartner(v.partner);
+  const a = validateFmpAgreement(v.agreement);
+  const f = validateFmpFundingRecord(v.funding);
   if (p.tenantId !== a.tenantId || a.tenantId !== f.tenantId) throw new Error("FMP_TENANT_BOUNDARY_VIOLATION");
   if (a.partnerId !== p.partnerId || f.partnerId !== p.partnerId || f.agreementId !== a.agreementId) {
     throw new Error("FMP_WORKFLOW_REFERENCE_MISMATCH");
