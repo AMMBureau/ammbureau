@@ -1,3 +1,7 @@
+## Round823 — data-rights and erasure documentation status reconciliation — 30 December 2026
+
+The current data-rights request and transactional erasure-preview services are present in canonical main and included in audit/data-rights CI. Selected request transitions commit domain state, append-only audit and subject notification outbox in one tenant transaction. Erasure remains preview-only. Authenticated routes/workers, trusted production reviewer authorization, replica-set acceptance, export/deletion/anonymization, backup propagation, live notification delivery and independent legal/privacy acceptance remain open. No production erasure is enabled; all 97 requirements remain UNVERIFIED — NOT ACCEPTED.
+
 ## Round822 — public-channel link correction and Metricool privacy audit — 30 December 2026
 
 [Round822 report](docs/ROUND822_PUBLIC_CHANNEL_LINK_AND_METRICOOL_PRIVACY_AUDIT_2026-12-30.md) records the correction of owner-supplied Telegram/TikTok/YouTube links across public and marketing materials, the addition of the official Telegram community and YouTube links to public destinations, and redaction of the Metricool account-owner email. All 24 public HTML pages were reviewed for development-stage disclosure and misleading live-service/financial claims. CI now validates the public links and disclosures. The external URLs remain owner-supplied and are not independently verified; the Telegram bot remains unpublished and disabled.
