@@ -44,8 +44,10 @@ export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
     "repository", "payloadStore", "transport", "clock",
   ], "WEBHOOK_WORKER_DEPENDENCIES_INVALID");
   const transportTimeoutMs = args.transportTimeoutMs ?? DEFAULT_TRANSPORT_TIMEOUT_MS;
-  if (!Number.isSafeInteger(transportTimeoutMs) || transportTimeoutMs < 1 || transportTimeoutMs > MAX_TRANSPORT_TIMEOUT_MS ||
-      !Number.isSafeInteger(args.nowSeconds) || args.nowSeconds < 0 ||
+  if (!Number.isSafeInteger(transportTimeoutMs) || transportTimeoutMs < 1 || transportTimeoutMs > MAX_TRANSPORT_TIMEOUT_MS) {
+    throw new TypeError("WEBHOOK_WORKER_INPUT_INVALID");
+  }
+  if (!Number.isSafeInteger(args.nowSeconds) || args.nowSeconds < 0 ||
       !deps.repository || typeof deps.repository.claimDue !== "function" ||
       typeof deps.repository.finish !== "function" || typeof deps.repository.fail !== "function" ||
       !deps.payloadStore || typeof deps.payloadStore.get !== "function" ||
