@@ -1,4 +1,5 @@
 const ID = /^[a-z][a-z0-9-]{1,63}$/;
+const TENANT_ID = /^(?:[a-f0-9]{24}|[a-z][a-z0-9-]{1,63})$/i;
 const REF = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,191}$/;
 const PURPOSES = new Set(["deployment-injection", "provider-authentication", "webhook-signing", "database-connection"]);
 
@@ -55,7 +56,7 @@ export function evaluateMacSecretApprovalEvidence(input) {
     "tenantId", "providerKey", "secretRefId", "secretVersion", "purpose",
     "deploymentId", "workloadId", "nowSeconds", "approval",
   ], "MAC_APPROVAL_CHECK_INPUT_INVALID");
-  if (typeof args.tenantId !== "string" || !ID.test(args.tenantId) ||
+  if (typeof args.tenantId !== "string" || !TENANT_ID.test(args.tenantId) ||
       typeof args.providerKey !== "string" || !ID.test(args.providerKey) ||
       typeof args.secretRefId !== "string" || !REF.test(args.secretRefId) ||
       !Number.isSafeInteger(args.secretVersion) || args.secretVersion < 1 ||
