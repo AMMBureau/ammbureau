@@ -7,7 +7,13 @@ function fakeDb(duplicates = {}, invalidIdentities = {}) {
   return {
     calls,
     db: { collection(name) { return {
-      aggregate(pipeline) { calls.aggregate.push({ name, pipeline }); return { async toArray() { return pipeline.some((stage) => stage.$count) ? (invalidIdentities[name] ?? []) : (duplicates[name] ?? []); } }; },
+      aggregate(pipeline) {
+        calls.aggregate.push({ name, pipeline });
+        return {
+          maxTimeMS(value) { calls.aggregate.at(-1).maxTimeMS = value; return this; },
+          async toArray() { return pipeline.some((stage) => stage.$count) ? (invalidIdentities[name] ?? []) : (duplicates[name] ?? []); },
+        };
+      },
       async createIndex(key, options) { calls.createIndex.push({ name, key, options }); return options.name; },
     }; } },
   };
@@ -17,7 +23,18 @@ test('preflight checks exactly the three active-request collections and is read-
   const { db, calls } = fakeDb(); const result = await preflightActiveRequestIndexes(db);
   assert.equal(result.ready, true); assert.equal(result.readOnly, true);
   assert.deepEqual(result.results.map((item) => item.collection), ACTIVE_REQUEST_INDEX_SPECS.map((item) => item.collection));
-  assert.equal(calls.aggregate.length, 6); assert.equal(calls.createIndex.length, 0);
+  assert.equal(calls.aggregate.length, 6); assert.deepEqual(calls.aggregate.map((call) => call.maxTimeMS), Array(6).fill(10_000)); assert.equal(calls.createIndex.length, 0);
+});
+
+test('preflight fails closed when an aggregation cursor cannot enforce maxTimeMS', async () => {
+  const { db } = fakeDb();
+  const originalCollection = db.collection;
+  db.collection = (name) => {
+    const collection = originalCollection(name);
+    collection.aggregate = () => ({ toArray: async () => [] });
+    return collection;
+  };
+  await assert.rejects(() => preflightActiveRequestIndexes(db), /bounded aggregation cursor/);
 });
 
 test('preflight groups active states and never projects identifying values', async () => {
