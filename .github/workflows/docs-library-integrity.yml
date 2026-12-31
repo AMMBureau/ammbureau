@@ -6,6 +6,7 @@ on:
       - "docs/**"
       - "scripts/validate-docs-library.mjs"
       - "scripts/audit-docs-corpus.mjs"
+      - "scripts/validate-public-channel-links.mjs"
       - ".github/workflows/docs-library-integrity.yml"
   pull_request:
     paths:
@@ -29,3 +30,5 @@ jobs:
         run: node scripts/validate-docs-library.mjs
       - name: Scan the complete documentation corpus for secret values and unresolved relative links
         run: node scripts/audit-docs-corpus.mjs
+      - name: Validate owner-supplied public channels and development disclosures
+        run: node scripts/validate-public-channel-links.mjs

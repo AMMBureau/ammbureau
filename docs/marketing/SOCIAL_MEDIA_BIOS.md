@@ -39,3 +39,11 @@ Africa Muslim Marriage Bureau | AMMB
 
 ## Suggested Telegram group title
 AMMB Community | Faith • Family • Community
+
+
+## YouTube channel description
+Africa Muslim Marriage Bureau (AMMB) 🌍  
+Connecting Hearts. Building Halal Unions.  
+Follow our development journey, community updates and educational content.  
+🚧 AMMB is currently in development; no live matchmaking service is being offered.  
+Official channel (owner supplied; not independently verified): https://www.youtube.com/@AFRICAMUSLIMMARRIAGEBUREA

@@ -19,8 +19,9 @@ Our development vision includes:
 🚧 **AMMB IS CURRENTLY IN DEVELOPMENT.** We are sharing our journey, building awareness, listening to communities and welcoming constructive feedback. No live matchmaking or introduction service is currently being offered.
 
 Join our Telegram community: https://t.me/+fS1X3SoQBOowNjM0  
-Follow our Telegram channel: https://t.me/+kD4NlSQotGUzMTM0  
+Follow our Telegram channel: https://t.me/+kD4NlSQotGUzMT  
 TikTok: https://www.tiktok.com/@africa.muslim.mar?lang=en  
+YouTube: https://www.youtube.com/@AFRICAMUSLIMMARRIAGEBUREA  
 Project: https://github.com/AMMBureau/ammbureau
 
 Let's build something meaningful together.
