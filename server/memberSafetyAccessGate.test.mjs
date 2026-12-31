@@ -14,8 +14,10 @@ function dependencies(records = []) {
       find(filter) {
         calls.push(filter);
         return {
+          limit(value) { calls.push(["limit", value]); return this; },
+          maxTimeMS(value) { calls.push(["maxTimeMS", value]); return this; },
           select(fields) { calls.push(fields); return this; },
-          lean() { calls.push("lean"); return Promise.resolve(records); },
+          lean() { calls.push("lean"); return Promise.resolve(records.slice(0, 1)); },
         };
       },
     },
@@ -34,8 +36,20 @@ test("queries only the authenticated tenant and checks both block directions", a
       { blockerId: accountBId, blockedAccountId: accountAId },
     ],
   });
-  assert.equal(deps.calls[1], "tenantId blockerId blockedAccountId");
-  assert.equal(deps.calls[2], "lean");
+  assert.deepEqual(deps.calls[1], ["limit", 1]);
+  assert.deepEqual(deps.calls[2], ["maxTimeMS", 10_000]);
+  assert.equal(deps.calls[3], "tenantId blockerId blockedAccountId");
+  assert.equal(deps.calls[4], "lean");
+});
+
+test("fails closed when the block access query cannot enforce both time and result bounds", async () => {
+  for (const Block of [
+    { find: () => ({ maxTimeMS() { return this; }, select() { return this; }, lean() { return Promise.resolve([]); } }) },
+    { find: () => ({ limit() { return this; }, select() { return this; }, lean() { return Promise.resolve([]); } }) },
+  ]) {
+    await assert.rejects(() => assertMemberInteractionAllowed(input, { Block }),
+      /MEMBER_SAFETY_ACCESS_CHECK_UNAVAILABLE/);
+  }
 });
 
 test("denies a block in either direction", async () => {
