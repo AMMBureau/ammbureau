@@ -105,7 +105,7 @@ DeveloperOAuthTokenCredentialSchema.static('consumeOneTime', async function (thi
     rotationCounter: args.expectedRotationCounter,
     version: args.expectedVersion,
   }, {
-    $set: { status: 'consumed', consumedAtSeconds: args.nowSeconds },
+    $set: { status: 'consumed', consumedAtSeconds: args.nowSeconds, updatedAt: new Date(args.nowSeconds * 1000) },
     $inc: { version: 1 },
   }, { session: args.session, returnDocument: 'after' });
   if (result && Object.prototype.hasOwnProperty.call(result, 'value')) return result.value ?? null;
@@ -123,14 +123,16 @@ DeveloperOAuthTokenCredentialSchema.static('revokeFamily', async function (this:
     status: 'active',
   }, {
     session: args.session,
-    projection: { _id: 1, status: 1, version: 1 },
+    projection: { _id: 1, status: 1, tokenKind: 1, consumedAtSeconds: 1, revokedAtSeconds: 1, version: 1 },
   }).toArray();
   if (!Array.isArray(rows) || rows.length > 100) {
     throw new Error('OAUTH_TOKEN_FAMILY_REVOCATION_LIMIT_EXCEEDED');
   }
   let revokedCount = 0;
   for (const row of rows) {
-    if (!row?._id || row.status !== 'active' || !Number.isSafeInteger(row.version) || row.version < 0) {
+    if (!row?._id || row.status !== 'active' || !['access', 'refresh'].includes(row.tokenKind) ||
+        row.consumedAtSeconds !== null || row.revokedAtSeconds !== null ||
+        !Number.isSafeInteger(row.version) || row.version < 0) {
       throw new Error('OAUTH_TOKEN_FAMILY_REVOCATION_RECORD_INVALID');
     }
     const result = await this.collection.updateOne({
@@ -139,9 +141,11 @@ DeveloperOAuthTokenCredentialSchema.static('revokeFamily', async function (this:
       clientId: args.clientId,
       familyId: args.familyId,
       status: 'active',
+      consumedAtSeconds: null,
+      revokedAtSeconds: null,
       version: row.version,
     }, {
-      $set: { status: 'revoked', revokedAtSeconds: args.nowSeconds },
+      $set: { status: 'revoked', revokedAtSeconds: args.nowSeconds, updatedAt: new Date(args.nowSeconds * 1000) },
       $inc: { version: 1 },
     }, { session: args.session });
     const matched = result?.matchedCount ?? result?.result?.n ?? 0;
