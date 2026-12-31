@@ -6,6 +6,8 @@ const DEFAULT_TRANSPORT_TIMEOUT_MS = 10_000;
 const MAX_TRANSPORT_TIMEOUT_MS = 30_000;
 const DEFAULT_PAYLOAD_LOAD_TIMEOUT_MS = 10_000;
 const MAX_PAYLOAD_LOAD_TIMEOUT_MS = 30_000;
+const DEFAULT_REPOSITORY_TIMEOUT_MS = 10_000;
+const MAX_REPOSITORY_TIMEOUT_MS = 30_000;
 
 async function withOperationDeadline(operation, timeoutMs, timeoutCode) {
   const controller = new AbortController();
@@ -60,14 +62,16 @@ function record(value, allowed, code) {
  * a caller-supplied URL or logs payload bytes.
  */
 export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
-  const args = record(input, ["nowSeconds", "transportTimeoutMs", "payloadLoadTimeoutMs"], "WEBHOOK_WORKER_INPUT_INVALID");
+  const args = record(input, ["nowSeconds", "transportTimeoutMs", "payloadLoadTimeoutMs", "repositoryTimeoutMs"], "WEBHOOK_WORKER_INPUT_INVALID");
   const deps = record(dependencies, [
     "repository", "payloadStore", "transport", "clock",
   ], "WEBHOOK_WORKER_DEPENDENCIES_INVALID");
   const transportTimeoutMs = args.transportTimeoutMs ?? DEFAULT_TRANSPORT_TIMEOUT_MS;
   const payloadLoadTimeoutMs = args.payloadLoadTimeoutMs ?? DEFAULT_PAYLOAD_LOAD_TIMEOUT_MS;
+  const repositoryTimeoutMs = args.repositoryTimeoutMs ?? DEFAULT_REPOSITORY_TIMEOUT_MS;
   if (!Number.isSafeInteger(transportTimeoutMs) || transportTimeoutMs < 1 || transportTimeoutMs > MAX_TRANSPORT_TIMEOUT_MS ||
-      !Number.isSafeInteger(payloadLoadTimeoutMs) || payloadLoadTimeoutMs < 1 || payloadLoadTimeoutMs > MAX_PAYLOAD_LOAD_TIMEOUT_MS) {
+      !Number.isSafeInteger(payloadLoadTimeoutMs) || payloadLoadTimeoutMs < 1 || payloadLoadTimeoutMs > MAX_PAYLOAD_LOAD_TIMEOUT_MS ||
+      !Number.isSafeInteger(repositoryTimeoutMs) || repositoryTimeoutMs < 1 || repositoryTimeoutMs > MAX_REPOSITORY_TIMEOUT_MS) {
     throw new TypeError("WEBHOOK_WORKER_INPUT_INVALID");
   }
   if (!Number.isSafeInteger(args.nowSeconds) || args.nowSeconds < 0 ||
@@ -78,10 +82,19 @@ export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
     throw new TypeError("WEBHOOK_WORKER_DEPENDENCIES_INVALID");
   }
 
-  const claimed = await deps.repository.claimDue({
-    nowSeconds: args.nowSeconds,
-    leaseSeconds: 60,
-  });
+  // Repository adapters must honor AbortSignal and implement claimDue as an
+  // atomic state/due-time/lease compare-and-set. If the result times out, the
+  // commit outcome is unknown; the bounded lease is recovered by the normal
+  // lease-expiry path rather than issuing a speculative second claim.
+  const claimed = await withOperationDeadline(
+    signal => deps.repository.claimDue({
+      nowSeconds: args.nowSeconds,
+      leaseSeconds: 60,
+      signal,
+    }),
+    repositoryTimeoutMs,
+    "repository_claim_timeout",
+  );
   if (claimed === null) return Object.freeze({ processed: false, reason: "no_due_delivery" });
 
   const delivery = record(claimed, [
@@ -173,12 +186,17 @@ export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
       nextAttemptAtSeconds: null,
       outcome: retryable ? "retryable_failure" : "permanent_failure",
     });
-    const updated = await deps.repository.fail({
-      ...cas,
-      nextState: transition.nextState,
-      nextAttemptAtSeconds: transition.nextAttemptAtSeconds ?? null,
-      reasonCode: retryable ? "provider_retryable_failure" : "provider_permanent_failure",
-    });
+    const updated = await withOperationDeadline(
+      signal => deps.repository.fail({
+        ...cas,
+        nextState: transition.nextState,
+        nextAttemptAtSeconds: transition.nextAttemptAtSeconds ?? null,
+        reasonCode: retryable ? "provider_retryable_failure" : "provider_permanent_failure",
+        signal,
+      }),
+      repositoryTimeoutMs,
+      "repository_failure_persistence_timeout",
+    );
     return Object.freeze({
       processed: true,
       delivered: false,
@@ -191,10 +209,15 @@ export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
   // finish fails after a successful remote send, do not mark the delivery as a
   // provider failure and schedule a duplicate immediately; let lease recovery
   // and the stable idempotency key reconcile the uncertain completion.
-  const completed = await deps.repository.finish({
-    ...cas,
-    completedAtSeconds: args.nowSeconds,
-    responseStatus: response.status,
-  });
+  const completed = await withOperationDeadline(
+    signal => deps.repository.finish({
+      ...cas,
+      completedAtSeconds: args.nowSeconds,
+      responseStatus: response.status,
+      signal,
+    }),
+    repositoryTimeoutMs,
+    "repository_completion_timeout",
+  );
   return Object.freeze({ processed: true, delivered: completed === true });
 }
