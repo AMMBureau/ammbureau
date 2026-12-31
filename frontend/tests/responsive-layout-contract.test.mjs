@@ -12,12 +12,14 @@ test("responsive shell constrains horizontal overflow at narrow viewports", () =
     "@media(max-width:520px)",
     "grid-template-columns:repeat(2,minmax(0,1fr))",
     "env(safe-area-inset-top)",
+    "env(safe-area-inset-left)",
+    "env(safe-area-inset-right)",
     "prefers-reduced-motion:reduce"
   ]) assert.ok(css.includes(rule), `missing responsive rule: ${rule}`);
 });
 
 test("responsive shell allows long content to wrap instead of forcing page width", () => {
-  assert.match(css, /\.content\{width:100%;overflow-wrap:anywhere\}/);
+  assert.match(css, /\.content\{width:100%;padding-left:max\(38px,env\(safe-area-inset-left\)\);padding-right:max\(38px,env\(safe-area-inset-right\)\);overflow-wrap:anywhere\}/);
   assert.match(css, /\.page-heading p,.panel-title p,.module-panel p,.stat-card small,.update small,.task small\{overflow-wrap:anywhere\}/);
   assert.match(css, /\.country-search input\{min-width:0\}/);
 });
@@ -29,5 +31,6 @@ test("mobile interactive controls meet the 44px touch-target baseline", () => {
 
 test("320px viewport navigation reserves space for both menu and account actions", () => {
   assert.match(css, /@media\(max-width:380px\)\{[\s\S]*?\.crumb\{max-width:min\(28vw,90px\)\}/);
-  assert.match(css, /\.topbar\{gap:4px;padding-left:10px;padding-right:10px\}/);
+  assert.match(css, /\.topbar\{gap:4px;padding-left:max\(10px,env\(safe-area-inset-left\)\);padding-right:max\(10px,env\(safe-area-inset-right\)\)\}/);
+  assert.match(css, /\.content\{padding-left:max\(clamp\(12px,4vw,18px\),env\(safe-area-inset-left\)\);padding-right:max\(clamp\(12px,4vw,18px\),env\(safe-area-inset-right\)\)\}/);
 });
