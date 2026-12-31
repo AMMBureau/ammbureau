@@ -1,3 +1,5 @@
+- [Round838 MAD cleanup receipt query deadline](./ROUND838_MAD_CLEANUP_RECEIPT_QUERY_DEADLINE_2026-12-31.md) — records PR #1134, exact-head validation, bounded tenant-scoped idempotency lookup and explicit receipt-only scope.
+
 - [Round837 erasure-preview legal-hold result bound](./ROUND837_ERASURE_PREVIEW_LEGAL_HOLD_RESULT_BOUND_2026-12-31.md) — records PR #1132, 101-row overflow-detection cap, 10-second query deadline, exact-head CI evidence and privacy/release boundaries.
 
 - [Round836 data-rights query deadlines and parallel engineering checkpoint](./ROUND836_DATA_RIGHTS_QUERY_DEADLINES_AND_PARALLEL_ENGINEERING_CHECKPOINT_2026-12-31.md) — records PR #1130, exact-head validation, query deadline scope, current release blockers and parallel workstreams.
