@@ -77,3 +77,8 @@ Continue these lanes concurrently, with explicit dependency links and independen
 For every lane, record: exact commit/branch; changed paths; source provenance; tests and commands; exact CI run; failure and retry semantics; security/tenant/privacy impact; runtime dependencies; browser/device/database/provider acceptance; residual blockers; and a truthful status of planned, partial, implemented, tested, runtime-verified or operational.
 
 This checkpoint is a repository/documentation correction and programme coordination increment. It does not claim that the listed product modules have been completed.
+
+
+## Round831 catalogue validation correction
+
+The first documentation-integrity run on the new report commit failed because the new Markdown report had not yet been added to the generated `docs/index.html` catalogue (696 catalogue entries versus 697 eligible files). The report has now been added with its exact UTF-8 byte size, and `docs/README.md` has been updated to 697 indexed files and the recomputed catalogue byte total. The next exact-head workflow run is the acceptance evidence; no pass is claimed until it completes successfully.
