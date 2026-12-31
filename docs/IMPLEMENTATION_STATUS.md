@@ -1,3 +1,16 @@
+# Round834 — current implementation and acceptance status — 31 December 2026
+
+- PR #1123 merged mobile navigation background-scroll locking and cleanup-safe overflow restoration; exact-head frontend build/complete frontend-server suite, navigation tests and recovery governance passed; canonical-main post-merge frontend build and recovery governance passed.
+- PR #1125 merged a 10-second MongoDB tenant-transaction commit-command limit. Exact-head notification outbox/tenant transaction, frontend build, recovery governance, member mutation, FMP, MAC, MAD, data-rights, cross-border, developer, member-block, webhook and WooCommerce checks passed. Canonical-main post-merge workflows are triggered and must be checked separately.
+- These are bounded source-level corrections, not universal frontend/backend responsiveness guarantees. Physical device/browser acceptance, full backend callback/query/network bounds and complete authenticated bootstrap/routes/workers remain open.
+- Round833 whole-docs automated scan: 725 text files, 993 local links, zero unresolved links, zero high-confidence credential-pattern findings, 699/699 catalogue entries, and 24 public pages/four official destinations validated. Human semantic review of every historical document/archive, missing archive payload recovery and SHA-256 reconciliation remain outstanding.
+- Canonical `main` still reports `protected=false`; P0 repository-administration issue [#1](https://github.com/AMMBureau/ammbureau/issues/1) remains open because the connected integration has no branch-protection/ruleset write action.
+- Frontend remains a preview shell; authenticated product journeys and complete backend runtime remain unverified. Historical source reconciliation remains outstanding. All 97 security requirements remain **UNVERIFIED — NOT ACCEPTED**; production remains **NO-GO**.
+
+See [Round834](./ROUND834_MOBILE_AND_TRANSACTION_RESPONSIVENESS_AUDIT_2026-12-31.md) for exact commits, test runs and boundaries.
+
+---
+
 # Round833 — current implementation and acceptance status — 31 December 2026
 
 - PR #1121 merged as `e042d02d650bc97a47febea919da6c42ae33e7a8`. Fixed the fixed navigation drawer's missing horizontal safe-area padding for landscape/notched mobile devices and added a responsive contract regression test.
