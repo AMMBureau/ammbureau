@@ -108,7 +108,6 @@ export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
         controller.abort();
         reject(Object.assign(new Error("provider_transport_timeout"), { retryable: true }));
       }, transportTimeoutMs);
-      timeoutHandle.unref?.();
     });
     try {
       response = await Promise.race([
