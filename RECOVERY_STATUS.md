@@ -1,3 +1,9 @@
+## Round822 — public-channel link correction and Metricool privacy audit — 30 December 2026
+
+[Round822 report](docs/ROUND822_PUBLIC_CHANNEL_LINK_AND_METRICOOL_PRIVACY_AUDIT_2026-12-30.md) records the correction of owner-supplied Telegram/TikTok/YouTube links across public and marketing materials, the addition of the official Telegram community and YouTube links to public destinations, and redaction of the Metricool account-owner email. All 24 public HTML pages were reviewed for development-stage disclosure and misleading live-service/financial claims. CI now validates the public links and disclosures. The external URLs remain owner-supplied and are not independently verified; the Telegram bot remains unpublished and disabled.
+
+---
+
 ## Round821 — MAC approved secret injection service foundation — 30 December 2026
 
 [Round821 report](docs/ROUND821_MAC_APPROVED_SECRET_INJECTION_SERVICE_FOUNDATION_2026-12-30.md) records an injected one-time approved secret-injection service. It composes reference/dual-approval policies, revocation lookup, atomic nonce consumption, scoped vault resolution, provider injection and a sanitized receipt saga. It does not provision new secrets and is not mounted; no actual vault/provider adapters, receipt model, authenticated route or Telegram credential is integrated. No raw secret values were accessed or provisioned. Telegram remains disabled; production remains NO-GO.
