@@ -99,7 +99,7 @@ export async function recordShadowFinanceJournal(input, dependencies) {
       if (periodOpen !== true) throw new Error("FMP_ACCOUNTING_PERIOD_CLOSED");
       const existing = await deps.FinanceJournal.findOne({
         tenantId, idempotencyKey: args.idempotencyKey,
-      }).session(session);
+      }).maxTimeMS(10_000).session(session);
       if (existing) {
         if (existing.payloadHash !== payloadHash || existing.journalId !== journal.journalId) {
           throw new Error("FMP_JOURNAL_IDEMPOTENCY_CONFLICT");
