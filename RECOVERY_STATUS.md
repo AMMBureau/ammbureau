@@ -1,3 +1,18 @@
+## Round831 — live repository and parallel engineering checkpoint — 30 December 2026
+
+The current verified `main` base for this checkpoint is `752d426abae80718b087f41017a330cbf08fe401` (Round830 / PR #1117). The recursive tree contains 1,191 entries / 1,154 files: 722 files under `docs/`, 87 under `frontend/`, 208 under `server/`, 24 under `integrations/`, and 31 GitHub Actions workflow files.
+
+- **Frontend:** React/Vite preview workspace, navigation shell, lifecycle contracts and responsive/accessibility tests exist. The app remains a preview; authenticated routes, real API-backed journeys and full browser/device/accessibility acceptance are not established.
+- **Backend:** tenant/privacy, audit/outbox, lifecycle, notification, webhook, developer OAuth, FMP and MAC/MAD policy/model/service foundations exist. Complete authenticated bootstrap, route composition, global authorization and operational worker runtime are not established.
+- **Integrations:** WordPress and WooCommerce source/test workspaces exist; connected API/OAuth operation and supported-version/production distribution acceptance remain open.
+- **Documentation:** Round830 is present in the curated index and implementation ledger, while older top-level opening sections were stale. Round831 aligns the root status entry points and audit register without deleting historical evidence.
+- **Parallel delivery:** continue frontend/API, backend composition, identity/tenant security, marriage journey, community/commerce, FMP, Developer Platform, MAC/MAD/infrastructure, privacy/jurisdiction, autonomous agent/channels, source recovery and documentation audit concurrently.
+- **Recovery/release:** Round20/Round23/Iteration16 source reconciliation, missing Round68 and Round72–Round76 payloads, complete 97-requirement evidence mapping, live database/provider/worker acceptance and authenticated browser E2E remain open. All 97 original security requirements remain **UNVERIFIED — NOT ACCEPTED**. Production remains **NO-GO**.
+
+This checkpoint is a source-boundary and documentation correction, not a claim that the full product is complete or operational. See [Round831](docs/ROUND831_LIVE_REPOSITORY_STATUS_AND_PARALLEL_ENGINEERING_CHECKPOINT_2026-12-30.md).
+
+---
+
 ## Round826 — current backend and recovery checkpoint — 31 December 2026
 
 PR #1102 merged bounded message-loading and provider-delivery deadlines in the notification email dispatcher; post-merge notification worker, frontend build and recovery governance workflows passed. PR #1101's documentation catalogue and recovery governance checks passed post-merge. PR #1100 responsive shell hardening and PR #1099 audit transaction durability are also merged. See [Round826](docs/ROUND826_NOTIFICATION_EMAIL_DEADLINES_AND_POSTMERGE_VERIFICATION_2026-12-31.md).
