@@ -28,6 +28,7 @@ function harness({ authorized = true, version = 2, status = "pending", attempts 
       this.version += 1;
     },
   };
+  const queryOptions = [];
   const deps = {
     connection: { async startSession() { events.push("session:start"); return session; } },
     runWithTenant(scope, callback) { assert.equal(scope.tenantId, tenantScope.tenantId); return callback(); },
@@ -40,7 +41,10 @@ function harness({ authorized = true, version = 2, status = "pending", attempts 
     NotificationOutbox: {
       findOne(filter) {
         assert.deepEqual(filter, { _id: recordId, tenantId: tenantScope.tenantId });
-        return { session: async (used) => { assert.equal(used, session); events.push("record:load"); return record; } };
+        return {
+          maxTimeMS(value) { queryOptions.push(value); return this; },
+          session: async (used) => { assert.equal(used, session); events.push("record:load"); return record; },
+        };
       },
       async create() { throw new Error("no outbox insert expected"); },
     },
@@ -51,7 +55,7 @@ function harness({ authorized = true, version = 2, status = "pending", attempts 
       return authorized;
     },
   };
-  return { deps, events, record };
+  return { deps, events, record, queryOptions };
 }
 const input = (command, overrides = {}) => ({
   tenantScope, workerId, recordId, expectedVersion: 2, command,
@@ -59,13 +63,14 @@ const input = (command, overrides = {}) => ({
 });
 
 test("claims pending email work with versioned save and transactional audit", async () => {
-  const { deps, events, record } = harness();
+  const { deps, events, record, queryOptions } = harness();
   const result = await transitionNotificationOutboxEmail(input("claim"), deps);
   assert.equal(result.emailStatus, "processing");
   assert.equal(result.emailAttempts, 1);
   assert.equal(result.version, 3);
   assert.deepEqual(events.slice(-4), ["record:save", "audit", "transaction:commit", "session:end"]);
   assert.equal(record.emailLeaseToken, "lease-current");
+  assert.deepEqual(queryOptions, [10000], "outbox record lookup must have a bounded server execution time");
 });
 
 
@@ -83,6 +88,7 @@ test("does not return a successful outbox transition when tenant transaction com
 test("only the current unexpired lease can complete and mark delivery sent", async () => {
   const state = harness({ status: "processing", attempts: 1 });
   state.deps.NotificationOutbox.findOne = () => ({
+    maxTimeMS(value) { assert.equal(value, 10000); return this; },
     session: async () => ({
       ...state.record,
       emailLeaseToken: "lease-current",
