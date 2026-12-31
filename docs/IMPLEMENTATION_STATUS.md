@@ -1,3 +1,13 @@
+# Round820 — whole-ecosystem status and Telegram provisioning reconciliation — 30 December 2026
+
+- Root README now distinguishes partial frontend/server source from a complete authenticated application runtime and corrects FMP from “not implemented” to “partially implemented but not operational.”
+- Current FMP and Developer OAuth foundations are recorded without implying live agreement, token endpoint, accounting, money movement or payout operations.
+- Telegram provisioning documentation now reflects the current main tree: frontend preview, server policy/model/service foundations and integration workspaces exist, but complete authenticated runtime, MAC vault adapter and write-only provisioning route do not.
+- No Telegram secret values were requested, generated, read, stored or exposed. Telegram remains disabled; production remains **NO-GO**.
+- See [Round820](./ROUND820_WHOLE_ECOSYSTEM_STATUS_AND_TELEGRAM_PROVISIONING_RECONCILIATION_2026-12-30.md).
+
+---
+
 # Round819 — Developer OAuth refresh rotation service — 30 December 2026
 
 - Added `developerOAuthRefreshRotationService.mjs` with hash-only refresh lookup, client authentication, current grant-scope revalidation, one-time tenant/client/family/hash/rotation/version CAS, new same-family token pair persistence and family revocation on reuse/race.
