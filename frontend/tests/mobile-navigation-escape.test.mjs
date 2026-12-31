@@ -33,3 +33,11 @@ test("closing mobile navigation restores focus to its menu trigger", () => {
   assert.match(app, /if\(wasMobileOpen\.current&&!mobile\) menuButtonRef\.current\?\.focus\(\)/);
   assert.match(app, /ref=\{menuButtonRef\} className="icon-btn menu-btn"/);
 });
+
+test("open mobile navigation locks background scrolling and restores prior overflow styles", () => {
+  assert.match(app, /if\(!mobile\) return;[\s\S]*?const root=document\.documentElement;[\s\S]*?const body=document\.body;/);
+  assert.match(app, /const previousRootOverflow=root\.style\.overflow;[\s\S]*?const previousBodyOverflow=body\.style\.overflow;/);
+  assert.match(app, /root\.style\.overflow="hidden";[\s\S]*?body\.style\.overflow="hidden";/);
+  assert.match(app, /return \(\)=>\{[\s\S]*?root\.style\.overflow=previousRootOverflow;[\s\S]*?body\.style\.overflow=previousBodyOverflow;/);
+  assert.match(app, /\},\[mobile\]\);/);
+});
