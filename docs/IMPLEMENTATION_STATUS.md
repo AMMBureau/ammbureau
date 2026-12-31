@@ -1,3 +1,9 @@
+# Round838 — MAD cleanup receipt query deadline — 31 December 2026
+
+PR #1134 merged as `7bb3093986516d7dc2874c61b64d5b6a046e99cf`. The tenant-scoped demo-cleanup receipt idempotency lookup now applies a 10-second MongoDB server-side execution deadline and fails closed if the adapter cannot enforce the deadline or preserve the transaction session. Regression tests assert the exact bound and abort before receipt/audit persistence when unsupported. Exact-head MAD policy, frontend, tenant/privacy and recovery checks passed. See [Round838](./ROUND838_MAD_CLEANUP_RECEIPT_QUERY_DEADLINE_2026-12-31.md).
+
+The deadline covers only this query's server-side execution, not connection selection, network latency or complete transaction duration. MAD receipt recording does not execute cleanup or delete records.
+
 # Round837 — erasure-preview legal-hold result bound — 31 December 2026
 
 PR #1132 merged as `c5f29f18f121e31285751b0902424a85a507f014`. Active legal-hold lookup in the erasure-preview service now applies a 10-second MongoDB server-side execution deadline and a result limit of 101 (the 100-record cap plus one overflow-detection row). Missing limit/deadline/session adapter support fails closed. Regression tests assert the exact bounds and the no-plan/no-audit failure path. Exact-head audit/data-rights policy, frontend build/tests and recovery governance/tenant privacy/artifact checks all passed. See [Round837](./ROUND837_ERASURE_PREVIEW_LEGAL_HOLD_RESULT_BOUND_2026-12-31.md).
