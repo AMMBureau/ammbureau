@@ -186,3 +186,10 @@ Added `server/fmpAgreementLifecycleService.mjs` and service tests. The injected 
 ## Round820 — whole-ecosystem status and Telegram provisioning reconciliation (30 December 2026)
 
 Corrected stale current-status wording in the root README and Telegram/MAC provisioning guide. FMP is now described accurately as partially implemented but non-operational; Developer OAuth refresh rotation is recorded as an injected/unmounted foundation. The Telegram guide now reflects partial frontend/server/integration source on main while distinguishing it from a complete authenticated runtime, MAC vault adapter and write-only provisioning route. No secret values were accessed or provisioned; Telegram remains disabled. All 97 requirements remain unaccepted and production remains NO-GO. See [Round820](./ROUND820_WHOLE_ECOSYSTEM_STATUS_AND_TELEGRAM_PROVISIONING_RECONCILIATION_2026-12-30.md).
+
+
+---
+
+## Round821 — MAC approved secret injection service foundation (30 December 2026)
+
+Added the injected MAC secret-injection service, composing reference/approval policies with tenant-scoped authorization, revocation lookup, atomic nonce consumption, scoped vault resolution, provider injection and sanitized receipt persistence. Raw secret material is not returned, persisted or audited. The service is not a provisioning API and is not mounted; real vault/provider adapters, reference/receipt model, authenticated route and Telegram credentials remain absent. A receipt-commit failure after external injection is reported as reconciliation required. See [Round821](./ROUND821_MAC_APPROVED_SECRET_INJECTION_SERVICE_FOUNDATION_2026-12-30.md).

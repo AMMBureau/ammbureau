@@ -1,3 +1,9 @@
+## Round821 — MAC approved secret injection service foundation — 30 December 2026
+
+[Round821 report](docs/ROUND821_MAC_APPROVED_SECRET_INJECTION_SERVICE_FOUNDATION_2026-12-30.md) records an injected one-time approved secret-injection service. It composes reference/dual-approval policies, revocation lookup, atomic nonce consumption, scoped vault resolution, provider injection and a sanitized receipt saga. It does not provision new secrets and is not mounted; no actual vault/provider adapters, receipt model, authenticated route or Telegram credential is integrated. No raw secret values were accessed or provisioned. Telegram remains disabled; production remains NO-GO.
+
+---
+
 ## Round820 — whole-ecosystem status and Telegram/MAC provisioning boundary — 30 December 2026
 
 [Round820 report](docs/ROUND820_WHOLE_ECOSYSTEM_STATUS_AND_TELEGRAM_PROVISIONING_RECONCILIATION_2026-12-30.md) updates the root README and Telegram provisioning guide. Main contains frontend preview, server policy/model/service foundations and integration workspaces, but not a complete authenticated application runtime. FMP is partially implemented but not operational; Developer OAuth refresh rotation is injected/unmounted; MAC has secret-reference/approval policies but no designated vault adapter or write-only provisioning route. No Telegram secrets were requested, generated, stored or exposed; Telegram remains disabled. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.

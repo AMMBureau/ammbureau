@@ -24,3 +24,7 @@ MAC secret-reference and approval-evidence policies exist, but no designated vau
 ## Documentation maintenance
 
 Updated root README.md, RECOVERY_STATUS.md, docs/TELEGRAM_MAC_SECRET_PROVISIONING.md, docs/INDEX.md, docs/IMPLEMENTATION_STATUS.md, docs/DOCUMENTATION_AUDIT_REGISTER.md, docs/README.md and the 686-entry searchable documentation portal catalogue. Older dated audit statements in the root README remain historical evidence and were not rewritten as if they were current.
+
+## Round821 supersession — MAC approved injection service foundation (30 December 2026)
+
+Round821 adds an injected, one-time, dual-approved secret-injection service foundation. It consumes an approval nonce transactionally before external calls, resolves an existing pinned reference only through a scoped vault adapter, injects it through a provider adapter, and records a sanitized receipt in a second transaction. The service does not provision new secrets and is not mounted; no actual vault/provider adapters, reference/receipt model, authenticated route or Telegram credential is integrated. No raw secret is returned, persisted or audited. See [Round821](./ROUND821_MAC_APPROVED_SECRET_INJECTION_SERVICE_FOUNDATION_2026-12-30.md).

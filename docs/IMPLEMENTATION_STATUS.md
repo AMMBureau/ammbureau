@@ -1,3 +1,13 @@
+# Round821 — MAC approved secret injection service foundation — 30 December 2026
+
+- Added `macApprovedSecretInjectionService.mjs`, composing the existing reference and dual-approval policies with tenant-scoped authorization, revocation lookup, atomic approval nonce consumption, scoped vault resolution, provider injection and a sanitized receipt transaction.
+- Raw secret values are never returned, persisted or audited. Vault/provider adapters and receipt persistence are injected; the service does not provision new secrets and is not mounted.
+- If provider injection succeeds but receipt commit fails, the service reports reconciliation required; it does not report success. Tests use synthetic values and in-memory adapters only.
+- No vault/provider adapter, reference/receipt model, authenticated MAC route or Telegram credential is integrated. Telegram remains disabled; production remains **NO-GO**.
+- See [Round821](./ROUND821_MAC_APPROVED_SECRET_INJECTION_SERVICE_FOUNDATION_2026-12-30.md).
+
+---
+
 # Round820 — whole-ecosystem status and Telegram provisioning reconciliation — 30 December 2026
 
 - Root README now distinguishes partial frontend/server source from a complete authenticated application runtime and corrects FMP from “not implemented” to “partially implemented but not operational.”
