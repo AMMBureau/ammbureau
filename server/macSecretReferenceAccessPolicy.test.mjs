@@ -63,3 +63,10 @@ test("policy forbids model reads, exports, raw persistence and logging", () => {
   assert.equal(policy.modelSecretReadAllowed, false);
   assert.equal(policy.providerInjectionMustBeOneTime, true);
 });
+
+test("accepts canonical MongoDB ObjectId tenant identifiers for runtime composition", () => {
+  const tenantId = "111111111111111111111111";
+  const result = evaluateMacSecretReferenceUse(input({ tenantId }));
+  assert.equal(result.decision, "allow_scoped_injection");
+  assert.equal(result.tenantId, tenantId);
+});
