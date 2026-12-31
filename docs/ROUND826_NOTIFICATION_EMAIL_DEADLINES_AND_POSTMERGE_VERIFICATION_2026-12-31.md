@@ -61,3 +61,19 @@ The scan is pattern-based and does not prove that all secrets or sensitive data 
 - [PR #1100 — mobile touch-target responsiveness](https://github.com/AMMBureau/ammbureau/pull/1100)
 - [PR #1099 — majority-acknowledged audit transactions](https://github.com/AMMBureau/ammbureau/pull/1099)
 - [Engineering programme issue #91](https://github.com/AMMBureau/ammbureau/issues/91)
+
+
+## Final Round826 whole-corpus verification
+
+The final Round826 inventory and status updates were scanned successfully on canonical main commit `b15eaf0882a773c7baf8f11f594d8ee5afff55a6`.
+
+[Documentation library integrity workflow](https://github.com/AMMBureau/ammbureau/actions/runs/52884998852) passed with:
+- 692/692 eligible searchable catalogue files and 692 unique paths.
+- 718 text files scanned.
+- 976 repository-relative link candidates checked.
+- Zero unresolved local links.
+- Zero high-confidence credential-pattern findings.
+- 24 public pages and four official-link destinations validated.
+- Searchable source inventory: 4,247,811 bytes (4.05 MiB).
+
+This supersedes the Round825/PR #1101 interim scan counts in this report. The credential detector remains pattern-based and does not prove that all secrets or sensitive data are absent. Human semantic review of every historical document/archive remains incomplete.
