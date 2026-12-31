@@ -179,3 +179,35 @@ Reconciled the stale Round699–Round702 report against GitHub PR and exact merg
 ## Round818 — FMP agreement lifecycle service foundation (30 December 2026)
 
 Added `server/fmpAgreementLifecycleService.mjs` and service tests. The injected service composes the pure transition policy with the shared tenant transaction helper, tenant-scoped reads, optimistic compare-and-set, actor authorization, governance/signature/evidence verifiers, an activation gate and append-only audit. It does not sign, accept funds, post journals or pay partners. No model schema, authenticated route or composition-root mount is added; the service is not operational. In-memory tests do not establish MongoDB replica-set or production runtime acceptance. See [Round818](./ROUND818_FMP_AGREEMENT_LIFECYCLE_SERVICE_FOUNDATION_2026-12-30.md).
+
+
+## Round820 — live source-truth and documentation inventory recheck (30 December 2026)
+
+**Verified canonical `main` HEAD:** `a3b0edaab4c6b1bceb91f8ec606152cf114a4d29`  
+**Scope:** recursive `docs/` inventory, current frontend/server source boundary, recovery-status contradiction check, and merged OAuth refresh-rotation evidence.
+
+### Inventory snapshot
+
+- Files beneath `docs/`: **711** (including `docs/index.html`).
+- Markdown files: **670**.
+- Eligible searchable Markdown/JSON/CSV/patch documents: **685**.
+- Numbered `ROUND*` report/manifest files: **516**.
+- The 685-entry portal catalogue remains consistent with `docs/README.md`; public HTML and portal exclusions remain intentional.
+
+### Material contradiction found and corrected
+
+The opening section of `docs/recovery/RECOVERY_STATUS.md` incorrectly described the canonical main branch as having no frontend workspace/lockfile and repeated the old Round163 build blocker as current. The live tree now contains `frontend/package.json`, `frontend/package-lock.json`, `frontend/src/App.tsx`, `frontend/src/main.tsx`, lifecycle modules and tests. The frontend README records a React/Vite preview shell, `npm ci` workflow, successful isolated build and 10/10 frontend tests at its referenced merge head. The Round819 merged commit also passed the frontend build workflow.
+
+The correction is deliberately bounded: the frontend is still a preview/contracts workspace, not the recovered complete Round23 application; account/tenant/role labels are not authentication or authorization; no live member API workflow is established. The root has no root `package.json`/lockfile or integrated application entrypoint, and no conventional server bootstrap/route entrypoint was found in the current `server/` file inventory. Thus the older Round163 candidate build blocker is historical candidate evidence, not the status of the present isolated frontend workspace.
+
+### Round819 merge evidence
+
+PR [#1089](https://github.com/AMMBureau/ammbureau/pull/1089) is merged. Merge commit: `a3b0edaab4c6b1bceb91f8ec606152cf114a4d29`. The exact merge-commit push workflows for frontend build/tests, Developer application registration policy, documentation library integrity, tenant query safety and recovery governance all completed successfully. This confirms those workflows only; it does not mount OAuth refresh rotation behind a production endpoint or establish MongoDB replica-set acceptance.
+
+### Semantic audit coverage and remaining work
+
+This pass rechecked the current canonical register, implementation status, FMP status, documentation README/index/portal, Round812/Round814/Round816/Round819 reports, the 97-requirement register, global ecosystem research register, monetization architecture, MAC architecture, Round803 source-boundary report and recovery status. It found and corrected the recovery-status contradiction above. The recursive inventory includes 516 numbered Round report/manifest files; this pass has **not** semantically reconciled every one of those files, every recovery archive member, or every historical handoff. No-omission semantic review remains open and must proceed in recorded batches, with each document reconciled to source, exact-head CI, issues and newer evidence. Do not mark the audit complete on the basis of inventory or automated scans alone.
+
+### Release boundary
+
+The 97 requirements remain **UNVERIFIED — NOT ACCEPTED**. Authenticated application bootstrap/routes, recovered frontend parity, tenant/runtime acceptance, privacy erasure execution, full FMP/Developer Platform/MAC/MAD workflows, legal/jurisdictional approval and production operations remain open. Production remains **NO-GO**.
