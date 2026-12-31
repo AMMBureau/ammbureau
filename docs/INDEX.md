@@ -1,3 +1,5 @@
+- [Round834 mobile and transaction responsiveness audit](./ROUND834_MOBILE_AND_TRANSACTION_RESPONSIVENESS_AUDIT_2026-12-31.md) — records PR #1123 mobile drawer background-scroll lock, PR #1125 tenant transaction commit deadline, exact-head CI evidence and release/governance boundaries.
+
 - [Round833 landscape safe-area fix and post-merge acceptance](./ROUND833_LANDSCAPE_SAFE_AREA_FIX_AND_POSTMERGE_ACCEPTANCE_2026-12-31.md) — records PR #1121 horizontal safe-area correction, exact-head/post-merge frontend and recovery checks, and Round832 whole-corpus scan results.
 
 - [Round832 implementation status and documentation corpus rescan](./ROUND832_IMPLEMENTATION_STATUS_AND_DOCUMENTATION_CORPUS_RESCAN_2026-12-31.md) — reconciles the implementation ledger with Round831, records the current source boundaries and triggers fresh whole-corpus documentation integrity checks.
