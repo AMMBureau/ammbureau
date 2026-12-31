@@ -77,7 +77,7 @@ export function evaluateMacSecretApprovalEvidence(input) {
   ], "MAC_APPROVAL_EVIDENCE_INVALID");
   if (typeof approval.evidenceRef !== "string" || !REF.test(approval.evidenceRef) ||
       !["approved", "pending", "rejected", "revoked"].includes(approval.state) ||
-      typeof approval.tenantId !== "string" || !ID.test(approval.tenantId) ||
+      typeof approval.tenantId !== "string" || !TENANT_ID.test(approval.tenantId) ||
       typeof approval.providerKey !== "string" || !ID.test(approval.providerKey) ||
       typeof approval.secretRefId !== "string" || !REF.test(approval.secretRefId) ||
       !Number.isSafeInteger(approval.secretVersion) || approval.secretVersion < 1 ||
