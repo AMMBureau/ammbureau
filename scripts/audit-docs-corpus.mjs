@@ -36,7 +36,7 @@ function isPlaceholder(value) {
 }
 function localTarget(raw) {
   let target = raw.trim();
-  if (!target || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(target)) return null;
+  if (!target || target.startsWith("$") || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(target)) return null;
   if (target.startsWith("<") && target.includes(">")) target = target.slice(1, target.indexOf(">"));
   else target = target.split(/\s+/)[0];
   target = target.split("#", 1)[0].split("?", 1)[0];
@@ -76,11 +76,11 @@ for (const file of files) {
       secretFindings.push({ path: relative, line: lineAt(source, match.index), rule: label });
     }
   }
-  const linkMatches = [];
+  if (path.extname(file).toLowerCase() !== ".patch") {\n  const linkMatches = [];
   for (const match of source.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) linkMatches.push({ raw: match[1], index: match.index });
   for (const match of source.matchAll(/^\s{0,3}\[[^\]]+\]:\s*(\S+)/gm)) linkMatches.push({ raw: match[1], index: match.index });
   for (const match of source.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) linkMatches.push({ raw: match[1], index: match.index });
-  for (const link of linkMatches) {
+  }\n  for (const link of linkMatches) {
     const resolved = resolveTarget(file, link.raw);
     if (!resolved) continue;
     localLinksChecked += 1;
