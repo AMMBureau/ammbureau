@@ -2,7 +2,7 @@
 
 - PR #1109 merged responsive content-gutter cascade corrections for 761–1050px and 521–760px, with regression tests. Exact-head frontend/navigation/tenant-privacy/recovery checks and canonical-main frontend/tenant-privacy/recovery checks passed.
 - Backend deadline hardening remains operation-specific and adapter-cooperative; write timeouts retain uncertain-commit semantics and do not establish live worker/database acceptance.
-- Round826 remains the latest completed documentation-corpus scan baseline (692/692 catalogue entries; 718 text files; 976 local links; zero unresolved links; zero high-confidence credential-pattern matches; 24 public pages/four official destinations). This Round827 docs PR reruns the full catalogue, credential-pattern and relative-link checks.
+- Round827 documentation scan passed: 693/693 catalogue entries match 693 eligible files; 719 text files scanned; 978 local links checked; zero unresolved links; zero high-confidence credential-pattern matches. Public-channel validation passed for 24 public pages and four official-link destinations.
 - Semantic review of all historical reports/archives, missing archive payload recovery and SHA-256 verification remain outstanding.
 - Frontend remains a preview shell; authenticated browser/API journeys, complete backend bootstrap/routes/workers and physical-device/browser accessibility acceptance remain open.
 - FMP, Developer Platform, MAC/MAD, WordPress/WooCommerce, privacy execution, jurisdiction enforcement and Telegram activation remain partial, injected/unmounted or blocked as documented in their workstream records.
