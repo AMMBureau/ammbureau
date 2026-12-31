@@ -158,3 +158,10 @@ This update supersedes the inventory snapshot above for current repository count
 ## Round814 — full documentation corpus security and link scan (30 December 2026)
 
 Added `scripts/audit-docs-corpus.mjs` and wired it into the documentation integrity workflow. The scanner reads all text files under `docs/`, including public pages and standalone HTML, detects high-confidence credential-value patterns without printing matched values, and checks relative Markdown/HTML links. Credential matches fail CI; unresolved links are warning-only and must be triaged before any bulk repair. The first exact-head workflow passed on PR #1084 (merge commit `1d521cbf67c50e9adfc25a79596b399a51030a03`); the credential scanner found no high-confidence matches. The local-link scan is warning-only and its count/examples remain to be triaged from the Actions step summary; no zero-link claim is made.
+
+
+---
+
+## Round816 — recovery status and source-lineage reconciliation (30 December 2026)
+
+Corrected the recovery status ledger's stale Round150–Round153 “latest candidate” ceiling to reflect Round161–Round163 follow-on candidate work. Round161 is the last separately hash-identified frontend package; Round162/163 are documented follow-on changes without a separate combined package hash. Distinguished the original Round20 source archive hash from the separate recovered Round20 candidate ZIP hash and the Round23 patch archive. Later Round371/Round388/Round441 comparisons use 114 shared paths (48 identical, 66 divergent); Round83's alternate 111-path count remains a historical normalization discrepancy. Round72–Round76 and the separate 322-file Round68 payload remain unrecovered; Round118/Round123 CI proves identity, not replay. The 97 requirements remain UNVERIFIED — NOT ACCEPTED. See [Round816](./ROUND816_RECOVERY_STATUS_LEDGER_RECONCILIATION_2026-12-30.md).
