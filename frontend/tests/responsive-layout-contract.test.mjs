@@ -44,3 +44,11 @@ test("tablet and compact-mobile gutters survive the later safe-area baseline", (
   assert.match(css.slice(tablet), /^@media\(min-width:761px\) and \(max-width:1050px\)\{\s*\.content\{padding-left:max\(24px,env\(safe-area-inset-left\)\);padding-right:max\(24px,env\(safe-area-inset-right\)\)\}/);
   assert.match(css.slice(compactMobile), /^@media\(min-width:521px\) and \(max-width:760px\)\{\s*\.content\{padding-left:max\(15px,env\(safe-area-inset-left\)\);padding-right:max\(15px,env\(safe-area-inset-right\)\)\}/);
 });
+
+test("320px safe-area insets allow the breadcrumb and account controls to shrink without clipping actions", () => {
+  const narrow = css.slice(css.lastIndexOf("@media(max-width:380px)"));
+  assert.match(narrow, /\.top-left\{flex:1 1 0;min-width:0\}/);
+  assert.match(narrow, /\.crumb\{flex:1 1 0;min-width:0;max-width:min\(28vw,90px\)\}/);
+  assert.match(narrow, /\.top-actions\{flex:0 1 auto\}/);
+  assert.match(narrow, /\.user-chip\{flex:0 1 auto;min-width:0\}/);
+});
