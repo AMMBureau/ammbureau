@@ -57,7 +57,7 @@ function normalizeMessage(value) {
 export async function dispatchNotificationOutboxEmail(input, dependencies) {
   const args = snapshot(input, [
     "tenantScope", "workerId", "recordId", "expectedVersion", "claimAt", "finishAt",
-    "leaseMs", "maxAttempts", "baseDelayMs", "maxDelayMs",
+    "leaseMs", "maxAttempts", "baseDelayMs", "maxDelayMs", "operationTimeoutMs",
   ], "OUTBOX_DISPATCH_INPUT_INVALID", [
     "tenantScope", "workerId", "recordId", "expectedVersion", "claimAt", "finishAt",
   ]);
@@ -72,7 +72,7 @@ export async function dispatchNotificationOutboxEmail(input, dependencies) {
       typeof deps.sendEmail !== "function" || deps.providerSupportsIdempotency !== true) {
     throw new TypeError("OUTBOX_DISPATCH_ARGUMENTS_INVALID");
   }
-  const claimAt = canonicalDate(args.claimAt, "OUTBOX_DISPATCH_CLAIM_TIME_INVALID");
+  const operationTimeoutMs = args.operationTimeoutMs ?? DEFAULT_OPERATION_TIMEOUT_MS;\n  if (!Number.isSafeInteger(operationTimeoutMs) || operationTimeoutMs < 1 || operationTimeoutMs > MAX_OPERATION_TIMEOUT_MS) {\n    throw new TypeError("OUTBOX_DISPATCH_TIMEOUT_INVALID");\n  }\n  const claimAt = canonicalDate(args.claimAt, "OUTBOX_DISPATCH_CLAIM_TIME_INVALID");
   const finishAt = canonicalDate(args.finishAt, "OUTBOX_DISPATCH_FINISH_TIME_INVALID");
   const leaseToken = randomBytes(32).toString("base64url");
   const common = {
@@ -100,7 +100,7 @@ export async function dispatchNotificationOutboxEmail(input, dependencies) {
       tenantScope: args.tenantScope, recordId: args.recordId,
     });
     message = normalizeMessage(loaded);
-    const sent = await deps.sendEmail(message);
+    const sent = await runWithDeadline(\n      (signal) => deps.sendEmail(message, { signal }),\n      operationTimeoutMs,\n      "OUTBOX_PROVIDER_SEND_TIMEOUT",\n    );
     if (sent !== true) throw new Error("OUTBOX_PROVIDER_DELIVERY_UNCONFIRMED");
   } catch {
     try {
