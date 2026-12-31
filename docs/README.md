@@ -2,6 +2,10 @@
 
 The searchable web documentation portal is [index.html](./index.html).
 
+## Latest audit and engineering checkpoint
+
+- Round836 records the merged data-rights query deadline remediation and next parallel engineering workstreams. The Round835 corpus scan is the last completed whole-corpus baseline; Round836 requires a fresh scan after its new documentation file is catalogued.
+
 ## Inventory snapshot
 
 - **701** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
