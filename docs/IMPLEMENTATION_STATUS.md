@@ -1,3 +1,14 @@
+# Round831 — current implementation and acceptance status — 31 December 2026
+
+- PR #1118 merged as `a2636b05e84653373ce0724f72334efc0ad6a460`. It reconciles the root README/recovery-status openings, adds the Round831 live repository and parallel engineering checkpoint, and aligns the documentation audit register and searchable catalogue.
+- Exact final PR-head documentation catalogue validation passed: 697 eligible files, 697 unique entries, no missing entries and no byte-size mismatches. Whole-corpus credential-pattern/local-link scan passed with zero high-confidence credential findings and zero unresolved local links. Recovery artifact integrity, tenant isolation/privacy contract tests and recovery documentation invariants passed. See [Round831](./ROUND831_LIVE_REPOSITORY_STATUS_AND_PARALLEL_ENGINEERING_CHECKPOINT_2026-12-30.md) and [PR #1118](https://github.com/AMMBureau/ammbureau/pull/1118).
+- This documentation/status increment did not change application source. Frontend remains a preview shell; browser/device acceptance and authenticated API journeys remain open. Backend remains selected policy/model/service foundations without verified complete authenticated bootstrap, route composition, global authorization and deployed worker runtime.
+- The latest scan on the final PR head is not a permanent guarantee for later corpus changes. Round832 triggers a fresh current-head catalogue, secret-pattern/local-link and public-channel scan.
+- Historical source archive recovery, Round20/Round23/Iteration16 reconciliation, missing archive payloads, complete 97-requirement evidence mapping and historical semantic review remain outstanding. All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**; production remains **NO-GO**.
+- See [Round832](./ROUND832_IMPLEMENTATION_STATUS_AND_DOCUMENTATION_CORPUS_RESCAN_2026-12-31.md) for the next current-head scan and parallel programme checkpoint.
+
+---
+
 # Round830 — current implementation and acceptance status
 
 - PR #1116 merged as `44db34c4262c931f04c5ab01a1484b8ff05701ea`; exact-head FMP policy, frontend build/tests, tenant/privacy and all recovery-governance checks passed.
