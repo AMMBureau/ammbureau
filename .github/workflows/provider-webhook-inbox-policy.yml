@@ -9,10 +9,18 @@ on:
       - "frontend/src/plainDataContract.test.mjs"
       - "frontend/src/providerWebhookInboxLifecycle.mjs"
       - "frontend/src/providerWebhookInboxLifecycle.test.mjs"
+      - "server/developerWebhookReplayClaimPolicy.mjs"
+      - "server/developerWebhookReplayClaimPolicy.test.mjs"
+      - "server/developerWebhookReplayClaimService.mjs"
+      - "server/developerWebhookReplayClaimService.test.mjs"
       - "server/developerWebhookDeliveryWorker.mjs"
       - "server/developerWebhookDeliveryWorker.test.mjs"
       - "server/developerWebhookDeliveryLifecyclePolicy.mjs"
       - "server/developerWebhookDeliveryLifecyclePolicy.test.mjs"
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
       - ".github/workflows/provider-webhook-inbox-policy.yml"
   push:
     branches:
@@ -25,10 +33,18 @@ on:
       - "frontend/src/plainDataContract.test.mjs"
       - "frontend/src/providerWebhookInboxLifecycle.mjs"
       - "frontend/src/providerWebhookInboxLifecycle.test.mjs"
+      - "server/developerWebhookReplayClaimPolicy.mjs"
+      - "server/developerWebhookReplayClaimPolicy.test.mjs"
+      - "server/developerWebhookReplayClaimService.mjs"
+      - "server/developerWebhookReplayClaimService.test.mjs"
       - "server/developerWebhookDeliveryWorker.mjs"
       - "server/developerWebhookDeliveryWorker.test.mjs"
       - "server/developerWebhookDeliveryLifecyclePolicy.mjs"
       - "server/developerWebhookDeliveryLifecyclePolicy.test.mjs"
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
       - ".github/workflows/provider-webhook-inbox-policy.yml"
 
 permissions:
@@ -37,7 +53,7 @@ permissions:
 jobs:
   provider-webhook-inbox-policy:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -45,7 +61,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run provider webhook inbox lifecycle tests
-        run: node --test frontend/src/providerWebhookInboxLifecycle.test.mjs server/developerWebhookDeliveryLifecyclePolicy.test.mjs server/developerWebhookDeliveryWorker.test.mjs
+      - name: Test replay identity, atomic claim service and delivery lifecycle
+        run: >-
+          node --test
+          server/developerWebhookReplayClaimPolicy.test.mjs
+          server/developerWebhookReplayClaimService.test.mjs
+          server/developerWebhookDeliveryLifecyclePolicy.test.mjs
+          server/developerWebhookDeliveryWorker.test.mjs
+          frontend/src/providerWebhookInboxLifecycle.test.mjs
+      - name: Test shared tenant transaction and scope dependencies
+        run: node --test server/tenantMutationTransaction.test.mjs server/tenantScope.test.mjs
       - name: Test plain-data contract dependency used by provider inbox
         run: node --test frontend/src/plainDataContract.test.mjs
