@@ -1,6 +1,8 @@
 import { areAccountsBlockedByRecords } from "./memberBlockPolicy.mjs";
 
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
+const BLOCK_ACCESS_QUERY_MAX_TIME_MS = 10_000;
+const BLOCK_ACCESS_QUERY_MAX_RESULTS = 1;
 
 function snapshotInput(value) {
   try {
@@ -65,9 +67,23 @@ export async function assertMemberInteractionAllowed(input, dependencies) {
   let records;
   try {
     let query = dependencies.Block.find(filter);
-    if (query && typeof query.select === "function") query = query.select("tenantId blockerId blockedAccountId");
-    if (query && typeof query.lean === "function") query = query.lean();
-    records = await query;
+    if (!query || typeof query.limit !== "function" || typeof query.maxTimeMS !== "function" ||
+        typeof query.select !== "function" || typeof query.lean !== "function") {
+      throw new TypeError("MEMBER_SAFETY_ACCESS_QUERY_ADAPTER_INVALID");
+    }
+    query = query.limit(BLOCK_ACCESS_QUERY_MAX_RESULTS);
+    if (!query || typeof query.maxTimeMS !== "function") {
+      throw new TypeError("MEMBER_SAFETY_ACCESS_QUERY_ADAPTER_INVALID");
+    }
+    query = query.maxTimeMS(BLOCK_ACCESS_QUERY_MAX_TIME_MS);
+    if (!query || typeof query.select !== "function") {
+      throw new TypeError("MEMBER_SAFETY_ACCESS_QUERY_ADAPTER_INVALID");
+    }
+    query = query.select("tenantId blockerId blockedAccountId");
+    if (!query || typeof query.lean !== "function") {
+      throw new TypeError("MEMBER_SAFETY_ACCESS_QUERY_ADAPTER_INVALID");
+    }
+    records = await query.lean();
   } catch {
     throw new Error("MEMBER_SAFETY_ACCESS_CHECK_UNAVAILABLE");
   }
