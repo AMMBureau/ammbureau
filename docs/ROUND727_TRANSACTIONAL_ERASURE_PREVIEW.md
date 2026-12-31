@@ -1,6 +1,6 @@
 # Round727 — Transactional data-rights erasure preview service
 
-- Status: implementation candidate; required CI and replica-set acceptance pending.
+- Status at Round727 creation: implementation candidate; service CI coverage is now present; MongoDB replica-set/runtime acceptance remains pending.
 - Service: `server/dataRightsErasurePreviewService.mjs`
 - Tests: `server/dataRightsErasurePreviewService.test.mjs`
 
@@ -17,3 +17,8 @@ Caller-supplied inventory is rejected. The preview remains non-executable: polic
 5. Keep export/erasure executors disabled until retention automation, backup propagation, append-only receipts and recovery controls are separately implemented and accepted.
 
 This service is a durable preview workflow increment, not a data-erasure executor or proof of end-to-end privacy compliance. Production remains NO-GO pending the wider build, security, runtime and staging gates.
+
+
+## Round823 current-status reconciliation — 30 December 2026
+
+The service and test suite are present in canonical main and included in the audit/data-rights CI workflow alongside tenant transaction/scope and legal-hold/preview-only policy tests. CI uses in-memory transaction harnesses; no MongoDB replica-set/write-concern acceptance is claimed. The service remains a preview planner only: no export, deletion, anonymization, backup purge, legal-hold release or completion receipt is enabled. Authenticated route composition, complete inventory provider, legal/privacy review and production acceptance remain open.

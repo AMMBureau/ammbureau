@@ -200,3 +200,10 @@ Added the injected MAC secret-injection service, composing reference/approval po
 ## Round822 — public-channel links and Metricool privacy audit (30 December 2026)
 
 Reviewed all 24 public HTML pages for development-stage disclosures and misleading operational/financial claims. Corrected the owner-supplied Telegram channel URL variant, added the Telegram community and YouTube links to public destinations, normalized TikTok links and redacted the Metricool account-owner email. Added a documentation CI validator for disclosure/link consistency and email redaction. External invite destinations remain owner-supplied and not independently verified; no bot credentials were accessed or published. See [Round822](./ROUND822_PUBLIC_CHANNEL_LINK_AND_METRICOOL_PRIVACY_AUDIT_2026-12-30.md).
+
+
+---
+
+## Round823 — data-rights and erasure documentation status reconciliation (30 December 2026)
+
+Corrected stale status in Rounds716/723/727. The data-rights request service and erasure-preview service exist in main and are included in CI; selected request transitions atomically commit domain, audit and subject notification outbox. Erasure remains preview-only; in-memory CI is not replica-set acceptance. Authenticated routes/workers, live notification delivery, export/erasure execution, backup propagation and legal/privacy acceptance remain open. See [Round823](./ROUND823_DATA_RIGHTS_AND_ERASURE_DOCUMENTATION_STATUS_RECONCILIATION_2026-12-30.md).
