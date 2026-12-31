@@ -139,3 +139,36 @@ try {
 }
 
 echo "AMMB Connect multisite per-site settings isolation checks passed.\n";
+
+/* Verify network uninstall clears the plugin option on every site and preserves unrelated options. */
+$sentinel_name = 'ammb_connect_multisite_uninstall_sentinel';
+foreach ( array( $site_one, $site_two ) as $site_id ) {
+	$with_blog(
+		$site_id,
+		function () use ( $option_name, $sentinel_name ) {
+			update_option( $option_name, array( 'portal_url' => 'https://portal-one.ammb.example/members' ) );
+			update_option( $sentinel_name, 'preserve-this-site-option' );
+		}
+	);
+}
+
+if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+	define( 'WP_UNINSTALL_PLUGIN', true );
+}
+require dirname( __DIR__ ) . '/ammb-connect/uninstall.php';
+
+foreach ( array( $site_one, $site_two ) as $site_id ) {
+	$with_blog(
+		$site_id,
+		function () use ( $option_name, $sentinel_name ) {
+			if ( false !== get_option( $option_name, false ) ) {
+				throw new RuntimeException( 'AMMB uninstall left its per-site configuration behind.' );
+			}
+			if ( 'preserve-this-site-option' !== get_option( $sentinel_name, false ) ) {
+				throw new RuntimeException( 'AMMB uninstall removed an unrelated per-site option.' );
+			}
+			delete_option( $sentinel_name );
+		}
+	);
+}
+
