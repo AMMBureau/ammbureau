@@ -35,6 +35,7 @@ function harness(seed = [], { commitFailure = false } = {}) {
     }
     static findOne(filter) {
       return {
+        session: async () => null,
         maxTimeMS(value) {
           queryBounds.push(value);
           return {
