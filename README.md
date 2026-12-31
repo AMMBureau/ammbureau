@@ -1,3 +1,17 @@
+## Round825 — current engineering and documentation status — 31 December 2026
+
+This current-status addendum supersedes older dated status summaries below only where explicitly stated. Historical records remain preserved.
+
+- **Frontend:** PR #1100 merged mobile touch-target and 320px navigation hardening. Exact-head frontend build/tests, navigation tests, tenant/privacy contracts, recovery documentation and artifact-integrity checks passed. This is preview-shell responsive hardening, not browser/device matrix or authenticated journey acceptance.
+- **Backend:** PR #1099 merged snapshot reads, majority write concern and primary read preference into the shared tenant mutation transaction. Post-merge policy workflows passed; full mutation-handler adoption, DB least privilege and real MongoDB replica-set failure injection remain outstanding.
+- **Documentation:** Round825 exact-head documentation workflow passed on commit `029b42d42e95eeed0054ca36f6018b3a2873fc21`: 691/691 catalogue entries, 717 text files, 972 repository-relative link candidates, zero unresolved links, zero high-confidence credential-pattern findings, 24 public pages and four official-link destinations. Subsequent metadata/report updates are undergoing their own latest-main workflow run.
+- **Whole ecosystem:** frontend remains a preview, backend is a set of partial policy/model/service foundations, and complete authenticated application composition is not established. MAC/MAD, FMP, Developer Platform, WordPress/WooCommerce, privacy execution, jurisdiction enforcement, Telegram activation and historical source recovery remain partial or blocked.
+- **Requirements and release:** all 97 original requirements remain UNVERIFIED — NOT ACCEPTED unless individually promoted by new evidence. Production remains **NO-GO**.
+
+Evidence: [PR #1100](https://github.com/AMMBureau/ammbureau/pull/1100), [PR #1099](https://github.com/AMMBureau/ammbureau/pull/1099), [Round825 report](docs/ROUND825_MOBILE_RESPONSIVE_AND_DOCUMENTATION_SEMANTIC_AUDIT_2026-12-31.md), [engineering checkpoint issue #91](https://github.com/AMMBureau/ammbureau/issues/91).
+
+---
+
 ## Round824 — documentation corpus link triage and scan hardening — 30 December 2026
 
 The first whole-corpus scan reported seven unresolved local-link warnings. Triage found four real broken-link occurrences across three path-error patterns, plus three false positives: two references to an existing Round117 document used an extra docs/ prefix; a Round412 reference named a non-existent file instead of the actual Round412 research refresh; a recovery checksum link omitted the “-rebuilt” suffix; two links were source-path references inside a historical patch payload; and one was the dynamic “$2” placeholder in the generated HTML portal. The three real links are corrected. The scanner still secret-scans patch/portal content but excludes patch payloads and the generated portal from local-link resolution. The first corrected run confirmed 716 text files scanned and zero high-confidence credential matches; however, a counter defect reported zero checked links because it counted only unresolved targets. Round824 corrects the counter to count every repository-relative candidate, including valid links. Exact-head revalidation of that correction is pending.
