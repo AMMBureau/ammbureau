@@ -10,6 +10,7 @@ function harness({ existing = null, authorized = true, target = true, commitFail
   const events = [];
   const blocks = [];
   const audits = [];
+  const queryBounds = [];
   const session = {
     async withTransaction(callback) {
       const blockCount = blocks.length;
@@ -41,12 +42,18 @@ function harness({ existing = null, authorized = true, target = true, commitFail
     NotificationOutbox: { async create() { throw new Error("no notification expected"); } },
     Account: { findOne(filter) {
       assert.deepEqual(filter, { _id: targetAccountId, tenantId: tenantScope.tenantId, active: true });
-      return { select() { return { session: async () => target ? { _id: targetAccountId } : null }; } };
+      return { select() { return { maxTimeMS(value) {
+        queryBounds.push(value);
+        return { session: async () => target ? { _id: targetAccountId } : null };
+      } }; } };
     } },
     Block: {
       findOne(filter) {
         assert.deepEqual(filter, { tenantId: tenantScope.tenantId, blockerId: actorId, blockedAccountId: targetAccountId });
-        return { session: async () => existing };
+        return { maxTimeMS(value) {
+          queryBounds.push(value);
+          return { session: async () => existing };
+        } };
       },
       async create(rows, options) {
         assert.equal(options.session, session);
@@ -64,21 +71,34 @@ function harness({ existing = null, authorized = true, target = true, commitFail
       return authorized;
     },
   };
-  return { deps, events, session, blocks, audits };
+  return { deps, events, session, blocks, audits, queryBounds };
 }
 const input = (operation, extra = {}) => ({
   tenantScope, actorId, targetAccountId, operation, ...extra,
 });
 
 test("creates a tenant-scoped block and audit entry in one transaction", async () => {
-  const { deps, events, session } = harness();
+  const { deps, events, session, queryBounds } = harness();
   const result = await setMemberSafetyBlock(input("block"), deps);
+  assert.deepEqual(queryBounds, [10_000, 10_000]);
   assert.equal(result.blocked, true);
   assert.equal(result.changed, true);
   assert.equal(result.version, 0);
   assert.ok(events.includes("block:create"));
   assert.ok(events.includes("audit"));
   assert.deepEqual(events.slice(-3), ["audit", "transaction:commit", "session:end"]);
+});
+
+test("fails closed when the block query adapter cannot enforce maxTimeMS", async () => {
+  const h = harness();
+  h.deps.Account.findOne = () => ({ select: () => ({ session: async () => ({ _id: targetAccountId }) }) });
+  await assert.rejects(() => setMemberSafetyBlock(input("block"), h.deps),
+    /MEMBER_SAFETY_BLOCK_TARGET_QUERY_INVALID/);
+  assert.equal(h.blocks.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(!h.events.includes("block:create"));
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.events.at(-1), "session:end");
 });
 
 test("does not report a block or retain block/audit writes when transaction commit fails", async () => {
@@ -94,8 +114,9 @@ test("does not report a block or retain block/audit writes when transaction comm
 });
 
 test("idempotent block request does not create a duplicate record", async () => {
-  const { deps, events } = harness({ existing: { _id: "existing", version: 0 } });
+  const { deps, events, queryBounds } = harness({ existing: { _id: "existing", version: 0 } });
   const result = await setMemberSafetyBlock(input("block"), deps);
+  assert.deepEqual(queryBounds, [10_000, 10_000]);
   assert.equal(result.changed, false);
   assert.ok(!events.includes("block:create"));
 });
@@ -104,8 +125,9 @@ test("unblocks only the expected version of the actor's own directed block", asy
   const existing = { _id: "existing", version: 4, async deleteOne({ session }) {
     assert.ok(session);
   } };
-  const { deps } = harness({ existing });
+  const { deps, queryBounds } = harness({ existing });
   const result = await setMemberSafetyBlock(input("unblock", { expectedVersion: 4 }), deps);
+  assert.deepEqual(queryBounds, [10_000]);
   assert.equal(result.blocked, false);
   assert.equal(result.changed, true);
 });
