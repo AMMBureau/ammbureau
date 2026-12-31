@@ -1,6 +1,16 @@
 /* Read-only preflight and explicitly gated rollout for active-request uniqueness. This dependency-free module accepts a connected MongoDB Db-like object. It is intentionally not wired to application startup because the complete server/bootstrap is not integrated on canonical main. */
 
 export const ACTIVE_REQUEST_INDEX_CONFIRMATION = 'AMMB_ACTIVE_REQUEST_UNIQUE_INDEXES_V1';
+const PREFLIGHT_QUERY_MAX_TIME_MS = 10_000;
+
+async function executeBoundedAggregation(collection, pipeline) {
+  const cursor = collection.aggregate(pipeline);
+  if (!cursor || typeof cursor.maxTimeMS !== 'function' || typeof cursor.toArray !== 'function') {
+    throw new TypeError('Active-request preflight requires a bounded aggregation cursor.');
+  }
+  return cursor.maxTimeMS(PREFLIGHT_QUERY_MAX_TIME_MS).toArray();
+}
+
 
 const ACTIVE_STATUSES = Object.freeze([
   Object.freeze({ status: 'pending' }),
@@ -71,8 +81,8 @@ export async function preflightActiveRequestIndexes(db) {
   for (const spec of ACTIVE_REQUEST_INDEX_SPECS) {
     const collection = db.collection(spec.collection);
     if (!collection || typeof collection.aggregate !== 'function') throw new TypeError(`Collection ${spec.collection} does not support aggregate().`);
-    const rows = await collection.aggregate(duplicatePipeline(spec)).toArray();
-    const invalidRows = await collection.aggregate(invalidIdentityPipeline(spec)).toArray();
+    const rows = await executeBoundedAggregation(collection, duplicatePipeline(spec));
+    const invalidRows = await executeBoundedAggregation(collection, invalidIdentityPipeline(spec));
     const invalidIdentityCount = Number(invalidRows[0]?.invalidCount ?? 0);
     results.push(Object.freeze({
       collection: spec.collection,
