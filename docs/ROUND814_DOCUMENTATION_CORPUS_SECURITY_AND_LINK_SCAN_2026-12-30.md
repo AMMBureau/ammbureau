@@ -23,3 +23,9 @@ The scan runs in GitHub Actions on this pull request and on future documentation
 ## Scope and release
 
 This is a documentation-security and link-integrity control only. It does not certify the factual correctness of historical reports, legal instruments, runtime behavior or production readiness. AMMB remains in development; production remains **NO-GO**.
+
+## First exact-head CI result
+
+PR [#1084](https://github.com/AMMBureau/ammbureau/pull/1084) merged at `1d521cbf67c50e9adfc25a79596b399a51030a03`. The documentation-integrity workflow completed successfully on exact PR head `6546030b68d35d3ee0e11d5dc4eadca3e71e5ba6` ([run 52871708961](https://github.com/AMMBureau/ammbureau/actions/runs/52871708961)). Both the catalogue validator and the full-corpus scanner steps completed successfully.
+
+The corpus contained 708 text files under `docs/` at scan time. The high-confidence credential scanner reported no matches; any such match would fail the job. The local-link scan is warning-only and writes its unresolved-link count and examples to the Actions step summary. That summary body was not available through the repository check metadata used for this audit, so this report deliberately does not assert a zero or nonzero broken-link count. Historical local-link warnings remain to be reviewed from the workflow summary.
