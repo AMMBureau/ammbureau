@@ -1,9 +1,21 @@
 # AMMBureau Documentation Audit Register
 
-**Audit snapshot:** 2 December 2026  
+**Audit snapshot:** 31 December 2026 (Round825 addendum; original baseline retained below)  
 **Repository:** https://github.com/AMMBureau/ammbureau  
 **Branch checked:** `main`  
 **Purpose:** Track source-document coverage, evidence hierarchy, contradictions, and follow-up needed to maintain a single truthful project record.
+
+
+## Round825 current-source and coverage addendum — 31 December 2026
+
+The original 2 December coverage statements below remain the baseline description of the audit register and its known limitations. Current canonical-main documentation evidence is tracked in [Round825](./ROUND825_MOBILE_RESPONSIVE_AND_DOCUMENTATION_SEMANTIC_AUDIT_2026-12-31.md).
+
+- The searchable docs catalogue contains 691 unique eligible files; the latest completed exact-head corpus scan (commit `029b42d42e95eeed0054ca36f6018b3a2873fc21`) scanned 717 text files and checked 972 repository-relative link candidates, with zero unresolved links and zero high-confidence credential-pattern matches.
+- The public-documentation validator checked 24 pages and four official-link destinations, including development disclosures and repository-side privacy redaction checks.
+- A focused semantic reconciliation reviewed the latest high-impact Round820–824 status reports, current catalogue/index entry points, scanner scripts and source-boundary report. It corrected current status in Round825 but does not claim that every one of the 717 text files, every page of every archive or every legal statement has received human line-by-line review.
+- Historical archives still require member-level inventory, SHA-256 verification, duplicate/content comparison and explicit supersession mapping. Dated reports must remain historical evidence unless a newer report explicitly supersedes their current-status claims.
+- The 97 original requirements remain UNVERIFIED — NOT ACCEPTED until each requirement has canonical source, reproducible test and acceptance evidence. Production remains NO-GO.
+
 
 ## 1. Audit scope and coverage statement
 
