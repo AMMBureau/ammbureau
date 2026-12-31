@@ -63,6 +63,10 @@ body,#root{min-width:0;max-width:100%;overflow-x:clip}
 .stat-card,.panel{min-width:0;overflow-wrap:anywhere}
 .country-toolbar,.country-search,.country-list{min-width:0;max-width:100%}
 .country-search input{min-width:0}
+@media(max-width:760px){
+ .topbar{height:auto;min-height:64px;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ .content{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+}
 @media(max-width:520px){
  .topbar{gap:6px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
  .top-left,.top-actions{gap:4px}
