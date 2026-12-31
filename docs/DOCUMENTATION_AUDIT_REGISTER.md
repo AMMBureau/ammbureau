@@ -207,3 +207,10 @@ Reviewed all 24 public HTML pages for development-stage disclosures and misleadi
 ## Round823 — data-rights and erasure documentation status reconciliation (30 December 2026)
 
 Corrected stale status in Rounds716/723/727. The data-rights request service and erasure-preview service exist in main and are included in CI; selected request transitions atomically commit domain, audit and subject notification outbox. Erasure remains preview-only; in-memory CI is not replica-set acceptance. Authenticated routes/workers, live notification delivery, export/erasure execution, backup propagation and legal/privacy acceptance remain open. See [Round823](./ROUND823_DATA_RIGHTS_AND_ERASURE_DOCUMENTATION_STATUS_RECONCILIATION_2026-12-30.md).
+
+
+---
+
+## Round824 — documentation corpus link triage and scan hardening (30 December 2026)
+
+Triaged the first corpus scan's seven unresolved-link warnings: corrected two Round117 relative paths, the Round442 Round412 filename and the Round20 rebuilt checksum path; excluded historical patch payloads and the generated portal's dynamic $2 placeholder from local-link resolution while retaining secret scanning. Exact-head CI revalidation is pending. See [Round824](./ROUND824_DOCUMENTATION_CORPUS_LINK_TRIAGE_AND_SCAN_HARDENING_2026-12-30.md).

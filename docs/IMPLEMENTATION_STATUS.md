@@ -1,3 +1,12 @@
+# Round824 — documentation corpus link triage and scan hardening — 30 December 2026
+
+- Triaged seven unresolved local-link warnings from the first whole-corpus scan: three actual path errors corrected; two historical patch-payload path strings and one generated portal `$2` placeholder excluded from link resolution.
+- Patch payloads and the generated HTML portal remain included in secret scanning; actual Markdown/HTML documentation links continue to be resolved against the repository tree.
+- Exact-head CI revalidation is pending; zero unresolved links will be claimed only after the new scan passes.
+- See [Round824](./ROUND824_DOCUMENTATION_CORPUS_LINK_TRIAGE_AND_SCAN_HARDENING_2026-12-30.md).
+
+---
+
 # Round823 — data-rights and erasure documentation status reconciliation — 30 December 2026
 
 - Corrected stale Round716/723/727 status wording: current data-rights request and erasure-preview services exist and their suites are included in audit/data-rights CI.
@@ -624,7 +633,7 @@ See [Round290 global ecosystem research and implementation audit](./ROUND290_GLO
 
 ## Latest operational status matrix — Round117 (9 December 2026)
 
-- [Round117 operational status matrix](docs/ROUND117_OPERATIONAL_STATUS_MATRIX_2026-12-09.md) classifies components as FULLY OPERATIONAL, PARTIALLY OPERATIONAL, NOT OPERATIONAL, or BLOCKED / NOT VERIFIED.
+- [Round117 operational status matrix](./ROUND117_OPERATIONAL_STATUS_MATRIX_2026-12-09.md) classifies components as FULLY OPERATIONAL, PARTIALLY OPERATIONAL, NOT OPERATIONAL, or BLOCKED / NOT VERIFIED.
 - Repository documentation/recovery governance and its documentation-only CI are operational. **No application feature is certified fully operational on canonical main.**
 - Candidate-only implementation evidence is explicitly separated from live application operation. Round74/76 MAC reports exist, but exact patch payloads remain unavailable for independent replay.
 - Application source remains absent from canonical main; clean dependency installation/build, MongoDB/API runtime, browser E2E, security/privacy and production release gates remain blocked or unverified. **Production remains NO-GO; 0/97 requirements are production-certified.**

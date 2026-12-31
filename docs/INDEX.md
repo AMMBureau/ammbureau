@@ -1,3 +1,4 @@
+- [Round824 documentation corpus link triage and scan hardening](./ROUND824_DOCUMENTATION_CORPUS_LINK_TRIAGE_AND_SCAN_HARDENING_2026-12-30.md) — repairs three real relative-link errors and excludes two non-document link false-positive sources from link resolution while retaining security scanning.
 - [Round823 data-rights and erasure documentation status reconciliation](./ROUND823_DATA_RIGHTS_AND_ERASURE_DOCUMENTATION_STATUS_RECONCILIATION_2026-12-30.md) — corrects stale CI/transaction status in Rounds716/723/727 while preserving preview-only and unmounted-route boundaries.
 - [Round822 public-channel link and Metricool privacy audit](./ROUND822_PUBLIC_CHANNEL_LINK_AND_METRICOOL_PRIVACY_AUDIT_2026-12-30.md) — corrects owner-supplied social links, redacts the Metricool owner email and adds CI validation for public disclosures/links.
 - [Round821 MAC approved secret injection service foundation](./ROUND821_MAC_APPROVED_SECRET_INJECTION_SERVICE_FOUNDATION_2026-12-30.md) — adds one-time dual-approved, tenant/workload-bound secret injection with a two-transaction receipt saga; injected/unmounted foundation only.
@@ -672,7 +673,7 @@ The country preference control now explicitly labels its selections as an in-bro
 
 ## Latest operational status matrix — Round117 (9 December 2026)
 
-- [Round117 operational status matrix](docs/ROUND117_OPERATIONAL_STATUS_MATRIX_2026-12-09.md) classifies components as FULLY OPERATIONAL, PARTIALLY OPERATIONAL, NOT OPERATIONAL, or BLOCKED / NOT VERIFIED.
+- [Round117 operational status matrix](./ROUND117_OPERATIONAL_STATUS_MATRIX_2026-12-09.md) classifies components as FULLY OPERATIONAL, PARTIALLY OPERATIONAL, NOT OPERATIONAL, or BLOCKED / NOT VERIFIED.
 - Repository documentation/recovery governance and its documentation-only CI are operational. **No application feature is certified fully operational on canonical main.**
 - Candidate-only implementation evidence is explicitly separated from live application operation. Round74/76 MAC reports exist, but exact patch payloads remain unavailable for independent replay.
 - Application source remains absent from canonical main; clean dependency installation/build, MongoDB/API runtime, browser E2E, security/privacy and production release gates remain blocked or unverified. **Production remains NO-GO; 0/97 requirements are production-certified.**
@@ -775,7 +776,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 ## Round186 tenant demo-ownership write-path hardening (19 Dec 2026)
 - [Round186 — tenant demo-ownership write-path hardening](./ROUND186_TENANT_DEMO_OWNERSHIP_WRITE_PATH_HARDENING_2026-12-19.md) — closes ordinary-tenant metadata spoofing through Mongoose document saves and insertMany.
 - [Round186 patch manifest](./ROUND186_PATCH_MANIFEST.json) and [exact source patch](../recovery/patches/ROUND186_TENANT_DEMO_OWNERSHIP_WRITE_PATH_HARDENING.patch) — records source hashes and replayable change.
-- Candidate archive checksum: [Round186 ZIP SHA-256](../recovery/artifacts/AMMB_round20_security_reconciliation_candidate_2026-12-19-round186.zip.sha256).
+- Candidate archive checksum: [Round186 ZIP SHA-256](../recovery/artifacts/AMMB_round20_security_reconciliation_candidate_2026-12-19-round186-rebuilt.zip.sha256).
 
 
 ## Current canonical source integration status — 19 Dec 2026
