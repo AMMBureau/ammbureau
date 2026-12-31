@@ -6,7 +6,18 @@
 - https://github.com/AMMBureau/ammbureau
 - Application-source recovery candidates are isolated and are not represented as integrated application source on `main`.
 
-## Latest frontend candidate: Round150
+## Latest documented frontend candidate state: Round163 (11 December 2026)
+
+- Source lineage: isolated Round23 candidate, parent archive SHA-256 `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`.
+- Round161 hash-identified package: `AMMB_Frontend_Round161_Candidate.zip`, SHA-256 `69e8d6a80c77fdafcd08edaacd4234caa33095507c47f4bbbbfde1942f88d1f8`, 18 files; candidate offline suite 250 passed, 0 failed.
+- Round162 follow-on: role-visible navigation guard, accessible navigation landmark and live status announcement; focused shell tests 8 passed. No full backend/offline suite claimed.
+- Round163 follow-on: AbortController cancellation of stale workspace/account requests; focused shell tests 9 passed. No full-stack suite claimed.
+- The Round161 ZIP is the last separately hash-identified package in this sequence; no separate Round162/163 combined archive hash is recorded. Do not attribute the Round161 ZIP hash to a later unverified package.
+- TypeScript/Vite build remains blocked by missing `vite/client` definitions; dependency lockfile/install, browser E2E, live API/database, tenant runtime and visual accessibility remain unverified.
+- This candidate is isolated and not integrated into canonical `main`. Main contains preview/contracts only; production remains **NO-GO**.
+
+## Historical frontend candidate: Round150
+
 - Extracted the MAC demo-data panel into `src/components/DemoDataPanel.tsx`.
 - Preserved both tenant Master Admin Console and Platform Admin mounts.
 - Updated demo-data safety tests to inspect the extracted component.

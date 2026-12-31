@@ -1,3 +1,12 @@
+# Round816 — recovery status and source-lineage ledger reconciliation — 30 December 2026
+
+- Corrected `docs/recovery/RECOVERY_STATUS.md`: Round163 is the latest documented isolated frontend candidate behavior; Round161 is the last separately hash-identified package. Round162/163 follow-on changes have no separately recorded combined archive hash.
+- Clarified original Round20 source archive SHA versus the separate recovered Round20 candidate ZIP SHA, and the Round23 parent relationship. Later comparison reports consistently use 114 shared / 48 identical / 66 divergent paths; Round83's alternative 111-path normalization remains a historical discrepancy.
+- Confirmed Round72–Round76 exact patch payloads and the separate 322-file Round68 archive remain unrecovered; Round118/Round123 CI verifies identity, not replay. All 97 requirements remain UNVERIFIED — NOT ACCEPTED.
+- Production remains **NO-GO**. See [Round816](./ROUND816_RECOVERY_STATUS_LEDGER_RECONCILIATION_2026-12-30.md).
+
+---
+
 # Round814 — documentation corpus security and link scan — 30 December 2026
 
 - Added `scripts/audit-docs-corpus.mjs` to scan every text file under `docs/`, including public HTML and standalone programme HTML, for high-confidence credential values and unresolved relative links.
