@@ -4,6 +4,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- Round843 records five merged backend query/aggregation deadline remediations across FMP, member profile, member safety and active-request preflight. Latest verified corpus scan (Round842 exact PR head): 734 text files, 708/708 catalogue entries, 1,012 local links, zero unresolved links and zero high-confidence secret-pattern findings.
 - Round842 records canonical-main post-merge validation: 733 text files, 707/707 eligible catalogue entries, 1,010 local links, zero unresolved links and zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated.
 - Round841 records the merged WooCommerce webhook receipt lookup deadlines; canonical-main post-merge checks are pending. The latest completed whole-corpus scan (Round840) covered 732 text files, 706/706 catalogue entries, 1,008 local links, zero unresolved links and zero high-confidence secret-pattern findings.
 - Round840 records the merged OAuth authorization-code and refresh-token lookup deadlines; canonical-main post-merge checks are pending. The latest completed whole-corpus scan remains Round839: 730 text files, 704/704 catalogue entries, 1,004 local links, zero unresolved links and zero high-confidence secret-pattern findings.
@@ -14,7 +15,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **708** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **709** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - **4.12 MiB** of indexed source content (4,317,814 bytes, approximately 4,217 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.

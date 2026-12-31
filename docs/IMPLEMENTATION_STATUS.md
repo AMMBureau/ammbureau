@@ -1,3 +1,13 @@
+# Round843 — Parallel backend query responsiveness and corpus audit — 31 December 2026
+
+PRs #1142–#1146 merged five independent backend query-bound remediations across FMP journal append/reversal, member profile, member safety block/access gate, and active-request index preflight. Each enforces a 10-second MongoDB server-side query/aggregation execution deadline, with a one-result cap on the bilateral block access gate. Exact-head policy, frontend, tenant/privacy and recovery checks passed. Full details and precise scope limitations: [Round843](./ROUND843_PARALLEL_BACKEND_QUERY_BOUNDS_AND_CORPUS_AUDIT_2026-12-31.md).
+
+A static review of 79 non-test server `.mjs` implementation modules identified the access-gate and preflight aggregation gaps, now remediated. This is not dynamic coverage of every route, integration or deployed runtime. Query deadlines do not bound complete HTTP requests, network/connection setup, external callbacks or full transaction duration.
+
+Latest verified documentation scan (Round842 exact PR head): 734 text files, 708/708 eligible catalogue entries, 1,012 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated. Automated checks are not a complete semantic/legal review of every historical document.
+
+Main branch protection remains disabled; all 97 security requirements remain UNVERIFIED — NOT ACCEPTED; complete authenticated runtime, physical-device acceptance and historical recovery lineage remain outstanding. Production remains NO-GO.
+
 # Round842 — Round841 post-merge corpus and recovery validation — 31 December 2026
 
 PR #1140 merged as `d5c70e86715f8d06011f3570b69b51c5d6a5bbdd`. Canonical-main documentation integrity run 52909341673 and recovery governance run 52909341646 passed. Whole-corpus results: 733 text files, 707/707 eligible catalogue entries, 1,010 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated; owner-supplied channel and Metricool privacy checks passed. See [Round842](./ROUND842_POSTMERGE_CORPUS_VALIDATION_2026-12-31.md).
