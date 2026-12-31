@@ -151,3 +151,10 @@ The recursive `main` tree at baseline `7fb8c631cab52ff9b6e9f46d36f1cd2a91d8937f`
 The pre-audit searchable catalogue had 668 entries and omitted 11 eligible Markdown files added in recent rounds. This was corrected, along with two stale byte-size fields and the README's contradictory 668/667 counts. A validator and dedicated workflow now enforce catalogue completeness, unique paths, file existence, size/extension agreement and README count. The current public pages were retrieved and triaged; the home, services, roadmap, financial-transparency, privacy, safeguarding, verification, Wali/family, FAQ, participation, partner and trust pages were reviewed in detail. The privacy notice and terms remain drafts, and the financial-transparency page makes no solicitation or return promise.
 
 This update supersedes the inventory snapshot above for current repository counts. The original 2 December findings and historical statements are retained as historical evidence. The semantic review of every historical round report, recovery manifest and archived handoff remains in progress; do not mark it complete until each file has been reconciled against source, CI and issue evidence. See [Round812 whole-ecosystem documentation audit](./ROUND812_WHOLE_ECOSYSTEM_DOCUMENTATION_AUDIT_2026-12-30.md).
+
+
+---
+
+## Round814 — full documentation corpus security and link scan (30 December 2026)
+
+Added `scripts/audit-docs-corpus.mjs` and wired it into the documentation integrity workflow. The scanner reads all text files under `docs/`, including public pages and standalone HTML, detects high-confidence credential-value patterns without printing matched values, and checks relative Markdown/HTML links. Credential matches fail CI; unresolved links are warning-only and must be triaged before any bulk repair. First-run results are determined by the exact-head workflow and must be recorded only after completion.
