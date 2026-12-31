@@ -1,3 +1,5 @@
+- [Round836 data-rights query deadlines and parallel engineering checkpoint](./ROUND836_DATA_RIGHTS_QUERY_DEADLINES_AND_PARALLEL_ENGINEERING_CHECKPOINT_2026-12-31.md) — records PR #1130, exact-head validation, query deadline scope, current release blockers and parallel workstreams.
+
 - [Round835 FMP MongoDB query deadline and post-merge acceptance](./ROUND835_FMP_MONGODB_QUERY_DEADLINE_AND_POSTMERGE_ACCEPTANCE_2026-12-31.md) — records PR #1127, query execution bounds and exact-head CI evidence.
 
 - [Round834 mobile and transaction responsiveness audit](./ROUND834_MOBILE_AND_TRANSACTION_RESPONSIVENESS_AUDIT_2026-12-31.md) — records PR #1123 mobile drawer background-scroll lock, PR #1125 tenant transaction commit deadline, exact-head CI evidence and release/governance boundaries.
