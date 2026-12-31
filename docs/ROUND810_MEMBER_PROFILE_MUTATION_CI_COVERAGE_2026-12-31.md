@@ -21,7 +21,7 @@ The workflow is a CI coverage improvement, not evidence that the service is moun
 ## Parallel programme status
 
 - Round809 provider webhook replay-claim CI coverage: merged as PR #1079; exact-head checks passed. Merge commit: `173b6a58708e99a89b881195baf804a84fdaab37`.
-- Round810 member profile mutation CI coverage: submitted as a separate pull request; exact-head CI and merge verification pending.
+- Round810 member profile mutation CI coverage: merged as PR #1080 at `73ecf4fef4c802c27187f8da8365707c5caffcf2`; all required exact-head checks passed.
 - FMP workflow inspection: journal recording and synthetic ROI snapshot service tests plus shared tenant transaction/scope suites are already in the FMP workflow. No duplicate workflow expansion was made.
 - Production remains NO-GO pending authenticated runtime integration, database acceptance, legal/safeguarding review, source recovery reconciliation and release gates.
 
