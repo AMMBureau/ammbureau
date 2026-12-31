@@ -25,6 +25,7 @@ function harness(seed = [], { commitFailure = false } = {}) {
   const audits = [];
   const notifications = [];
   const sessionEvents = [];
+  const queryBounds = [];
   class FinanceJournal {
     constructor(value) { Object.assign(this, value); }
     async save({ session }) {
@@ -34,16 +35,22 @@ function harness(seed = [], { commitFailure = false } = {}) {
     }
     static findOne(filter) {
       return {
-        session: async session => {
-          assert.equal(session.active, true);
-          return journals.find(item =>
-            item.tenantId === filter.tenantId &&
-            (filter.idempotencyKey !== undefined
-              ? item.idempotencyKey === filter.idempotencyKey
-              : filter.reversalOfJournalId !== undefined
-                ? item.reversalOfJournalId === filter.reversalOfJournalId
-                : item.journalId === filter.journalId)
-          ) ?? null;
+        session: async () => null,
+        maxTimeMS(value) {
+          queryBounds.push(value);
+          return {
+            session: async session => {
+              assert.equal(session.active, true);
+              return journals.find(item =>
+                item.tenantId === filter.tenantId &&
+                (filter.idempotencyKey !== undefined
+                  ? item.idempotencyKey === filter.idempotencyKey
+                  : filter.reversalOfJournalId !== undefined
+                    ? item.reversalOfJournalId === filter.reversalOfJournalId
+                    : item.journalId === filter.journalId)
+              ) ?? null;
+            },
+          };
         },
       };
     }
@@ -111,12 +118,13 @@ function harness(seed = [], { commitFailure = false } = {}) {
       return true;
     },
   };
-  return { dependencies, journals, audits, notifications, sessionEvents };
+  return { dependencies, journals, audits, notifications, sessionEvents, queryBounds };
 }
 
 test("appends a balanced immutable shadow journal and audit event transactionally", async () => {
   const h = harness();
   const result = await appendShadowFinanceJournal(input(), h.dependencies);
+  assert.deepEqual(h.queryBounds, [10_000]);
   assert.equal(result.created, true);
   assert.equal(result.idempotentReplay, false);
   assert.equal(result.ledgerMode, "shadow");
@@ -143,6 +151,7 @@ test("replays the same tenant idempotency key without creating a second journal"
   assert.equal(second.payloadHash, first.payloadHash);
   assert.equal(h.journals.length, 1);
   assert.equal(h.audits.length, 2);
+  assert.deepEqual(h.queryBounds, [10_000, 10_000]);
 });
 
 test("rejects idempotency-key reuse with a different canonical payload", async () => {
@@ -173,6 +182,40 @@ test("scopes idempotency lookup to the tenant and canonicalizes line order", asy
   assert.equal(first.payloadHash, second.payloadHash);
   assert.equal(second.idempotentReplay, true);
   assert.equal(h.journals.length, 1);
+});
+
+test("bounds all reversal lookups with the exact server-side deadline", async () => {
+  const original = {
+    tenantId: TENANT_ID,
+    journalId: "journal-bounded-original",
+    currency: "EUR",
+    lines: [
+      { accountCode: "cash", fundClass: "unrestricted", side: "debit", amountMinor: 1200 },
+      { accountCode: "revenue", fundClass: "unrestricted", side: "credit", amountMinor: 1200 },
+    ],
+  };
+  const h = harness([original]);
+  await appendShadowFinanceJournal(input({
+    journalId: "journal-bounded-reversal",
+    idempotencyKey: "finance-bounded-reversal",
+    reversalOfJournalId: original.journalId,
+    reasonCode: "duplicate-import",
+    lines: [
+      { accountCode: "cash", fundClass: "unrestricted", side: "credit", amountMinor: 1200 },
+      { accountCode: "revenue", fundClass: "unrestricted", side: "debit", amountMinor: 1200 },
+    ],
+  }), h.dependencies);
+  assert.deepEqual(h.queryBounds, [10_000, 10_000, 10_000]);
+});
+
+test("fails closed when a journal query adapter cannot enforce maxTimeMS", async () => {
+  const h = harness();
+  h.dependencies.FinanceJournal.findOne = () => ({ session: async () => null });
+  await assert.rejects(() => appendShadowFinanceJournal(input(), h.dependencies),
+    /FMP_JOURNAL_QUERY_ADAPTER_INVALID/);
+  assert.equal(h.journals.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.deepEqual(h.sessionEvents.slice(-2), ["abort", "end"]);
 });
 
 test("supports explicit reversal references and rejects malformed reversal metadata", async () => {
