@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   getDeveloperOAuthTokenPolicy,
+  hashDeveloperOAuthToken,
   isDeveloperOAuthTokenHash,
   mintDeveloperOAuthTokenPair,
 } from "./developerOAuthTokenCredentialPolicy.mjs";
@@ -67,4 +68,17 @@ test("policy makes raw-token storage, rotation and reuse-detection boundaries ex
   assert.equal(policy.refreshRotationRequired, true);
   assert.equal(policy.reuseDetectionRequired, true);
   assert.equal(policy.jwtSigningEnabled, false);
+});
+
+test("hashes raw access and refresh tokens with distinct domain-separated token formats", () => {
+  const access = "ammb_at_" + "A".repeat(43);
+  const refresh = "ammb_rt_" + "B".repeat(64);
+  const accessHash = hashDeveloperOAuthToken("access", access);
+  const refreshHash = hashDeveloperOAuthToken("refresh", refresh);
+  assert.match(accessHash, /^[a-f0-9]{64}$/);
+  assert.match(refreshHash, /^[a-f0-9]{64}$/);
+  assert.notEqual(accessHash, refreshHash);
+  assert.equal(isDeveloperOAuthTokenHash(refreshHash), true);
+  assert.throws(() => hashDeveloperOAuthToken("refresh", access), /OAUTH_TOKEN_HASH_INPUT_INVALID/);
+  assert.throws(() => hashDeveloperOAuthToken("access", "raw-token"), /OAUTH_TOKEN_HASH_INPUT_INVALID/);
 });
