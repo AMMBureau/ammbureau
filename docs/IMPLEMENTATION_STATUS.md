@@ -1,3 +1,12 @@
+# Round818 — FMP agreement lifecycle service foundation — 30 December 2026
+
+- Added `server/fmpAgreementLifecycleService.mjs`, composing the FMP transition policy with tenant-scoped read, optimistic compare-and-set, actor authorization, governance/signature/evidence verification and activation eligibility dependencies.
+- Audit events are committed through the shared tenant mutation transaction. Commit failure, unauthorized actor, CAS conflict, unverified governance/signature/evidence and accessor-backed inputs have service-level tests.
+- FMP workflow now runs the service tests and watches service/test paths. The injected service is not mounted: no Mongoose schema, authenticated route, evidence store or production composition is added.
+- No signing, fund acceptance, accounting posting or payout is activated. In-memory tests do not establish MongoDB runtime acceptance. Production remains **NO-GO**.
+
+---
+
 # Round816 — recovery status and source-lineage ledger reconciliation — 30 December 2026
 
 - Corrected `docs/recovery/RECOVERY_STATUS.md`: Round163 is the latest documented isolated frontend candidate behavior; Round161 is the last separately hash-identified package. Round162/163 follow-on changes have no separately recorded combined archive hash.
