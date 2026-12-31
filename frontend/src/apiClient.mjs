@@ -25,11 +25,18 @@ function createRequestDeadline(callerSignal, timeoutMs) {
   const controller = new AbortController();
   let timedOut = false;
   let rejectTimeout;
+  let rejectCallerAbort;
   const timeoutPromise = new Promise((_, reject) => { rejectTimeout = reject; });
-  // Attach a handler immediately: a timeout can occur while fetch is still
-  // pending, before the response-body stage begins racing this promise.
+  const callerAbortPromise = new Promise((_, reject) => { rejectCallerAbort = reject; });
+  // A timeout/cancellation can happen before fetch resolves headers. Attach
+  // handlers immediately so either rejection is always observed.
   timeoutPromise.catch(() => {});
-  const abortFromCaller = () => controller.abort(callerSignal?.reason);
+  callerAbortPromise.catch(() => {});
+  const abortFromCaller = () => {
+    const reason = callerSignal?.reason ?? new DOMException("The operation was aborted.", "AbortError");
+    controller.abort(reason);
+    rejectCallerAbort(reason);
+  };
   if (callerSignal?.aborted) abortFromCaller();
   else callerSignal?.addEventListener("abort", abortFromCaller, { once: true });
   const timer = setTimeout(() => {
@@ -40,6 +47,7 @@ function createRequestDeadline(callerSignal, timeoutMs) {
   return {
     signal: controller.signal,
     timeoutPromise,
+    callerAbortPromise,
     didTimeout: () => timedOut,
     cleanup: () => { clearTimeout(timer); callerSignal?.removeEventListener("abort", abortFromCaller); },
   };
@@ -275,7 +283,7 @@ export function createApiClient(options = {}) {
         // Race the entire transport, including response.json() body consumption.
         // Some Fetch-compatible adapters do not promptly reject a stalled body
         // read on abort, so relying on AbortSignal alone does not bound the wait.
-        return await Promise.race([operation, deadline.timeoutPromise]);
+        return await Promise.race([operation, deadline.timeoutPromise, deadline.callerAbortPromise]);
       } finally { deadline.cleanup(); }
     },
   });
