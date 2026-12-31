@@ -50,12 +50,12 @@ function harness({ auditFails = false, outboxFails = false, webhookOutboxFails =
 }
 
 test("uses snapshot reads and majority-acknowledged primary transaction commits", async () => {
-  const { deps, transactionOptions } = harness();
+  const h = harness();
   await commitTenantMutation({
     tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
     targetId: "member-123", mutate: async () => true,
-  }, deps);
-  assert.deepEqual(transactionOptions, {
+  }, h.deps);
+  assert.deepEqual(h.transactionOptions, {
     readConcern: { level: "snapshot" },
     writeConcern: { w: "majority" },
     readPreference: "primary",
