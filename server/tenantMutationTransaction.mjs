@@ -11,6 +11,9 @@ const AUDIT_TRANSACTION_OPTIONS = Object.freeze({
   readConcern: Object.freeze({ level: "snapshot" }),
   writeConcern: Object.freeze({ w: "majority" }),
   readPreference: "primary",
+  // Bound the server-side commit command. The driver still owns retry and
+  // uncertain-commit reconciliation; this does not bound callback operations.
+  maxCommitTimeMS: 10_000,
 });
 
 function plainRecord(value) {
