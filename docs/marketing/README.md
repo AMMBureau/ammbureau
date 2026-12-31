@@ -25,8 +25,9 @@ AMMB is currently in development. Public communications may describe the mission
 
 ## Official handles supplied by the project owner
 - Telegram community: https://t.me/+fS1X3SoQBOowNjM0
-- Telegram channel: https://t.me/+kD4NlSQotGUzMTM0
+- Telegram channel: https://t.me/+kD4NlSQotGUzMT
 - TikTok: https://www.tiktok.com/@africa.muslim.mar?lang=en
+- YouTube: https://www.youtube.com/@AFRICAMUSLIMMARRIAGEBUREA
 
 These links were supplied by the project owner; account ownership, public visibility and current availability have not been independently verified in this document.
 
