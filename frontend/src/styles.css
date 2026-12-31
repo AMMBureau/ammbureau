@@ -114,3 +114,6 @@ body,#root{min-width:0;max-width:100%;overflow-x:clip}
 
 /* Landscape/notched-device support for the fixed navigation drawer. */
 .sidebar{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+
+/* Prevent scroll chaining from the modal navigation drawer into the page behind it. */
+.sidebar{overscroll-behavior:contain}
