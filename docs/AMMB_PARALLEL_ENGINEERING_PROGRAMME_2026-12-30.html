@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AMMB parallel engineering programme, workstreams, sequencing, evidence and release gates.">
+<title>AMMB Parallel Engineering Programme — 30 December 2026</title>
+<style>
+:root{color-scheme:light;--ink:#17243b;--muted:#607089;--line:#dfe6ef;--paper:#fff;--bg:#f4f7fb;--navy:#172746;--blue:#3657a6;--teal:#087f78;--amber:#9a5b08;--red:#a12e38}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:32px 22px 70px}header{background:linear-gradient(120deg,#172746,#3657a6 65%,#7058b8);color:white;padding:34px;border-radius:20px}header p{max-width:850px;color:#e0e8ff}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0 12px}h2{font-size:23px;margin:34px 0 10px}h3{font-size:18px;margin:0 0 8px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:800;color:#d4deff}.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.meta span{border:1px solid #ffffff55;border-radius:99px;padding:5px 10px;font-size:12px}.notice{margin:22px 0;padding:16px 18px;background:#fff8e9;border:1px solid #f0d8a6;border-left:5px solid #c58a27;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 5px 18px #17243b08}.card p{margin:8px 0;color:var(--muted);font-size:14px}.tag{display:inline-block;font-size:11px;font-weight:750;border-radius:99px;padding:3px 8px;background:#edf1fb;color:#334d8c;margin:0 5px 5px 0}.tag.warn{background:#fff0d9;color:#89500a}.tag.stop{background:#ffeaec;color:#982c39}ul,ol{padding-left:22px}li{margin:5px 0}.small{color:var(--muted);font-size:13px}.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}th{background:#edf1f8;font-size:13px}td{font-size:14px}.gate{border-left:4px solid var(--teal);padding:12px 16px;background:white;margin:10px 0;border-radius:8px}.gate.block{border-color:var(--red)}a{color:#3155a2}footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}@media print{body{background:white}main{max-width:none;padding:0}header{background:#172746!important;print-color-adjust:exact}.card,.notice,.gate{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Canonical engineering work plan · repository record</div>
+<h1>AMMB Parallel Engineering Programme</h1>
+<p>Run the remaining planned modules, partial modules, integration work and operational controls as a coordinated, multi-workstream programme. This register establishes shared priorities, dependency boundaries, measurable acceptance gates and honest implementation status. It is not a declaration that unfinished runtime capabilities are complete.</p>
+<div class="meta"><span>Snapshot: 30 December 2026</span><span>Repository: AMMBureau/ammbureau</span><span>Programme: continuous / parallel</span><span>Production: NO-GO</span></div>
+</header>
+
+<div class="notice"><strong>Execution rule.</strong> Routine repository engineering is pre-authorized: inspect, implement bounded changes, test, repair CI, document, create/update PRs and merge when required checks and safeguards pass. Do not pause for approval on routine safe work. Do not bypass security, legal, privacy, financial, safeguarding, data-loss or production-release gates. If a capability requires unavailable credentials, external legal sign-off, live-provider access, destructive action, or a decision only the organization can make, build the safe preparatory path and record the precise blocker rather than claiming completion.</div>
+
+<h2>1. Verified starting position</h2>
+<ul>
+<li>The current repository contains substantial policy, service, test and workflow work across FMP, MAC/MAD, privacy/data rights, tenant isolation, Developer Platform, WooCommerce, notifications and cross-border transfer. Recent merged changes include transactional boundary regression coverage and CI fan-out.</li>
+<li>Round799 and adjacent recovery-status entries explicitly distinguish CI/dependency coverage from operational runtime completion. Passing unit/contract checks do not prove live database, provider, route, deployment or production readiness.</li>
+<li>Issue <a href="https://github.com/AMMBureau/ammbureau/issues/1068">#1068 — Operationalise the ecosystem-wide Autonomous Jurisdiction Policy Engine</a> is open and defines the shared policy control plane; its registry remains draft and is not legal clearance.</li>
+<li>Documentation portal PR <a href="https://github.com/AMMBureau/ammbureau/pull/1069">#1069</a> is open as a draft. It indexes 668 documentation files but does not yet convert every source record to HTML or deploy the portal publicly.</li>
+<li>Production remains <strong>NO-GO</strong> until application source/build integrity, security, runtime, staging, jurisdiction and operational acceptance gates are evidenced.</li>
+</ul>
+
+<h2>2. Parallel workstreams</h2>
+<div class="grid">
+<section class="card"><h3>A. Repository recovery, source integration and release foundation</h3><span class="tag warn">Critical dependency</span><p>Reconcile Round20 / Round23 / Iteration16 / Round68 and later recovery evidence; preserve provenance and security deltas; restore canonical application source and reproducible dependency installation.</p><ul><li>Produce immutable source/provenance manifests and deterministic replay checks.</li><li>Resolve branch/PR drift and repair CI path coverage.</li><li>Establish reproducible install, lint, typecheck, unit, integration and production build.</li><li>Keep release and deployment NO-GO until runtime/staging evidence exists.</li></ul></section>
+<section class="card"><h3>B. Jurisdiction and policy control plane</h3><span class="tag warn">Cross-ecosystem blocker</span><p>Operationalise issue #1068 as a shared policy decision and enforcement plane for every module, tenant, integration, transaction, data flow and autonomous agent.</p><ul><li>Typed jurisdiction context, provenance, confidence and conflict model.</li><li>Versioned, sourced, expiring and signed rule bundles.</li><li>Deterministic policy decision point plus mandatory policy enforcement points.</li><li>Fail closed / hold material actions on unknown jurisdiction, stale or unsigned rules, evaluation failure or unresolved conflict.</li><li>Market addenda, qualified local review, change monitoring, appeals and evidence.</li></ul></section>
+<section class="card"><h3>C. Identity, access, tenant and member lifecycle</h3><span class="tag">Parallel build</span><p>Complete authentication, authorization, tenant isolation and member lifecycle foundations.</p><ul><li>Registration, verification, MFA recovery, passkeys and account appeals.</li><li>Tenant-scoped authorization at every query and mutation boundary.</li><li>Member profile, consent, preferences, blocks and privacy controls.</li><li>Replica-set transaction, concurrency, abuse and cross-tenant negative tests.</li></ul></section>
+<section class="card"><h3>D. Discovery, matching and family workflows</h3><span class="tag">Product experience</span><p>Advance discovery, matching, introductions, Wali/family participation and member-facing dashboards.</p><ul><li>Complete global country/region catalogue and localization.</li><li>Consent-aware discovery and explainable eligibility constraints.</li><li>Introduction lifecycle, Wali permissions, revocation and audit.</li><li>Accessible responsive frontend and end-to-end member journey.</li></ul></section>
+<section class="card"><h3>E. Trust, verification, safety and moderation</h3><span class="tag">Safety critical</span><p>Complete verification, reports, moderation workspace, appeals and safeguarding workflows.</p><ul><li>Evidence handling, restricted access, retention and escalation.</li><li>Abuse reporting, blocking, moderation decisions and appeal review.</li><li>Human review for high-impact decisions; auditable reason codes.</li><li>Jurisdiction-specific safeguarding, age, privacy and reporting controls.</li></ul></section>
+<section class="card"><h3>F. Messaging, media and notifications</h3><span class="tag">Runtime incomplete</span><p>Build private communications and delivery workflows without exposing personal data or enabling unreviewed provider sends.</p><ul><li>Conversation authorization, consent, attachment scanning and retention.</li><li>Notification outbox, worker leasing, idempotency, retries and dead-letter recovery.</li><li>Provider adapters, delivery receipts, suppression and abuse throttles.</li><li>Live provider acceptance remains separate from in-memory tests.</li></ul></section>
+<section class="card"><h3>G. Community, chapters, events and services</h3><span class="tag">Planned / partial</span><p>Implement chapter administration, event lifecycle, community services and marketplace workflows.</p><ul><li>Chapter tenancy, role boundaries and delegated administration.</li><li>Event publishing, RSVP, capacity, cancellations and attendance controls.</li><li>Service listings, provider verification, disputes and consumer protections.</li><li>Moderation, jurisdiction and payment dependencies integrated by design.</li></ul></section>
+<section class="card"><h3>H. Finance, Monetization and Partnerships (FMP)</h3><span class="tag warn">Financial controls</span><p>Connect FMP CRM, packages, agreements, funding, revenue attribution, ledger, ROI, payouts, compliance, reporting and governance.</p><ul><li>Maintain shadow-ledger and synthetic-only boundaries until accepted.</li><li>Double-entry invariants, reconciliation, idempotency and period close.</li><li>ROI formula/version, source attribution, partner statements and disputes.</li><li>Wallet/bank payouts require legal classification, consent, sanctions/fraud controls, treasury approval and jurisdiction policy.</li></ul></section>
+<section class="card"><h3>I. MAC deployment control plane and MAD lifecycle</h3><span class="tag warn">Secrets / operations</span><p>Complete provider-independent deployment registry, vault contract, adapters, environment synchronization and maintenance/data lifecycle controls.</p><ul><li>Write-only secret provisioning, rotation, revocation, audit and least privilege.</li><li>Vercel, Namecheap, Bluehost and disconnected-provider capability/dry-run contracts.</li><li>Signed release manifests, environment drift detection, rollback and health checks.</li><li>MAD inventory, preview, approval, immutable receipts and guarded cleanup.</li></ul></section>
+<section class="card"><h3>J. Developer Platform, WordPress and WooCommerce</h3><span class="tag">Integration surface</span><p>Complete developer onboarding, app registration, OAuth, scopes, webhooks, SDK/docs, WordPress plugin and WooCommerce integration.</p><ul><li>Tenant/client binding, PKCE, hashed credentials, rotation and revocation.</li><li>Webhook payload bounds, signature verification, replay protection and delivery observability.</li><li>Plugin permission/consent model and compatibility matrix.</li><li>Live store/provider operations remain disabled until sandbox and production acceptance.</li></ul></section>
+<section class="card"><h3>K. Marketing, analytics and autonomous agent workspace</h3><span class="tag">Governed automation</span><p>Complete AMG campaign operations, measurement, agent task execution and cross-module automation.</p><ul><li>Consent-aware audience rules, campaign approvals and suppression lists.</li><li>Metricool and channel adapters with scoped permissions.</li><li>Agent identity, bounded tools, policy checks, approval thresholds and action receipts.</li><li>No autonomous bypass of legal, financial, safeguarding or data-rights controls.</li></ul></section>
+<section class="card"><h3>L. Privacy, audit, accessibility and localization</h3><span class="tag warn">Cross-cutting</span><p>Close data-rights and audit gaps while making the entire interface accessible and internationally usable.</p><ul><li>Access/export/erasure request lifecycle, legal holds and evidence receipts.</li><li>Erasure remains preview-only until executor, backup propagation and hold semantics pass.</li><li>Append-only audit, redaction, retention and tenant-scoped access.</li><li>WCAG-oriented keyboard, screen-reader, contrast, language and locale coverage.</li></ul></section>
+</div>
+
+<h2>3. Status vocabulary — mandatory</h2>
+<div class="tablewrap"><table><thead><tr><th>Status</th><th>Meaning</th><th>Evidence required</th></tr></thead><tbody>
+<tr><td><strong>Implemented</strong></td><td>Code exists for the bounded requirement.</td><td>Source path, review/commit, tests and scope statement.</td></tr>
+<tr><td><strong>CI verified</strong></td><td>Named checks pass on the exact commit.</td><td>Workflow run IDs, commit SHA, suite names and results.</td></tr>
+<tr><td><strong>Integrated</strong></td><td>Connected to real application composition and routes.</td><td>Composition-root evidence, route authorization and integration tests.</td></tr>
+<tr><td><strong>Operational</strong></td><td>Works against intended live-like dependencies with monitoring and recovery.</td><td>Replica-set/provider/staging evidence, runbooks, alerts, rollback and operator acceptance.</td></tr>
+<tr><td><strong>Production accepted</strong></td><td>Approved for real users and real data/money.</td><td>All legal, security, privacy, safeguarding, finance, reliability and release approvals.</td></tr>
+<tr><td><strong>Blocked / deferred</strong></td><td>Known dependency or approval is missing.</td><td>Named blocker, owner/authority, safe interim state and next unblock action.</td></tr>
+</tbody></table></div>
+
+<h2>4. Shared dependency order</h2>
+<ol>
+<li><strong>Source and reproducibility:</strong> recover canonical source, dependency lock integrity, clean install and deterministic build.</li>
+<li><strong>Security primitives:</strong> identity, tenant scope, transaction boundaries, audit, consent, secret handling and policy enforcement.</li>
+<li><strong>Domain service completion:</strong> implement each module behind typed contracts and tenant/jurisdiction enforcement.</li>
+<li><strong>Composition and interfaces:</strong> connect services to real routes, workers, UI and provider adapters; add E2E and accessibility tests.</li>
+<li><strong>Operational readiness:</strong> live-like database replica set, sandbox providers, observability, backups, restore, rollback and runbooks.</li>
+<li><strong>Jurisdiction and governance acceptance:</strong> official source review, local qualified review, contractual controls and sign-offs for each market/activity.</li>
+<li><strong>Controlled release:</strong> staging acceptance first; production only after all blocking gates pass.</li>
+</ol>
+
+<h2>5. Mandatory cross-workstream acceptance gates</h2>
+<div class="gate"><strong>Security and tenant isolation:</strong> every API, job, webhook, export, query and agent action must derive and enforce tenant scope server-side; negative cross-tenant tests must pass.</div>
+<div class="gate"><strong>Jurisdiction:</strong> every material action has resolved jurisdiction and current signed policy; unknown, stale, conflicting or unavailable policy causes HOLD/DENY with evidence.</div>
+<div class="gate"><strong>Privacy and consent:</strong> purpose, lawful basis/consent as applicable, minimization, retention, rights and cross-border transfer rules are enforced and auditable.</div>
+<div class="gate"><strong>Safety:</strong> safeguarding escalation, human review, abuse prevention, appeals and protected evidence handling are operationally tested.</div>
+<div class="gate"><strong>Financial integrity:</strong> no live money movement until classification, ledger/reconciliation, fraud/sanctions controls, approvals, statements and payout reversals are accepted.</div>
+<div class="gate"><strong>Secrets and provider operations:</strong> no plaintext secrets in code, logs, docs or artifacts; provider actions are scoped, signed, replay-safe and auditable.</div>
+<div class="gate"><strong>Reliability:</strong> idempotency, retry bounds, dead-letter recovery, timeouts, concurrency, backup/restore and rollback are tested.</div>
+<div class="gate block"><strong>Release stop:</strong> missing build, runtime, legal, security, privacy, safeguarding, financial or staging evidence blocks production. A green CI badge alone is not release acceptance.</div>
+
+<h2>6. Execution and reporting protocol</h2>
+<ul>
+<li>Workstreams proceed concurrently where dependencies permit. A shared blocker is raised once and linked from every affected workstream.</li>
+<li>Every change is small, reviewable, tested and tied to a requirement. Prefer parallel PRs for independent areas; serialize edits to shared files and shared indexes.</li>
+<li>Every PR records exact scope, changed paths, tests, exact-head workflow runs, remaining risks and operational status. Merge only when required checks pass and no unresolved security/safety blocker remains.</li>
+<li>Every completed increment updates the canonical HTML record set, issue/PR references and implementation register. The documentation-library conversion requirement is tracked separately: every source document must receive a faithful HTML edition with one-to-one mapping and no source destruction.</li>
+<li>Do not close an issue merely because tests were added. Close only when its acceptance criteria are met; otherwise update it with evidence and remaining blockers.</li>
+<li>Do not claim “all complete”. Maintain a living backlog and a dated checkpoint showing implemented, CI-verified, integrated, operational, production-accepted and blocked counts separately.</li>
+</ul>
+
+<h2>7. Immediate next actions</h2>
+<ol>
+<li>Re-audit current main tree, open issues/PRs, workflows and exact commit heads; reconcile against this programme before new implementation.</li>
+<li>Continue issue #1068 policy engine inventory, typed context, signed/versioned registry and enforcement-point implementation in parallel with domain CI and service work.</li>
+<li>Advance FMP, MAC/MAD, privacy/data-rights, Developer Platform/WooCommerce, notification and tenant-scope services from contract tests to application composition and replica-set/sandbox acceptance.</li>
+<li>Recover and integrate the canonical frontend/application source; establish clean install, typecheck and production build before claiming end-to-end interface readiness.</li>
+<li>Complete the documentation portal and HTML-edition migration without deleting source artifacts; verify complete path/content mapping and internal links.</li>
+<li>Run a new exact-head status audit and publish the next dated checkpoint with evidence and unresolved blockers.</li>
+</ol>
+
+<h2>8. Source-of-truth links</h2>
+<ul>
+<li><a href="https://github.com/AMMBureau/ammbureau/issues/1068">Issue #1068 — ecosystem-wide jurisdiction policy engine</a></li>
+<li><a href="https://github.com/AMMBureau/ammbureau/pull/1069">PR #1069 — documentation portal (draft, not deployed)</a></li>
+<li><a href="https://github.com/AMMBureau/ammbureau/blob/main/RECOVERY_STATUS.md">RECOVERY_STATUS.md — chronological implementation and CI evidence</a></li>
+<li><a href="https://github.com/AMMBureau/ammbureau/tree/main/.github/workflows">GitHub Actions workflow definitions</a></li>
+<li><a href="https://github.com/AMMBureau/ammbureau/tree/main/docs">Current documentation source tree</a></li>
+</ul>
+
+<footer>Maintained in the AMMB repository. This document is a programme control record, not legal advice, a production authorization, or evidence that every listed capability is implemented. Update it only with verifiable repository, test, runtime and approval evidence.</footer>
+</main>
+</body>
+</html>

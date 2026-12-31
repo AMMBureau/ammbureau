@@ -1,0 +1,33 @@
+name: AMMB jurisdiction context contract
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "server/jurisdictionContext.mjs"
+      - "server/jurisdictionContext.test.mjs"
+      - ".github/workflows/jurisdiction-context-policy.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "server/jurisdictionContext.mjs"
+      - "server/jurisdictionContext.test.mjs"
+      - ".github/workflows/jurisdiction-context-policy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  jurisdiction-context:
+    name: Jurisdiction context validation contracts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run jurisdiction context contract tests
+        run: node --test server/jurisdictionContext.test.mjs
