@@ -3,6 +3,7 @@ import { evaluateDeveloperOAuthRefreshRotation } from "./developerOAuthRefreshRo
 import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+const OAUTH_CREDENTIAL_QUERY_MAX_TIME_MS = 10_000;
 const INPUT_KEYS = ["tenantScope", "clientId", "refreshToken", "clientAuthentication", "now"];
 const DEPENDENCY_KEYS = [
   "connection", "runWithTenant", "AuditLog", "NotificationOutbox",
@@ -111,8 +112,14 @@ export async function rotateDeveloperOAuthRefreshToken(input, dependencies) {
       const query = deps.DeveloperOAuthTokenCredential.findOne({
         tenantId, clientId: args.clientId, tokenHash, tokenKind: "refresh",
       });
-      if (!query || typeof query.session !== "function") throw new TypeError("OAUTH_REFRESH_CREDENTIAL_QUERY_INVALID");
-      const record = await query.session(session);
+      if (!query || typeof query.maxTimeMS !== "function") {
+        throw new TypeError("OAUTH_REFRESH_CREDENTIAL_QUERY_INVALID");
+      }
+      const boundedQuery = query.maxTimeMS(OAUTH_CREDENTIAL_QUERY_MAX_TIME_MS);
+      if (!boundedQuery || typeof boundedQuery.session !== "function") {
+        throw new TypeError("OAUTH_REFRESH_CREDENTIAL_QUERY_INVALID");
+      }
+      const record = await boundedQuery.session(session);
       if (!record) return resultReject("refresh_token_invalid");
 
       const candidate = evaluateDeveloperOAuthRefreshRotation({

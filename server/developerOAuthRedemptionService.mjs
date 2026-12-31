@@ -4,6 +4,7 @@ import { assertAuthorizationCodeRedemption } from "./developerAuthorizationCodeP
 import { mintDeveloperOAuthTokenPair } from "./developerOAuthTokenCredentialPolicy.mjs";
 
 const CODE = /^[A-Za-z0-9_-]{32,512}$/;
+const OAUTH_CREDENTIAL_QUERY_MAX_TIME_MS = 10_000;
 function snapshot(value, allowed, required, code) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
@@ -103,9 +104,17 @@ export async function redeemDeveloperAuthorizationCode(input, dependencies) {
         authentication: clientAuthentication,
       });
       if (authorized !== true) throw new Error("OAUTH_CLIENT_AUTHENTICATION_FAILED");
-      const record = await deps.DeveloperAuthorizationCode.findOne({
+      const codeQuery = deps.DeveloperAuthorizationCode.findOne({
         tenantId, clientId: args.clientId, codeHash,
-      }).session(session);
+      });
+      if (!codeQuery || typeof codeQuery.maxTimeMS !== "function") {
+        throw new TypeError("OAUTH_REDEMPTION_CODE_QUERY_INVALID");
+      }
+      const boundedCodeQuery = codeQuery.maxTimeMS(OAUTH_CREDENTIAL_QUERY_MAX_TIME_MS);
+      if (!boundedCodeQuery || typeof boundedCodeQuery.session !== "function") {
+        throw new TypeError("OAUTH_REDEMPTION_CODE_QUERY_INVALID");
+      }
+      const record = await boundedCodeQuery.session(session);
       if (!record) throw new Error("OAUTH_CODE_NOT_FOUND_OR_ALREADY_CONSUMED");
       const candidate = assertAuthorizationCodeRedemption({
         authorizationCodeId: String(record._id),
