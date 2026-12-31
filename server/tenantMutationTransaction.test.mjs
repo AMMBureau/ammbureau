@@ -59,6 +59,7 @@ test("uses snapshot reads and majority-acknowledged primary transaction commits"
     readConcern: { level: "snapshot" },
     writeConcern: { w: "majority" },
     readPreference: "primary",
+    maxCommitTimeMS: 10_000,
   });
 });
 
