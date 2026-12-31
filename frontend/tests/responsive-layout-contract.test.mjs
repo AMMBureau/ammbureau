@@ -36,10 +36,11 @@ test("320px viewport navigation reserves space for both menu and account actions
 });
 
 test("tablet and compact-mobile gutters survive the later safe-area baseline", () => {
-  const tablet = "@media(min-width:761px) and (max-width:1050px){\\n .content{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}\\n}";
-  const compactMobile = "@media(min-width:521px) and (max-width:760px){\\n .content{padding-left:max(15px,env(safe-area-inset-left));padding-right:max(15px,env(safe-area-inset-right))}\\n}";
-  assert.ok(css.includes(tablet), "tablet content gutters must remain 24px plus safe area");
-  assert.ok(css.includes(compactMobile), "compact-mobile content gutters must remain 15px plus safe area");
-  assert.ok(css.lastIndexOf(tablet) > css.indexOf(".content{width:100%;padding-left:max(38px,env(safe-area-inset-left))"));
-  assert.ok(css.lastIndexOf(compactMobile) > css.indexOf(".content{width:100%;padding-left:max(38px,env(safe-area-inset-left))"));
+  const baseline = css.indexOf(".content{width:100%;padding-left:max(38px,env(safe-area-inset-left))");
+  const tablet = css.lastIndexOf("@media(min-width:761px) and (max-width:1050px)");
+  const compactMobile = css.lastIndexOf("@media(min-width:521px) and (max-width:760px)");
+  assert.ok(tablet > baseline, "tablet override must follow the global safe-area baseline");
+  assert.ok(compactMobile > baseline, "compact-mobile override must follow the global safe-area baseline");
+  assert.match(css.slice(tablet), /^@media\(min-width:761px\) and \(max-width:1050px\)\{\s*\.content\{padding-left:max\(24px,env\(safe-area-inset-left\)\);padding-right:max\(24px,env\(safe-area-inset-right\)\)\}/);
+  assert.match(css.slice(compactMobile), /^@media\(min-width:521px\) and \(max-width:760px\)\{\s*\.content\{padding-left:max\(15px,env\(safe-area-inset-left\)\);padding-right:max\(15px,env\(safe-area-inset-right\)\)\}/);
 });
