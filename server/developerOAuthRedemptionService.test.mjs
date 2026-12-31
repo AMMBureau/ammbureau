@@ -78,7 +78,7 @@ const input = (overrides = {}) => ({
 });
 
 test("authenticates client, validates PKCE and consumes code with transactional audit", async () => {
-  const { deps, events, credentials } = harness();
+  const { deps, events, credentials, queryBounds } = harness();
   const result = await redeemDeveloperAuthorizationCode(input(), deps);
   assert.equal(result.authorizationCodeConsumed, true);
   assert.deepEqual(queryBounds, [10_000]);
