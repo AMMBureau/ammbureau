@@ -1,3 +1,5 @@
+- [Round844 post-merge corpus and recovery validation](./ROUND844_POSTMERGE_CORPUS_VALIDATION_2026-12-31.md) — records canonical-main scan after PR #1147: 735 text files, 709/709 catalogue entries, 1,014 links, zero unresolved links and zero high-confidence secret-pattern findings.
+
 - [Round843 parallel backend query bounds and corpus audit](./ROUND843_PARALLEL_BACKEND_QUERY_BOUNDS_AND_CORPUS_AUDIT_2026-12-31.md) — records PRs #1142–#1146, static review of 79 non-test server modules, exact-head checks, and Round842 corpus metrics.
 
 - [Round842 post-merge corpus and recovery validation](./ROUND842_POSTMERGE_CORPUS_VALIDATION_2026-12-31.md) — records canonical-main scan after PR #1140: 733 text files, 707/707 catalogue entries, 1,010 links, zero unresolved links and zero high-confidence secret-pattern findings.
