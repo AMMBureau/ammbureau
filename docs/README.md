@@ -4,6 +4,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- Round846 records merged frontend notched-device viewport correction (PR #1151): viewport-fit=cover plus mobile top/bottom safe-area insets. Exact-head and canonical-main frontend, navigation, tenant/privacy and recovery checks passed; physical-device acceptance remains outstanding.
 - Round845 records merged Developer OAuth token-family query/cardinality bounds and static source review coverage across 79 server `.mjs` modules and 36 server TypeScript files. Latest completed corpus scan (Round844): 736 text files, 710/710 catalogue entries, 1,017 local links, zero unresolved links and zero high-confidence secret-pattern findings.
 - Round844 records canonical-main post-merge validation: 735 text files, 709/709 eligible catalogue entries, 1,014 local links, zero unresolved links and zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated.
 - Round843 records five merged backend query/aggregation deadline remediations across FMP, member profile, member safety and active-request preflight. Latest verified corpus scan (Round842 exact PR head): 734 text files, 708/708 catalogue entries, 1,012 local links, zero unresolved links and zero high-confidence secret-pattern findings.
@@ -17,7 +18,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **711** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **712** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - **4.12 MiB** of indexed source content (4,317,814 bytes, approximately 4,217 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
