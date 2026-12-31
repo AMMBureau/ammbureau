@@ -115,15 +115,16 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
       }
       const current = await query.session(session);
       if (!current) throw new Error("FMP_AGREEMENT_NOT_FOUND");
-      if (current.tenantId !== tenantId || current.agreementId !== args.agreementId ||
-          typeof current.partnerId !== "string") {
+      if (String(current.tenantId) !== tenantId || String(current.agreementId) !== args.agreementId ||
+          current.partnerId === undefined || current.partnerId === null) {
         throw new Error("FMP_AGREEMENT_SCOPE_MISMATCH");
       }
+      const partnerId = String(current.partnerId);
 
       const transition = assertFmpAgreementTransition({
         agreementId: args.agreementId,
         tenantId,
-        partnerId: current.partnerId,
+        partnerId,
         fromState: current.state,
         toState: args.toState,
         version: current.version,
@@ -192,6 +193,9 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
         session,
       });
       if (!updated) throw new Error("FMP_AGREEMENT_VERSION_CONFLICT");
+      if (updated.state !== transition.toState || updated.version !== transition.expectedVersion + 1) {
+        throw new Error("FMP_AGREEMENT_CAS_RESULT_INVALID");
+      }
 
       return Object.freeze({
         agreementId: transition.agreementId,
