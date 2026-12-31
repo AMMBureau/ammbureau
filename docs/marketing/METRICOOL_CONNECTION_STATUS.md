@@ -12,7 +12,7 @@ Metricool's connected workspace was successfully queried through the authorized 
 |---|---|
 | AMMB Metricool brand ID | `9023732` |
 | Brand timezone | `America/Los_Angeles` |
-| Account owner identifier returned by Metricool | `hello.innovators2@gmail.com` |
+| Account owner identifier returned by Metricool | Omitted from repository; personal account identifier is not required for connection-state evidence |
 | Connected network data detected | TikTok and YouTube |
 | Connection status | Workspace accessible; brand record returned |
 
