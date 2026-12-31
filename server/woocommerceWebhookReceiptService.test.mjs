@@ -93,7 +93,7 @@ function harness({ existing = null, failCreate = false, failCleanup = false, com
 }
 
 test("verifies, encrypts and records a tenant-scoped immutable receipt with audit in one transaction", async () => {
-  const { deps, events } = harness();
+  const { deps, events, queryBounds } = harness();
   const result = await receiveWooCommerceWebhook(input(), deps);
   assert.equal(result.accepted, true);
   assert.equal(result.duplicate, false);
@@ -118,7 +118,7 @@ test("cleans encrypted payload and rejects success when receipt transaction comm
 });
 
 test("returns an idempotent duplicate without persisting a second payload", async () => {
-  const { deps, events } = harness({ existing: { _id: "existing", bodySha256: createHash("sha256").update(rawBody).digest("hex"), storeId, topic: "order.updated" } });
+  const { deps, events, queryBounds } = harness({ existing: { _id: "existing", bodySha256: createHash("sha256").update(rawBody).digest("hex"), storeId, topic: "order.updated" } });
   const result = await receiveWooCommerceWebhook(input(), deps);
   assert.equal(result.duplicate, true);
   assert.deepEqual(queryBounds, [10_000]);
@@ -135,11 +135,11 @@ test("rejects invalid signatures before encrypted payload storage", async () => 
 });
 
 test("cleans encrypted payload if the receipt transaction fails", async () => {
-  const { deps, events } = harness({ failCreate: true });
+  const { deps, events, queryBounds } = harness({ failCreate: true });
   await assert.rejects(() => receiveWooCommerceWebhook(input(), deps), /receipt write failed/);
   assert.ok(events.includes("transaction:abort"));
   assert.ok(events.includes("payload:delete"));
-  assert.deepEqual(queryBounds, [10_000, 10_000]);
+  assert.deepEqual(queryBounds, [10_000]);
 });
 
 test("fails closed when payload cleanup fails after a transaction error", async () => {
@@ -193,12 +193,13 @@ test("cleans a distinct losing encrypted object after a concurrent receipt wins"
     storeId, topic: "order.updated",
     encryptedPayloadRef: "winner-encrypted-object",
   };
-  const { deps, events } = harness({
+  const { deps, events, queryBounds } = harness({
     failCreate: "duplicate", raceDuplicate: winner, duplicatePayloadRef: "loser-encrypted-object",
   });
   const result = await receiveWooCommerceWebhook(input(), deps);
   assert.equal(result.duplicate, true);
   assert.ok(events.includes("payload:delete"));
+  assert.deepEqual(queryBounds, [10_000, 10_000]);
 });
 
 test("preserves a shared object reference even when the duplicate delivery identity collides", async () => {
