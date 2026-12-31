@@ -1,3 +1,5 @@
+- [Round845 Developer OAuth token-family query bounds](./ROUND845_DEVELOPER_OAUTH_TOKEN_FAMILY_QUERY_BOUNDS_2026-12-31.md) — records PR #1149, bounded OAuth family read and CAS writes, static source review coverage and Round844 corpus metrics.
+
 - [Round844 post-merge corpus and recovery validation](./ROUND844_POSTMERGE_CORPUS_VALIDATION_2026-12-31.md) — records canonical-main scan after PR #1147: 735 text files, 709/709 catalogue entries, 1,014 links, zero unresolved links and zero high-confidence secret-pattern findings.
 
 - [Round843 parallel backend query bounds and corpus audit](./ROUND843_PARALLEL_BACKEND_QUERY_BOUNDS_AND_CORPUS_AUDIT_2026-12-31.md) — records PRs #1142–#1146, static review of 79 non-test server modules, exact-head checks, and Round842 corpus metrics.

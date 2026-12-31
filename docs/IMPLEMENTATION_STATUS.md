@@ -1,3 +1,11 @@
+# Round845 — Developer OAuth token-family query bounds — 31 December 2026
+
+PR #1149 merged as `926ada05c8745e2c21c3a7acf3588afcba249976`. Developer OAuth token-family revocation now uses a 10-second cursor deadline and 101-row cap (preserving the 100-credential maximum); token consume and per-record family-revocation CAS writes also enforce 10-second server-side deadlines. Unsupported cursor capabilities fail closed. Exact-head Developer application policy, tenant-query-safety, frontend and recovery checks passed. Canonical-main post-merge workflows are pending verification at this checkpoint. See [Round845](./ROUND845_DEVELOPER_OAUTH_TOKEN_FAMILY_QUERY_BOUNDS_2026-12-31.md).
+
+Static source review now covers 79 non-test server `.mjs` modules and 36 server TypeScript files. This is not dynamic coverage of every route, deployed service or transaction. The latest completed whole-corpus scan after PR #1148: 736 text files, 710/710 eligible catalogue entries, 1,017 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated.
+
+Main branch protection remains disabled; all 97 security requirements remain UNVERIFIED — NOT ACCEPTED; complete authenticated runtime, physical-device acceptance and historical recovery lineage remain outstanding. Production remains NO-GO.
+
 # Round844 — Round843 post-merge corpus and recovery validation — 31 December 2026
 
 PR #1147 merged as `32e0523393d5fc71b7d2e691e62d8567d20a734e`. Canonical-main documentation integrity run 52911297422 and recovery governance run 52911297410 passed. Whole-corpus results: 735 text files, 709/709 eligible catalogue entries, 1,014 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated; owner-supplied channel and Metricool privacy checks passed. See [Round844](./ROUND844_POSTMERGE_CORPUS_VALIDATION_2026-12-31.md).
