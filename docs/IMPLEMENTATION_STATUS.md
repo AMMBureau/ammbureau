@@ -1,3 +1,12 @@
+# Round824 — documentation corpus link triage and scan hardening — 30 December 2026
+
+- Triaged seven unresolved local-link warnings from the first whole-corpus scan: three actual path errors corrected; two historical patch-payload path strings and one generated portal `$2` placeholder excluded from link resolution.
+- Patch payloads and the generated HTML portal remain included in secret scanning; actual Markdown/HTML documentation links continue to be resolved against the repository tree.
+- Exact-head CI revalidation is pending; zero unresolved links will be claimed only after the new scan passes.
+- See [Round824](./ROUND824_DOCUMENTATION_CORPUS_LINK_TRIAGE_AND_SCAN_HARDENING_2026-12-30.md).
+
+---
+
 # Round823 — data-rights and erasure documentation status reconciliation — 30 December 2026
 
 - Corrected stale Round716/723/727 status wording: current data-rights request and erasure-preview services exist and their suites are included in audit/data-rights CI.
