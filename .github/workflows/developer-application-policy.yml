@@ -23,6 +23,8 @@ on:
       - "server/developerOAuthTokenCredentialPolicy.test.mjs"
       - "server/developerOAuthRefreshRotationPolicy.mjs"
       - "server/developerOAuthRefreshRotationPolicy.test.mjs"
+      - "server/developerOAuthRefreshRotationService.mjs"
+      - "server/developerOAuthRefreshRotationService.test.mjs"
       - "server/developerWebhookDeliveryLifecyclePolicy.mjs"
       - "server/developerWebhookDeliveryLifecyclePolicy.test.mjs"
       - "server/developerWebhookDeliveryWorker.mjs"
@@ -56,6 +58,8 @@ on:
       - "server/developerOAuthTokenCredentialPolicy.test.mjs"
       - "server/developerOAuthRefreshRotationPolicy.mjs"
       - "server/developerOAuthRefreshRotationPolicy.test.mjs"
+      - "server/developerOAuthRefreshRotationService.mjs"
+      - "server/developerOAuthRefreshRotationService.test.mjs"
       - "server/developerWebhookDeliveryLifecyclePolicy.mjs"
       - "server/developerWebhookDeliveryLifecyclePolicy.test.mjs"
       - "server/developerWebhookDeliveryWorker.mjs"
@@ -94,5 +98,6 @@ jobs:
           server/developerOAuthTokenCredentialPolicy.test.mjs
           server/developerOAuthTokenCredentialModelGuards.test.mjs
           server/developerOAuthRefreshRotationPolicy.test.mjs
+          server/developerOAuthRefreshRotationService.test.mjs
           server/developerWebhookDeliveryLifecyclePolicy.test.mjs
           server/developerWebhookDeliveryWorker.test.mjs

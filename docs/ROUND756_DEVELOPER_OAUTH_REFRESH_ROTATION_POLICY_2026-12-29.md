@@ -22,3 +22,10 @@ Production implementation requires: a tenant/client/family-bound token-family sc
 ## Round773 state-integrity correction
 
 The evaluator now requires the persisted lifecycle status to agree with consumption/revocation timestamps. An active credential must be unconsumed and unrevoked; a consumed credential must carry a consumption timestamp; a revoked credential must carry a revocation timestamp. A consumed token may subsequently be revoked as part of family-wide reuse response, so the model now permits the combined consumed-plus-revoked evidence with final status `revoked`. Inconsistent combinations fail closed. This remains a pure policy/model validation change and does not implement transactional refresh execution.
+
+
+## Round819 supersession — refresh rotation service foundation (30 December 2026)
+
+Round819 adds an injected refresh-rotation service and controlled credential-model CAS operations. The service hashes the presented refresh token, authenticates the client, revalidates current grant scopes, consumes a refresh credential using tenant/client/family/hash/rotation-counter/version CAS, persists a new access/refresh pair in the same family, and revokes all active family credentials on reuse or CAS race. Consumed credentials are retained as replay evidence. Model-level raw collection updates are restricted to session-bound static methods that require the current tenant context.
+
+This is not a live OAuth endpoint. The service is not mounted behind an authenticated token route, and production client-authentication/current-scope adapters, real MongoDB replica-set concurrency tests, revocation endpoint, rate limiting, operational monitoring and runtime acceptance remain open. No raw token is persisted or written to audit. Production remains **NO-GO**. See [Round819](./ROUND819_DEVELOPER_OAUTH_REFRESH_ROTATION_SERVICE_2026-12-30.md).

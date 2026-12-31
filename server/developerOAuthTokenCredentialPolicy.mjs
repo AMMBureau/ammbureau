@@ -115,6 +115,19 @@ export function mintDeveloperOAuthTokenPair(input) {
   });
 }
 
+/** Hash a raw opaque token with the same domain separator used by token minting. */
+export function hashDeveloperOAuthToken(kind, token) {
+  const pattern = kind === "access"
+    ? /^ammb_at_[A-Za-z0-9_-]{43}$/
+    : kind === "refresh"
+      ? /^ammb_rt_[A-Za-z0-9_-]{64}$/
+      : null;
+  if (!pattern || typeof token !== "string" || !pattern.test(token)) {
+    throw new TypeError("OAUTH_TOKEN_HASH_INPUT_INVALID");
+  }
+  return tokenHash(kind, token);
+}
+
 /** Verify that a stored opaque token hash has the expected domain-separated shape. */
 export function isDeveloperOAuthTokenHash(value) {
   return typeof value === "string" && /^[a-f0-9]{64}$/.test(value);

@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 import { tenantIsolationPlugin } from '../tenantContext.js';
+import { currentTenant } from '../tenantContext.js';
 import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 
 const ALLOWED_SCOPES = [
@@ -54,6 +55,105 @@ DeveloperOAuthTokenCredentialSchema.pre('validate', function () {
   if (this.status === 'consumed' && (this.tokenKind !== 'refresh' || this.consumedAtSeconds === null)) {
     this.invalidate('status', 'Only a consumed refresh credential may use consumed status.');
   }
+});
+
+
+function snapshotRefreshMutationInput(input: any, allowed: string[], session: any) {
+  try {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error();
+    const prototype = Object.getPrototypeOf(input);
+    if (prototype !== Object.prototype && prototype !== null) throw new Error();
+    const keys = Reflect.ownKeys(input);
+    if (keys.some(key => typeof key !== 'string' || !allowed.includes(key))) throw new Error();
+    const value: Record<string, any> = Object.create(null);
+    for (const key of keys as string[]) {
+      const descriptor = Object.getOwnPropertyDescriptor(input, key);
+      if (!descriptor || !Object.hasOwn(descriptor, 'value') || !descriptor.enumerable) throw new Error();
+      value[key] = descriptor.value;
+    }
+    const scope = currentTenant();
+    if (!session || typeof session !== 'object' ||
+        typeof value.tenantId !== 'string' || !/^[a-fA-F0-9]{24}$/.test(value.tenantId) ||
+        !scope || String(scope.tenantId) !== value.tenantId ||
+        typeof value.clientId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(value.clientId) ||
+        typeof value.familyId !== 'string' || !/^[a-f0-9]{32}$/.test(value.familyId) ||
+        !Number.isSafeInteger(value.nowSeconds) || value.nowSeconds < 0) throw new Error();
+    return { ...value, tenantObjectId: new mongoose.Types.ObjectId(value.tenantId), session };
+  } catch {
+    throw new TypeError('OAUTH_TOKEN_CREDENTIAL_MUTATION_CONTEXT_INVALID');
+  }
+}
+
+DeveloperOAuthTokenCredentialSchema.static('consumeOneTime', async function (this: any, input: any, session: any) {
+  const args = snapshotRefreshMutationInput(input, [
+    'tenantId', 'clientId', 'familyId', 'tokenHash', 'expectedRotationCounter', 'expectedVersion', 'nowSeconds',
+  ], session);
+  if (typeof args.tokenHash !== 'string' || !/^[a-f0-9]{64}$/.test(args.tokenHash) ||
+      !Number.isSafeInteger(args.expectedRotationCounter) || args.expectedRotationCounter < 0 ||
+      args.expectedRotationCounter >= 1000000 ||
+      !Number.isSafeInteger(args.expectedVersion) || args.expectedVersion < 0) {
+    throw new TypeError('OAUTH_TOKEN_REFRESH_CAS_INPUT_INVALID');
+  }
+  const result = await this.collection.findOneAndUpdate({
+    tenantId: args.tenantObjectId,
+    clientId: args.clientId,
+    familyId: args.familyId,
+    tokenHash: args.tokenHash,
+    tokenKind: 'refresh',
+    status: 'active',
+    consumedAtSeconds: null,
+    revokedAtSeconds: null,
+    rotationCounter: args.expectedRotationCounter,
+    version: args.expectedVersion,
+  }, {
+    $set: { status: 'consumed', consumedAtSeconds: args.nowSeconds, updatedAt: new Date(args.nowSeconds * 1000) },
+    $inc: { version: 1 },
+  }, { session: args.session, returnDocument: 'after' });
+  if (result && Object.prototype.hasOwnProperty.call(result, 'value')) return result.value ?? null;
+  return result ?? null;
+});
+
+DeveloperOAuthTokenCredentialSchema.static('revokeFamily', async function (this: any, input: any, session: any) {
+  const args = snapshotRefreshMutationInput(input, [
+    'tenantId', 'clientId', 'familyId', 'nowSeconds',
+  ], session);
+  const rows = await this.collection.find({
+    tenantId: args.tenantObjectId,
+    clientId: args.clientId,
+    familyId: args.familyId,
+    status: 'active',
+  }, {
+    session: args.session,
+    projection: { _id: 1, status: 1, tokenKind: 1, consumedAtSeconds: 1, revokedAtSeconds: 1, version: 1 },
+  }).toArray();
+  if (!Array.isArray(rows) || rows.length > 100) {
+    throw new Error('OAUTH_TOKEN_FAMILY_REVOCATION_LIMIT_EXCEEDED');
+  }
+  let revokedCount = 0;
+  for (const row of rows) {
+    if (!row?._id || row.status !== 'active' || !['access', 'refresh'].includes(row.tokenKind) ||
+        row.consumedAtSeconds !== null || row.revokedAtSeconds !== null ||
+        !Number.isSafeInteger(row.version) || row.version < 0) {
+      throw new Error('OAUTH_TOKEN_FAMILY_REVOCATION_RECORD_INVALID');
+    }
+    const result = await this.collection.updateOne({
+      _id: row._id,
+      tenantId: args.tenantObjectId,
+      clientId: args.clientId,
+      familyId: args.familyId,
+      status: 'active',
+      consumedAtSeconds: null,
+      revokedAtSeconds: null,
+      version: row.version,
+    }, {
+      $set: { status: 'revoked', revokedAtSeconds: args.nowSeconds, updatedAt: new Date(args.nowSeconds * 1000) },
+      $inc: { version: 1 },
+    }, { session: args.session });
+    const matched = result?.matchedCount ?? result?.result?.n ?? 0;
+    if (matched !== 1) throw new Error('OAUTH_TOKEN_FAMILY_REVOCATION_CONFLICT');
+    revokedCount += 1;
+  }
+  return revokedCount;
 });
 
 DeveloperOAuthTokenCredentialSchema.pre('save', function () {

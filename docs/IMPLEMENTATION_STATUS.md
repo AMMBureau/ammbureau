@@ -1,3 +1,12 @@
+# Round819 — Developer OAuth refresh rotation service — 30 December 2026
+
+- Added `developerOAuthRefreshRotationService.mjs` with hash-only refresh lookup, client authentication, current grant-scope revalidation, one-time tenant/client/family/hash/rotation/version CAS, new same-family token pair persistence and family revocation on reuse/race.
+- Added session-bound `consumeOneTime` and `revokeFamily` static model operations requiring matching current tenant context. Family revocation is bounded to 100 active credentials and preserves consumed refresh records as replay evidence.
+- Developer application/OAuth workflow runs the new service tests and model guard checks. Tests are in-memory; no MongoDB replica-set/concurrency acceptance.
+- Service is not mounted behind an authenticated OAuth endpoint. Production auth/scope adapters, route composition, revocation/introspection, rate limiting and runtime acceptance remain open. No raw token persistence. Production remains **NO-GO**.
+
+---
+
 # Round818 — FMP agreement lifecycle service foundation — 30 December 2026
 
 - Added `server/fmpAgreementLifecycleService.mjs`, composing the FMP transition policy with tenant-scoped read, optimistic compare-and-set, actor authorization, governance/signature/evidence verification and activation eligibility dependencies.

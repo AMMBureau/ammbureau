@@ -25,3 +25,10 @@ This is not yet a production-ready OAuth authorization server. The service still
 The refresh-token policy exists, but refresh token rotation and family-wide revocation are not implemented by this change. No JWT signing is introduced. The token pair is returned only to the caller of the service and must be sent over a correctly authenticated TLS endpoint; it must never be logged.
 
 **Production remains NO-GO** until route composition, refresh/revocation runtime and all security/runtime acceptance gates pass.
+
+
+## Round819 supersession — refresh rotation service foundation (30 December 2026)
+
+Round819 adds an injected refresh-rotation service and controlled credential-model CAS operations. The service hashes the presented refresh token, authenticates the client, revalidates current grant scopes, consumes a refresh credential using tenant/client/family/hash/rotation-counter/version CAS, persists a new access/refresh pair in the same family, and revokes all active family credentials on reuse or CAS race. Consumed credentials are retained as replay evidence. Model-level raw collection updates are restricted to session-bound static methods that require the current tenant context.
+
+This is not a live OAuth endpoint. The service is not mounted behind an authenticated token route, and production client-authentication/current-scope adapters, real MongoDB replica-set concurrency tests, revocation endpoint, rate limiting, operational monitoring and runtime acceptance remain open. No raw token is persisted or written to audit. Production remains **NO-GO**. See [Round819](./ROUND819_DEVELOPER_OAUTH_REFRESH_ROTATION_SERVICE_2026-12-30.md).

@@ -28,7 +28,7 @@ test('OAuth credential lifecycle metadata is internally consistent and replay ev
   assert.doesNotMatch(source, /expireAfterSeconds/);
 });
 
-test('OAuth credential updates and deletion require a future controlled CAS service', () => {
+test('OAuth credential updates and deletion require explicit controlled CAS methods', () => {
   for (const operation of ['update', 'updateOne', 'updateMany', 'findOneAndUpdate',
     'replaceOne', 'findOneAndReplace', 'deleteOne', 'deleteMany',
     'findOneAndDelete', 'findOneAndRemove', 'insertMany']) {
@@ -37,4 +37,20 @@ test('OAuth credential updates and deletion require a future controlled CAS serv
   assert.match(source, /OAUTH_TOKEN_CREDENTIAL_LIFECYCLE_REQUIRES_CONTROLLED_CAS/);
   assert.match(source, /OAUTH_TOKEN_CREDENTIAL_DELETE_FORBIDDEN/);
   assert.match(source, /DeveloperOAuthTokenCredentialSchema\.static\('bulkWrite'/);
+});
+
+test('refresh rotation and family revocation use tenant-scoped session-bound compare-and-set primitives', () => {
+  assert.match(source, /DeveloperOAuthTokenCredentialSchema\.static\('consumeOneTime'/);
+  assert.match(source, /DeveloperOAuthTokenCredentialSchema\.static\('revokeFamily'/);
+  assert.match(source, /currentTenant\(\)/);
+  assert.match(source, /this\.collection\.findOneAndUpdate/);
+  assert.match(source, /this\.collection\.find\(/);
+  assert.match(source, /this\.collection\.updateOne/);
+  assert.match(source, /expectedRotationCounter/);
+  assert.match(source, /expectedVersion/);
+  assert.match(source, /OAUTH_TOKEN_FAMILY_REVOCATION_CONFLICT/);
+  assert.match(source, /rows\.length > 100/);
+  assert.match(source, /updatedAt: new Date\(args\.nowSeconds \* 1000\)/);
+  assert.match(source, /consumedAtSeconds: null/);
+  assert.match(source, /revokedAtSeconds: null/);
 });
