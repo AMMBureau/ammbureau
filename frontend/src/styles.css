@@ -45,3 +45,37 @@
 .country-list:focus-visible{outline:3px solid #f08a4c;outline-offset:3px}
 .dark .country-results-count,.dark .country-list-help{color:#c4d1dd}
 .dark .country-list{border-color:#3a5064}
+
+
+/* Small-viewport hardening: prevent shell-level horizontal overflow and respect device safe areas. */
+html{min-width:320px;overflow-x:hidden;scrollbar-gutter:stable}
+body,#root{min-width:0;max-width:100%;overflow-x:clip}
+.app,.main,.content,.topbar,.top-left,.top-actions,.page-heading,.section-grid,.panel,.module-panel{min-width:0;max-width:100%}
+.main{min-height:100vh;min-height:100dvh}
+.sidebar{padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.topbar{gap:10px;padding-left:clamp(12px,3vw,36px);padding-right:clamp(12px,3vw,36px)}
+.crumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-actions{flex:0 0 auto;min-width:0}
+.content{width:100%;overflow-wrap:anywhere}
+.page-heading>div,.panel-title>div,.module-panel>div:last-child{min-width:0}
+.page-heading p,.panel-title p,.module-panel p,.stat-card small,.update small,.task small{overflow-wrap:anywhere}
+.stat-grid,.section-grid{min-width:0}
+.stat-card,.panel{min-width:0;overflow-wrap:anywhere}
+.country-toolbar,.country-search,.country-list{min-width:0;max-width:100%}
+.country-search input{min-width:0}
+@media(max-width:520px){
+ .topbar{gap:6px;padding-left:10px;padding-right:10px}
+ .top-left,.top-actions{gap:4px}
+ .crumb{max-width:min(38vw,150px)}
+ .user-chip{gap:5px;padding-left:6px}
+ .user-chip .avatar{width:30px;height:30px}
+ .content{padding-left:clamp(12px,4vw,18px);padding-right:clamp(12px,4vw,18px)}
+ .welcome{gap:8px;padding:20px 16px}
+ .welcome-art{flex:0 0 76px;width:76px}
+ .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat-card{padding:12px;overflow-wrap:anywhere}
+ .module-panel{gap:12px;padding:16px}
+ .module-icon{flex:0 0 40px;width:40px;height:40px}
+ footer{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
