@@ -11,7 +11,7 @@ test('every tenant-owned model imports and registers tenantIsolationPlugin', asy
   const missing = [];
   for (const name of files) {
     const source = await readFile(path.join(modelsDir, name), 'utf8');
-    if (!/import\s*\{\s*tenantIsolationPlugin\s*\}\s*from\s*['"]\.\.\/tenantContext\.js['"]/.test(source) ||
+    if (!/import\s*\{[^}]*\btenantIsolationPlugin\b[^}]*\}\s*from\s*['"]\.\.\/tenantContext\.js['"]/.test(source) ||
         !/\w+Schema\.plugin\(tenantIsolationPlugin\)/.test(source)) missing.push(name);
   }
   assert.deepEqual(missing, [], `tenant-owned models missing plugin registration: ${missing.join(', ')}`);
