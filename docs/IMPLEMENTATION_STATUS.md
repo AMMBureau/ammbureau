@@ -2,7 +2,7 @@
 
 - Added `scripts/audit-docs-corpus.mjs` to scan every text file under `docs/`, including public HTML and standalone programme HTML, for high-confidence credential values and unresolved relative links.
 - The scanner reports credential locations only (path/line/rule), never matched values; credential findings fail CI. Unresolved local links are warning-only for historical-reference triage.
-- Extended `.github/workflows/docs-library-integrity.yml` to run the corpus scan alongside exact catalogue validation. First-run results are pending exact-head CI.
+- Extended `.github/workflows/docs-library-integrity.yml` to run the corpus scan alongside exact catalogue validation. PR #1084 merged at `1d521cbf67c50e9adfc25a79596b399a51030a03`; the exact-head documentation workflow passed and the high-confidence credential scan found no matches. The unresolved-link count remains to be triaged from the Actions step summary.
 - This is not a full semantic/legal review of every historical document and does not change runtime or production status. Production remains **NO-GO**.
 
 ---
