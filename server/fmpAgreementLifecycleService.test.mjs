@@ -87,6 +87,7 @@ function harness({
         assert.deepEqual(filter, { tenantId, agreementId });
         events.push("agreement:load-query");
         return {
+          maxTimeMS(ms) { assert.equal(ms, 10_000); return this; },
           async session(usedSession) {
             assert.equal(usedSession, session);
             events.push("agreement:load");
