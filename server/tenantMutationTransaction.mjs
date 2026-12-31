@@ -7,6 +7,11 @@ const CATEGORIES = new Set(["introduction", "wali", "counseling", "event", "secu
 const SECRET_KEY = /password|secret|token|authorization|cookie|credential|api.?key|private.?key/i;
 const MAX_NOTIFICATIONS = 100;
 const MAX_WEBHOOK_OUTBOX_RECORDS = 100;
+const AUDIT_TRANSACTION_OPTIONS = Object.freeze({
+  readConcern: Object.freeze({ level: "snapshot" }),
+  writeConcern: Object.freeze({ w: "majority" }),
+  readPreference: "primary",
+});
 
 function plainRecord(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
@@ -182,7 +187,7 @@ export async function commitTenantMutation(input, dependencies) {
         })), { session });
       }
       return result;
-    }));
+    }), AUDIT_TRANSACTION_OPTIONS);
   } finally {
     await session.endSession();
   }
