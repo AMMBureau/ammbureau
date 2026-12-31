@@ -50,7 +50,7 @@ function harness({ existing = null, authorized = true, target = true, commitFail
     Block: {
       findOne(filter) {
         assert.deepEqual(filter, { tenantId: tenantScope.tenantId, blockerId: actorId, blockedAccountId: targetAccountId });
-        return { maxTimeMS(value) {
+        return { session: async () => null, maxTimeMS(value) {
           queryBounds.push(value);
           return { session: async () => existing };
         } };
