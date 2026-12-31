@@ -2,6 +2,27 @@ import { randomBytes } from "node:crypto";
 
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+const DEFAULT_OPERATION_TIMEOUT_MS = 10_000;
+const MAX_OPERATION_TIMEOUT_MS = 30_000;
+
+async function runWithDeadline(operation, timeoutMs, timeoutCode) {
+  const controller = new AbortController();
+  let timer;
+  const deadline = new Promise((resolve, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new Error(timeoutCode));
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([
+      Promise.resolve().then(() => operation(controller.signal)),
+      deadline,
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 function snapshot(value, allowed, code, required = allowed) {
   try {
@@ -72,7 +93,11 @@ export async function dispatchNotificationOutboxEmail(input, dependencies) {
       typeof deps.sendEmail !== "function" || deps.providerSupportsIdempotency !== true) {
     throw new TypeError("OUTBOX_DISPATCH_ARGUMENTS_INVALID");
   }
-  const operationTimeoutMs = args.operationTimeoutMs ?? DEFAULT_OPERATION_TIMEOUT_MS;\n  if (!Number.isSafeInteger(operationTimeoutMs) || operationTimeoutMs < 1 || operationTimeoutMs > MAX_OPERATION_TIMEOUT_MS) {\n    throw new TypeError("OUTBOX_DISPATCH_TIMEOUT_INVALID");\n  }\n  const claimAt = canonicalDate(args.claimAt, "OUTBOX_DISPATCH_CLAIM_TIME_INVALID");
+  const operationTimeoutMs = args.operationTimeoutMs ?? DEFAULT_OPERATION_TIMEOUT_MS;
+  if (!Number.isSafeInteger(operationTimeoutMs) || operationTimeoutMs < 1 || operationTimeoutMs > MAX_OPERATION_TIMEOUT_MS) {
+    throw new TypeError("OUTBOX_DISPATCH_TIMEOUT_INVALID");
+  }
+  const claimAt = canonicalDate(args.claimAt, "OUTBOX_DISPATCH_CLAIM_TIME_INVALID");
   const finishAt = canonicalDate(args.finishAt, "OUTBOX_DISPATCH_FINISH_TIME_INVALID");
   const leaseToken = randomBytes(32).toString("base64url");
   const common = {
@@ -96,11 +121,17 @@ export async function dispatchNotificationOutboxEmail(input, dependencies) {
 
   let message;
   try {
-    const loaded = await deps.loadEmailMessage({
-      tenantScope: args.tenantScope, recordId: args.recordId,
-    });
+    const loaded = await runWithDeadline(
+      (signal) => deps.loadEmailMessage({ tenantScope: args.tenantScope, recordId: args.recordId }, { signal }),
+      operationTimeoutMs,
+      "OUTBOX_MESSAGE_LOAD_TIMEOUT",
+    );
     message = normalizeMessage(loaded);
-    const sent = await runWithDeadline(\n      (signal) => deps.sendEmail(message, { signal }),\n      operationTimeoutMs,\n      "OUTBOX_PROVIDER_SEND_TIMEOUT",\n    );
+    const sent = await runWithDeadline(
+      (signal) => deps.sendEmail(message, { signal }),
+      operationTimeoutMs,
+      "OUTBOX_PROVIDER_SEND_TIMEOUT",
+    );
     if (sent !== true) throw new Error("OUTBOX_PROVIDER_DELIVERY_UNCONFIRMED");
   } catch {
     try {
