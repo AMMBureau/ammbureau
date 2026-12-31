@@ -1,12 +1,12 @@
 # Telegram secret provisioning through AMMB MAC
 
-**Status (2026-12-18): BLOCKED — design/requirements recorded; no secret has been provisioned and Telegram is not enabled.**
+**Status (updated 2026-12-30): BLOCKED — policy/design foundations exist; no secret has been provisioned and Telegram is not enabled.**
 
 This document records the required implementation and the verified repository boundary. It does not claim that a working MAC endpoint or vault integration exists.
 
 ## Verified repository boundary
 
-The current canonical `main` tree contains governance/recovery documentation and supporting folders, but no integrated runnable application source. The root contains no application `package.json`, and the repository README records that application source is not integrated into `main`. Historical MAC environment-variable and demo-data work is documented as isolated candidate work only; it is not evidence of a live MAC service or a live secret vault.
+The current canonical main tree contains a React/Vite frontend preview, server policy/model/service foundations, integration workspaces and CI workflows. It still does not contain a complete integrated authenticated application runtime: the root application package.json, complete server bootstrap/routes/workers, full recovered product frontend/backend and production MAC composition are absent. The frontend workspace has its own package manifest/lockfile; selected server source is present but is not a complete operational product. MAC secret-reference and approval policies exist, but there is no designated vault adapter, write-only provisioning route or verified secret-write capability. Historical MAC environment-variable and demo-data work remains isolated candidate evidence, not proof of a live MAC service or secret vault.
 
 The ChatGPT-connected toolset available during this task exposes GitHub repository operations but no MAC administration interface, MAC secret-vault API, deployment registry API, or secret-write capability. Therefore this session cannot create a MAC field, write a vault secret, or verify a vault write.
 
@@ -65,7 +65,7 @@ The secret values must be entered by the owner through a secure first-party chan
 
 ## Immediate implementation dependency
 
-The repository's current `main` branch does not contain the integrated application/MAC source needed to implement this route. The historical MAC environment-variable design is documented as an isolated candidate, not a deployable service. Recover and reconcile the exact MAC application source lineage first; then implement the vault adapter and provisioning flow in that source. Do not invent a parallel MAC endpoint in this documentation-only repository or claim that a field was created.
+The repository's current main branch contains MAC policy foundations but not the complete authenticated MAC runtime, designated vault adapter or composition root needed to implement this route. Recover and reconcile the exact MAC application source lineage, then implement the write-only vault adapter and provisioning flow in that canonical runtime. Do not substitute GitHub secrets, plaintext environment files or database fields for the designated vault; do not claim that a field was created or a secret was written.
 
 Related implementation tracking: [GitHub Issue #103](https://github.com/AMMBureau/ammbureau/issues/103).
 
