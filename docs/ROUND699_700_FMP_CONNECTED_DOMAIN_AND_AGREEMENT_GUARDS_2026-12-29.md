@@ -26,7 +26,7 @@ The returned snapshot explicitly reports `applied: false`, `persistenceRequired:
 
 ## Operational and compliance boundary
 
-Neither round implements a production agreement service, transactional compare-and-set, identity/authorization, durable audit coupling, evidence storage, payment, payout or legal approval. Those remain service/runtime acceptance requirements. Agreement terms and financing instruments must receive jurisdiction-specific legal, tax, accounting, financial-promotion and Sharia review as applicable before real-world use.
+Rounds699–702 are pure policy changes. Round818 subsequently adds an injected, tenant-transaction-backed lifecycle service with versioned compare-and-set and durable audit coupling. The service remains unmounted and depends on injected model/authorization/evidence-verification dependencies; no Mongoose schema, authenticated HTTP route, durable evidence store, external signature execution, payment, payout or legal approval is established. Agreement terms and financing instruments must receive jurisdiction-specific legal, tax, accounting, financial-promotion and Sharia review as applicable before real-world use.
 
 ## Status discipline
 
