@@ -172,3 +172,10 @@ Corrected the recovery status ledger's stale Round150–Round153 “latest candi
 ## Round817 — FMP connected-domain/agreement status correction (30 December 2026)
 
 Reconciled the stale Round699–Round702 report against GitHub PR and exact merge-commit check-run evidence. PR #961 (Round699) merged at `aa94d84440cd91d66c7948bba6ded3cdecc4a165`; PR #962 (Round700) merged at `d4cc51266529afb40d5276df33039a10b4f0ec00`; PR #963 (Round702 synthetic XIRR) merged at `aa3c2ded8d6bb29238f2f5649f85951b052d9eb0`. Each merge commit had five exact-head checks completed successfully. These are pure policy/synthetic-shadow changes and do not implement a production agreement service, identity/authorization, durable audit coupling, payment, payout or legal approval. See the corrected [Rounds 699–700 report](./ROUND699_700_FMP_CONNECTED_DOMAIN_AND_AGREEMENT_GUARDS_2026-12-29.md).
+
+
+---
+
+## Round818 — FMP agreement lifecycle service foundation (30 December 2026)
+
+Added `server/fmpAgreementLifecycleService.mjs` and service tests. The injected service composes the pure transition policy with the shared tenant transaction helper, tenant-scoped reads, optimistic compare-and-set, actor authorization, governance/signature/evidence verifiers, an activation gate and append-only audit. It does not sign, accept funds, post journals or pay partners. No model schema, authenticated route or composition-root mount is added; the service is not operational. In-memory tests do not establish MongoDB replica-set or production runtime acceptance. See [Round818](./ROUND818_FMP_AGREEMENT_LIFECYCLE_SERVICE_FOUNDATION_2026-12-30.md).
