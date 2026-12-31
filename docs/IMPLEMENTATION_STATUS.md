@@ -1,3 +1,12 @@
+# Round830 — current implementation and acceptance status
+
+- PR #1116 merged as `44db34c4262c931f04c5ab01a1484b8ff05701ea`; exact-head FMP policy, frontend build/tests, tenant/privacy and all recovery-governance checks passed.
+- Added tenant-scoped immutable non-return support-package definition recording with strict contract validation, package-management authorization, expected-version concurrency checks and transactional append-only audit.
+- This is internal persistence only. No package publication, fund acceptance, receipt, entitlement, ledger posting, payable balance, authenticated route or payout is implemented by this increment. Canonical-main post-merge workflows remain to be verified.
+- See [Round830](./ROUND830_FMP_SUPPORT_PACKAGE_RECORDING_2026-12-30.md), [FMP architecture/status](./FMP_ARCHITECTURE_AND_ENGINEERING_STATUS.md) and [FMP issue #910](https://github.com/AMMBureau/ammbureau/issues/910).
+
+---
+
 # Round829 — current implementation and acceptance status
 
 - PR #1114 merged at `0529eac5f0d9a2a06b05cb2ca6f1a2f6ee9521d8`; exact-head frontend/FMP/recovery checks and all three canonical-main post-merge workflows passed.
