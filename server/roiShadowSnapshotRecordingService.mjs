@@ -102,7 +102,11 @@ export async function recordSyntheticRoiShadowSnapshot(input, dependencies) {
         formulaVersion: result.formulaVersion,
         inputHash,
       };
-      const replay = await deps.RoiShadowSnapshot.findOne(filter).session(session);
+      const replayQuery = deps.RoiShadowSnapshot.findOne(filter);
+      if (!replayQuery || typeof replayQuery.maxTimeMS !== "function" || typeof replayQuery.session !== "function") {
+        throw new TypeError("FMP_ROI_SNAPSHOT_QUERY_INVALID");
+      }
+      const replay = await replayQuery.maxTimeMS(10_000).session(session);
       if (replay) {
         if (replay.resultHash !== resultHash) throw new Error("FMP_ROI_SNAPSHOT_HASH_CONFLICT");
         return Object.freeze({
