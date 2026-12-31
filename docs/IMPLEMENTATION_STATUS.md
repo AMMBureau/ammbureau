@@ -1,3 +1,13 @@
+# Round812 — whole-ecosystem documentation audit and catalogue integrity — 30 December 2026
+
+- Recursive Git tree inventory: 1,161 entries; 705 files under `docs/`; 704 excluding the portal; 680 eligible searchable library documents after adding this report and the 11 omitted recent Markdown records.
+- Retrieved and triaged all 24 public-information HTML pages and reviewed principal current requirements, architecture, privacy, jurisdiction, finance, recovery and implementation-status documents. Public materials consistently state that AMMB is in development; legal terms/privacy notice remain drafts and no live matchmaking, verification, payment or case-management service is offered.
+- Corrected stale PR #1069, PR #1080 and PR #1081 status claims; PR #1081 is merged at `7fb8c631cab52ff9b6e9f46d36f1cd2a91d8937f` with five exact-head checks passed.
+- Added `scripts/validate-docs-library.mjs` and `.github/workflows/docs-library-integrity.yml` to check exact portal catalogue coverage, duplicate paths, file existence, byte sizes, extensions and README count.
+- This audit does not claim that every historical Round report or recovery artifact has received full semantic review. That no-omission content sweep remains open and is sequenced in [Round812](./ROUND812_WHOLE_ECOSYSTEM_DOCUMENTATION_AUDIT_2026-12-30.md). Production remains **NO-GO**.
+
+---
+
 # Round638 — Account-abuse signal-array descriptor validation — 27 December 2026
 
 - PR #859 merged as `b721790997296b39382de5b2fefa110ca79b820c`; account-abuse risk evaluation snapshots signal arrays using own data descriptors, rejects sparse/extra-key arrays and caps each evaluation at 64 entries.

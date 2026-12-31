@@ -140,3 +140,14 @@ Keep historical evidence; do not silently overwrite audit history. Superseded do
 **Production status remains NO-GO** until the complete source is present in the canonical repository, source revision is identified, build and runtime tests pass, and security/privacy/operational release gates are evidenced.
 
 Do not mark this register or the broader documentation audit as 100% complete until Pass A and Pass B have been completed and independently checked.
+
+
+---
+
+## Round812 — repository-wide documentation inventory and reconciliation (30 December 2026)
+
+The recursive `main` tree at baseline `7fb8c631cab52ff9b6e9f46d36f1cd2a91d8937f` contained 1,161 entries and 705 files under `docs/`. Excluding the portal itself, there were 704 files: 664 Markdown, 26 HTML, 12 JSON, 2 CSV and 1 patch. The 24 `docs/public/` HTML pages and the standalone parallel-programme HTML report are intentionally separate from the searchable Markdown-oriented library; the remaining corpus is 680 eligible files after this audit's report is added.
+
+The pre-audit searchable catalogue had 668 entries and omitted 11 eligible Markdown files added in recent rounds. This was corrected, along with two stale byte-size fields and the README's contradictory 668/667 counts. A validator and dedicated workflow now enforce catalogue completeness, unique paths, file existence, size/extension agreement and README count. The current public pages were retrieved and triaged; the home, services, roadmap, financial-transparency, privacy, safeguarding, verification, Wali/family, FAQ, participation, partner and trust pages were reviewed in detail. The privacy notice and terms remain drafts, and the financial-transparency page makes no solicitation or return promise.
+
+This update supersedes the inventory snapshot above for current repository counts. The original 2 December findings and historical statements are retained as historical evidence. The semantic review of every historical round report, recovery manifest and archived handoff remains in progress; do not mark it complete until each file has been reconciled against source, CI and issue evidence. See [Round812 whole-ecosystem documentation audit](./ROUND812_WHOLE_ECOSYSTEM_DOCUMENTATION_AUDIT_2026-12-30.md).

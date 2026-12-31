@@ -23,4 +23,4 @@ The FMP workflow already executes this test file and covers shared transaction/s
 
 ## Programme status
 
-Round810 member-profile mutation transaction CI coverage is merged as PR #1080 at `73ecf4fef4c802c27187f8da8365707c5caffcf2`. Round811 is submitted separately and awaits exact-head CI before merge.
+Round810 member-profile mutation transaction CI coverage is merged as PR #1080 at `73ecf4fef4c802c27187f8da8365707c5caffcf2`. Round811 is merged as PR #1081 at `7fb8c631cab52ff9b6e9f46d36f1cd2a91d8937f`; all five exact-head checks passed (recovery artifact integrity, tenant isolation/privacy, recovery documentation invariants, FMP policy tests and frontend build).
