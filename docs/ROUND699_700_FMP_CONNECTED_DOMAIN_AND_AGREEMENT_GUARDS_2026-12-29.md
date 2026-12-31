@@ -11,11 +11,12 @@ Date: 29 December 2026
 
 The FMP partner, agreement, funding, revenue-attribution and governance validators now normalize hostile proxy reflection failures to stable domain validation errors. Descriptor-based snapshots continue to reject accessor-backed fields without executing getters. Regression coverage includes throwing proxy traps and revoked proxies.
 
-Exact PR-head CI passed for FMP policy tests, tenant/privacy contracts, frontend build, recovery documentation invariants and recovery artifact integrity. Post-merge checks were queued at the time this record was written; their completion must be verified separately.
+Exact PR-head CI passed for FMP policy tests, tenant/privacy contracts, frontend build, recovery documentation invariants and recovery artifact integrity. Post-merge checks subsequently completed successfully on merge commit `aa94d84440cd91d66c7948bba6ded3cdecc4a165`; all five checks passed.
 
 ## Round 700 — agreement lifecycle transition guard
 
-- Draft PR: https://github.com/AMMBureau/ammbureau/pull/962
+- Merged PR: https://github.com/AMMBureau/ammbureau/pull/962
+- Merge commit: `d4cc51266529afb40d5276df33039a10b4f0ec00`
 - Source: `server/fmpAgreementTransitionPolicy.mjs`
 - Tests: `server/fmpAgreementTransitionPolicy.test.mjs`
 
@@ -29,17 +30,19 @@ Neither round implements a production agreement service, transactional compare-a
 
 ## Status discipline
 
-- Round 699: merged code; post-merge CI still requires independent confirmation.
-- Round 700: draft PR; exact-head and post-merge checks must pass before promotion.
+- Round 699 / PR #961: merged; all five exact-head checks passed.
+- Round 700 / PR #962: merged; all five exact-head checks passed.
+- Round 702 / PR #963: merged; all five exact-head checks passed.
 - FMP real-money acceptance and payouts: not enabled by these changes.
 
 
 ## Round 702 — dated synthetic XIRR reporting
 
-- Draft PR: replacement based on current main
+- Merged PR: https://github.com/AMMBureau/ammbureau/pull/963
+- Merge commit: `aa3c2ded8d6bb29238f2f5649f85951b052d9eb0`
 - Source: `server/xirrShadowCalculationPolicy.mjs`
 - Tests: `server/xirrShadowCalculationPolicy.test.mjs`
 
 The candidate calculates deterministic annualised XIRR for dated synthetic cash flows with bounded root solving, strict date/order and amount validation, and hostile-input rejection. The FMP workflow executes this test on push and pull requests.
 
-The result is explicitly `synthetic_shadow_only`; it is not an investment recommendation, legally approved ROI, accounting accrual, forecast, entitlement or payment instruction. No real-money payout is enabled. CI and merge status must be recorded only after checks finish.
+The result is explicitly `synthetic_shadow_only`; it is not an investment recommendation, legally approved ROI, accounting accrual, forecast, entitlement or payment instruction. No real-money payout is enabled. PR #963 is merged and all five exact-head checks passed. The result remains synthetic-shadow-only and is not an investment recommendation, approved ROI, accounting accrual, entitlement or payment instruction.
