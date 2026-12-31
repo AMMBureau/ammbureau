@@ -1,3 +1,5 @@
+- [Round839 post-merge corpus and recovery validation](./ROUND839_POSTMERGE_CORPUS_VALIDATION_2026-12-31.md) — records canonical-main post-merge scans after PR #1135: 730 text files, 704/704 catalogue entries, 1,004 links, zero unresolved links and zero high-confidence secret-pattern findings.
+
 - [Round838 MAD cleanup receipt query deadline](./ROUND838_MAD_CLEANUP_RECEIPT_QUERY_DEADLINE_2026-12-31.md) — records PR #1134, exact-head validation, bounded tenant-scoped idempotency lookup and explicit receipt-only scope.
 
 - [Round837 erasure-preview legal-hold result bound](./ROUND837_ERASURE_PREVIEW_LEGAL_HOLD_RESULT_BOUND_2026-12-31.md) — records PR #1132, 101-row overflow-detection cap, 10-second query deadline, exact-head CI evidence and privacy/release boundaries.

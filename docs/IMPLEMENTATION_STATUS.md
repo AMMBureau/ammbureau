@@ -1,3 +1,9 @@
+# Round839 — Round838 post-merge corpus and recovery validation — 31 December 2026
+
+PR #1135 merged as `2d0702f48c9ba0244cae9a1ed67ea9ecfa66d0c8`. Canonical-main documentation integrity run 52908010995 and recovery governance run 52908011083 passed. Corpus results: 730 text files, 704/704 catalogue entries, 1,004 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated; owner-supplied channel and Metricool privacy checks passed. See [Round839](./ROUND839_POSTMERGE_CORPUS_VALIDATION_2026-12-31.md).
+
+Automated integrity checks are not a semantic/legal review of every historical document or proof of complete recovery provenance. Main protection remains disabled; all 97 security requirements remain UNVERIFIED — NOT ACCEPTED; complete authenticated runtime and historical recovery lineage remain outstanding. Production remains NO-GO.
+
 # Round838 — MAD cleanup receipt query deadline — 31 December 2026
 
 PR #1134 merged as `7bb3093986516d7dc2874c61b64d5b6a046e99cf`. The tenant-scoped demo-cleanup receipt idempotency lookup now applies a 10-second MongoDB server-side execution deadline and fails closed if the adapter cannot enforce the deadline or preserve the transaction session. Regression tests assert the exact bound and abort before receipt/audit persistence when unsupported. Exact-head MAD policy, frontend, tenant/privacy and recovery checks passed. See [Round838](./ROUND838_MAD_CLEANUP_RECEIPT_QUERY_DEADLINE_2026-12-31.md).
