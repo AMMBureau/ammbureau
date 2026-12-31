@@ -4,12 +4,13 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- Round838 records the merged MAD receipt idempotency-query deadline and exact-head validation. Round837's canonical-main whole-corpus scan covered 729 text files, 703/703 catalogue entries, 1,002 local links, zero unresolved links and zero high-confidence secret-pattern findings; a fresh scan is required after this Round838 catalogue update.
 - Round837 records the bounded erasure-preview legal-hold result set and exact-head validation; the prior Round836 documentation corpus scan remains the latest full corpus evidence until Round837's catalogue update is rescanned.
 - Round836 records the merged data-rights query deadline remediation and next parallel engineering workstreams. The Round835 corpus scan is the last completed whole-corpus baseline; Round836 requires a fresh scan after its new documentation file is catalogued.
 
 ## Inventory snapshot
 
-- **703** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **704** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - **4.12 MiB** of indexed source content (4,317,814 bytes, approximately 4,217 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
