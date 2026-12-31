@@ -12,6 +12,8 @@ test("responsive shell constrains horizontal overflow at narrow viewports", () =
     "@media(max-width:520px)",
     "grid-template-columns:repeat(2,minmax(0,1fr))",
     "env(safe-area-inset-top)",
+    "env(safe-area-inset-left)",
+    "env(safe-area-inset-right)",
     "prefers-reduced-motion:reduce"
   ]) assert.ok(css.includes(rule), `missing responsive rule: ${rule}`);
 });
@@ -29,5 +31,6 @@ test("mobile interactive controls meet the 44px touch-target baseline", () => {
 
 test("320px viewport navigation reserves space for both menu and account actions", () => {
   assert.match(css, /@media\(max-width:380px\)\{[\s\S]*?\.crumb\{max-width:min\(28vw,90px\)\}/);
-  assert.match(css, /\.topbar\{gap:4px;padding-left:10px;padding-right:10px\}/);
+  assert.match(css, /\.topbar\{gap:4px;padding-left:max\(10px,env\(safe-area-inset-left\)\);padding-right:max\(10px,env\(safe-area-inset-right\)\)\}/);
+  assert.match(css, /\.content\{padding-left:max\(clamp\(12px,4vw,18px\),env\(safe-area-inset-left\)\);padding-right:max\(clamp\(12px,4vw,18px\),env\(safe-area-inset-right\)\)\}/);
 });
