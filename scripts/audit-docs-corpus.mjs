@@ -76,11 +76,13 @@ for (const file of files) {
       secretFindings.push({ path: relative, line: lineAt(source, match.index), rule: label });
     }
   }
-  if (path.extname(file).toLowerCase() !== ".patch") {\n  const linkMatches = [];
-  for (const match of source.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) linkMatches.push({ raw: match[1], index: match.index });
-  for (const match of source.matchAll(/^\s{0,3}\[[^\]]+\]:\s*(\S+)/gm)) linkMatches.push({ raw: match[1], index: match.index });
-  for (const match of source.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) linkMatches.push({ raw: match[1], index: match.index });
-  }\n  for (const link of linkMatches) {
+  const linkMatches = [];
+  if (path.extname(file).toLowerCase() !== ".patch") {
+    for (const match of source.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) linkMatches.push({ raw: match[1], index: match.index });
+    for (const match of source.matchAll(/^\s{0,3}\[[^\]]+\]:\s*(\S+)/gm)) linkMatches.push({ raw: match[1], index: match.index });
+    for (const match of source.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) linkMatches.push({ raw: match[1], index: match.index });
+  }
+  for (const link of linkMatches) {
     const resolved = resolveTarget(file, link.raw);
     if (!resolved) continue;
     localLinksChecked += 1;
