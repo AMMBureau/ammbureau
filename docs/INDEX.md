@@ -669,7 +669,7 @@ The country preference control now explicitly labels its selections as an in-bro
 
 ## Latest operational status matrix — Round117 (9 December 2026)
 
-- [Round117 operational status matrix](docs/ROUND117_OPERATIONAL_STATUS_MATRIX_2026-12-09.md) classifies components as FULLY OPERATIONAL, PARTIALLY OPERATIONAL, NOT OPERATIONAL, or BLOCKED / NOT VERIFIED.
+- [Round117 operational status matrix](ROUND117_OPERATIONAL_STATUS_MATRIX_2026-12-09.md) classifies components as FULLY OPERATIONAL, PARTIALLY OPERATIONAL, NOT OPERATIONAL, or BLOCKED / NOT VERIFIED.
 - Repository documentation/recovery governance and its documentation-only CI are operational. **No application feature is certified fully operational on canonical main.**
 - Candidate-only implementation evidence is explicitly separated from live application operation. Round74/76 MAC reports exist, but exact patch payloads remain unavailable for independent replay.
 - Application source remains absent from canonical main; clean dependency installation/build, MongoDB/API runtime, browser E2E, security/privacy and production release gates remain blocked or unverified. **Production remains NO-GO; 0/97 requirements are production-certified.**
@@ -772,7 +772,7 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 ## Round186 tenant demo-ownership write-path hardening (19 Dec 2026)
 - [Round186 — tenant demo-ownership write-path hardening](./ROUND186_TENANT_DEMO_OWNERSHIP_WRITE_PATH_HARDENING_2026-12-19.md) — closes ordinary-tenant metadata spoofing through Mongoose document saves and insertMany.
 - [Round186 patch manifest](./ROUND186_PATCH_MANIFEST.json) and [exact source patch](../recovery/patches/ROUND186_TENANT_DEMO_OWNERSHIP_WRITE_PATH_HARDENING.patch) — records source hashes and replayable change.
-- Candidate archive checksum: [Round186 ZIP SHA-256](../recovery/artifacts/AMMB_round20_security_reconciliation_candidate_2026-12-19-round186.zip.sha256).
+- Candidate archive checksum: [Round186 ZIP SHA-256](../recovery/artifacts/AMMB_round20_security_reconciliation_candidate_2026-12-19-round186-rebuilt.zip.sha256).
 
 
 ## Current canonical source integration status — 19 Dec 2026
