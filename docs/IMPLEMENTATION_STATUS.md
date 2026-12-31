@@ -1,3 +1,15 @@
+# Round825 — current implementation and acceptance status — 31 December 2026
+
+- PR #1100 merged 44px mobile control sizing and 320px navigation constraints. Frontend build/tests, navigation tests, tenant/privacy contracts and recovery checks passed. Browser/device viewport matrix, touch testing, zoom/reflow, screen-reader and authenticated E2E acceptance remain open.
+- PR #1099 merged snapshot read concern, majority write concern and primary read preference in the shared tenant mutation transaction. Post-merge audit/data-rights and related policy workflows passed. Full mutation call-site adoption, DB least privilege and MongoDB replica-set failure injection remain open.
+- Round825 documentation scan passed on commit `029b42d42e95eeed0054ca36f6018b3a2873fc21`: 691/691 catalogue entries, 717 text files, 972 local link candidates, zero unresolved links, zero high-confidence credential-pattern findings, 24 public pages and four official destinations. Subsequent metadata/report updates require the latest-main rerun.
+- The frontend is still a preview; complete authenticated browser/API journeys are not connected. Backend bootstrap, route composition, global authorization and worker runtime are not established.
+- FMP, Developer Platform, MAC/MAD, WordPress/WooCommerce, privacy execution, jurisdiction enforcement and Telegram activation remain partial, injected/unmounted or blocked as documented in the relevant workstream reports.
+- Historical source archive recovery and 97-row requirement evidence reconciliation remain outstanding. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
+- See [Round825](./ROUND825_MOBILE_RESPONSIVE_AND_DOCUMENTATION_SEMANTIC_AUDIT_2026-12-31.md) and [engineering programme issue #91](https://github.com/AMMBureau/ammbureau/issues/91).
+
+---
+
 # Round824 — documentation corpus link triage and scan hardening — 30 December 2026
 
 - Triaged seven unresolved local-link warnings from the first whole-corpus scan: three actual path errors corrected; two historical patch-payload path strings and one generated portal `$2` placeholder excluded from link resolution.
