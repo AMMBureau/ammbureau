@@ -23,6 +23,7 @@ const input = (overrides = {}) => ({
 
 function harness({ existing = null, failCreate = false, failCleanup = false, commitFailure = false, raceDuplicate = null, duplicatePayloadRef = "encrypted-object-501" } = {}) {
   const events = [];
+  const queryBounds = [];
   const session = {
     async withTransaction(callback) {
       events.push("transaction:start");
@@ -45,10 +46,16 @@ function harness({ existing = null, failCreate = false, failCleanup = false, com
     } },
     NotificationOutbox: { async create() { throw new Error("no notifications expected"); } },
     WooCommerceWebhookReceipt: {
-      async findOne(filter) {
+      findOne(filter) {
         assert.equal(filter.tenantId, tenantScope.tenantId);
         events.push("receipt:lookup");
-        return events.filter((event) => event === "receipt:lookup").length > 1 ? raceDuplicate : existing;
+        const result = events.filter((event) => event === "receipt:lookup").length > 1 ? raceDuplicate : existing;
+        return {
+          maxTimeMS(value) {
+            queryBounds.push(value);
+            return Promise.resolve(result);
+          },
+        };
       },
       async create(rows, options) {
         assert.equal(options.session, session);
@@ -82,7 +89,7 @@ function harness({ existing = null, failCreate = false, failCleanup = false, com
       if (failCleanup) throw new Error("cleanup failed");
     },
   };
-  return { deps, events };
+  return { deps, events, queryBounds };
 }
 
 test("verifies, encrypts and records a tenant-scoped immutable receipt with audit in one transaction", async () => {
@@ -90,6 +97,7 @@ test("verifies, encrypts and records a tenant-scoped immutable receipt with audi
   const result = await receiveWooCommerceWebhook(input(), deps);
   assert.equal(result.accepted, true);
   assert.equal(result.duplicate, false);
+  assert.deepEqual(queryBounds, [10_000]);
   assert.equal(result.deliveryId, "delivery-501");
   assert.ok(events.includes("payload:persist"));
   assert.ok(events.includes("receipt:create"));
@@ -113,6 +121,7 @@ test("returns an idempotent duplicate without persisting a second payload", asyn
   const { deps, events } = harness({ existing: { _id: "existing", bodySha256: createHash("sha256").update(rawBody).digest("hex"), storeId, topic: "order.updated" } });
   const result = await receiveWooCommerceWebhook(input(), deps);
   assert.equal(result.duplicate, true);
+  assert.deepEqual(queryBounds, [10_000]);
   assert.ok(!events.includes("payload:persist"));
   assert.ok(!events.includes("session:start"));
 });
@@ -130,6 +139,7 @@ test("cleans encrypted payload if the receipt transaction fails", async () => {
   await assert.rejects(() => receiveWooCommerceWebhook(input(), deps), /receipt write failed/);
   assert.ok(events.includes("transaction:abort"));
   assert.ok(events.includes("payload:delete"));
+  assert.deepEqual(queryBounds, [10_000, 10_000]);
 });
 
 test("fails closed when payload cleanup fails after a transaction error", async () => {
@@ -199,4 +209,14 @@ test("preserves a shared object reference even when the duplicate delivery ident
   const { deps, events } = harness({ failCreate: "duplicate", raceDuplicate: winner });
   await assert.rejects(() => receiveWooCommerceWebhook(input(), deps), /DELIVERY_ID_COLLISION/);
   assert.ok(!events.includes("payload:delete"));
+});
+
+test("fails closed before payload storage when receipt lookup cannot enforce a deadline", async () => {
+  const h = harness();
+  h.deps.WooCommerceWebhookReceipt.findOne = () => Promise.resolve(null);
+  await assert.rejects(() => receiveWooCommerceWebhook(input(), h.deps),
+    /WOOCOMMERCE_WEBHOOK_RECEIPT_QUERY_INVALID/);
+  assert.ok(!h.events.includes("payload:persist"));
+  assert.ok(!h.events.includes("receipt:create"));
+  assert.ok(!h.events.includes("audit"));
 });
