@@ -23,7 +23,7 @@ const input = (overrides = {}) => ({
   ...overrides,
 });
 
-function harness() {
+function harness({ commitFailure = false } = {}) {
   const receipts = [];
   const audits = [];
   const events = [];
@@ -56,6 +56,7 @@ function harness() {
             events.push("transaction:start");
             try {
               const result = await callback();
+              if (commitFailure) throw new Error("transaction commit failed");
               events.push("transaction:commit");
               return result;
             } catch (error) {
@@ -133,6 +134,18 @@ test("rolls back receipt persistence when append-only audit persistence fails", 
   await assert.rejects(() => recordDemoCleanupReceipt(input(), h.dependencies), /audit unavailable/);
   assert.equal(h.receipts.length, 0);
   assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("does not report receipt success or retain receipt/audit writes when transaction commit fails", async () => {
+  const h = harness({ commitFailure: true });
+  await assert.rejects(() => recordDemoCleanupReceipt(input(), h.dependencies), /transaction commit failed/);
+  assert.equal(h.receipts.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("receipt"));
+  assert.ok(h.events.includes("audit"));
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.ok(!h.events.includes("transaction:commit"));
   assert.equal(h.events.at(-1), "session:end");
 });
 
