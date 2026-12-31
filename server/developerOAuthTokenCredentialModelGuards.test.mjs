@@ -52,7 +52,7 @@ test('refresh rotation and family revocation use tenant-scoped session-bound com
   assert.match(source, /expectedRotationCounter/);
   assert.match(source, /expectedVersion/);
   assert.match(source, /OAUTH_TOKEN_FAMILY_REVOCATION_CONFLICT/);
-  assert.match(source, /const OAUTH_FAMILY_REVOCATION_QUERY_MAX_TIME_MS = 10_000/);
+  assert.match(source, /const OAUTH_FAMILY_REVOCATION_QUERY_MAX_TIME_MS = OAUTH_TOKEN_MUTATION_QUERY_MAX_TIME_MS/);
   assert.match(source, /const MAX_OAUTH_FAMILY_CREDENTIALS = 100/);
   assert.match(source, /typeof query\.limit !== 'function'/);
   assert.match(source, /typeof query\.maxTimeMS !== 'function'/);
