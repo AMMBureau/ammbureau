@@ -1,3 +1,5 @@
+- [Round832 implementation status and documentation corpus rescan](./ROUND832_IMPLEMENTATION_STATUS_AND_DOCUMENTATION_CORPUS_RESCAN_2026-12-31.md) — reconciles the implementation ledger with Round831, records the current source boundaries and triggers fresh whole-corpus documentation integrity checks.
+
 - [Round831 live repository status and parallel engineering checkpoint](./ROUND831_LIVE_REPOSITORY_STATUS_AND_PARALLEL_ENGINEERING_CHECKPOINT_2026-12-30.md) — records the exact canonical-main base, recursive source inventory, frontend/backend/integration boundaries, stale top-level status correction and parallel acceptance workstreams.
 
 - [Round830 FMP transactional support-package definition recording](./ROUND830_FMP_SUPPORT_PACKAGE_RECORDING_2026-12-30.md) — records PR #1116's tenant-scoped immutable package-version service, authorization/CAS/transactional audit tests and explicit no-publication/no-funds-acceptance boundary.
