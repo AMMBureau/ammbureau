@@ -24,11 +24,25 @@ const MAX_REQUEST_TIMEOUT_MS = 120000;
 function createRequestDeadline(callerSignal, timeoutMs) {
   const controller = new AbortController();
   let timedOut = false;
+  let rejectTimeout;
+  const timeoutPromise = new Promise((_, reject) => { rejectTimeout = reject; });
+  // Attach a handler immediately: a timeout can occur while fetch is still
+  // pending, before the response-body stage begins racing this promise.
+  timeoutPromise.catch(() => {});
   const abortFromCaller = () => controller.abort(callerSignal?.reason);
   if (callerSignal?.aborted) abortFromCaller();
   else callerSignal?.addEventListener("abort", abortFromCaller, { once: true });
-  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, timeoutMs);
-  return { signal: controller.signal, didTimeout: () => timedOut, cleanup: () => { clearTimeout(timer); callerSignal?.removeEventListener("abort", abortFromCaller); } };
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+    rejectTimeout(new ApiError("The API request timed out. Please try again.", { code: "API_TIMEOUT" }));
+  }, timeoutMs);
+  return {
+    signal: controller.signal,
+    timeoutPromise,
+    didTimeout: () => timedOut,
+    cleanup: () => { clearTimeout(timer); callerSignal?.removeEventListener("abort", abortFromCaller); },
+  };
 }
 const ALLOWED_METHODS = new Set(["GET", "POST", "PUT", "PATCH", "DELETE"]);
 const FORBIDDEN_HEADERS = new Set([
@@ -226,36 +240,42 @@ export function createApiClient(options = {}) {
 
       const deadline = createRequestDeadline(signal, requestTimeoutMs);
       try {
-        let response;
-        try {
-          response = await fetchImpl(url, {
-            method: verb, headers: requestHeaders, body: serializedBody,
-            signal: deadline.signal, credentials: "same-origin", cache: "no-store",
-            redirect: "error", referrerPolicy: "same-origin",
-          });
-        } catch (error) {
-          if (deadline.didTimeout()) throw new ApiError("The API request timed out. Please try again.", { code: "API_TIMEOUT" });
-          if (signal?.aborted) throw error;
-          throw new ApiError("The API request could not be completed.", { code: "NETWORK_ERROR" });
-        }
-        if (response.status === 204) return null;
-        const contentType = response.headers?.get?.("content-type") ?? "";
-        let payload = null;
-        if (contentType.toLowerCase().includes("application/json")) {
-          try { payload = await response.json(); }
-          catch (error) {
-            if (deadline.didTimeout()) throw new ApiError("The API response timed out while being read. Please try again.", { code: "API_TIMEOUT" });
+        const operation = (async () => {
+          let response;
+          try {
+            response = await fetchImpl(url, {
+              method: verb, headers: requestHeaders, body: serializedBody,
+              signal: deadline.signal, credentials: "same-origin", cache: "no-store",
+              redirect: "error", referrerPolicy: "same-origin",
+            });
+          } catch (error) {
+            if (deadline.didTimeout()) throw new ApiError("The API request timed out. Please try again.", { code: "API_TIMEOUT" });
             if (signal?.aborted) throw error;
-            throw new ApiError("The API returned invalid JSON.", { status: response.status, code: "INVALID_API_RESPONSE" });
+            throw new ApiError("The API request could not be completed.", { code: "NETWORK_ERROR" });
           }
-        }
-        if (!response.ok) {
-          const message = typeof payload?.message === "string" ? payload.message : "The API request was rejected.";
-          const code = typeof payload?.code === "string" ? payload.code : "API_ERROR";
-          throw new ApiError(message, { status: response.status, code, details: payload?.details ?? null });
-        }
-        if (!contentType.toLowerCase().includes("application/json")) throw new ApiError("The API returned an unexpected content type.", { status: response.status, code: "INVALID_API_RESPONSE" });
-        return payload;
+          if (response.status === 204) return null;
+          const contentType = response.headers?.get?.("content-type") ?? "";
+          let payload = null;
+          if (contentType.toLowerCase().includes("application/json")) {
+            try { payload = await response.json(); }
+            catch (error) {
+              if (deadline.didTimeout()) throw new ApiError("The API response timed out while being read. Please try again.", { code: "API_TIMEOUT" });
+              if (signal?.aborted) throw error;
+              throw new ApiError("The API returned invalid JSON.", { status: response.status, code: "INVALID_API_RESPONSE" });
+            }
+          }
+          if (!response.ok) {
+            const message = typeof payload?.message === "string" ? payload.message : "The API request was rejected.";
+            const code = typeof payload?.code === "string" ? payload.code : "API_ERROR";
+            throw new ApiError(message, { status: response.status, code, details: payload?.details ?? null });
+          }
+          if (!contentType.toLowerCase().includes("application/json")) throw new ApiError("The API returned an unexpected content type.", { status: response.status, code: "INVALID_API_RESPONSE" });
+          return payload;
+        })();
+        // Race the entire transport, including response.json() body consumption.
+        // Some Fetch-compatible adapters do not promptly reject a stalled body
+        // read on abort, so relying on AbortSignal alone does not bound the wait.
+        return await Promise.race([operation, deadline.timeoutPromise]);
       } finally { deadline.cleanup(); }
     },
   });
