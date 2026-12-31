@@ -4,6 +4,27 @@ const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const MAX_PAYLOAD_BYTES = 1_048_576;
 const DEFAULT_TRANSPORT_TIMEOUT_MS = 10_000;
 const MAX_TRANSPORT_TIMEOUT_MS = 30_000;
+const DEFAULT_PAYLOAD_LOAD_TIMEOUT_MS = 10_000;
+const MAX_PAYLOAD_LOAD_TIMEOUT_MS = 30_000;
+
+async function withOperationDeadline(operation, timeoutMs, timeoutCode) {
+  const controller = new AbortController();
+  let timeoutHandle;
+  const timeout = new Promise((_, reject) => {
+    timeoutHandle = setTimeout(() => {
+      controller.abort();
+      reject(Object.assign(new Error(timeoutCode), { retryable: true }));
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([
+      Promise.resolve().then(() => operation(controller.signal)),
+      timeout,
+    ]);
+  } finally {
+    clearTimeout(timeoutHandle);
+  }
+}
 
 function plain(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
@@ -39,12 +60,14 @@ function record(value, allowed, code) {
  * a caller-supplied URL or logs payload bytes.
  */
 export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
-  const args = record(input, ["nowSeconds", "transportTimeoutMs"], "WEBHOOK_WORKER_INPUT_INVALID");
+  const args = record(input, ["nowSeconds", "transportTimeoutMs", "payloadLoadTimeoutMs"], "WEBHOOK_WORKER_INPUT_INVALID");
   const deps = record(dependencies, [
     "repository", "payloadStore", "transport", "clock",
   ], "WEBHOOK_WORKER_DEPENDENCIES_INVALID");
   const transportTimeoutMs = args.transportTimeoutMs ?? DEFAULT_TRANSPORT_TIMEOUT_MS;
-  if (!Number.isSafeInteger(transportTimeoutMs) || transportTimeoutMs < 1 || transportTimeoutMs > MAX_TRANSPORT_TIMEOUT_MS) {
+  const payloadLoadTimeoutMs = args.payloadLoadTimeoutMs ?? DEFAULT_PAYLOAD_LOAD_TIMEOUT_MS;
+  if (!Number.isSafeInteger(transportTimeoutMs) || transportTimeoutMs < 1 || transportTimeoutMs > MAX_TRANSPORT_TIMEOUT_MS ||
+      !Number.isSafeInteger(payloadLoadTimeoutMs) || payloadLoadTimeoutMs < 1 || payloadLoadTimeoutMs > MAX_PAYLOAD_LOAD_TIMEOUT_MS) {
     throw new TypeError("WEBHOOK_WORKER_INPUT_INVALID");
   }
   if (!Number.isSafeInteger(args.nowSeconds) || args.nowSeconds < 0 ||
@@ -88,10 +111,15 @@ export async function runDeveloperWebhookDeliveryOnce(input, dependencies) {
 
   let response;
   try {
-    const payload = await deps.payloadStore.get({
-      tenantId: delivery.tenantId,
-      payloadRef: delivery.payloadRef,
-    });
+    const payload = await withOperationDeadline(
+      signal => deps.payloadStore.get({
+        tenantId: delivery.tenantId,
+        payloadRef: delivery.payloadRef,
+        signal,
+      }),
+      payloadLoadTimeoutMs,
+      "payload_store_timeout",
+    );
     if (!(Buffer.isBuffer(payload) || typeof payload === "string" || payload instanceof Uint8Array)) {
       throw Object.assign(new Error("payload_unavailable"), { retryable: false });
     }
