@@ -121,11 +121,15 @@ export async function recordSyntheticRoiShadowSnapshot(input, dependencies) {
         });
       }
 
-      const latest = await deps.RoiShadowSnapshot.findOne({
+      const latestQuery = deps.RoiShadowSnapshot.findOne({
         tenantId,
         scenarioId: result.scenarioId,
         formulaVersion: result.formulaVersion,
-      }).sort({ snapshotVersion: -1 }).session(session);
+      });
+      if (!latestQuery || typeof latestQuery.sort !== "function" || typeof latestQuery.maxTimeMS !== "function" || typeof latestQuery.session !== "function") {
+        throw new TypeError("FMP_ROI_SNAPSHOT_QUERY_INVALID");
+      }
+      const latest = await latestQuery.sort({ snapshotVersion: -1 }).maxTimeMS(10_000).session(session);
       const snapshotVersion = (latest?.snapshotVersion ?? 0) + 1;
       if (!Number.isSafeInteger(snapshotVersion) || snapshotVersion < 1) {
         throw new RangeError("FMP_ROI_SNAPSHOT_VERSION_OVERFLOW");
