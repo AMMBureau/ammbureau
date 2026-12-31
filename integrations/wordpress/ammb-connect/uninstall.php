@@ -37,7 +37,7 @@ if ( is_multisite() ) {
 		}
 
 		$count  = count( $site_ids );
-		$offset += $count;
+		$offset = $offset + $count;
 	} while ( $batch === $count );
 } else {
 	delete_option( 'ammb_connect_settings' );
