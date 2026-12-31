@@ -1,3 +1,15 @@
+# Round836 — data-rights query deadlines and post-merge acceptance — 31 December 2026
+
+PR #1130 merged as `5b55c5438d7232dd39239297c4297a847e63fdbd`. Data-rights request review and erasure-preview request/legal-hold MongoDB lookups now enforce 10-second server-side execution bounds; adapters fail closed when maxTimeMS/session chaining is unavailable. Exact-head audit/data-rights policy, frontend build/tests, tenant/privacy and recovery governance checks passed. Canonical-main post-merge checks remain to be verified separately. See [Round836](./ROUND836_DATA_RIGHTS_QUERY_DEADLINES_AND_PARALLEL_ENGINEERING_CHECKPOINT_2026-12-31.md).
+
+These bounds do not cover connection selection, network latency, external callbacks or complete transaction duration. Erasure remains preview-only. No export, deletion, anonymization or retention executor is activated.
+
+The previous Round835 whole-corpus automated scan covered 727 text files, 701/701 catalogue entries, zero unresolved local links, zero high-confidence credential-pattern findings, and public-page/channel checks. Round836 adds a documentation file; a fresh current-main corpus scan must run after this change. Automated checks do not replace semantic review of every historical document/archive.
+
+Main remains unprotected (`protected=false`); administrator-only P0 [#1](https://github.com/AMMBureau/ammbureau/issues/1) remains open. All 97 security requirements remain **UNVERIFIED — NOT ACCEPTED**. Physical-device acceptance, complete authenticated frontend/backend runtime and recovery lineage remain outstanding. Production remains **NO-GO**.
+
+---
+
 # Round835 — FMP database responsiveness and post-merge acceptance — 31 December 2026
 
 PR #1127 merged as `4d0e31202e2bb4c9e71700091b33990ae320dfcf`. FMP FinanceJournal idempotency, agreement lifecycle read/CAS, support package version and ROI snapshot replay/version queries now have 10-second MongoDB server-side execution bounds. Exact-head FMP policy, complete frontend build/contracts and recovery governance/tenant privacy/recovery integrity checks all passed. See [Round835](./ROUND835_FMP_MONGODB_QUERY_DEADLINE_AND_POSTMERGE_ACCEPTANCE_2026-12-31.md).
