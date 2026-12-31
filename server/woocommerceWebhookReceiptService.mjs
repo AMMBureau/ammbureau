@@ -5,6 +5,7 @@ import { verifyWooCommerceWebhook } from "./woocommerceWebhookSecurityPolicy.mjs
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const PAYLOAD_REF = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,499}$/;
 const MAX_WEBHOOK_BODY_BYTES = 1_048_576;
+const WOOCOMMERCE_RECEIPT_QUERY_MAX_TIME_MS = 10_000;
 
 function snapshotRecord(value, allowed, code, exact = true) {
   try {
@@ -92,8 +93,15 @@ export async function receiveWooCommerceWebhook(input, dependencies) {
   if (!verified.ok) throw new Error("WOOCOMMERCE_WEBHOOK_REJECTED:" + verified.code);
   const delivery = verified.delivery;
 
-  const existing = await deps.runWithTenant(scope, () =>
-    deps.WooCommerceWebhookReceipt.findOne({ tenantId: scope.tenantId, dedupeKey: delivery.dedupeKey }));
+  const existing = await deps.runWithTenant(scope, () => {
+    const query = deps.WooCommerceWebhookReceipt.findOne({
+      tenantId: scope.tenantId, dedupeKey: delivery.dedupeKey,
+    });
+    if (!query || typeof query.maxTimeMS !== "function") {
+      throw new TypeError("WOOCOMMERCE_WEBHOOK_RECEIPT_QUERY_INVALID");
+    }
+    return query.maxTimeMS(WOOCOMMERCE_RECEIPT_QUERY_MAX_TIME_MS);
+  });
   if (existing) return duplicateResult(existing, delivery);
 
   const encryptedPayloadRef = await deps.persistEncryptedPayload({
@@ -157,8 +165,15 @@ export async function receiveWooCommerceWebhook(input, dependencies) {
     if (error && typeof error === "object" && error.code === 11000) {
       let duplicate;
       try {
-        duplicate = await deps.runWithTenant(scope, () =>
-          deps.WooCommerceWebhookReceipt.findOne({ tenantId: scope.tenantId, dedupeKey: delivery.dedupeKey }));
+        duplicate = await deps.runWithTenant(scope, () => {
+          const query = deps.WooCommerceWebhookReceipt.findOne({
+            tenantId: scope.tenantId, dedupeKey: delivery.dedupeKey,
+          });
+          if (!query || typeof query.maxTimeMS !== "function") {
+            throw new TypeError("WOOCOMMERCE_WEBHOOK_RECEIPT_QUERY_INVALID");
+          }
+          return query.maxTimeMS(WOOCOMMERCE_RECEIPT_QUERY_MAX_TIME_MS);
+        });
       } catch {
         try {
           await deps.deleteEncryptedPayload({
