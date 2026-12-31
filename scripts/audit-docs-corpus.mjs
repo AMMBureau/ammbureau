@@ -76,21 +76,27 @@ for (const file of files) {
       secretFindings.push({ path: relative, line: lineAt(source, match.index), rule: label });
     }
   }
-  const linkMatches = [];
-  for (const match of source.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) linkMatches.push({ raw: match[1], index: match.index });
-  for (const match of source.matchAll(/^\s{0,3}\[[^\]]+\]:\s*(\S+)/gm)) linkMatches.push({ raw: match[1], index: match.index });
-  for (const match of source.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) linkMatches.push({ raw: match[1], index: match.index });
-  for (const link of linkMatches) {
-    const resolved = resolveTarget(file, link.raw);
-    if (!resolved) continue;
-    localLinksChecked += 1;
-    brokenLinks.push({
-      path: relative,
-      line: lineAt(source, link.index),
-      target: link.raw.slice(0, 240),
-      escapedRepository: resolved.escaped,
-      exists: fs.existsSync(resolved.absolute),
-    });
+  // Patch files are historical diff payloads, not Markdown documents; their
+  // source-tree paths must not be interpreted as links relative to the patch.
+  // The searchable HTML portal builds destinations dynamically from its
+  // validated catalogue, so template placeholders such as "$2" are not links.
+  if (path.extname(file) !== ".patch" && relative !== "docs/index.html") {
+    const linkMatches = [];
+    for (const match of source.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) linkMatches.push({ raw: match[1], index: match.index });
+    for (const match of source.matchAll(/^\s{0,3}\[[^\]]+\]:\s*(\S+)/gm)) linkMatches.push({ raw: match[1], index: match.index });
+    for (const match of source.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) linkMatches.push({ raw: match[1], index: match.index });
+    for (const link of linkMatches) {
+      const resolved = resolveTarget(file, link.raw);
+      if (!resolved) continue;
+      localLinksChecked += 1;
+      brokenLinks.push({
+        path: relative,
+        line: lineAt(source, link.index),
+        target: link.raw.slice(0, 240),
+        escapedRepository: resolved.escaped,
+        exists: fs.existsSync(resolved.absolute),
+      });
+    }
   }
 }
 const uniqueBroken = [...new Map(brokenLinks.map(item => [`${item.path}:${item.line}:${item.target}`, item])).values()];
