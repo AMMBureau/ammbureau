@@ -1,3 +1,11 @@
+# Round835 — FMP database responsiveness and post-merge acceptance — 31 December 2026
+
+PR #1127 merged as `4d0e31202e2bb4c9e71700091b33990ae320dfcf`. FMP FinanceJournal idempotency, agreement lifecycle read/CAS, support package version and ROI snapshot replay/version queries now have 10-second MongoDB server-side execution bounds. Exact-head FMP policy, complete frontend build/contracts and recovery governance/tenant privacy/recovery integrity checks all passed. See [Round835](./ROUND835_FMP_MONGODB_QUERY_DEADLINE_AND_POSTMERGE_ACCEPTANCE_2026-12-31.md).
+
+These bounds do not cover network/connection-selection latency, injected authorization/evidence callbacks, complete transaction duration or unmodified services. FMP remains shadow/synthetic-only; no live postings, public support offers, accepted partner funds or payouts are enabled.
+
+---
+
 # Round834 — current implementation and acceptance status — 31 December 2026
 
 - PR #1123 merged mobile navigation background-scroll locking and cleanup-safe overflow restoration; exact-head frontend build/complete frontend-server suite, navigation tests and recovery governance passed; canonical-main post-merge frontend build and recovery governance passed.
