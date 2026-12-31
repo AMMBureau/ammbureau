@@ -65,11 +65,36 @@ test("bounds provider transport duration, aborts the send and records a retryabl
   assert.equal(h.calls.find(x => x[0] === "fail")[1].reasonCode, "provider_retryable_failure");
 });
 
-test("rejects invalid provider transport deadlines before claiming a delivery", async () => {
-  for (const transportTimeoutMs of [0, -1, 30_001, 1.5, "1000"]) {
+test("bounds encrypted payload-store loading, aborts the adapter and records a retryable failure", async () => {
+  const h = harness();
+  let receivedSignal;
+  h.deps.payloadStore.get = async args => {
+    receivedSignal = args.signal;
+    return new Promise((resolve, reject) => {
+      args.signal.addEventListener("abort", () => reject(new Error("payload_load_aborted")), { once: true });
+    });
+  };
+  const result = await runDeveloperWebhookDeliveryOnce(
+    { nowSeconds: 1000, payloadLoadTimeoutMs: 5 }, h.deps,
+  );
+  assert.equal(receivedSignal.aborted, true);
+  assert.equal(result.delivered, false);
+  assert.equal(result.state, "retry_wait");
+  assert.equal(h.calls.some(call => call[0] === "send"), false);
+  assert.equal(h.calls.find(call => call[0] === "fail")[1].reasonCode, "provider_retryable_failure");
+});
+
+test("rejects invalid worker operation deadlines before claiming a delivery", async () => {
+  for (const args of [
+    { transportTimeoutMs: 0 }, { transportTimeoutMs: -1 }, { transportTimeoutMs: 30_001 },
+    { transportTimeoutMs: 1.5 }, { transportTimeoutMs: "1000" },
+    { payloadLoadTimeoutMs: 0 }, { payloadLoadTimeoutMs: -1 },
+    { payloadLoadTimeoutMs: 30_001 }, { payloadLoadTimeoutMs: 1.5 },
+    { payloadLoadTimeoutMs: "1000" },
+  ]) {
     const h = harness();
     await assert.rejects(
-      () => runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000, transportTimeoutMs }, h.deps),
+      () => runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000, ...args }, h.deps),
       /WEBHOOK_WORKER_INPUT_INVALID/,
     );
     assert.deepEqual(h.calls, []);
