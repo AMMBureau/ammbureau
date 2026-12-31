@@ -6,13 +6,26 @@ const tenantScope = { tenantId: "0123456789abcdef01234567", tenantSlug: "tenant-
 const actorId = "abcdef0123456789abcdef01";
 const targetAccountId = "111111111111111111111111";
 
-function harness({ existing = null, authorized = true, target = true } = {}) {
+function harness({ existing = null, authorized = true, target = true, commitFailure = false } = {}) {
   const events = [];
+  const blocks = [];
+  const audits = [];
   const session = {
     async withTransaction(callback) {
+      const blockCount = blocks.length;
+      const auditCount = audits.length;
       events.push("transaction:start");
-      try { const value = await callback(); events.push("transaction:commit"); return value; }
-      catch (error) { events.push("transaction:abort"); throw error; }
+      try {
+        const value = await callback();
+        if (commitFailure) throw new Error("transaction commit failed");
+        events.push("transaction:commit");
+        return value;
+      } catch (error) {
+        blocks.splice(blockCount);
+        audits.splice(auditCount);
+        events.push("transaction:abort");
+        throw error;
+      }
     },
     async endSession() { events.push("session:end"); },
   };
@@ -22,6 +35,7 @@ function harness({ existing = null, authorized = true, target = true } = {}) {
     AuditLog: { async create(rows, options) {
       assert.equal(options.session, session);
       assert.equal(rows[0].targetType, "Block");
+      audits.push(...rows);
       events.push("audit");
     } },
     NotificationOutbox: { async create() { throw new Error("no notification expected"); } },
@@ -38,7 +52,9 @@ function harness({ existing = null, authorized = true, target = true } = {}) {
         assert.equal(options.session, session);
         assert.equal(rows[0].tenantId, tenantScope.tenantId);
         events.push("block:create");
-        return [{ _id: "222222222222222222222222", version: 0 }];
+        const created = { ...rows[0], _id: "222222222222222222222222", version: 0 };
+        blocks.push(created);
+        return [created];
       },
     },
     authorizeBlock: async (context) => {
@@ -48,7 +64,7 @@ function harness({ existing = null, authorized = true, target = true } = {}) {
       return authorized;
     },
   };
-  return { deps, events, session };
+  return { deps, events, session, blocks, audits };
 }
 const input = (operation, extra = {}) => ({
   tenantScope, actorId, targetAccountId, operation, ...extra,
@@ -63,6 +79,18 @@ test("creates a tenant-scoped block and audit entry in one transaction", async (
   assert.ok(events.includes("block:create"));
   assert.ok(events.includes("audit"));
   assert.deepEqual(events.slice(-3), ["audit", "transaction:commit", "session:end"]);
+});
+
+test("does not report a block or retain block/audit writes when transaction commit fails", async () => {
+  const h = harness({ commitFailure: true });
+  await assert.rejects(() => setMemberSafetyBlock(input("block"), h.deps), /transaction commit failed/);
+  assert.equal(h.blocks.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("block:create"));
+  assert.ok(h.events.includes("audit"));
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.ok(!h.events.includes("transaction:commit"));
+  assert.equal(h.events.at(-1), "session:end");
 });
 
 test("idempotent block request does not create a duplicate record", async () => {
