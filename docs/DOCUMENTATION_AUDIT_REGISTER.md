@@ -211,3 +211,18 @@ This pass rechecked the current canonical register, implementation status, FMP s
 ### Release boundary
 
 The 97 requirements remain **UNVERIFIED — NOT ACCEPTED**. Authenticated application bootstrap/routes, recovered frontend parity, tenant/runtime acceptance, privacy erasure execution, full FMP/Developer Platform/MAC/MAD workflows, legal/jurisdictional approval and production operations remain open. Production remains **NO-GO**.
+
+
+### Round820 corpus scan rerun — exact PR-head evidence
+
+On exact branch head `dff9842a84e1e5edb8d931a274a46f468d6a5a53`, the documentation-integrity workflow completed successfully:
+
+- Text files scanned: **711**.
+- High-confidence credential-pattern findings: **0**.
+- Local Markdown/HTML link candidates checked: **959**.
+- Unresolved local links: **0**.
+- Catalogue entries / eligible repository documents / unique paths: **685 / 685 / 685**, with no validator errors.
+
+The earlier first-run seven warnings were triaged. Two documentation links incorrectly prefixed a repository-relative path with `docs/`; these were corrected. The Round186 checksum link used an obsolete filename and was corrected to the actual `-rebuilt.zip.sha256` artifact. The missing Round412 research report is now described as a historical reference rather than linked as if the file existed. The portal's dynamic `$2` replacement token is excluded as a non-path placeholder, and embedded relative references in historical `.patch` artifacts are no longer treated as live repository links. The scanner's local-link counter was also corrected to count all candidates, not only unresolved paths.
+
+This is a successful credential-pattern and relative-link scan, not proof that no secret of any form exists or that the content of all documents is accurate. The semantic reconciliation of the 516 numbered Round reports/manifests and every recovery archive member remains open.
