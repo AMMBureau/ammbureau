@@ -27,6 +27,7 @@ function harness({ commitFailure = false } = {}) {
   const receipts = [];
   const audits = [];
   const events = [];
+  const queryBounds = [];
   let activeSession;
   class DemoCleanupReceipt {
     constructor(value) { Object.assign(this, value); }
@@ -37,10 +38,15 @@ function harness({ commitFailure = false } = {}) {
     }
     static findOne(filter) {
       return {
-        session: async session => {
-          assert.equal(session, activeSession);
-          return receipts.find(item => item.tenantId === filter.tenantId &&
-            item.idempotencyKey === filter.idempotencyKey) ?? null;
+        maxTimeMS(value) {
+          queryBounds.push(value);
+          return {
+            session: async session => {
+              assert.equal(session, activeSession);
+              return receipts.find(item => item.tenantId === filter.tenantId &&
+                item.idempotencyKey === filter.idempotencyKey) ?? null;
+            },
+          };
         },
       };
     }
@@ -87,7 +93,7 @@ function harness({ commitFailure = false } = {}) {
     NotificationOutbox: { async create() { throw new Error("no notification expected"); } },
     DemoCleanupReceipt,
   };
-  return { dependencies, receipts, audits, events };
+  return { dependencies, receipts, audits, events, queryBounds };
 }
 
 test("persists a tenant-scoped immutable receipt and audit in one transaction without executing cleanup", async () => {
@@ -98,6 +104,7 @@ test("persists a tenant-scoped immutable receipt and audit in one transaction wi
   assert.equal(result.cleanupExecuted, false);
   assert.equal(result.outcomeCount, plannedTargets.length);
   assert.equal(h.receipts.length, 1);
+  assert.deepEqual(h.queryBounds, [10_000]);
   assert.equal(h.receipts[0].tenantId, tenantId);
   assert.equal(h.receipts[0].actorId, actorId);
   assert.equal(h.receipts[0].appendOnly, true);
@@ -156,4 +163,14 @@ test("rejects malformed actor and hostile top-level input before persistence", a
   const hostile = new Proxy(input(), { ownKeys() { throw new Error("hostile"); } });
   await assert.rejects(() => recordDemoCleanupReceipt(hostile, h.dependencies), /INPUT_INVALID/);
   assert.equal(h.receipts.length, 0);
+});
+
+test("fails closed when the receipt idempotency query cannot enforce a deadline", async () => {
+  const h = harness();
+  h.dependencies.DemoCleanupReceipt.findOne = () => ({ session: async () => null });
+  await assert.rejects(() => recordDemoCleanupReceipt(input(), h.dependencies),
+    /MAD_CLEANUP_RECEIPT_QUERY_ADAPTER_INVALID/);
+  assert.equal(h.receipts.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
 });
