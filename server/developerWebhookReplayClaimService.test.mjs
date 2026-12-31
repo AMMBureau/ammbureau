@@ -50,6 +50,7 @@ function deps({ duplicate = false, collision = false, commitFailure = false } = 
         throw error;
       }
       state.claims.push(row);
+      state.events.push("claim:create");
       return [{ _id: "claim-1" }];
     },
     async findOne(query) {
@@ -63,9 +64,9 @@ function deps({ duplicate = false, collision = false, commitFailure = false } = 
     value: {
       connection,
       async runWithTenant(_scope, fn) { state.tenantCalls += 1; return fn(); },
-      AuditLog: { async create(rows) { state.audits.push(...rows); } },
+      AuditLog: { async create(rows) { state.audits.push(...rows); state.events.push("audit"); } },
       NotificationOutbox: { async create() {} },
-      WebhookDeliveryOutbox: { async create(rows) { state.outbox.push(...rows); } },
+      WebhookDeliveryOutbox: { async create(rows) { state.outbox.push(...rows); state.events.push("outbox"); } },
       ReplayClaim,
     },
   };
@@ -111,6 +112,9 @@ test("does not accept a replay claim or retain claim/audit/outbox writes when tr
   assert.equal(d.state.claims.length, 0);
   assert.equal(d.state.audits.length, 0);
   assert.equal(d.state.outbox.length, 0);
+  assert.ok(d.state.events.includes("claim:create"));
+  assert.ok(d.state.events.includes("audit"));
+  assert.ok(d.state.events.includes("outbox"));
   assert.ok(d.state.events.includes("transaction:abort"));
   assert.ok(!d.state.events.includes("transaction:commit"));
   assert.equal(d.state.sessionEnds, 1);
