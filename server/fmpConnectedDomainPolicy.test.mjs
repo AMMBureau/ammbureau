@@ -83,3 +83,33 @@ test("normalizes hostile proxy reflection failures to stable FMP validation erro
     name: "TypeError", message: "FMP_PARTNER_INVALID",
   });
 });
+
+test("workflow linkage snapshots the top-level record and rejects hostile, accessor-backed and extra inputs", () => {
+  const valid = { partner, agreement, funding };
+  const hostile = new Proxy(valid, {
+    get() { throw new Error("top-level get trap must not execute"); },
+    ownKeys() { throw new Error("top-level ownKeys trap failure"); },
+  });
+  assert.throws(() => validateFmpWorkflowLinkage(hostile), {
+    name: "TypeError", message: "FMP_WORKFLOW_INPUT_INVALID",
+  });
+
+  let getterCalls = 0;
+  const accessor = { partner, agreement, funding };
+  Object.defineProperty(accessor, "partner", {
+    enumerable: true, get() { getterCalls += 1; throw new Error("getter must not execute"); },
+  });
+  assert.throws(() => validateFmpWorkflowLinkage(accessor), {
+    name: "TypeError", message: "FMP_WORKFLOW_INPUT_INVALID",
+  });
+  assert.equal(getterCalls, 0);
+
+  assert.throws(() => validateFmpWorkflowLinkage({ ...valid, extra: true }), {
+    name: "TypeError", message: "FMP_WORKFLOW_INPUT_INVALID",
+  });
+  assert.throws(() => validateFmpWorkflowLinkage(Object.assign(Object.create({ partner }), {
+    agreement, funding,
+  })), {
+    name: "TypeError", message: "FMP_WORKFLOW_INPUT_INVALID",
+  });
+});
