@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
-import { tenantIsolationPlugin, currentTenant } from '../tenantContext.js';
+import { tenantIsolationPlugin } from '../tenantContext.js';
+import { currentTenant } from '../tenantContext.js';
 import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 
 const ALLOWED_SCOPES = [
