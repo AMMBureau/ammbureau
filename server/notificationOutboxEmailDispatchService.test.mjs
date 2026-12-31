@@ -30,11 +30,51 @@ function harness({ send = async () => true, complete = true, load = async () => 
         if (!complete) throw new Error("completion unavailable");
         return { emailStatus: "sent", version: 6 };
       },
-      loadEmailMessage: async (args) => { calls.push({ kind: "load", args }); return load(); },
-      sendEmail: async (payload) => { calls.push({ kind: "send", payload }); return send(payload); },
+      loadEmailMessage: async (args, options) => { calls.push({ kind: "load", args }); return load(args, options); },
+      sendEmail: async (payload, options) => { calls.push({ kind: "send", payload }); return send(payload, options); },
     },
   };
 }
+
+
+test("provider delivery deadline aborts the adapter and records a retryable failure", async () => {
+  let aborted = false;
+  const { deps, calls } = harness({
+    send: async (_payload, { signal }) => new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => { aborted = true; reject(new Error("provider aborted")); }, { once: true });
+    }),
+  });
+  const result = await dispatchNotificationOutboxEmail({ ...input, operationTimeoutMs: 10 }, deps);
+  assert.deepEqual(result, { delivered: false, retryScheduled: true });
+  assert.equal(aborted, true);
+  assert.equal(calls[3].command.command, "fail");
+  assert.equal(calls[3].command.errorCode, "PROVIDER_DELIVERY_FAILED");
+});
+
+test("message-load deadline aborts the loader and never calls the provider", async () => {
+  let aborted = false;
+  let sent = false;
+  const { deps, calls } = harness({
+    load: async (_args, { signal }) => new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => { aborted = true; reject(new Error("load aborted")); }, { once: true });
+    }),
+    send: async () => { sent = true; return true; },
+  });
+  const result = await dispatchNotificationOutboxEmail({ ...input, operationTimeoutMs: 10 }, deps);
+  assert.deepEqual(result, { delivered: false, retryScheduled: true });
+  assert.equal(aborted, true);
+  assert.equal(sent, false);
+  assert.equal(calls[2].command.command, "fail");
+});
+
+test("rejects invalid operation deadlines before claiming an outbox record", async () => {
+  const { deps, calls } = harness();
+  await assert.rejects(
+    () => dispatchNotificationOutboxEmail({ ...input, operationTimeoutMs: 30_001 }, deps),
+    /OUTBOX_DISPATCH_TIMEOUT_INVALID/,
+  );
+  assert.deepEqual(calls, []);
+});
 
 test("claims, sends with immutable idempotency key and completes", async () => {
   const { deps, calls } = harness();
