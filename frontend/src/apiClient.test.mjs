@@ -230,6 +230,27 @@ test("times out stalled API requests with a stable API_TIMEOUT error", async () 
   await assert.rejects(client.request("/api/member/profile"), error => error instanceof ApiError && error.code === "API_TIMEOUT");
 });
 
+test("times out a stalled response body even when the body reader ignores abort", async () => {
+  let responseSignal;
+  const client = createApiClient({
+    requestTimeoutMs: 10,
+    fetchImpl: async (_url, options) => {
+      responseSignal = options.signal;
+      return {
+        status: 200,
+        ok: true,
+        headers: { get: () => "application/json" },
+        json: () => new Promise(() => {}),
+      };
+    },
+  });
+  await assert.rejects(
+    client.request("/api/member/profile"),
+    error => error instanceof ApiError && error.code === "API_TIMEOUT",
+  );
+  assert.equal(responseSignal.aborted, true);
+});
+
 test("preserves caller cancellation instead of reporting it as a timeout", async () => {
   const controller = new AbortController();
   const client = createApiClient({ requestTimeoutMs: 1000, fetchImpl: (_url, options) => new Promise((_resolve, reject) => {
