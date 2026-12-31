@@ -1,3 +1,12 @@
+# Round813 — service-level transaction commit-failure regression coverage — 30 December 2026
+
+- Added service-level commit-boundary regressions for MAD cleanup receipt recording, data-rights request transitions, Developer Platform webhook replay claims, member profile mutation and member safety blocks.
+- Each test injects a failure after the transaction callback, rejects the service result, and verifies rollback of domain/audit/outbox state in its in-memory transaction harness.
+- Existing focused workflows already execute the affected service suites; no duplicate workflow was added. Exact-head CI is required before merge.
+- These are contract regressions, not MongoDB replica-set/write-concern acceptance. No live cleanup, erasure, provider delivery, money movement or production runtime is enabled. Production remains **NO-GO**.
+
+---
+
 # Round812 — whole-ecosystem documentation audit and catalogue integrity — 30 December 2026
 
 - Recursive Git tree inventory: 1,161 entries; 705 files under `docs/`; 704 excluding the portal; 680 eligible searchable library documents after adding this report and the 11 omitted recent Markdown records.
