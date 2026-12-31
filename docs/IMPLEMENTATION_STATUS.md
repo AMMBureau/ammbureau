@@ -1,3 +1,9 @@
+# Round840 — Developer Platform OAuth query deadlines — 31 December 2026
+
+PR #1137 merged as `91c1d6f546fb7308fafac4d2e9c091b4e042ada5`. Tenant-scoped authorization-code redemption and refresh-token credential lookups now enforce a 10-second MongoDB server-side execution deadline and fail closed if adapters cannot preserve the deadline/session chain. Regression tests assert exact bounds and unsupported-adapter abort/no-persistence behavior. Exact-head Developer Platform/OAuth policy, frontend, tenant/privacy and recovery checks passed. Canonical-main post-merge runs are recorded in [Round840](./ROUND840_DEVELOPER_PLATFORM_OAUTH_QUERY_DEADLINES_2026-12-31.md) and pending verification at time of this checkpoint.
+
+These bounds cover only the two server-side query executions, not auth/scope callbacks, network latency or full transaction duration. Main branch protection remains disabled; all 97 security requirements remain UNVERIFIED — NOT ACCEPTED; complete authenticated runtime, physical-device acceptance and historical recovery lineage remain outstanding. Production remains NO-GO.
+
 # Round839 — Round838 post-merge corpus and recovery validation — 31 December 2026
 
 PR #1135 merged as `2d0702f48c9ba0244cae9a1ed67ea9ecfa66d0c8`. Canonical-main documentation integrity run 52908010995 and recovery governance run 52908011083 passed. Corpus results: 730 text files, 704/704 catalogue entries, 1,004 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated; owner-supplied channel and Metricool privacy checks passed. See [Round839](./ROUND839_POSTMERGE_CORPUS_VALIDATION_2026-12-31.md).
