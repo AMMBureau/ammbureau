@@ -22,8 +22,10 @@ Our guiding themes include:
 🚧 **IMPORTANT: AMMB IS CURRENTLY IN DEVELOPMENT.** This group is for general community engagement, ideas and project updates. It is not a live matchmaking, registration or introduction service.
 
 Official project links:
-- Telegram channel: https://t.me/+kD4NlSQotGUzMTM0
+- Telegram community/group: https://t.me/+fS1X3SoQBOowNjM0
+- Telegram channel: https://t.me/+kD4NlSQotGUzMT
 - TikTok: https://www.tiktok.com/@africa.muslim.mar?lang=en
+- YouTube: https://www.youtube.com/@AFRICAMUSLIMMARRIAGEBUREA
 - GitHub: https://github.com/AMMBureau/ammbureau
 
 Thank you for following the journey.
