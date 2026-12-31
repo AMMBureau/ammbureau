@@ -52,3 +52,9 @@ test("320px safe-area insets allow the breadcrumb and account controls to shrink
   assert.match(narrow, /\.top-actions\{flex:0 1 auto\}/);
   assert.match(narrow, /\.user-chip\{flex:0 1 auto;min-width:0\}/);
 });
+
+
+test("fixed navigation drawer respects horizontal safe areas on landscape notched devices", () => {
+  assert.match(css, /\.sidebar\{padding-left:max\(16px,env\(safe-area-inset-left\)\);padding-right:max\(16px,env\(safe-area-inset-right\)\)\}/);
+  assert.match(css, /\.sidebar\{padding-top:max\(24px,env\(safe-area-inset-top\)\);padding-bottom:max\(24px,env\(safe-area-inset-bottom\)\)/);
+});
