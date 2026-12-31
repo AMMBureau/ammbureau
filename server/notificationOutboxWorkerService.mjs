@@ -3,6 +3,7 @@ import { claimEmailNotification, completeEmailNotification, failEmailNotificatio
 
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const COMMANDS = new Set(["claim", "complete", "fail"]);
+const OUTBOX_RECORD_QUERY_MAX_TIME_MS = 10000;
 const MUTABLE_FIELDS = [
   "emailStatus", "emailAttempts", "emailLastAttemptAt", "emailLeaseToken",
   "emailLeaseExpiresAt", "emailSentAt", "emailNextAttemptAt", "emailErrorCode",
@@ -83,9 +84,13 @@ export async function transitionNotificationOutboxEmail(input, dependencies) {
         session, tenantId, workerId: args.workerId, command: args.command,
       });
       if (authorized !== true) throw new Error("OUTBOX_WORKER_NOT_AUTHORIZED");
-      const record = await deps.NotificationOutbox.findOne({
+      const recordQuery = deps.NotificationOutbox.findOne({
         _id: args.recordId, tenantId,
-      }).session(session);
+      });
+      if (!recordQuery || typeof recordQuery.maxTimeMS !== "function" || typeof recordQuery.session !== "function") {
+        throw new TypeError("OUTBOX_RECORD_QUERY_ADAPTER_INVALID");
+      }
+      const record = await recordQuery.maxTimeMS(OUTBOX_RECORD_QUERY_MAX_TIME_MS).session(session);
       if (!record) throw new Error("OUTBOX_RECORD_NOT_FOUND");
       if (!Number.isSafeInteger(record.version) || record.version < 0) {
         throw new Error("OUTBOX_VERSION_MIGRATION_REQUIRED");
