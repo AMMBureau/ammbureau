@@ -6,7 +6,7 @@ const tenantId = "111111111111111111111111";
 const actorId = "aaaaaaaaaaaaaaaaaaaaaaaa";
 const agreementId = "agreement-1";
 const partnerId = "partner-1";
-const tenantScope = Object.freeze({ tenantId });
+const tenantScope = Object.freeze({ tenantId, tenantSlug: "alpha" });
 
 const input = (overrides = {}) => ({
   tenantScope,
