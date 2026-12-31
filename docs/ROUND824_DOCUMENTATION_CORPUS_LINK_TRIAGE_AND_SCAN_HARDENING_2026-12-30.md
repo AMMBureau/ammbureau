@@ -22,3 +22,7 @@ Updated `scripts/audit-docs-corpus.mjs` so `.patch` payloads and the generated `
 The three real broken links are corrected. The first corrected scan validated the catalogue (690/690 eligible files), scanned 716 text files, found zero high-confidence credential matches, and validated 24 public pages plus four official-link destinations. Its local-link counter was defective and reported zero; the corrected counter is now in CI. Zero unresolved links will be claimed only after that exact-head run completes. The credential scan is pattern-based and does not establish that all secrets or sensitive data are absent.
 
 Production remains **NO-GO**. Historical missing source archives remain unresolved and are not recreated from guessed content.
+
+## Final exact-head verification — PR #1097
+
+Exact-head CI passed on commit 4c2d512a102068f876938fb66099e1bfa7325481: 716 text files scanned, 0 high-confidence credential findings, 971 repository-relative local links checked and 0 unresolved local links. The documentation catalogue validator passed with 690/690 entries and no path or byte-size errors; the public-link validator passed for all 24 public pages and four official-link destinations.
