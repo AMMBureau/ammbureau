@@ -1,0 +1,48 @@
+name: Member profile mutation transaction security tests
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "server/memberProfileMutationService.mjs"
+      - "server/memberProfileMutationService.test.mjs"
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
+      - ".github/workflows/member-profile-mutation-policy.yml"
+  push:
+    branches:
+      - main
+      - "security/**"
+      - "privacy/**"
+      - "ci/**"
+      - "engineering/**"
+    paths:
+      - "server/memberProfileMutationService.mjs"
+      - "server/memberProfileMutationService.test.mjs"
+      - "server/tenantMutationTransaction.mjs"
+      - "server/tenantMutationTransaction.test.mjs"
+      - "server/tenantScope.mjs"
+      - "server/tenantScope.test.mjs"
+      - ".github/workflows/member-profile-mutation-policy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  member-profile-mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test tenant scope and transaction rollback boundary
+        run: node --test server/tenantScope.test.mjs server/tenantMutationTransaction.test.mjs
+      - name: Test authenticated member profile mutation and privacy-safe audit
+        run: node --test server/memberProfileMutationService.test.mjs
