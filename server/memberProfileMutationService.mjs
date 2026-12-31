@@ -1,6 +1,7 @@
 import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
 
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
+const MEMBER_QUERY_MAX_TIME_MS = 10_000;
 const EDITABLE_TEXT = new Map([
   ["country", 80], ["region", 80], ["language", 60], ["bio", 2000],
   ["deenValues", 1000], ["familyBackground", 1000], ["marriageGoals", 1000],
@@ -112,7 +113,11 @@ export async function updateMemberProfile(input, dependencies) {
     mutate: async ({ session, tenantId, actorId }) => {
       const authorized = await deps.authorizeMember({ session, tenantId, actorId, memberId: args.memberId });
       if (authorized !== true) throw new Error("MEMBER_PROFILE_MUTATION_NOT_AUTHORIZED");
-      const member = await deps.Member.findOne({ _id: args.memberId, tenantId }).session(session);
+      const query = deps.Member.findOne({ _id: args.memberId, tenantId });
+      if (!query || typeof query.maxTimeMS !== "function" || typeof query.session !== "function") {
+        throw new TypeError("MEMBER_PROFILE_QUERY_ADAPTER_INVALID");
+      }
+      const member = await query.maxTimeMS(MEMBER_QUERY_MAX_TIME_MS).session(session);
       if (!member) throw new Error("MEMBER_PROFILE_NOT_FOUND");
       if (String(member.accountId) !== actorId) throw new Error("MEMBER_PROFILE_SUBJECT_MISMATCH");
       if (!Number.isSafeInteger(member.version) || member.version < 0) throw new Error("MEMBER_PROFILE_VERSION_INVALID");

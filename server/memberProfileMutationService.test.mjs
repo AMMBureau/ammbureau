@@ -10,6 +10,7 @@ function harness({ version = 4, accountId = actorId, authorized = true, saveFail
   const events = [];
   const auditRows = [];
   const outboxRows = [];
+  const queryBounds = [];
   let member;
   const session = {
     async withTransaction(callback) {
@@ -63,7 +64,10 @@ function harness({ version = 4, accountId = actorId, authorized = true, saveFail
     Member: {
       findOne(filter) {
         assert.deepEqual(filter, { _id: memberId, tenantId: tenantScope.tenantId });
-        return { session: async (usedSession) => { assert.equal(usedSession, session); events.push("member:load"); return member; } };
+        return { session: async () => null, maxTimeMS(value) {
+          queryBounds.push(value);
+          return { session: async (usedSession) => { assert.equal(usedSession, session); events.push("member:load"); return member; } };
+        } };
       },
     },
     AuditLog: { async create(rows, options) {
@@ -81,7 +85,7 @@ function harness({ version = 4, accountId = actorId, authorized = true, saveFail
       events.push("outbox");
     } },
   };
-  return { deps, events, member, session, auditRows, outboxRows };
+  return { deps, events, member, session, auditRows, outboxRows, queryBounds };
 }
 const input = (overrides = {}) => ({
   tenantScope, actorId, memberId, expectedVersion: 4,
@@ -90,11 +94,24 @@ const input = (overrides = {}) => ({
 });
 
 test("updates only the authenticated member with versioned save and atomic audit", async () => {
-  const { deps, events, member } = harness();
+  const { deps, events, member, queryBounds } = harness();
   const result = await updateMemberProfile(input(), deps);
+  assert.deepEqual(queryBounds, [10_000]);
   assert.deepEqual(result, { memberId, version: 5, updatedAt: "2026-12-29T18:00:00.000Z" });
   assert.equal(member.fields.displayName, "Amina");
   assert.deepEqual(events, ["session:start", "transaction:start", "tenant:" + tenantScope.tenantId, "authorize", "member:load", "member:set", "member:save", "audit", "transaction:commit", "session:end"]);
+});
+
+test("fails closed when the member query adapter cannot enforce maxTimeMS", async () => {
+  const h = harness();
+  h.deps.Member.findOne = () => ({ session: async () => h.member });
+  await assert.rejects(() => updateMemberProfile(input(), h.deps),
+    /MEMBER_PROFILE_QUERY_ADAPTER_INVALID/);
+  assert.ok(!h.events.includes("member:load"));
+  assert.ok(!h.events.includes("member:save"));
+  assert.equal(h.auditRows.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.events.at(-1), "session:end");
 });
 
 test("rejects stale versions before saving and aborts the audit transaction", async () => {
