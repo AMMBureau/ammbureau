@@ -90,7 +90,7 @@ function harness({
           async session(usedSession) {
             assert.equal(usedSession, session);
             events.push("agreement:load");
-            return agreement.recordTenantId === "missing" ? null : agreement;
+            return recordTenantId === null ? null : agreement;
           },
         };
       },
@@ -209,6 +209,21 @@ test("rejects unauthorized actors before loading or mutating the agreement", asy
   assert.equal(h.agreement.state, "draft");
   assert.equal(h.auditRows.length, 0);
   assert.ok(!h.events.includes("agreement:load"));
+});
+
+test("rejects a record returned outside the requested tenant scope", async () => {
+  const otherTenant = "222222222222222222222222";
+  const h = harness({ recordTenantId: otherTenant });
+  await assert.rejects(() => transitionFmpAgreementLifecycle(input(), h.deps), /FMP_AGREEMENT_SCOPE_MISMATCH/);
+  assert.equal(h.agreement.state, "draft");
+  assert.equal(h.auditRows.length, 0);
+  assert.ok(!h.events.includes("agreement:cas"));
+});
+
+test("rejects a missing agreement without creating an audit event", async () => {
+  const h = harness({ recordTenantId: null });
+  await assert.rejects(() => transitionFmpAgreementLifecycle(input(), h.deps), /FMP_AGREEMENT_NOT_FOUND/);
+  assert.equal(h.auditRows.length, 0);
 });
 
 test("rejects optimistic compare-and-set conflicts without an audit success", async () => {
