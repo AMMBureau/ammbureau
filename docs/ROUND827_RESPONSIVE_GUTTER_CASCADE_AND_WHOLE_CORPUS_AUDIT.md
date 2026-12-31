@@ -21,7 +21,7 @@
 ## Whole-documentation-corpus automated scan
 
 - Latest completed baseline before this documentation update: Round826 validated 692/692 catalogue entries, scanned 718 text files, checked 976 repository-relative links, found zero unresolved local links and zero high-confidence credential-pattern findings; it also checked 24 public pages and four official-link destinations.
-- This PR adds this report and updates the curated index, implementation status, README inventory and searchable catalogue. The documentation-library workflow will rerun catalogue integrity, full text-corpus credential-pattern scanning and relative-link checks on this exact PR head.
+- Exact-head documentation-library workflow passed: 693/693 catalogue entries match 693 eligible files; 719 text files scanned; 978 repository-relative links checked; zero unresolved local links; zero high-confidence credential-pattern findings. Public-channel validation passed for 24 public pages, four official-link destinations, the owner-supplied channel register and Metricool privacy redaction.
 - The scanner never prints credential values. A zero-match result means no match against the configured high-confidence patterns; it does not prove that no secret, personal data or unsafe disclosure exists.
 - Automated inventory/link/credential scanning is not a semantic review of every historical report or archive. Historical semantic reconciliation, duplicate/supersession mapping, archive-member inventories, missing payload recovery and SHA-256 verification remain open.
 
