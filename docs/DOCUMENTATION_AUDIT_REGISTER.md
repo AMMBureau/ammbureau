@@ -165,3 +165,10 @@ Added `scripts/audit-docs-corpus.mjs` and wired it into the documentation integr
 ## Round816 — recovery status and source-lineage reconciliation (30 December 2026)
 
 Corrected the recovery status ledger's stale Round150–Round153 “latest candidate” ceiling to reflect Round161–Round163 follow-on candidate work. Round161 is the last separately hash-identified frontend package; Round162/163 are documented follow-on changes without a separate combined package hash. Distinguished the original Round20 source archive hash from the separate recovered Round20 candidate ZIP hash and the Round23 patch archive. Later Round371/Round388/Round441 comparisons use 114 shared paths (48 identical, 66 divergent); Round83's alternate 111-path count remains a historical normalization discrepancy. Round72–Round76 and the separate 322-file Round68 payload remain unrecovered; Round118/Round123 CI proves identity, not replay. The 97 requirements remain UNVERIFIED — NOT ACCEPTED. See [Round816](./ROUND816_RECOVERY_STATUS_LEDGER_RECONCILIATION_2026-12-30.md).
+
+
+---
+
+## Round817 — FMP connected-domain/agreement status correction (30 December 2026)
+
+Reconciled the stale Round699–Round702 report against GitHub PR and exact merge-commit check-run evidence. PR #961 (Round699) merged at `aa94d84440cd91d66c7948bba6ded3cdecc4a165`; PR #962 (Round700) merged at `d4cc51266529afb40d5276df33039a10b4f0ec00`; PR #963 (Round702 synthetic XIRR) merged at `aa3c2ded8d6bb29238f2f5649f85951b052d9eb0`. Each merge commit had five exact-head checks completed successfully. These are pure policy/synthetic-shadow changes and do not implement a production agreement service, identity/authorization, durable audit coupling, payment, payout or legal approval. See the corrected [Rounds 699–700 report](./ROUND699_700_FMP_CONNECTED_DOMAIN_AND_AGREEMENT_GUARDS_2026-12-29.md).
