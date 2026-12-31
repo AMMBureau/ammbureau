@@ -15,7 +15,7 @@ const input = (overrides = {}) => ({
 });
 
 function deps({ duplicate = false, collision = false, commitFailure = false } = {}) {
-  const state = { claims: [], audits: [], outbox: [], sessions: 0, tenantCalls: 0, sessionEnds: 0, events: [] };
+  const state = { claims: [], audits: [], outbox: [], sessions: 0, tenantCalls: 0, sessionEnds: 0, events: [], queryOptions: [] };
   const connection = {
     async startSession() {
       state.sessions += 1;
@@ -53,10 +53,15 @@ function deps({ duplicate = false, collision = false, commitFailure = false } = 
       state.events.push("claim:create");
       return [{ _id: "claim-1" }];
     },
-    async findOne(query) {
+    findOne(query) {
       state.tenantCalls += 1;
-      return collision ? { payloadSha256: "f".repeat(64) } :
-        { payloadSha256: state.claims[0]?.payloadSha256 ?? "e".repeat(64) };
+      return {
+        maxTimeMS(value) {
+          state.queryOptions.push(value);
+          return Promise.resolve(collision ? { payloadSha256: "f".repeat(64) } :
+            { payloadSha256: state.claims[0]?.payloadSha256 ?? "e".repeat(64) });
+        },
+      };
     },
   };
   return {
@@ -94,10 +99,11 @@ test("returns a duplicate only when the existing event identity has the same pay
     tenantId: "aaaaaaaaaaaaaaaaaaaaaaaa", providerId: "provider-a", endpointId: "endpoint-a",
     eventId: "event-a", receivedAtSeconds: 1000, rawBody: input().rawBody,
   }).payloadSha256;
-  d.value.ReplayClaim.findOne = async () => ({ payloadSha256: digest });
+  d.value.ReplayClaim.findOne = () => ({ maxTimeMS: async value => { d.state.queryOptions.push(value); return { payloadSha256: digest }; } });
   const result = await claimDeveloperWebhookDelivery(input(), d.value);
   assert.equal(result.accepted, true);
   assert.equal(result.duplicate, true);
+  assert.deepEqual(d.state.queryOptions, [10000], "duplicate replay lookup must have a bounded server execution time");
 });
 
 test("rejects event-id collisions with a different payload digest", async () => {
