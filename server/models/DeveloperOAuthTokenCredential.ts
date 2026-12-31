@@ -3,7 +3,8 @@ import { tenantIsolationPlugin } from '../tenantContext.js';
 import { currentTenant } from '../tenantContext.js';
 import { assertLifecycleBulkWriteForbidden } from '../lifecycleBulkWritePolicy.mjs';
 
-const OAUTH_FAMILY_REVOCATION_QUERY_MAX_TIME_MS = 10_000;
+const OAUTH_TOKEN_MUTATION_QUERY_MAX_TIME_MS = 10_000;
+const OAUTH_FAMILY_REVOCATION_QUERY_MAX_TIME_MS = OAUTH_TOKEN_MUTATION_QUERY_MAX_TIME_MS;
 const MAX_OAUTH_FAMILY_CREDENTIALS = 100;
 
 const ALLOWED_SCOPES = [
@@ -111,7 +112,7 @@ DeveloperOAuthTokenCredentialSchema.static('consumeOneTime', async function (thi
   }, {
     $set: { status: 'consumed', consumedAtSeconds: args.nowSeconds, updatedAt: new Date(args.nowSeconds * 1000) },
     $inc: { version: 1 },
-  }, { session: args.session, returnDocument: 'after' });
+  }, { session: args.session, returnDocument: 'after', maxTimeMS: OAUTH_TOKEN_MUTATION_QUERY_MAX_TIME_MS });
   if (result && Object.prototype.hasOwnProperty.call(result, 'value')) return result.value ?? null;
   return result ?? null;
 });
@@ -160,7 +161,7 @@ DeveloperOAuthTokenCredentialSchema.static('revokeFamily', async function (this:
     }, {
       $set: { status: 'revoked', revokedAtSeconds: args.nowSeconds, updatedAt: new Date(args.nowSeconds * 1000) },
       $inc: { version: 1 },
-    }, { session: args.session });
+    }, { session: args.session, maxTimeMS: OAUTH_TOKEN_MUTATION_QUERY_MAX_TIME_MS });
     const matched = result?.matchedCount ?? result?.result?.n ?? 0;
     if (matched !== 1) throw new Error('OAUTH_TOKEN_FAMILY_REVOCATION_CONFLICT');
     revokedCount += 1;
