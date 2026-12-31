@@ -92,3 +92,12 @@ body,#root{min-width:0;max-width:100%;overflow-x:clip}
  .top-left,.top-actions{gap:3px}
  .user-chip{gap:4px;padding-left:4px}
 }
+
+
+/* Restore the intended tablet/mobile gutters after the global safe-area baseline. */
+@media(min-width:761px) and (max-width:1050px){
+ .content{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+}
+@media(min-width:521px) and (max-width:760px){
+ .content{padding-left:max(15px,env(safe-area-inset-left));padding-right:max(15px,env(safe-area-inset-right))}
+}
