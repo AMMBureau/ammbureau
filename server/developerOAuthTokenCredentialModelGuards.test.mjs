@@ -50,4 +50,7 @@ test('refresh rotation and family revocation use tenant-scoped session-bound com
   assert.match(source, /expectedVersion/);
   assert.match(source, /OAUTH_TOKEN_FAMILY_REVOCATION_CONFLICT/);
   assert.match(source, /rows\.length > 100/);
+  assert.match(source, /updatedAt: new Date\(args\.nowSeconds \* 1000\)/);
+  assert.match(source, /consumedAtSeconds: null/);
+  assert.match(source, /revokedAtSeconds: null/);
 });
