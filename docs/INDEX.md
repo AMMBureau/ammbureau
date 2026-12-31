@@ -1,3 +1,5 @@
+- [Round835 FMP MongoDB query deadline and post-merge acceptance](./ROUND835_FMP_MONGODB_QUERY_DEADLINE_AND_POSTMERGE_ACCEPTANCE_2026-12-31.md) — records PR #1127, query execution bounds and exact-head CI evidence.
+
 - [Round834 mobile and transaction responsiveness audit](./ROUND834_MOBILE_AND_TRANSACTION_RESPONSIVENESS_AUDIT_2026-12-31.md) — records PR #1123 mobile drawer background-scroll lock, PR #1125 tenant transaction commit deadline, exact-head CI evidence and release/governance boundaries.
 
 - [Round833 landscape safe-area fix and post-merge acceptance](./ROUND833_LANDSCAPE_SAFE_AREA_FIX_AND_POSTMERGE_ACCEPTANCE_2026-12-31.md) — records PR #1121 horizontal safe-area correction, exact-head/post-merge frontend and recovery checks, and Round832 whole-corpus scan results.
