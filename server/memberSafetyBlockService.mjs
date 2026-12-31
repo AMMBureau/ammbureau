@@ -1,6 +1,7 @@
 import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
 
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
+const BLOCK_QUERY_MAX_TIME_MS = 10_000;
 function snapshotRecord(value, allowed, code) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
@@ -60,9 +61,15 @@ export async function setMemberSafetyBlock(input, dependencies) {
       });
       if (allowed !== true) throw new Error("MEMBER_SAFETY_BLOCK_NOT_AUTHORIZED");
       if (args.operation === "block") {
-        const target = await deps.Account.findOne({
+        const targetQuery = deps.Account.findOne({
           _id: args.targetAccountId, tenantId, active: true,
-        }).select("_id").session(session);
+        });
+        if (!targetQuery || typeof targetQuery.select !== "function" ||
+            typeof targetQuery.maxTimeMS !== "function" || typeof targetQuery.session !== "function") {
+          throw new TypeError("MEMBER_SAFETY_BLOCK_TARGET_QUERY_INVALID");
+        }
+        const target = await targetQuery.select("_id")
+          .maxTimeMS(BLOCK_QUERY_MAX_TIME_MS).session(session);
         if (!target) throw new Error("MEMBER_SAFETY_BLOCK_TARGET_NOT_FOUND");
       }
       const filter = {
@@ -70,7 +77,11 @@ export async function setMemberSafetyBlock(input, dependencies) {
         blockerId: actorId,
         blockedAccountId: args.targetAccountId,
       };
-      const existing = await deps.Block.findOne(filter).session(session);
+      const blockQuery = deps.Block.findOne(filter);
+      if (!blockQuery || typeof blockQuery.maxTimeMS !== "function" || typeof blockQuery.session !== "function") {
+        throw new TypeError("MEMBER_SAFETY_BLOCK_QUERY_INVALID");
+      }
+      const existing = await blockQuery.maxTimeMS(BLOCK_QUERY_MAX_TIME_MS).session(session);
       if (args.operation === "block") {
         if (existing) {
           return Object.freeze({ blocked: true, changed: false, version: Number.isSafeInteger(existing.version) ? existing.version : null });
