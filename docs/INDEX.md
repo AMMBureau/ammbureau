@@ -1,3 +1,5 @@
+- [Round841 WooCommerce webhook receipt query deadlines](./ROUND841_WOOCOMMERCE_RECEIPT_QUERY_DEADLINES_2026-12-31.md) — records PR #1139, bounded initial and duplicate-race receipt lookups, exact-head validation and Round840's whole-corpus scan baseline.
+
 - [Round840 Developer Platform OAuth query deadlines](./ROUND840_DEVELOPER_PLATFORM_OAUTH_QUERY_DEADLINES_2026-12-31.md) — records PR #1137, exact-head policy/frontend/privacy/recovery checks, query bounds and canonical-main post-merge run references.
 
 - [Round839 post-merge corpus and recovery validation](./ROUND839_POSTMERGE_CORPUS_VALIDATION_2026-12-31.md) — records canonical-main post-merge scans after PR #1135: 730 text files, 704/704 catalogue entries, 1,004 links, zero unresolved links and zero high-confidence secret-pattern findings.

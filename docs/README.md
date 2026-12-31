@@ -4,6 +4,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- Round841 records the merged WooCommerce webhook receipt lookup deadlines; canonical-main post-merge checks are pending. The latest completed whole-corpus scan (Round840) covered 732 text files, 706/706 catalogue entries, 1,008 local links, zero unresolved links and zero high-confidence secret-pattern findings.
 - Round840 records the merged OAuth authorization-code and refresh-token lookup deadlines; canonical-main post-merge checks are pending. The latest completed whole-corpus scan remains Round839: 730 text files, 704/704 catalogue entries, 1,004 local links, zero unresolved links and zero high-confidence secret-pattern findings.
 - Round839 records canonical-main post-merge validation: 730 text files, 704/704 eligible catalogue entries, 1,004 local links, zero unresolved links and zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated.
 - Round838 records the merged MAD receipt idempotency-query deadline and exact-head validation. Round837's canonical-main whole-corpus scan covered 729 text files, 703/703 catalogue entries, 1,002 local links, zero unresolved links and zero high-confidence secret-pattern findings; a fresh scan is required after this Round838 catalogue update.
@@ -12,7 +13,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **706** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **707** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - **4.12 MiB** of indexed source content (4,317,814 bytes, approximately 4,217 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.

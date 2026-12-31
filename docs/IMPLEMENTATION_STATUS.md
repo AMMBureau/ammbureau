@@ -1,3 +1,11 @@
+# Round841 — WooCommerce webhook receipt query deadlines — 31 December 2026
+
+PR #1139 merged as `e3d481d16d5d130767a7765d32a6a32a84fe4f9f`. Both tenant-scoped WooCommerce receipt deduplication reads—the initial lookup and duplicate-key race recovery—now enforce a 10-second MongoDB server-side execution deadline and fail closed when the adapter cannot enforce it. Regression tests assert exact bounds and unsupported-adapter failure before encrypted-payload storage or audit. Exact-head webhook security, frontend, tenant/privacy and recovery checks passed. Canonical-main post-merge runs are recorded in [Round841](./ROUND841_WOOCOMMERCE_RECEIPT_QUERY_DEADLINES_2026-12-31.md) and pending verification at time of this checkpoint.
+
+Latest completed whole-corpus scan after Round840: 732 text files, 706/706 catalogue entries, 1,008 local links, zero unresolved links, zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated. This is automated validation, not a semantic/legal review of every historical document.
+
+Main branch protection remains disabled; all 97 security requirements remain UNVERIFIED — NOT ACCEPTED; complete authenticated runtime, physical-device acceptance and historical recovery lineage remain outstanding. Production remains NO-GO.
+
 # Round840 — Developer Platform OAuth query deadlines — 31 December 2026
 
 PR #1137 merged as `91c1d6f546fb7308fafac4d2e9c091b4e042ada5`. Tenant-scoped authorization-code redemption and refresh-token credential lookups now enforce a 10-second MongoDB server-side execution deadline and fail closed if adapters cannot preserve the deadline/session chain. Regression tests assert exact bounds and unsupported-adapter abort/no-persistence behavior. Exact-head Developer Platform/OAuth policy, frontend, tenant/privacy and recovery checks passed. Canonical-main post-merge runs are recorded in [Round840](./ROUND840_DEVELOPER_PLATFORM_OAUTH_QUERY_DEADLINES_2026-12-31.md) and pending verification at time of this checkpoint.
