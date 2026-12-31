@@ -1,3 +1,15 @@
+## Round816 — recovery status and source-lineage reconciliation — 30 December 2026
+
+[Round816 report](docs/ROUND816_RECOVERY_STATUS_LEDGER_RECONCILIATION_2026-12-30.md) corrects the stale recovery ledger: Round163 is the latest documented isolated frontend-candidate behavior; Round161 is the last separately hash-identified package. Round162/163 follow-on changes have focused test reports but no separately recorded combined archive hash. The build remains blocked by missing `vite/client`; candidate source is not integrated into main.
+
+The archive identities are kept distinct: original Round20 source SHA `2df4b593e416c404b9ea1f8c5a32d6b8f961c2a745ac4892fea0a31e9811caed`; recovered Round20 candidate ZIP SHA `3639f2189be5a4333451bd4263778b987b2f8f5641450efc0b55e4fd0cf2433e`; Round23 patch ZIP SHA `84506646bb31cfeeb224e1a044a52b229b6e3ffb7beafbf86149eaf3282ef471`; Iteration16 ZIP SHA `86bdadf8e5daa39369f05d2e385da105593606d70b438c8186a928bda7a95ac4`. Later pairwise comparison reports use 114 shared / 48 identical / 66 divergent paths; Round83's 111-path result remains a historical normalization discrepancy.
+
+Round72–Round76 exact patch payloads and the distinct 322-file Round68 archive remain unrecovered. Round118/Round123 CI proves artifact identity, not replay. The 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains **NO-GO**.
+
+Recent parallel programme merges: Round812 documentation inventory/catalogue integrity (PR #1082); Round813 service-level commit-failure tests across five services (PR #1083); Round814 full-corpus credential/link scan (PR #1084; first scan passed with no high-confidence credential matches); Round815 recorded that result (PR #1085). All are evidence/control improvements, not full runtime acceptance.
+
+---
+
 ## Round799 — member privacy and WooCommerce transaction dependency CI coverage — 30 December 2026
 
 Report: [Round799](docs/ROUND799_MEMBER_PRIVACY_WOOCOMMERCE_CI_COVERAGE_2026-12-30.md) includes member-discovery, WooCommerce and provider webhook inbox direct dependency coverage. Provider inbox dependency workflow commit `e53c5404b68cad245500368bb0a292ef6601fc8d` adds `plainDataContract.test.mjs` to matching push/PR path filters and runs the focused dependency suite; exact-head policy run [52648555234](https://github.com/AMMBureau/ammbureau/actions/runs/52648555234) and governance run [52648555100](https://github.com/AMMBureau/ammbureau/actions/runs/52648555100) were queued at update time. This remains CI coverage, not application runtime completion. Production remains **NO-GO**.
