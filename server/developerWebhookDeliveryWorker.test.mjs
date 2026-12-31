@@ -70,7 +70,7 @@ test("rejects invalid provider transport deadlines before claiming a delivery", 
     const h = harness();
     await assert.rejects(
       () => runDeveloperWebhookDeliveryOnce({ nowSeconds: 1000, transportTimeoutMs }, h.deps),
-      /WEBHOOK_WORKER_DEPENDENCIES_INVALID/,
+      /WEBHOOK_WORKER_INPUT_INVALID/,
     );
     assert.deepEqual(h.calls, []);
   }
