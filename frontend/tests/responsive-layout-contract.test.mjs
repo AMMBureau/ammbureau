@@ -21,3 +21,13 @@ test("responsive shell allows long content to wrap instead of forcing page width
   assert.match(css, /\.page-heading p,.panel-title p,.module-panel p,.stat-card small,.update small,.task small\{overflow-wrap:anywhere\}/);
   assert.match(css, /\.country-search input\{min-width:0\}/);
 });
+
+test("mobile interactive controls meet the 44px touch-target baseline", () => {
+  assert.match(css, /@media\(max-width:760px\)\{[\s\S]*?\.icon-btn,.nav-link,.primary-btn,.secondary-btn,.light-btn,.task,.text-btn,.selected-country-chip,.country-option\{min-height:44px\}/);
+  assert.match(css, /\.icon-btn\{min-width:44px\}/);
+});
+
+test("320px viewport navigation reserves space for both menu and account actions", () => {
+  assert.match(css, /@media\(max-width:380px\)\{[\s\S]*?\.crumb\{max-width:min\(28vw,90px\)\}/);
+  assert.match(css, /\.topbar\{gap:4px;padding-left:10px;padding-right:10px\}/);
+});
