@@ -64,7 +64,7 @@ function harness({ version = 4, accountId = actorId, authorized = true, saveFail
     Member: {
       findOne(filter) {
         assert.deepEqual(filter, { _id: memberId, tenantId: tenantScope.tenantId });
-        return { maxTimeMS(value) {
+        return { session: async () => null, maxTimeMS(value) {
           queryBounds.push(value);
           return { session: async (usedSession) => { assert.equal(usedSession, session); events.push("member:load"); return member; } };
         } };
