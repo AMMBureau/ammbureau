@@ -1,3 +1,13 @@
+## Round825 — recovery and engineering status checkpoint — 31 December 2026
+
+PR #1100 merged mobile responsive shell improvements; PR #1099 merged stronger shared audit transaction durability. Exact-head and post-merge workflows are recorded in [Round825](docs/ROUND825_MOBILE_RESPONSIVE_AND_DOCUMENTATION_SEMANTIC_AUDIT_2026-12-31.md). These changes do not establish complete frontend or backend production readiness.
+
+The documentation corpus has a verified scan on commit `029b42d42e95eeed0054ca36f6018b3a2873fc21`: 691/691 searchable catalogue entries, 717 text files, 972 repository-relative link candidates, zero unresolved links, zero high-confidence credential-pattern findings, 24 public pages and four official destinations. Later report/metadata updates triggered a fresh main-branch scan; see the latest Actions run before asserting that later commit is green.
+
+Recovery lineage remains incomplete: missing Round68 and Round72–76 source payloads, Round20/Round23/Iteration16 reconciliation and the full 97-requirement source-to-acceptance mapping are not certified complete. The frontend remains a preview shell; server policy/model/service foundations do not establish complete authenticated bootstrap/routes/workers. Production remains **NO-GO** and all 97 requirements remain **UNVERIFIED — NOT ACCEPTED** unless individually promoted by new evidence.
+
+---
+
 ## Round824 — documentation corpus link triage and scan hardening — 30 December 2026
 
 The first whole-corpus scan reported seven unresolved local-link warnings. Triage found three real path errors and four false positives: two references to an existing Round117 document used an extra docs/ prefix; a Round412 reference named a non-existent file instead of the actual Round412 research refresh; a recovery checksum link omitted the “-rebuilt” suffix; two links were source-path references inside a historical patch payload; and one was the dynamic “$2” placeholder in the generated HTML portal. The three real links are corrected. The scanner still secret-scans patch/portal content but excludes patch payloads and the generated portal from local-link resolution. Exact-head CI revalidation is pending in PR #1096.
