@@ -5,6 +5,7 @@ import {
 } from "./developerWebhookReplayClaimPolicy.mjs";
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+const REPLAY_CLAIM_QUERY_MAX_TIME_MS = 10_000;
 
 function snapshot(value, keys, code) {
   try {
@@ -115,12 +116,18 @@ export async function claimDeveloperWebhookDelivery(input, dependencies) {
     return Object.freeze({ accepted: true, duplicate: false, ...result });
   } catch (error) {
     if (!isDuplicateKey(error)) throw error;
-    const existing = await deps.runWithTenant(scope, () => deps.ReplayClaim.findOne({
-      tenantId: scope.tenantId,
-      providerId: args.providerId,
-      endpointId: args.endpointId,
-      eventId: args.eventId,
-    }));
+    const existing = await deps.runWithTenant(scope, () => {
+      const query = deps.ReplayClaim.findOne({
+        tenantId: scope.tenantId,
+        providerId: args.providerId,
+        endpointId: args.endpointId,
+        eventId: args.eventId,
+      });
+      if (!query || typeof query.maxTimeMS !== "function") {
+        throw new TypeError("DEVELOPER_WEBHOOK_REPLAY_QUERY_ADAPTER_INVALID");
+      }
+      return query.maxTimeMS(REPLAY_CLAIM_QUERY_MAX_TIME_MS);
+    });
     if (!existing) throw error;
     if (existing.payloadSha256 !== claim.payloadSha256) {
       throw new Error("DEVELOPER_WEBHOOK_EVENT_ID_COLLISION");
