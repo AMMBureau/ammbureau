@@ -84,7 +84,6 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
   }
 
   const scope = normalizeTenantScope(args.tenantScope);
-  if (!OBJECT_ID.test(scope.tenantId)) throw new TypeError("FMP_AGREEMENT_TENANT_SCOPE_INVALID");
 
   return commitTenantMutation({
     tenantScope: scope,
