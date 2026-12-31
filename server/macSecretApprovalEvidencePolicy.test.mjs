@@ -87,3 +87,12 @@ test("rejects accessor-bearing approver arrays without invoking getters", () => 
     /APPROVAL_EVIDENCE_INVALID/);
   assert.equal(reads, 0);
 });
+
+test("accepts canonical MongoDB ObjectId tenant identifiers for runtime composition", () => {
+  const tenantId = "111111111111111111111111";
+  const result = evaluateMacSecretApprovalEvidence(input({
+    tenantId,
+    approval: approval({ tenantId }),
+  }));
+  assert.equal(result.decision, "allow_scoped_injection");
+});
