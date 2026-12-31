@@ -9,17 +9,33 @@ const approverId = "333333333333333333333333";
 const requestId = "444444444444444444444444";
 const now = "2026-12-29T18:00:00.000Z";
 
-function harness({ status = "pending", version = 2, reviewedBy, accountId = subjectId, authorized = true, saveFails = false } = {}) {
+function harness({ status = "pending", version = 2, reviewedBy, accountId = subjectId, authorized = true, saveFails = false, commitFailure = false } = {}) {
   const events = [];
+  const audits = [];
+  const outbox = [];
+  let request;
   const session = {
     async withTransaction(callback) {
+      const requestSnapshot = request ? { ...request } : null;
+      const auditCount = audits.length;
+      const outboxCount = outbox.length;
       events.push("transaction:start");
-      try { const result = await callback(); events.push("transaction:commit"); return result; }
-      catch (error) { events.push("transaction:abort"); throw error; }
+      try {
+        const result = await callback();
+        if (commitFailure) throw new Error("transaction commit failed");
+        events.push("transaction:commit");
+        return result;
+      } catch (error) {
+        if (requestSnapshot) Object.assign(request, requestSnapshot);
+        audits.splice(auditCount);
+        outbox.splice(outboxCount);
+        events.push("transaction:abort");
+        throw error;
+      }
     },
     async endSession() { events.push("session:end"); },
   };
-  const request = {
+  request = {
     _id: requestId, accountId, requestType: "account_deletion", status, version,
     reviewedBy, reviewedAt: reviewedBy ? new Date("2026-12-28T18:00:00.000Z") : undefined,
     approvedBy: undefined, approvedAt: undefined,
@@ -47,16 +63,18 @@ function harness({ status = "pending", version = 2, reviewedBy, accountId = subj
     AuditLog: { async create(rows, options) {
       assert.equal(options.session, session);
       assert.equal(rows[0].targetType, "DataRightsRequest");
+      audits.push(...rows);
       events.push("audit");
     } },
     NotificationOutbox: { async create(rows, options) {
       assert.equal(options.session, session);
       assert.equal(rows[0].tenantId, tenantScope.tenantId);
       assert.equal(rows[0].recipientAccountId, subjectId);
+      outbox.push(...rows);
       events.push("outbox");
     } },
   };
-  return { deps, events, request, session };
+  return { deps, events, request, session, audits, outbox };
 }
 const input = (actorId, command, overrides = {}) => ({
   tenantScope, actorId, requestId, expectedVersion: 2, command, now, ...overrides,
@@ -112,6 +130,25 @@ test("authorization failure and persistence failure abort audit and outbox", asy
   await assert.rejects(() => transitionDataRightsRequest(input(reviewerId, "start-review"), failed.deps), /request save failed/);
   assert.ok(!failed.events.includes("audit"));
   assert.ok(!failed.events.includes("outbox"));
+});
+
+test("does not report request success or retain request/audit/outbox writes when transaction commit fails", async () => {
+  const h = harness({ commitFailure: true });
+  await assert.rejects(
+    () => transitionDataRightsRequest(input(reviewerId, "start-review"), h.deps),
+    /transaction commit failed/,
+  );
+  assert.equal(h.request.status, "pending");
+  assert.equal(h.request.version, 2);
+  assert.equal(h.request.reviewedBy, undefined);
+  assert.equal(h.audits.length, 0);
+  assert.equal(h.outbox.length, 0);
+  assert.ok(h.events.includes("request:save"));
+  assert.ok(h.events.includes("outbox"));
+  assert.ok(h.events.includes("audit"));
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.ok(!h.events.includes("transaction:commit"));
+  assert.equal(h.events.at(-1), "session:end");
 });
 
 test("completion and execution commands are not exposed", async () => {
