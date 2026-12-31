@@ -28,7 +28,7 @@ Adapter cancellation remains cooperative. Query maxTimeMS is not a network timeo
 ## Documentation corpus status
 
 - Latest completed full automated corpus baseline before this update: Round827 validated 693/693 catalogue entries against 693 eligible files; scanned 719 text files; checked 978 repository-relative links; zero unresolved links; zero high-confidence credential-pattern findings. Public-channel checks covered 24 pages and four official destinations.
-- This report is added to the curated index and searchable catalogue. The documentation-library workflow must rerun the full catalogue, text-corpus credential-pattern and relative-link scans against this exact PR head before a refreshed count is claimed.
+- Exact-head documentation-library workflow passed: 694/694 catalogue entries match 694 eligible files; 720 text files scanned; 980 repository-relative links checked; zero unresolved local links; zero high-confidence credential-pattern findings. Public-channel validation passed for 24 pages, four official-link destinations, owner-supplied channel register and Metricool privacy redaction.
 - Automated pattern scanning cannot prove absence of all secrets or personal data. It is not a semantic review of every historical document/archive. Human semantic reconciliation, duplicate/supersession mapping, archive-member inventories, missing payload recovery and SHA-256 verification remain outstanding.
 
 ## Parallel work programme and release boundary
