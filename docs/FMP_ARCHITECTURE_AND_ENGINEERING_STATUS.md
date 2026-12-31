@@ -176,3 +176,10 @@ This document is a living engineering record. Update it when implementation, tes
 PR #1114 merged as `0529eac5f0d9a2a06b05cb2ca6f1a2f6ee9521d8`. The partner/agreement/funding linkage validator now snapshots and strictly validates its top-level envelope before field reads, rejecting inherited properties, accessor-backed fields, extra keys and hostile Proxy traps without invoking getters. Exact-head frontend build/tests, FMP policy tests and recovery governance passed; canonical-main post-merge FMP policy, frontend build/tests and recovery governance passed (runs 52894301485, 52894301462 and 52894301440).
 
 This is input-contract hardening only. It does not add partner CRM persistence, funding acceptance, live accounting, payable balances, partner statements or payout capability. The synthetic ROI shadow and payout-disabled boundaries in this record remain unchanged.
+
+
+## 3.5 Tenant-scoped support-package definition recording — PR #1116 (30 December 2026)
+
+PR #1116 merged as `44db34c4262c931f04c5ab01a1484b8ff05701ea`. `server/partnerSupportPackageRecordingService.mjs` records immutable tenant-scoped package versions using the strict versioned contract policy, package-manager authorization, expected-version concurrency checks and the shared tenant mutation/audit transaction. Tests cover initial creation, append-only version progression, stale-version rejection, authorization denial, audit/commit rollback, prohibited return/member-privilege flags and hostile inputs. Exact-head FMP policy, frontend, tenant/privacy and recovery checks passed.
+
+This service is internal-only. It does not publish or advertise packages, accept or acknowledge funds, issue receipts, create entitlements, post ledger entries, create payables or initiate payouts. No authenticated route or partner portal is mounted. Canonical-main post-merge workflows must be verified separately.
