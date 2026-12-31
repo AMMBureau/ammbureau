@@ -19,7 +19,7 @@ test("responsive shell constrains horizontal overflow at narrow viewports", () =
 });
 
 test("responsive shell allows long content to wrap instead of forcing page width", () => {
-  assert.match(css, /\.content\{width:100%;overflow-wrap:anywhere\}/);
+  assert.match(css, /\.content\{width:100%;padding-left:max\(38px,env\(safe-area-inset-left\)\);padding-right:max\(38px,env\(safe-area-inset-right\)\);overflow-wrap:anywhere\}/);
   assert.match(css, /\.page-heading p,.panel-title p,.module-panel p,.stat-card small,.update small,.task small\{overflow-wrap:anywhere\}/);
   assert.match(css, /\.country-search input\{min-width:0\}/);
 });
