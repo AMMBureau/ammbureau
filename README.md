@@ -1,3 +1,18 @@
+## Round826 — current engineering checkpoint — 31 December 2026
+
+This is the latest canonical-main status addendum; earlier dated reports remain historical evidence.
+
+- **Frontend responsiveness:** PR #1100 merged 44px mobile interaction targets and narrow 320px navigation constraints. Exact-head and post-merge frontend/navigation/recovery checks passed. Browser/device matrix, touch-device, zoom/reflow, screen-reader and authenticated journey acceptance remain open.
+- **Backend responsiveness:** PR #1102 merged bounded 10-second default (configurable to 30 seconds) deadlines for notification email message loading and provider delivery, with AbortSignal support and sanitized retry handling. The notification worker, frontend build and recovery governance post-merge workflows passed.
+- **Audit durability:** PR #1099 requires snapshot reads, majority writes and primary read preference in the shared tenant mutation transaction. Full mutation call-site adoption and real MongoDB replica-set acceptance remain open.
+- **Documentation:** PR #1101 reconciled current-status openings and audit coverage. Its post-merge documentation integrity and recovery governance workflows passed; the completed corpus scan verified 691/691 catalogue entries, 717 text files, 972 local links, zero unresolved links, zero high-confidence credential-pattern findings, 24 public pages and four official destinations.
+- **Whole ecosystem:** the frontend remains a preview and backend sources remain partial policy/model/service foundations. Complete authenticated server/bootstrap/routes/workers, live integrations, privacy execution, MAC/MAD, FMP, Developer Platform, WordPress/WooCommerce, jurisdiction enforcement, Telegram activation and historical source recovery remain partial or blocked.
+- **Requirements and release:** all 97 original requirements remain UNVERIFIED — NOT ACCEPTED unless individually promoted by source, test and acceptance evidence. Production remains **NO-GO**.
+
+Evidence: [PR #1102](https://github.com/AMMBureau/ammbureau/pull/1102), [PR #1101](https://github.com/AMMBureau/ammbureau/pull/1101), [PR #1100](https://github.com/AMMBureau/ammbureau/pull/1100), [PR #1099](https://github.com/AMMBureau/ammbureau/pull/1099), [Round826](docs/ROUND826_NOTIFICATION_EMAIL_DEADLINES_AND_POSTMERGE_VERIFICATION_2026-12-31.md).
+
+---
+
 ## Round825 — current engineering and documentation status — 31 December 2026
 
 This current-status addendum supersedes older dated status summaries below only where explicitly stated. Historical records remain preserved.
