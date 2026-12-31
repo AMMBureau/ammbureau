@@ -34,3 +34,12 @@ test("320px viewport navigation reserves space for both menu and account actions
   assert.match(css, /\.topbar\{gap:4px;padding-left:max\(10px,env\(safe-area-inset-left\)\);padding-right:max\(10px,env\(safe-area-inset-right\)\)\}/);
   assert.match(css, /\.content\{padding-left:max\(clamp\(12px,4vw,18px\),env\(safe-area-inset-left\)\);padding-right:max\(clamp\(12px,4vw,18px\),env\(safe-area-inset-right\)\)\}/);
 });
+
+test("tablet and compact-mobile gutters survive the later safe-area baseline", () => {
+  const tablet = "@media(min-width:761px) and (max-width:1050px){\\n .content{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}\\n}";
+  const compactMobile = "@media(min-width:521px) and (max-width:760px){\\n .content{padding-left:max(15px,env(safe-area-inset-left));padding-right:max(15px,env(safe-area-inset-right))}\\n}";
+  assert.ok(css.includes(tablet), "tablet content gutters must remain 24px plus safe area");
+  assert.ok(css.includes(compactMobile), "compact-mobile content gutters must remain 15px plus safe area");
+  assert.ok(css.lastIndexOf(tablet) > css.indexOf(".content{width:100%;padding-left:max(38px,env(safe-area-inset-left))"));
+  assert.ok(css.lastIndexOf(compactMobile) > css.indexOf(".content{width:100%;padding-left:max(38px,env(safe-area-inset-left))"));
+});
