@@ -164,7 +164,10 @@ export function createApiClient(options = {}) {
   if (typeof basePath !== "string" || !basePath.startsWith("/") || basePath.startsWith("//") || basePath.includes("?") || basePath.includes("#")) {
     throw new ApiError("Invalid API base path.", { code: "INVALID_API_BASE" });
   }
-  if (!Number.isSafeInteger(requestTimeoutMs) || requestTimeoutMs < 1 || requestTimeoutMs > MAX_REQUEST_TIMEOUT_MS) {\n    throw new ApiError("Request timeout must be an integer between 1 and 120000 milliseconds.", { code: "INVALID_API_TIMEOUT" });\n  }\n  if (typeof csrfToken !== "function") {
+  if (!Number.isSafeInteger(requestTimeoutMs) || requestTimeoutMs < 1 || requestTimeoutMs > MAX_REQUEST_TIMEOUT_MS) {
+    throw new ApiError("Request timeout must be an integer between 1 and 120000 milliseconds.", { code: "INVALID_API_TIMEOUT" });
+  }
+  if (typeof csrfToken !== "function") {
     throw new ApiError("CSRF token provider must be a function.", { code: "INVALID_CSRF_PROVIDER" });
   }
 
