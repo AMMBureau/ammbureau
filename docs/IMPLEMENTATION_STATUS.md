@@ -1,3 +1,17 @@
+# Round829 — current implementation and acceptance status
+
+- PR #1114 merged at `0529eac5f0d9a2a06b05cb2ca6f1a2f6ee9521d8`; exact-head frontend/FMP/recovery checks and all three canonical-main post-merge workflows passed.
+- FMP workflow-linkage envelope validation now snapshots and rejects inherited, accessor-backed, extra-key and hostile Proxy inputs before property reads. This is contract hardening only; no partner CRM, funding acceptance, live accounting, payable balance or payout workflow is claimed.
+- Frontend source inspection confirms 320px/safe-area/topbar/tablet/mobile/touch-target/reduced-motion CSS contracts and mobile keyboard navigation tests. Browser/device, landscape-notch, 200% zoom/reflow, touch and screen-reader acceptance remain open.
+- Backend source inspection confirms bounded frontend API fetch/body-read and caller cancellation, plus selected notification/webhook worker deadlines and outbox query `maxTimeMS`. Adapter cancellation remains cooperative; authorization callback, full transaction/commit, network and deployed runtime bounds remain unverified.
+- Round828 remains the latest completed full automated corpus scan: 694/694 catalogue entries, 720 text files, 980 local links, zero unresolved links, zero high-confidence credential-pattern findings; public-channel checks covered 24 pages/four official destinations.
+- A focused semantic review of the current jurisdiction, terms/policies, monetization and FMP architecture documents confirms they preserve the architecture-versus-operational/legal-approval boundary. Human semantic review of every historical document/archive, archive-member inventory, missing payload recovery, SHA-256 and supersession reconciliation remain open.
+- Current main tree at this checkpoint: 1,187 entries / 1,150 files; 720 docs files, 87 frontend files and 206 server files.
+- The full frontend remains a preview shell; authenticated frontend/API journeys and complete backend bootstrap/routes/workers remain outstanding. All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**; production remains **NO-GO**.
+- See [Round829](./ROUND829_FMP_RESPONSIVENESS_AND_DOCUMENTATION_AUDIT_2026-12-30.md), [Round828](./ROUND828_RESPONSIVE_TOPBAR_AND_OUTBOX_QUERY.md) and [engineering programme issue #91](https://github.com/AMMBureau/ammbureau/issues/91).
+
+---
+
 # Round828 — current implementation and acceptance status
 
 - PR #1111 merged: narrow 320–380px topbar now allows breadcrumb/account-chip shrink under horizontal safe-area insets. Exact-head and canonical-main frontend, navigation, tenant/privacy and recovery checks passed.

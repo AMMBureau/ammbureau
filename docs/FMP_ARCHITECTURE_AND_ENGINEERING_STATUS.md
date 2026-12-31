@@ -169,3 +169,10 @@ Do not collect or commit secrets, bank credentials, wallet private keys, identit
 - PR #926 — connected domain policy foundations; merged commit `3dd21e0c372b4ce99814a4014718844bbb24dd81`.
 
 This document is a living engineering record. Update it when implementation, test, staging or production evidence changes. Do not silently convert planned work into completed status.
+
+
+## 3.4 Workflow-linkage input boundary — PR #1114 (30 December 2026)
+
+PR #1114 merged as `0529eac5f0d9a2a06b05cb2ca6f1a2f6ee9521d8`. The partner/agreement/funding linkage validator now snapshots and strictly validates its top-level envelope before field reads, rejecting inherited properties, accessor-backed fields, extra keys and hostile Proxy traps without invoking getters. Exact-head frontend build/tests, FMP policy tests and recovery governance passed; canonical-main post-merge FMP policy, frontend build/tests and recovery governance passed (runs 52894301485, 52894301462 and 52894301440).
+
+This is input-contract hardening only. It does not add partner CRM persistence, funding acceptance, live accounting, payable balances, partner statements or payout capability. The synthetic ROI shadow and payout-disabled boundaries in this record remain unchanged.
