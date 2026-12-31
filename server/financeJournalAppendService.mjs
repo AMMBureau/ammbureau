@@ -12,6 +12,15 @@ const DEPENDENCY_KEYS = [
 ];
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const IDEMPOTENCY = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,179}$/;
+const JOURNAL_QUERY_MAX_TIME_MS = 10_000;
+
+function findJournalWithinTransaction(model, filter, session) {
+  const query = model.findOne(filter);
+  if (!query || typeof query.maxTimeMS !== "function" || typeof query.session !== "function") {
+    throw new TypeError("FMP_JOURNAL_QUERY_ADAPTER_INVALID");
+  }
+  return query.maxTimeMS(JOURNAL_QUERY_MAX_TIME_MS).session(session);
+}
 
 function snapshot(value, allowed, required, code) {
   try {
@@ -155,10 +164,10 @@ export async function appendShadowFinanceJournal(input, dependencies) {
       });
       if (periodOpen !== true) throw new Error("FMP_ACCOUNTING_PERIOD_CLOSED");
 
-      const existing = await deps.FinanceJournal.findOne({
+      const existing = await findJournalWithinTransaction(deps.FinanceJournal, {
         tenantId,
         idempotencyKey: args.idempotencyKey,
-      }).session(session);
+      }, session);
 
       if (existing) {
         if (existing.payloadHash !== payloadHash) {
@@ -174,16 +183,16 @@ export async function appendShadowFinanceJournal(input, dependencies) {
       }
 
       if (hasReversal) {
-        const priorReversal = await deps.FinanceJournal.findOne({
+        const priorReversal = await findJournalWithinTransaction(deps.FinanceJournal, {
           tenantId,
           reversalOfJournalId: args.reversalOfJournalId,
-        }).session(session);
+        }, session);
         if (priorReversal) throw new Error("FMP_JOURNAL_ALREADY_REVERSED");
 
-        const originalDocument = await deps.FinanceJournal.findOne({
+        const originalDocument = await findJournalWithinTransaction(deps.FinanceJournal, {
           tenantId,
           journalId: args.reversalOfJournalId,
-        }).session(session);
+        }, session);
         if (!originalDocument) throw new Error("FMP_JOURNAL_REVERSAL_ORIGINAL_NOT_FOUND");
         const original = assertBalancedJournal({
           journalId: originalDocument.journalId,
