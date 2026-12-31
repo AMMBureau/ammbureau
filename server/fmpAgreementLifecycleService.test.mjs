@@ -99,6 +99,7 @@ function harness({
         assert.equal(options.session, session);
         assert.equal(options.new, true);
         assert.equal(options.runValidators, true);
+        assert.equal(options.maxTimeMS, 10_000);
         assert.equal(filter.tenantId, tenantId);
         assert.equal(filter.agreementId, agreementId);
         assert.equal(filter.partnerId, partnerId);
