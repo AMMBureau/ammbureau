@@ -86,9 +86,12 @@ for (const file of files) {
     for (const match of source.matchAll(/^\s{0,3}\[[^\]]+\]:\s*(\S+)/gm)) linkMatches.push({ raw: match[1], index: match.index });
     for (const match of source.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) linkMatches.push({ raw: match[1], index: match.index });
     for (const link of linkMatches) {
+      // Count every repository-relative link candidate, including valid targets.
+      // resolveTarget returns null for external links and existing local targets.
+      if (localTarget(link.raw) === null) continue;
+      localLinksChecked += 1;
       const resolved = resolveTarget(file, link.raw);
       if (!resolved) continue;
-      localLinksChecked += 1;
       brokenLinks.push({
         path: relative,
         line: lineAt(source, link.index),
