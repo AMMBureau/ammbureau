@@ -109,10 +109,10 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
       if (authorized !== true) throw new Error("FMP_AGREEMENT_NOT_AUTHORIZED");
 
       const query = deps.FmpAgreement.findOne({ tenantId, agreementId: args.agreementId });
-      if (!query || typeof query.session !== "function") {
+      if (!query || typeof query.maxTimeMS !== "function" || typeof query.session !== "function") {
         throw new TypeError("FMP_AGREEMENT_QUERY_INVALID");
       }
-      const current = await query.session(session);
+      const current = await query.maxTimeMS(10_000).session(session);
       if (!current) throw new Error("FMP_AGREEMENT_NOT_FOUND");
       if (String(current.tenantId) !== tenantId || String(current.agreementId) !== args.agreementId ||
           current.partnerId === undefined || current.partnerId === null) {
@@ -189,6 +189,7 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
         returnDocument: "after",
         runValidators: true,
         upsert: false,
+        maxTimeMS: 10_000,
         session,
       });
       if (!updated) throw new Error("FMP_AGREEMENT_VERSION_CONFLICT");

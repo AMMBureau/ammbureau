@@ -109,10 +109,10 @@ export async function recordPartnerSupportPackageDefinition(input, dependencies)
       const query = deps.PartnerSupportPackage.findOne({
         tenantId, packageId: args.packageId,
       });
-      if (!query || typeof query.sort !== "function" || typeof query.session !== "function") {
+      if (!query || typeof query.sort !== "function" || typeof query.maxTimeMS !== "function" || typeof query.session !== "function") {
         throw new TypeError("FMP_SUPPORT_PACKAGE_QUERY_INVALID");
       }
-      const latest = await query.sort({ version: -1 }).session(session);
+      const latest = await query.sort({ version: -1 }).maxTimeMS(10_000).session(session);
       if (latest && (String(latest.tenantId) !== tenantId ||
           String(latest.packageId) !== args.packageId ||
           !Number.isSafeInteger(latest.version) || latest.version < 1)) {

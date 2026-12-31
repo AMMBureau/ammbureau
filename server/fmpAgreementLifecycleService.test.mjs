@@ -87,6 +87,7 @@ function harness({
         assert.deepEqual(filter, { tenantId, agreementId });
         events.push("agreement:load-query");
         return {
+          maxTimeMS(ms) { assert.equal(ms, 10_000); return this; },
           async session(usedSession) {
             assert.equal(usedSession, session);
             events.push("agreement:load");
@@ -98,6 +99,7 @@ function harness({
         assert.equal(options.session, session);
         assert.equal(options.new, true);
         assert.equal(options.runValidators, true);
+        assert.equal(options.maxTimeMS, 10_000);
         assert.equal(filter.tenantId, tenantId);
         assert.equal(filter.agreementId, agreementId);
         assert.equal(filter.partnerId, partnerId);

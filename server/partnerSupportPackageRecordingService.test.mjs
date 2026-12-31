@@ -43,6 +43,7 @@ function harness({ seed = [], authorized = true, auditFailure = false, commitFai
       let sortSpec = null;
       return {
         sort(value) { sortSpec = value; return this; },
+        maxTimeMS(ms) { assert.equal(ms, 10_000); return this; },
         async session(session) {
           assert.equal(session, activeSession);
           let found = packages.filter(item => item.tenantId === filter.tenantId && item.packageId === filter.packageId);

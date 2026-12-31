@@ -46,6 +46,7 @@ function harness(seed = [], { commitFailure = false } = {}) {
       let sort = null;
       return {
         sort(value) { sort = value; return this; },
+        maxTimeMS(ms) { assert.equal(ms, 10_000); return this; },
         session: async session => {
           assert.equal(session.active, true);
           const matches = snapshots.filter(item =>
