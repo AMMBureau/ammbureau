@@ -1,3 +1,16 @@
+# Round828 — current implementation and acceptance status
+
+- PR #1111 merged: narrow 320–380px topbar now allows breadcrumb/account-chip shrink under horizontal safe-area insets. Exact-head and canonical-main frontend, navigation, tenant/privacy and recovery checks passed.
+- PR #1112 merged: notification outbox worker's tenant-scoped record lookup applies a 10-second MongoDB server execution bound and fails closed if the query adapter cannot enforce maxTimeMS plus session binding. Exact-head notification worker, frontend, tenant/privacy and recovery checks passed. This does not bound network latency, authorization callback, full transaction or commit acknowledgement.
+- Round828 full automated corpus scan passed: 694/694 catalogue entries match 694 eligible files; 720 text files; 980 repository-relative links; zero unresolved links; zero high-confidence credential-pattern findings. Public-channel validation passed for 24 pages/four official destinations, owner-supplied channel register and Metricool privacy redaction.
+- Semantic review of all historical reports/archives, missing archive payload recovery and SHA-256 verification remain outstanding.
+- Frontend remains a preview shell; authenticated browser/API journeys, complete backend bootstrap/routes/workers and physical-device/browser accessibility acceptance remain open.
+- FMP, Developer Platform, MAC/MAD, WordPress/WooCommerce, privacy execution, jurisdiction enforcement and Telegram activation remain partial, injected/unmounted or blocked as documented in their workstream records.
+- All 97 requirements remain **UNVERIFIED — NOT ACCEPTED**; production remains **NO-GO**.
+- See [Round828](./ROUND828_RESPONSIVE_TOPBAR_AND_OUTBOX_QUERY.md) and [engineering programme issue #91](https://github.com/AMMBureau/ammbureau/issues/91).
+
+---
+
 # Round827 — current implementation and acceptance status
 
 - PR #1109 merged responsive content-gutter cascade corrections for 761–1050px and 521–760px, with regression tests. Exact-head frontend/navigation/tenant-privacy/recovery checks and canonical-main frontend/tenant-privacy/recovery checks passed.
