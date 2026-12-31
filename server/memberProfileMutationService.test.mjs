@@ -6,17 +6,41 @@ const tenantScope = { tenantId: "0123456789abcdef01234567", tenantSlug: "tenant-
 const actorId = "abcdef0123456789abcdef01";
 const memberId = "111111111111111111111111";
 
-function harness({ version = 4, accountId = actorId, authorized = true, saveFails = false } = {}) {
+function harness({ version = 4, accountId = actorId, authorized = true, saveFails = false, commitFailure = false } = {}) {
   const events = [];
+  const auditRows = [];
+  const outboxRows = [];
+  let member;
   const session = {
     async withTransaction(callback) {
+      const snapshot = member ? {
+        version: member.version,
+        updatedAt: member.updatedAt,
+        fields: { ...member.fields },
+      } : null;
+      const auditCount = auditRows.length;
+      const outboxCount = outboxRows.length;
       events.push("transaction:start");
-      try { const result = await callback(); events.push("transaction:commit"); return result; }
-      catch (error) { events.push("transaction:abort"); throw error; }
+      try {
+        const result = await callback();
+        if (commitFailure) throw new Error("transaction commit failed");
+        events.push("transaction:commit");
+        return result;
+      } catch (error) {
+        if (snapshot) {
+          member.version = snapshot.version;
+          member.updatedAt = snapshot.updatedAt;
+          member.fields = snapshot.fields;
+        }
+        auditRows.splice(auditCount);
+        outboxRows.splice(outboxCount);
+        events.push("transaction:abort");
+        throw error;
+      }
     },
     async endSession() { events.push("session:end"); },
   };
-  const member = {
+  member = {
     _id: memberId, accountId, version, updatedAt: new Date("2026-12-29T18:00:00.000Z"),
     fields: {},
     set(patch) { Object.assign(this.fields, patch); events.push("member:set"); },
@@ -48,11 +72,16 @@ function harness({ version = 4, accountId = actorId, authorized = true, saveFail
       assert.ok(Array.isArray(rows[0].metadata.changedFields));
       assert.equal("bio" in rows[0].metadata, false);
       assert.equal("displayName" in rows[0].metadata, false);
+      auditRows.push(...rows);
       events.push("audit");
     } },
-    NotificationOutbox: { async create(rows, options) { assert.equal(options.session, session); events.push("outbox"); } },
+    NotificationOutbox: { async create(rows, options) {
+      assert.equal(options.session, session);
+      outboxRows.push(...rows);
+      events.push("outbox");
+    } },
   };
-  return { deps, events, member, session };
+  return { deps, events, member, session, auditRows, outboxRows };
 }
 const input = (overrides = {}) => ({
   tenantScope, actorId, memberId, expectedVersion: 4,
@@ -97,6 +126,30 @@ test("save failure aborts the audit transaction", async () => {
   assert.ok(events.includes("transaction:abort"));
   assert.ok(!events.includes("audit"));
   assert.equal(events.at(-1), "session:end");
+});
+
+test("does not report profile success or retain member/audit/outbox writes when transaction commit fails", async () => {
+  const h = harness({ commitFailure: true });
+  const notifications = [{
+    recipientAccountId: actorId,
+    category: "system",
+    title: "Profile updated",
+    body: "Your profile was updated.",
+    idempotencyKey: "member-profile-update-v4",
+  }];
+  await assert.rejects(
+    () => updateMemberProfile(input({ notifications }), h.deps),
+    /transaction commit failed/,
+  );
+  assert.equal(h.member.version, 4);
+  assert.deepEqual(h.member.fields, {});
+  assert.equal(h.auditRows.length, 0);
+  assert.equal(h.outboxRows.length, 0);
+  assert.ok(h.events.includes("audit"));
+  assert.ok(h.events.includes("outbox"));
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.ok(!h.events.includes("transaction:commit"));
+  assert.equal(h.events.at(-1), "session:end");
 });
 
 test("rejects protected, unknown, malformed and accessor-backed profile fields before session creation", async () => {
