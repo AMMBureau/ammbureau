@@ -1159,3 +1159,5 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 - [Round801 report](./ROUND801_FMP_MODEL_TRANSITIVE_LIFECYCLE_CI_COVERAGE_2026-12-30.md) — extends FMP workflow triggers and tests to cover shared tenant-isolation and append-only lifecycle dependencies imported by FinanceJournal, ROI Snapshot and Partner Support Package models.
 
 - [Round848 — Whole-corpus documentation audit and parallel engineering checkpoint](./ROUND848_WHOLE_CORPUS_DOCUMENTATION_AUDIT_AND_PARALLEL_ENGINEERING_2027-01-01.md) — 1 January 2027; current inventory, semantic-review plan, frontend/backend responsiveness evidence and parallel workstreams.
+
+- [Round851 FMP and MAC semantic review](./ROUND851_FMP_MAC_SEMANTIC_REVIEW_2027-01-01.md) — focused five-document semantic reconciliation with source-level package-recording cross-check and explicit remaining operational gates.
