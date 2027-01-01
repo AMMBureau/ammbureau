@@ -4,6 +4,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- Round849 records PR #1164's merged narrow-viewport overflow hardening and post-merge frontend/recovery checks, plus a focused five-document semantic review of FMP contribution/return/wallet specifications and public-facing disclosures. The complete human semantic audit of the documentation corpus remains open.
 - Round846 records merged frontend notched-device viewport correction (PR #1151): viewport-fit=cover plus mobile top/bottom safe-area insets. Exact-head and canonical-main frontend, navigation, tenant/privacy and recovery checks passed; physical-device acceptance remains outstanding.
 - Round845 records merged Developer OAuth token-family query/cardinality bounds and static source review coverage across 79 server `.mjs` modules and 36 server TypeScript files. Latest completed corpus scan (Round844): 736 text files, 710/710 catalogue entries, 1,017 local links, zero unresolved links and zero high-confidence secret-pattern findings.
 - Round844 records canonical-main post-merge validation: 735 text files, 709/709 eligible catalogue entries, 1,014 local links, zero unresolved links and zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated.
