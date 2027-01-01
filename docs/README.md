@@ -4,6 +4,8 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- Round855 adds ACC evidence-backed intake, exact independent reconciliation and append-only reversal policy tests. This remains a pure policy foundation; persistence, provider evidence verification, authenticated routes and real-funds acceptance are not enabled.
+
 - Round852 records the fresh recursive source inventory (741 documentation text files, separate from the searchable catalogue), a five-document semantic review, PR #1170 CP policy merge and current frontend/backend responsiveness boundaries. The full-corpus human semantic audit remains open; a fresh automated scan is required after this report is catalogued.
 
 - Round850 semantic-review batch 2 covers five security, privacy, jurisdiction and runtime-governance documents; ten critical finance/public/security documents have now been reviewed across two focused batches. The full-corpus human semantic audit remains open.
