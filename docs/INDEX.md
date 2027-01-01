@@ -1,3 +1,4 @@
+- [Round852 whole-corpus and parallel engineering audit](./ROUND852_WHOLE_CORPUS_AND_PARALLEL_ENGINEERING_2027-01-01.md) — records the fresh recursive repository inventory, five-document semantic review, CP policy merge evidence, responsiveness limits and parallel workstream gates.
 - [Round851 FMP and MAC semantic review](./ROUND851_FMP_MAC_SEMANTIC_REVIEW_2027-01-01.md) — focused five-document semantic reconciliation with source-level package-recording cross-check and explicit remaining operational gates.
 - [Round849 semantic review batch and responsiveness checkpoint](./ROUND848_WHOLE_CORPUS_DOCUMENTATION_AUDIT_AND_PARALLEL_ENGINEERING_2027-01-01.md#10-round849-follow-up--merged-responsiveness-increment-and-semantic-review-batch) — records PR #1164 post-merge frontend/recovery evidence and a focused five-document semantic review of contribution, return, wallet and public prospectus materials.
 
