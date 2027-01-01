@@ -14,8 +14,6 @@ on:
       - "server/partnerSupportPackagePolicy.test.mjs"
       - "server/fmpPackagePublicationPolicy.mjs"
       - "server/fmpPackagePublicationPolicy.test.mjs"
-      - "server/fmpContributionIntakePolicy.mjs"
-      - "server/fmpContributionIntakePolicy.test.mjs"
       - "server/tenantMutationTransaction.mjs"
       - "server/tenantMutationTransaction.test.mjs"
       - "server/tenantScope.mjs"
@@ -61,6 +59,8 @@ on:
       - ".github/workflows/fmp-policy-tests.yml"
   pull_request:
     paths:
+      - "server/fmpContributionIntakePolicy.mjs"
+      - "server/fmpContributionIntakePolicy.test.mjs"
       - "server/tenantMutationTransaction.mjs"
       - "server/tenantMutationTransaction.test.mjs"
       - "server/tenantScope.mjs"
