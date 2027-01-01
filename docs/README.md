@@ -4,6 +4,8 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- Round855 adds ACC evidence-backed intake, exact independent reconciliation and append-only reversal policy tests. This remains a pure policy foundation; persistence, provider evidence verification, authenticated routes and real-funds acceptance are not enabled.
+
 - Round852 records the fresh recursive source inventory (741 documentation text files, separate from the searchable catalogue), a five-document semantic review, PR #1170 CP policy merge and current frontend/backend responsiveness boundaries. The full-corpus human semantic audit remains open; a fresh automated scan is required after this report is catalogued.
 
 - Round850 semantic-review batch 2 covers five security, privacy, jurisdiction and runtime-governance documents; ten critical finance/public/security documents have now been reviewed across two focused batches. The full-corpus human semantic audit remains open.
@@ -23,8 +25,8 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **717** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
-- **4.12 MiB** of indexed source content (4,317,814 bytes, approximately 4,217 KiB).
+- **718** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **4.12 MiB** of indexed source content (4320766 bytes, approximately 4,219 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
 
