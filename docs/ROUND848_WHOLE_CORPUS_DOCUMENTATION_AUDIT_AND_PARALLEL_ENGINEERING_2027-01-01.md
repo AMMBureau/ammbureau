@@ -173,3 +173,38 @@ The five-document batch above is recorded as a traceable partial review. The rem
 ### 10.5 Release boundary
 
 The PR #1164 increment does not complete the authenticated frontend, recovered source reconciliation, backend runtime composition, live FMP workflows, or device/operational acceptance. The 97 security requirements remain `UNVERIFIED — NOT ACCEPTED`; production remains `NO-GO`.
+
+
+## 11. Round850 post-merge evidence — backend audit payload bounds and corpus rescan
+
+**Date:** 1 January 2027
+
+### 11.1 Backend audit metadata resource bounds
+
+PR #1166 merged to canonical `main` as `4e582bb46f7be38f02d95771e135a3de7fd32a80`.
+
+- Tenant mutation audit metadata is limited to 64 KiB of UTF-8 data and 2,000 traversed nodes, in addition to the existing depth, array, object-key, accessor and secret-key constraints.
+- Oversized ASCII and multibyte UTF-8 values and excessive node counts are rejected before opening a MongoDB session.
+- Exact-head FMP policy suite passed 107/107 tests; frontend build/tests and all recovery governance jobs passed. The wider PR policy checks also passed.
+- Canonical-main post-merge FMP policy tests, frontend build/tests and recovery governance passed.
+
+This limits avoidable metadata traversal/serialization/write pressure. It does not bound session acquisition, callback duration, external policy/provider latency or end-to-end p95/p99, and does not complete global audit integration or replica-set runtime acceptance.
+
+### 11.2 Fresh canonical-main documentation scan
+
+After PR #1165 merged as `8e5e8a81db0e5b23ba66fbc4051c0538c12a2bd5`, the documentation-library integrity workflow passed with:
+
+| Check | Result |
+|---|---:|
+| Eligible catalogue entries | 715/715 |
+| Text files scanned | 741 |
+| Local links checked | 1,024 |
+| Unresolved local links | 0 |
+| High-confidence secret-pattern findings | 0 |
+| Catalogue validation errors | 0 |
+
+This is the automated integrity result, not a human semantic audit of all 741 text files. The semantic review remains a traceable batch process; only the five finance/public documents listed in Section 10.2 are recorded as reviewed in that batch.
+
+### 11.3 Release and operational boundary
+
+The new backend bound is a source/CI improvement only. End-to-end request timing, connection acquisition, transaction callback and uncertain-commit behavior, worker queue/backpressure, provider adapters and replica-set failure injection still require operational evidence. The complete authenticated frontend and backend runtime remain unverified. All 97 security requirements remain `UNVERIFIED — NOT ACCEPTED`; production remains `NO-GO`.
