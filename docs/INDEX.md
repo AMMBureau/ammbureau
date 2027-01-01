@@ -1,3 +1,5 @@
+- [Round847 parallel engineering programme checkpoint](./ROUND847_PARALLEL_ENGINEERING_CHECKPOINT_2026-12-31.md) — records current frontend/backend responsiveness evidence, latest whole-corpus baseline, parallel workstreams and release gates.
+
 - [Round846 mobile notch safe-area correction and acceptance](./ROUND846_MOBILE_NOTCH_SAFE_AREA_ACCEPTANCE_2026-12-31.md) — records PR #1151, source-level viewport/safe-area fix, exact-head and canonical-main checks, and outstanding physical-device acceptance.
 
 - [Round845 Developer OAuth token-family query bounds](./ROUND845_DEVELOPER_OAUTH_TOKEN_FAMILY_QUERY_BOUNDS_2026-12-31.md) — records PR #1149, bounded OAuth family read and CAS writes, static source review coverage and Round844 corpus metrics.
