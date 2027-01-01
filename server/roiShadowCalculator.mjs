@@ -197,7 +197,7 @@ export function calculateSyntheticRoiShadow(input) {
     allocatedTotalMinor: Number(allocatedTotal),
     unallocatedPoolMinor: Number(availablePool - allocatedTotal),
     allocations: Object.freeze(allocations
-      .sort((a, b) => a.partnerId.localeCompare(b.partnerId))
+      .sort((a, b) => compareIdentifiers(a.partnerId, b.partnerId))
       .map(item => Object.freeze({
         partnerId: item.partnerId,
         contractVersion: item.contractVersion,
