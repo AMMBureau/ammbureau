@@ -1153,3 +1153,5 @@ Master product requirements, global research/ecosystem scan, reusable ecosystem 
 
 ## Round801 — FMP model transitive lifecycle dependency CI coverage (30 December 2026)
 - [Round801 report](./ROUND801_FMP_MODEL_TRANSITIVE_LIFECYCLE_CI_COVERAGE_2026-12-30.md) — extends FMP workflow triggers and tests to cover shared tenant-isolation and append-only lifecycle dependencies imported by FinanceJournal, ROI Snapshot and Partner Support Package models.
+
+- [Round851 FMP and MAC semantic review](./ROUND851_FMP_MAC_SEMANTIC_REVIEW_2027-01-01.md) — focused five-document semantic reconciliation with source-level package-recording cross-check and explicit remaining operational gates.
