@@ -3,11 +3,15 @@ name: AMMB FMP policy tests
 on:
   push:
     paths:
+      - "server/fmpPackagePublicationPolicy.mjs"
+      - "server/fmpPackagePublicationPolicy.test.mjs"
       - "server/partnerSupportPackagePolicy.mjs"
       - "server/partnerSupportContractPolicy.mjs"
       - "server/partnerSupportPackageRecordingService.mjs"
       - "server/partnerSupportPackageRecordingService.test.mjs"
       - "server/partnerSupportPackagePolicy.test.mjs"
+      - "server/fmpPackagePublicationPolicy.mjs"
+      - "server/fmpPackagePublicationPolicy.test.mjs"
       - "server/tenantMutationTransaction.mjs"
       - "server/tenantMutationTransaction.test.mjs"
       - "server/tenantScope.mjs"
@@ -114,4 +118,4 @@ jobs:
       - name: Test shared append-only lifecycle bulk-write policy
         run: node --test server/lifecycleBulkWritePolicy.test.mjs
       - name: Test FMP partner, agreement, funding, revenue, governance, ledger and ROI policies
-        run: node --test server/roiShadowSnapshotRecordingService.test.mjs server/financeJournalRecordingService.test.mjs server/financeJournalAppendService.test.mjs server/financePayoutReleaseReadinessPolicy.test.mjs server/financePeriodCloseReadinessPolicy.test.mjs server/partnerSupportPackagePolicy.test.mjs server/partnerSupportPackageModelGuards.test.mjs server/partnerSupportPackageRecordingService.test.mjs server/financeLedgerPolicy.test.mjs server/financeJournalModelGuards.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs server/fmpAgreementTransitionPolicy.test.mjs server/fmpAgreementLifecycleService.test.mjs server/financeLedgerCorrectionPolicy.test.mjs server/xirrShadowCalculationPolicy.test.mjs
+        run: node --test server/fmpPackagePublicationPolicy.test.mjs server/roiShadowSnapshotRecordingService.test.mjs server/financeJournalRecordingService.test.mjs server/financeJournalAppendService.test.mjs server/financePayoutReleaseReadinessPolicy.test.mjs server/financePeriodCloseReadinessPolicy.test.mjs server/partnerSupportPackagePolicy.test.mjs server/partnerSupportPackageModelGuards.test.mjs server/partnerSupportPackageRecordingService.test.mjs server/financeLedgerPolicy.test.mjs server/financeJournalModelGuards.test.mjs server/roiShadowCalculationPolicy.test.mjs server/fmpPackageCatalogue.test.mjs server/fmpConnectedDomainPolicy.test.mjs server/fmpAgreementTransitionPolicy.test.mjs server/fmpAgreementLifecycleService.test.mjs server/financeLedgerCorrectionPolicy.test.mjs server/xirrShadowCalculationPolicy.test.mjs
