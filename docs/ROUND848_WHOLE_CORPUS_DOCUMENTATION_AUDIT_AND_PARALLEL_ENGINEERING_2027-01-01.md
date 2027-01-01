@@ -129,3 +129,47 @@ PR #1162 merged a locale-independent deterministic ordering correction in the sy
 4. Continue parallel module work and record code/test/integration evidence separately.
 5. Verify branch protection and restore required checks through authorized repository administration.
 6. Keep production NO-GO until the security, runtime, staging, jurisdiction and operational acceptance gates are met.
+
+
+## 10. Round849 follow-up — merged responsiveness increment and semantic review batch
+
+**Date:** 1 January 2027  
+**Canonical-main merge:** `d69d23db0a00f512238c28674eaaeb3b7002f880` (PR #1164)
+
+### 10.1 Frontend responsiveness — additional verified source increment
+
+PR #1164 hardened narrow-viewport content sizing in the preview/navigation shell:
+
+- nested flex/grid content and long text can shrink/wrap rather than forcing horizontal page overflow;
+- image, SVG, video and canvas media are constrained to available content width;
+- mobile controls retain 44px minimum touch targets;
+- reduced-motion behavior remains explicit;
+- regression tests assert the new sizing contracts.
+
+Exact-head PR checks passed: frontend build/tests, frontend navigation tests, and all three recovery-governance jobs. Canonical-main post-merge frontend build/tests (run `53134552809`) and recovery governance (run `53134552696`, three jobs) passed. This remains source/CI evidence, not physical-device acceptance or full authenticated product acceptance.
+
+### 10.2 Focused semantic review batch — finance and public contribution documents
+
+The following five canonical documents were reviewed for authority/status, component boundaries, public-claim safety, finance semantics, jurisdiction gates and internal consistency:
+
+| Document | Review disposition |
+|---|---|
+| `docs/AMMB_CONTRIBUTION_RETURN_WALLET_COMPONENTS_DETAILED_SPEC_2026-12-30.md` | Design specification is explicitly not production evidence. Correctly distinguishes contribution, entitlement, calculation and disbursement; default no-return; jurisdiction/legal gates; least privilege; and production go/no-go requirements. |
+| `docs/AMMB_GLOBAL_MONETIZATION_PARTNER_SUPPORT_AND_ROI_ARCHITECTURE_2026-12-28.md` | Architecture/research proposal, not an offer. Separates donations/grants from investment/financing, distinguishes revenue from profit share, and gates automated wallet payments on identity, legal, compliance, liquidity, dual control and authorised providers. The aspirational automated payout language must remain paired with its final status and release gates in any external excerpt. |
+| `docs/AMMB_REVISED_CONTRIBUTION_AND_AUTONOMOUS_RETURN_MODEL_2026-12-30.md` | Current component taxonomy and lifecycle specification. Clearly states that catalogue presence is not permission to solicit/accept, requires signed agreements and approved jurisdiction, separates synthetic calculations from approved payable amounts, and records open entity/country/accounting/provider decisions. |
+| `docs/AMMB_PARTNERSHIP_AND_PARTICIPATION_PROSPECTUS.md` | Public-facing discussion document. Explicitly states development status, no verified production readiness, no currently activated real contribution acceptance/investment solicitation/ROI/payouts, and no promised financial return. Requires review before external distribution. |
+| `docs/AMMB_PUBLIC_CONTRIBUTION_AND_PARTNERSHIP_OVERVIEW_2026-12-30.md` | Public programme-design overview. It describes intended automated component behavior but explicitly says the framework is not evidence of implementation/provider connectivity/production and that no live payout is represented. Its communication-channel section correctly disclaims payment/wallet-verification/contract-execution capability. |
+
+**Batch conclusion:** no material contradiction was identified among these five documents on the present implementation boundary. They consistently describe a proposed programme with partial internal foundations and disabled real-money/payout operation. A wording risk remains if excerpts detach aspirational “autonomous payout” descriptions from the explicit status, jurisdiction and production disclaimers. Preserve the disclaimers in every public derivative and obtain legal/compliance review before distribution. This is a focused five-document semantic batch, not completion of the 740-document human semantic audit.
+
+### 10.3 Backend responsiveness — verified limits retained
+
+The reviewed FMP transaction services use tenant-scoped MongoDB operations with 10-second query execution bounds and a 10-second server-side transaction commit bound. These bounds do not establish an end-to-end deadline for session acquisition, authorization/evidence callbacks, transaction callback duration, network/server selection, worker queueing or external provider calls. Callback dependencies must remain database-only and use the supplied session; external effects belong after commit through durable outboxes. No unsafe `Promise.race` timeout was added around an uncancellable transaction. End-to-end backend latency, connection-pool, cancellation, worker-backpressure and replica-set failure-injection acceptance remain open.
+
+### 10.4 Remaining whole-corpus semantic audit
+
+The five-document batch above is recorded as a traceable partial review. The remaining corpus must be reviewed in batches with per-document path, source revision/hash, date, reviewer, semantic disposition and corrective issue/PR. The automated scanner's clean result does not replace this work. Continue status reconciliation across all module, recovery, security, finance, public, integration and operations documents; preserve historical records and append corrections rather than erasing lineage.
+
+### 10.5 Release boundary
+
+The PR #1164 increment does not complete the authenticated frontend, recovered source reconciliation, backend runtime composition, live FMP workflows, or device/operational acceptance. The 97 security requirements remain `UNVERIFIED — NOT ACCEPTED`; production remains `NO-GO`.
