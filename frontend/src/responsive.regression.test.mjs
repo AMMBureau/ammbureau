@@ -49,7 +49,7 @@ test("mobile navigation locks background scrolling and restores prior overflow v
 });
 
 test("narrow viewport content can shrink and media cannot force page overflow", () => {
-  assert.match(css, /body,#root\\{min-width:0;max-width:100%;overflow-x:clip\\}/);
-  assert.match(css, /\\.content\\{width:100%;overflow-wrap:anywhere\\}/);
-  assert.match(css, /:where\\(img,svg,video,canvas\\)\\{max-width:100%\\}/);
+  assert.ok(css.includes("body,#root{min-width:0;max-width:100%;overflow-x:clip}"));
+  assert.ok(css.includes(".content{width:100%;overflow-wrap:anywhere}"));
+  assert.ok(css.includes(":where(img,svg,video,canvas){max-width:100%}"));
 });
