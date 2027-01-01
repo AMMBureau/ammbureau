@@ -7,6 +7,8 @@ const CATEGORIES = new Set(["introduction", "wali", "counseling", "event", "secu
 const SECRET_KEY = /password|secret|token|authorization|cookie|credential|api.?key|private.?key/i;
 const MAX_NOTIFICATIONS = 100;
 const MAX_WEBHOOK_OUTBOX_RECORDS = 100;
+const MAX_AUDIT_METADATA_BYTES = 64 * 1024;
+const MAX_AUDIT_METADATA_NODES = 2_000;
 const AUDIT_TRANSACTION_OPTIONS = Object.freeze({
   readConcern: Object.freeze({ level: "snapshot" }),
   writeConcern: Object.freeze({ w: "majority" }),
@@ -60,9 +62,16 @@ function snapshotArray(value, maxItems, label) {
     throw new TypeError(label);
   }
 }
-function snapshotMetadata(value, depth = 0, seen = new WeakSet()) {
+function snapshotMetadata(value, depth = 0, seen = new WeakSet(), budget = { bytes: 0, nodes: 0 }) {
   if (depth > 8) throw new TypeError("AUDIT_METADATA_DEPTH_EXCEEDED");
-  if (value === null || typeof value === "string" || typeof value === "boolean") return value;
+  budget.nodes += 1;
+  if (budget.nodes > MAX_AUDIT_METADATA_NODES) throw new TypeError("AUDIT_METADATA_SIZE_EXCEEDED");
+  if (typeof value === "string") {
+    budget.bytes += Buffer.byteLength(value, "utf8");
+    if (budget.bytes > MAX_AUDIT_METADATA_BYTES) throw new TypeError("AUDIT_METADATA_SIZE_EXCEEDED");
+    return value;
+  }
+  if (value === null || typeof value === "boolean") return value;
   if (typeof value === "number" && Number.isFinite(value)) return value;
   if (typeof value !== "object") throw new TypeError("AUDIT_METADATA_VALUE_INVALID");
   if (seen.has(value)) throw new TypeError("AUDIT_METADATA_CYCLE_INVALID");
@@ -70,7 +79,7 @@ function snapshotMetadata(value, depth = 0, seen = new WeakSet()) {
   try {
     if (Array.isArray(value)) {
       const values = snapshotArray(value, 100, "AUDIT_METADATA_ARRAY_INVALID");
-      return values.map((item) => snapshotMetadata(item, depth + 1, seen));
+      return values.map((item) => snapshotMetadata(item, depth + 1, seen, budget));
     }
     if (!plainRecord(value)) throw new TypeError("AUDIT_METADATA_OBJECT_INVALID");
     const output = Object.create(null);
@@ -78,9 +87,11 @@ function snapshotMetadata(value, depth = 0, seen = new WeakSet()) {
     if (keys.length > 100) throw new TypeError("AUDIT_METADATA_SIZE_EXCEEDED");
     for (const key of keys) {
       if (typeof key !== "string" || SECRET_KEY.test(key)) throw new TypeError("AUDIT_METADATA_SENSITIVE_FIELD_FORBIDDEN");
+      budget.bytes += Buffer.byteLength(key, "utf8");
+      if (budget.bytes > MAX_AUDIT_METADATA_BYTES) throw new TypeError("AUDIT_METADATA_SIZE_EXCEEDED");
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new TypeError("AUDIT_METADATA_ACCESSOR_INVALID");
-      Object.defineProperty(output, key, { value: snapshotMetadata(descriptor.value, depth + 1, seen), enumerable: true });
+      Object.defineProperty(output, key, { value: snapshotMetadata(descriptor.value, depth + 1, seen, budget), enumerable: true });
     }
     return output;
   } finally {
