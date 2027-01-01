@@ -128,3 +128,29 @@ This table is a selected P0/P1 programme register, not a claim that the reposito
 4. Continue CP persistence and the ACC/AROC/AROCC/ADW workstreams in parallel without enabling real financial activity.
 5. Continue MAC/MAD, Developer Platform, WordPress/WooCommerce, jurisdiction, privacy, source recovery and security traceability.
 6. Record code, tests, integration and operational acceptance as separate evidence states.
+
+
+## 9. Round853 focused semantic review — contribution, return and wallet model
+
+**Review date:** 1 January 2027  
+**Review method:** cross-document consistency check against the canonical-main blobs and the implementation boundary recorded above. This is a focused semantic batch, not a legal review or a complete human review of the documentation corpus.
+
+| Document | Reviewed blob SHA | Semantic disposition |
+|---|---|---|
+| `docs/AMMB_CONTRIBUTION_RETURN_AND_WALLET_MODEL_CONSOLIDATED_RECORD_2026-12-30.md` | `61d8da74ac2ac492f77ea3a947a756c57aae1f46` | Correctly presents CP, ACC, AROC, AROCC and ADW as a five-component target flow; explicitly states that architecture is not implementation and that live activity remains gated. |
+| `docs/AMMB_CONTRIBUTION_RETURN_WALLET_COMPONENTS_DETAILED_SPEC_2026-12-30.md` | `704f382d062a64234506b9a9624876d4210dc164` | Detailed design consistently requires evidence before recognition, approved executed terms before return calculation, exact financial arithmetic, idempotent events, tenant/legal-entity scope, fail-closed policy and verified settlement before reporting paid. The design status is not runtime evidence. |
+| `docs/AMMB_PUBLIC_CONTRIBUTION_AND_PARTNERSHIP_OVERVIEW_2026-12-30.md` | `e0a13329dd430f542d03b61406a04a0f215691b5` | Public disclosure explicitly labels the programme as under development, not an investment offer, and not evidence of live providers, payout operation, licensing or guaranteed return. No material overstatement identified in the reviewed text. |
+| `docs/AMMB_REVISED_CONTRIBUTION_AND_AUTONOMOUS_RETURN_MODEL_2026-12-30.md` | `7bfbc0a0671fcf3da0a3274857afbe88b3fef6ad` | Correctly distinguishes the four primary contribution/return components and describes payout orchestration as a shared service. This is compatible with the consolidated five-component target when ADW is understood as the distinct execution component; retain explicit five-component terminology in public-facing and consolidated descriptions. |
+| `docs/FMP_ARCHITECTURE_AND_ENGINEERING_STATUS.md` | `e8d83c65293bb8f78d7d97fae368f0a39d274ca8` | Current-status record remains the implementation authority; earlier package, agreement, ROI and MAC service foundations must not be interpreted as a complete connected FMP lifecycle. |
+
+### Findings and follow-up controls
+
+1. **Component-count terminology:** the revised model calls CP, ACC, AROC and AROCC the four primary components while treating payout orchestration as shared service capability. The consolidated and public records explicitly include ADW as the fifth component. This is a definitional difference, not evidence of a conflicting operating flow. Future edits should state that the programme has five connected components and that ADW depends on shared payout/provider services.
+2. **No automatic entitlement:** a contribution or package label does not create a return. Only an eligible, approved, executed and versioned agreement may support an entitlement decision. Sponsorship deliverables, in-kind recognition and grants must not be represented as investment ROI.
+3. **No false contribution recognition:** pledges, self-declared receipts, pending provider events and unaccepted in-kind valuations must remain distinct from reconciled, evidence-backed contribution value. ACC issue #1157 remains open for the full lifecycle, provider evidence and replica-set acceptance.
+4. **No false payout status:** submission, broadcast or pending settlement is not confirmed payment. Provider/network finality and ledger reconciliation remain required before recipient-facing paid status.
+5. **No live financial activity:** CP policy PR #1170 is a pure policy foundation; package persistence and authenticated publication/acceptance remain incomplete. ACC/AROC/AROCC/ADW are not end-to-end operational. No funds, receipts, entitlements or payouts are enabled by this review.
+6. **Public disclosure boundary:** the public overview's non-offer and under-development disclosures should remain adjacent to any public description of the programme. No package should be solicited or accepted until its definitive jurisdiction-specific terms and legal/compliance gates are approved.
+
+**Batch conclusion:** no material contradiction or unsafe production-readiness claim was found across these five documents. The five-component versus four-primary-plus-shared-payout wording should be normalised in future edits for clarity. This batch adds five focused reviews to the twenty documented in Rounds849–Round852; the full-corpus human semantic audit remains open.
+
