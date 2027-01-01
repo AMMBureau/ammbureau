@@ -70,6 +70,11 @@ function minBigInt(...values) {
   return values.reduce((smallest, value) => value < smallest ? value : smallest);
 }
 
+// Identifier ordering must not depend on host locale or ICU configuration.
+function compareIdentifiers(left, right) {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
 /**
  * Deterministic, synthetic-only FMP shadow allocation.
  * This calculates illustrative accrual targets, not a legally owed return,
@@ -165,7 +170,7 @@ export function calculateSyntheticRoiShadow(input) {
       .filter(item => item.remainder > 0n)
       .slice()
       .sort((a, b) => a.remainder === b.remainder
-        ? a.partnerId.localeCompare(b.partnerId)
+        ? compareIdentifiers(a.partnerId, b.partnerId)
         : (a.remainder > b.remainder ? -1 : 1));
     for (const item of remainderOrder) {
       if (remaining === 0n) break;
