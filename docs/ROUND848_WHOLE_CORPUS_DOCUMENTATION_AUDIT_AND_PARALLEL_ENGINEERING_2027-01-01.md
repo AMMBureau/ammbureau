@@ -208,3 +208,25 @@ This is the automated integrity result, not a human semantic audit of all 741 te
 ### 11.3 Release and operational boundary
 
 The new backend bound is a source/CI improvement only. End-to-end request timing, connection acquisition, transaction callback and uncertain-commit behavior, worker queue/backpressure, provider adapters and replica-set failure injection still require operational evidence. The complete authenticated frontend and backend runtime remain unverified. All 97 security requirements remain `UNVERIFIED — NOT ACCEPTED`; production remains `NO-GO`.
+
+
+## 12. Round850 semantic review batch 2 — security, privacy and runtime governance
+
+The following five canonical documents were reviewed for scope, source provenance, implementation-status accuracy, operational gates, privacy/security claims and consistency with the current main-branch checkpoint:
+
+| Document | Review disposition |
+|---|---|
+| `docs/AMMB_AUTONOMOUS_JURISDICTION_POLICY_ENGINE_OPERATIONAL_SPEC_2026-12-30.md` | Explicitly an architecture specification; source implementation, runtime enforcement, legal approval and production readiness are not verified. Fail-closed treatment for missing/conflicting/stale rules, versioned registry and operational acceptance requirements are clear. |
+| `docs/FOCUSED_SECURITY_ARCHIVE_REVIEW.md` | Historical archive review; appropriately leaves route/RBAC/chapter/MFA/session-revocation integration and live runtime smoke evidence outstanding. Must remain archival evidence, not proof of current canonical integration. |
+| `docs/PRIVACY_MODERATION_RUNTIME_ARCHIVE_REVIEW.md` | Archive integrity and offline contract results are carefully distinguished from production erasure, live moderation storage/worker/SLA and runtime security. Irreversible erasure remains disabled pending production executor, retention/backup propagation, restore reconciliation and independent receipts. |
+| `docs/ROUND823_DATA_RIGHTS_AND_ERASURE_DOCUMENTATION_STATUS_RECONCILIATION_2026-12-30.md` | Corrects stale historical statements about selected request/preview service and CI foundations, while clearly retaining missing authenticated route composition, production reviewer/approver identity, replica-set acceptance, export generation, erasure execution and backup propagation. The 97-requirement and NO-GO boundary is explicit. |
+| `docs/ROUND679_AUTHENTICATED_RUNTIME_AND_PARALLEL_ENGINEERING_GATES_2026-12-29.md` | A dated historical checkpoint, not a current-state authority. It accurately records then-current missing authenticated bootstrap/routes, preview-only browser state, tenant/role/chapter verification and production deployment gates. Newer Round848–Round850 evidence supersedes its older source inventory and progress snapshot where they differ. |
+
+**Batch conclusion:** no unsafe production-readiness claim or material conflict with the current Round848–Round850 boundary was identified. Important temporal distinction: Round679 and the archive reviews are historical evidence and must not be used as current operational status. The jurisdiction engine remains specified rather than runtime-accepted; data-rights and erasure foundations remain partial and preview-only; production erasure and live moderation/runtime acceptance remain blocked. This brings the recorded focused semantic review to ten documents across two batches, not completion of the full documentation corpus.
+
+### 12.1 Follow-up controls
+
+- Keep a document-level review register for the remaining corpus, including source revision/hash and supersession links.
+- Reconcile old recovery/archive snapshots against canonical source before treating any candidate as integrated.
+- Preserve the distinction between policy tests, service tests, authenticated route integration, replica-set runtime evidence and production acceptance.
+- Do not enable irreversible erasure, live financial activity, jurisdictionally restricted offers or deployment actions solely because an architecture specification or offline test passes.
