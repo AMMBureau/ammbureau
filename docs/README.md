@@ -4,6 +4,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- Round850 semantic-review batch 2 covers five security, privacy, jurisdiction and runtime-governance documents; ten critical finance/public/security documents have now been reviewed across two focused batches. The full-corpus human semantic audit remains open.
 - Round850 records PR #1166's tenant audit-metadata resource limits (64 KiB UTF-8 / 2,000 nodes), 107/107 FMP policy tests and post-merge checks, plus the fresh 741-file documentation scan (715/715 catalogue, 1,024 links, zero unresolved links and zero high-confidence secret-pattern findings). Human semantic review remains incomplete.
 - Round849 records PR #1164's merged narrow-viewport overflow hardening and post-merge frontend/recovery checks, plus a focused five-document semantic review of FMP contribution/return/wallet specifications and public-facing disclosures. The complete human semantic audit of the documentation corpus remains open.
 - Round846 records merged frontend notched-device viewport correction (PR #1151): viewport-fit=cover plus mobile top/bottom safe-area insets. Exact-head and canonical-main frontend, navigation, tenant/privacy and recovery checks passed; physical-device acceptance remains outstanding.
