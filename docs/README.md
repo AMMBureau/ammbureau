@@ -4,6 +4,8 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- Round852 records the fresh recursive source inventory (741 documentation text files, separate from the searchable catalogue), a five-document semantic review, PR #1170 CP policy merge and current frontend/backend responsiveness boundaries. The full-corpus human semantic audit remains open; a fresh automated scan is required after this report is catalogued.
+
 - Round850 semantic-review batch 2 covers five security, privacy, jurisdiction and runtime-governance documents; ten critical finance/public/security documents have now been reviewed across two focused batches. The full-corpus human semantic audit remains open.
 - Round850 records PR #1166's tenant audit-metadata resource limits (64 KiB UTF-8 / 2,000 nodes), 107/107 FMP policy tests and post-merge checks, plus the fresh 741-file documentation scan (715/715 catalogue, 1,024 links, zero unresolved links and zero high-confidence secret-pattern findings). Human semantic review remains incomplete.
 - Round849 records PR #1164's merged narrow-viewport overflow hardening and post-merge frontend/recovery checks, plus a focused five-document semantic review of FMP contribution/return/wallet specifications and public-facing disclosures. The complete human semantic audit of the documentation corpus remains open.
@@ -21,7 +23,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **716** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **717** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - **4.12 MiB** of indexed source content (4,317,814 bytes, approximately 4,217 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
