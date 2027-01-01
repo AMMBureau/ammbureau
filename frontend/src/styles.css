@@ -121,3 +121,13 @@ body,#root{min-width:0;max-width:100%;overflow-x:clip}
 
 /* Prevent scroll chaining from the modal navigation drawer into the page behind it. */
 .sidebar{overscroll-behavior:contain}
+
+/* Narrow viewport resilience: let nested flex/grid content shrink instead of widening the page. */
+html{min-width:320px;overflow-x:hidden;scroll-behavior:smooth}
+body,#root{min-width:0;max-width:100%;overflow-x:clip}
+.app,.main,.content,.panel,.section-grid,.stat-grid,.page-heading,.topbar,.top-left,.top-actions,.country-toolbar{min-width:0}
+.content{width:100%;overflow-wrap:anywhere}
+:where(button,a,input,select,textarea){max-width:100%}
+:where(img,svg,video,canvas){max-width:100%}
+@media(max-width:760px){:where(button,a,input,select,textarea){min-height:44px}.icon-btn{min-width:44px}.topbar{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}.content{padding-bottom:max(20px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
