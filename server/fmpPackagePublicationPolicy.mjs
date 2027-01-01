@@ -34,7 +34,7 @@ function id(value, code) {
   return value;
 }
 function timestamp(value, code) {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(value) ||
+  if (typeof value !== "string" || value.length !== 24 ||
       !Number.isFinite(Date.parse(value)) || new Date(Date.parse(value)).toISOString() !== value) {
     throw new TypeError(code);
   }
