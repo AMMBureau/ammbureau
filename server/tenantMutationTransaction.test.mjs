@@ -265,3 +265,30 @@ test("transaction commit failure rejects the result and always closes the sessio
   assert.ok(events.includes("transaction:abort"));
   assert.equal(events.at(-1), "session:end");
 });
+
+
+test("bounds total UTF-8 audit metadata size before opening a database session", async () => {
+  const { deps, events } = harness();
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", metadata: { description: "x".repeat(65 * 1024) },
+    mutate: async () => true,
+  }, deps), /AUDIT_METADATA_SIZE_EXCEEDED/);
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", metadata: { description: "€".repeat(22_000) },
+    mutate: async () => true,
+  }, deps), /AUDIT_METADATA_SIZE_EXCEEDED/);
+  assert.deepEqual(events, []);
+});
+
+test("bounds audit metadata node count before opening a database session", async () => {
+  const { deps, events } = harness();
+  const oversized = Array.from({ length: 25 }, () => Array.from({ length: 100 }, () => "x"));
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", metadata: { values: oversized },
+    mutate: async () => true,
+  }, deps), /AUDIT_METADATA_SIZE_EXCEEDED/);
+  assert.deepEqual(events, []);
+});
