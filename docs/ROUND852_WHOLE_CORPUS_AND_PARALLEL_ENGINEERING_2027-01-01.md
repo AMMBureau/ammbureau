@@ -154,3 +154,27 @@ This table is a selected P0/P1 programme register, not a claim that the reposito
 
 **Batch conclusion:** no material contradiction or unsafe production-readiness claim was found across these five documents. The five-component versus four-primary-plus-shared-payout wording should be normalised in future edits for clarity. This batch adds five focused reviews to the twenty documented in Rounds849–Round852; the full-corpus human semantic audit remains open.
 
+
+
+## 10. Round854 focused semantic review — responsiveness and runtime limits
+
+**Review date:** 1 January 2027  
+**Review method:** cross-document consistency review of five canonical-main records. This is a focused semantic batch, not a full human review of every corpus document or archive member.
+
+| Document | Reviewed blob SHA | Semantic disposition |
+|---|---|---|
+| `docs/ROUND829_FMP_RESPONSIVENESS_AND_DOCUMENTATION_AUDIT_2026-12-30.md` | `259c8599d96e70b6fd19408fa0eca3c6972b9898` | Correctly distinguishes responsive CSS/source contracts from real-browser/device acceptance, and selected worker/query bounds from full backend runtime deadlines. |
+| `docs/ROUND834_MOBILE_AND_TRANSACTION_RESPONSIVENESS_AUDIT_2026-12-31.md` | `f7cff06499d50d46f63378e3c58d24872c638220` | Correctly limits `maxCommitTimeMS` to the server-side commit command and keeps uncertain-commit reconciliation with the MongoDB driver. Mobile acceptance remains physical-device/browser work. |
+| `docs/ROUND835_FMP_MONGODB_QUERY_DEADLINE_AND_POSTMERGE_ACCEPTANCE_2026-12-31.md` | `19ac5b38a450531c795b0d5b21fa7b11f519b9e9` | Correctly limits `maxTimeMS` to selected MongoDB commands; injected authorization/evidence callbacks, connection selection and network latency remain distinct unbounded paths. |
+| `docs/ROUND837_ERASURE_PREVIEW_LEGAL_HOLD_RESULT_BOUND_2026-12-31.md` | `ae49b245556210fd80740c31f2c48d9650c8f16d` | Correctly distinguishes bounded legal-hold query execution/cardinality from external inventory, authorization, network and total transaction limits. Erasure remains preview-only. |
+| `docs/ROUND838_MAD_CLEANUP_RECEIPT_QUERY_DEADLINE_2026-12-31.md` | `faa4693657a57039f7251c8cf1e4f5bbf25b9f49` | Correctly describes a bounded receipt idempotency lookup, not a bound on the full transaction or proof that cleanup/deletion executes. |
+
+### Cross-document findings
+
+1. **No universal backend deadline is established.** A browser request timeout, worker dependency deadline, MongoDB `maxTimeMS`, transaction `maxCommitTimeMS`, and result-cardinality cap protect different boundaries. They must not be conflated.
+2. **Do not race atomic transaction callbacks or commit acknowledgement.** Driver-managed retry and uncertain-commit reconciliation remain necessary. Cooperative cancellation is appropriate for external adapters only where their contracts support it.
+3. **Frontend source contracts are not rendered acceptance.** Narrow viewport, safe-area, touch-target, keyboard and reduced-motion tests still require browser/device validation, including landscape, zoom/reflow, assistive technology and authenticated journeys.
+4. **Preview-only privacy and demo flows remain disabled for destructive/live effects.** A bounded erasure preview does not implement erasure; a MAD receipt is not evidence that demo records were deleted.
+5. **Historical corpus metrics are dated snapshots.** Different round reports legitimately record different tree sizes and scan counts at different commits; these are not current metrics and must not be combined as if measured from one revision.
+
+**Batch conclusion:** no material contradiction or unsafe completion claim was found across these five documents. The documented responsiveness controls are appropriately scoped, but the wider frontend and backend responsiveness programme remains open pending end-to-end instrumentation, complete route/worker coverage, deployed acceptance and physical browser/device testing. This batch adds five focused reviews to the twenty-five reviewed across Rounds849–Round854; full-corpus human semantic review remains open.
