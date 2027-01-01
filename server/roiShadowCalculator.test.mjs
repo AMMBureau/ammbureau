@@ -79,6 +79,28 @@ test("prorates over-subscribed allocations deterministically and never exceeds t
     [["a", 4], ["b", 3], ["c", 3]]);
 });
 
+
+test("uses locale-independent identifier ordering when distributing equal remainders", () => {
+  const result = calculateSyntheticRoiShadow(scenario({
+    grossRevenueMinor: 2,
+    refundsMinor: 0,
+    eligibleCostsMinor: 0,
+    feesMinor: 0,
+    withholdingMinor: 0,
+    reserveMinor: 0,
+    distributablePoolMinor: 2,
+    partners: [
+      partner({ partnerId: "a", shareBps: 10000, capRemainingMinor: 2 }),
+      partner({ partnerId: "B", shareBps: 10000, capRemainingMinor: 2 }),
+      partner({ partnerId: "c", shareBps: 10000, capRemainingMinor: 2 }),
+    ],
+  }));
+  assert.deepEqual(result.allocations.map(item => [item.partnerId, item.allocatedMinor]), [
+    ["B", 1], ["a", 1], ["c", 0],
+  ]);
+  assert.equal(result.allocatedTotalMinor, 2);
+});
+
 test("applies per-partner caps and reports unallocated pool", () => {
   const result = calculateSyntheticRoiShadow(scenario({
     partners: [partner({ shareBps: 10000, capRemainingMinor: 1000 })],
