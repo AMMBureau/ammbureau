@@ -137,6 +137,7 @@ export async function dispatchNotificationOutboxEmail(input, dependencies) {
 
   const claimed = await deps.transition({
     ...common, expectedVersion: args.expectedVersion, command: "claim", now: claimAt,
+    ...(args.signal === undefined ? {} : { signal: args.signal }),
   });
   if (!claimed || claimed.emailStatus !== "processing" ||
       !Number.isSafeInteger(claimed.version) || claimed.version < 0) {
