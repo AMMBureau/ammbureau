@@ -1,3 +1,18 @@
+## Round867 — ROI shadow responsiveness and parallel engineering checkpoint — 2 January 2027
+
+The current canonical `main` checkpoint is `09d98d815a0fe36ff7a9eb4ca76b910dc01878b9` (PR #1196). The PR projects the tenant-scoped synthetic ROI snapshot replay and latest-version reads, retains transaction sessions, sort and 10-second query deadlines, and uses fail-closed lean query contracts. Exact-head frontend, tenant-query, FMP and recovery workflows passed; the tenant-query run completed 332/332 tests.
+
+- **Backend responsiveness:** ACC, MAD cleanup, shadow finance journal and synthetic ROI snapshot read paths now have bounded projected/lean query increments. These are source/test-verified payload and hydration improvements, not measured end-to-end latency.
+- **Frontend:** the React/Vite shell and responsive/accessibility source contracts build and pass CI. Browser/device E2E, authenticated journeys and full live API integration remain open.
+- **FMP:** CP/ACC/AROC/AROCC/ADW are still partial foundations; no live contributions, entitlements, payable instructions or payouts are enabled.
+- **Documentation:** Round866's integrity scan validated 755 text files, 729/729 catalogue entries, 1,040 local links, zero unresolved links and zero secret-pattern findings, plus 24 public pages and four official-link destinations.
+- **Parallel delivery:** continue frontend journeys, backend runtime/performance, FMP lifecycle, Developer Platform, WordPress/WooCommerce, MAC/MAD, privacy/jurisdiction, agent/Telegram, recovery and semantic documentation review in parallel.
+- **Release:** full server bootstrap/routes/workers, root build graph, live database/provider acceptance, full 97-requirement evidence, historical source lineage, repository ruleset and jurisdiction/provider/custody approvals remain open. Production remains **NO-GO**.
+
+See [Round867](docs/ROUND867_ROI_SHADOW_SNAPSHOT_QUERY_BOUNDS_2027-01-02.md).
+
+---
+
 ## Round866 — finance responsiveness and whole-ecosystem checkpoint — 2 January 2027
 
 The current canonical `main` checkpoint is `f6d1f45400330fcfc3fbe94d918dd393b29b94aa` (PR #1194). The PR narrows the tenant-scoped shadow finance journal idempotency read to four projected fields, retains the transaction session and 10-second query deadline, uses lean execution and fails closed when the query adapter lacks required capabilities. Exact-head and post-merge frontend, tenant-query, FMP and recovery workflows passed.
