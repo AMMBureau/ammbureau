@@ -5,22 +5,42 @@ const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 const DEFAULT_OPERATION_TIMEOUT_MS = 10_000;
 const MAX_OPERATION_TIMEOUT_MS = 30_000;
 
-async function runWithDeadline(operation, timeoutMs, timeoutCode) {
+async function runWithDeadline(operation, timeoutMs, timeoutCode, callerSignal) {
   const controller = new AbortController();
   let timer;
+  let removeCallerAbort = () => {};
   const deadline = new Promise((resolve, reject) => {
     timer = setTimeout(() => {
-      controller.abort();
+      controller.abort(new Error(timeoutCode));
       reject(new Error(timeoutCode));
     }, timeoutMs);
   });
+  const callerCancellation = callerSignal
+    ? new Promise((resolve, reject) => {
+        const abort = () => {
+          const reason = callerSignal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+          controller.abort(reason);
+          reject(reason);
+        };
+        callerSignal.addEventListener("abort", abort, { once: true });
+        removeCallerAbort = () => callerSignal.removeEventListener("abort", abort);
+        if (callerSignal.aborted) abort();
+      })
+    : null;
   try {
     return await Promise.race([
-      Promise.resolve().then(() => operation(controller.signal)),
+      Promise.resolve().then(() => {
+        if (callerSignal?.aborted) {
+          throw callerSignal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+        }
+        return operation(controller.signal);
+      }),
       deadline,
+      ...(callerCancellation ? [callerCancellation] : []),
     ]);
   } finally {
     clearTimeout(timer);
+    removeCallerAbort();
   }
 }
 
@@ -78,14 +98,15 @@ function normalizeMessage(value) {
 export async function dispatchNotificationOutboxEmail(input, dependencies) {
   const args = snapshot(input, [
     "tenantScope", "workerId", "recordId", "expectedVersion", "claimAt", "finishAt",
-    "leaseMs", "maxAttempts", "baseDelayMs", "maxDelayMs", "operationTimeoutMs",
+    "leaseMs", "maxAttempts", "baseDelayMs", "maxDelayMs", "operationTimeoutMs", "signal",
   ], "OUTBOX_DISPATCH_INPUT_INVALID", [
     "tenantScope", "workerId", "recordId", "expectedVersion", "claimAt", "finishAt",
   ]);
   const deps = snapshot(dependencies, [
     "transition", "loadEmailMessage", "sendEmail", "providerSupportsIdempotency",
   ], "OUTBOX_DISPATCH_DEPENDENCIES_INVALID");
-  if (typeof args.workerId !== "string" || args.workerId.trim() !== args.workerId ||
+  if ((args.signal !== undefined && !(args.signal instanceof AbortSignal)) ||
+      typeof args.workerId !== "string" || args.workerId.trim() !== args.workerId ||
       args.workerId.length < 1 || args.workerId.length > 128 ||
       typeof args.recordId !== "string" || !OBJECT_ID.test(args.recordId) ||
       !Number.isSafeInteger(args.expectedVersion) || args.expectedVersion < 0 ||
@@ -96,6 +117,9 @@ export async function dispatchNotificationOutboxEmail(input, dependencies) {
   const operationTimeoutMs = args.operationTimeoutMs ?? DEFAULT_OPERATION_TIMEOUT_MS;
   if (!Number.isSafeInteger(operationTimeoutMs) || operationTimeoutMs < 1 || operationTimeoutMs > MAX_OPERATION_TIMEOUT_MS) {
     throw new TypeError("OUTBOX_DISPATCH_TIMEOUT_INVALID");
+  }
+  if (args.signal?.aborted) {
+    throw args.signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
   }
   const claimAt = canonicalDate(args.claimAt, "OUTBOX_DISPATCH_CLAIM_TIME_INVALID");
   const finishAt = canonicalDate(args.finishAt, "OUTBOX_DISPATCH_FINISH_TIME_INVALID");
@@ -125,12 +149,17 @@ export async function dispatchNotificationOutboxEmail(input, dependencies) {
       (signal) => deps.loadEmailMessage({ tenantScope: args.tenantScope, recordId: args.recordId }, { signal }),
       operationTimeoutMs,
       "OUTBOX_MESSAGE_LOAD_TIMEOUT",
+      args.signal,
     );
     message = normalizeMessage(loaded);
+    if (args.signal?.aborted) {
+      throw args.signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+    }
     const sent = await runWithDeadline(
       (signal) => deps.sendEmail(message, { signal }),
       operationTimeoutMs,
       "OUTBOX_PROVIDER_SEND_TIMEOUT",
+      args.signal,
     );
     if (sent !== true) throw new Error("OUTBOX_PROVIDER_DELIVERY_UNCONFIRMED");
   } catch {
