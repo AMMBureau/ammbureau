@@ -90,10 +90,12 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
         tenantId,
         $or: [{ idempotencyKey: args.idempotencyKey }, { contributionId: args.contributionId }],
       });
-      if (!decisionQuery || typeof decisionQuery.maxTimeMS !== "function" || typeof decisionQuery.session !== "function") {
+      if (!decisionQuery || typeof decisionQuery.select !== "function" || typeof decisionQuery.maxTimeMS !== "function" || typeof decisionQuery.session !== "function" || typeof decisionQuery.lean !== "function") {
         throw new TypeError("FMP_ACC_RECONCILIATION_DECISION_QUERY_INVALID");
       }
-      const existingDecision = await decisionQuery.maxTimeMS(10_000).session(session);
+      const existingDecision = await decisionQuery
+        .select({ tenantId: 1, contributionId: 1, idempotencyKey: 1, requestHash: 1, decisionHash: 1 })
+        .maxTimeMS(10_000).session(session).lean();
       if (existingDecision) {
         if (existingDecision.idempotencyKey !== args.idempotencyKey ||
             existingDecision.contributionId !== args.contributionId ||
@@ -120,10 +122,12 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
         contributionId: args.contributionId,
         status: "received_unreconciled",
       });
-      if (!contributionQuery || typeof contributionQuery.maxTimeMS !== "function" || typeof contributionQuery.session !== "function") {
+      if (!contributionQuery || typeof contributionQuery.select !== "function" || typeof contributionQuery.maxTimeMS !== "function" || typeof contributionQuery.session !== "function" || typeof contributionQuery.lean !== "function") {
         throw new TypeError("FMP_ACC_CONTRIBUTION_QUERY_INVALID");
       }
-      const contribution = await contributionQuery.maxTimeMS(10_000).session(session);
+      const contribution = await contributionQuery
+        .select({ tenantId: 1, contributionId: 1, status: 1, amountMinor: 1, currency: 1, sourceReference: 1, evidenceRefs: 1, createdBy: 1 })
+        .maxTimeMS(10_000).session(session).lean();
       if (!contribution) throw new Error("FMP_ACC_CONTRIBUTION_NOT_RECONCILABLE");
       if (!Array.isArray(contribution.evidenceRefs) || !contribution.evidenceRefs.includes(args.evidenceRef)) {
         throw new Error("FMP_ACC_STATEMENT_EVIDENCE_NOT_LINKED_TO_INTAKE");

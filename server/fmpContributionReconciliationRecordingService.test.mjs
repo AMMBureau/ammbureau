@@ -48,8 +48,10 @@ function harness() {
   };
   function query(resolve) {
     return {
+      select(projection) { assert.ok(projection.tenantId); events.push("projection"); return this; },
       maxTimeMS(ms) { assert.equal(ms, 10_000); return this; },
-      async session(used) { assert.equal(used, session); events.push("query"); return resolve(); },
+      session(used) { assert.equal(used, session); events.push("query"); return this; },
+      async lean() { events.push("lean"); return resolve(); },
     };
   }
   function FmpContributionRecord() {}
