@@ -375,3 +375,10 @@ Corrected stale status in Rounds716/723/727. The data-rights request service and
 ## Round824 — documentation corpus link triage and scan hardening (30 December 2026)
 
 Triaged the first corpus scan's seven unresolved-link warnings: corrected two Round117 relative paths, the Round442 Round412 filename and the Round20 rebuilt checksum path; excluded historical patch payloads and the generated portal's dynamic $2 placeholder from local-link resolution while retaining secret scanning. Exact-head CI revalidation is pending. See [Round824](./ROUND824_DOCUMENTATION_CORPUS_LINK_TRIAGE_AND_SCAN_HARDENING_2026-12-30.md).
+
+
+## Round888 — ACC cancellation boundary and source/status reconciliation (2 January 2027)
+
+PR #1253 merged cooperative caller-cancellation checkpoints in `server/fmpContributionReconciliationRecordingService.mjs`. The service checks cancellation before and after the idempotency-decision lookup and contribution lookup, before/after statement-evidence verification, and after decision persistence. Regression tests cover cancellation after each lookup and verify no later evidence verification or transaction persistence occurs. All five exact-head and five canonical-main checks passed. This is a bounded service-level responsiveness improvement; it does not prove hard cancellation of non-cooperative adapters, complete request deadlines, live MongoDB replica-set behavior, provider receipt verification, full ACC lifecycle or measured end-to-end latency.
+
+The Round888 report cross-checks the implementation status, FMP gap register and parallel programme. It explicitly preserves the incomplete ACC receipt/reconciliation lifecycle, disabled funds/payouts, 97 unaccepted security requirements, unprotected main branch and production NO-GO. The documentation changes trigger a fresh whole-corpus integrity scan. Automated integrity is not a human line-by-line legal, factual, privacy or security review of all historical documents and archive payloads. See [Round888](./ROUND888_ACC_RECONCILIATION_CANCELLATION_CHECKPOINT_2027-01-02.md).
