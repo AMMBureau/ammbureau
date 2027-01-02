@@ -1,14 +1,15 @@
 # Round875 — tenant-transaction cancellation and parallel ecosystem checkpoint — 2 January 2027
 
-**Canonical `main`:** `621e6357a3c6dce847dd1df2f767c6505c663c91`  
-**Application change:** PR [#1221](https://github.com/AMMBureau/ammbureau/pull/1221), merged.  
-**Merge commit:** `621e6357a3c6dce847dd1df2f767c6505c663c91`.
+**Canonical `main` after the ACC intake follow-up:** `e711d2497910552dfc4150bb5762e0d2439ccdf0`  
+**Application changes:** PR [#1221](https://github.com/AMMBureau/ammbureau/pull/1221) and PR [#1223](https://github.com/AMMBureau/ammbureau/pull/1223), both merged.  
+**PR #1221 merge:** `621e6357a3c6dce847dd1df2f767c6505c663c91`.  
+**PR #1223 merge:** `e711d2497910552dfc4150bb5762e0d2439ccdf0`.
 
 ## 1. Verified backend change
 
 PR #1221 extends `server/tenantMutationTransaction.mjs` with optional caller AbortSignal propagation. It rejects pre-aborted requests before session creation; passes the signal to the domain callback; and checks cancellation after awaited domain mutation, audit persistence and each configured outbox persistence operation. The ACC reconciliation recorder passes its request signal into the shared transaction helper.
 
-The purpose is to ensure cancellation observed while a domain/audit/outbox operation is pending causes the transaction callback to reject rather than proceed toward commit. In ACC, cancellation during decision save or audit persistence now triggers transaction rollback in the regression harness.
+The purpose is to ensure cancellation observed while a domain/audit/outbox operation is pending causes the transaction callback to reject rather than proceed toward commit. Both ACC reconciliation and ACC intake now pass their caller signal to the shared transaction helper. In ACC reconciliation, cancellation during decision save or audit persistence triggers rollback in the regression harness; in ACC intake, cancellation during intake save rolls back the record before audit.
 
 Regression coverage added:
 - cancellation during the ACC reconciliation decision save;
@@ -87,3 +88,8 @@ Continue in parallel:
 - **Production remains NO-GO.**
 
 ---
+
+
+### ACC intake cancellation follow-up — PR #1223
+
+PR #1223 adds optional AbortSignal support to `recordFmpContributionIntake`, validates the signal, passes it to the shared tenant transaction helper and tests cancellation during intake save, pre-aborted requests and invalid signal values. Exact-head tenant-query-safety and FMP policy tests passed; frontend and recovery checks passed. All four canonical-main post-merge checks passed. This does not enable contribution acceptance or any downstream financial side effect.

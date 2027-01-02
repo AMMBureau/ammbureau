@@ -1,3 +1,13 @@
+# Round875 ACC intake cancellation post-merge addendum — 2 January 2027
+
+Current canonical `main` is `e711d2497910552dfc4150bb5762e0d2439ccdf0`. PR #1223 extends the ACC intake recorder with optional caller AbortSignal validation and passes the signal to the shared tenant mutation transaction. Exact-head tenant-query-safety, FMP policy, frontend build/tests and recovery governance passed; canonical-main tenant-query, FMP, frontend and recovery checks passed. ACC reconciliation and intake now share the cooperative transaction-cancellation path.
+
+This remains callback-level cooperative cancellation, not a full HTTP/database deadline or a guarantee of interrupting in-flight commands/commit. No live contribution acceptance, receipt, entitlement, ledger posting or payout is enabled. Production remains NO-GO.
+
+See [Round875](./ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
+
+---
+
 # Round875 — tenant-transaction cancellation and ecosystem checkpoint — 2 January 2027
 
 **Canonical `main`:** `621e6357a3c6dce847dd1df2f767c6505c663c91`  

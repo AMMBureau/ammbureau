@@ -2,7 +2,7 @@
 
 ## Latest Round874 update
 
-- Round875 records PR #1221's caller-cancellation propagation through shared tenant transactions and ACC reconciliation, with 355/355 tenant-query tests plus passing exact-head and canonical-main frontend/recovery/module checks. The pre-report tree contained 1,242 entries / 1,205 files (762 docs, 88 frontend, 218 server, 24 integrations). Round875 documentation-integrity CI validated 737/737 catalogue entries, scanned 763 documentation files, checked 1,069 local links with zero unresolved links and zero high-confidence credential-pattern findings, and validated 24 public pages plus four official destinations. Cooperative cancellation is not a full database/HTTP deadline. See [Round875](./ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
+- Round875 records PR #1221's shared tenant transaction cancellation and PR #1223's ACC intake cancellation wiring. PR #1221 exact-head tenant-query-safety passed 355/355 tests; PR #1223 exact-head tenant-query and FMP tests passed, and canonical-main tenant-query, frontend, FMP and recovery checks passed. The pre-report tree contained 1,242 entries / 1,205 files (762 docs, 88 frontend, 218 server, 24 integrations). Round875 documentation-integrity CI validated 737/737 catalogue entries, scanned 763 documentation files, checked 1,069 local links with zero unresolved links and zero high-confidence credential-pattern findings, and validated 24 public pages plus four official destinations. Cancellation remains cooperative, not a full database/HTTP deadline. See [Round875](./ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
 
 ## Previous Round874 update
 
@@ -143,3 +143,5 @@ Semantic landmarks, labelled controls, keyboard-operable buttons, Escape-key dis
 ## Current corpus scan note
 
 Round875 is the latest automated corpus-integrity checkpoint; semantic, legal and privacy review of historical material continues in separately tracked batches.
+
+Round875 post-merge ACC intake evidence is recorded above; the complete corpus scan remains the automated integrity baseline, not a substitute for ongoing human semantic review.
