@@ -271,6 +271,11 @@ export function createApiClient(options = {}) {
 
       const deadline = createRequestDeadline(signal, requestTimeoutMs);
       try {
+        // A signal may already be aborted before the deadline listener is
+        // installed. Do not invoke fetch with an already-cancelled request.
+        if (signal?.aborted) {
+          throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+        }
         const operation = (async () => {
           let response;
           try {

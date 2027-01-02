@@ -326,3 +326,19 @@ test("rejects non-native abort signals before network access", async () => {
   }
   assert.equal(networkCalls, 0);
 });
+
+
+test("does not start a network request when the caller signal is already aborted", async () => {
+  const controller = new AbortController();
+  controller.abort();
+  let networkCalls = 0;
+  const client = createApiClient({
+    fetchImpl: async () => { networkCalls += 1; return jsonResponse({}); },
+  });
+
+  await assert.rejects(
+    client.request("/api/member/profile", { signal: controller.signal }),
+    error => error?.name === "AbortError" && error.code !== "API_TIMEOUT",
+  );
+  assert.equal(networkCalls, 0);
+});
