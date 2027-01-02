@@ -1,3 +1,18 @@
+## Round866 — finance responsiveness and whole-ecosystem checkpoint — 2 January 2027
+
+The current canonical `main` checkpoint is `f6d1f45400330fcfc3fbe94d918dd393b29b94aa` (PR #1194). The PR narrows the tenant-scoped shadow finance journal idempotency read to four projected fields, retains the transaction session and 10-second query deadline, uses lean execution and fails closed when the query adapter lacks required capabilities. Exact-head and post-merge frontend, tenant-query, FMP and recovery workflows passed.
+
+- **Frontend:** the React/Vite shell and responsive/accessibility source contracts build and pass CI. The app remains a preview; real authenticated journeys, browser/device geometry, accessibility acceptance and complete API integration remain open.
+- **Backend:** tenant-safe query optimisations are incrementally merged across ACC, MAD and shadow finance journal paths. These reduce selected query payload/hydration work; live MongoDB replica-set, concurrency, route/worker and p50/p95/p99 load evidence remains open.
+- **FMP:** CP/ACC/AROC/AROCC/ADW remain partial foundations, not an operational contribution-to-settlement lifecycle. No live funds, entitlements, ledger postings or payouts are enabled.
+- **Documentation:** the live tree contains 754 files under `docs/` (713 Markdown, 26 HTML, 12 JSON, 2 CSV, 1 patch). Round865 automated integrity evidence recorded 728/728 catalogue entries, 1,038 local links, zero unresolved links and zero secret-pattern findings. Round866 corrects stale prior library metrics and adds a focused cross-document FMP semantic reconciliation.
+- **Parallel delivery:** continue frontend journeys, backend responsiveness/runtime, CP/ACC/AROC/AROCC/ADW, Developer Platform, WordPress/WooCommerce, MAC/MAD, privacy/jurisdiction, agent/Telegram, recovery and documentation in parallel.
+- **Release:** complete server bootstrap/routes/workers, root build graph, browser E2E, live database/provider acceptance, source lineage, full 97-requirement evidence, repository ruleset and jurisdiction/provider/custody approvals remain open. Production remains **NO-GO**.
+
+See [Round866](docs/ROUND866_FINANCE_JOURNAL_QUERY_AND_WHOLE_ECOSYSTEM_AUDIT_2027-01-02.md). This is a verified incremental engineering and documentation checkpoint, not a declaration that the whole ecosystem is complete or operational.
+
+---
+
 ## Round831 — live repository and parallel engineering checkpoint — 30 December 2026
 
 The current verified `main` base for this checkpoint is `752d426abae80718b087f41017a330cbf08fe401` (Round830 / PR #1117). The recursive tree contains 1,191 entries / 1,154 files: 722 files under `docs/`, 87 under `frontend/`, 208 under `server/`, 24 under `integrations/`, and 31 GitHub Actions workflow files.
