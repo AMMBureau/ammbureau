@@ -261,3 +261,47 @@ test("rejects accessor-backed input without invoking getters or opening a sessio
   assert.equal(getterCalls, 0);
   assert.equal(h.sessions, 0);
 });
+
+
+test("bounds all injected agreement authorization and evidence verifiers with cancellation", async () => {
+  const cases = [
+    { name: "authorization", overrides: {}, dependency: "authorizeAgreementTransition" },
+    { name: "governance", overrides: { state: "under_review" }, request: { toState: "approved", governanceDecisionId: "decision-1" }, dependency: "verifyGovernanceDecision" },
+    { name: "counterparty signature", overrides: { state: "approved" }, request: { toState: "signed", governanceDecisionId: "decision-1", counterpartySignatureRef: "signature-1" }, dependency: "verifyCounterpartySignature" },
+    { name: "evidence reference", overrides: { state: "signed" }, request: { toState: "active", governanceDecisionId: "decision-1", evidenceRef: "evidence-1" }, dependency: "verifyEvidenceReference" },
+    { name: "activation eligibility", overrides: { state: "signed" }, request: { toState: "active", governanceDecisionId: "decision-1", evidenceRef: "evidence-1" }, dependency: "assertAgreementActivationEligible" },
+  ];
+  for (const item of cases) {
+    const h = harness(item.overrides);
+    h.deps.verifierTimeoutMs = 5;
+    let signal;
+    h.deps[item.dependency] = async context => {
+      signal = context.signal;
+      return new Promise((resolve, reject) => {
+        signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+      });
+    };
+    await assert.rejects(
+      () => transitionFmpAgreementLifecycle(input(item.request), h.deps),
+      /FMP_AGREEMENT_VERIFIER_TIMEOUT/,
+      item.name,
+    );
+    assert.equal(signal.aborted, true, item.name);
+    assert.ok(h.events.includes("transaction:abort"), item.name);
+    assert.ok(!h.events.includes("agreement:cas"), item.name);
+    assert.equal(h.auditRows.length, 0, item.name);
+    assert.equal(h.events.at(-1), "session:end", item.name);
+  }
+});
+
+test("rejects invalid verifier deadlines before opening a session", async () => {
+  for (const verifierTimeoutMs of [0, -1, 30_001, 1.5, "1000"]) {
+    const h = harness();
+    h.deps.verifierTimeoutMs = verifierTimeoutMs;
+    await assert.rejects(
+      () => transitionFmpAgreementLifecycle(input(), h.deps),
+      /FMP_AGREEMENT_LIFECYCLE_ARGUMENTS_INVALID/,
+    );
+    assert.equal(h.sessions, 0);
+  }
+});
