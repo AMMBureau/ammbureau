@@ -1,3 +1,15 @@
+## Round890 — shadow finance journal verifier deadlines and caller cancellation — 2 January 2027
+
+PR #1259 merged as `c3df31ee02d2079cb6302c9e16a05e22a67b981a`. The shadow finance journal recorder accepts an optional native AbortSignal, rejects malformed/pre-aborted signals before session acquisition, applies a 10-second default/30-second maximum deadline to authorization and accounting-period verifiers, and checks cancellation before/after verifiers, after the bounded idempotency lookup and after journal creation. Cancellation during creation rolls back the shadow record and skips audit success.
+
+Exact-head FMP policy suite passed 149/149; tenant-query safety, frontend build, tenant isolation/privacy, recovery documentation and Round118/Round123 checks passed. All six canonical-main post-merge checks passed. This is cooperative service-level cancellation; the in-flight 10-second MongoDB lookup is not forcibly interrupted and no p50/p95/p99 latency acceptance is claimed.
+
+The finance journal remains shadow-only and does not create live postings, partner payable instructions, entitlements, wallet transfers or payouts. Frontend authenticated journeys, complete backend runtime, all FMP lifecycle stages, all 97 security requirements, human semantic/legal/privacy review and historical source recovery remain open. Main branch protection remains disabled. Production remains NO-GO.
+
+See [Round890](./ROUND890_SHADOW_JOURNAL_VERIFIER_DEADLINES_AND_CANCELLATION_2027-01-02.md).
+
+---
+
 ## Round889 — FMP agreement lifecycle caller cancellation — 2 January 2027
 
 PR #1256 merged as `a6f97bc6028ecc158a372d02503043c1645cce60`. The agreement lifecycle service accepts an optional native AbortSignal, rejects malformed/pre-aborted signals before session acquisition, propagates caller cancellation to authorization/governance/signature/evidence/activation verifiers, and checks cancellation after each verifier, the bounded tenant-scoped agreement lookup and compare-and-set. Cancellation during CAS rolls back agreement state and skips audit success.
