@@ -39,6 +39,8 @@ on:
       - 'scripts/demo-data-cleanup-inventory-tests.mjs'
       - 'server/fmpContributionReconciliationRecordingService.mjs'
       - 'server/fmpContributionReconciliationRecordingService.test.mjs'
+      - 'server/fmpContributionIntakeRecordingService.mjs'
+      - 'server/fmpContributionIntakeRecordingService.test.mjs'
       - 'server/models/FmpContributionReconciliationDecision.ts'
       - 'server/dataRightsApiCompatibilityPolicy.mjs'
       - 'scripts/data-rights-api-compatibility-tests.mjs'
@@ -86,6 +88,8 @@ on:
       - 'scripts/demo-data-cleanup-inventory-tests.mjs'
       - 'server/fmpContributionReconciliationRecordingService.mjs'
       - 'server/fmpContributionReconciliationRecordingService.test.mjs'
+      - 'server/fmpContributionIntakeRecordingService.mjs'
+      - 'server/fmpContributionIntakeRecordingService.test.mjs'
       - 'server/models/FmpContributionReconciliationDecision.ts'
       - 'server/dataRightsApiCompatibilityPolicy.mjs'
       - 'scripts/data-rights-api-compatibility-tests.mjs'
@@ -124,6 +128,7 @@ jobs:
           server/notificationOutboxLifecyclePolicy.test.mjs
           scripts/demo-data-cleanup-inventory-tests.mjs
           server/fmpContributionReconciliationRecordingService.test.mjs
+          server/fmpContributionIntakeRecordingService.test.mjs
           server/demoCleanupReceiptRecordingService.test.mjs
           scripts/data-rights-api-compatibility-tests.mjs
           frontend/src/discoveryEligibilityPolicy.test.mjs
