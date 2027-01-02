@@ -1,3 +1,13 @@
+## Round885 — frontend response-size bound and semantic register reconciliation — 2 January 2027
+
+PR #1247 merged the bounded JSON response-stream safeguard as `904a8267dc3c975b2aafcb38e4bf78a1d1e91cc2`. Exact-head frontend build/navigation, tenant/privacy, recovery documentation and Round118/Round123 artifact checks passed; canonical-main post-merge checks passed. The source change limits native Fetch response streams to 1 MB decoded bytes, validates UTF-8 incrementally and cancels oversized streams while preserving timeout/caller cancellation.
+
+Focused semantic reconciliation corrected stale root README counts, duplicate Round871/Round870 headings in the docs landing page, and the global ecosystem register's stale Round877 latest-checkpoint pointer. Round884 remains the latest completed unchanged-docs corpus scan; this Round885 documentation change triggers a new integrity run. Automated corpus checks do not replace human semantic/factual/legal/privacy review of every historical document and archive member. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
+
+See [Round885](./ROUND885_BOUNDED_FRONTEND_RESPONSE_AND_SEMANTIC_DOC_RECONCILIATION_2027-01-02.md).
+
+---
+
 ## Round884 — current-main corpus audit trigger and backend responsiveness — 2 January 2027
 
 PR #1244 merged caller cancellation through notification outbox email dispatch; exact-head and canonical-main notification-worker, frontend, tenant/privacy and recovery checks passed. The Round884 report records a 1,251-entry repository tree (769 docs, 218 server, 88 frontend paths) and triggers a new complete documentation-integrity workflow. Round884 exact-head run 53327576452 and canonical-main run 53327674524 passed: 770 files scanned, 744/744 catalogue entries, 1,093 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated. Automated checks do not replace human semantic/factual/legal/privacy review.

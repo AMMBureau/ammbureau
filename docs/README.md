@@ -1,6 +1,12 @@
 # AMMB Documentation Library
 
-## Latest Round884 update
+## Latest Round885 update
+
+- PR #1247 merged bounded JSON response streaming as `904a8267dc3c975b2aafcb38e4bf78a1d1e91cc2`; exact-head frontend build/navigation, tenant/privacy, recovery documentation and Round118/Round123 artifact checks passed, as did all canonical-main post-merge checks. Native Fetch response streams are limited to 1 MB decoded bytes and cancelled on oversize. This is a transport safeguard, not complete server response limiting, authenticated frontend acceptance or end-to-end performance proof.
+- Round885 refreshes the tree inventory and corrects stale landing/index/implementation/audit/global-register pointers. The latest completed unchanged-docs scan remains Round884 (770 files; 744/744 catalogue entries; 1,093 links; zero unresolved links; zero high-confidence secret findings; 24 public pages and four official destinations); this documentation PR triggers a new scan. Human semantic/legal/privacy review remains open. Production remains NO-GO.
+- The searchable catalogue will contain **745** indexed files after this report is included.
+
+## Previous Round884 update
 
 - PR #1244 merged cooperative caller cancellation through notification email message loading and provider transport; exact-head and canonical-main worker/frontend/tenant/recovery checks passed. The Round884 report records the current tree inventory and triggers a fresh full-corpus integrity workflow. Round884 exact-head and canonical-main corpus scans now pass: 770 files, 744/744 catalogue entries, 1,093 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations (runs 53327576452 and 53327674524). Human semantic/legal/privacy review and complete backend/frontend runtime acceptance remain open. Production remains NO-GO.
 - The searchable catalogue will contain **744** indexed files after this report is included.
@@ -51,11 +57,7 @@
 
 ## Previous Round871 update
 
-## Previous Round871 update
-
 - Round871 reconciles canonical main `fd40fea58a595fcad9f00afe67eab10075197beb`, the exact-main passing documentation-integrity and recovery-governance workflows, the 1,238-entry tree/758 docs-path inventory, and a high-impact semantic batch. It corrects the implementation-ledger opening, supersedes the older Round869 source baseline, and preserves the incomplete FMP, 97-requirement, historical-recovery and production gates. PR-head corpus validation passed: 759 text files, 733/733 catalogue entries, 1,050 local links, zero unresolved links and zero secret-pattern findings; 24 public pages and four official destinations validated.
-
-## Previous Round870 update
 
 ## Previous Round870 update
 

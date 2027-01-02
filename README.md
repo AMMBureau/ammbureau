@@ -1,11 +1,10 @@
-## Round884 — backend notification dispatch and documentation audit checkpoint — 2 January 2027
+## Round885 — bounded frontend response consumption and documentation semantic reconciliation — 2 January 2027
 
-PR #1244 merged backend notification outbox caller-cancellation support as `50d2c4145bf3632fceef85eff35e4e76349a6517`. Exact-head notification-outbox-worker, frontend, tenant-isolation/privacy and recovery checks passed; canonical-main notification-outbox-worker (53327084064), frontend (53327084052) and recovery-governance (53327084228) passed. This is cooperative service-layer cancellation, not complete backend request-deadline or provider-runtime acceptance.
+PR #1247 merged as `904a8267dc3c975b2aafcb38e4bf78a1d1e91cc2`. The browser API client now incrementally consumes native Fetch JSON response streams with a 1 MB decoded-byte ceiling, UTF-8 validation, oversize cancellation and typed errors while retaining the existing timeout/caller-cancellation race. Exact-head frontend build, navigation tests, tenant/privacy contracts, recovery documentation and Round118/Round123 artifact checks passed; all four canonical-main post-merge checks passed. See [Round885](docs/ROUND885_BOUNDED_FRONTEND_RESPONSE_AND_SEMANTIC_DOC_RECONCILIATION_2027-01-02.md).
 
-The repository currently contains 1,251 recursive tree entries, including 769 docs paths, 218 server paths and 88 frontend paths. Round884 exact-head and canonical-main whole-corpus scans passed: 770 documentation files, 744/744 catalogue entries, 1,093 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated (runs 53327576452 and 53327674524). This automated result does not replace human semantic/legal/privacy review. Full semantic/legal/privacy review, physical-device/browser acceptance, all 97 security requirements and historical recovery remain open. **Production remains NO-GO.**
+The merged tree contains 1,252 entries (777 docs paths, 92 frontend paths, 219 server paths and 36 integration paths). The latest completed unchanged-docs whole-corpus baseline remains Round884: 770 text files, 744/744 catalogue entries, 1,093 local links, zero unresolved links, zero high-confidence credential-pattern findings, 24 public pages and four official destinations validated. This Round885 documentation update triggers a fresh corpus scan. Human semantic/legal/privacy review, complete authenticated runtime, browser/device acceptance, backend end-to-end latency and historical recovery remain open. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; main remains unprotected. **Production remains NO-GO.**
 
-See [Round884](docs/ROUND884_NOTIFICATION_DISPATCH_CANCELLATION_AND_CURRENT_MAIN_DOC_AUDIT_2027-01-02.md).
-
+See [Round885](docs/ROUND885_BOUNDED_FRONTEND_RESPONSE_AND_SEMANTIC_DOC_RECONCILIATION_2027-01-02.md).
 ---
 
 ## Round881 — engineering and documentation checkpoint — 2 January 2027
