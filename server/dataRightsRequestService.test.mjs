@@ -9,7 +9,7 @@ const approverId = "333333333333333333333333";
 const requestId = "444444444444444444444444";
 const now = "2026-12-29T18:00:00.000Z";
 
-function harness({ status = "pending", version = 2, reviewedBy, accountId = subjectId, authorized = true, saveFails = false, commitFailure = false } = {}) {
+function harness({ status = "pending", version = 2, reviewedBy, accountId = subjectId, authorized = true, saveFails = false, commitFailure = false, abortOnSaveSignal } = {}) {
   const events = [];
   const audits = [];
   const outbox = [];
@@ -45,6 +45,7 @@ function harness({ status = "pending", version = 2, reviewedBy, accountId = subj
       events.push("request:save");
       if (saveFails) throw new Error("request save failed");
       this.version += 1;
+      abortOnSaveSignal?.abort(new Error("caller disconnected"));
     },
   };
   const deps = {
@@ -150,6 +151,33 @@ test("does not report request success or retain request/audit/outbox writes when
   assert.ok(h.events.includes("audit"));
   assert.ok(h.events.includes("transaction:abort"));
   assert.ok(!h.events.includes("transaction:commit"));
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("pre-aborted caller signal prevents session acquisition", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  controller.abort(new Error("caller disconnected"));
+  await assert.rejects(
+    () => transitionDataRightsRequest(input(reviewerId, "start-review", { signal: controller.signal }), h.deps),
+    /caller disconnected/,
+  );
+  assert.deepEqual(h.events, []);
+});
+
+test("caller cancellation during data-rights persistence rolls back request and prevents audit", async () => {
+  const controller = new AbortController();
+  const h = harness({ abortOnSaveSignal: controller });
+  await assert.rejects(
+    () => transitionDataRightsRequest(input(reviewerId, "start-review", { signal: controller.signal }), h.deps),
+    /caller disconnected/,
+  );
+  assert.equal(h.request.status, "pending");
+  assert.equal(h.request.version, 2);
+  assert.equal(h.request.reviewedBy, undefined);
+  assert.equal(h.audits.length, 0);
+  assert.equal(h.outbox.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
   assert.equal(h.events.at(-1), "session:end");
 });
 
