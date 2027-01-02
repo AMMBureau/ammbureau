@@ -1,3 +1,15 @@
+## Round887 — CP support-package recording cancellation — 2 January 2027
+
+PR #1251 merged as `cc2a79b6bf50037990f88223671d416a920d3d34`. The tenant-scoped append-only partner support package definition service now accepts optional native AbortSignal, rejects pre-aborted requests before database session acquisition, passes cancellation through the shared tenant mutation transaction and package-management authorization adapter, and stops before package query/persistence when cancellation is observed. The immutable version append, expected-version compare, transactional audit and 10-second package query bound remain intact.
+
+Exact-head FMP policy tests passed 136/136; frontend tests passed 1,330/1,330; tenant/privacy and recovery checks passed. All canonical-main post-merge checks passed. Round886 remains the latest completed unchanged-docs scan (772 files, 746/746 catalogue entries, 1,099 local links, zero unresolved links and zero high-confidence credential-pattern findings); this documentation update triggers a new scan.
+
+The merged tree contains 1,254 entries (779 docs paths, 92 frontend paths, 219 server paths and 36 integrations paths). Full CP author/reviewer/approver publication, partner acceptance, ACC provider verification, AROC entitlements, AROCC payable instructions, ADW settlement, complete authenticated frontend/backend runtime, browser/device acceptance, end-to-end performance and all 97 security requirement acceptances remain open. Main branch protection remains disabled. Production remains NO-GO.
+
+See [Round887](./ROUND887_CP_SUPPORT_PACKAGE_RECORDING_CANCELLATION_2027-01-02.md).
+
+---
+
 ## Round886 — backend notification claim cancellation — 2 January 2027
 
 PR #1249 merged as `feea8355403d44839cc670cfd5634ae267d7b247`. Notification outbox transitions now accept an optional native AbortSignal, reject pre-aborted calls before session acquisition, pass cancellation through the shared tenant transaction and worker authorization adapter, and stop before the outbox query if cancellation is observed. The dispatcher forwards the caller signal to the claim transition only; failure/complete transitions remain independent so cancellation can release a claimed lease and successful remote delivery can be durably completed. The implementation does not Promise-race or forcibly interrupt a transaction. The 10-second record query bound and shared commit bound remain in place.
