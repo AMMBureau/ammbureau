@@ -1,7 +1,7 @@
 # Round869 — bounded erasure inventory collection and parallel engineering checkpoint
 
 **Date:** 2 January 2027  
-**Canonical base:** `6f9f938fc4905c7e87363b2c25101a10783949d7`  
+**Canonical source baseline:** `6f9f938fc4905c7e87363b2c25101a10783949d7`  
 **Implementation:** [PR #1202](https://github.com/AMMBureau/ammbureau/pull/1202)
 
 ## 1. Backend responsiveness: erasure-preview inventory deadline
@@ -20,15 +20,24 @@ Exact PR-head checks passed: audit and data-rights policy, frontend build and co
 
 The service now bounds its wait and requests cancellation. The trusted inventory adapter must honor the supplied signal and use bounded database operations internally. No production inventory adapter or live replica-set test is established by this PR. Erasure, export and anonymization remain disabled.
 
-Canonical-main post-merge checks were queued at the time this report was prepared and must be checked before being called green.
+Canonical-main post-merge checks subsequently passed: audit/data-rights policy, frontend build/tests, tenant-isolation/privacy contracts and all three recovery governance jobs (PR #1202).
 
-## 2. Frontend and backend responsiveness boundary
+
+## 2. FMP agreement lifecycle verifier deadlines
+
+PR #1204 merged at `3a84b5cd5f9f9c45e4588bda7fd94e9537f5dcf9`. The FMP agreement lifecycle service now bounds each injected authorization, governance, counterparty-signature, evidence-reference and activation-eligibility verifier with a default 10-second deadline (server-side configurable from 1 to 30 seconds). Each verifier receives an AbortSignal; a timeout fails closed, aborts the transaction and prevents agreement compare-and-set or audit success.
+
+Exact-head FMP policy tests, frontend build/tests, tenant/privacy contracts and recovery governance passed. Canonical-main post-merge FMP policy, frontend build/tests, tenant/privacy and recovery checks also passed.
+
+This bounds each verifier operation individually; it is not a production route or provider integration. The verifier adapters must honor cancellation and use bounded DB/network operations. It does not create the missing instrument-specific entitlement engine or enable agreement activation, contribution receipt recognition, ledger posting or payouts.
+
+## 3. Frontend and backend responsiveness boundary
 
 The current frontend remains an interactive preview shell. Its mobile drawer, safe-area, country-list and source-level responsive regressions have targeted fixes, but real browser geometry, device emulation, accessibility/zoom and authenticated API journeys are not yet accepted. The complete recovered Round23 application is not integrated as the canonical product.
 
 The backend contains selected tenant-scoped models, policies, transaction-backed services and bounded query/worker operations. It is not a verified complete server bootstrap, route graph or production runtime. Query deadlines and unit tests do not establish p50/p95/p99 latency, MongoDB pool saturation, replica-set concurrency or live provider behavior.
 
-## 3. Parallel programme still open
+## 4. Parallel programme still open
 
 Continue in parallel:
 - Complete frontend recovery, authenticated API integration, browser/device E2E and accessibility.
@@ -40,7 +49,7 @@ Continue in parallel:
 - Autonomous agent/Telegram integration and historical source/archive recovery.
 - Full semantic, legal and privacy review of historical documentation and mapping of all 97 requirements to source and acceptance evidence.
 
-## 4. Documentation and release status
+## 5. Documentation and release status
 
 The Round869 PR-head whole-corpus integrity scan passed:
 - **758** text files scanned.
