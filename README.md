@@ -1,3 +1,13 @@
+## Round874 — ACC caller-cancellation and documentation checkpoint — 2 January 2027
+
+Canonical `main` is `e03bc6a08ac70e7b5ab0b991d4ac7a6595c3887f`. PR #1218 adds caller AbortSignal cancellation to the ACC statement-evidence verifier, propagates abort to the adapter and prevents persistence of a new decision after cancellation. Exact-head tenant-query-safety, frontend build/tests and recovery-governance workflows passed. This bounds the verifier only; database reads, transaction callback, writes, audit/outbox, commit and session cleanup still need separate end-to-end deadline/cancellation acceptance.
+
+The recursive tree after indexing this report is expected to contain 1,242 entries / 1,205 files, including 762 docs files, 88 frontend files, 218 server files and 24 integration files. The searchable catalogue moves from 735 to 736 eligible entries when this report is indexed; documentation-integrity CI must verify the exact counts, byte sizes, links and credential-pattern scan. The frontend remains a preview shell; the backend remains selected foundations, not a verified authenticated production runtime. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Main branch protection remains disabled. Production remains **NO-GO**.
+
+See [Round874](docs/ROUND874_ACC_CALLER_CANCELLATION_AND_SEMANTIC_DOC_AUDIT_2027-01-02.md).
+
+---
+
 ## Round873 — responsive drawer focus restoration and current-main checkpoint — 2 January 2027
 
 Canonical `main` is `0298a1a661db1cb0633520e782ae203bfc7ef4c3`. PR #1216 fixes a focus-restoration defect after the mobile navigation drawer closes across the 760px breakpoint: return focus to the menu trigger only when visible; otherwise move focus to the main content landmark. The responsive, accessibility and mobile-navigation source-contract tests cover both branches. Exact-head frontend build/tests passed with 1,291/1,291 tests; navigation and recovery checks passed; canonical-main frontend and recovery checks passed.
