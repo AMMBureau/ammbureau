@@ -47,7 +47,7 @@ PR #1212 merged the Round871 semantic audit reconciliation. Its exact-head corpu
 - 24 public pages and four official-link destinations validated.
 - Owner-supplied public-channel register and Metricool privacy redaction validated.
 
-The exact-head recovery governance workflow passed all three jobs. Canonical-main documentation integrity also passed after merge: [run 53274841268](https://github.com/AMMBureau/ammbureau/actions/runs/53274841268). The canonical-main recovery governance workflow was still running at this checkpoint; the exact PR-head run had passed.
+The exact-head recovery governance workflow passed all three jobs. Canonical-main documentation integrity also passed after merge: [run 53274841268](https://github.com/AMMBureau/ammbureau/actions/runs/53274841268). Canonical-main recovery governance subsequently passed: [run 53274841358](https://github.com/AMMBureau/ammbureau/actions/runs/53274841358). The exact PR-head run also passed.
 
 Automated scans establish catalogue/link/secret-pattern/public-destination integrity, not full semantic, legal or privacy review of every historical document and archive member. The Round871 semantic batch remains the latest documented human review batch; the wider corpus review continues.
 
