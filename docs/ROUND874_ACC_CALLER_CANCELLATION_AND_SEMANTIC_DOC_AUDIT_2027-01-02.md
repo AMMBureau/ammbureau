@@ -1,7 +1,8 @@
 # Round874 — ACC caller-cancellation and semantic documentation checkpoint
 
 **Date:** 2 January 2027  
-**Canonical `main`:** `e03bc6a08ac70e7b5ab0b991d4ac7a6595c3887f`  
+**ACC source commit:** `e03bc6a08ac70e7b5ab0b991d4ac7a6595c3887f`  
+**Round874 documentation merge / current main:** `da37da0e04a45acf87d732fba0599b99707fb439`  
 **Previous checkpoint:** [Round873](./ROUND873_RESPONSIVE_DRAWER_FOCUS_RESTORATION_AND_POSTMERGE_AUDIT_2027-01-02.md)
 
 ## 1. Verified engineering change
@@ -73,3 +74,9 @@ Continue these workstreams in parallel, maintaining source, test, runtime and pr
 The frontend remains a preview shell; the backend remains selected policy/model/service foundations rather than a verified complete authenticated production runtime. All 97 security requirements remain **UNVERIFIED — NOT ACCEPTED**. Main branch protection remains disabled. No live funding, payable entitlement, payout or Telegram activation is established.
 
 **Production remains NO-GO.**
+
+## 7. Post-merge documentation acceptance
+
+Documentation PR [#1219](https://github.com/AMMBureau/ammbureau/pull/1219) merged as `da37da0e04a45acf87d732fba0599b99707fb439`. Its exact-main [documentation-integrity workflow](https://github.com/AMMBureau/ammbureau/actions/runs/53280111256) and [recovery-governance workflow](https://github.com/AMMBureau/ammbureau/actions/runs/53280111247) both passed.
+
+The confirmed recursive tree contains 1,242 entries / 1,205 files (762 docs, 88 frontend, 218 server and 24 integration files). The searchable catalogue validates 736/736 eligible files. The corpus scan covered 762 files and 1,064 local links, with zero unresolved links and zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated.

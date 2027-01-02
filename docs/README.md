@@ -2,7 +2,7 @@
 
 ## Latest Round874 update
 
-- Round874 records PR #1218's caller-cancellable ACC statement-evidence verifier, exact-head tenant-query/frontend/recovery CI, current inventory, semantic documentation corrections and remaining full-request/runtime gates. The indexed tree is expected to contain 1,242 entries / 1,205 files, including 762 docs files; the searchable catalogue is expected to contain 736 eligible entries after this report is indexed. Documentation-integrity CI must verify these post-index counts and links. See [Round874](./ROUND874_ACC_CALLER_CANCELLATION_AND_SEMANTIC_DOC_AUDIT_2027-01-02.md).
+- Round874 records PR #1218's caller-cancellable ACC statement-evidence verifier, exact-head tenant-query/frontend/recovery CI, current inventory, semantic documentation corrections and remaining full-request/runtime gates. The indexed tree contains 1,242 entries / 1,205 files, including 762 docs files; the searchable catalogue contains 736 eligible entries. Post-merge documentation-integrity and recovery-governance checks passed. The corpus scan covered 762 files and 1,064 local links, with zero unresolved links and zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated. See [Round874](./ROUND874_ACC_CALLER_CANCELLATION_AND_SEMANTIC_DOC_AUDIT_2027-01-02.md).
 
 ## Previous Round873 update
 
