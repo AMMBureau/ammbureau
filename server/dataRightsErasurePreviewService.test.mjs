@@ -176,6 +176,49 @@ test("bounds a stalled trusted inventory collector, aborts it and creates no pla
   assert.equal(events.at(-1), "session:end");
 });
 
+test("caller cancellation aborts trusted inventory collection and rolls back preview", async () => {
+  const { deps, events } = harness();
+  const controller = new AbortController();
+  const abortError = new Error("request disconnected");
+  let receivedSignal;
+  deps.collectErasureInventory = async ({ signal }) => {
+    receivedSignal = signal;
+    return new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    });
+  };
+  const pending = createErasurePreview({ ...input(), signal: controller.signal }, deps);
+  await new Promise(resolve => setImmediate(resolve));
+  controller.abort(abortError);
+  await assert.rejects(pending, error => error === abortError);
+  assert.equal(receivedSignal.aborted, true);
+  assert.ok(events.includes("transaction:abort"));
+  assert.ok(!events.includes("plan:create"));
+  assert.ok(!events.includes("audit"));
+  assert.equal(events.at(-1), "session:end");
+});
+
+test("rejects a pre-aborted erasure preview caller before opening a database session", async () => {
+  const { deps, events } = harness();
+  const controller = new AbortController();
+  const abortError = new Error("already disconnected");
+  controller.abort(abortError);
+  await assert.rejects(
+    () => createErasurePreview({ ...input(), signal: controller.signal }, deps),
+    error => error === abortError,
+  );
+  assert.deepEqual(events, []);
+});
+
+test("rejects non-AbortSignal erasure preview cancellation values before opening a session", async () => {
+  const { deps, events } = harness();
+  await assert.rejects(
+    () => createErasurePreview({ ...input(), signal: { aborted: false } }, deps),
+    /ERASURE_PREVIEW_ARGUMENTS_INVALID/,
+  );
+  assert.deepEqual(events, []);
+});
+
 test("rejects invalid inventory operation deadlines before opening a transaction", async () => {
   for (const inventoryTimeoutMs of [0, -1, 30_001, 1.5, "1000"]) {
     const { deps, events } = harness();

@@ -10,11 +10,15 @@ const ERASURE_PREVIEW_QUERY_MAX_TIME_MS = 10_000;
 const ERASURE_PREVIEW_INVENTORY_TIMEOUT_MS = 10_000;
 const ERASURE_PREVIEW_INVENTORY_TIMEOUT_MAX_MS = 30_000;
 
-async function collectInventoryWithDeadline(collector, context, timeoutMs) {
+async function collectInventoryWithDeadline(collector, context, timeoutMs, callerSignal) {
   const controller = new AbortController();
   const timeoutError = new Error("ERASURE_PREVIEW_INVENTORY_TIMEOUT");
   let timedOut = false;
   let timer;
+  let removeCallerAbort = () => {};
+  if (callerSignal?.aborted) {
+    throw callerSignal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+  }
   const operation = Promise.resolve().then(() => collector({ ...context, signal: controller.signal }));
   const deadline = new Promise((resolve, reject) => {
     timer = setTimeout(() => {
@@ -23,13 +27,25 @@ async function collectInventoryWithDeadline(collector, context, timeoutMs) {
       reject(timeoutError);
     }, timeoutMs);
   });
+  const callerAbort = new Promise((resolve, reject) => {
+    if (!callerSignal) return;
+    const onAbort = () => {
+      const reason = callerSignal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+      controller.abort(reason);
+      reject(reason);
+    };
+    callerSignal.addEventListener("abort", onAbort, { once: true });
+    removeCallerAbort = () => callerSignal.removeEventListener("abort", onAbort);
+    if (callerSignal.aborted) onAbort();
+  });
   try {
-    return await Promise.race([operation, deadline]);
+    return await Promise.race([operation, deadline, callerAbort]);
   } catch (error) {
     if (timedOut) throw timeoutError;
     throw error;
   } finally {
     clearTimeout(timer);
+    removeCallerAbort();
   }
 }
 
@@ -116,8 +132,9 @@ function normalizeCategory(value) {
  */
 export async function createErasurePreview(input, dependencies) {
   const args = snapshotRecord(input,
-    ["tenantScope", "actorId", "requestId", "now"],
-    "ERASURE_PREVIEW_INPUT_INVALID");
+    ["tenantScope", "actorId", "requestId", "now", "signal"],
+    "ERASURE_PREVIEW_INPUT_INVALID",
+    ["tenantScope", "actorId", "requestId", "now"]);
   const deps = snapshotRecord(dependencies, [
     "connection", "runWithTenant", "AuditLog", "NotificationOutbox",
     "DataRightsRequest", "ErasureLegalHold", "ErasurePlan",
@@ -134,6 +151,7 @@ export async function createErasurePreview(input, dependencies) {
       typeof deps.ErasurePlan?.create !== "function" ||
       typeof deps.authorizeErasurePreview !== "function" ||
       typeof deps.collectErasureInventory !== "function" ||
+      (args.signal !== undefined && !(args.signal instanceof AbortSignal)) ||
       (deps.inventoryTimeoutMs !== undefined &&
         (!Number.isSafeInteger(deps.inventoryTimeoutMs) || deps.inventoryTimeoutMs < 1 ||
           deps.inventoryTimeoutMs > ERASURE_PREVIEW_INVENTORY_TIMEOUT_MAX_MS))) {
@@ -148,6 +166,7 @@ export async function createErasurePreview(input, dependencies) {
     targetId: args.requestId,
     metadata: { requestId: args.requestId, executionEnabled: false },
     notifications: [],
+    signal: args.signal,
     mutate: async ({ session, tenantId, actorId }) => {
       const requestQuery = deps.DataRightsRequest.findOne({
         _id: args.requestId, tenantId,
@@ -178,7 +197,8 @@ export async function createErasurePreview(input, dependencies) {
       const inventory = snapshotRecord(
         await collectInventoryWithDeadline(deps.collectErasureInventory,
           { session, tenantId, subjectAccountId, requestId: args.requestId },
-          deps.inventoryTimeoutMs ?? ERASURE_PREVIEW_INVENTORY_TIMEOUT_MS),
+          deps.inventoryTimeoutMs ?? ERASURE_PREVIEW_INVENTORY_TIMEOUT_MS,
+          args.signal),
         ["categories", "complete", "blockers", "inventoryVersion"],
         "ERASURE_PREVIEW_INVENTORY_INVALID");
       if (typeof inventory.complete !== "boolean") throw new TypeError("ERASURE_PREVIEW_INVENTORY_INVALID");
