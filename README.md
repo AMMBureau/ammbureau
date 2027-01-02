@@ -1,3 +1,18 @@
+## Round869 — bounded backend inventory operation and parallel programme — 2 January 2027
+
+Canonical `main` is at `6f9f938fc4905c7e87363b2c25101a10783949d7`.
+
+- PR #1202 bounds the trusted erasure inventory collection with a 10-second default, server-side 1–30-second configuration and AbortSignal cancellation. Timeout aborts the preview transaction before plan/audit persistence.
+- Exact-head audit/data-rights policy, frontend build/test, tenant/privacy and recovery governance checks passed.
+- This is a bounded service contract; the production inventory adapter must honor cancellation and apply bounded database operations. Live replica-set and production erasure acceptance remain open.
+- Frontend remains a preview shell; full recovered application and complete backend runtime composition remain outstanding.
+- Continue parallel FMP, Developer Platform, WordPress/WooCommerce, MAC/MAD, privacy, jurisdiction, agent/Telegram, historical recovery, browser/device and backend load work.
+- Production remains **NO-GO**.
+
+See [Round869](docs/ROUND869_ERASURE_INVENTORY_DEADLINE_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+
+---
+
 ## Round868 — responsive frontend and backend CI coverage — 2 January 2027
 
 Canonical `main` is at `355fde78a190e1400e861fd95081a3b4e3f809e5`.
