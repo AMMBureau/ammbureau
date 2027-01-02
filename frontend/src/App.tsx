@@ -89,7 +89,11 @@ function App(){
  };
  useEffect(()=>{
   if(mobile&&!wasMobileOpen.current) closeMenuButtonRef.current?.focus();
-  if(wasMobileOpen.current&&!mobile) menuButtonRef.current?.focus();
+  if(wasMobileOpen.current&&!mobile){
+   const trigger=menuButtonRef.current;
+   if(trigger&&trigger.getClientRects().length>0) trigger.focus();
+   else document.getElementById("main-content")?.focus();
+  }
   wasMobileOpen.current=mobile;
  },[mobile]);
  useEffect(()=>{

@@ -30,7 +30,7 @@ test("closed mobile navigation is removed from keyboard navigation", () => {
 
 test("closing mobile navigation restores focus to its menu trigger", () => {
   assert.match(app, /const menuButtonRef=useRef<HTMLButtonElement>\(null\)/);
-  assert.match(app, /if\(wasMobileOpen\.current&&!mobile\) menuButtonRef\.current\?\.focus\(\)/);
+  assert.match(app, /if\(wasMobileOpen\.current&&!mobile\)\{[\s\S]*?trigger&&trigger\.getClientRects\(\)\.length>0[\s\S]*?document\.getElementById\("main-content"\)\?\.focus\(\)/);
   assert.match(app, /ref=\{menuButtonRef\} className="icon-btn menu-btn"/);
 });
 

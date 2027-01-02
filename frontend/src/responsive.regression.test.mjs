@@ -36,7 +36,8 @@ test("mobile navigation has keyboard escape, focus containment and focus restora
   assert.match(app, /if\(event\.key==="Escape"\)/);
   assert.match(app, /if\(event\.key!=="Tab"\) return/);
   assert.match(app, /closeMenuButtonRef\.current\?\.focus\(\)/);
-  assert.match(app, /menuButtonRef\.current\?\.focus\(\)/);
+  assert.match(app, /if\(trigger&&trigger\.getClientRects\(\)\.length>0\) trigger\.focus\(\)/);
+  assert.match(app, /document\.getElementById\("main-content"\)\?\.focus\(\)/);
   assert.match(app, /inert=\{mobile\}/);
   assert.match(app, /aria-modal=\{mobile\?true:undefined\}/);
 });
@@ -74,4 +75,10 @@ test("resizing an open mobile drawer to desktop width closes the modal state", (
   assert.match(app, /if\(window\.innerWidth>760\) setMobile\(false\)/);
   assert.match(app, /window\.addEventListener\("resize",closeDrawerAtDesktopWidth\)/);
   assert.match(app, /window\.removeEventListener\("resize",closeDrawerAtDesktopWidth\)/);
+});
+
+
+test("closing the mobile drawer restores focus to a visible trigger or the main content after desktop resize", () => {
+  assert.match(app, /if\(trigger&&trigger\.getClientRects\(\)\.length>0\) trigger\.focus\(\)/);
+  assert.match(app, /document\.getElementById\("main-content"\)\?\.focus\(\)/);
 });

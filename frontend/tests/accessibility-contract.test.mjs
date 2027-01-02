@@ -28,7 +28,7 @@ test('preview shell does not load third-party web fonts',()=>{
 
 test('mobile drawer moves focus inside, contains Tab navigation, and restores trigger focus',()=>{
  assert.match(app,/if\(mobile&&!wasMobileOpen\.current\) closeMenuButtonRef\.current\?\.focus\(\)/);
- assert.match(app,/if\(wasMobileOpen\.current&&!mobile\) menuButtonRef\.current\?\.focus\(\)/);
+ assert.match(app,/if\(wasMobileOpen\.current&&!mobile\)\{[\s\S]*?trigger&&trigger\.getClientRects\(\)\.length>0[\s\S]*?document\.getElementById\("main-content"\)\?\.focus\(\)/);
  assert.match(app,/if\(event\.shiftKey&&\(active===first\|\|!sidebarRef\.current\?\.contains\(active\)\)\)/);
  assert.match(app,/else if\(!event\.shiftKey&&\(active===last\|\|!sidebarRef\.current\?\.contains\(active\)\)\)/);
  assert.match(app,/event\.key==="Escape"/);
