@@ -2,11 +2,11 @@
 
 ## Latest Round859 update
 
-- Round859 adds a tenant-scoped append-only ACC reconciliation-decision model and transaction-backed recording service. It requires an independent reviewer, an exact linked evidence reference/version/digest verified through an injected verifier contract, and exact source/currency/minor-unit matching. The decision and audit are atomic; intake remains unchanged and receipts, entitlements, ledger posting and payouts remain disabled. CI passed for the exact source head; production evidence-verifier/API/UI wiring and live replica-set/provider tests remain open.
+- Round859 adds a tenant-scoped append-only ACC reconciliation-decision model and transaction-backed recording service. It requires an independent reviewer, an exact linked evidence reference/version/digest verified through an injected verifier contract, and exact source/currency/minor-unit matching. The decision and audit are atomic; intake remains unchanged and receipts, entitlements, ledger posting and payouts remain disabled. Exact-head CI passed (303 tenant-query tests and 1,274 frontend contract tests). The full-corpus automated scan covered 748 text files, 722 catalogue entries and 1,031 local links with zero unresolved links or high-confidence credential findings. Production evidence-verifier/API/UI wiring, human semantic/legal review and live replica-set/provider tests remain open.
 
 ## Previous Round858 update
 
-- Round858 records PR #1181's merged frontend JSON preflight bounds and exact-head CI closeout, refreshes the responsiveness acceptance boundary, and records the ACC next-safe-slice and parallel engineering priorities. The whole-corpus automated scan remains the last verified scan because this checkpoint does not change documentation inputs; human semantic review and runtime acceptance remain open.
+- Round858 records PR #1181's merged frontend JSON preflight bounds and exact-head CI closeout, refreshes the responsiveness acceptance boundary, and records the ACC next-safe-slice and parallel engineering priorities. The subsequent Round859 scan refreshed whole-corpus automated integrity evidence; human semantic review and runtime acceptance remain open.
 
 ## Previous Round857 update
 
