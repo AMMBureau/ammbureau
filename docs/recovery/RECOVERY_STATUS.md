@@ -1,5 +1,7 @@
 # AMMB Recovery Status
 
+> **Current-main frontend status correction (first recorded in Round820, 30 December 2026; reconfirmed 2 January 2027):** The older Round161–Round163 recovery-candidate notes below remain historical evidence and are not the current canonical frontend workspace status. Current `main` contains a separate React/Vite preview/contracts workspace at `frontend/`, including `package.json`, `package-lock.json`, `src/App.tsx`, `src/main.tsx`, lifecycle contracts and tests. Its isolated frontend build workflow has passed; see [Round803 source-boundary audit](../ROUND803_LIVE_MAIN_SOURCE_BOUNDARY_AUDIT_2026-12-30.md), [frontend README](../../frontend/README.md), and the [Round820 audit reconciliation](../DOCUMENTATION_AUDIT_REGISTER.md). This does **not** mean the recovered Round23 application has been integrated: the preview is not authenticated, live API/member journeys are not connected, and it is not production-ready. The root still lacks an integrated application package/bootstrap and the server route/runtime entrypoint remains unverified. Round161–Round163 build errors describe the isolated historical recovery candidate, not the current frontend workspace. Production remains **NO-GO**.
+
 **Status:** Recovery candidate work is progressing; production remains **NO-GO**.
 
 ## Canonical repository
