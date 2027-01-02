@@ -1,3 +1,13 @@
+## Round884 — backend notification dispatch and documentation audit checkpoint — 2 January 2027
+
+PR #1244 merged backend notification outbox caller-cancellation support as `50d2c4145bf3632fceef85eff35e4e76349a6517`. Exact-head notification-outbox-worker, frontend, tenant-isolation/privacy and recovery checks passed; canonical-main notification-outbox-worker (53327084064), frontend (53327084052) and recovery-governance (53327084228) passed. This is cooperative service-layer cancellation, not complete backend request-deadline or provider-runtime acceptance.
+
+The repository currently contains 1,251 recursive tree entries, including 769 docs paths, 218 server paths and 88 frontend paths. Round884 triggers a fresh whole-corpus documentation-integrity scan; Round881 remains the latest completed baseline until new CI evidence is available. Full semantic/legal/privacy review, physical-device/browser acceptance, all 97 security requirements and historical recovery remain open. **Production remains NO-GO.**
+
+See [Round884](docs/ROUND884_NOTIFICATION_DISPATCH_CANCELLATION_AND_CURRENT_MAIN_DOC_AUDIT_2027-01-02.md).
+
+---
+
 ## Round881 — engineering and documentation checkpoint — 2 January 2027
 
 PRs #1235–#1238 are merged. Canonical `main` at Round881 completion was `bcd214dc1e109df5c40c3a15552f46cf511f10e6`. The subsequent Round882 documentation reconciliation (PR #1239) merged as `bc8aedbd58b17e48a65f7ff0d909a445cc52fade`. PR #1235 adds cooperative caller-cancellation checkpoints to data-rights transitions; PR #1236 adds the short-landscape country-list viewport fallback. PRs #1237 and #1238 record the implementation and reconcile the completed corpus scan.

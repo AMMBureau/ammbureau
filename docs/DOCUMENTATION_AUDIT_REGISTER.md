@@ -1,3 +1,11 @@
+## Round884 — current-main corpus audit trigger and backend responsiveness — 2 January 2027
+
+PR #1244 merged caller cancellation through notification outbox email dispatch; exact-head and canonical-main notification-worker, frontend, tenant/privacy and recovery checks passed. The Round884 report records a 1,251-entry repository tree (769 docs, 218 server, 88 frontend paths) and triggers a new complete documentation-integrity workflow. Until it completes, Round881 remains the latest completed whole-corpus scan: 768 files, 742/742 catalogue entries, 1,089 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated. Automated checks do not replace human semantic/factual/legal/privacy review.
+
+See [Round884](./ROUND884_NOTIFICATION_DISPATCH_CANCELLATION_AND_CURRENT_MAIN_DOC_AUDIT_2027-01-02.md).
+
+---
+
 ## Round881 — parallel responsiveness and data-rights cancellation — 2 January 2027
 
 PR #1235 merged data-rights cancellation checkpoints in `server/dataRightsRequestService.mjs`: cancellation is forwarded to the authorization dependency and checked after request load, authorization and request save, preventing subsequent work after cancellation is observed. Exact-head tenant query safety, audit/data-rights tests, frontend build/tests and all recovery-governance jobs passed; canonical-main post-merge checks passed. This is cooperative service-level cancellation only.
