@@ -155,3 +155,33 @@ test("fails closed when the legal-hold query cannot enforce a result limit", asy
   assert.ok(!events.includes("plan:create"));
   assert.ok(!events.includes("audit"));
 });
+
+
+test("bounds a stalled trusted inventory collector, aborts it and creates no plan or audit", async () => {
+  const { deps, events } = harness();
+  deps.inventoryTimeoutMs = 5;
+  let receivedSignal;
+  deps.collectErasureInventory = async ({ signal }) => {
+    receivedSignal = signal;
+    return new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    });
+  };
+  await assert.rejects(() => createErasurePreview(input(), deps),
+    /ERASURE_PREVIEW_INVENTORY_TIMEOUT/);
+  assert.equal(receivedSignal.aborted, true);
+  assert.ok(events.includes("transaction:abort"));
+  assert.ok(!events.includes("plan:create"));
+  assert.ok(!events.includes("audit"));
+  assert.equal(events.at(-1), "session:end");
+});
+
+test("rejects invalid inventory operation deadlines before opening a transaction", async () => {
+  for (const inventoryTimeoutMs of [0, -1, 30_001, 1.5, "1000"]) {
+    const { deps, events } = harness();
+    deps.inventoryTimeoutMs = inventoryTimeoutMs;
+    await assert.rejects(() => createErasurePreview(input(), deps),
+      /ERASURE_PREVIEW_ARGUMENTS_INVALID/);
+    assert.deepEqual(events, []);
+  }
+});
