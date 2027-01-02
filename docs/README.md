@@ -2,7 +2,7 @@
 
 ## Latest Round868 update
 
-- Round868 records PR #1199 (tenant-query workflow trigger coverage) and PR #1200 (expanded Discover country-list height/scroll fix for short landscape). Exact-head tests passed; PR #1199 tenant-query safety passed 332/332 tests; PR #1200 frontend build/navigation and recovery checks passed, and canonical-main post-merge checks passed. Browser/device geometry and live backend runtime acceptance remain open. See [Round868](./ROUND868_RESPONSIVE_FRONTEND_AND_FINANCE_QUERY_CI_2027-01-02.md).
+- Round868 records PR #1199 (tenant-query workflow trigger coverage) and PR #1200 (expanded Discover country-list height/scroll fix for short landscape). Exact-head tests passed; PR #1199 tenant-query safety passed 332/332 tests; PR #1200 frontend build/navigation and recovery checks passed, and canonical-main post-merge checks passed. Round868 PR-head documentation integrity passed: 757 files scanned, 731/731 catalogue entries, 1,044 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official-link destinations. Browser/device geometry and live backend runtime acceptance remain open. See [Round868](./ROUND868_RESPONSIVE_FRONTEND_AND_FINANCE_QUERY_CI_2027-01-02.md).
 
 ## Previous Round867 update
 
