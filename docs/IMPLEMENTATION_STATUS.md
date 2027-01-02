@@ -1,3 +1,15 @@
+## Round892 — ACC intake and shadow journal cancellation checkpoints — 2 January 2027
+
+PR #1261 merged ACC intake cancellation checkpoints around the bounded replay lookup and persistence. Cancellation during/after save aborts the transaction so intake plus audit roll back. Exact-head FMP policy suite passed 151/151.
+
+PR #1262 merged caller cancellation and bounded authorization/accounting-period verifiers into shadow journal append/reversal. Verifiers default to 10 seconds and are configurable from 1–30 seconds; cancellation checks surround verifier stages, bounded journal lookups and persistence. Exact-head FMP policy suite passed 153/153. Frontend build, tenant/privacy, recovery and Round118/Round123 checks passed.
+
+MongoDB lookups remain bounded but are not forcibly interrupted by caller cancellation. No live receipt, entitlement, payable, funds acceptance, wallet transfer or payout is enabled. End-to-end request deadlines, p50/p95/p99 latency, complete authenticated frontend/runtime acceptance, all 97 security requirement acceptances, full historical recovery and human semantic/legal/privacy review remain open. Main branch protection remains disabled. Production remains NO-GO.
+
+See [Round892](./ROUND892_ACC_AND_SHADOW_JOURNAL_CANCELLATION_2027-01-02.md).
+
+---
+
 ## Round890 — shadow finance journal verifier deadlines and caller cancellation — 2 January 2027
 
 PR #1259 merged as `c3df31ee02d2079cb6302c9e16a05e22a67b981a`. The shadow finance journal recorder accepts an optional native AbortSignal, rejects malformed/pre-aborted signals before session acquisition, applies a 10-second default/30-second maximum deadline to authorization and accounting-period verifiers, and checks cancellation before/after verifiers, after the bounded idempotency lookup and after journal creation. Cancellation during creation rolls back the shadow record and skips audit success.
