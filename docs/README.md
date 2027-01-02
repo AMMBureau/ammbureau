@@ -1,6 +1,10 @@
 # AMMB Documentation Library
 
-## Latest Round858 update
+## Latest Round859 update
+
+- Round859 adds a tenant-scoped append-only ACC reconciliation-decision model and transaction-backed recording service. It requires an independent reviewer, an exact linked evidence reference/version/digest verified through an injected verifier contract, and exact source/currency/minor-unit matching. The decision and audit are atomic; intake remains unchanged and receipts, entitlements, ledger posting and payouts remain disabled. CI passed for the exact source head; production evidence-verifier/API/UI wiring and live replica-set/provider tests remain open.
+
+## Previous Round858 update
 
 - Round858 records PR #1181's merged frontend JSON preflight bounds and exact-head CI closeout, refreshes the responsiveness acceptance boundary, and records the ACC next-safe-slice and parallel engineering priorities. The whole-corpus automated scan remains the last verified scan because this checkpoint does not change documentation inputs; human semantic review and runtime acceptance remain open.
 
@@ -39,7 +43,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **721** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **722** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - **4.14 MiB** of indexed source content (4335743 bytes, approximately 4,234 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
