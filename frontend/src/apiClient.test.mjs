@@ -385,7 +385,7 @@ test("rejects oversized streamed JSON responses before buffering the complete bo
           }
         },
         cancel() { cancelled = true; },
-      }),
+      }, { highWaterMark: 0 }),
     }),
   });
   await assert.rejects(
