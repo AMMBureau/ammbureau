@@ -1,6 +1,6 @@
 ## Round875 — tenant-transaction cancellation and ecosystem checkpoint — 2 January 2027
 
-PR #1221 is merged at `621e6357a3c6dce847dd1df2f767c6505c663c91`. The shared tenant transaction helper now propagates caller cancellation through awaited domain, audit and outbox writes; cancellation observed before the callback completes rejects the transaction and triggers rollback. Exact-head and canonical-main tenant-query, frontend, recovery and related module workflows passed. This is cooperative transaction-callback cancellation, not a hard kill of database commands or a complete request deadline. Production remains NO-GO.
+PR #1221 (shared tenant transaction cancellation) and PR #1223 (ACC intake cancellation) are merged; current main is `e711d2497910552dfc4150bb5762e0d2439ccdf0`. The shared tenant transaction helper propagates caller cancellation through awaited domain, audit and outbox writes; ACC reconciliation and intake both pass the signal into this rollback-aware path. PR #1221 exact-head tenant-query-safety passed 355/355 tests; PR #1223 exact-head tenant-query and FMP tests passed, and canonical-main tenant-query, frontend, FMP and recovery checks passed. This is cooperative transaction-callback cancellation, not a hard kill of database commands or a complete request deadline. Production remains NO-GO.
 
 See [Round875](docs/ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
 
