@@ -1,7 +1,5 @@
 # Round874 — ACC caller-cancellation and semantic documentation checkpoint — 2 January 2027
 
-## Round874 — ACC caller-cancellation and documentation checkpoint — 2 January 2027
-
 Canonical `main` is `e03bc6a08ac70e7b5ab0b991d4ac7a6595c3887f`. PR #1218 adds caller AbortSignal cancellation to the ACC statement-evidence verifier, propagates abort to the adapter and prevents persistence of a new decision after cancellation. Exact-head tenant-query-safety, frontend build/tests and recovery-governance workflows passed. This bounds the verifier only; database reads, transaction callback, writes, audit/outbox, commit and session cleanup still need separate end-to-end deadline/cancellation acceptance.
 
 The recursive tree after indexing this report is expected to contain 1,242 entries / 1,205 files, including 762 docs files, 88 frontend files, 218 server files and 24 integration files. The searchable catalogue moves from 735 to 736 eligible entries when this report is indexed; documentation-integrity CI must verify the exact counts, byte sizes, links and credential-pattern scan. The frontend remains a preview shell; the backend remains selected foundations, not a verified authenticated production runtime. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Main branch protection remains disabled. Production remains **NO-GO**.
