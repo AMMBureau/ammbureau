@@ -4,6 +4,8 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- FMP status authority now records PRs #1175–#1176: ACC policy and tenant-scoped immutable intake persistence are merged, with idempotency, append-only records, transactional audit and MAD retention disposition. Evidence verification, reconciliation persistence, authenticated routes and live funding remain outstanding.
+
 - Round856 integration also updates MAD's model cleanup registry: immutable FMP contribution intake records are explicitly retained as financial audit evidence, and the registry test now requires this disposition for every canonical Mongoose model.
 
 - Round856 adds tenant-scoped immutable ACC intake persistence with same-transaction audit, payload-hash idempotency, unique tenant indexes and bounded MongoDB replay lookup. It records an intake claim only; evidence verification, reconciliation, receipts, entitlements, ledger posting and payouts remain disabled.
