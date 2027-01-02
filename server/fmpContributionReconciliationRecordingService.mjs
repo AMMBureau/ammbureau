@@ -8,7 +8,7 @@ const DEPENDENCY_KEYS = ["connection", "runWithTenant", "AuditLog", "Notificatio
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const IDEMPOTENCY = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,179}$/;
-const SHA256 = /^[a-f0-9]{64}$/;
+const SHA256 = /^[a-f0-9]{64}$/;\n\n// Financial acceptance remains disabled until provider and jurisdiction gates pass.
 
 function snapshot(value, keys, code) {
   try {
