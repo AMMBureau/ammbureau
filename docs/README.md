@@ -1,6 +1,14 @@
 # AMMB Documentation Library
 
-## Latest Round887 update
+## Latest Round888 update
+
+- PR #1253 merged ACC reconciliation cancellation checkpoints as `854c19e8045d2466def0c52e9ea47e0da2690cf2`. Caller cancellation is checked before and after both bounded tenant-scoped lookups, before/after statement-evidence verification, and after decision persistence; two regression tests prove later verification does not start after cancellation.
+- All five exact-head checks and all five canonical-main checks passed: tenant-query safety, tenant isolation/privacy, frontend build, recovery documentation invariants and Round118/Round123 artifact integrity. This remains cooperative service-level cancellation, not a complete ACC lifecycle or measured end-to-end backend latency.
+- Current canonical tree at source merge: 1,255 entries, including 780 `docs/` paths, 92 `frontend/` paths and 219 `server/` paths. The Round888 report will add one eligible catalogue item.
+- Round886 remains the latest completed whole-corpus scan baseline (772 text files; 746/746 catalogue entries; 1,099 local links; zero unresolved links; zero high-confidence credential-pattern findings; 24 public pages and four official destinations). This documentation PR triggers a fresh scan. Human semantic/legal/privacy review remains open. Production remains NO-GO.
+- The searchable catalogue will contain **748** indexed files after this report is included.
+
+## Previous Round887 update
 
 - PR #1251 merged caller cancellation through tenant-scoped CP support-package version recording. Pre-aborted requests are rejected before database session acquisition; cancellation propagates through the shared tenant transaction and package-management authorization adapter; package query/persistence is not started after cancellation is observed.
 - Exact-head FMP tests passed 136/136; frontend tests passed 1,330/1,330; tenant/privacy and recovery checks passed. All canonical-main post-merge checks passed. This is cooperative service-layer cancellation, not full package publication, live contribution acceptance or end-to-end backend latency acceptance.
