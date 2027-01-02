@@ -55,12 +55,26 @@ function harness() {
     };
   }
   FmpContributionRecord.findOne = filter => ({
-    maxTimeMS(ms) { assert.equal(ms, 10_000); return this; },
-    async session(used) {
+    select(projection) {
+      assert.deepEqual(projection, { tenantId: 1, idempotencyKey: 1, contributionId: 1, payloadHash: 1 });
+      events.push("record:projection");
+      return this;
+    },
+    maxTimeMS(ms) { assert.equal(ms, 10_000); events.push("record:deadline"); return this; },
+    session(used) {
       assert.equal(used, session);
-      events.push("record:lookup");
-      return records.find(record => record.tenantId === filter.tenantId &&
+      return this;
+    },
+    async lean() {
+      events.push("record:lookup:lean");
+      const found = records.find(record => record.tenantId === filter.tenantId &&
         (filter.$or.some(condition => Object.entries(condition).every(([key, value]) => record[key] === value)))) ?? null;
+      return found ? {
+        tenantId: found.tenantId,
+        idempotencyKey: found.idempotencyKey,
+        contributionId: found.contributionId,
+        payloadHash: found.payloadHash,
+      } : null;
     },
   });
   const dependencies = {
@@ -84,6 +98,7 @@ test("persists immutable tenant-scoped intake and transactional audit without en
   assert.equal(result.ledgerPostingCreated, false);
   assert.equal(result.payoutInstructionCreated, false);
   assert.equal(h.records.length, 1);
+  assert.deepEqual(h.events.filter(event => ["record:projection", "record:deadline", "record:lookup:lean"].includes(event)), ["record:projection", "record:deadline", "record:lookup:lean"]);
   assert.equal(h.records[0].tenantId, tenantId);
   assert.equal(h.records[0].evidenceVerified, false);
   assert.equal(h.audits.length, 1);
@@ -97,6 +112,7 @@ test("replays identical tenant/idempotency input without creating a second recor
   assert.equal(first.payloadHash, second.payloadHash);
   assert.equal(second.duplicate, true);
   assert.equal(h.records.length, 1);
+  assert.equal(h.events.filter(event => event === "record:lookup:lean").length, 2);
   assert.equal(h.audits.length, 2);
 });
 
@@ -131,4 +147,16 @@ test("requires explicit grant restrictions and received evidence before database
   await assert.rejects(() => recordFmpContributionIntake(base({ restrictionCode: null }), h.dependencies), /FMP_ACC_GRANT_RESTRICTION_REQUIRED/);
   await assert.rejects(() => recordFmpContributionIntake(base({ evidenceRefs: null }), h.dependencies), /FMP_ACC_RECEIPT_EVIDENCE_REQUIRED/);
   assert.equal(h.events.length, 0);
+});
+
+test("fails closed when the replay query cannot enforce a narrow lean projection", async () => {
+  const h = harness();
+  h.dependencies.FmpContributionRecord.findOne = () => ({
+    maxTimeMS() { return this; },
+    session() { return this; },
+  });
+  await assert.rejects(() => recordFmpContributionIntake(base(), h.dependencies), /FMP_ACC_RECORD_QUERY_INVALID/);
+  assert.equal(h.records.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
 });
