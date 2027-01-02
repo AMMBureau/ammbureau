@@ -1,3 +1,15 @@
+## Round888 — ACC reconciliation cancellation checkpoints — 2 January 2027
+
+PR #1253 merged as `854c19e8045d2466def0c52e9ea47e0da2690cf2`. The ACC reconciliation recorder now checks the shared tenant-mutation AbortSignal before and after the idempotency lookup and contribution lookup, before/after statement-evidence verification, and after decision persistence. Two regression tests prove that cancellation after either lookup prevents later evidence verification and rolls back the decision/audit transaction.
+
+All five exact-head checks and all five canonical-main post-merge checks passed: tenant-query safety, tenant isolation/privacy, frontend build, recovery documentation invariants and Round118/Round123 recovery artifact integrity. This is cooperative service-layer cancellation, not a full ingress-to-response deadline, hard interruption of non-cooperative adapters, or measured p50/p95/p99 latency.
+
+ACC receipts/provider verification, in-kind valuation, attribution, reversals/refunds/chargebacks, exception queues, authenticated API/events, ledger posting, AROC entitlements, AROCC payable instructions and ADW settlement remain incomplete. No real funds or payouts are enabled. Frontend authenticated journeys, browser/device acceptance, backend runtime/deadlines, all 97 security requirements and historical recovery remain open. Main branch protection remains disabled. Production remains NO-GO.
+
+See [Round888](./ROUND888_ACC_RECONCILIATION_CANCELLATION_CHECKPOINT_2027-01-02.md).
+
+---
+
 ## Round887 — CP support-package recording cancellation — 2 January 2027
 
 PR #1251 merged as `cc2a79b6bf50037990f88223671d416a920d3d34`. The tenant-scoped append-only partner support package definition service now accepts optional native AbortSignal, rejects pre-aborted requests before database session acquisition, passes cancellation through the shared tenant mutation transaction and package-management authorization adapter, and stops before package query/persistence when cancellation is observed. The immutable version append, expected-version compare, transactional audit and 10-second package query bound remain intact.
