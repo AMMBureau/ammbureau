@@ -26,6 +26,8 @@ on:
       - 'frontend/src/discoveryEligibilityPolicy.mjs'
       - 'frontend/src/discoveryEligibilityPolicy.test.mjs'
       - 'scripts/active-request-index-preflight-tests.mjs'
+      - 'server/dataRightsRequestService.mjs'
+      - 'server/dataRightsRequestService.test.mjs'
       - 'server/dataRightsReviewPolicy.mjs'
       - 'server/dataRightsReviewPolicy.test.mjs'
       - 'scripts/data-rights-review-policy-tests.mjs'
@@ -83,6 +85,8 @@ on:
       - 'frontend/src/discoveryEligibilityPolicy.mjs'
       - 'frontend/src/discoveryEligibilityPolicy.test.mjs'
       - 'scripts/active-request-index-preflight-tests.mjs'
+      - 'server/dataRightsRequestService.mjs'
+      - 'server/dataRightsRequestService.test.mjs'
       - 'server/dataRightsReviewPolicy.mjs'
       - 'server/dataRightsReviewPolicy.test.mjs'
       - 'scripts/data-rights-review-policy-tests.mjs'
@@ -139,6 +143,7 @@ jobs:
           server/crossBorderTransferPolicy.test.mjs
           server/crossBorderTransferAssessmentAdapter.test.mjs
           server/dataRightsReviewPolicy.test.mjs
+          server/dataRightsRequestService.test.mjs
           server/dataRightsLifecyclePolicy.test.mjs
           server/lifecycleQueryUpdatePolicy.test.mjs
           server/notificationOutboxLifecyclePolicy.test.mjs
