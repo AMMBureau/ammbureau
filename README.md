@@ -1,8 +1,13 @@
-## Round877 — canonical-main responsive correction and documentation reconciliation — 2 January 2027
+## Round881 — current-main engineering and documentation checkpoint — 2 January 2027
 
-PR #1228 is merged to canonical main as `3040fa61e624dec188c69d93eb1e92ef4422c53a`. It fixes the Round876 source/documentation mismatch: the app entry point now loads feature-detected `100dvh` sizing for the app shell, fixed mobile drawer and nested country-results viewport, while preserving `100vh` fallbacks. Exact PR-head frontend, navigation and recovery checks passed; post-merge frontend and recovery checks passed. The exact-branch Round877 documentation-integrity workflow passed: 765 documentation files scanned; 739/739 eligible catalogue entries validated; 1,077 local links checked with zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated. This is automated integrity/link/credential-pattern evidence, not a complete human semantic, legal or privacy review. Authenticated product journeys, physical-device/browser acceptance and full backend request/deadline handling remain open. All 97 security requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.
+PRs #1235–#1238 are merged. Canonical `main` is `bcd214dc1e109df5c40c3a15552f46cf511f10e6`. PR #1235 adds cooperative caller-cancellation checkpoints to data-rights transitions; PR #1236 adds the short-landscape country-list viewport fallback. PRs #1237 and #1238 record the implementation and reconcile the completed corpus scan.
 
-See [Round877](docs/ROUND877_CANONICAL_MAIN_RESPONSIVE_CORRECTION_AND_DOC_RECONCILIATION_2027-01-02.md).
+The Round881 canonical-main documentation-integrity run [53305847911](https://github.com/AMMBureau/ammbureau/actions/runs/53305847911) validated 768 documentation files, 742/742 catalogue entries, 1,089 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations. Recovery-governance run [53305847920](https://github.com/AMMBureau/ammbureau/actions/runs/53305847920) passed. Automated integrity checks are not a complete human semantic, factual, legal, privacy or security review.
+
+The frontend remains a preview shell, and the backend is not a verified complete authenticated production runtime. Full authenticated journeys, physical-device/browser and accessibility/localization acceptance, ingress-to-response backend deadlines and live performance measurements, complete FMP/MAC/MAD/Developer Platform/WordPress-WooCommerce/agent/Telegram operations, historical recovery and all 97 security requirements remain open. Main branch protection remains disabled. **Production remains NO-GO.**
+
+See [Round881](docs/ROUND881_PARALLEL_RESPONSIVENESS_AND_DATA_RIGHTS_CHECKPOINT_2027-01-02.md).
+
 ---
 
 ## Round875 — tenant-transaction cancellation and ecosystem checkpoint — 2 January 2027
