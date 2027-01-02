@@ -1,5 +1,9 @@
 # AMMB Documentation Library
 
+## Latest Round879 update
+
+- Round879 records PR #1232, merged caller-cancellation support for append-only MAD cleanup receipt recording, exact-head validation and remaining parallel release gates. It does not execute destructive cleanup. The latest whole-corpus scan remains Round878 (766 files, 740/740 catalogue entries, 1,081 local links, zero unresolved links and zero high-confidence secret-pattern findings); Round879 is awaiting the next corpus scan. See [Round879](./ROUND879_MAD_RECEIPT_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+
 ## Latest Round878 update
 
 - Round878 records PR #1230, merged caller-cancellation propagation through the trusted erasure-preview inventory collector, and exact-head tenant/privacy, audit/data-rights, frontend and recovery checks. Cancellation remains cooperative; privacy execution remains disabled. The latest whole-corpus scan remains the Round877 canonical-main result (765 files, 739/739 catalogue entries, 1,077 local links, zero unresolved links and zero high-confidence secret-pattern findings); Round878 itself has not yet been included in a subsequent whole-corpus scan. See [Round878](./ROUND878_ERASURE_PREVIEW_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
