@@ -1,5 +1,9 @@
 # AMMB Documentation Library
 
+## Latest Round857 update
+
+- Round857 records the ACC intake/reconciliation source boundary and frontend/backend responsiveness reinspection. The first catalogue validation identified a missing entry, then a stale byte size and README inventory count; these catalogue/inventory defects are being corrected before revalidation. Recovery governance passed. The report does not claim whole-corpus human semantic completion or runtime acceptance.
+
 The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
@@ -31,8 +35,8 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **719** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
-- **4.13 MiB** of indexed source content (4327135 bytes, approximately 4,226 KiB).
+- **720** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **4.14 MiB** of indexed source content (4335743 bytes, approximately 4,234 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
 
