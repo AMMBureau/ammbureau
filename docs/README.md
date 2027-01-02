@@ -5,7 +5,7 @@
 - Round881 records PR #1235's data-rights caller-cancellation checkpoints and PR #1236's short-landscape viewport fallback, both merged with exact-head and canonical-main checks passing. Cancellation remains cooperative; viewport source-contract tests are not physical-device acceptance. See [Round881](./ROUND881_PARALLEL_RESPONSIVENESS_AND_DATA_RIGHTS_CHECKPOINT_2027-01-02.md).
 - Latest completed whole-corpus scan: Round880 (767 files; 741/741 catalogue entries; 1,085 local links; zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated). Round881 documentation changes require a fresh exact-head corpus scan.
 
-## Latest Round879 update
+## Previous Round879 update
 
 - Round879 records PR #1232, merged caller-cancellation support for append-only MAD cleanup receipt recording, exact-head validation and remaining parallel release gates. It does not execute destructive cleanup. Round879 canonical-main documentation integrity passed in run [53301170229](https://github.com/AMMBureau/ammbureau/actions/runs/53301170229): 767 files, 741/741 catalogue entries, 1,085 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated. Recovery governance run [53301170292](https://github.com/AMMBureau/ammbureau/actions/runs/53301170292) passed. See [Round879](./ROUND879_MAD_RECEIPT_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
 
