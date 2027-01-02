@@ -62,6 +62,48 @@ const input = (command, overrides = {}) => ({
   leaseToken: "lease-current", now, ...overrides,
 });
 
+test("rejects a pre-aborted worker transition before opening a database session", async () => {
+  const { deps, events } = harness();
+  const controller = new AbortController();
+  controller.abort();
+  await assert.rejects(
+    () => transitionNotificationOutboxEmail(input("claim", { signal: controller.signal }), deps),
+    error => error?.name === "AbortError",
+  );
+  assert.deepEqual(events, []);
+});
+
+test("caller cancellation aborts worker authorization and prevents outbox query or persistence", async () => {
+  const state = harness();
+  const controller = new AbortController();
+  let authorizationSignal;
+  state.deps.authorizeOutboxWorker = async ({ signal }) => new Promise((resolve, reject) => {
+    authorizationSignal = signal;
+    signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    controller.abort();
+  });
+  await assert.rejects(
+    () => transitionNotificationOutboxEmail(input("claim", { signal: controller.signal }), state.deps),
+    error => error?.name === "AbortError",
+  );
+  assert.equal(authorizationSignal, controller.signal);
+  assert.equal(authorizationSignal.aborted, true);
+  assert.ok(!state.events.includes("record:load"));
+  assert.ok(!state.events.includes("record:save"));
+  assert.ok(!state.events.includes("audit"));
+  assert.ok(state.events.includes("transaction:abort"));
+  assert.equal(state.events.at(-1), "session:end");
+});
+
+test("rejects malformed worker cancellation signals before opening a database session", async () => {
+  const { deps, events } = harness();
+  await assert.rejects(
+    () => transitionNotificationOutboxEmail(input("claim", { signal: {} }), deps),
+    /OUTBOX_SERVICE_ARGUMENTS_INVALID/,
+  );
+  assert.deepEqual(events, []);
+});
+
 test("claims pending email work with versioned save and transactional audit", async () => {
   const { deps, events, record, queryOptions } = harness();
   const result = await transitionNotificationOutboxEmail(input("claim"), deps);
