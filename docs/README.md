@@ -1,9 +1,12 @@
 # AMMB Documentation Library
 
-## Latest Round868 update
+## Latest Round869 update
+
+- Round869 records PR #1202 merged at `6f9f938fc4905c7e87363b2c25101a10783949d7`: trusted erasure-inventory collection now has a default 10-second operation deadline, server-side 1–30-second configuration and AbortSignal cancellation. Exact-head audit/data-rights, frontend build/tests, tenant/privacy and recovery checks passed. The trusted collector must honor cancellation; live replica-set and production adapter acceptance remain open. Round869 PR-head documentation integrity passed: 758 files scanned, 732/732 catalogue entries, 1,046 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official-link destinations. See [Round869](./ROUND869_ERASURE_INVENTORY_DEADLINE_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+
+## Previous Round868 update
 
 - Round868 records PR #1199 (tenant-query workflow trigger coverage) and PR #1200 (expanded Discover country-list height/scroll fix for short landscape). Exact-head tests passed; PR #1199 tenant-query safety passed 332/332 tests; PR #1200 frontend build/navigation and recovery checks passed, and canonical-main post-merge checks passed. Round868 PR-head documentation integrity passed: 757 files scanned, 731/731 catalogue entries, 1,044 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official-link destinations. Browser/device geometry and live backend runtime acceptance remain open. See [Round868](./ROUND868_RESPONSIVE_FRONTEND_AND_FINANCE_QUERY_CI_2027-01-02.md).
-
 ## Previous Round867 update
 
 - Round867 records PR #1196 merged at `09d98d815a0fe36ff7a9eb4ca76b910dc01878b9`: synthetic ROI snapshot replay and latest-version reads use explicit projections and lean execution while retaining tenant filters, transaction session and 10-second deadlines. Exact-head frontend, tenant-query, FMP and recovery checks passed; tenant-query executed 332/332 tests. Post-merge documentation integrity passed: 756 files scanned, 730/730 catalogue entries, 1,042 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official-link destinations. No live performance or financial activation is claimed. See [Round867](./ROUND867_ROI_SHADOW_SNAPSHOT_QUERY_BOUNDS_2027-01-02.md).
@@ -75,7 +78,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **731** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **732** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - Per-file byte sizes are maintained in the searchable catalogue; this aggregate is intentionally omitted until recomputed from the complete current corpus.
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
