@@ -9,6 +9,10 @@ const MAX_NOTIFICATIONS = 100;
 const MAX_WEBHOOK_OUTBOX_RECORDS = 100;
 const MAX_AUDIT_METADATA_BYTES = 64 * 1024;
 const MAX_AUDIT_METADATA_NODES = 2_000;
+function throwIfAborted(signal) {
+  if (signal?.aborted) throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+}
+
 const AUDIT_TRANSACTION_OPTIONS = Object.freeze({
   readConcern: Object.freeze({ level: "snapshot" }),
   writeConcern: Object.freeze({ w: "majority" }),
@@ -155,8 +159,10 @@ function prepareNotifications(items) {
  * external effects belong in an outbox worker after commit.
  */
 export async function commitTenantMutation(input, dependencies) {
-  const args = snapshotRecord(input, new Set(["tenantScope", "actorType", "actorId", "action", "targetType", "targetId", "metadata", "ip", "notifications", "webhookOutboxRecords", "mutate"]), "TENANT_MUTATION_INPUT_INVALID");
+  const args = snapshotRecord(input, new Set(["tenantScope", "actorType", "actorId", "action", "targetType", "targetId", "metadata", "ip", "notifications", "webhookOutboxRecords", "mutate", "signal"]), "TENANT_MUTATION_INPUT_INVALID");
   const deps = snapshotRecord(dependencies, new Set(["connection", "runWithTenant", "AuditLog", "NotificationOutbox", "WebhookDeliveryOutbox"]), "TENANT_MUTATION_DEPENDENCIES_INVALID");
+  if (args.signal !== undefined && !(args.signal instanceof AbortSignal)) throw new TypeError("TENANT_MUTATION_SIGNAL_INVALID");
+  throwIfAborted(args.signal);
   const scope = normalizeTenantScope(args.tenantScope);
   const actorType = args.actorType ?? "user";
   const webhookOutboxRecords = prepareWebhookOutboxRecords(args.webhookOutboxRecords ?? []);
@@ -184,22 +190,31 @@ export async function commitTenantMutation(input, dependencies) {
     throw new TypeError("TENANT_MUTATION_SESSION_INVALID");
   }
   try {
+    throwIfAborted(args.signal);
     return await session.withTransaction(async () => deps.runWithTenant(scope, async () => {
-      const result = await args.mutate(Object.freeze({ session, tenantId: scope.tenantId, actorType, actorId: args.actorId }));
+      throwIfAborted(args.signal);
+      const result = await args.mutate(Object.freeze({ session, tenantId: scope.tenantId, actorType, actorId: args.actorId, signal: args.signal }));
+      // Abort after any awaited domain write must reject the transaction callback
+      // so MongoDB rolls back the domain mutation together with its audit/outbox.
+      throwIfAborted(args.signal);
       await deps.AuditLog.create([{
         tenantId: scope.tenantId, actorType, ...(args.actorId ? { actorId: args.actorId } : {}), action: args.action,
         targetType: args.targetType, targetId: args.targetId, metadata, ip,
       }], { session });
+      throwIfAborted(args.signal);
       if (webhookOutboxRecords.length) {
         await deps.WebhookDeliveryOutbox.create(webhookOutboxRecords.map((record) => ({
           ...record, tenantId: scope.tenantId,
         })), { session });
+        throwIfAborted(args.signal);
       }
       if (notifications.length) {
         await deps.NotificationOutbox.create(notifications.map((notification) => ({
           ...notification, tenantId: scope.tenantId,
         })), { session });
+        throwIfAborted(args.signal);
       }
+      throwIfAborted(args.signal);
       return result;
     }), AUDIT_TRANSACTION_OPTIONS);
   } finally {
