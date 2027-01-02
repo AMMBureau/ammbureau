@@ -131,3 +131,18 @@ body,#root{min-width:0;max-width:100%;overflow-x:clip}
 :where(img,svg,video,canvas){max-width:100%}
 @media(max-width:760px){:where(button,a,input,select,textarea){min-height:44px}.icon-btn{min-width:44px}.topbar{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}.content{padding-bottom:max(20px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* Short landscape viewports: keep the fixed mobile drawer and dense country list usable. */
+.sidebar{min-height:0}
+.sidebar nav{min-height:0;overscroll-behavior:contain}
+@media (orientation:landscape) and (max-height:520px){
+ .sidebar{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .brand{padding-bottom:10px}
+ .tenant{padding:8px;margin-bottom:8px}
+ .nav-group{margin-top:10px}
+ .sidebar-bottom{padding-top:8px}
+ .secure-note{padding:6px}
+ .content{padding-top:18px}
+ .country-list{max-height:min(45dvh,280px)}
+}
