@@ -4,11 +4,36 @@ import { assertContributionReconciliation } from "./fmpContributionIntakePolicy.
 import { normalizeTenantScope } from "./tenantScope.mjs";
 
 const INPUT_KEYS = ["tenantScope", "actorId", "contributionId", "evidenceRef", "evidenceVersion", "evidenceSha256", "idempotencyKey"];
-const DEPENDENCY_KEYS = ["connection", "runWithTenant", "AuditLog", "NotificationOutbox", "FmpContributionRecord", "FmpContributionReconciliationDecision", "verifyStatementEvidence"];
+const DEPENDENCY_KEYS = ["connection", "runWithTenant", "AuditLog", "NotificationOutbox", "FmpContributionRecord", "FmpContributionReconciliationDecision", "verifyStatementEvidence", "evidenceVerifierTimeoutMs"];
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const IDEMPOTENCY = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,179}$/;
 const SHA256 = /^[a-f0-9]{64}$/;
+const DEFAULT_EVIDENCE_VERIFIER_TIMEOUT_MS = 10_000;
+const MAX_EVIDENCE_VERIFIER_TIMEOUT_MS = 30_000;
+
+async function runVerifierWithDeadline(verifier, context, timeoutMs) {
+  const controller = new AbortController();
+  const timeoutError = new Error("FMP_ACC_EVIDENCE_VERIFIER_TIMEOUT");
+  let timedOut = false;
+  let timer;
+  const operation = Promise.resolve().then(() => verifier({ ...context, signal: controller.signal }));
+  const deadline = new Promise((resolve, reject) => {
+    timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort(timeoutError);
+      reject(timeoutError);
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([operation, deadline]);
+  } catch (error) {
+    if (timedOut) throw timeoutError;
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 // Financial acceptance remains disabled until provider and jurisdiction gates pass.
 
@@ -48,12 +73,16 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
       typeof args.evidenceSha256 !== "string" || !SHA256.test(args.evidenceSha256) ||
       typeof args.idempotencyKey !== "string" || !IDEMPOTENCY.test(args.idempotencyKey) ||
       typeof deps.verifyStatementEvidence !== "function" ||
+      (deps.evidenceVerifierTimeoutMs !== undefined &&
+        (!Number.isSafeInteger(deps.evidenceVerifierTimeoutMs) || deps.evidenceVerifierTimeoutMs < 1 ||
+          deps.evidenceVerifierTimeoutMs > MAX_EVIDENCE_VERIFIER_TIMEOUT_MS)) ||
       typeof deps.FmpContributionRecord?.findOne !== "function" ||
       typeof deps.FmpContributionReconciliationDecision?.findOne !== "function" ||
       typeof deps.FmpContributionReconciliationDecision !== "function") {
     throw new TypeError("FMP_ACC_RECONCILIATION_RECORD_ARGUMENTS_INVALID");
   }
   const scope = normalizeTenantScope(args.tenantScope);
+  const evidenceVerifierTimeoutMs = deps.evidenceVerifierTimeoutMs ?? DEFAULT_EVIDENCE_VERIFIER_TIMEOUT_MS;
   const canonicalRequest = {
     tenantId: scope.tenantId,
     contributionId: args.contributionId,
@@ -139,13 +168,13 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
       if (!OBJECT_ID.test(recordedBy)) throw new Error("FMP_ACC_INTAKE_ACTOR_INVALID");
       if (recordedBy === actorId) throw new Error("FMP_ACC_INDEPENDENT_RECONCILER_REQUIRED");
 
-      const verifiedEvidence = snapshot(await deps.verifyStatementEvidence(Object.freeze({
+      const verifiedEvidence = snapshot(await runVerifierWithDeadline(deps.verifyStatementEvidence, Object.freeze({
         tenantId,
         evidenceRef: args.evidenceRef,
         version: args.evidenceVersion,
         sha256: args.evidenceSha256,
         session,
-      })), ["tenantId", "evidenceRef", "version", "sha256", "verificationStatus", "currency", "amountMinor", "sourceReference"], "FMP_ACC_VERIFIED_EVIDENCE_INVALID");
+      }), evidenceVerifierTimeoutMs), ["tenantId", "evidenceRef", "version", "sha256", "verificationStatus", "currency", "amountMinor", "sourceReference"], "FMP_ACC_VERIFIED_EVIDENCE_INVALID");
       if (verifiedEvidence.tenantId !== tenantId ||
           verifiedEvidence.evidenceRef !== args.evidenceRef ||
           verifiedEvidence.version !== args.evidenceVersion ||
