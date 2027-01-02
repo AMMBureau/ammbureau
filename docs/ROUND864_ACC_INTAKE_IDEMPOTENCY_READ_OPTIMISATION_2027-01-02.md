@@ -24,3 +24,12 @@ This reduces result payload and document hydration on one idempotency lookup. It
 ## Remaining programme
 
 The full FMP lifecycle remains incomplete: evidence-provider verification, authenticated API/UI integration, AROC agreement entitlements, AROCC production calculations/payable controls and ADW provider settlement are separate gates. No receipts, entitlements, ledger postings or payouts are enabled by this change. Production remains NO-GO.
+
+
+## Post-merge acceptance update — PR #1192 (2 January 2027)
+
+- Merged to canonical main at `962faf7b32fb388c871d32144bc76fa14917484f`.
+- Exact PR head `1a258a0097bd9946825a980c44232b1ade6a6991` passed tenant-query safety (`53250294239`), FMP policy (`53250294241`), frontend build/contracts (`53250294237`), recovery governance (`53250294263`) and documentation integrity (`53250294206`).
+- Canonical-main post-merge workflows also passed: tenant query `53250351887`, FMP `53250351921`, frontend `53250351904`, recovery `53250351866`, documentation `53250351911`.
+- The post-merge corpus scan covered 753 text files, validated 727/727 catalogue entries, checked 1,037 local links with zero unresolved links and zero secret-pattern findings; public validation covered 24 pages and four official destinations.
+- Query payload/hydration reduction is not measured end-to-end latency. Live replica-set/load tests and full ACC provider/API/UI lifecycle remain open.
