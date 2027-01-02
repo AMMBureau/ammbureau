@@ -5,24 +5,26 @@ import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
 
 const INPUT_KEYS = [
   "tenantScope", "actorId", "batchId", "idempotencyKey", "completedAt",
-  "plannedTargets", "outcomes",
+  "plannedTargets", "outcomes", "signal",
 ];
+const REQUIRED_INPUT_KEYS = INPUT_KEYS.filter(key => key !== "signal");
 const DEPENDENCY_KEYS = [
   "connection", "runWithTenant", "AuditLog", "NotificationOutbox", "DemoCleanupReceipt",
 ];
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const MAD_RECEIPT_QUERY_MAX_TIME_MS = 10_000;
 
-function snapshotRecord(value, keys, code) {
+function snapshotRecord(value, keys, code, requiredKeys = keys) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
     const prototype = Object.getPrototypeOf(value);
     if (prototype !== Object.prototype && prototype !== null) throw new Error();
     const ownKeys = Reflect.ownKeys(value);
-    if (ownKeys.length !== keys.length || ownKeys.some(key =>
-      typeof key !== "string" || !keys.includes(key))) throw new Error();
+    if (ownKeys.some(key => typeof key !== "string" || !keys.includes(key)) ||
+        requiredKeys.some(key => !ownKeys.includes(key))) throw new Error();
     const output = Object.create(null);
     for (const key of keys) {
+      if (!ownKeys.includes(key)) continue;
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new Error();
       Object.defineProperty(output, key, { value: descriptor.value, enumerable: true });
@@ -41,14 +43,16 @@ function snapshotRecord(value, keys, code) {
  * tenantScope and actorId must come from authenticated server context.
  */
 export async function recordDemoCleanupReceipt(input, dependencies) {
-  const args = snapshotRecord(input, INPUT_KEYS, "MAD_CLEANUP_RECEIPT_SERVICE_INPUT_INVALID");
+  const args = snapshotRecord(input, INPUT_KEYS, "MAD_CLEANUP_RECEIPT_SERVICE_INPUT_INVALID", REQUIRED_INPUT_KEYS);
   const deps = snapshotRecord(dependencies, DEPENDENCY_KEYS, "MAD_CLEANUP_RECEIPT_SERVICE_DEPENDENCIES_INVALID");
   if (typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
+      (args.signal !== undefined && !(args.signal instanceof AbortSignal)) ||
       typeof deps.DemoCleanupReceipt?.findOne !== "function" ||
       typeof deps.DemoCleanupReceipt?.prototype?.save !== "function") {
     throw new TypeError("MAD_CLEANUP_RECEIPT_SERVICE_ARGUMENTS_INVALID");
   }
 
+  if (args.signal?.aborted) throw args.signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
   const tenantId = normalizeTenantScope(args.tenantScope).tenantId;
   const planFingerprint = computeDemoCleanupPlanFingerprint({
     tenantId,
@@ -85,6 +89,7 @@ async function persistReceipt(receipt, args, deps) {
       mode: "receipt_only_no_cleanup_execution",
     },
     notifications: [],
+    signal: args.signal,
     mutate: async ({ session, tenantId, actorId }) => {
       const filter = { tenantId, idempotencyKey: receipt.idempotencyKey };
       const receiptQuery = deps.DemoCleanupReceipt.findOne(filter);

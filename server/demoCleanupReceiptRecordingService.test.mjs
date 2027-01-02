@@ -106,6 +106,36 @@ function harness({ commitFailure = false } = {}) {
   return { dependencies, receipts, audits, events, queryBounds };
 }
 
+test("rejects a pre-aborted MAD receipt caller before opening a database session", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("request disconnected");
+  controller.abort(abortError);
+  await assert.rejects(
+    () => recordDemoCleanupReceipt(input({ signal: controller.signal }), h.dependencies),
+    error => error === abortError,
+  );
+  assert.deepEqual(h.events, []);
+  assert.equal(h.receipts.length, 0);
+  assert.equal(h.audits.length, 0);
+});
+
+test("rejects invalid MAD receipt cancellation values before opening a database session", async () => {
+  const h = harness();
+  await assert.rejects(
+    () => recordDemoCleanupReceipt(input({ signal: { aborted: false } }), h.dependencies),
+    /MAD_CLEANUP_RECEIPT_SERVICE_ARGUMENTS_INVALID/,
+  );
+  assert.deepEqual(h.events, []);
+});
+
+test("MAD receipt recording remains backward compatible when no caller signal is supplied", async () => {
+  const h = harness();
+  const result = await recordDemoCleanupReceipt(input(), h.dependencies);
+  assert.equal(result.persisted, true);
+  assert.equal(result.cleanupExecuted, false);
+});
+
 test("persists a tenant-scoped immutable receipt and audit in one transaction without executing cleanup", async () => {
   const h = harness();
   const result = await recordDemoCleanupReceipt(input(), h.dependencies);
