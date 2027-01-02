@@ -52,7 +52,7 @@ const NOTICE = Object.freeze({
  */
 export async function transitionDataRightsRequest(input, dependencies) {
   const args = snapshotRecord(input, new Set([
-    "tenantScope", "actorId", "requestId", "expectedVersion", "command", "reason", "now",
+    "tenantScope", "actorId", "requestId", "expectedVersion", "command", "reason", "now", "signal",
   ]), "DATA_RIGHTS_SERVICE_INPUT_INVALID", ["tenantScope", "actorId", "requestId", "expectedVersion", "command", "now"]);
   const deps = snapshotRecord(dependencies, new Set([
     "connection", "runWithTenant", "AuditLog", "NotificationOutbox", "DataRightsRequest", "authorizeDataRightsActor",
@@ -79,6 +79,7 @@ export async function transitionDataRightsRequest(input, dependencies) {
     targetId: args.requestId,
     metadata: { command: args.command, expectedVersion: args.expectedVersion },
     notifications: [],
+    signal: args.signal,
     mutate: async ({ session, tenantId, actorId }) => {
       const requestQuery = deps.DataRightsRequest.findOne({
         _id: args.requestId, tenantId,
