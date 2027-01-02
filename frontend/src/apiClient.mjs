@@ -21,6 +21,7 @@ const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 const DEFAULT_REQUEST_TIMEOUT_MS = 15000;
 const MAX_REQUEST_TIMEOUT_MS = 120000;
 const MAX_JSON_BODY_CHARS = 1_000_000;
+const MAX_JSON_RESPONSE_BYTES = 1_000_000;
 const MAX_JSON_BODY_NODES = 20_000;
 const MAX_JSON_BODY_DEPTH = 32;
 
@@ -164,6 +165,50 @@ function serializeJsonBody(value) {
   return serialized;
 }
 
+async function readJsonResponse(response) {
+  const readerFactory = response.body?.getReader;
+  if (typeof readerFactory === "function") {
+    const reader = readerFactory.call(response.body);
+    const decoder = new TextDecoder("utf-8", { fatal: true });
+    let text = "";
+    let bytes = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (!(value instanceof Uint8Array)) {
+          throw new ApiError("The API returned an invalid response stream.", { status: response.status, code: "INVALID_API_RESPONSE" });
+        }
+        bytes += value.byteLength;
+        if (bytes > MAX_JSON_RESPONSE_BYTES) {
+          // Do not await cancellation: a non-cooperative stream must not delay
+          // the bounded failure path.
+          Promise.resolve(reader.cancel()).catch(() => {});
+          throw new ApiError("The API response exceeds the supported size limit.", { status: response.status, code: "API_RESPONSE_TOO_LARGE" });
+        }
+        text += decoder.decode(value, { stream: true });
+      }
+      text += decoder.decode();
+      return JSON.parse(text);
+    } finally {
+      try { reader.releaseLock(); } catch { /* a pending read may retain the lock */ }
+    }
+  }
+
+  // Compatibility for lightweight Fetch adapters that expose json() but no
+  // ReadableStream. Native browser Fetch responses use the bounded stream path.
+  const payload = await response.json();
+  let serialized;
+  try { serialized = JSON.stringify(payload); }
+  catch {
+    throw new ApiError("The API returned invalid JSON data.", { status: response.status, code: "INVALID_API_RESPONSE" });
+  }
+  if (typeof serialized !== "string" || new TextEncoder().encode(serialized).byteLength > MAX_JSON_RESPONSE_BYTES) {
+    throw new ApiError("The API response exceeds the supported size limit.", { status: response.status, code: "API_RESPONSE_TOO_LARGE" });
+  }
+  return payload;
+}
+
 function normalizeHeaders(input) {
   if (input == null) return {};
   try {
@@ -293,7 +338,7 @@ export function createApiClient(options = {}) {
           const contentType = response.headers?.get?.("content-type") ?? "";
           let payload = null;
           if (contentType.toLowerCase().includes("application/json")) {
-            try { payload = await response.json(); }
+            try { payload = await readJsonResponse(response); }
             catch (error) {
               if (deadline.didTimeout()) throw new ApiError("The API response timed out while being read. Please try again.", { code: "API_TIMEOUT" });
               if (signal?.aborted) throw error;
