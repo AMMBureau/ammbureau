@@ -81,6 +81,7 @@ function harness() {
       assert.equal(args.version, 4);
       assert.equal(args.sha256, digest);
       assert.equal(args.session, session);
+      assert.ok(args.signal instanceof AbortSignal);
       events.push("evidence:verify");
       return {
         tenantId, evidenceRef: "statement-1", version: 4, sha256: digest,
@@ -189,4 +190,38 @@ test("rejects malformed or accessor-backed requests before opening a session", a
   await assert.rejects(() => recordFmpContributionReconciliation(accessor, h.dependencies), /FMP_ACC_RECONCILIATION_RECORD_INPUT_INVALID/);
   assert.equal(calls, 0);
   assert.equal(h.events.length, 0);
+});
+
+
+test("bounds statement-evidence verification, aborts the adapter and rolls back on timeout", async () => {
+  const h = harness();
+  h.dependencies.evidenceVerifierTimeoutMs = 5;
+  let aborted = false;
+  h.dependencies.verifyStatementEvidence = ({ signal }) => new Promise((resolve, reject) => {
+    signal.addEventListener("abort", () => {
+      aborted = true;
+      reject(signal.reason);
+    }, { once: true });
+  });
+  await assert.rejects(
+    () => recordFmpContributionReconciliation(input(), h.dependencies),
+    /FMP_ACC_EVIDENCE_VERIFIER_TIMEOUT/,
+  );
+  assert.equal(aborted, true);
+  assert.equal(h.decisions.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("rejects invalid evidence-verifier deadlines before opening a transaction", async () => {
+  for (const timeout of [0, -1, 30_001, 1.5, NaN]) {
+    const h = harness();
+    h.dependencies.evidenceVerifierTimeoutMs = timeout;
+    await assert.rejects(
+      () => recordFmpContributionReconciliation(input(), h.dependencies),
+      /FMP_ACC_RECONCILIATION_RECORD_ARGUMENTS_INVALID/,
+    );
+    assert.equal(h.events.length, 0);
+  }
 });

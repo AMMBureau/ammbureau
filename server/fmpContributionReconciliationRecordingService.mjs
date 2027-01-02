@@ -4,23 +4,50 @@ import { assertContributionReconciliation } from "./fmpContributionIntakePolicy.
 import { normalizeTenantScope } from "./tenantScope.mjs";
 
 const INPUT_KEYS = ["tenantScope", "actorId", "contributionId", "evidenceRef", "evidenceVersion", "evidenceSha256", "idempotencyKey"];
-const DEPENDENCY_KEYS = ["connection", "runWithTenant", "AuditLog", "NotificationOutbox", "FmpContributionRecord", "FmpContributionReconciliationDecision", "verifyStatementEvidence"];
+const DEPENDENCY_KEYS = ["connection", "runWithTenant", "AuditLog", "NotificationOutbox", "FmpContributionRecord", "FmpContributionReconciliationDecision", "verifyStatementEvidence", "evidenceVerifierTimeoutMs"];
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const IDEMPOTENCY = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,179}$/;
 const SHA256 = /^[a-f0-9]{64}$/;
+const DEFAULT_EVIDENCE_VERIFIER_TIMEOUT_MS = 10_000;
+const MAX_EVIDENCE_VERIFIER_TIMEOUT_MS = 30_000;
+
+async function runVerifierWithDeadline(verifier, context, timeoutMs) {
+  const controller = new AbortController();
+  const timeoutError = new Error("FMP_ACC_EVIDENCE_VERIFIER_TIMEOUT");
+  let timedOut = false;
+  let timer;
+  const operation = Promise.resolve().then(() => verifier({ ...context, signal: controller.signal }));
+  const deadline = new Promise((resolve, reject) => {
+    timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort(timeoutError);
+      reject(timeoutError);
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([operation, deadline]);
+  } catch (error) {
+    if (timedOut) throw timeoutError;
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 // Financial acceptance remains disabled until provider and jurisdiction gates pass.
 
-function snapshot(value, keys, code) {
+function snapshot(value, keys, code, optionalKeys = []) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
     const prototype = Object.getPrototypeOf(value);
     if (prototype !== Object.prototype && prototype !== null) throw new Error();
     const ownKeys = Reflect.ownKeys(value);
-    if (ownKeys.length !== keys.length || ownKeys.some(key => typeof key !== "string" || !keys.includes(key))) throw new Error();
+    const requiredKeys = keys.filter(key => !optionalKeys.includes(key));
+    if (ownKeys.some(key => typeof key !== "string" || !keys.includes(key)) ||
+        requiredKeys.some(key => !ownKeys.includes(key))) throw new Error();
     const output = Object.create(null);
-    for (const key of keys) {
+    for (const key of ownKeys) {
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new Error();
       output[key] = descriptor.value;
@@ -40,7 +67,7 @@ function snapshot(value, keys, code) {
  */
 export async function recordFmpContributionReconciliation(input, dependencies) {
   const args = snapshot(input, INPUT_KEYS, "FMP_ACC_RECONCILIATION_RECORD_INPUT_INVALID");
-  const deps = snapshot(dependencies, DEPENDENCY_KEYS, "FMP_ACC_RECONCILIATION_RECORD_DEPENDENCIES_INVALID");
+  const deps = snapshot(dependencies, DEPENDENCY_KEYS, "FMP_ACC_RECONCILIATION_RECORD_DEPENDENCIES_INVALID", ["evidenceVerifierTimeoutMs"]);
   if (typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
       typeof args.contributionId !== "string" || !IDENTIFIER.test(args.contributionId) ||
       typeof args.evidenceRef !== "string" || !IDENTIFIER.test(args.evidenceRef) ||
@@ -48,12 +75,16 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
       typeof args.evidenceSha256 !== "string" || !SHA256.test(args.evidenceSha256) ||
       typeof args.idempotencyKey !== "string" || !IDEMPOTENCY.test(args.idempotencyKey) ||
       typeof deps.verifyStatementEvidence !== "function" ||
+      (deps.evidenceVerifierTimeoutMs !== undefined &&
+        (!Number.isSafeInteger(deps.evidenceVerifierTimeoutMs) || deps.evidenceVerifierTimeoutMs < 1 ||
+          deps.evidenceVerifierTimeoutMs > MAX_EVIDENCE_VERIFIER_TIMEOUT_MS)) ||
       typeof deps.FmpContributionRecord?.findOne !== "function" ||
       typeof deps.FmpContributionReconciliationDecision?.findOne !== "function" ||
       typeof deps.FmpContributionReconciliationDecision !== "function") {
     throw new TypeError("FMP_ACC_RECONCILIATION_RECORD_ARGUMENTS_INVALID");
   }
   const scope = normalizeTenantScope(args.tenantScope);
+  const evidenceVerifierTimeoutMs = deps.evidenceVerifierTimeoutMs ?? DEFAULT_EVIDENCE_VERIFIER_TIMEOUT_MS;
   const canonicalRequest = {
     tenantId: scope.tenantId,
     contributionId: args.contributionId,
@@ -139,13 +170,13 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
       if (!OBJECT_ID.test(recordedBy)) throw new Error("FMP_ACC_INTAKE_ACTOR_INVALID");
       if (recordedBy === actorId) throw new Error("FMP_ACC_INDEPENDENT_RECONCILER_REQUIRED");
 
-      const verifiedEvidence = snapshot(await deps.verifyStatementEvidence(Object.freeze({
+      const verifiedEvidence = snapshot(await runVerifierWithDeadline(deps.verifyStatementEvidence, Object.freeze({
         tenantId,
         evidenceRef: args.evidenceRef,
         version: args.evidenceVersion,
         sha256: args.evidenceSha256,
         session,
-      })), ["tenantId", "evidenceRef", "version", "sha256", "verificationStatus", "currency", "amountMinor", "sourceReference"], "FMP_ACC_VERIFIED_EVIDENCE_INVALID");
+      }), evidenceVerifierTimeoutMs), ["tenantId", "evidenceRef", "version", "sha256", "verificationStatus", "currency", "amountMinor", "sourceReference"], "FMP_ACC_VERIFIED_EVIDENCE_INVALID");
       if (verifiedEvidence.tenantId !== tenantId ||
           verifiedEvidence.evidenceRef !== args.evidenceRef ||
           verifiedEvidence.version !== args.evidenceVersion ||
