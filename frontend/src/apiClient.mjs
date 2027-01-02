@@ -342,6 +342,7 @@ export function createApiClient(options = {}) {
             catch (error) {
               if (deadline.didTimeout()) throw new ApiError("The API response timed out while being read. Please try again.", { code: "API_TIMEOUT" });
               if (signal?.aborted) throw error;
+              if (error instanceof ApiError) throw error;
               throw new ApiError("The API returned invalid JSON.", { status: response.status, code: "INVALID_API_RESPONSE" });
             }
           }
