@@ -1,3 +1,15 @@
+## Round889 — FMP agreement lifecycle caller cancellation — 2 January 2027
+
+PR #1256 merged as `a6f97bc6028ecc158a372d02503043c1645cce60`. The agreement lifecycle service accepts an optional native AbortSignal, rejects malformed/pre-aborted signals before session acquisition, propagates caller cancellation to authorization/governance/signature/evidence/activation verifiers, and checks cancellation after each verifier, the bounded tenant-scoped agreement lookup and compare-and-set. Cancellation during CAS rolls back agreement state and skips audit success.
+
+Exact-head FMP policy suite passed 141/141; frontend build, tenant isolation/privacy, recovery documentation and Round118/Round123 checks passed. All five canonical-main post-merge checks passed. This is cooperative service-level cancellation, not hard interruption of an in-flight MongoDB command, complete ingress-to-response deadline, or measured p50/p95/p99 latency.
+
+The service remains an injected lifecycle foundation and does not sign agreements, provide legal approval, accept contributions, post journals, create entitlements or initiate payouts. Frontend authenticated journeys, complete backend runtime, all FMP lifecycle stages, all 97 security requirements, human semantic/legal/privacy review and historical source recovery remain open. Main branch protection remains disabled. Production remains NO-GO.
+
+See [Round889](./ROUND889_FMP_AGREEMENT_LIFECYCLE_CALLER_CANCELLATION_2027-01-02.md).
+
+---
+
 ## Round888 — ACC reconciliation cancellation checkpoints — 2 January 2027
 
 PR #1253 merged as `854c19e8045d2466def0c52e9ea47e0da2690cf2`. The ACC reconciliation recorder now checks the shared tenant-mutation AbortSignal before and after the idempotency lookup and contribution lookup, before/after statement-evidence verification, and after decision persistence. Two regression tests prove that cancellation after either lookup prevents later evidence verification and rolls back the decision/audit transaction.
