@@ -37,15 +37,17 @@ async function runVerifierWithDeadline(verifier, context, timeoutMs) {
 
 // Financial acceptance remains disabled until provider and jurisdiction gates pass.
 
-function snapshot(value, keys, code) {
+function snapshot(value, keys, code, optionalKeys = []) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
     const prototype = Object.getPrototypeOf(value);
     if (prototype !== Object.prototype && prototype !== null) throw new Error();
     const ownKeys = Reflect.ownKeys(value);
-    if (ownKeys.length !== keys.length || ownKeys.some(key => typeof key !== "string" || !keys.includes(key))) throw new Error();
+    const requiredKeys = keys.filter(key => !optionalKeys.includes(key));
+    if (ownKeys.some(key => typeof key !== "string" || !keys.includes(key)) ||
+        requiredKeys.some(key => !ownKeys.includes(key))) throw new Error();
     const output = Object.create(null);
-    for (const key of keys) {
+    for (const key of ownKeys) {
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new Error();
       output[key] = descriptor.value;
@@ -65,7 +67,7 @@ function snapshot(value, keys, code) {
  */
 export async function recordFmpContributionReconciliation(input, dependencies) {
   const args = snapshot(input, INPUT_KEYS, "FMP_ACC_RECONCILIATION_RECORD_INPUT_INVALID");
-  const deps = snapshot(dependencies, DEPENDENCY_KEYS, "FMP_ACC_RECONCILIATION_RECORD_DEPENDENCIES_INVALID");
+  const deps = snapshot(dependencies, DEPENDENCY_KEYS, "FMP_ACC_RECONCILIATION_RECORD_DEPENDENCIES_INVALID", ["evidenceVerifierTimeoutMs"]);
   if (typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
       typeof args.contributionId !== "string" || !IDENTIFIER.test(args.contributionId) ||
       typeof args.evidenceRef !== "string" || !IDENTIFIER.test(args.evidenceRef) ||
