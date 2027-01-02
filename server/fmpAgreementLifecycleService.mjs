@@ -3,7 +3,7 @@ import { normalizeTenantScope } from "./tenantScope.mjs";
 import { assertFmpAgreementTransition } from "./fmpAgreementTransitionPolicy.mjs";
 
 const INPUT_KEYS = [
-  "tenantScope", "actorId", "agreementId", "expectedVersion", "toState",
+  "tenantScope", "actorId", "agreementId", "expectedVersion", "toState", "signal",
   "governanceDecisionId", "counterpartySignatureRef", "evidenceRef", "reasonCode",
 ];
 const DEPENDENCY_KEYS = [
@@ -15,11 +15,15 @@ const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const DEFAULT_VERIFIER_TIMEOUT_MS = 10_000;
 const MAX_VERIFIER_TIMEOUT_MS = 30_000;
 
-async function runVerifierWithDeadline(verifier, context, timeoutMs) {
+async function runVerifierWithDeadline(verifier, context, timeoutMs, callerSignal) {
   const controller = new AbortController();
   const timeoutError = new Error("FMP_AGREEMENT_VERIFIER_TIMEOUT");
   let timedOut = false;
   let timer;
+  let removeCallerAbort = () => {};
+  if (callerSignal?.aborted) {
+    throw callerSignal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+  }
   const operation = Promise.resolve().then(() => verifier({ ...context, signal: controller.signal }));
   const deadline = new Promise((resolve, reject) => {
     timer = setTimeout(() => {
@@ -28,16 +32,34 @@ async function runVerifierWithDeadline(verifier, context, timeoutMs) {
       reject(timeoutError);
     }, timeoutMs);
   });
+  const callerAbort = new Promise((resolve, reject) => {
+    if (!callerSignal) return;
+    const onAbort = () => {
+      const reason = callerSignal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+      controller.abort(reason);
+      reject(reason);
+    };
+    callerSignal.addEventListener("abort", onAbort, { once: true });
+    removeCallerAbort = () => callerSignal.removeEventListener("abort", onAbort);
+    if (callerSignal.aborted) onAbort();
+  });
   try {
-    return await Promise.race([operation, deadline]);
+    return await Promise.race([operation, deadline, callerAbort]);
   } catch (error) {
     if (timedOut) throw timeoutError;
     throw error;
   } finally {
     clearTimeout(timer);
+    removeCallerAbort();
   }
 }
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
+
+function throwIfAborted(signal) {
+  if (signal?.aborted) {
+    throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+  }
+}
 
 function snapshotRecord(value, allowed, required, code) {
   try {
@@ -97,6 +119,7 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
       typeof deps.verifyCounterpartySignature !== "function" ||
       typeof deps.verifyEvidenceReference !== "function" ||
       typeof deps.assertAgreementActivationEligible !== "function" ||
+      (args.signal !== undefined && !(typeof AbortSignal !== "undefined" && args.signal instanceof AbortSignal)) ||
       (deps.verifierTimeoutMs !== undefined &&
         (!Number.isSafeInteger(deps.verifierTimeoutMs) || deps.verifierTimeoutMs < 1 ||
           deps.verifierTimeoutMs > MAX_VERIFIER_TIMEOUT_MS))) {
@@ -113,6 +136,7 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
     throw new TypeError("FMP_AGREEMENT_SIGNATURE_STATE_INVALID");
   }
 
+  throwIfAborted(args.signal);
   const scope = normalizeTenantScope(args.tenantScope);
   const verifierTimeoutMs = deps.verifierTimeoutMs ?? DEFAULT_VERIFIER_TIMEOUT_MS;
 
@@ -133,17 +157,22 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
       outcome: "transition_applied_or_rejected",
     },
     notifications: [],
-    mutate: async ({ session, tenantId, actorId }) => {
+    signal: args.signal,
+    mutate: async ({ session, tenantId, actorId, signal }) => {
+      throwIfAborted(signal);
       const authorized = await runVerifierWithDeadline(deps.authorizeAgreementTransition, {
         session, tenantId, actorId, agreementId: args.agreementId, toState: args.toState,
-      }, verifierTimeoutMs);
+      }, verifierTimeoutMs, signal);
+      throwIfAborted(signal);
       if (authorized !== true) throw new Error("FMP_AGREEMENT_NOT_AUTHORIZED");
 
       const query = deps.FmpAgreement.findOne({ tenantId, agreementId: args.agreementId });
       if (!query || typeof query.maxTimeMS !== "function" || typeof query.session !== "function") {
         throw new TypeError("FMP_AGREEMENT_QUERY_INVALID");
       }
+      throwIfAborted(signal);
       const current = await query.maxTimeMS(10_000).session(session);
+      throwIfAborted(signal);
       if (!current) throw new Error("FMP_AGREEMENT_NOT_FOUND");
       if (String(current.tenantId) !== tenantId || String(current.agreementId) !== args.agreementId ||
           current.partnerId === undefined || current.partnerId === null) {
@@ -170,21 +199,21 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
         const valid = await runVerifierWithDeadline(deps.verifyGovernanceDecision, {
           session, tenantId, agreementId: transition.agreementId,
           decisionId: transition.governanceDecisionId, actorId, toState: transition.toState,
-        }, verifierTimeoutMs);
+        }, verifierTimeoutMs, signal);\n        throwIfAborted(signal);
         if (valid !== true) throw new Error("FMP_AGREEMENT_GOVERNANCE_DECISION_UNVERIFIED");
       }
       if (transition.counterpartySignatureRef !== null) {
         const valid = await runVerifierWithDeadline(deps.verifyCounterpartySignature, {
           session, tenantId, agreementId: transition.agreementId,
           signatureRef: transition.counterpartySignatureRef, partnerId: transition.partnerId,
-        }, verifierTimeoutMs);
+        }, verifierTimeoutMs, signal);\n        throwIfAborted(signal);
         if (valid !== true) throw new Error("FMP_AGREEMENT_COUNTERPARTY_SIGNATURE_UNVERIFIED");
       }
       if (transition.evidenceRef !== null) {
         const valid = await runVerifierWithDeadline(deps.verifyEvidenceReference, {
           session, tenantId, agreementId: transition.agreementId,
           evidenceRef: transition.evidenceRef, partnerId: transition.partnerId,
-        }, verifierTimeoutMs);
+        }, verifierTimeoutMs, signal);\n        throwIfAborted(signal);
         if (valid !== true) throw new Error("FMP_AGREEMENT_EVIDENCE_UNVERIFIED");
       }
       if (transition.toState === "active") {
@@ -192,11 +221,11 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
           session, tenantId, agreementId: transition.agreementId,
           partnerId: transition.partnerId, governanceDecisionId: transition.governanceDecisionId,
           evidenceRef: transition.evidenceRef,
-        }, verifierTimeoutMs);
+        }, verifierTimeoutMs, signal);\n        throwIfAborted(signal);
         if (eligible !== true) throw new Error("FMP_AGREEMENT_ACTIVATION_GATE_BLOCKED");
       }
 
-      const now = new Date();
+      throwIfAborted(signal);\n      const now = new Date();
       const set = {
         state: transition.toState,
         updatedAt: now,
@@ -223,6 +252,7 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
         maxTimeMS: 10_000,
         session,
       });
+      throwIfAborted(signal);
       if (!updated) throw new Error("FMP_AGREEMENT_VERSION_CONFLICT");
       if (updated.state !== transition.toState || updated.version !== transition.expectedVersion + 1) {
         throw new Error("FMP_AGREEMENT_CAS_RESULT_INVALID");
