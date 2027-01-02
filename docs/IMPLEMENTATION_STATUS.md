@@ -1,3 +1,13 @@
+## Round881 — parallel responsiveness and data-rights cancellation — 2 January 2027
+
+PR #1235 merged as `6be16a19d4f63d2c1972c979b8f131df5ffdea51`: data-rights transitions pass caller AbortSignal to actor authorization and stop after cancellation detected during request load or authorization, before later persistence/outbox work. Exact-head tenant-query, audit/data-rights, frontend and recovery checks passed; canonical-main post-merge runs 53305081997, 53305082007, 53305082060 and 53305082092 passed. Cancellation remains cooperative and does not interrupt non-cooperative database/authorization operations.
+
+PR #1236 merged as `423f918e6220e09c6a270e54762ce3d0ae5d316c`: short-landscape expanded country results now use a legacy `45vh` fallback and feature-enhanced `45dvh` sizing. Exact-head navigation/build/recovery checks and canonical-main frontend/recovery runs 53305302724 and 53305302762 passed. This is a targeted CSS compatibility fix, not physical-device or full responsive acceptance.
+
+Round880 remains the latest completed whole-corpus scan (767 files; 741/741 catalogue entries; 1,085 local links; zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated). Round881 documentation updates require a new exact-head scan. Human semantic/legal/privacy review remains open. Production remains NO-GO.
+
+See [Round881](./ROUND881_PARALLEL_RESPONSIVENESS_AND_DATA_RIGHTS_CHECKPOINT_2027-01-02.md).
+
 ## Round879 — MAD receipt caller cancellation — 2 January 2027
 
 PR #1232 merged as `b4c29c01490fd7f78b19b1ecca69eea4382d0613`. MAD cleanup receipt recording now accepts an optional native AbortSignal, rejects pre-aborted callers before database session acquisition and passes caller cancellation to the shared tenant mutation transaction. MAD cleanup inventory/receipt/model guards, tenant query safety, tenant/privacy contracts, frontend build and recovery checks passed on the exact PR head. Receipt recording remains append-only evidence only; destructive cleanup is not implemented. Round879 canonical-main documentation-integrity run 53301170229 passed after this report was present on main: 767 files scanned; 741/741 catalogue entries validated; 1,085 local links checked; zero unresolved links and zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated. Recovery-governance run 53301170292 passed. This is automated integrity/link/pattern evidence, not a human semantic, legal or privacy review. Main remains unprotected; all 97 security requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.

@@ -1,3 +1,13 @@
+## Round881 — parallel responsiveness and data-rights cancellation — 2 January 2027
+
+PR #1235 merged data-rights cancellation checkpoints in `server/dataRightsRequestService.mjs`: cancellation is forwarded to the authorization dependency and checked after request load, authorization and request save, preventing subsequent work after cancellation is observed. Exact-head tenant query safety, audit/data-rights tests, frontend build/tests and all recovery-governance jobs passed; canonical-main post-merge checks passed. This is cooperative service-level cancellation only.
+
+PR #1236 merged the short-landscape `45vh` country-list fallback with `45dvh` enhancement and regression contracts. Exact-head navigation, frontend build/tests and recovery governance passed; post-merge frontend and recovery workflows passed.
+
+Latest completed corpus baseline before Round881 docs updates: Round880, 767 documentation files, 741/741 catalogue entries, 1,085 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations. Round881 exact-head docs scan remains pending. Automated checks are not a human semantic/legal/privacy review.
+
+See [Round881](./ROUND881_PARALLEL_RESPONSIVENESS_AND_DATA_RIGHTS_CHECKPOINT_2027-01-02.md).
+
 ## Round879 — MAD receipt cancellation and audit boundary — 2 January 2027
 
 PR #1232 merged as `b4c29c01490fd7f78b19b1ecca69eea4382d0613`. MAD receipt recording accepts caller AbortSignal and passes it to the shared tenant mutation transaction; exact-head MAD cleanup, tenant query safety, tenant/privacy, frontend and recovery checks passed. This remains receipt-only and does not execute cleanup. Round879 canonical-main documentation-integrity run 53301170229 passed after this report was present on main: 767 docs files scanned, 741/741 catalogue entries, 1,085 local links, zero unresolved links and zero high-confidence credential-pattern findings; 24 public pages and four official destinations validated. Recovery-governance run 53301170292 passed. Automated checks do not replace human semantic/legal/privacy review. Human semantic/legal/privacy review remains incomplete.

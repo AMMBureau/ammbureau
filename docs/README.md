@@ -1,6 +1,11 @@
 # AMMB Documentation Library
 
-## Latest Round879 update
+## Latest Round881 update
+
+- Round881 records PR #1235's data-rights caller-cancellation checkpoints and PR #1236's short-landscape viewport fallback, both merged with exact-head and canonical-main checks passing. Cancellation remains cooperative; viewport source-contract tests are not physical-device acceptance. See [Round881](./ROUND881_PARALLEL_RESPONSIVENESS_AND_DATA_RIGHTS_CHECKPOINT_2027-01-02.md).
+- Latest completed whole-corpus scan: Round880 (767 files; 741/741 catalogue entries; 1,085 local links; zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated). Round881 documentation changes require a fresh exact-head corpus scan.
+
+## Previous Round879 update
 
 - Round879 records PR #1232, merged caller-cancellation support for append-only MAD cleanup receipt recording, exact-head validation and remaining parallel release gates. It does not execute destructive cleanup. Round879 canonical-main documentation integrity passed in run [53301170229](https://github.com/AMMBureau/ammbureau/actions/runs/53301170229): 767 files, 741/741 catalogue entries, 1,085 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated. Recovery governance run [53301170292](https://github.com/AMMBureau/ammbureau/actions/runs/53301170292) passed. See [Round879](./ROUND879_MAD_RECEIPT_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
 
@@ -122,7 +127,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **741** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **742** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - Per-file byte sizes are maintained in the searchable catalogue; this aggregate is intentionally omitted until recomputed from the complete current corpus.
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
@@ -158,6 +163,6 @@ Semantic landmarks, labelled controls, keyboard-operable buttons, Escape-key dis
 
 ## Current corpus scan note
 
-Round877 is the latest engineering/documentation pointer checkpoint; the latest full automated corpus-integrity metrics remain Round876 until exact-branch documentation-integrity CI completes. Semantic, legal and privacy review of historical material continues in separately tracked batches.
+Round880 remains the latest completed whole-corpus scan until Round881's documentation PR exact-head CI completes. Automated integrity metrics do not replace human semantic, factual, legal, privacy or security review of historical material and archives.
 
 Round875 post-merge ACC intake evidence is recorded above; the complete corpus scan remains the automated integrity baseline, not a substitute for ongoing human semantic review.
