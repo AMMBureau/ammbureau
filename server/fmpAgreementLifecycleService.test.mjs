@@ -307,6 +307,16 @@ test("rejects a pre-aborted agreement transition before opening a database sessi
   assert.deepEqual(h.events, []);
 });
 
+test("rejects a malformed caller AbortSignal before opening a database session", async () => {
+  const h = harness();
+  await assert.rejects(
+    () => transitionFmpAgreementLifecycle(input({ signal: { aborted: false } }), h.deps),
+    /FMP_AGREEMENT_LIFECYCLE_ARGUMENTS_INVALID/,
+  );
+  assert.equal(h.sessions, 0);
+  assert.deepEqual(h.events, []);
+});
+
 test("caller cancellation aborts the verifier and stops before agreement loading", async () => {
   const h = harness();
   const controller = new AbortController();
