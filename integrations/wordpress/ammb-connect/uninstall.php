@@ -12,23 +12,23 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 if ( is_multisite() ) {
-	$offset = 0;
-	$batch  = 100;
+	$ammb_connect_offset = 0;
+	$ammb_connect_batch  = 100;
 
 	// Process bounded batches so large networks are not loaded into memory at once.
 	do {
-		$site_ids = get_sites(
+		$ammb_connect_site_ids = get_sites(
 			array(
 				'fields'  => 'ids',
-				'number'  => $batch,
-				'offset'  => $offset,
+				'number'  => $ammb_connect_batch,
+				'offset'  => $ammb_connect_offset,
 				'orderby' => 'ID',
 				'order'   => 'ASC',
 			)
 		);
 
-		foreach ( $site_ids as $site_id ) {
-			switch_to_blog( (int) $site_id );
+		foreach ( $ammb_connect_site_ids as $ammb_connect_site_id ) {
+			switch_to_blog( (int) $ammb_connect_site_id );
 			try {
 				delete_option( 'ammb_connect_settings' );
 			} finally {
@@ -36,9 +36,9 @@ if ( is_multisite() ) {
 			}
 		}
 
-		$count  = count( $site_ids );
-		$offset = $offset + $count;
-	} while ( $batch === $count );
+		$ammb_connect_count  = count( $ammb_connect_site_ids );
+		$ammb_connect_offset = $ammb_connect_offset + $ammb_connect_count;
+	} while ( $ammb_connect_batch === $ammb_connect_count );
 } else {
 	delete_option( 'ammb_connect_settings' );
 }
