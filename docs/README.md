@@ -1,5 +1,11 @@
 # AMMB Documentation Library
 
+## Latest Round872 update
+
+- PR #1213 merged the ACC statement-evidence verifier deadline and cancellation guard; PR #1212 merged the Round871 current-main documentation and semantic audit reconciliation. Exact-head and post-merge tenant-query, frontend, recovery and documentation checks passed as recorded in Round872. The ACC evidence adapter must honor AbortSignal; live funding remains disabled and full financial lifecycle acceptance is outstanding.
+
+## Previous Round871 update
+
 ## Latest Round871 update
 
 - Round871 reconciles canonical main `fd40fea58a595fcad9f00afe67eab10075197beb`, the exact-main passing documentation-integrity and recovery-governance workflows, the 1,238-entry tree/758 docs-path inventory, and a high-impact semantic batch. It corrects the implementation-ledger opening, supersedes the older Round869 source baseline, and preserves the incomplete FMP, 97-requirement, historical-recovery and production gates. PR-head corpus validation passed: 759 text files, 733/733 catalogue entries, 1,050 local links, zero unresolved links and zero secret-pattern findings; 24 public pages and four official destinations validated.
