@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { recordFmpContributionReconciliation } from "./fmpContributionReconciliationRecordingService.mjs";
 
+// Executed by the tenant-query-safety workflow alongside tenant/model contracts.
+
 const tenantId = "111111111111111111111111";
 const intakeActor = "aaaaaaaaaaaaaaaaaaaaaaaa";
 const reviewer = "bbbbbbbbbbbbbbbbbbbbbbbb";
