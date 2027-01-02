@@ -143,3 +143,5 @@ Semantic landmarks, labelled controls, keyboard-operable buttons, Escape-key dis
 ## Current corpus scan note
 
 Round875 is the latest automated corpus-integrity checkpoint; semantic, legal and privacy review of historical material continues in separately tracked batches.
+
+Round875 post-merge ACC intake evidence is recorded above; the complete corpus scan remains the automated integrity baseline, not a substitute for ongoing human semantic review.
