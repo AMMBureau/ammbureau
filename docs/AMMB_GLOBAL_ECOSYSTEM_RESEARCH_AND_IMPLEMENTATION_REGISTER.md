@@ -6,10 +6,9 @@
 
 This register is a programme baseline, not a declaration that every market has been researched, every legal question has been answered, or every feature is production-ready. Update the evidence, jurisdiction, owner, source date, review date, and implementation status as work progresses.
 
-## Latest engineering checkpoint — Round876 — 2 January 2027
+## Latest engineering checkpoint — Round877 — 2 January 2027
 
-PR #1225 and PR #1226 are merged; current main is `ab8ece9cca7037e92524f01cac46d82c49ed7f1f`. The responsive shell uses dynamic viewport sizing where supported. The data-rights transition service now propagates optional caller cancellation through the shared tenant transaction, with rollback tests and tenant-query CI coverage. This does not establish physical-device acceptance, complete request/database/commit deadlines, live data-rights execution or production runtime. The latest automated docs corpus baseline remains Round875 (737/737 catalogue entries, 763 docs files, 1,069 local links, zero unresolved links and zero high-confidence credential-pattern findings); rerun after Round876 documentation is merged. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO. See [Round876](./ROUND876_RESPONSIVE_DATA_RIGHTS_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
-
+PR #1228 is merged as `3040fa61e624dec188c69d93eb1e92ef4422c53a`. It repairs the source/documentation mismatch in Round876 by loading feature-detected dynamic viewport sizing for the app shell, fixed drawer and country-results viewport while preserving legacy fallbacks. Exact-head frontend, navigation and recovery checks and post-merge frontend and recovery checks passed. The updated root status pointers and documentation catalogue are in the Round877 documentation PR; a fresh corpus-integrity scan is pending. This does not establish authenticated product journeys, physical-device acceptance, complete backend deadlines or production readiness. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO. See [Round877](./ROUND877_CANONICAL_MAIN_RESPONSIVE_CORRECTION_AND_DOC_RECONCILIATION_2027-01-02.md).
 
 ## 1. Global research scope
 

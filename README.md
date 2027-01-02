@@ -1,9 +1,8 @@
-## Round876 — responsive frontend, data-rights cancellation and parallel engineering checkpoint — 2 January 2027
+## Round877 — canonical-main responsive correction and documentation reconciliation — 2 January 2027
 
-PR #1226 (data-rights caller cancellation) and PR #1225 (dynamic mobile viewport sizing) are merged. Current main is `ab8ece9cca7037e92524f01cac46d82c49ed7f1f`. Data-rights review transitions now propagate optional AbortSignal cancellation into the shared tenant transaction, with pre-abort/session and rollback/no-audit regressions. The mobile app shell and drawer now use `100dvh` where supported, retaining `100vh` fallback. Exact-head data-rights tenant, audit/privacy, frontend and recovery checks passed; exact-head responsive frontend, navigation and recovery checks passed. Browser/device acceptance and full HTTP/database/commit deadlines remain open. Production remains NO-GO.
+PR #1228 is merged to canonical main as `3040fa61e624dec188c69d93eb1e92ef4422c53a`. It fixes the Round876 source/documentation mismatch: the app entry point now loads feature-detected `100dvh` sizing for the app shell, fixed mobile drawer and nested country-results viewport, while preserving `100vh` fallbacks. Exact PR-head frontend, navigation and recovery checks passed; post-merge frontend and recovery checks passed. The root/docs status pointers and portal catalogue are being reconciled in this documentation checkpoint. A fresh corpus-integrity scan is pending and must not be inferred from Round876 metrics. Authenticated product journeys, physical-device/browser acceptance and full backend request/deadline handling remain open. All 97 security requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.
 
-See [Round876](docs/ROUND876_RESPONSIVE_DATA_RIGHTS_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
-
+See [Round877](docs/ROUND877_CANONICAL_MAIN_RESPONSIVE_CORRECTION_AND_DOC_RECONCILIATION_2027-01-02.md).
 ---
 
 ## Round875 — tenant-transaction cancellation and ecosystem checkpoint — 2 January 2027

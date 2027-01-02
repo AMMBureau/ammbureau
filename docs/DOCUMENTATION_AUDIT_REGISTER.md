@@ -1,9 +1,6 @@
-## Round876 responsive frontend, data-rights cancellation and parallel engineering addendum — 2 January 2027
+## Round877 — responsive correction and documentation pointer reconciliation — 2 January 2027
 
-PR #1226 (data-rights caller cancellation) and PR #1225 (dynamic mobile viewport sizing) are merged. Current main is `ab8ece9cca7037e92524f01cac46d82c49ed7f1f`. Data-rights review transitions now propagate optional AbortSignal cancellation into the shared tenant transaction, with pre-abort/session and rollback/no-audit regressions. The mobile app shell and drawer now use `100dvh` where supported, retaining `100vh` fallback. Exact-head data-rights tenant, audit/privacy, frontend and recovery checks passed; exact-head responsive frontend, navigation and recovery checks passed. Browser/device acceptance and full HTTP/database/commit deadlines remain open. Production remains NO-GO.
-
-See [Round876](ROUND876_RESPONSIVE_DATA_RIGHTS_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
-
+PR #1228 merged as `3040fa61e624dec188c69d93eb1e92ef4422c53a`. Source inspection found and corrected the mismatch between Round876's dynamic viewport claim and the actual frontend entry point: `responsive-viewport.css` is now imported and feature-detects `100dvh` for the app shell, fixed drawer and country-results panel while preserving fallbacks. Exact-head frontend/navigation/recovery checks and post-merge frontend/recovery checks passed. Root status pointers and portal catalogue are being updated in this PR. Re-run documentation-integrity CI on the exact updated corpus; Round876 scan metrics are historical, not evidence for this revision. Semantic/legal/privacy review of all historical docs remains open. See [Round877](./ROUND877_CANONICAL_MAIN_RESPONSIVE_CORRECTION_AND_DOC_RECONCILIATION_2027-01-02.md).
 ---
 
 ## Round875 ACC intake post-merge semantic addendum — 2 January 2027

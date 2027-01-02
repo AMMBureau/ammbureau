@@ -1,8 +1,12 @@
 # AMMB Documentation Library
 
-## Latest Round876 update
+## Latest Round877 update
 
-- Round876 records PR #1226's data-rights caller-cancellation and rollback tests plus PR #1225's dynamic mobile viewport correction. Both are merged; current main is `ab8ece9cca7037e92524f01cac46d82c49ed7f1f`. Exact-head tenant-query, audit/data-rights, frontend, navigation and recovery checks passed. The Round875 unchanged-corpus baseline validated 737/737 catalogue entries, 763 docs files, 1,069 local links, zero unresolved links and zero high-confidence credential-pattern findings; re-run documentation integrity after this report is merged. Browser/device and full request/runtime acceptance remain open. See [Round876](./ROUND876_RESPONSIVE_DATA_RIGHTS_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+- Round877 records PR #1228's merged correction to the frontend dynamic viewport implementation and reconciles stale Round876 pointers. The app shell, fixed drawer and nested country-results viewport now receive feature-detected `100dvh` sizing with legacy fallbacks. Exact-head frontend, navigation and recovery checks passed; post-merge frontend and recovery checks passed. A fresh post-merge corpus scan is pending; prior scan metrics remain historical. Authenticated product journeys, browser/device and full backend request/runtime acceptance remain open. See [Round877](./ROUND877_CANONICAL_MAIN_RESPONSIVE_CORRECTION_AND_DOC_RECONCILIATION_2027-01-02.md).
+
+## Previous Round876 update
+
+- Round876 records PR #1226's data-rights caller-cancellation and rollback tests plus PR #1225's dynamic mobile viewport correction.
 
 ## Previous Round875 update
 
@@ -110,7 +114,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **738** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **739** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - Per-file byte sizes are maintained in the searchable catalogue; this aggregate is intentionally omitted until recomputed from the complete current corpus.
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
@@ -146,6 +150,6 @@ Semantic landmarks, labelled controls, keyboard-operable buttons, Escape-key dis
 
 ## Current corpus scan note
 
-Round875 is the latest automated corpus-integrity checkpoint; semantic, legal and privacy review of historical material continues in separately tracked batches.
+Round877 is the latest engineering/documentation pointer checkpoint; the latest full automated corpus-integrity metrics remain Round876 until exact-branch documentation-integrity CI completes. Semantic, legal and privacy review of historical material continues in separately tracked batches.
 
 Round875 post-merge ACC intake evidence is recorded above; the complete corpus scan remains the automated integrity baseline, not a substitute for ongoing human semantic review.
