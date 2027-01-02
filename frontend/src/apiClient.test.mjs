@@ -2,6 +2,20 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { ApiError, createApiClient } from "./apiClient.mjs";
 
+function streamingJsonResponse(payload, { status = 200, contentType = "application/json", chunkSize = 1024 } = {}) {
+  const bytes = new TextEncoder().encode(JSON.stringify(payload));
+  const chunks = [];
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) chunks.push(bytes.slice(offset, offset + chunkSize));
+  return {
+    status,
+    ok: status >= 200 && status < 300,
+    headers: { get: (name) => name.toLowerCase() === "content-type" ? contentType : null },
+    body: new ReadableStream({
+      start(controller) { for (const chunk of chunks) controller.enqueue(chunk); controller.close(); },
+    }),
+  };
+}
+
 function jsonResponse(payload, { status = 200, contentType = "application/json" } = {}) {
   return {
     status,
@@ -341,4 +355,66 @@ test("does not start a network request when the caller signal is already aborted
     error => error?.name === "AbortError" && error.code !== "API_TIMEOUT",
   );
   assert.equal(networkCalls, 0);
+});
+
+
+test("reads native JSON response streams incrementally and decodes split UTF-8 safely", async () => {
+  const payload = { member: { displayName: "AMMB — مرحباً" } };
+  const client = createApiClient({ fetchImpl: async () => streamingJsonResponse(payload, { chunkSize: 3 }) });
+  assert.deepEqual(await client.request("/api/member/profile"), payload);
+});
+
+test("rejects oversized streamed JSON responses before buffering the complete body", async () => {
+  let cancelled = false;
+  const bytes = new TextEncoder().encode(JSON.stringify({ data: "x".repeat(1_000_010) }));
+  const client = createApiClient({
+    fetchImpl: async () => ({
+      status: 200,
+      ok: true,
+      headers: { get: () => "application/json" },
+      body: new ReadableStream({
+        pull(controller) {
+          if (!this.sentFirst) {
+            this.sentFirst = true;
+            controller.enqueue(bytes.slice(0, 900_000));
+          } else if (!this.sentSecond) {
+            this.sentSecond = true;
+            controller.enqueue(bytes.slice(900_000));
+          } else {
+            controller.close();
+          }
+        },
+        cancel() { cancelled = true; },
+      }, { highWaterMark: 0 }),
+    }),
+  });
+  await assert.rejects(
+    client.request("/api/member/profile"),
+    error => error instanceof ApiError && error.code === "API_RESPONSE_TOO_LARGE" && error.status === 200,
+  );
+  assert.equal(cancelled, true);
+});
+
+test("rejects malformed UTF-8 in a streamed JSON response", async () => {
+  const client = createApiClient({
+    fetchImpl: async () => ({
+      status: 200,
+      ok: true,
+      headers: { get: () => "application/json" },
+      body: new ReadableStream({ start(controller) { controller.enqueue(new Uint8Array([0xc3, 0x28])); controller.close(); } }),
+    }),
+  });
+  await assert.rejects(client.request("/api/member/profile"), error => error instanceof ApiError && error.code === "INVALID_API_RESPONSE");
+});
+
+test("bounds compatibility-adapter JSON payloads after parsing", async () => {
+  const client = createApiClient({
+    fetchImpl: async () => ({
+      status: 200,
+      ok: true,
+      headers: { get: () => "application/json" },
+      json: async () => ({ data: "x".repeat(1_000_010) }),
+    }),
+  });
+  await assert.rejects(client.request("/api/member/profile"), error => error instanceof ApiError && error.code === "API_RESPONSE_TOO_LARGE");
 });
