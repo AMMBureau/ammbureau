@@ -241,6 +241,50 @@ test("cancels statement-evidence verification when the caller aborts and prevent
   assert.equal(h.events.at(-1), "session:end");
 });
 
+test("caller cancellation after the idempotency lookup stops before contribution lookup", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected after decision lookup");
+  const abortingQuery = {
+    select() { return this; },
+    maxTimeMS() { return this; },
+    session() { return this; },
+    async lean() { controller.abort(abortError); return null; },
+  };
+  h.dependencies.FmpContributionReconciliationDecision.findOne = () => abortingQuery;
+  await assert.rejects(
+    () => recordFmpContributionReconciliation(input({ signal: controller.signal }), h.dependencies),
+    error => error === abortError,
+  );
+  assert.equal(h.events.includes("evidence:verify"), false);
+  assert.equal(h.decisions.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("caller cancellation after contribution lookup stops before evidence verification", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected after contribution lookup");
+  const abortingQuery = {
+    select() { return this; },
+    maxTimeMS() { return this; },
+    session() { return this; },
+    async lean() { controller.abort(abortError); return h.contribution; },
+  };
+  h.dependencies.FmpContributionRecord.findOne = () => abortingQuery;
+  await assert.rejects(
+    () => recordFmpContributionReconciliation(input({ signal: controller.signal }), h.dependencies),
+    error => error === abortError,
+  );
+  assert.equal(h.events.includes("evidence:verify"), false);
+  assert.equal(h.decisions.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.events.at(-1), "session:end");
+});
+
 test("caller cancellation during the decision save aborts the domain and audit transaction", async () => {
   const h = harness();
   const controller = new AbortController();
