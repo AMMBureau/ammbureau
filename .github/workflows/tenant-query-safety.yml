@@ -37,6 +37,8 @@ on:
       - 'server/notificationOutboxLifecyclePolicy.test.mjs'
       - 'server/demoDataCleanupInventoryPolicy.mjs'
       - 'scripts/demo-data-cleanup-inventory-tests.mjs'
+      - 'server/tenantMutationTransaction.mjs'
+      - 'server/tenantMutationTransaction.test.mjs'
       - 'server/fmpContributionReconciliationRecordingService.mjs'
       - 'server/fmpContributionReconciliationRecordingService.test.mjs'
       - 'server/fmpContributionIntakeRecordingService.mjs'
@@ -92,6 +94,8 @@ on:
       - 'server/notificationOutboxLifecyclePolicy.test.mjs'
       - 'server/demoDataCleanupInventoryPolicy.mjs'
       - 'scripts/demo-data-cleanup-inventory-tests.mjs'
+      - 'server/tenantMutationTransaction.mjs'
+      - 'server/tenantMutationTransaction.test.mjs'
       - 'server/fmpContributionReconciliationRecordingService.mjs'
       - 'server/fmpContributionReconciliationRecordingService.test.mjs'
       - 'server/fmpContributionIntakeRecordingService.mjs'
@@ -139,6 +143,7 @@ jobs:
           server/lifecycleQueryUpdatePolicy.test.mjs
           server/notificationOutboxLifecyclePolicy.test.mjs
           scripts/demo-data-cleanup-inventory-tests.mjs
+          server/tenantMutationTransaction.test.mjs
           server/fmpContributionReconciliationRecordingService.test.mjs
           server/fmpContributionIntakeRecordingService.test.mjs
           server/roiShadowSnapshotRecordingService.test.mjs
