@@ -1,5 +1,9 @@
 # AMMB Documentation Library
 
+## Latest Round858 update
+
+- Round858 adds a separate tenant-scoped append-only ACC reconciliation-decision model and transaction-backed service. Decisions bind an immutable contribution claim to an evidence reference, version and SHA-256 digest; require independent reviewer authorization and exact source/currency/amount checks; and preserve the original intake record. Exact-head tests, replica-set acceptance, evidence verifier integration, MAD retention registration and authenticated route composition remain pending. No receipts, entitlements, ledger postings, payable instructions or live transfers are enabled.
+
 ## Latest Round857 update
 
 - Round857 records the ACC intake/reconciliation source boundary and frontend/backend responsiveness reinspection. The first catalogue validation identified a missing entry, then a stale byte size and README inventory count; these catalogue/inventory defects are being corrected before revalidation. Recovery governance passed. The report does not claim whole-corpus human semantic completion or runtime acceptance.
@@ -35,8 +39,8 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **720** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
-- **4.14 MiB** of indexed source content (4335743 bytes, approximately 4,234 KiB).
+- **721** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **4.14 MiB** of indexed source content (4338834 bytes, approximately 4,237 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
 
