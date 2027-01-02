@@ -6,7 +6,15 @@
 
 This register is a programme baseline, not a declaration that every market has been researched, every legal question has been answered, or every feature is production-ready. Update the evidence, jurisdiction, owner, source date, review date, and implementation status as work progresses.
 
-## Latest engineering checkpoint — Round889 — 2 January 2027
+## Latest engineering checkpoint — Round890 — 2 January 2027
+
+PR #1259 merged as `c3df31ee02d2079cb6302c9e16a05e22a67b981a`. The shadow finance journal recorder now accepts caller cancellation, rejects malformed/pre-aborted signals before session acquisition, applies bounded deadlines to authorization and accounting-period verifiers, and checks cancellation after verifier stages, idempotency lookup and journal creation. Cancellation during create rolls back the shadow record and skips audit success. Exact-head FMP policy suite passed 149/149 and all six canonical-main checks passed.
+
+This is shadow-only cooperative cancellation. The 10-second MongoDB idempotency lookup is not forcibly interrupted; non-cooperative read-only verifiers may continue after request rejection. No live posting, partner payable, ROI entitlement, wallet transfer or payout is enabled. Round889 canonical docs scan passed with 775 text files, 749/749 catalogue entries, 1,114 local links, zero unresolved links, zero high-confidence credential-pattern findings, 24 public pages and four official destinations. Human semantic/legal/privacy review remains incomplete.
+
+Continue parallel delivery across frontend authenticated journeys/responsiveness/accessibility, backend request deadlines and measured performance, CP/ACC/AROC/AROCC/ADW, MAC/MAD, Developer Platform, WordPress/WooCommerce, privacy and cross-border controls, agent/Telegram, historical recovery and all 97 security requirements. Main branch protection remains disabled. Production remains NO-GO. See [Round890](./ROUND890_SHADOW_JOURNAL_VERIFIER_DEADLINES_AND_CANCELLATION_2027-01-02.md).
+
+## Previous engineering checkpoint — Round889 — 2 January 2027
 
 PR #1256 merged as `a6f97bc6028ecc158a372d02503043c1645cce60`. FMP agreement lifecycle transitions now accept native caller cancellation, reject pre-aborted/malformed signals before session acquisition, propagate cancellation to all verifier stages, and check cancellation after verifiers, tenant-scoped agreement lookup and compare-and-set. Five new regression cases were added; exact-head FMP tests passed 141/141 and all five canonical-main checks passed.
 
