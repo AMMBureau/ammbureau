@@ -314,3 +314,15 @@ test("rejects oversized, deeply nested and excessively complex JSON before netwo
   );
   assert.equal(networkCalls, 0);
 });
+
+test("rejects non-native abort signals before network access", async () => {
+  let networkCalls = 0;
+  const client = createApiClient({ fetchImpl: async () => { networkCalls += 1; return jsonResponse({}); } });
+  for (const signal of [{ aborted: false }, { aborted: false, addEventListener() {}, removeEventListener() {} }, null]) {
+    await assert.rejects(
+      client.request("/api/member/profile", { signal }),
+      error => error instanceof ApiError && error.code === "INVALID_ABORT_SIGNAL",
+    );
+  }
+  assert.equal(networkCalls, 0);
+});
