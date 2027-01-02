@@ -222,6 +222,9 @@ export function createApiClient(options = {}) {
         throw new ApiError("Request options must be a plain data record.", { code: "INVALID_REQUEST_OPTIONS" });
       }
       const { method = "GET", body, headers, signal, idempotencyKey } = options;
+      if (signal !== undefined && !(typeof AbortSignal !== "undefined" && signal instanceof AbortSignal)) {
+        throw new ApiError("Request signal must be a native AbortSignal.", { code: "INVALID_ABORT_SIGNAL" });
+      }
       const url = validateApiPath(path, basePath);
       if (typeof method !== "string") throw new ApiError("Unsupported API method.", { code: "INVALID_METHOD" });
       const verb = method.toUpperCase();
