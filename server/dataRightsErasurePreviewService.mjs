@@ -121,8 +121,12 @@ export async function createErasurePreview(input, dependencies) {
   const deps = snapshotRecord(dependencies, [
     "connection", "runWithTenant", "AuditLog", "NotificationOutbox",
     "DataRightsRequest", "ErasureLegalHold", "ErasurePlan",
+    "authorizeErasurePreview", "collectErasureInventory", "inventoryTimeoutMs",
+  ], "ERASURE_PREVIEW_DEPENDENCIES_INVALID", [
+    "connection", "runWithTenant", "AuditLog", "NotificationOutbox",
+    "DataRightsRequest", "ErasureLegalHold", "ErasurePlan",
     "authorizeErasurePreview", "collectErasureInventory",
-  ], "ERASURE_PREVIEW_DEPENDENCIES_INVALID");
+  ]);
   if (typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
       typeof args.requestId !== "string" || !OBJECT_ID.test(args.requestId) ||
       typeof deps.DataRightsRequest?.findOne !== "function" ||
