@@ -1,3 +1,10 @@
+## Round878 — erasure-preview caller cancellation — 2 January 2027
+
+PR #1230 merged as `830e2805ad47e8d2e3bec04aea26733742a1d28f`. Optional caller AbortSignal now propagates through the erasure-preview tenant transaction into the trusted inventory collector; caller cancellation aborts the collector signal and prevents plan/audit persistence when the adapter cooperates. Exact-head tenant/privacy, audit/data-rights, frontend and recovery checks passed. This is not a full request/database/commit deadline and does not implement export, erasure, anonymization or retention execution. Latest whole-corpus scan is Round877 (765 files; 739/739 catalogue; 1,077 links; zero unresolved and zero high-confidence secret findings); Round878 is not yet included in a new corpus scan. Main remains unprotected; all 97 security requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.
+
+See [Round878](ROUND878_ERASURE_PREVIEW_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+---
+
 ## Round877 — canonical-main responsive correction and documentation reconciliation — 2 January 2027
 
 PR #1228 is merged to canonical main as `3040fa61e624dec188c69d93eb1e92ef4422c53a`. It fixes the Round876 source/documentation mismatch: the app entry point now loads feature-detected `100dvh` sizing for the app shell, fixed mobile drawer and nested country-results viewport, while preserving `100vh` fallbacks. Exact PR-head frontend, navigation and recovery checks passed; post-merge frontend and recovery checks passed. The exact-branch Round877 documentation-integrity workflow passed: 765 documentation files scanned; 739/739 eligible catalogue entries validated; 1,077 local links checked with zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated. This is automated integrity/link/credential-pattern evidence, not a complete human semantic, legal or privacy review. Authenticated product journeys, physical-device/browser acceptance and full backend request/deadline handling remain open. All 97 security requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.

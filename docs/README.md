@@ -1,5 +1,9 @@
 # AMMB Documentation Library
 
+## Latest Round878 update
+
+- Round878 records PR #1230, merged caller-cancellation propagation through the trusted erasure-preview inventory collector, and exact-head tenant/privacy, audit/data-rights, frontend and recovery checks. Cancellation remains cooperative; privacy execution remains disabled. The latest whole-corpus scan remains the Round877 canonical-main result (765 files, 739/739 catalogue entries, 1,077 local links, zero unresolved links and zero high-confidence secret-pattern findings); Round878 itself has not yet been included in a subsequent whole-corpus scan. See [Round878](./ROUND878_ERASURE_PREVIEW_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+
 ## Latest Round877 update
 
 - Round877 records PR #1228's merged correction to the frontend dynamic viewport implementation and reconciles stale Round876 pointers. The app shell, fixed drawer and nested country-results viewport now receive feature-detected `100dvh` sizing with legacy fallbacks. Exact-head frontend, navigation and recovery checks passed; post-merge frontend and recovery checks passed. The exact-branch Round877 documentation-integrity workflow passed: 765 documentation files scanned; 739/739 eligible catalogue entries validated; 1,077 local links checked with zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated. This is automated integrity/link/credential-pattern evidence, not a complete human semantic, legal or privacy review. Authenticated product journeys, browser/device and full backend request/runtime acceptance remain open. See [Round877](./ROUND877_CANONICAL_MAIN_RESPONSIVE_CORRECTION_AND_DOC_RECONCILIATION_2027-01-02.md).
@@ -114,7 +118,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **739** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **740** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - Per-file byte sizes are maintained in the searchable catalogue; this aggregate is intentionally omitted until recomputed from the complete current corpus.
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.

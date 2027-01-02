@@ -1,3 +1,10 @@
+## Round878 — erasure-preview cancellation and audit boundary — 2 January 2027
+
+PR #1230 merged as `830e2805ad47e8d2e3bec04aea26733742a1d28f`. Caller AbortSignal is propagated through the erasure-preview service into trusted inventory collection; exact-head tenant/privacy, audit/data-rights, frontend and recovery checks passed. The cancellation contract is cooperative and does not establish full request/database/commit deadlines or executable privacy workflows. The latest full corpus evidence is Round877: 765 docs scanned, 739/739 catalogue entries, 1,077 local links, zero unresolved links and zero high-confidence credential-pattern findings; 24 public pages and four official destinations validated. Round878's new report is not yet part of a subsequent full-corpus scan. Human semantic/legal/privacy review remains incomplete.
+
+See [Round878](./ROUND878_ERASURE_PREVIEW_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+---
+
 ## Round877 — responsive correction and documentation pointer reconciliation — 2 January 2027
 
 PR #1228 merged as `3040fa61e624dec188c69d93eb1e92ef4422c53a`. Source inspection found and corrected the mismatch between Round876's dynamic viewport claim and the actual frontend entry point: `responsive-viewport.css` is now imported and feature-detects `100dvh` for the app shell, fixed drawer and country-results panel while preserving fallbacks. Exact-head frontend/navigation/recovery checks and post-merge frontend/recovery checks passed. The exact-branch Round877 documentation-integrity workflow passed: 765 documentation files scanned; 739/739 eligible catalogue entries validated; 1,077 local links checked with zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated. This is automated integrity/link/credential-pattern evidence, not a complete human semantic, legal or privacy review. Semantic/legal/privacy review of all historical docs remains open. See [Round877](./ROUND877_CANONICAL_MAIN_RESPONSIVE_CORRECTION_AND_DOC_RECONCILIATION_2027-01-02.md).
