@@ -28,8 +28,6 @@ async function runWithDeadline(operation, timeoutMs, timeoutCode, callerSignal) 
       })
     : null;
   try {
-    const operations = [Promise.resolve().then(() => operation(controller.signal)), deadline];
-    if (callerCancellation) operations.push(callerCancellation);
     return await Promise.race([
       Promise.resolve().then(() => {
         if (callerSignal?.aborted) {
