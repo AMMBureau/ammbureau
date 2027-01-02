@@ -8,7 +8,9 @@ const DEPENDENCY_KEYS = ["connection", "runWithTenant", "AuditLog", "Notificatio
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const IDEMPOTENCY = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,179}$/;
-const SHA256 = /^[a-f0-9]{64}$/;\n\n// Financial acceptance remains disabled until provider and jurisdiction gates pass.
+const SHA256 = /^[a-f0-9]{64}$/;
+
+// Financial acceptance remains disabled until provider and jurisdiction gates pass.
 
 function snapshot(value, keys, code) {
   try {
@@ -147,7 +149,10 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
           verifiedEvidence.verificationStatus !== "verified") {
         throw new Error("FMP_ACC_EVIDENCE_VERSION_OR_INTEGRITY_MISMATCH");
       }
-      if (verifiedEvidence.currency !== contribution.currency) {\n        throw new Error("FMP_ACC_CURRENCY_MISMATCH");\n      }\n      const decision = assertContributionReconciliation({
+      if (verifiedEvidence.currency !== contribution.currency) {
+        throw new Error("FMP_ACC_CURRENCY_MISMATCH");
+      }
+      const decision = assertContributionReconciliation({
         tenantId,
         contributionId: args.contributionId,
         contributionStatus: contribution.status,
