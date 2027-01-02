@@ -147,7 +147,7 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
           verifiedEvidence.verificationStatus !== "verified") {
         throw new Error("FMP_ACC_EVIDENCE_VERSION_OR_INTEGRITY_MISMATCH");
       }
-      const decision = assertContributionReconciliation({
+      if (verifiedEvidence.currency !== contribution.currency) {\n        throw new Error("FMP_ACC_CURRENCY_MISMATCH");\n      }\n      const decision = assertContributionReconciliation({
         tenantId,
         contributionId: args.contributionId,
         contributionStatus: contribution.status,
