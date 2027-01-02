@@ -145,4 +145,6 @@ body,#root{min-width:0;max-width:100%;overflow-x:clip}
  .secure-note{padding:6px}
  .content{padding-top:18px}
  .country-list{max-height:min(45dvh,280px)}
+ /* The expanded catalogue has higher selector specificity; cap it too on short screens. */
+ .country-list.expanded{max-height:min(45dvh,280px);overflow-y:auto;overscroll-behavior:contain}
 }
