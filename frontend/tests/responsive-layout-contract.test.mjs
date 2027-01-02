@@ -66,3 +66,11 @@ test("notched mobile viewports opt into safe-area insets and protect top and bot
   assert.match(css, /@media\(max-width:760px\)\{\s*\.topbar\{height:auto;min-height:64px;padding-top:env\(safe-area-inset-top\);padding-bottom:env\(safe-area-inset-bottom\)\}/);
   assert.match(css, /\.content\{padding-bottom:max\(20px,env\(safe-area-inset-bottom\)\)\}/);
 });
+
+test("short landscape viewport constrains drawer chrome and independently scrolls navigation", () => {
+  assert.match(css, /\.sidebar nav\{min-height:0;overscroll-behavior:contain\}/);
+  assert.match(css, /@media \(orientation:landscape\) and \(max-height:520px\)/);
+  assert.match(css, /\.brand\{padding-bottom:10px\}/);
+  assert.match(css, /\.tenant\{padding:8px;margin-bottom:8px\}/);
+  assert.match(css, /\.country-list\{max-height:min\(45dvh,280px\)\}/);
+});
