@@ -248,6 +248,30 @@ test("caller cancellation during shadow journal creation rolls back and skips au
   assert.equal(h.events.at(-1), "session:end");
 });
 
+test("bounds authorization and accounting-period verifiers and aborts their signals on timeout", async () => {
+  for (const dependency of ["authorizeJournalPosting", "assertPeriodOpen"]) {
+    const h = harness();
+    h.deps.verifierTimeoutMs = 5;
+    let verifierSignal;
+    h.deps[dependency] = async context => {
+      verifierSignal = context.signal;
+      return new Promise((resolve, reject) => {
+        verifierSignal.addEventListener("abort", () => reject(verifierSignal.reason), { once: true });
+      });
+    };
+    await assert.rejects(
+      () => recordShadowFinanceJournal(input(), h.deps),
+      /FMP_JOURNAL_VERIFIER_TIMEOUT/,
+      dependency,
+    );
+    assert.equal(verifierSignal.aborted, true, dependency);
+    assert.ok(h.events.includes("transaction:abort"), dependency);
+    assert.ok(!h.events.includes("journal:create"), dependency);
+    assert.equal(h.stored, null, dependency);
+    assert.equal(h.events.at(-1), "session:end", dependency);
+  }
+});
+
 test("rejects invalid journal verifier deadlines before opening a session", async () => {
   for (const verifierTimeoutMs of [0, -1, 30_001, 1.5, "1000"]) {
     const h = harness();
