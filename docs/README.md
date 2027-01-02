@@ -1,5 +1,9 @@
 # AMMB Documentation Library
 
+## Latest Round863 update
+
+- Round863 adds short-landscape responsive drawer hardening and source-contract tests. It distinguishes CSS contract coverage from real browser/device acceptance; see [Round863](./ROUND863_SHORT_LANDSCAPE_RESPONSIVE_DRAWER_HARDENING_2027-01-02.md).
+
 ## Latest Round862 update
 
 - Round862 records PR #1153 merged at `2817b03c6b4e832cddd012d67a66fbafb8da54a2`. Exact-head workflow `53248216441` passed the disposable WordPress multisite runtime, uninstall preservation assertions, PHP 7.4–8.6 checks and deterministic package artifact generation. This closes the scoped multisite uninstall defect only; directory readiness and full ecosystem operation remain open.
