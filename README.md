@@ -1,10 +1,11 @@
 ## Round869 — bounded backend inventory operation and parallel programme — 2 January 2027
 
-Round869 implementation baseline includes PR #1206 at `576655dc16a6e59c8c6e8811e19f9efa9b79c7cf`; the subsequent documentation-only closeout is PR #1207 at `5350f48dec659e589e503b9f4925692cf5284924`.
+Round870 implementation baseline includes PR #1209 at `904c89b7a860484be5e01b702c96a4f60ea72ce2`; PR #1208 corrected the Round869 source/documentation SHA distinction.
 
 - PR #1202 bounds trusted erasure inventory collection with a 10-second default, server-side 1–30-second configuration and AbortSignal cancellation. Timeout aborts the preview transaction before plan/audit persistence.
 - PR #1204 bounds all five FMP agreement authorization/governance/signature/evidence/activation verifier stages with a 10-second default per operation, server-side 1–30-second configuration and AbortSignal cancellation. Timeouts abort before agreement CAS/audit success.
-- PR #1206 fixes mobile Help & support drawer dismissal with a responsive regression test; exact-head frontend/navigation and recovery checks passed, as did canonical-main frontend and recovery checks.
+- PR #1206 fixes mobile Help & support drawer dismissal with a responsive regression test.
+- PR #1209 clears mobile drawer modal state when the viewport crosses above 760px, preventing desktop content remaining inert/aria-hidden and releasing the mobile focus trap and background-scroll lock. Exact-head frontend/navigation, tenant/privacy and recovery checks passed; canonical-main frontend and recovery checks passed.
 - Exact-head and canonical-main post-merge audit/data-rights, FMP policy, frontend build/tests, tenant/privacy and recovery governance checks passed.
 - This is a bounded service contract; the production inventory adapter must honor cancellation and apply bounded database operations. Live replica-set and production erasure acceptance remain open.
 - Round869 whole-corpus documentation validation passed: 758 text files, 732/732 catalogue entries, 1,046 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official destinations.
