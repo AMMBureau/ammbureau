@@ -56,7 +56,7 @@ test("narrow viewport content can shrink and media cannot force page overflow", 
 });
 
 test("short landscape viewports keep the drawer scrollable and constrain dense country results", () => {
-  assert.match(css, /\.sidebar\{min-height:0\}/);
+  assert.match(css, /\\.sidebar\\{[^}]*position:fixed;inset:0 auto 0 0/);
   assert.match(css, /\.sidebar nav\{min-height:0;overscroll-behavior:contain\}/);
   assert.match(css, /@media \(orientation:landscape\) and \(max-height:520px\)/);
   assert.match(css, /\.country-list\{max-height:min\(45dvh,280px\)\}/);
