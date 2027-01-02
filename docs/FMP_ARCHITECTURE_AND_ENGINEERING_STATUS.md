@@ -22,7 +22,7 @@ FMP must not be described as fully operational until the authenticated applicati
 | FMP-CRM | Partner pipeline, qualification, due diligence and relationship history | Domain policy foundation merged; no complete authenticated CRM workflow verified |
 | FMP-PACKAGES | Support and sponsorship package catalogue | Catalogue definitions merged; public listing and enquiry flags enabled; actual contribution acceptance disabled |
 | FMP-AGREEMENTS | Versioned agreements, obligations, signatures and lifecycle | Domain policy foundation merged; no complete contract workflow verified |
-| FMP-FUNDING | Grants, donations, sponsorships, in-kind and other funding records | Classification/evidence policy merged; no live funding acceptance or complete persistence verified |
+| FMP-FUNDING | Grants, donations, sponsorships, in-kind and other funding records | Classification/evidence policy and immutable tenant-scoped intake recording foundation merged; evidence verification, reconciliation and live funding acceptance remain unimplemented/unaccepted |
 | FMP-REVENUE | Revenue sources, attribution, fees, refunds and eligible net receipts | Attribution policy foundation merged; no complete live revenue workflow verified |
 | FMP-LEDGER | Double-entry accounting, journals, period close and reconciliation | Earlier policy work exists; complete accounting ledger and reconciliation not verified |
 | FMP-ROI | Contract-specific return calculations and statements | Synthetic-only calculators plus tenant-scoped append-only snapshot recording foundation merged; no live ROI entitlement, payable balance, statement workflow or posting |
@@ -157,7 +157,7 @@ Do not collect or commit secrets, bank credentials, wallet private keys, identit
 1. Connect the ROI snapshot service to an authenticated tenant/role-authorized application route and run MongoDB replica-set concurrency, unique-index and audit rollback acceptance.
 2. Build CRM and partner enquiry workflows connected to the package catalogue.
 3. Implement agreement records, versioning, approval and signature evidence.
-4. Implement funding records for non-return support types with restrictions and evidence.
+4. Extend ACC with durable evidence storage/integrity verification, independent reconciliation-decision persistence, provider/bank sandbox matching and exception/hold handling before any receipt or funding status can be recognised.
 5. Implement ledger postings and reconciliation before any live ROI/payout work.
 6. Connect revenue attribution to the ledger with auditable corrections.
 7. Build reporting and governance workflows.
@@ -183,3 +183,18 @@ This is input-contract hardening only. It does not add partner CRM persistence, 
 PR #1116 merged as `44db34c4262c931f04c5ab01a1484b8ff05701ea`. `server/partnerSupportPackageRecordingService.mjs` records immutable tenant-scoped package versions using the strict versioned contract policy, package-manager authorization, expected-version concurrency checks and the shared tenant mutation/audit transaction. Tests cover initial creation, append-only version progression, stale-version rejection, authorization denial, audit/commit rollback, prohibited return/member-privilege flags and hostile inputs. Exact-head FMP policy, frontend, tenant/privacy and recovery checks passed.
 
 This service is internal-only. It does not publish or advertise packages, accept or acknowledge funds, issue receipts, create entitlements, post ledger entries, create payables or initiate payouts. No authenticated route or partner portal is mounted. Canonical-main post-merge workflows must be verified separately.
+
+
+## 3.6 ACC evidence policy and tenant-scoped intake persistence — PRs #1175 and #1176 (1 January 2027)
+
+PR #1175 merged as `67291f36881c8d275290eed104be9b180f947440`, adding `server/fmpContributionIntakePolicy.mjs` and tests for immutable intake snapshots, exact-amount reconciliation decisions with independent reviewer identity, and append-only reversal proposals. It enforces tenant/partner/agreement/package-version references, explicit contribution classification, ISO currency, positive integer minor-unit amounts, canonical receipt timestamps and bounded unique evidence references.
+
+PR #1176 merged as `6744cbc41cd6ba52bd6b42685c77d6c7e269994f`, adding:
+- `server/fmpContributionIntakeRecordingService.mjs` — canonical payload hashing, tenant-scoped idempotent replay, mismatch rejection, immutable persistence and a bounded 10-second replay query through the shared tenant transaction.
+- `server/models/FmpContributionRecord.ts` — strict immutable record schema, tenant isolation, unique tenant/contribution and tenant/idempotency indexes, query indexes and append-only mutation guards.
+- `server/fmpContributionIntakeRecordingService.test.mjs` — persistence, replay, conflict, audit rollback and invalid-input coverage.
+- Explicit MAD cleanup registry disposition: `FmpContributionRecord` is retained as financial audit evidence and is not generically deleted during demo cleanup.
+
+Exact-head FMP policy tests passed 125/125; frontend build/contract tests, tenant/query/privacy contracts, MAD cleanup inventory, recovery invariants/artifact integrity and documentation catalogue checks passed. The catalogue scan covered 745 text files, validated 719/719 catalogue entries and 1,029 local links, and found zero unresolved links and zero secret-pattern findings.
+
+**Strict boundary:** the persisted object is an intake claim with opaque evidence references. The service does not inspect/authenticate evidence bytes, verify a provider or bank settlement, persist an approved reconciliation decision, issue receipts, create entitlements, post ledger entries or initiate payouts. These records are not proof that money was received. Live funds acceptance remains disabled. No authenticated route or production runtime acceptance is claimed. Replica-set/index/transaction integration acceptance remains outstanding.
