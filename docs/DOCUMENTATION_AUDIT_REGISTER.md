@@ -1,3 +1,13 @@
+## Round875 ACC intake post-merge semantic addendum — 2 January 2027
+
+PR #1223 merged as `e711d2497910552dfc4150bb5762e0d2439ccdf0`. ACC intake now validates an optional caller AbortSignal and passes it through the shared tenant transaction helper. Exact-head tenant-query-safety, FMP, frontend and recovery checks passed; all corresponding canonical-main tenant-query, FMP, frontend and recovery checks passed. The prior Round875 documentation scan validated 737/737 catalogue entries, 763 docs files, 1,069 local links, zero unresolved links and zero high-confidence credential-pattern findings; 24 public pages and four official destinations were validated.
+
+The cancellation boundary remains cooperative callback cancellation. Full request/database/commit deadlines, in-flight command interruption and uncertain-commit reconciliation remain open. No financial acceptance is enabled. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
+
+See [Round875](./ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
+
+---
+
 ## Round875 tenant-transaction cancellation and semantic documentation addendum — 2 January 2027
 
 PR #1221 merged as `621e6357a3c6dce847dd1df2f767c6505c663c91`. It extends the shared tenant mutation helper with cooperative AbortSignal propagation and checks after awaited domain, audit and outbox operations. Exact-head tenant query safety passed 355/355 tests; frontend build/tests and recovery governance passed. Canonical-main tenant query safety, frontend build/tests, recovery governance and FMP/audit/privacy/MAC/Developer/WooCommerce/provider/MAD/cross-border workflows passed.
