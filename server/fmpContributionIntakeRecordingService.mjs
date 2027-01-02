@@ -6,20 +6,22 @@ import { normalizeTenantScope } from "./tenantScope.mjs";
 const INPUT_KEYS = [
   "tenantScope", "actorId", "contributionId", "partnerId", "agreementId", "packageId",
   "packageVersion", "contributionType", "currency", "amountMinor", "status",
-  "sourceReference", "receivedAt", "evidenceRefs", "restrictionCode", "idempotencyKey",
+  "sourceReference", "receivedAt", "evidenceRefs", "restrictionCode", "idempotencyKey", "signal",
 ];
 const DEPENDENCY_KEYS = ["connection", "runWithTenant", "AuditLog", "NotificationOutbox", "FmpContributionRecord"];
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const IDEMPOTENCY = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,179}$/;
 
-function snapshotRecord(value, keys, code) {
+function snapshotRecord(value, keys, code, optionalKeys = []) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
     const prototype = Object.getPrototypeOf(value);
     if (prototype !== Object.prototype && prototype !== null) throw new Error();
     const ownKeys = Reflect.ownKeys(value);
-    if (ownKeys.length !== keys.length || ownKeys.some(key => typeof key !== "string" || !keys.includes(key))) throw new Error();
+    const requiredKeys = keys.filter(key => !optionalKeys.includes(key));
+    if (ownKeys.some(key => typeof key !== "string" || !keys.includes(key)) ||
+        requiredKeys.some(key => !ownKeys.includes(key))) throw new Error();
     const result = Object.create(null);
     for (const key of keys) {
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
@@ -39,9 +41,10 @@ function snapshotRecord(value, keys, code) {
  * an entitlement, post a ledger entry or initiate a payout.
  */
 export async function recordFmpContributionIntake(input, dependencies) {
-  const args = snapshotRecord(input, INPUT_KEYS, "FMP_ACC_RECORD_INPUT_INVALID");
+  const args = snapshotRecord(input, INPUT_KEYS, "FMP_ACC_RECORD_INPUT_INVALID", ["signal"]);
   const deps = snapshotRecord(dependencies, DEPENDENCY_KEYS, "FMP_ACC_RECORD_DEPENDENCIES_INVALID");
-  if (typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
+  if ((args.signal !== undefined && !(args.signal instanceof AbortSignal)) ||
+      typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
       typeof args.contributionId !== "string" || !IDENTIFIER.test(args.contributionId) ||
       typeof args.idempotencyKey !== "string" || !IDEMPOTENCY.test(args.idempotencyKey) ||
       !["proposed", "evidence_pending", "received_unreconciled"].includes(args.status) ||
@@ -104,6 +107,7 @@ export async function recordFmpContributionIntake(input, dependencies) {
       reconciliationVerified: false,
     },
     notifications: [],
+    signal: args.signal,
     mutate: async ({ session, tenantId, actorId }) => {
       const query = deps.FmpContributionRecord.findOne({
         tenantId,
