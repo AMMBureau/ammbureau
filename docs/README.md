@@ -2,6 +2,10 @@
 
 ## Latest Round874 update
 
+- Round875 records PR #1221's caller-cancellation propagation through shared tenant transactions and ACC reconciliation, with 355/355 tenant-query tests plus passing exact-head and canonical-main frontend/recovery/module checks. The pre-report tree contains 1,242 entries / 1,205 files (762 docs, 88 frontend, 218 server, 24 integrations). The prior Round874 integrity scan validated 736/736 catalogue entries, 1,064 local links, zero unresolved links and zero high-confidence credential-pattern findings; 24 public pages and four official destinations validated. Round875 integrity CI revalidates the expanded catalogue. Cooperative cancellation is not a full database/HTTP deadline. See [Round875](./ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
+
+## Previous Round874 update
+
 - Round874 records PR #1218's caller-cancellable ACC statement-evidence verifier, exact-head tenant-query/frontend/recovery CI, current inventory, semantic documentation corrections and remaining full-request/runtime gates. The indexed tree contains 1,242 entries / 1,205 files, including 762 docs files; the searchable catalogue contains 736 eligible entries. Post-merge documentation-integrity and recovery-governance checks passed. The corpus scan covered 762 files and 1,064 local links, with zero unresolved links and zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated. See [Round874](./ROUND874_ACC_CALLER_CANCELLATION_AND_SEMANTIC_DOC_AUDIT_2027-01-02.md).
 
 ## Previous Round873 update
