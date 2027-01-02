@@ -6,7 +6,7 @@
 
 PR #1221 adds cooperative caller cancellation through shared tenant mutation, audit and outbox persistence. Exact-head tenant query safety passed 355/355 tests; exact-head and canonical-main frontend and recovery checks passed. The full request/database/commit deadline remains incomplete.
 
-See [Round875](./ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
+Round875 documentation integrity passed: 737/737 catalogue entries, 763 documentation files, 1,069 local links, zero unresolved links and zero high-confidence credential-pattern findings; 24 public pages and four official destinations validated. Recovery governance passed. See [Round875](./ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
 
 ---
 
