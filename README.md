@@ -5,7 +5,7 @@ Canonical `main` is at `355fde78a190e1400e861fd95081a3b4e3f809e5`.
 - PR #1200 fixes a short-landscape Discover country catalogue defect: the expanded results list now obeys the 45dvh/280px cap and scrolls independently. Exact-head frontend build/navigation and recovery checks passed; canonical-main post-merge frontend and recovery checks passed.
 - PR #1199 aligns tenant-query CI path filters with its test command for finance journal, ROI snapshot and MAD cleanup receipt services/tests. Exact-head tenant-query safety passed 332/332 tests; post-merge tenant-query, tenant/privacy and recovery checks passed.
 - These are responsive CSS/source-contract and CI-trigger improvements, not browser/device E2E or live backend latency measurements.
-- Round867 docs baseline: 756 files, 730/730 catalogue entries, 1,042 local links, zero unresolved links and zero secret-pattern findings; 24 public pages and four official destinations validated.
+- Round868 PR-head docs scan: 757 files, 731/731 catalogue entries, 1,044 local links, zero unresolved links and zero secret-pattern findings; 24 public pages and four official destinations validated.
 - Continue parallel browser/device E2E, backend runtime/latency, FMP lifecycle, Developer Platform, WordPress/WooCommerce, MAC/MAD, privacy/jurisdiction, agent/Telegram, source recovery and semantic documentation review.
 - Production remains **NO-GO** pending full authenticated product, backend, database, provider, security, legal and operational acceptance.
 
