@@ -4,7 +4,7 @@ PR #1235 merged data-rights cancellation checkpoints in `server/dataRightsReques
 
 PR #1236 merged the short-landscape `45vh` country-list fallback with `45dvh` enhancement and regression contracts. Exact-head navigation, frontend build/tests and recovery governance passed; post-merge frontend and recovery workflows passed.
 
-Latest completed corpus baseline before Round881 docs updates: Round880, 767 documentation files, 741/741 catalogue entries, 1,085 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations. Round881 exact-head docs scan remains pending. Automated checks are not a human semantic/legal/privacy review.
+Round881 exact-head documentation-integrity run 53305623954 and canonical-main run 53305847911 passed: 768 documentation files, 742/742 catalogue entries, 1,089 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated. Recovery-governance runs 53305623983 and 53305847920 passed. Automated checks do not replace human semantic/legal/privacy review.
 
 See [Round881](./ROUND881_PARALLEL_RESPONSIVENESS_AND_DATA_RIGHTS_CHECKPOINT_2027-01-02.md).
 
