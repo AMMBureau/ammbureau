@@ -1,6 +1,10 @@
 # AMMB Documentation Library
 
-## Latest Round869 update
+## Latest Round870 update
+
+- PR #1209 fixes the mobile-to-desktop drawer transition: crossing above 760px now clears mobile modal state, releases the focus trap and restores document/body scrolling. Exact-head frontend build/tests, navigation tests, tenant/privacy and recovery checks passed; canonical-main frontend and recovery checks passed. Browser/device acceptance remains open. See [Round869](./ROUND869_ERASURE_INVENTORY_DEADLINE_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+
+## Previous Round869 update
 
 - Round869 records PR #1202 (erasure-inventory deadline), PR #1204 (FMP agreement verifier deadlines) and PR #1206 (mobile Help & support drawer dismissal). The backend services use a default 10-second per-operation deadline, bounded 1–30-second server-side configuration and AbortSignal cancellation. Exact-head and canonical-main post-merge audit/data-rights, FMP policy, frontend, tenant/privacy and recovery checks passed. The mobile navigation regression and frontend/recovery post-merge checks also passed. Trusted adapters must honor cancellation; live replica-set, production adapter, browser/device and entitlement acceptance remain open. Round869 whole-corpus integrity passed: 758 files scanned, 732/732 catalogue entries, 1,046 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official-link destinations. See [Round869](./ROUND869_ERASURE_INVENTORY_DEADLINE_AND_PARALLEL_ENGINEERING_2027-01-02.md).
 
