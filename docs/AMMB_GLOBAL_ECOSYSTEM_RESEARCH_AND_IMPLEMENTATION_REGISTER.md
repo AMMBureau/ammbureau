@@ -6,6 +6,11 @@
 
 This register is a programme baseline, not a declaration that every market has been researched, every legal question has been answered, or every feature is production-ready. Update the evidence, jurisdiction, owner, source date, review date, and implementation status as work progresses.
 
+## Latest engineering checkpoint — Round876 — 2 January 2027
+
+PR #1225 and PR #1226 are merged; current main is `ab8ece9cca7037e92524f01cac46d82c49ed7f1f`. The responsive shell uses dynamic viewport sizing where supported. The data-rights transition service now propagates optional caller cancellation through the shared tenant transaction, with rollback tests and tenant-query CI coverage. This does not establish physical-device acceptance, complete request/database/commit deadlines, live data-rights execution or production runtime. The latest automated docs corpus baseline remains Round875 (737/737 catalogue entries, 763 docs files, 1,069 local links, zero unresolved links and zero high-confidence credential-pattern findings); rerun after Round876 documentation is merged. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO. See [Round876](./ROUND876_RESPONSIVE_DATA_RIGHTS_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+
+
 ## 1. Global research scope
 
 Research and product assurance span African markets and international diaspora markets. Geographic work must be country-specific; regional instruments and policy announcements must not be treated as automatically operative in every country.
