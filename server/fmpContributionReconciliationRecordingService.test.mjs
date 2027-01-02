@@ -241,6 +241,50 @@ test("cancels statement-evidence verification when the caller aborts and prevent
   assert.equal(h.events.at(-1), "session:end");
 });
 
+test("caller cancellation during the decision save aborts the domain and audit transaction", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected during decision save");
+  const OriginalDecision = h.dependencies.FmpContributionReconciliationDecision;
+  function AbortDuringSaveDecision(value) {
+    const document = new OriginalDecision(value);
+    const save = document.save;
+    document.save = async options => {
+      await save(options);
+      controller.abort(abortError);
+    };
+    return document;
+  }
+  AbortDuringSaveDecision.findOne = OriginalDecision.findOne;
+  h.dependencies.FmpContributionReconciliationDecision = AbortDuringSaveDecision;
+  await assert.rejects(
+    () => recordFmpContributionReconciliation(input({ signal: controller.signal }), h.dependencies),
+    error => error === abortError,
+  );
+  assert.equal(h.decisions.length, 0, "transaction rollback removes the decision written before cancellation");
+  assert.equal(h.audits.length, 0, "audit is not appended after caller cancellation");
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("caller cancellation during audit persistence aborts the complete transaction", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected during audit");
+  h.dependencies.AuditLog.create = async (rows) => {
+    h.audits.push(...rows);
+    controller.abort(abortError);
+  };
+  await assert.rejects(
+    () => recordFmpContributionReconciliation(input({ signal: controller.signal }), h.dependencies),
+    error => error === abortError,
+  );
+  assert.equal(h.decisions.length, 0, "decision write rolls back with audit cancellation");
+  assert.equal(h.audits.length, 0, "audit write rolls back when cancellation is observed");
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.events.at(-1), "session:end");
+});
+
 test("rejects invalid evidence-verifier deadlines before opening a transaction", async () => {
   for (const timeout of [0, -1, 30_001, 1.5, NaN]) {
     const h = harness();
