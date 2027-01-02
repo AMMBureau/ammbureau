@@ -1,3 +1,13 @@
+## Round885 — bounded frontend JSON response consumption — 2 January 2027
+
+PR #1247 merged as `904a8267dc3c975b2aafcb38e4bf78a1d1e91cc2`. The frontend API client incrementally reads native Fetch JSON response streams and enforces a 1 MB decoded-byte ceiling before complete buffering/parsing, incrementally validates UTF-8, rejects malformed/oversized payloads, cancels oversized streams and preserves existing request deadline/caller cancellation behaviour. Exact-head frontend build/navigation, tenant/privacy, recovery documentation and Round118/Round123 artifact checks passed; all four canonical-main post-merge checks passed. This is a browser transport safeguard, not server-side response limiting, full authenticated journeys or end-to-end latency acceptance.
+
+The merged tree contains 1,252 entries (777 docs paths, 92 frontend paths, 219 server paths and 36 integrations paths). Round884 remains the latest completed unchanged-docs corpus baseline: 770 text files, 744/744 catalogue entries, 1,093 local links, zero unresolved links, zero high-confidence credential-pattern findings, 24 public pages and four official destinations. This documentation update triggers a new scan. Full human semantic/legal/privacy review, complete frontend/backend runtime, browser/device acceptance, end-to-end performance, all 97 security requirements and historical recovery remain open. Main branch protection remains disabled. Production remains NO-GO.
+
+See [Round885](./ROUND885_BOUNDED_FRONTEND_RESPONSE_AND_SEMANTIC_DOC_RECONCILIATION_2027-01-02.md).
+
+---
+
 ## Round884 — backend notification dispatch cancellation and current-main audit — 2 January 2027
 
 PR #1244 merged optional caller AbortSignal propagation through notification outbox email message loading and provider transport. Pre-aborted requests do not claim work; cancellation after claim uses the lease-fenced failure transition. Claim/fail/complete tenant transactions are not Promise-raced. Exact-head and canonical-main notification worker, frontend, tenant/privacy and recovery checks passed. This is cooperative service-layer cancellation only; provider delivery may remain uncertain after remote acceptance and still depends on stable provider idempotency.
