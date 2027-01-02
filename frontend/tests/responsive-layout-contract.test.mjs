@@ -1,3 +1,4 @@
+const app = await readFile(new URL("../src/App.tsx", import.meta.url), "utf8");
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -80,4 +81,9 @@ test("short landscape constrains both compact and expanded country result lists"
   const landscape = css.slice(css.lastIndexOf("@media (orientation:landscape) and (max-height:520px)"));
   assert.match(landscape, /\.country-list\{max-height:min\(45dvh,280px\)\}/);
   assert.match(landscape, /\.country-list\.expanded\{max-height:min\(45dvh,280px\);overflow-y:auto;overscroll-behavior:contain\}/);
+});
+
+
+test("mobile help-centre navigation closes the drawer after selecting the destination", () => {
+  assert.match(app, /onClick=\{\(\)=>\{setArea\("Help & support"\);setMobile\(false\)\}\}/);
 });
