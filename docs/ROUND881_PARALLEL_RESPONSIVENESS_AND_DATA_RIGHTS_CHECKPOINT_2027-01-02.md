@@ -48,7 +48,7 @@ The latest completed whole-corpus automated scan before this report was Round880
 - 24 public pages and four official destinations validated.
 - Recovery governance passed.
 
-Round881 adds this report and updates the implementation status, audit register, documentation README, index and searchable catalogue. The Round881 documentation PR must rerun the complete corpus scan against its exact head so the new report is included in the counts.
+Round881 exact-head documentation-integrity run [53305623954](https://github.com/AMMBureau/ammbureau/actions/runs/53305623954) passed, followed by canonical-main run [53305847911](https://github.com/AMMBureau/ammbureau/actions/runs/53305847911). Both validated 768 documentation files, 742/742 catalogue entries, 1,089 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations. Exact-head recovery governance run [53305623983](https://github.com/AMMBureau/ammbureau/actions/runs/53305623983) and canonical-main run [53305847920](https://github.com/AMMBureau/ammbureau/actions/runs/53305847920) also passed. This is automated integrity evidence, not a human semantic, factual, legal, privacy or security review.
 
 Automated catalogue, local-link, secret-pattern and public-destination checks do not constitute a human semantic, factual, legal, privacy or security review of every document and historical archive. Human review and historical member-level SHA-256/source-payload reconciliation remain open.
 

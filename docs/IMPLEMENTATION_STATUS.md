@@ -4,7 +4,7 @@ PR #1235 merged as `6be16a19d4f63d2c1972c979b8f131df5ffdea51`: data-rights trans
 
 PR #1236 merged as `423f918e6220e09c6a270e54762ce3d0ae5d316c`: short-landscape expanded country results now use a legacy `45vh` fallback and feature-enhanced `45dvh` sizing. Exact-head navigation/build/recovery checks and canonical-main frontend/recovery runs 53305302724 and 53305302762 passed. This is a targeted CSS compatibility fix, not physical-device or full responsive acceptance.
 
-Round880 remains the latest completed whole-corpus scan (767 files; 741/741 catalogue entries; 1,085 local links; zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated). Round881 documentation updates require a new exact-head scan. Human semantic/legal/privacy review remains open. Production remains NO-GO.
+Round881 exact-head documentation-integrity run 53305623954 and canonical-main run 53305847911 passed: 768 documentation files; 742/742 catalogue entries; 1,089 local links; zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated. Recovery-governance runs 53305623983 and 53305847920 passed. This is automated integrity evidence only; human semantic/legal/privacy review remains open. Production remains NO-GO.
 
 See [Round881](./ROUND881_PARALLEL_RESPONSIVENESS_AND_DATA_RIGHTS_CHECKPOINT_2027-01-02.md).
 

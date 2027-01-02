@@ -1,19 +1,19 @@
 # AMMB Documentation Library
 
-## Latest Round881 update
+## Previous Round881 update
 
 - Round881 records PR #1235's data-rights caller-cancellation checkpoints and PR #1236's short-landscape viewport fallback, both merged with exact-head and canonical-main checks passing. Cancellation remains cooperative; viewport source-contract tests are not physical-device acceptance. See [Round881](./ROUND881_PARALLEL_RESPONSIVENESS_AND_DATA_RIGHTS_CHECKPOINT_2027-01-02.md).
-- Latest completed whole-corpus scan: Round880 (767 files; 741/741 catalogue entries; 1,085 local links; zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated). Round881 documentation changes require a fresh exact-head corpus scan.
+- Latest completed whole-corpus scan: Round881 exact-head run [53305623954](https://github.com/AMMBureau/ammbureau/actions/runs/53305623954), confirmed by canonical-main run [53305847911](https://github.com/AMMBureau/ammbureau/actions/runs/53305847911): 768 files; 742/742 catalogue entries; 1,089 local links; zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated. Recovery-governance runs 53305623983 and 53305847920 passed. Human semantic/legal/privacy review remains open.
 
 ## Previous Round879 update
 
 - Round879 records PR #1232, merged caller-cancellation support for append-only MAD cleanup receipt recording, exact-head validation and remaining parallel release gates. It does not execute destructive cleanup. Round879 canonical-main documentation integrity passed in run [53301170229](https://github.com/AMMBureau/ammbureau/actions/runs/53301170229): 767 files, 741/741 catalogue entries, 1,085 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated. Recovery governance run [53301170292](https://github.com/AMMBureau/ammbureau/actions/runs/53301170292) passed. See [Round879](./ROUND879_MAD_RECEIPT_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
 
-## Latest Round878 update
+## Previous Round878 update
 
 - Round878 records PR #1230, merged caller-cancellation propagation through the trusted erasure-preview inventory collector, and exact-head tenant/privacy, audit/data-rights, frontend and recovery checks. Cancellation remains cooperative; privacy execution remains disabled. The latest whole-corpus scan remains the Round877 canonical-main result (765 files, 739/739 catalogue entries, 1,077 local links, zero unresolved links and zero high-confidence secret-pattern findings); Round878 itself has not yet been included in a subsequent whole-corpus scan. See [Round878](./ROUND878_ERASURE_PREVIEW_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
 
-## Latest Round877 update
+## Previous Round877 update
 
 - Round877 records PR #1228's merged correction to the frontend dynamic viewport implementation and reconciles stale Round876 pointers. The app shell, fixed drawer and nested country-results viewport now receive feature-detected `100dvh` sizing with legacy fallbacks. Exact-head frontend, navigation and recovery checks passed; post-merge frontend and recovery checks passed. The exact-branch Round877 documentation-integrity workflow passed: 765 documentation files scanned; 739/739 eligible catalogue entries validated; 1,077 local links checked with zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated. This is automated integrity/link/credential-pattern evidence, not a complete human semantic, legal or privacy review. Authenticated product journeys, browser/device and full backend request/runtime acceptance remain open. See [Round877](./ROUND877_CANONICAL_MAIN_RESPONSIVE_CORRECTION_AND_DOC_RECONCILIATION_2027-01-02.md).
 
@@ -39,13 +39,13 @@
 
 ## Previous Round871 update
 
-## Latest Round871 update
+## Previous Round871 update
 
 - Round871 reconciles canonical main `fd40fea58a595fcad9f00afe67eab10075197beb`, the exact-main passing documentation-integrity and recovery-governance workflows, the 1,238-entry tree/758 docs-path inventory, and a high-impact semantic batch. It corrects the implementation-ledger opening, supersedes the older Round869 source baseline, and preserves the incomplete FMP, 97-requirement, historical-recovery and production gates. PR-head corpus validation passed: 759 text files, 733/733 catalogue entries, 1,050 local links, zero unresolved links and zero secret-pattern findings; 24 public pages and four official destinations validated.
 
 ## Previous Round870 update
 
-## Latest Round870 update
+## Previous Round870 update
 
 - PR #1209 fixes the mobile-to-desktop drawer transition: crossing above 760px now clears mobile modal state, releases the focus trap and restores document/body scrolling. Exact-head frontend build/tests, navigation tests, tenant/privacy and recovery checks passed; canonical-main frontend and recovery checks passed. Browser/device acceptance remains open. See [Round869](./ROUND869_ERASURE_INVENTORY_DEADLINE_AND_PARALLEL_ENGINEERING_2027-01-02.md).
 
@@ -64,19 +64,19 @@
 
 - Round866 records PR #1194 and the whole-ecosystem documentation audit. The live documentation tree contains 755 files (714 Markdown, 26 HTML, 12 JSON, 2 CSV and 1 patch), and its PR-head integrity scan validated 729/729 catalogue entries, 1,040 local links, zero unresolved links and zero secret-pattern findings. It also validated 24 public pages and four official-link destinations. See [Round866](./ROUND866_FINANCE_JOURNAL_QUERY_AND_WHOLE_ECOSYSTEM_AUDIT_2027-01-02.md).
 
-## Latest Round864 update
+## Previous Round864 update
 
 - Round864 narrows the tenant-scoped ACC intake replay lookup to the four required fields and a lean result, retaining its 10-second deadline and transaction session. Exact projection/deadline/lean and fail-closed adapter tests are included in tenant-query CI; this is a query-path optimisation, not measured end-to-end latency.
 
-## Latest Round863 update
+## Previous Round863 update
 
 - Round863 adds short-landscape responsive drawer hardening and source-contract tests. It distinguishes CSS contract coverage from real browser/device acceptance; see [Round863](./ROUND863_SHORT_LANDSCAPE_RESPONSIVE_DRAWER_HARDENING_2027-01-02.md).
 
-## Latest Round862 update
+## Previous Round862 update
 
 - Round862 records PR #1153 merged at `2817b03c6b4e832cddd012d67a66fbafb8da54a2`. Exact-head workflow `53248216441` passed the disposable WordPress multisite runtime, uninstall preservation assertions, PHP 7.4–8.6 checks and deterministic package artifact generation. This closes the scoped multisite uninstall defect only; directory readiness and full ecosystem operation remain open.
 
-## Latest Round861 update
+## Previous Round861 update
 
 - Round861 records PR #1187: the MAD demo-cleanup receipt idempotency lookup now projects tenantId, idempotencyKey and receiptHash and uses a lean read, retaining tenant scoping, transaction session and 10-second maxTimeMS. The service test is part of tenant-query CI. Exact-head tenant-query (310 tests), MAD (29 tests), frontend build, privacy and recovery checks passed. Live MongoDB/object-store cleanup acceptance remains open.
 
