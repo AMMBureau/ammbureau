@@ -188,6 +188,11 @@ test("passes caller cancellation into authorization and stops before writes when
     const h = harness(phase === "load"
       ? { abortOnLoadSignal: controller }
       : { abortOnAuthorizationSignal: controller });
+    const authorize = h.deps.authorizeDataRightsActor;
+    h.deps.authorizeDataRightsActor = async (context) => {
+      assert.equal(context.signal, controller.signal);
+      return authorize(context);
+    };
     await assert.rejects(
       () => transitionDataRightsRequest(input(reviewerId, "start-review", { signal: controller.signal }), h.deps),
       /caller disconnected/,
