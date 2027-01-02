@@ -27,3 +27,13 @@ test("legacy viewport declarations remain as fallbacks", () => {
 test("dynamic viewport stylesheet is loaded by the application entry point", () => {
   assert.match(entry, /import\s+["']\.\/responsive-viewport\.css["'];/);
 });
+
+
+test("short landscape expanded country list has a legacy viewport fallback", () => {
+  const fallback = css.slice(0, css.indexOf("/* Prefer the live viewport"));
+  assert.match(fallback, /@media\s*\(orientation:\s*landscape\)\s*and\s*\(max-height:\s*520px\)[\s\S]*?\.country-list\.expanded\s*\{[^}]*max-height:\s*min\(45vh,\s*280px\)[^}]*overflow-y:\s*auto/s);
+});
+
+test("short landscape country list prefers dynamic viewport sizing when supported", () => {
+  assert.match(css, /@supports\s*\(height:\s*100dvh\)[\s\S]*?@media\s*\(orientation:\s*landscape\)\s*and\s*\(max-height:\s*520px\)[\s\S]*?\.country-list\.expanded\s*\{[^}]*max-height:\s*min\(45dvh,\s*280px\)/s);
+});
