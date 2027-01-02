@@ -283,3 +283,34 @@ test("rejects invalid API request timeout configuration", () => {
     assert.throws(() => createApiClient({ requestTimeoutMs }), error => error instanceof ApiError && error.code === "INVALID_API_TIMEOUT");
   }
 });
+
+test("rejects oversized, deeply nested and excessively complex JSON before network access", async () => {
+  let networkCalls = 0;
+  const client = createApiClient({
+    csrfToken: () => "csrf-token-for-bounded-json",
+    fetchImpl: async () => { networkCalls += 1; return jsonResponse({}); },
+  });
+
+  await assert.rejects(
+    client.request("/api/member/profile", { method: "PATCH", body: { bio: "x".repeat(1_000_001) } }),
+    error => error instanceof ApiError && error.code === "INVALID_JSON_BODY",
+  );
+
+  let deeplyNested = {};
+  let cursor = deeplyNested;
+  for (let index = 0; index < 40; index += 1) {
+    cursor.child = {};
+    cursor = cursor.child;
+  }
+  await assert.rejects(
+    client.request("/api/member/profile", { method: "PATCH", body: deeplyNested }),
+    error => error instanceof ApiError && error.code === "INVALID_JSON_BODY",
+  );
+
+  const manyNodes = { values: Array.from({ length: 20_001 }, () => 1) };
+  await assert.rejects(
+    client.request("/api/member/profile", { method: "PATCH", body: manyNodes }),
+    error => error instanceof ApiError && error.code === "INVALID_JSON_BODY",
+  );
+  assert.equal(networkCalls, 0);
+});

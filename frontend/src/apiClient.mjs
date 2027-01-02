@@ -20,6 +20,9 @@ export class ApiError extends Error {
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 const DEFAULT_REQUEST_TIMEOUT_MS = 15000;
 const MAX_REQUEST_TIMEOUT_MS = 120000;
+const MAX_JSON_BODY_CHARS = 1_000_000;
+const MAX_JSON_BODY_NODES = 20_000;
+const MAX_JSON_BODY_DEPTH = 32;
 
 function createRequestDeadline(callerSignal, timeoutMs) {
   const controller = new AbortController();
@@ -97,8 +100,17 @@ function validateApiPath(path, basePath) {
   return path;
 }
 
-function cloneJsonBodyValue(value, ancestors) {
-  if (value === null || typeof value === "string" || typeof value === "boolean") return value;
+function cloneJsonBodyValue(value, ancestors, depth = 0, budget = { nodes: 0, chars: 0 }) {
+  budget.nodes += 1;
+  if (budget.nodes > MAX_JSON_BODY_NODES || depth > MAX_JSON_BODY_DEPTH) {
+    throw new ApiError("Request body exceeds the supported complexity limit.", { code: "INVALID_JSON_BODY" });
+  }
+  if (typeof value === "string") {
+    budget.chars += value.length;
+    if (budget.chars > MAX_JSON_BODY_CHARS) throw new ApiError("Request body exceeds the supported size limit.", { code: "INVALID_JSON_BODY" });
+    return value;
+  }
+  if (value === null || typeof value === "boolean") return value;
   if (typeof value === "number" && Number.isFinite(value)) return value;
   if (typeof value !== "object") throw new ApiError("Request body must contain only JSON data values.", { code: "INVALID_JSON_BODY" });
   if (ancestors.has(value)) throw new ApiError("Request body must not contain cycles.", { code: "INVALID_JSON_BODY" });
@@ -115,7 +127,7 @@ function cloneJsonBodyValue(value, ancestors) {
         if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
           throw new ApiError("Request body arrays must contain only enumerable data elements.", { code: "INVALID_JSON_BODY" });
         }
-        result.push(cloneJsonBodyValue(descriptor.value, ancestors));
+        result.push(cloneJsonBodyValue(descriptor.value, ancestors, depth + 1, budget));
       }
       return result;
     }
@@ -128,11 +140,13 @@ function cloneJsonBodyValue(value, ancestors) {
     const result = Object.create(null);
     for (const key of Reflect.ownKeys(value)) {
       if (typeof key !== "string") throw new ApiError("Request body object keys must be strings.", { code: "INVALID_JSON_BODY" });
+      budget.chars += key.length;
+      if (budget.chars > MAX_JSON_BODY_CHARS) throw new ApiError("Request body exceeds the supported size limit.", { code: "INVALID_JSON_BODY" });
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) {
         throw new ApiError("Request body objects must contain only enumerable data properties.", { code: "INVALID_JSON_BODY" });
       }
-      result[key] = cloneJsonBodyValue(descriptor.value, ancestors);
+      result[key] = cloneJsonBodyValue(descriptor.value, ancestors, depth + 1, budget);
     }
     return result;
   } finally {
@@ -141,7 +155,13 @@ function cloneJsonBodyValue(value, ancestors) {
 }
 
 function serializeJsonBody(value) {
-  return JSON.stringify(cloneJsonBodyValue(value, new WeakSet()));
+  const serialized = JSON.stringify(cloneJsonBodyValue(value, new WeakSet()));
+  // JSON escaping can expand the serialized representation beyond the raw
+  // character budget (for example, repeated control characters).
+  if (serialized !== undefined && serialized.length > MAX_JSON_BODY_CHARS) {
+    throw new ApiError("Request body exceeds the supported serialized size limit.", { code: "INVALID_JSON_BODY" });
+  }
+  return serialized;
 }
 
 function normalizeHeaders(input) {
