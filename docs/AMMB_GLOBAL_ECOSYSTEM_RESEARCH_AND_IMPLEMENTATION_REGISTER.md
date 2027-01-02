@@ -367,3 +367,8 @@ Continue the ecosystem workstreams in parallel across frontend recovery/accessib
 Current main is `621e6357a3c6dce847dd1df2f767c6505c663c91`. PR #1221 propagates caller cancellation through shared tenant mutation callbacks and checks after awaited domain/audit/outbox operations; exact-head tenant-query safety passed 355/355 tests and canonical-main tenant-query, frontend, recovery and related module workflows passed. This is cooperative transaction callback cancellation only, not a full request deadline or guaranteed cancellation of an in-flight commit.
 
 Continue parallel delivery across frontend recovery/responsiveness/accessibility, backend runtime/deadlines, all FMP components, MAC/MAD, Developer Platform, WordPress/WooCommerce, privacy and cross-border controls, agent/Telegram, historical recovery and semantic documentation. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; main branch protection remains disabled; production remains NO-GO. See [Round875](./ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
+
+
+### Round875 ACC intake cancellation addendum — 2 January 2027
+
+PR #1223 merged at `e711d2497910552dfc4150bb5762e0d2439ccdf0`. ACC intake now passes its caller AbortSignal into the shared tenant transaction cancellation path; exact-head and canonical-main tenant-query, FMP, frontend and recovery checks passed. This is cooperative cancellation at transaction callback boundaries only. Full request deadlines and MongoDB in-flight command/commit handling remain open. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
