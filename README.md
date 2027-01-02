@@ -5,7 +5,7 @@ The current canonical `main` checkpoint is `09d98d815a0fe36ff7a9eb4ca76b910dc018
 - **Backend responsiveness:** ACC, MAD cleanup, shadow finance journal and synthetic ROI snapshot read paths now have bounded projected/lean query increments. These are source/test-verified payload and hydration improvements, not measured end-to-end latency.
 - **Frontend:** the React/Vite shell and responsive/accessibility source contracts build and pass CI. Browser/device E2E, authenticated journeys and full live API integration remain open.
 - **FMP:** CP/ACC/AROC/AROCC/ADW are still partial foundations; no live contributions, entitlements, payable instructions or payouts are enabled.
-- **Documentation:** Round866's integrity scan validated 755 text files, 729/729 catalogue entries, 1,040 local links, zero unresolved links and zero secret-pattern findings, plus 24 public pages and four official-link destinations.
+- **Documentation:** Round867 post-merge integrity scan validated 756 text files, 730/730 catalogue entries, 1,042 local links, zero unresolved links and zero secret-pattern findings, plus 24 public pages and four official-link destinations.
 - **Parallel delivery:** continue frontend journeys, backend runtime/performance, FMP lifecycle, Developer Platform, WordPress/WooCommerce, MAC/MAD, privacy/jurisdiction, agent/Telegram, recovery and semantic documentation review in parallel.
 - **Release:** full server bootstrap/routes/workers, root build graph, live database/provider acceptance, full 97-requirement evidence, historical source lineage, repository ruleset and jurisdiction/provider/custody approvals remain open. Production remains **NO-GO**.
 
