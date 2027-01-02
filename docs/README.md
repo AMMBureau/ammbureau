@@ -1,6 +1,10 @@
 # AMMB Documentation Library
 
-## Latest Round874 update
+## Latest Round876 update
+
+- Round876 records PR #1226's data-rights caller-cancellation and rollback tests plus PR #1225's dynamic mobile viewport correction. Both are merged; current main is `ab8ece9cca7037e92524f01cac46d82c49ed7f1f`. Exact-head tenant-query, audit/data-rights, frontend, navigation and recovery checks passed. The Round875 unchanged-corpus baseline validated 737/737 catalogue entries, 763 docs files, 1,069 local links, zero unresolved links and zero high-confidence credential-pattern findings; re-run documentation integrity after this report is merged. Browser/device and full request/runtime acceptance remain open. See [Round876](./ROUND876_RESPONSIVE_DATA_RIGHTS_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+
+## Previous Round875 update
 
 - Round875 records PR #1221's shared tenant transaction cancellation and PR #1223's ACC intake cancellation wiring. PR #1221 exact-head tenant-query-safety passed 355/355 tests; PR #1223 exact-head tenant-query and FMP tests passed, and canonical-main tenant-query, frontend, FMP and recovery checks passed. The pre-report tree contained 1,242 entries / 1,205 files (762 docs, 88 frontend, 218 server, 24 integrations). Round875 documentation-integrity CI validated 737/737 catalogue entries, scanned 763 documentation files, checked 1,069 local links with zero unresolved links and zero high-confidence credential-pattern findings, and validated 24 public pages plus four official destinations. Cancellation remains cooperative, not a full database/HTTP deadline. See [Round875](./ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
 
@@ -106,7 +110,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **737** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **738** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - Per-file byte sizes are maintained in the searchable catalogue; this aggregate is intentionally omitted until recomputed from the complete current corpus.
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
