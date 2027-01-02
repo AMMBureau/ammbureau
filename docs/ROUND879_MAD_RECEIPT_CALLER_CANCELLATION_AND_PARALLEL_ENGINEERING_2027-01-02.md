@@ -21,15 +21,15 @@ Exact-head checks passed:
 
 ## 2. Latest whole-corpus documentation evidence
 
-Round878 canonical-main documentation integrity passed:
-- 766 documentation files scanned.
-- 740/740 eligible catalogue entries validated.
-- 1,081 local links checked; zero unresolved.
+Round879 canonical-main documentation integrity passed in run [53301170229](https://github.com/AMMBureau/ammbureau/actions/runs/53301170229), after the Round879 report was already present on main:
+- 767 documentation files scanned.
+- 741/741 eligible catalogue entries validated.
+- 1,085 local links checked; zero unresolved.
 - Zero high-confidence secret-pattern findings.
 - 24 public pages and four official destinations validated.
-- Recovery governance checks passed.
+- Recovery-governance run [53301170292](https://github.com/AMMBureau/ammbureau/actions/runs/53301170292) passed.
 
-This automated evidence does not establish a human semantic, legal, privacy, security or factual review of every document and archive member. Round879 is a new report and must be included in the next whole-corpus scan.
+This automated evidence does not establish a human semantic, legal, privacy, security or factual review of every document and archive member.
 
 ## 3. Parallel programme — open work
 
