@@ -148,7 +148,7 @@ export async function appendShadowFinanceJournal(input, dependencies) {
       (args.signal !== undefined && !(args.signal instanceof AbortSignal)) ||
       (deps.verifierTimeoutMs !== undefined &&
         (!Number.isSafeInteger(deps.verifierTimeoutMs) || deps.verifierTimeoutMs < 1 ||
-          deps.verifierTimeoutMs > MAX_VERIFIER_TIMEOUT_MS)) {
+          deps.verifierTimeoutMs > MAX_VERIFIER_TIMEOUT_MS))) {
     throw new TypeError("FMP_JOURNAL_APPEND_ARGUMENTS_INVALID");
   }
   throwIfAborted(args.signal);
