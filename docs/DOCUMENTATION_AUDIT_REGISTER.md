@@ -1,3 +1,15 @@
+## Round875 tenant-transaction cancellation and semantic documentation addendum — 2 January 2027
+
+PR #1221 merged as `621e6357a3c6dce847dd1df2f767c6505c663c91`. It extends the shared tenant mutation helper with cooperative AbortSignal propagation and checks after awaited domain, audit and outbox operations. Exact-head tenant query safety passed 355/355 tests; frontend build/tests and recovery governance passed. Canonical-main tenant query safety, frontend build/tests, recovery governance and FMP/audit/privacy/MAC/Developer/WooCommerce/provider/MAD/cross-border workflows passed.
+
+Focused semantic batch reviewed the Round874 source/commit references, root and docs landing pointers, transaction helper and ACC cancellation boundary, CI test inclusion, 97-requirement status and FMP maturity labels. Round875 exact-head documentation-integrity CI validated 737/737 catalogue entries, scanned 763 documentation files, checked 1,069 local links with zero unresolved links and zero high-confidence credential-pattern findings, and validated 24 public pages plus four official destinations. This is not a complete human review of all historical docs, archive members, legal claims or privacy claims.
+
+All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Frontend remains a preview shell; backend remains incomplete production runtime; main branch protection remains disabled; production remains NO-GO.
+
+See [Round875](./ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
+
+---
+
 ## Round874 ACC caller-cancellation and semantic documentation addendum — 2 January 2027
 
 Current canonical `main` is `da37da0e04a45acf87d732fba0599b99707fb439`; PR #1218's ACC source commit is `e03bc6a08ac70e7b5ab0b991d4ac7a6595c3887f`, and documentation PR #1219 merged as `da37da0e04a45acf87d732fba0599b99707fb439`. Exact-main documentation integrity and recovery governance passed (runs 53280111256 and 53280111247). PR #1218 adds optional caller cancellation to the ACC evidence verifier; exact-head tenant-query safety, frontend build/tests and recovery governance passed. The change cancels the verifier and prevents a new reconciliation decision from being persisted after cancellation. It does not bound the entire MongoDB transaction, audit/outbox persistence or commit lifecycle.

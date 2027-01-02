@@ -2,6 +2,10 @@
 
 ## Latest Round874 update
 
+- Round875 records PR #1221's caller-cancellation propagation through shared tenant transactions and ACC reconciliation, with 355/355 tenant-query tests plus passing exact-head and canonical-main frontend/recovery/module checks. The pre-report tree contained 1,242 entries / 1,205 files (762 docs, 88 frontend, 218 server, 24 integrations). Round875 documentation-integrity CI validated 737/737 catalogue entries, scanned 763 documentation files, checked 1,069 local links with zero unresolved links and zero high-confidence credential-pattern findings, and validated 24 public pages plus four official destinations. Cooperative cancellation is not a full database/HTTP deadline. See [Round875](./ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
+
+## Previous Round874 update
+
 - Round874 records PR #1218's caller-cancellable ACC statement-evidence verifier, exact-head tenant-query/frontend/recovery CI, current inventory, semantic documentation corrections and remaining full-request/runtime gates. The indexed tree contains 1,242 entries / 1,205 files, including 762 docs files; the searchable catalogue contains 736 eligible entries. Post-merge documentation-integrity and recovery-governance checks passed. The corpus scan covered 762 files and 1,064 local links, with zero unresolved links and zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated. See [Round874](./ROUND874_ACC_CALLER_CANCELLATION_AND_SEMANTIC_DOC_AUDIT_2027-01-02.md).
 
 ## Previous Round873 update
@@ -102,7 +106,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **736** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **737** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - Per-file byte sizes are maintained in the searchable catalogue; this aggregate is intentionally omitted until recomputed from the complete current corpus.
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
@@ -135,3 +139,7 @@ The portal is a discovery and presentation layer; it does not move or rename the
 ## Accessibility
 
 Semantic landmarks, labelled controls, keyboard-operable buttons, Escape-key dismissal, live search result counts, visible focus states, reduced-motion support and responsive navigation are included. Print layout is provided by the `@media print` stylesheet.
+
+## Current corpus scan note
+
+Round875 is the latest automated corpus-integrity checkpoint; semantic, legal and privacy review of historical material continues in separately tracked batches.
