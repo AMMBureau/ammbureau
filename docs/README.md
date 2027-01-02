@@ -1,5 +1,9 @@
 # AMMB Documentation Library
 
+## Latest Round865 update
+
+- Round865 records the post-merge acceptance of PR #1190 (short-landscape responsive drawer) and PR #1192 (ACC intake lean idempotency read), including exact-head and canonical-main workflow evidence. The latest whole-corpus scan covered 753 text files, 727/727 catalogue entries, 1,037 links, zero unresolved links and zero secret-pattern findings. Browser/device acceptance, measured backend load performance and full ecosystem operation remain open.
+
 ## Latest Round864 update
 
 - Round864 narrows the tenant-scoped ACC intake replay lookup to the four required fields and a lean result, retaining its 10-second deadline and transaction session. Exact projection/deadline/lean and fail-closed adapter tests are included in tenant-query CI; this is a query-path optimisation, not measured end-to-end latency.
@@ -63,7 +67,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **727** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **728** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - Per-file byte sizes are maintained in the searchable catalogue; this aggregate is intentionally omitted until recomputed from the complete current corpus.
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
