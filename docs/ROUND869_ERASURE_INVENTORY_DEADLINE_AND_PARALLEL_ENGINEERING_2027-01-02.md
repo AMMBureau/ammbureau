@@ -31,13 +31,19 @@ Exact-head FMP policy tests, frontend build/tests, tenant/privacy contracts and 
 
 This bounds each verifier operation individually; it is not a production route or provider integration. The verifier adapters must honor cancellation and use bounded DB/network operations. It does not create the missing instrument-specific entitlement engine or enable agreement activation, contribution receipt recognition, ledger posting or payouts.
 
-## 3. Frontend and backend responsiveness boundary
+## 3. Frontend mobile navigation consistency
+
+PR #1206 merged at `576655dc16a6e59c8c6e8811e19f9efa9b79c7cf`. The Help & support preview action inside the mobile drawer now closes the drawer after selecting its destination, matching the primary navigation links. A responsive contract regression test covers the behavior. Exact-head frontend build/typecheck/tests, navigation tests, tenant/privacy contracts and recovery governance passed; canonical-main post-merge frontend and recovery checks passed.
+
+This is a focused preview-shell interaction correction, not browser/device geometry or complete authenticated frontend acceptance.
+
+## 4. Frontend and backend responsiveness boundary
 
 The current frontend remains an interactive preview shell. Its mobile drawer, safe-area, country-list and source-level responsive regressions have targeted fixes, but real browser geometry, device emulation, accessibility/zoom and authenticated API journeys are not yet accepted. The complete recovered Round23 application is not integrated as the canonical product.
 
 The backend contains selected tenant-scoped models, policies, transaction-backed services and bounded query/worker operations. It is not a verified complete server bootstrap, route graph or production runtime. Query deadlines and unit tests do not establish p50/p95/p99 latency, MongoDB pool saturation, replica-set concurrency or live provider behavior.
 
-## 4. Parallel programme still open
+## 5. Parallel programme still open
 
 Continue in parallel:
 - Complete frontend recovery, authenticated API integration, browser/device E2E and accessibility.
@@ -49,7 +55,7 @@ Continue in parallel:
 - Autonomous agent/Telegram integration and historical source/archive recovery.
 - Full semantic, legal and privacy review of historical documentation and mapping of all 97 requirements to source and acceptance evidence.
 
-## 5. Documentation and release status
+## 6. Documentation and release status
 
 The Round869 PR-head whole-corpus integrity scan passed:
 - **758** text files scanned.
