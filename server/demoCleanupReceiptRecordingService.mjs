@@ -88,14 +88,19 @@ async function persistReceipt(receipt, args, deps) {
     mutate: async ({ session, tenantId, actorId }) => {
       const filter = { tenantId, idempotencyKey: receipt.idempotencyKey };
       const receiptQuery = deps.DemoCleanupReceipt.findOne(filter);
-      if (!receiptQuery || typeof receiptQuery.maxTimeMS !== "function") {
+      if (!receiptQuery || typeof receiptQuery.select !== "function" || typeof receiptQuery.maxTimeMS !== "function") {
         throw new TypeError("MAD_CLEANUP_RECEIPT_QUERY_ADAPTER_INVALID");
       }
-      const boundedReceiptQuery = receiptQuery.maxTimeMS(MAD_RECEIPT_QUERY_MAX_TIME_MS);
-      if (!boundedReceiptQuery || typeof boundedReceiptQuery.session !== "function") {
+      const projectedReceiptQuery = receiptQuery.select({ tenantId: 1, idempotencyKey: 1, receiptHash: 1 });
+      const boundedReceiptQuery = projectedReceiptQuery.maxTimeMS(MAD_RECEIPT_QUERY_MAX_TIME_MS);
+      if (!boundedReceiptQuery || typeof boundedReceiptQuery.lean !== "function") {
         throw new TypeError("MAD_CLEANUP_RECEIPT_QUERY_ADAPTER_INVALID");
       }
-      const existing = await boundedReceiptQuery.session(session);
+      const leanReceiptQuery = boundedReceiptQuery.lean();
+      if (!leanReceiptQuery || typeof leanReceiptQuery.session !== "function") {
+        throw new TypeError("MAD_CLEANUP_RECEIPT_QUERY_ADAPTER_INVALID");
+      }
+      const existing = await leanReceiptQuery.session(session);
       if (existing) {
         if (existing.receiptHash !== receipt.receiptHash) {
           throw new Error("MAD_CLEANUP_RECEIPT_IDEMPOTENCY_CONFLICT");

@@ -38,13 +38,23 @@ function harness({ commitFailure = false } = {}) {
     }
     static findOne(filter) {
       return {
+        select(projection) {
+          assert.deepEqual(projection, { tenantId: 1, idempotencyKey: 1, receiptHash: 1 });
+          events.push("receipt:projection");
+          return this;
+        },
         maxTimeMS(value) {
           queryBounds.push(value);
+          return this;
+        },
+        lean() {
+          events.push("receipt:lean");
           return {
             session: async session => {
               assert.equal(session, activeSession);
-              return receipts.find(item => item.tenantId === filter.tenantId &&
-                item.idempotencyKey === filter.idempotencyKey) ?? null;
+              const found = receipts.find(item => item.tenantId === filter.tenantId &&
+                item.idempotencyKey === filter.idempotencyKey);
+              return found ? { tenantId: found.tenantId, idempotencyKey: found.idempotencyKey, receiptHash: found.receiptHash } : null;
             },
           };
         },
