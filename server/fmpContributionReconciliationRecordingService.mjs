@@ -136,6 +136,7 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
       payoutInstructionCreated: false,
     },
     notifications: [],
+    signal: args.signal,
     mutate: async ({ session, tenantId, actorId }) => {
       const decisionQuery = deps.FmpContributionReconciliationDecision.findOne({
         tenantId,
