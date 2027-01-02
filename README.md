@@ -1,4 +1,14 @@
-## Round887 — CP support-package recording cancellation and parallel engineering — 2 January 2027
+## Round888 — ACC reconciliation cancellation checkpoints and parallel engineering — 2 January 2027
+
+PR [#1253](https://github.com/AMMBureau/ammbureau/pull/1253) merged as `854c19e8045d2466def0c52e9ea47e0da2690cf2`. ACC reconciliation now checks the shared tenant-mutation AbortSignal before and after the idempotency lookup and contribution lookup, around statement-evidence verification, and after decision persistence. Two regression tests verify cancellation after each lookup prevents later evidence verification and rolls back the transaction.
+
+All five exact-head checks and all five canonical-main post-merge checks passed: tenant-query safety, tenant isolation/privacy, frontend build, recovery documentation invariants and Round118/Round123 recovery artifact integrity. This is cooperative service-layer cancellation, not a full ingress-to-response deadline, hard interruption of non-cooperative adapters, or measured end-to-end latency. See [Round888](docs/ROUND888_ACC_RECONCILIATION_CANCELLATION_CHECKPOINT_2027-01-02.md).
+
+The frontend remains a preview shell pending authenticated journeys and browser/device acceptance. Backend runtime/deadlines, all CP/ACC/AROC/AROCC/ADW lifecycles, MAC/MAD, Developer Platform, WordPress/WooCommerce, privacy/jurisdiction, agent/Telegram, historical recovery, human semantic/legal/privacy review and all 97 security requirement acceptances remain open. Main branch protection remains disabled. **Production remains NO-GO.**
+
+---
+
+## Previous Round887 — CP support-package recording cancellation and parallel engineering — 2 January 2027
 
 PR #1251 merged as `cc2a79b6bf50037990f88223671d416a920d3d34`. The tenant-scoped append-only CP support-package recording service now accepts caller AbortSignal, rejects pre-aborted requests before session acquisition, passes cancellation through the shared tenant transaction and authorization adapter, and stops before package query/persistence if cancellation is observed. Exact-head FMP tests passed 136/136; frontend tests passed 1,330/1,330; tenant/privacy and recovery checks passed. All canonical-main post-merge checks passed. See [Round887](docs/ROUND887_CP_SUPPORT_PACKAGE_RECORDING_CANCELLATION_2027-01-02.md).
 
