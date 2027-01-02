@@ -3,7 +3,7 @@ import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
 import { assertContributionReconciliation } from "./fmpContributionIntakePolicy.mjs";
 import { normalizeTenantScope } from "./tenantScope.mjs";
 
-const INPUT_KEYS = ["tenantScope", "actorId", "contributionId", "evidenceRef", "evidenceVersion", "evidenceSha256", "idempotencyKey"];
+const INPUT_KEYS = ["tenantScope", "actorId", "contributionId", "evidenceRef", "evidenceVersion", "evidenceSha256", "idempotencyKey", "signal"];
 const DEPENDENCY_KEYS = ["connection", "runWithTenant", "AuditLog", "NotificationOutbox", "FmpContributionRecord", "FmpContributionReconciliationDecision", "verifyStatementEvidence", "evidenceVerifierTimeoutMs"];
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
@@ -12,11 +12,13 @@ const SHA256 = /^[a-f0-9]{64}$/;
 const DEFAULT_EVIDENCE_VERIFIER_TIMEOUT_MS = 10_000;
 const MAX_EVIDENCE_VERIFIER_TIMEOUT_MS = 30_000;
 
-async function runVerifierWithDeadline(verifier, context, timeoutMs) {
+async function runVerifierWithDeadline(verifier, context, timeoutMs, callerSignal) {
   const controller = new AbortController();
   const timeoutError = new Error("FMP_ACC_EVIDENCE_VERIFIER_TIMEOUT");
   let timedOut = false;
   let timer;
+  let removeCallerAbort = () => {};
+  if (callerSignal?.aborted) throw callerSignal.reason ?? new DOMException("The operation was aborted.", "AbortError");
   const operation = Promise.resolve().then(() => verifier({ ...context, signal: controller.signal }));
   const deadline = new Promise((resolve, reject) => {
     timer = setTimeout(() => {
@@ -25,14 +27,30 @@ async function runVerifierWithDeadline(verifier, context, timeoutMs) {
       reject(timeoutError);
     }, timeoutMs);
   });
+  const callerAbort = new Promise((resolve, reject) => {
+    if (!callerSignal) return;
+    const onAbort = () => {
+      const reason = callerSignal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+      controller.abort(reason);
+      reject(reason);
+    };
+    callerSignal.addEventListener("abort", onAbort, { once: true });
+    removeCallerAbort = () => callerSignal.removeEventListener("abort", onAbort);
+    if (callerSignal.aborted) onAbort();
+  });
   try {
-    return await Promise.race([operation, deadline]);
+    return await Promise.race([operation, deadline, callerAbort]);
   } catch (error) {
     if (timedOut) throw timeoutError;
     throw error;
   } finally {
     clearTimeout(timer);
+    removeCallerAbort();
   }
+}
+
+function throwIfAborted(signal) {
+  if (signal?.aborted) throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
 }
 
 // Financial acceptance remains disabled until provider and jurisdiction gates pass.
@@ -66,7 +84,7 @@ function snapshot(value, keys, code, optionalKeys = []) {
  * ledger entries or payouts.
  */
 export async function recordFmpContributionReconciliation(input, dependencies) {
-  const args = snapshot(input, INPUT_KEYS, "FMP_ACC_RECONCILIATION_RECORD_INPUT_INVALID");
+  const args = snapshot(input, INPUT_KEYS, "FMP_ACC_RECONCILIATION_RECORD_INPUT_INVALID", ["signal"]);
   const deps = snapshot(dependencies, DEPENDENCY_KEYS, "FMP_ACC_RECONCILIATION_RECORD_DEPENDENCIES_INVALID", ["evidenceVerifierTimeoutMs"]);
   if (typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
       typeof args.contributionId !== "string" || !IDENTIFIER.test(args.contributionId) ||
@@ -74,6 +92,7 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
       !Number.isSafeInteger(args.evidenceVersion) || args.evidenceVersion < 1 ||
       typeof args.evidenceSha256 !== "string" || !SHA256.test(args.evidenceSha256) ||
       typeof args.idempotencyKey !== "string" || !IDEMPOTENCY.test(args.idempotencyKey) ||
+      (args.signal !== undefined && !(args.signal instanceof AbortSignal)) ||
       typeof deps.verifyStatementEvidence !== "function" ||
       (deps.evidenceVerifierTimeoutMs !== undefined &&
         (!Number.isSafeInteger(deps.evidenceVerifierTimeoutMs) || deps.evidenceVerifierTimeoutMs < 1 ||
@@ -83,6 +102,7 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
       typeof deps.FmpContributionReconciliationDecision !== "function") {
     throw new TypeError("FMP_ACC_RECONCILIATION_RECORD_ARGUMENTS_INVALID");
   }
+  throwIfAborted(args.signal);
   const scope = normalizeTenantScope(args.tenantScope);
   const evidenceVerifierTimeoutMs = deps.evidenceVerifierTimeoutMs ?? DEFAULT_EVIDENCE_VERIFIER_TIMEOUT_MS;
   const canonicalRequest = {
@@ -176,7 +196,7 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
         version: args.evidenceVersion,
         sha256: args.evidenceSha256,
         session,
-      }), evidenceVerifierTimeoutMs), ["tenantId", "evidenceRef", "version", "sha256", "verificationStatus", "currency", "amountMinor", "sourceReference"], "FMP_ACC_VERIFIED_EVIDENCE_INVALID");
+      }), evidenceVerifierTimeoutMs, args.signal), ["tenantId", "evidenceRef", "version", "sha256", "verificationStatus", "currency", "amountMinor", "sourceReference"], "FMP_ACC_VERIFIED_EVIDENCE_INVALID");
       if (verifiedEvidence.tenantId !== tenantId ||
           verifiedEvidence.evidenceRef !== args.evidenceRef ||
           verifiedEvidence.version !== args.evidenceVersion ||
@@ -212,6 +232,8 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
         idempotencyKey: args.idempotencyKey,
       };
       const decisionHash = createHash("sha256").update(JSON.stringify(decisionPayload), "utf8").digest("hex");
+      // A disconnected caller must not persist a newly verified decision after its verifier returns.
+      throwIfAborted(args.signal);
       const document = new deps.FmpContributionReconciliationDecision({
         ...decisionPayload,
         decisionHash,

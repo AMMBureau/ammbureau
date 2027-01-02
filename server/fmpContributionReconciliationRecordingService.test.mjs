@@ -184,6 +184,7 @@ test("rejects malformed or accessor-backed requests before opening a session", a
   const h = harness();
   await assert.rejects(() => recordFmpContributionReconciliation(input({ evidenceVersion: 0 }), h.dependencies), /FMP_ACC_RECONCILIATION_RECORD_ARGUMENTS_INVALID/);
   await assert.rejects(() => recordFmpContributionReconciliation({ ...input(), extra: true }, h.dependencies), /FMP_ACC_RECONCILIATION_RECORD_INPUT_INVALID/);
+  await assert.rejects(() => recordFmpContributionReconciliation(input({ signal: { aborted: false } }), h.dependencies), /FMP_ACC_RECONCILIATION_RECORD_ARGUMENTS_INVALID/);
   let calls = 0;
   const accessor = input();
   Object.defineProperty(accessor, "evidenceRef", { enumerable: true, get() { calls += 1; return "statement-1"; } });
@@ -208,6 +209,32 @@ test("bounds statement-evidence verification, aborts the adapter and rolls back 
     /FMP_ACC_EVIDENCE_VERIFIER_TIMEOUT/,
   );
   assert.equal(aborted, true);
+  assert.equal(h.decisions.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("cancels statement-evidence verification when the caller aborts and prevents decision persistence", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  let signalAborted = false;
+  let markStarted;
+  const verifierStarted = new Promise(resolve => { markStarted = resolve; });
+  h.dependencies.verifyStatementEvidence = ({ signal }) => {
+    markStarted();
+    return new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => {
+        signalAborted = true;
+        reject(signal.reason);
+      }, { once: true });
+    });
+  };
+  const pending = recordFmpContributionReconciliation(input({ signal: controller.signal }), h.dependencies);
+  await verifierStarted;
+  controller.abort(new Error("caller disconnected"));
+  await assert.rejects(pending, /caller disconnected/);
+  assert.equal(signalAborted, true);
   assert.equal(h.decisions.length, 0);
   assert.equal(h.audits.length, 0);
   assert.ok(h.events.includes("transaction:abort"));
