@@ -1,0 +1,15 @@
+/* Dynamic viewport sizing for mobile browsers with retracting browser chrome.
+   The existing 100vh declarations remain the compatibility fallback. */
+@supports (height: 100dvh) {
+  .app {
+    min-height: 100dvh;
+  }
+
+  .sidebar {
+    height: 100dvh;
+  }
+
+  .country-list {
+    max-height: min(60dvh, 640px);
+  }
+}
