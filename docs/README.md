@@ -1,5 +1,11 @@
 # AMMB Documentation Library
 
+## Latest Round883 update
+
+- PR #1240 is merged as `cac1fb9b3a4ce61897d47b9a937fa6473c4dca22`; all three exact-head checks passed. Round883 records the canonical-main correction, current frontend transport/responsive inspection and remaining parallel programme.
+- The Round883 documentation PR triggers a fresh corpus integrity workflow. Its catalogue, byte-size, link and credential-pattern results must be reported only after CI completes; Round881 remains the latest completed whole-corpus baseline until then. Human semantic/legal/privacy review remains open.
+- The searchable catalogue will contain **743** indexed files after this report is included.
+
 ## Previous Round881 update
 
 - Round881 records PR #1235's data-rights caller-cancellation checkpoints and PR #1236's short-landscape viewport fallback, both merged with exact-head and canonical-main checks passing. Cancellation remains cooperative; viewport source-contract tests are not physical-device acceptance. See [Round881](./ROUND881_PARALLEL_RESPONSIVENESS_AND_DATA_RIGHTS_CHECKPOINT_2027-01-02.md).
@@ -127,7 +133,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **742** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **743** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - Per-file byte sizes are maintained in the searchable catalogue; this aggregate is intentionally omitted until recomputed from the complete current corpus.
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
