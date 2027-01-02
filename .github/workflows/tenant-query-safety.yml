@@ -124,5 +124,6 @@ jobs:
           server/notificationOutboxLifecyclePolicy.test.mjs
           scripts/demo-data-cleanup-inventory-tests.mjs
           server/fmpContributionReconciliationRecordingService.test.mjs
+          server/demoCleanupReceiptRecordingService.test.mjs
           scripts/data-rights-api-compatibility-tests.mjs
           frontend/src/discoveryEligibilityPolicy.test.mjs
