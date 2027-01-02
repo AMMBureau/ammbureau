@@ -1,3 +1,15 @@
+## Round872 current-main and ACC evidence-verifier addendum — 2 January 2027
+
+Canonical `main` is `0f409f26bb4b8f6c0df2119a315a7460fed774e6`. The recursive tree contains 1,239 entries, including 759 files under `docs/`; the searchable catalogue contains 733 eligible entries before indexing the Round872 report. ACC evidence verification now has a 10-second default callback deadline, configurable to 1–30 seconds, AbortSignal propagation and fail-closed timeout handling before reconciliation/audit persistence. Tenant-query safety, frontend build/tests and recovery governance passed for the ACC commit; documentation integrity and recovery governance passed for the current main commit.
+
+The semantic review compared the updated ACC service/tests with Round871, the FMP five-component gap audit, FMP architecture status, the 97-requirement register and the global ecosystem register. The timeout is a bounded service increment, not proof of provider-backed evidence, live funds acceptance or complete ACC operation. CP/ACC/AROC remain partial foundations, AROCC shadow-only and ADW readiness-policy-only. All 97 security requirements remain UNVERIFIED — NOT ACCEPTED.
+
+The 759-file docs inventory and 733-entry searchable catalogue are different denominators. Catalogue/link/secret-pattern CI does not equal human semantic/legal/privacy review of every historical document or archive member. Continue traceable review batches, preserve historical snapshots and record explicit supersession. Production remains NO-GO.
+
+See [Round872](./ROUND872_CURRENT_MAIN_ACC_DEADLINE_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
+
+---
+
 ## Round871 current-main reconciliation addendum — 2 January 2027
 
 Canonical `main` is now `fd40fea58a595fcad9f00afe67eab10075197beb`, after the Round870 responsive transition acceptance. Exact-main documentation integrity (run 53274341441) and recovery governance (run 53274341482) passed. The recursive tree has 1,238 entries and 758 docs paths. The current searchable catalogue contains 732 eligible entries before the Round871 report; the report/index/README/implementation-ledger update brings the catalogue to 733 entries. PR-head CI passed with 759 text files scanned, 733/733 catalogue coverage, 1,050 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official destinations validated.

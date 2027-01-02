@@ -1,5 +1,11 @@
 # AMMB Documentation Library
 
+## Latest Round872 update
+
+- Round872 reconciles canonical main `0f409f26bb4b8f6c0df2119a315a7460fed774e6`, the ACC evidence-verifier deadline and abort/rollback tests, passing ACC tenant-query/frontend/recovery workflows, passing current-main documentation/recovery workflows, and the refreshed 1,239-entry tree / 759-docs-file inventory. The searchable catalogue moves from 733 to 734 eligible entries after this report is indexed. The preview-shell, backend runtime, FMP and 97-requirement acceptance boundaries remain explicit; production remains NO-GO. See [Round872](./ROUND872_CURRENT_MAIN_ACC_DEADLINE_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
+
+## Previous Round871 update
+
 ## Latest Round871 update
 
 - Round871 reconciles canonical main `fd40fea58a595fcad9f00afe67eab10075197beb`, the exact-main passing documentation-integrity and recovery-governance workflows, the 1,238-entry tree/758 docs-path inventory, and a high-impact semantic batch. It corrects the implementation-ledger opening, supersedes the older Round869 source baseline, and preserves the incomplete FMP, 97-requirement, historical-recovery and production gates. PR-head corpus validation passed: 759 text files, 733/733 catalogue entries, 1,050 local links, zero unresolved links and zero secret-pattern findings; 24 public pages and four official destinations validated.
@@ -88,7 +94,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **733** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **734** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - Per-file byte sizes are maintained in the searchable catalogue; this aggregate is intentionally omitted until recomputed from the complete current corpus.
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
