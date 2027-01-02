@@ -2,7 +2,7 @@
 
 ## Latest Round869 update
 
-- Round869 records PR #1202 merged at `6f9f938fc4905c7e87363b2c25101a10783949d7`: trusted erasure-inventory collection now has a default 10-second operation deadline, server-side 1–30-second configuration and AbortSignal cancellation. Exact-head audit/data-rights, frontend build/tests, tenant/privacy and recovery checks passed. The trusted collector must honor cancellation; live replica-set and production adapter acceptance remain open. Round869 PR-head documentation integrity passed: 758 files scanned, 732/732 catalogue entries, 1,046 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official-link destinations. See [Round869](./ROUND869_ERASURE_INVENTORY_DEADLINE_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+- Round869 records PR #1202 (erasure-inventory deadline) and PR #1204 (FMP agreement verifier deadlines). Both use a default 10-second per-operation deadline, bounded 1–30-second server-side configuration and AbortSignal cancellation. Exact-head and canonical-main post-merge audit/data-rights, FMP policy, frontend, tenant/privacy and recovery checks passed. Trusted adapters must honor cancellation; live replica-set, production adapter and entitlement acceptance remain open. Round869 whole-corpus integrity passed: 758 files scanned, 732/732 catalogue entries, 1,046 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official-link destinations. See [Round869](./ROUND869_ERASURE_INVENTORY_DEADLINE_AND_PARALLEL_ENGINEERING_2027-01-02.md).
 
 ## Previous Round868 update
 

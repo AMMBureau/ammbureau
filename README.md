@@ -1,9 +1,10 @@
 ## Round869 — bounded backend inventory operation and parallel programme — 2 January 2027
 
-Canonical `main` is at `6f9f938fc4905c7e87363b2c25101a10783949d7`.
+Canonical `main` is at `a0aff956caff58d3d1978d3f6cdc32ab896e692b`.
 
-- PR #1202 bounds the trusted erasure inventory collection with a 10-second default, server-side 1–30-second configuration and AbortSignal cancellation. Timeout aborts the preview transaction before plan/audit persistence.
-- Exact-head audit/data-rights policy, frontend build/test, tenant/privacy and recovery governance checks passed.
+- PR #1202 bounds trusted erasure inventory collection with a 10-second default, server-side 1–30-second configuration and AbortSignal cancellation. Timeout aborts the preview transaction before plan/audit persistence.
+- PR #1204 bounds all five FMP agreement authorization/governance/signature/evidence/activation verifier stages with a 10-second default per operation, server-side 1–30-second configuration and AbortSignal cancellation. Timeouts abort before agreement CAS/audit success.
+- Exact-head and canonical-main post-merge audit/data-rights, FMP policy, frontend build/tests, tenant/privacy and recovery governance checks passed.
 - This is a bounded service contract; the production inventory adapter must honor cancellation and apply bounded database operations. Live replica-set and production erasure acceptance remain open.
 - Round869 whole-corpus documentation validation passed: 758 text files, 732/732 catalogue entries, 1,046 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official destinations.
 - Frontend remains a preview shell; full recovered application and complete backend runtime composition remain outstanding.
