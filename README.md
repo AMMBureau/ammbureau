@@ -1,6 +1,6 @@
-## Round881 — current-main engineering and documentation checkpoint — 2 January 2027
+## Round881 — engineering and documentation checkpoint — 2 January 2027
 
-PRs #1235–#1238 are merged. Canonical `main` is `bcd214dc1e109df5c40c3a15552f46cf511f10e6`. PR #1235 adds cooperative caller-cancellation checkpoints to data-rights transitions; PR #1236 adds the short-landscape country-list viewport fallback. PRs #1237 and #1238 record the implementation and reconcile the completed corpus scan.
+PRs #1235–#1238 are merged. Canonical `main` at Round881 completion was `bcd214dc1e109df5c40c3a15552f46cf511f10e6`. The subsequent Round882 documentation reconciliation (PR #1239) merged as `bc8aedbd58b17e48a65f7ff0d909a445cc52fade`. PR #1235 adds cooperative caller-cancellation checkpoints to data-rights transitions; PR #1236 adds the short-landscape country-list viewport fallback. PRs #1237 and #1238 record the implementation and reconcile the completed corpus scan.
 
 The Round881 canonical-main documentation-integrity run [53305847911](https://github.com/AMMBureau/ammbureau/actions/runs/53305847911) validated 768 documentation files, 742/742 catalogue entries, 1,089 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations. Recovery-governance run [53305847920](https://github.com/AMMBureau/ammbureau/actions/runs/53305847920) passed. Automated integrity checks are not a complete human semantic, factual, legal, privacy or security review.
 
