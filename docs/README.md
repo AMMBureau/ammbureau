@@ -1,5 +1,11 @@
 # AMMB Documentation Library
 
+## Latest Round884 update
+
+- PR #1244 merged cooperative caller cancellation through notification email message loading and provider transport; exact-head and canonical-main worker/frontend/tenant/recovery checks passed. The Round884 report records the current tree inventory and triggers a fresh full-corpus integrity workflow. Round881 remains the latest completed corpus scan until Round884 CI completes. Human semantic/legal/privacy review and complete backend/frontend runtime acceptance remain open. Production remains NO-GO.
+- The searchable catalogue will contain **744** indexed files after this report is included.
+
+
 ## Latest Round883 update
 
 - PR #1240 is merged as `cac1fb9b3a4ce61897d47b9a937fa6473c4dca22`; all three exact-head checks passed. Round883 records the canonical-main correction, current frontend transport/responsive inspection and remaining parallel programme.
