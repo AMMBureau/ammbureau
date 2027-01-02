@@ -1,8 +1,9 @@
 # AMMB Documentation Library
 
-## Latest Round865 update
+## Latest Round866 update
 
-- Round865 records the post-merge acceptance of PR #1190 (short-landscape responsive drawer) and PR #1192 (ACC intake lean idempotency read), including exact-head and canonical-main workflow evidence. The latest whole-corpus scan covered 753 text files, 727/727 catalogue entries, 1,037 links, zero unresolved links and zero secret-pattern findings. Browser/device acceptance, measured backend load performance and full ecosystem operation remain open.
+- Round866 records PR #1194 merged at `f6d1f45400330fcfc3fbe94d918dd393b29b94aa`: the tenant-scoped shadow finance journal replay lookup now projects four fields, retains the 10-second deadline and transaction session, uses lean execution, and fails closed if query capabilities are missing. Exact-head and post-merge frontend, tenant-query, FMP and recovery workflows passed. This is not a measured latency claim or live financial activation.
+- The live documentation tree contains 755 files (714 Markdown, 26 HTML, 12 JSON, 2 CSV and 1 patch), including this report. Round866's PR-head integrity scan validated 729/729 catalogue entries, 1,040 local links, zero unresolved links and zero secret-pattern findings; it also validated 24 public pages and four official-link destinations. Round866 corrects the stale 753/727 metrics in the prior library opening section. See [Round866](./ROUND866_FINANCE_JOURNAL_QUERY_AND_WHOLE_ECOSYSTEM_AUDIT_2027-01-02.md).
 
 ## Latest Round864 update
 
@@ -67,7 +68,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **728** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **729** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - Per-file byte sizes are maintained in the searchable catalogue; this aggregate is intentionally omitted until recomputed from the complete current corpus.
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
