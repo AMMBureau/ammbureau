@@ -294,6 +294,97 @@ test("bounds all injected agreement authorization and evidence verifiers with ca
   }
 });
 
+test("rejects a pre-aborted agreement transition before opening a database session", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller already disconnected");
+  controller.abort(abortError);
+  await assert.rejects(
+    () => transitionFmpAgreementLifecycle(input({ signal: controller.signal }), h.deps),
+    error => error === abortError,
+  );
+  assert.equal(h.sessions, 0);
+  assert.deepEqual(h.events, []);
+});
+
+test("rejects a malformed caller AbortSignal before opening a database session", async () => {
+  const h = harness();
+  await assert.rejects(
+    () => transitionFmpAgreementLifecycle(input({ signal: { aborted: false } }), h.deps),
+    /FMP_AGREEMENT_LIFECYCLE_ARGUMENTS_INVALID/,
+  );
+  assert.equal(h.sessions, 0);
+  assert.deepEqual(h.events, []);
+});
+
+test("caller cancellation aborts the verifier and stops before agreement loading", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected during agreement authorization");
+  let markStarted;
+  const started = new Promise(resolve => { markStarted = resolve; });
+  h.deps.authorizeAgreementTransition = ({ signal }) => {
+    markStarted();
+    return new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    });
+  };
+  const pending = transitionFmpAgreementLifecycle(input({ signal: controller.signal }), h.deps);
+  await started;
+  controller.abort(abortError);
+  await assert.rejects(pending, error => error === abortError);
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.ok(!h.events.includes("agreement:load"));
+  assert.ok(!h.events.includes("agreement:cas"));
+  assert.equal(h.auditRows.length, 0);
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("caller cancellation after the agreement lookup stops before compare-and-set", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected after agreement lookup");
+  h.deps.FmpAgreement.findOne = () => ({
+    maxTimeMS(ms) { assert.equal(ms, 10_000); return this; },
+    async session(usedSession) {
+      assert.ok(usedSession);
+      controller.abort(abortError);
+      return h.agreement;
+    },
+  });
+  await assert.rejects(
+    () => transitionFmpAgreementLifecycle(input({ signal: controller.signal }), h.deps),
+    error => error === abortError,
+  );
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.ok(!h.events.includes("agreement:cas"));
+  assert.equal(h.auditRows.length, 0);
+  assert.equal(h.agreement.state, "draft");
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("caller cancellation during compare-and-set rolls back agreement and skips audit", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected during agreement compare-and-set");
+  const original = h.deps.FmpAgreement.findOneAndUpdate;
+  h.deps.FmpAgreement.findOneAndUpdate = async (...args) => {
+    const updated = await original(...args);
+    controller.abort(abortError);
+    return updated;
+  };
+  await assert.rejects(
+    () => transitionFmpAgreementLifecycle(input({ signal: controller.signal }), h.deps),
+    error => error === abortError,
+  );
+  assert.ok(h.events.includes("agreement:cas"));
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.agreement.state, "draft");
+  assert.equal(h.agreement.version, 1);
+  assert.equal(h.auditRows.length, 0);
+  assert.equal(h.events.at(-1), "session:end");
+});
+
 test("rejects invalid verifier deadlines before opening a session", async () => {
   for (const verifierTimeoutMs of [0, -1, 30_001, 1.5, "1000"]) {
     const h = harness();
