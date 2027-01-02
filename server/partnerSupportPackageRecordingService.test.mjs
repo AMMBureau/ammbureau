@@ -106,6 +106,48 @@ function harness({ seed = [], authorized = true, auditFailure = false, commitFai
   return { dependencies, packages, audits, events };
 }
 
+test("rejects a pre-aborted package recording before opening a database session", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  controller.abort();
+  await assert.rejects(
+    () => recordPartnerSupportPackageDefinition(baseInput({ signal: controller.signal }), h.dependencies),
+    error => error?.name === "AbortError",
+  );
+  assert.equal(h.events.includes("session:start"), false);
+});
+
+test("caller cancellation aborts package authorization before package query or persistence", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  let authorizationSignal;
+  h.dependencies.authorizePackageManagement = async ({ signal }) => new Promise((resolve, reject) => {
+    authorizationSignal = signal;
+    signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    controller.abort();
+  });
+  await assert.rejects(
+    () => recordPartnerSupportPackageDefinition(baseInput({ signal: controller.signal }), h.dependencies),
+    error => error?.name === "AbortError",
+  );
+  assert.equal(authorizationSignal, controller.signal);
+  assert.equal(authorizationSignal.aborted, true);
+  assert.equal(h.events.includes("package:load"), false);
+  assert.equal(h.packages.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("rejects malformed package-recording cancellation signals before opening a session", async () => {
+  const h = harness();
+  await assert.rejects(
+    () => recordPartnerSupportPackageDefinition(baseInput({ signal: {} }), h.dependencies),
+    /FMP_SUPPORT_PACKAGE_RECORD_ARGUMENTS_INVALID/,
+  );
+  assert.equal(h.events.includes("session:start"), false);
+});
+
 test("records an immutable tenant-scoped version with transactional audit and no public or financial side effects", async () => {
   const h = harness();
   const result = await recordPartnerSupportPackageDefinition(baseInput(), h.dependencies);
