@@ -1,3 +1,13 @@
+## Round884 — backend notification dispatch cancellation and current-main audit — 2 January 2027
+
+PR #1244 merged optional caller AbortSignal propagation through notification outbox email message loading and provider transport. Pre-aborted requests do not claim work; cancellation after claim uses the lease-fenced failure transition. Claim/fail/complete tenant transactions are not Promise-raced. Exact-head and canonical-main notification worker, frontend, tenant/privacy and recovery checks passed. This is cooperative service-layer cancellation only; provider delivery may remain uncertain after remote acceptance and still depends on stable provider idempotency.
+
+Round884 records canonical main `50d2c4145bf3632fceef85eff35e4e76349a6517` and a non-truncated 1,251-entry tree (769 docs, 218 server, 88 frontend paths). The new report triggers a fresh documentation-integrity workflow; Round881 remains the latest completed whole-corpus baseline until the new run passes. Full semantic/legal/privacy review, authenticated runtime, browser/device acceptance, complete ingress-to-response deadlines, all 97 requirements and historical recovery remain open. Production remains NO-GO.
+
+See [Round884](./ROUND884_NOTIFICATION_DISPATCH_CANCELLATION_AND_CURRENT_MAIN_DOC_AUDIT_2027-01-02.md).
+
+---
+
 ## Round881 — parallel responsiveness and data-rights cancellation — 2 January 2027
 
 PR #1235 merged as `6be16a19d4f63d2c1972c979b8f131df5ffdea51`: data-rights transitions pass caller AbortSignal to actor authorization and stop after cancellation detected during request load or authorization, before later persistence/outbox work. Exact-head tenant-query, audit/data-rights, frontend and recovery checks passed; canonical-main post-merge runs 53305081997, 53305082007, 53305082060 and 53305082092 passed. Cancellation remains cooperative and does not interrupt non-cooperative database/authorization operations.
