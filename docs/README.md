@@ -1,6 +1,13 @@
 # AMMB Documentation Library
 
-## Latest Round888 update
+## Latest Round889 update
+
+- PR #1256 merged caller cancellation through the FMP agreement lifecycle as `a6f97bc6028ecc158a372d02503043c1645cce60`. Native AbortSignal is validated before session acquisition and propagated to authorization/governance/signature/evidence/activation verifier stages; cancellation is checked after verifiers, agreement lookup and compare-and-set.
+- Exact-head FMP policy tests passed 141/141; frontend build, tenant/privacy and recovery checks passed; all five canonical-main post-merge checks passed. This is cooperative service-layer cancellation, not forced MongoDB command interruption, complete request deadlines or measured end-to-end latency.
+- Round888 canonical corpus validation passed: 774 text files; 748/748 catalogue entries; 1,106 local links; zero unresolved links; zero high-confidence credential-pattern findings; 24 public pages and four official destinations validated. See [Round888](./ROUND888_ACC_RECONCILIATION_CANCELLATION_CHECKPOINT_2027-01-02.md).
+- The searchable catalogue will contain **749** indexed files after this report is included. Human semantic/legal/privacy review remains open. Production remains NO-GO.
+
+## Previous Round888 update
 
 - PR #1253 merged ACC reconciliation cancellation checkpoints as `854c19e8045d2466def0c52e9ea47e0da2690cf2`. Caller cancellation is checked before and after both bounded tenant-scoped lookups, before/after statement-evidence verification, and after decision persistence; two regression tests prove later verification does not start after cancellation.
 - All five exact-head checks and all five canonical-main checks passed: tenant-query safety, tenant isolation/privacy, frontend build, recovery documentation invariants and Round118/Round123 artifact integrity. This remains cooperative service-level cancellation, not a complete ACC lifecycle or measured end-to-end backend latency.
