@@ -1,3 +1,13 @@
+## Round873 — responsive drawer focus restoration and current-main checkpoint — 2 January 2027
+
+Canonical `main` is `0298a1a661db1cb0633520e782ae203bfc7ef4c3`. PR #1216 fixes a focus-restoration defect after the mobile navigation drawer closes across the 760px breakpoint: return focus to the menu trigger only when visible; otherwise move focus to the main content landmark. The responsive, accessibility and mobile-navigation source-contract tests cover both branches. Exact-head frontend build/tests passed with 1,291/1,291 tests; navigation and recovery checks passed; canonical-main frontend and recovery checks passed.
+
+The current tree contains 1,240 entries (760 docs files, 88 frontend files, 218 server files and 24 integration files). The searchable documentation catalogue has 734 eligible entries before this Round873 report is indexed. The frontend remains a preview shell and the backend remains selected policy/model/service foundations, not a verified complete authenticated production runtime. Browser/device acceptance, authenticated journeys, full-request backend cancellation, database load/replica-set evidence, FMP lifecycle completion, MAC/MAD, Developer Platform, WordPress/WooCommerce, privacy/jurisdiction, agent/Telegram, historical recovery and semantic documentation review continue in parallel. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
+See [Round873](docs/ROUND873_RESPONSIVE_DRAWER_FOCUS_RESTORATION_AND_POSTMERGE_AUDIT_2027-01-02.md).
+
+---
+
 ## Round872 — current-main ACC deadline and parallel engineering checkpoint — 2 January 2027
 
 Canonical `main` is `0f409f26bb4b8f6c0df2119a315a7460fed774e6`. ACC statement-evidence verification now has a 10-second default deadline, a 1–30 second server-side configuration range, AbortSignal propagation and fail-closed timeout handling before reconciliation/audit persistence. The ACC commit's tenant-query-safety, frontend build/tests and recovery workflows passed. Current-main documentation-integrity and recovery-governance workflows passed.

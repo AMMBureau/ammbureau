@@ -1,5 +1,11 @@
 # AMMB Documentation Library
 
+## Latest Round873 update
+
+- Round873 records PR #1216's responsive drawer focus-restoration fix, 1,291/1,291 frontend tests, passing navigation/recovery checks and passing canonical-main post-merge workflows. The current tree contains 1,240 entries / 760 docs files; the searchable catalogue contains 734 eligible entries before indexing Round873. The preview-shell, backend runtime, security and production acceptance boundaries remain explicit. See [Round873](./ROUND873_RESPONSIVE_DRAWER_FOCUS_RESTORATION_AND_POSTMERGE_AUDIT_2027-01-02.md).
+
+## Previous Round872 update
+
 ## Latest Round872 update
 
 - Round872 reconciles canonical main `0f409f26bb4b8f6c0df2119a315a7460fed774e6`, the ACC evidence-verifier deadline and abort/rollback tests, passing ACC tenant-query/frontend/recovery workflows, passing current-main documentation/recovery workflows, and the refreshed 1,239-entry tree / 759-docs-file inventory. The searchable catalogue moves from 733 to 734 eligible entries after this report is indexed. The preview-shell, backend runtime, FMP and 97-requirement acceptance boundaries remain explicit; production remains NO-GO. See [Round872](./ROUND872_CURRENT_MAIN_ACC_DEADLINE_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
@@ -94,7 +100,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **734** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **735** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - Per-file byte sizes are maintained in the searchable catalogue; this aggregate is intentionally omitted until recomputed from the complete current corpus.
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
