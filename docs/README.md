@@ -1,9 +1,12 @@
 # AMMB Documentation Library
 
-## Latest Round866 update
+## Latest Round867 update
 
-- Round866 records PR #1194 merged at `f6d1f45400330fcfc3fbe94d918dd393b29b94aa`: the tenant-scoped shadow finance journal replay lookup now projects four fields, retains the 10-second deadline and transaction session, uses lean execution, and fails closed if query capabilities are missing. Exact-head and post-merge frontend, tenant-query, FMP and recovery workflows passed. This is not a measured latency claim or live financial activation.
-- The live documentation tree contains 755 files (714 Markdown, 26 HTML, 12 JSON, 2 CSV and 1 patch), including this report. Round866's PR-head integrity scan validated 729/729 catalogue entries, 1,040 local links, zero unresolved links and zero secret-pattern findings; it also validated 24 public pages and four official-link destinations. Round866 corrects the stale 753/727 metrics in the prior library opening section. See [Round866](./ROUND866_FINANCE_JOURNAL_QUERY_AND_WHOLE_ECOSYSTEM_AUDIT_2027-01-02.md).
+- Round867 records PR #1196 merged at `09d98d815a0fe36ff7a9eb4ca76b910dc01878b9`: synthetic ROI snapshot replay and latest-version reads now use explicit projections and lean execution while retaining tenant filters, sort, transaction session and 10-second deadlines. Exact-head frontend, tenant-query, FMP and recovery checks passed; tenant-query executed 332/332 tests. No live performance or financial activation is claimed. See [Round867](./ROUND867_ROI_SHADOW_SNAPSHOT_QUERY_BOUNDS_2027-01-02.md).
+
+## Previous Round866 update
+
+- Round866 records PR #1194 and the whole-ecosystem documentation audit. The live documentation tree contains 755 files (714 Markdown, 26 HTML, 12 JSON, 2 CSV and 1 patch), and its PR-head integrity scan validated 729/729 catalogue entries, 1,040 local links, zero unresolved links and zero secret-pattern findings. It also validated 24 public pages and four official-link destinations. See [Round866](./ROUND866_FINANCE_JOURNAL_QUERY_AND_WHOLE_ECOSYSTEM_AUDIT_2027-01-02.md).
 
 ## Latest Round864 update
 
