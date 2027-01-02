@@ -1,3 +1,13 @@
+## Latest engineering checkpoint — Round892 — 2 January 2027
+
+PR #1261 merged ACC intake cancellation checkpoints around its bounded replay lookup and record persistence; exact-head FMP policy tests passed 151/151. PR #1262 merged caller cancellation and bounded authorization/accounting-period verifiers into shadow journal append/reversal; exact-head FMP policy tests passed 153/153. Frontend build, tenant/privacy, recovery and Round118/Round123 checks passed.
+
+The changes are cooperative service-level cancellation. MongoDB lookups remain bounded but are not forcibly interrupted. ACC intake is not verified provider receipt; shadow journal is not live posting. No real funds, entitlements, payable instructions, wallet transfers or payouts are enabled.
+
+Round890 automated corpus baseline: 776 text files, 750/750 catalogue entries, 1,118 local links, zero unresolved links and zero high-confidence credential-pattern findings; 24 public pages and four official destinations validated. Round892 docs update triggers a fresh scan; human semantic/legal/privacy review remains incomplete.
+
+Continue parallel delivery across CP/ACC/AROC/AROCC/ADW, frontend authenticated/device/accessibility acceptance, backend full request deadlines and measured latency, audit/outbox, MAC/MAD, Developer Platform, WordPress/WooCommerce, privacy and cross-border controls, agent/Telegram, and historical source recovery. All 97 security requirements remain UNVERIFIED — NOT ACCEPTED. Main branch protection remains disabled. Production remains NO-GO. See [Round892](./ROUND892_ACC_AND_SHADOW_JOURNAL_CANCELLATION_2027-01-02.md).
+
 # AMMB Global Ecosystem Research and Implementation Register
 
 **Status:** living research and delivery register  
@@ -6,7 +16,7 @@
 
 This register is a programme baseline, not a declaration that every market has been researched, every legal question has been answered, or every feature is production-ready. Update the evidence, jurisdiction, owner, source date, review date, and implementation status as work progresses.
 
-## Latest engineering checkpoint — Round890 — 2 January 2027
+## Previous engineering checkpoint — Round890 — 2 January 2027
 
 PR #1259 merged as `c3df31ee02d2079cb6302c9e16a05e22a67b981a`. The shadow finance journal recorder now accepts caller cancellation, rejects malformed/pre-aborted signals before session acquisition, applies bounded deadlines to authorization and accounting-period verifiers, and checks cancellation after verifier stages, idempotency lookup and journal creation. Cancellation during create rolls back the shadow record and skips audit success. Exact-head FMP policy suite passed 149/149 and all six canonical-main checks passed.
 
