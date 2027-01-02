@@ -1,10 +1,10 @@
-## Round874 — ACC caller-cancellation and documentation checkpoint — 2 January 2027
+## Round875 — tenant-transaction cancellation and ecosystem checkpoint — 2 January 2027
 
-Current canonical `main` is `da37da0e04a45acf87d732fba0599b99707fb439`; PR #1218's ACC source change is `e03bc6a08ac70e7b5ab0b991d4ac7a6595c3887f`, and documentation PR #1219 merged as `da37da0e04a45acf87d732fba0599b99707fb439`. PR #1218 adds caller AbortSignal cancellation to the ACC statement-evidence verifier, propagates abort to the adapter and prevents persistence of a new decision after cancellation. Exact-head tenant-query-safety, frontend build/tests and recovery-governance workflows passed. This bounds the verifier only; database reads, transaction callback, writes, audit/outbox, commit and session cleanup still need separate end-to-end deadline/cancellation acceptance.
+PR #1221 is merged at `621e6357a3c6dce847dd1df2f767c6505c663c91`. The shared tenant transaction helper now propagates caller cancellation through awaited domain, audit and outbox writes; cancellation observed before the callback completes rejects the transaction and triggers rollback. Exact-head and canonical-main tenant-query, frontend, recovery and related module workflows passed. This is cooperative transaction-callback cancellation, not a hard kill of database commands or a complete request deadline. Production remains NO-GO.
 
-The recursive tree after indexing this report is expected to contain 1,242 entries / 1,205 files, including 762 docs files, 88 frontend files, 218 server files and 24 integration files. The searchable catalogue moves from 735 to 736 eligible entries when this report is indexed; documentation-integrity CI must verify the exact counts, byte sizes, links and credential-pattern scan. The frontend remains a preview shell; the backend remains selected foundations, not a verified authenticated production runtime. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Main branch protection remains disabled. Production remains **NO-GO**.
+See [Round875](docs/ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
 
-See [Round874](docs/ROUND874_ACC_CALLER_CANCELLATION_AND_SEMANTIC_DOC_AUDIT_2027-01-02.md).
+---
 
 ---
 
