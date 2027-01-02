@@ -13,6 +13,12 @@ const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const IDEMPOTENCY = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,179}$/;
 
+function throwIfAborted(signal) {
+  if (signal?.aborted) {
+    throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+  }
+}
+
 function snapshotRecord(value, keys, code, optionalKeys = []) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
@@ -109,7 +115,8 @@ export async function recordFmpContributionIntake(input, dependencies) {
     },
     notifications: [],
     signal: args.signal,
-    mutate: async ({ session, tenantId, actorId }) => {
+    mutate: async ({ session, tenantId, actorId, signal }) => {
+      throwIfAborted(signal);
       const query = deps.FmpContributionRecord.findOne({
         tenantId,
         $or: [{ idempotencyKey: args.idempotencyKey }, { contributionId: args.contributionId }],
@@ -120,6 +127,9 @@ export async function recordFmpContributionIntake(input, dependencies) {
       const existing = await query
         .select({ tenantId: 1, idempotencyKey: 1, contributionId: 1, payloadHash: 1 })
         .maxTimeMS(10_000).session(session).lean();
+      // Stop before conflict processing or persistence if the request was cancelled
+      // while the bounded tenant-scoped lookup was in flight.
+      throwIfAborted(signal);
       if (existing) {
         if (existing.idempotencyKey !== args.idempotencyKey ||
             existing.contributionId !== args.contributionId ||
@@ -140,6 +150,7 @@ export async function recordFmpContributionIntake(input, dependencies) {
           payoutInstructionCreated: false,
         });
       }
+      throwIfAborted(signal);
       const document = new deps.FmpContributionRecord({
         tenantId,
         ...canonical,
@@ -150,6 +161,9 @@ export async function recordFmpContributionIntake(input, dependencies) {
         createdBy: actorId,
       });
       await document.save({ session });
+      // If cancellation arrives during the write, reject the callback so the
+      // enclosing transaction rolls back both the intake record and its audit.
+      throwIfAborted(signal);
       return Object.freeze({
         contributionId: args.contributionId,
         payloadHash,

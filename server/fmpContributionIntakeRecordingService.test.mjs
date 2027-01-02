@@ -142,6 +142,57 @@ test("rejects non-intake states, invalid actors and malformed records before ope
   assert.equal(h.events.length, 0);
 });
 
+test("caller cancellation while the bounded replay lookup is in flight stops before intake persistence", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected during intake replay lookup");
+  const originalFindOne = h.dependencies.FmpContributionRecord.findOne;
+  h.dependencies.FmpContributionRecord.findOne = filter => {
+    const query = originalFindOne(filter);
+    const originalLean = query.lean;
+    query.lean = async () => {
+      controller.abort(abortError);
+      return originalLean.call(query);
+    };
+    return query;
+  };
+  await assert.rejects(
+    () => recordFmpContributionIntake(base({ signal: controller.signal }), h.dependencies),
+    error => error === abortError,
+  );
+  assert.equal(h.records.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.ok(!h.events.includes("record:save"));
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("caller cancellation after replay lookup but before persistence stops intake creation", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected after intake replay lookup");
+  const originalFindOne = h.dependencies.FmpContributionRecord.findOne;
+  h.dependencies.FmpContributionRecord.findOne = filter => {
+    const query = originalFindOne(filter);
+    const originalLean = query.lean;
+    query.lean = async () => {
+      const result = await originalLean.call(query);
+      controller.abort(abortError);
+      return result;
+    };
+    return query;
+  };
+  await assert.rejects(
+    () => recordFmpContributionIntake(base({ signal: controller.signal }), h.dependencies),
+    error => error === abortError,
+  );
+  assert.equal(h.records.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.ok(!h.events.includes("record:save"));
+  assert.equal(h.events.at(-1), "session:end");
+});
+
 test("caller cancellation during intake save rolls back the record before audit", async () => {
   const h = harness();
   const controller = new AbortController();
