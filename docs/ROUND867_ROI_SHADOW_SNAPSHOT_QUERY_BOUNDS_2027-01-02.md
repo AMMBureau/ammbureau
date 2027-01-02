@@ -49,3 +49,15 @@ The parallel engineering programme remains active across frontend/browser accept
 - Full 97-requirement evidence acceptance, historical source-lineage reconciliation, repository protection/ruleset and jurisdiction/provider/custody approvals remain open.
 
 **Release decision: Production NO-GO.** PR #1196 is an incremental, CI-tested read-path optimisation, not production activation or completion of the FMP lifecycle.
+
+
+## 5. Post-merge documentation integrity acceptance
+
+After Round867 was merged, the canonical-main documentation workflow passed:
+- **756** text files scanned.
+- **730/730** eligible files present exactly once in the searchable catalogue; no catalogue errors.
+- **1,042** local links checked; **0** unresolved local links.
+- **0** secret-pattern findings.
+- **24** public pages and **4** official-link destinations validated.
+
+These automated results establish catalogue, link, secret-pattern and public-link checks only. They do not replace human semantic, legal, privacy or factual review of all documents.
