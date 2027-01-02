@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
 import { assertContributionIntakeSnapshot } from "./fmpContributionIntakePolicy.mjs";
+import { normalizeTenantScope } from "./tenantScope.mjs";
 
 const INPUT_KEYS = [
   "tenantScope", "actorId", "contributionId", "partnerId", "agreementId", "packageId",
@@ -48,9 +49,10 @@ export async function recordFmpContributionIntake(input, dependencies) {
       typeof deps.FmpContributionRecord.findOne !== "function") {
     throw new TypeError("FMP_ACC_RECORD_ARGUMENTS_INVALID");
   }
+  const scope = normalizeTenantScope(args.tenantScope);
   const intake = assertContributionIntakeSnapshot({
     contributionId: args.contributionId,
-    tenantId: args.tenantScope?.tenantId,
+    tenantId: scope.tenantId,
     partnerId: args.partnerId,
     agreementId: args.agreementId,
     packageId: args.packageId,
@@ -83,7 +85,7 @@ export async function recordFmpContributionIntake(input, dependencies) {
   const payloadHash = createHash("sha256").update(JSON.stringify(canonical), "utf8").digest("hex");
 
   return commitTenantMutation({
-    tenantScope: args.tenantScope,
+    tenantScope: scope,
     actorId: args.actorId,
     action: "finance.contribution.intake_recorded",
     targetType: "FmpContributionRecord",
