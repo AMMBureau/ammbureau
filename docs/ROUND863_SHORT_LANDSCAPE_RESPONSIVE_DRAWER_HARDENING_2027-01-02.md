@@ -23,3 +23,11 @@ These tests assert the CSS contract and source rules; they do not simulate actua
 ## Broader programme status
 
 This is one narrow responsive hardening change, not completion of the frontend responsiveness programme. Backend end-to-end latency/load acceptance, full module integration, live database/provider verification, semantic documentation review and production release gates remain open. Production remains NO-GO.
+
+
+## Post-merge acceptance update — PR #1190 (2 January 2027)
+
+- Merged to canonical main at `da4c4e0fca45df55d4bcd0d1987177097537acb6`.
+- Exact PR head `1685a8227a93e23ae588d211e3e056b1f9d6feac` passed frontend build/TypeScript/contracts (`53249886200`), navigation tests (`53249886207`), recovery governance (`53249886254`) and documentation integrity (`53249886202`).
+- The CSS/source-contract tests passed. Real browser geometry, automated viewport/device emulation and physical-device acceptance remain outstanding.
+- The later canonical-main corpus scan after PR #1192 covered 753 text files, validated 727/727 catalogue entries, checked 1,037 local links with zero unresolved links and zero secret-pattern findings, and validated 24 public pages/four official destinations.
