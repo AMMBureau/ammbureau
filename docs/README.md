@@ -4,6 +4,10 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- Round856 integration also updates MAD's model cleanup registry: immutable FMP contribution intake records are explicitly retained as financial audit evidence, and the registry test now requires this disposition for every canonical Mongoose model.
+
+- Round856 adds tenant-scoped immutable ACC intake persistence with same-transaction audit, payload-hash idempotency, unique tenant indexes and bounded MongoDB replay lookup. It records an intake claim only; evidence verification, reconciliation, receipts, entitlements, ledger posting and payouts remain disabled.
+
 - Round855 adds ACC evidence-backed intake, exact independent reconciliation and append-only reversal policy tests. This remains a pure policy foundation; persistence, provider evidence verification, authenticated routes and real-funds acceptance are not enabled.
 
 - Round852 records the fresh recursive source inventory (741 documentation text files, separate from the searchable catalogue), a five-document semantic review, PR #1170 CP policy merge and current frontend/backend responsiveness boundaries. The full-corpus human semantic audit remains open; a fresh automated scan is required after this report is catalogued.
@@ -25,8 +29,8 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **718** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
-- **4.12 MiB** of indexed source content (4320766 bytes, approximately 4,219 KiB).
+- **719** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **4.12 MiB** of indexed source content (4324244 bytes, approximately 4,223 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
 
