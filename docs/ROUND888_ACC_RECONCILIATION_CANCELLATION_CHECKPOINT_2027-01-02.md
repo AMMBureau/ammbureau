@@ -41,8 +41,6 @@ Round888 PR-head run [53333046715](https://github.com/AMMBureau/ammbureau/action
 
 Automated integrity results do not replace a human line-by-line semantic, factual, legal, privacy or security review of every historical document, archive member or public claim. Continue that review in bounded, evidence-linked batches and record contradictions rather than silently normalizing uncertain history.
 
-Automated catalogue, link and credential-pattern checks do not constitute a human line-by-line semantic, factual, legal, privacy or security review of every historical document, archive member or public claim. Continue that review in bounded, evidence-linked batches and record contradictions rather than silently normalizing uncertain history.
-
 ## 5. Parallel engineering programme
 
 Continue concurrent work across:
