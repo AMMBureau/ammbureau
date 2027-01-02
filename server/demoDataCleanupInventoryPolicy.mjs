@@ -19,6 +19,7 @@ const entries = [
   ['ErasureReceipt', 'retain-governance', 'Erasure receipts are retained as compliance evidence.'],
   ['FinanceJournal', 'retain-governance', 'Immutable financial journal evidence is retained; demo funds are never represented as settled money.'],
   ['FmpContributionRecord', 'retain-governance', 'Immutable contribution intake and evidence-reference records are retained as financial audit evidence; cleanup cannot imply a refund or erase a contribution claim.'],
+  ['FmpContributionReconciliationDecision', 'retain-governance', 'Immutable independent reconciliation decisions and evidence digests are retained as financial audit evidence; generic demo cleanup cannot rewrite a funds decision.'],
   ['WooCommerceWebhookReceipt', 'retain-governance', 'Immutable signed webhook receipt metadata and encrypted payload references are retained under integration security policy.'],
   ['Event', 'delete-demo-owned', 'Tenant-scoped demo event record.'],
   ['Introduction', 'delete-demo-owned', 'Tenant-scoped demo introduction record.'],
