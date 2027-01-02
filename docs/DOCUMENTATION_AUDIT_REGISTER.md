@@ -1,3 +1,15 @@
+## Round886 — backend outbox claim cancellation and transaction boundary — 2 January 2027
+
+PR #1249 merged caller AbortSignal propagation through the tenant-scoped notification outbox claim and worker authorization path. Pre-aborted work is rejected before session acquisition; cancellation is passed through the shared transaction and authorization adapter; cancellation observed after authorization prevents the outbox query. The dispatcher forwards the caller signal only to claim, preserving independent failure/complete transitions for lease release and durable delivery completion. No transaction is Promise-raced or forcibly interrupted.
+
+Exact-head worker tests passed 92/92; frontend tests passed 1,330/1,330; tenant/privacy, recovery documentation and Round118/Round123 artifact checks passed. All canonical-main post-merge checks passed. Round885 remains the latest completed unchanged-docs corpus scan; this Round886 report triggers a new scan. Automated integrity does not replace human semantic/factual/legal/privacy review of every historical document and archive member.
+
+Full ingress-to-response deadlines, non-cooperative adapter behaviour, MongoDB concurrency/load/failover and uncertain commit handling remain open. All 97 security requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
+
+See [Round886](./ROUND886_BACKEND_OUTBOX_CLAIM_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+
+---
+
 ## Round885 — frontend response-size bound and semantic register reconciliation — 2 January 2027
 
 PR #1247 merged the bounded JSON response-stream safeguard as `904a8267dc3c975b2aafcb38e4bf78a1d1e91cc2`. Exact-head frontend build/navigation, tenant/privacy, recovery documentation and Round118/Round123 artifact checks passed; canonical-main post-merge checks passed. The source change limits native Fetch response streams to 1 MB decoded bytes, validates UTF-8 incrementally and cancels oversized streams while preserving timeout/caller cancellation.
