@@ -46,6 +46,7 @@ export async function recordDemoCleanupReceipt(input, dependencies) {
   const args = snapshotRecord(input, INPUT_KEYS, "MAD_CLEANUP_RECEIPT_SERVICE_INPUT_INVALID", REQUIRED_INPUT_KEYS);
   const deps = snapshotRecord(dependencies, DEPENDENCY_KEYS, "MAD_CLEANUP_RECEIPT_SERVICE_DEPENDENCIES_INVALID");
   if (typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
+      (args.signal !== undefined && !(args.signal instanceof AbortSignal)) ||
       typeof deps.DemoCleanupReceipt?.findOne !== "function" ||
       typeof deps.DemoCleanupReceipt?.prototype?.save !== "function") {
     throw new TypeError("MAD_CLEANUP_RECEIPT_SERVICE_ARGUMENTS_INVALID");
