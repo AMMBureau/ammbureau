@@ -199,21 +199,24 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
         const valid = await runVerifierWithDeadline(deps.verifyGovernanceDecision, {
           session, tenantId, agreementId: transition.agreementId,
           decisionId: transition.governanceDecisionId, actorId, toState: transition.toState,
-        }, verifierTimeoutMs, signal);\n        throwIfAborted(signal);
+        }, verifierTimeoutMs, signal);
+        throwIfAborted(signal);
         if (valid !== true) throw new Error("FMP_AGREEMENT_GOVERNANCE_DECISION_UNVERIFIED");
       }
       if (transition.counterpartySignatureRef !== null) {
         const valid = await runVerifierWithDeadline(deps.verifyCounterpartySignature, {
           session, tenantId, agreementId: transition.agreementId,
           signatureRef: transition.counterpartySignatureRef, partnerId: transition.partnerId,
-        }, verifierTimeoutMs, signal);\n        throwIfAborted(signal);
+        }, verifierTimeoutMs, signal);
+        throwIfAborted(signal);
         if (valid !== true) throw new Error("FMP_AGREEMENT_COUNTERPARTY_SIGNATURE_UNVERIFIED");
       }
       if (transition.evidenceRef !== null) {
         const valid = await runVerifierWithDeadline(deps.verifyEvidenceReference, {
           session, tenantId, agreementId: transition.agreementId,
           evidenceRef: transition.evidenceRef, partnerId: transition.partnerId,
-        }, verifierTimeoutMs, signal);\n        throwIfAborted(signal);
+        }, verifierTimeoutMs, signal);
+        throwIfAborted(signal);
         if (valid !== true) throw new Error("FMP_AGREEMENT_EVIDENCE_UNVERIFIED");
       }
       if (transition.toState === "active") {
@@ -221,11 +224,13 @@ export async function transitionFmpAgreementLifecycle(input, dependencies) {
           session, tenantId, agreementId: transition.agreementId,
           partnerId: transition.partnerId, governanceDecisionId: transition.governanceDecisionId,
           evidenceRef: transition.evidenceRef,
-        }, verifierTimeoutMs, signal);\n        throwIfAborted(signal);
+        }, verifierTimeoutMs, signal);
+        throwIfAborted(signal);
         if (eligible !== true) throw new Error("FMP_AGREEMENT_ACTIVATION_GATE_BLOCKED");
       }
 
-      throwIfAborted(signal);\n      const now = new Date();
+      throwIfAborted(signal);
+      const now = new Date();
       const set = {
         state: transition.toState,
         updatedAt: now,
