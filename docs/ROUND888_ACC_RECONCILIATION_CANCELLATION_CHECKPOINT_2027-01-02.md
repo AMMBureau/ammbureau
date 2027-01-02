@@ -37,7 +37,9 @@ No real funds, returns, wallet transfers or payouts are enabled. Keep those cont
 
 At the canonical source merge, the recursive tree contained 1,255 entries, including 780 paths under `docs/`, 92 under `frontend/`, and 219 under `server/`. This report and its index/catalogue updates increase the tree by one report plus the relevant documentation updates; exact final inventory must be taken from the merged tree.
 
-The latest completed whole-corpus integrity baseline recorded in the current documentation landing page is Round886: 772 text files, 746/746 catalogue entries, 1,099 repository-relative links, zero unresolved links, zero high-confidence credential-pattern findings, 24 public pages and four official destinations validated. Round888 documentation changes trigger a fresh exact-head and canonical-main corpus scan; report its metrics only after those workflows complete.
+Round888 PR-head run [53333046715](https://github.com/AMMBureau/ammbureau/actions/runs/53333046715) and canonical-main post-merge run [53333138907](https://github.com/AMMBureau/ammbureau/actions/runs/53333138907) both passed: 774 text files scanned; 748/748 eligible files and unique catalogue paths; 1,106 local links checked; zero unresolved links; zero high-confidence credential-pattern findings; 24 public pages and four official destinations validated.
+
+Automated integrity results do not replace a human line-by-line semantic, factual, legal, privacy or security review of every historical document, archive member or public claim. Continue that review in bounded, evidence-linked batches and record contradictions rather than silently normalizing uncertain history.
 
 Automated catalogue, link and credential-pattern checks do not constitute a human line-by-line semantic, factual, legal, privacy or security review of every historical document, archive member or public claim. Continue that review in bounded, evidence-linked batches and record contradictions rather than silently normalizing uncertain history.
 
