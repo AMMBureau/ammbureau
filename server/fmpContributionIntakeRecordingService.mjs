@@ -109,10 +109,12 @@ export async function recordFmpContributionIntake(input, dependencies) {
         tenantId,
         $or: [{ idempotencyKey: args.idempotencyKey }, { contributionId: args.contributionId }],
       });
-      if (!query || typeof query.maxTimeMS !== "function" || typeof query.session !== "function") {
+      if (!query || typeof query.select !== "function" || typeof query.maxTimeMS !== "function" || typeof query.session !== "function" || typeof query.lean !== "function") {
         throw new TypeError("FMP_ACC_RECORD_QUERY_INVALID");
       }
-      const existing = await query.maxTimeMS(10_000).session(session);
+      const existing = await query
+        .select({ tenantId: 1, idempotencyKey: 1, contributionId: 1, payloadHash: 1 })
+        .maxTimeMS(10_000).session(session).lean();
       if (existing) {
         if (existing.idempotencyKey !== args.idempotencyKey ||
             existing.contributionId !== args.contributionId ||
