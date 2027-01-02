@@ -137,7 +137,8 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
     },
     notifications: [],
     signal: args.signal,
-    mutate: async ({ session, tenantId, actorId }) => {
+    mutate: async ({ session, tenantId, actorId, signal }) => {
+      throwIfAborted(signal);
       const decisionQuery = deps.FmpContributionReconciliationDecision.findOne({
         tenantId,
         $or: [{ idempotencyKey: args.idempotencyKey }, { contributionId: args.contributionId }],
@@ -148,6 +149,7 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
       const existingDecision = await decisionQuery
         .select({ tenantId: 1, contributionId: 1, idempotencyKey: 1, requestHash: 1, decisionHash: 1 })
         .maxTimeMS(10_000).session(session).lean();
+      throwIfAborted(signal);
       if (existingDecision) {
         if (existingDecision.idempotencyKey !== args.idempotencyKey ||
             existingDecision.contributionId !== args.contributionId ||
@@ -169,6 +171,7 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
         });
       }
 
+      throwIfAborted(signal);
       const contributionQuery = deps.FmpContributionRecord.findOne({
         tenantId,
         contributionId: args.contributionId,
@@ -180,6 +183,7 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
       const contribution = await contributionQuery
         .select({ tenantId: 1, contributionId: 1, status: 1, amountMinor: 1, currency: 1, sourceReference: 1, evidenceRefs: 1, createdBy: 1 })
         .maxTimeMS(10_000).session(session).lean();
+      throwIfAborted(signal);
       if (!contribution) throw new Error("FMP_ACC_CONTRIBUTION_NOT_RECONCILABLE");
       if (!Array.isArray(contribution.evidenceRefs) || !contribution.evidenceRefs.includes(args.evidenceRef)) {
         throw new Error("FMP_ACC_STATEMENT_EVIDENCE_NOT_LINKED_TO_INTAKE");
@@ -191,6 +195,7 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
       if (!OBJECT_ID.test(recordedBy)) throw new Error("FMP_ACC_INTAKE_ACTOR_INVALID");
       if (recordedBy === actorId) throw new Error("FMP_ACC_INDEPENDENT_RECONCILER_REQUIRED");
 
+      throwIfAborted(signal);
       const verifiedEvidence = snapshot(await runVerifierWithDeadline(deps.verifyStatementEvidence, Object.freeze({
         tenantId,
         evidenceRef: args.evidenceRef,
@@ -198,6 +203,7 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
         sha256: args.evidenceSha256,
         session,
       }), evidenceVerifierTimeoutMs, args.signal), ["tenantId", "evidenceRef", "version", "sha256", "verificationStatus", "currency", "amountMinor", "sourceReference"], "FMP_ACC_VERIFIED_EVIDENCE_INVALID");
+      throwIfAborted(signal);
       if (verifiedEvidence.tenantId !== tenantId ||
           verifiedEvidence.evidenceRef !== args.evidenceRef ||
           verifiedEvidence.version !== args.evidenceVersion ||
@@ -234,7 +240,7 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
       };
       const decisionHash = createHash("sha256").update(JSON.stringify(decisionPayload), "utf8").digest("hex");
       // A disconnected caller must not persist a newly verified decision after its verifier returns.
-      throwIfAborted(args.signal);
+      throwIfAborted(signal);
       const document = new deps.FmpContributionReconciliationDecision({
         ...decisionPayload,
         decisionHash,
@@ -247,6 +253,7 @@ export async function recordFmpContributionReconciliation(input, dependencies) {
         payoutInstructionCreated: false,
       });
       await document.save({ session });
+      throwIfAborted(signal);
       return Object.freeze({
         contributionId: args.contributionId,
         decisionHash,
