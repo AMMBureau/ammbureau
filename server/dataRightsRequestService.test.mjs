@@ -9,7 +9,7 @@ const approverId = "333333333333333333333333";
 const requestId = "444444444444444444444444";
 const now = "2026-12-29T18:00:00.000Z";
 
-function harness({ status = "pending", version = 2, reviewedBy, accountId = subjectId, authorized = true, saveFails = false, commitFailure = false, abortOnSaveSignal } = {}) {
+function harness({ status = "pending", version = 2, reviewedBy, accountId = subjectId, authorized = true, saveFails = false, commitFailure = false, abortOnSaveSignal, abortOnLoadSignal, abortOnAuthorizationSignal } = {}) {
   const events = [];
   const audits = [];
   const outbox = [];
@@ -54,12 +54,13 @@ function harness({ status = "pending", version = 2, reviewedBy, accountId = subj
     DataRightsRequest: {
       findOne(filter) {
         assert.deepEqual(filter, { _id: requestId, tenantId: tenantScope.tenantId });
-        return { maxTimeMS(value) { queryBounds.push(value); return { session: async (usedSession) => { assert.equal(usedSession, session); events.push("request:load"); return request; } }; } };
+        return { maxTimeMS(value) { queryBounds.push(value); return { session: async (usedSession) => { assert.equal(usedSession, session); events.push("request:load"); abortOnLoadSignal?.abort(new Error("caller disconnected during load")); return request; } }; } };
       },
     },
     authorizeDataRightsActor: async (context) => {
       assert.equal(context.session, session);
       events.push("authorize:" + context.command);
+      abortOnAuthorizationSignal?.abort(new Error("caller disconnected during authorization"));
       return authorized;
     },
     AuditLog: { async create(rows, options) {
@@ -179,6 +180,30 @@ test("caller cancellation during data-rights persistence rolls back request and 
   assert.equal(h.outbox.length, 0);
   assert.ok(h.events.includes("transaction:abort"));
   assert.equal(h.events.at(-1), "session:end");
+});
+
+test("passes caller cancellation into authorization and stops before writes when cancellation arrives during load or authorization", async () => {
+  for (const phase of ["load", "authorization"]) {
+    const controller = new AbortController();
+    const h = harness(phase === "load"
+      ? { abortOnLoadSignal: controller }
+      : { abortOnAuthorizationSignal: controller });
+    const authorize = h.deps.authorizeDataRightsActor;
+    h.deps.authorizeDataRightsActor = async (context) => {
+      assert.equal(context.signal, controller.signal);
+      return authorize(context);
+    };
+    await assert.rejects(
+      () => transitionDataRightsRequest(input(reviewerId, "start-review", { signal: controller.signal }), h.deps),
+      /caller disconnected/,
+    );
+    assert.ok(h.events.includes("transaction:abort"));
+    assert.ok(!h.events.includes("request:save"));
+    assert.ok(!h.events.includes("outbox"));
+    assert.equal(h.audits.length, 0);
+    assert.equal(h.outbox.length, 0);
+    assert.equal(h.events.at(-1), "session:end");
+  }
 });
 
 test("completion and execution commands are not exposed", async () => {
