@@ -4,6 +4,8 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- Round856 adds tenant-scoped immutable ACC intake persistence with same-transaction audit, payload-hash idempotency, unique tenant indexes and bounded MongoDB replay lookup. It records an intake claim only; evidence verification, reconciliation, receipts, entitlements, ledger posting and payouts remain disabled.
+
 - Round855 adds ACC evidence-backed intake, exact independent reconciliation and append-only reversal policy tests. This remains a pure policy foundation; persistence, provider evidence verification, authenticated routes and real-funds acceptance are not enabled.
 
 - Round852 records the fresh recursive source inventory (741 documentation text files, separate from the searchable catalogue), a five-document semantic review, PR #1170 CP policy merge and current frontend/backend responsiveness boundaries. The full-corpus human semantic audit remains open; a fresh automated scan is required after this report is catalogued.
