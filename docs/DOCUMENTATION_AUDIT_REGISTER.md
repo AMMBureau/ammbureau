@@ -1,3 +1,15 @@
+## Round871 current-main reconciliation addendum — 2 January 2027
+
+Canonical `main` is now `fd40fea58a595fcad9f00afe67eab10075197beb`, after the Round870 responsive transition acceptance. Exact-main documentation integrity (run 53274341441) and recovery governance (run 53274341482) passed. The recursive tree has 1,238 entries and 758 docs paths. The current searchable catalogue contains 732 eligible entries before the Round871 report; the report/index/README/implementation-ledger update brings the intended count to 733, subject to PR-head CI.
+
+A focused semantic batch inspected the current FMP five-component gap audit, FMP architecture status, 97-requirement traceability register, global ecosystem research register, focused security archive review, Round869 report and current documentation entry points. Reconciled findings: all 97 requirements remain UNVERIFIED — NOT ACCEPTED; CP/ACC/AROC have foundations but no complete accepted lifecycle; AROCC remains shadow-only; ADW remains readiness-policy-only; archive-integrity reports do not prove live security acceptance; and Round869's cited source baseline predates the latest responsive transition merge and current main.
+
+This batch is not a claim that every one of the 758 documentation files, every historical archive member or every legal/privacy statement has been line-by-line reviewed. Continue semantic review in traceable batches using canonical source, exact hashes, CI/runtime evidence and explicit supersession records. Preserve historical snapshots rather than silently rewriting their original claims.
+
+See [Round871](./ROUND871_CURRENT_MAIN_SOURCE_AND_DOCS_RECONCILIATION_2027-01-02.md).
+
+---
+
 ## Round831 current-source and coverage addendum — 30 December 2026
 
 At base commit `752d426abae80718b087f41017a330cbf08fe401`, the recursive repository tree contained 1,191 entries / 1,154 files, including 722 files under `docs/`, 87 under `frontend/`, 208 under `server/`, 24 under `integrations/`, and 31 workflow files. Round830 is present in the curated index and implementation ledger; the root README and recovery-status opening sections were stale at Round826 and are aligned by Round831.
