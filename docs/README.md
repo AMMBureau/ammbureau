@@ -1,12 +1,14 @@
 # AMMB Documentation Library
 
-## Latest Round873 update
+## Latest Round874 update
 
-- Round873 records PR #1216's responsive drawer focus-restoration fix, 1,291/1,291 frontend tests, passing navigation/recovery checks and passing canonical-main post-merge workflows. The current tree contains 1,240 entries / 760 docs files; the searchable catalogue contains 734 eligible entries before indexing Round873. The preview-shell, backend runtime, security and production acceptance boundaries remain explicit. See [Round873](./ROUND873_RESPONSIVE_DRAWER_FOCUS_RESTORATION_AND_POSTMERGE_AUDIT_2027-01-02.md).
+- Round874 records PR #1218's caller-cancellable ACC statement-evidence verifier, exact-head tenant-query/frontend/recovery CI, current inventory, semantic documentation corrections and remaining full-request/runtime gates. The indexed tree is expected to contain 1,242 entries / 1,205 files, including 762 docs files; the searchable catalogue is expected to contain 736 eligible entries after this report is indexed. Documentation-integrity CI must verify these post-index counts and links. See [Round874](./ROUND874_ACC_CALLER_CANCELLATION_AND_SEMANTIC_DOC_AUDIT_2027-01-02.md).
 
-## Previous Round872 update
+## Previous Round873 update
 
-## Latest Round872 update
+- Round873 records PR #1216's responsive drawer focus-restoration fix, 1,291/1,291 frontend tests, passing navigation/recovery checks and passing canonical-main post-merge workflows. The current tree contained 1,240 entries / 760 docs files before indexing Round873; the searchable catalogue moved from 734 to 735 eligible entries after indexing that report. The preview-shell, backend runtime, security and production acceptance boundaries remain explicit. See [Round873](./ROUND873_RESPONSIVE_DRAWER_FOCUS_RESTORATION_AND_POSTMERGE_AUDIT_2027-01-02.md).
+
+## Round872 update
 
 - Round872 reconciles canonical main `0f409f26bb4b8f6c0df2119a315a7460fed774e6`, the ACC evidence-verifier deadline and abort/rollback tests, passing ACC tenant-query/frontend/recovery workflows, passing current-main documentation/recovery workflows, and the refreshed 1,239-entry tree / 759-docs-file inventory. The searchable catalogue moves from 733 to 734 eligible entries after this report is indexed. The preview-shell, backend runtime, FMP and 97-requirement acceptance boundaries remain explicit; production remains NO-GO. See [Round872](./ROUND872_CURRENT_MAIN_ACC_DEADLINE_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
 
