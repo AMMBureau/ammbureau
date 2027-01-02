@@ -103,10 +103,17 @@ export async function recordSyntheticRoiShadowSnapshot(input, dependencies) {
         inputHash,
       };
       const replayQuery = deps.RoiShadowSnapshot.findOne(filter);
-      if (!replayQuery || typeof replayQuery.maxTimeMS !== "function" || typeof replayQuery.session !== "function") {
+      if (!replayQuery || typeof replayQuery.select !== "function" ||
+          typeof replayQuery.maxTimeMS !== "function" ||
+          typeof replayQuery.session !== "function" ||
+          typeof replayQuery.lean !== "function") {
         throw new TypeError("FMP_ROI_SNAPSHOT_QUERY_INVALID");
       }
-      const replay = await replayQuery.maxTimeMS(10_000).session(session);
+      const replay = await replayQuery
+        .select({ tenantId: 1, scenarioId: 1, formulaVersion: 1, inputHash: 1, resultHash: 1, snapshotVersion: 1 })
+        .maxTimeMS(10_000)
+        .session(session)
+        .lean();
       if (replay) {
         if (replay.resultHash !== resultHash) throw new Error("FMP_ROI_SNAPSHOT_HASH_CONFLICT");
         return Object.freeze({
@@ -126,10 +133,19 @@ export async function recordSyntheticRoiShadowSnapshot(input, dependencies) {
         scenarioId: result.scenarioId,
         formulaVersion: result.formulaVersion,
       });
-      if (!latestQuery || typeof latestQuery.sort !== "function" || typeof latestQuery.maxTimeMS !== "function" || typeof latestQuery.session !== "function") {
+      if (!latestQuery || typeof latestQuery.select !== "function" ||
+          typeof latestQuery.sort !== "function" ||
+          typeof latestQuery.maxTimeMS !== "function" ||
+          typeof latestQuery.session !== "function" ||
+          typeof latestQuery.lean !== "function") {
         throw new TypeError("FMP_ROI_SNAPSHOT_QUERY_INVALID");
       }
-      const latest = await latestQuery.sort({ snapshotVersion: -1 }).maxTimeMS(10_000).session(session);
+      const latest = await latestQuery
+        .select({ snapshotVersion: 1 })
+        .sort({ snapshotVersion: -1 })
+        .maxTimeMS(10_000)
+        .session(session)
+        .lean();
       const snapshotVersion = (latest?.snapshotVersion ?? 0) + 1;
       if (!Number.isSafeInteger(snapshotVersion) || snapshotVersion < 1) {
         throw new RangeError("FMP_ROI_SNAPSHOT_VERSION_OVERFLOW");
