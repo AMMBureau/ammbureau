@@ -42,6 +42,13 @@ Continue in parallel:
 
 ## 4. Documentation and release status
 
-The previous Round868 PR-head automated corpus scan covered 757 text files, 731/731 catalogue entries, 1,044 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official destinations. This is automated inventory/link/secret-pattern validation, not full human semantic or legal review. A fresh scan is required after Round869 is added to the catalogue.
+The Round869 PR-head whole-corpus integrity scan passed:
+- **758** text files scanned.
+- **732/732** eligible repository files represented exactly once in the searchable catalogue; zero catalogue errors.
+- **1,046** local links checked; **zero** unresolved local links.
+- **Zero** secret-pattern findings.
+- **24** public pages and **4** official-link destinations validated; owner-supplied channel register and Metricool privacy redaction checks passed.
+
+These are automated inventory, link, secret-pattern and public-destination checks. They do not prove semantic accuracy, completeness, legal correctness or privacy compliance for every historical document. Full human semantic/legal review and requirement-to-source evidence mapping remain open.
 
 **Production remains NO-GO.** No full authenticated product, live server composition, disposable replica-set acceptance, browser/device acceptance, production inventory adapter, erasure executor or live financial capability is claimed.
