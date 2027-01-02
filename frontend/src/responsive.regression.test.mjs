@@ -61,3 +61,9 @@ test("short landscape viewports keep the drawer scrollable and constrain dense c
   assert.match(css, /\.country-list\{max-height:min\(45dvh,280px\)\}/);
   assert.match(css, /\.sidebar\{padding-top:max\(10px,env\(safe-area-inset-top\)\);padding-bottom:max\(10px,env\(safe-area-inset-bottom\)\)\}/);
 });
+
+
+test("expanded country results remain bounded and independently scrollable in short landscape", () => {
+  const landscape = css.slice(css.lastIndexOf("@media (orientation:landscape) and (max-height:520px)"));
+  assert.match(landscape, /\.country-list\.expanded\{max-height:min\(45dvh,280px\);overflow-y:auto;overscroll-behavior:contain\}/);
+});

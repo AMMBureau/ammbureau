@@ -74,3 +74,10 @@ test("short landscape viewport constrains drawer chrome and independently scroll
   assert.match(css, /\.tenant\{padding:8px;margin-bottom:8px\}/);
   assert.match(css, /\.country-list\{max-height:min\(45dvh,280px\)\}/);
 });
+
+
+test("short landscape constrains both compact and expanded country result lists", () => {
+  const landscape = css.slice(css.lastIndexOf("@media (orientation:landscape) and (max-height:520px)"));
+  assert.match(landscape, /\.country-list\{max-height:min\(45dvh,280px\)\}/);
+  assert.match(landscape, /\.country-list\.expanded\{max-height:min\(45dvh,280px\);overflow-y:auto;overscroll-behavior:contain\}/);
+});
