@@ -7,7 +7,7 @@ const INPUT_KEYS = [
   "tenantScope", "actorId", "packageId", "expectedVersion", "category", "title",
   "deliverables", "restriction", "expiresAt", "receiptRequired", "reportingCadence",
   "financialReturnPromised", "repaymentTermsDocumented", "memberDataAccess",
-  "safetyInfluence", "moderationInfluence", "verificationInfluence", "matchingInfluence",
+  "safetyInfluence", "moderationInfluence", "verificationInfluence", "matchingInfluence", "signal",
 ];
 const DEPENDENCY_KEYS = [
   "connection", "runWithTenant", "AuditLog", "NotificationOutbox",
@@ -16,16 +16,16 @@ const DEPENDENCY_KEYS = [
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 
-function snapshotRecord(value, allowed, code) {
+function snapshotRecord(value, allowed, code, required = allowed) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
     const prototype = Object.getPrototypeOf(value);
     if (prototype !== Object.prototype && prototype !== null) throw new Error();
     const keys = Reflect.ownKeys(value);
-    if (keys.length !== allowed.length || keys.some(key =>
-      typeof key !== "string" || !allowed.includes(key))) throw new Error();
+    if (keys.some(key => typeof key !== "string" || !allowed.includes(key)) ||
+      required.some(key => !keys.includes(key))) throw new Error();
     const output = Object.create(null);
-    for (const key of allowed) {
+    for (const key of keys) {
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new Error();
       Object.defineProperty(output, key, { value: descriptor.value, enumerable: true });
@@ -49,15 +49,19 @@ function snapshotRecord(value, allowed, code) {
  * authenticated request and mount this service behind an authorized route.
  */
 export async function recordPartnerSupportPackageDefinition(input, dependencies) {
-  const args = snapshotRecord(input, INPUT_KEYS, "FMP_SUPPORT_PACKAGE_RECORD_INPUT_INVALID");
+  const args = snapshotRecord(input, INPUT_KEYS, "FMP_SUPPORT_PACKAGE_RECORD_INPUT_INVALID", INPUT_KEYS.filter(key => key !== "signal"));
   const deps = snapshotRecord(dependencies, DEPENDENCY_KEYS, "FMP_SUPPORT_PACKAGE_RECORD_DEPENDENCIES_INVALID");
-  if (typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
+  if ((args.signal !== undefined && !(typeof AbortSignal !== "undefined" && args.signal instanceof AbortSignal)) ||
+      typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
       typeof args.packageId !== "string" || !IDENTIFIER.test(args.packageId) ||
       !Number.isSafeInteger(args.expectedVersion) || args.expectedVersion < 0 ||
       typeof deps.PartnerSupportPackage !== "function" ||
       typeof deps.PartnerSupportPackage.findOne !== "function" ||
       typeof deps.authorizePackageManagement !== "function") {
     throw new TypeError("FMP_SUPPORT_PACKAGE_RECORD_ARGUMENTS_INVALID");
+  }
+  if (args.signal?.aborted) {
+    throw args.signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
   }
   const version = args.expectedVersion + 1;
   if (!Number.isSafeInteger(version) || version < 1) {
@@ -100,10 +104,12 @@ export async function recordPartnerSupportPackageDefinition(input, dependencies)
       fundsAccepted: false,
     },
     notifications: [],
-    mutate: async ({ session, tenantId, actorId }) => {
+    signal: args.signal,
+    mutate: async ({ session, tenantId, actorId, signal }) => {
       const authorized = await deps.authorizePackageManagement({
-        session, tenantId, actorId, packageId: args.packageId, action: "record_version",
+        session, tenantId, actorId, packageId: args.packageId, action: "record_version", signal,
       });
+      if (signal?.aborted) throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
       if (authorized !== true) throw new Error("FMP_SUPPORT_PACKAGE_NOT_AUTHORIZED");
 
       const query = deps.PartnerSupportPackage.findOne({
