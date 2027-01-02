@@ -20,6 +20,10 @@ Builds on the Round855 pure ACC policy foundation with a tenant-scoped persisten
 
 This service records an intake claim and opaque evidence references. It does not authenticate a bank/provider event or inspect evidence bytes. It does not reconcile funds, issue a receipt, create an entitlement, post a ledger entry or initiate a payout. Reconciliation remains a distinct operation requiring independent review and source evidence. Live funds acceptance remains disabled.
 
+## Cross-module integration finding
+
+The new model was also added to MAD's explicit demo-cleanup disposition registry as retained governance evidence. The first repository-wide tenant/query-safety run caught the missing model disposition; the registry and its inventory test were updated so a new canonical Mongoose model cannot silently bypass the cleanup policy. The tenant/query-safety workflow is rerunning against the correction.
+
 ## Validation
 
 A focused Node test suite covers persistence, tenant scoping, idempotent replay, payload conflict, audit rollback, invalid status/actor/input and pre-session grant/evidence checks. Exact-head CI is required before merge. Model compilation and live MongoDB replica-set/index/transaction acceptance remain separate gates.
