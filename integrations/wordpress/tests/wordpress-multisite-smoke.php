@@ -155,7 +155,7 @@ foreach ( array( $site_one, $site_two ) as $site_id ) {
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	define( 'WP_UNINSTALL_PLUGIN', true );
 }
-require dirname( __DIR__ ) . '/ammb-connect/uninstall.php';
+require WP_PLUGIN_DIR . '/ammb-connect/uninstall.php';
 
 foreach ( array( $site_one, $site_two ) as $site_id ) {
 	$with_blog(
