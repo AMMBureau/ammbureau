@@ -116,6 +116,36 @@ test("refuses secret-bearing audit metadata and invalid actor before opening a s
   assert.deepEqual(events, []);
 });
 
+test("caller cancellation after an awaited domain mutation aborts before audit persistence", async () => {
+  const { deps, events } = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected");
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", signal: controller.signal,
+    mutate: async () => {
+      events.push("domain");
+      controller.abort(abortError);
+      return true;
+    },
+  }, deps), error => error === abortError);
+  assert.ok(events.includes("transaction:abort"));
+  assert.ok(!events.some(event => event.startsWith("audit:")));
+  assert.equal(events.at(-1), "session:end");
+});
+
+test("rejects a pre-aborted caller before opening a database session", async () => {
+  const { deps, events } = harness();
+  const controller = new AbortController();
+  const abortError = new Error("already disconnected");
+  controller.abort(abortError);
+  await assert.rejects(() => commitTenantMutation({
+    tenantScope, actorId, action: "member.profile.updated", targetType: "Member",
+    targetId: "member-123", signal: controller.signal, mutate: async () => true,
+  }, deps), error => error === abortError);
+  assert.deepEqual(events, []);
+});
+
 test("always closes the session when the domain callback fails", async () => {
   const { deps, events } = harness();
   await assert.rejects(() => commitTenantMutation({
