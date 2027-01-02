@@ -13,7 +13,7 @@
 - PR #1259 merged shadow finance journal verifier deadlines and caller cancellation as `c3df31ee02d2079cb6302c9e16a05e22a67b981a`. The service validates optional AbortSignal before session acquisition, bounds authorization/period verifiers, and checks cancellation after verifiers, idempotency lookup and shadow journal creation with transactional rollback.
 - Exact-head FMP policy suite passed 149/149; tenant-query safety, frontend build, tenant/privacy and recovery checks passed; all six canonical-main checks passed. This is shadow-only cooperative cancellation, not live posting or complete end-to-end latency acceptance.
 - Round889 canonical corpus scan: 775 text files; 749/749 catalogue entries; 1,114 local links; zero unresolved; zero high-confidence credential-pattern findings; 24 public pages and four official destinations validated. This Round890 docs PR triggers a fresh scan. Human semantic/legal/privacy review remains open.
-- The searchable catalogue will contain **750** indexed files after this report is included. Production remains NO-GO.
+- The searchable catalogue will contain **751** indexed files after this report is included. Production remains NO-GO.
 
 ## Previous Round889 update
 
