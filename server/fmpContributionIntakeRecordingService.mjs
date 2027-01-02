@@ -24,6 +24,7 @@ function snapshotRecord(value, keys, code, optionalKeys = []) {
         requiredKeys.some(key => !ownKeys.includes(key))) throw new Error();
     const result = Object.create(null);
     for (const key of keys) {
+      if (optionalKeys.includes(key) && !ownKeys.includes(key)) continue;
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
       if (!descriptor || !Object.hasOwn(descriptor, "value") || !descriptor.enumerable) throw new Error();
       result[key] = descriptor.value;
