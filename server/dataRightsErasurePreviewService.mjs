@@ -133,7 +133,10 @@ export async function createErasurePreview(input, dependencies) {
       typeof deps.ErasureLegalHold?.find !== "function" ||
       typeof deps.ErasurePlan?.create !== "function" ||
       typeof deps.authorizeErasurePreview !== "function" ||
-      typeof deps.collectErasureInventory !== "function" ||\n      (deps.inventoryTimeoutMs !== undefined &&\n        (!Number.isSafeInteger(deps.inventoryTimeoutMs) || deps.inventoryTimeoutMs < 1 ||\n          deps.inventoryTimeoutMs > ERASURE_PREVIEW_INVENTORY_TIMEOUT_MAX_MS))) {
+      typeof deps.collectErasureInventory !== "function" ||
+      (deps.inventoryTimeoutMs !== undefined &&
+        (!Number.isSafeInteger(deps.inventoryTimeoutMs) || deps.inventoryTimeoutMs < 1 ||
+          deps.inventoryTimeoutMs > ERASURE_PREVIEW_INVENTORY_TIMEOUT_MAX_MS))) {
     throw new TypeError("ERASURE_PREVIEW_ARGUMENTS_INVALID");
   }
   const now = canonicalDate(args.now);
@@ -173,7 +176,9 @@ export async function createErasurePreview(input, dependencies) {
       if (authorized !== true) throw new Error("ERASURE_PREVIEW_ACTOR_NOT_AUTHORIZED");
 
       const inventory = snapshotRecord(
-        await collectInventoryWithDeadline(deps.collectErasureInventory,\n          { session, tenantId, subjectAccountId, requestId: args.requestId },\n          deps.inventoryTimeoutMs ?? ERASURE_PREVIEW_INVENTORY_TIMEOUT_MS),
+        await collectInventoryWithDeadline(deps.collectErasureInventory,
+          { session, tenantId, subjectAccountId, requestId: args.requestId },
+          deps.inventoryTimeoutMs ?? ERASURE_PREVIEW_INVENTORY_TIMEOUT_MS),
         ["categories", "complete", "blockers", "inventoryVersion"],
         "ERASURE_PREVIEW_INVENTORY_INVALID");
       if (typeof inventory.complete !== "boolean") throw new TypeError("ERASURE_PREVIEW_INVENTORY_INVALID");
