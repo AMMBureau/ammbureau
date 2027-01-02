@@ -148,6 +148,12 @@ test("fails closed on evidence version, digest, tenant, status and source mismat
     sourceReference: "different-source",
   });
   await assert.rejects(() => recordFmpContributionReconciliation(input(), h.dependencies), /FMP_ACC_SOURCE_REFERENCE_MISMATCH/);
+  h.dependencies.verifyStatementEvidence = async () => ({
+    tenantId, evidenceRef: "statement-1", version: 4, sha256: digest,
+    verificationStatus: "verified", currency: "USD", amountMinor: 125000,
+    sourceReference: "provider-ref-1",
+  });
+  await assert.rejects(() => recordFmpContributionReconciliation(input(), h.dependencies), /FMP_ACC_CURRENCY_MISMATCH/);
   assert.equal(h.decisions.length, 0);
 });
 
