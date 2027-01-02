@@ -2,7 +2,7 @@
 
 ## Latest Round871 update
 
-- Round871 reconciles canonical main `fd40fea58a595fcad9f00afe67eab10075197beb`, the exact-main passing documentation-integrity and recovery-governance workflows, the 1,238-entry tree/758 docs-path inventory, and a high-impact semantic batch. It corrects the implementation-ledger opening, supersedes the older Round869 source baseline, and preserves the incomplete FMP, 97-requirement, historical-recovery and production gates.
+- Round871 reconciles canonical main `fd40fea58a595fcad9f00afe67eab10075197beb`, the exact-main passing documentation-integrity and recovery-governance workflows, the 1,238-entry tree/758 docs-path inventory, and a high-impact semantic batch. It corrects the implementation-ledger opening, supersedes the older Round869 source baseline, and preserves the incomplete FMP, 97-requirement, historical-recovery and production gates. PR-head corpus validation passed: 759 text files, 733/733 catalogue entries, 1,050 local links, zero unresolved links and zero secret-pattern findings; 24 public pages and four official destinations validated.
 
 ## Previous Round870 update
 
