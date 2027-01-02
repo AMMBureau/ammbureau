@@ -1,3 +1,7 @@
+# Round870 — canonical-main post-merge audit — 2 January 2027
+
+PR #1209 is merged at `904c89b7a860484be5e01b702c96a4f60ea72ce2`. Canonical-main frontend build/tests (run 53274079779) and recovery governance (run 53274079750) passed. The focused fix dismisses the mobile navigation drawer when the viewport crosses to desktop width. A fresh recursive tree inspection returned 1,238 entries and 758 docs paths. Round869 remains the latest completed documentation corpus scan (758 text files, 732/732 catalogue entries, 1,046 local links, zero unresolved links and zero high-confidence credential-pattern findings). The new Round870 report and catalogue update trigger a fresh documentation integrity run. Automated corpus integrity is not full semantic/legal review. Full responsive browser/device acceptance, authenticated runtime, complete module workflows, all 97 requirements and historical recovery remain open. Production remains NO-GO. See [Round870](./ROUND870_CANONICAL_MAIN_POSTMERGE_AUDIT_2027-01-02.md).
+
 # Round846 — mobile notch safe-area correction — 31 December 2026
 
 PR #1151 merged as `cfaafebbcbc97fca4d884d3ddfb207aaf1c262d9`. The frontend viewport now sets `viewport-fit=cover`; mobile topbar and content reserve top/bottom safe-area insets. Regression contract, frontend build, navigation, tenant/privacy and recovery checks passed at PR head and on canonical main. See [Round846](./ROUND846_MOBILE_NOTCH_SAFE_AREA_ACCEPTANCE_2026-12-31.md).
