@@ -1,3 +1,11 @@
+## Round892 — ACC intake and shadow journal cancellation checkpoints (2 January 2027)
+
+PR #1261 merged cancellation checkpoints into the ACC intake recorder. The transaction callback now observes the shared AbortSignal before replay lookup, after the bounded 10-second lookup, before record creation and after save. Cancellation after persistence rejects the callback and rolls back intake plus audit. Exact-head FMP policy suite passed 151/151.
+
+PR #1262 merged cooperative caller cancellation and bounded verifier deadlines into shadow journal append/reversal. Authorization and period verifiers receive a cancellable signal with a 10-second default/30-second maximum deadline; cancellation is checked after each verifier, after each bounded journal/reversal lookup and before/after save. Exact-head FMP policy suite passed 153/153.
+
+These are service-level improvements only. MongoDB lookups are not forcibly interrupted; no full ingress-to-response deadline or measured p50/p95/p99 latency is claimed. ACC intake is not verified provider receipt; shadow journal is not live posting. No live funds, entitlements, payable instructions or payouts are enabled. See [Round892](./ROUND892_ACC_AND_SHADOW_JOURNAL_CANCELLATION_2027-01-02.md).
+
 ## Round887 — CP support-package recording cancellation — 2 January 2027
 
 PR #1251 merged cooperative caller AbortSignal propagation through the tenant-scoped CP support-package definition recording service. Pre-aborted calls are rejected before session acquisition; cancellation is passed through the shared tenant transaction and package-management authorization adapter; cancellation observed after authorization prevents the package-version query/persistence. Immutable versioning, expected-version compare, transactional audit and the existing 10-second query bound remain intact.
