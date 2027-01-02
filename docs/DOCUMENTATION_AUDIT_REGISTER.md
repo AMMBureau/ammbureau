@@ -1,3 +1,10 @@
+## Round879 — MAD receipt cancellation and audit boundary — 2 January 2027
+
+PR #1232 merged as `b4c29c01490fd7f78b19b1ecca69eea4382d0613`. MAD receipt recording accepts caller AbortSignal and passes it to the shared tenant mutation transaction; exact-head MAD cleanup, tenant query safety, tenant/privacy, frontend and recovery checks passed. This remains receipt-only and does not execute cleanup. Latest full-corpus evidence is Round878: 766 docs scanned, 740/740 catalogue entries, 1,081 local links, zero unresolved links and zero high-confidence credential-pattern findings; 24 public pages and four official destinations validated. Round879 has not yet been included in a subsequent corpus scan. Human semantic/legal/privacy review remains incomplete.
+
+See [Round879](./ROUND879_MAD_RECEIPT_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+---
+
 ## Round878 — erasure-preview cancellation and audit boundary — 2 January 2027
 
 PR #1230 merged as `830e2805ad47e8d2e3bec04aea26733742a1d28f`. Caller AbortSignal is propagated through the erasure-preview service into trusted inventory collection; exact-head tenant/privacy, audit/data-rights, frontend and recovery checks passed. The cancellation contract is cooperative and does not establish full request/database/commit deadlines or executable privacy workflows. The latest full corpus evidence is Round877: 765 docs scanned, 739/739 catalogue entries, 1,077 local links, zero unresolved links and zero high-confidence credential-pattern findings; 24 public pages and four official destinations validated. Round878's new report is not yet part of a subsequent full-corpus scan. Human semantic/legal/privacy review remains incomplete.
