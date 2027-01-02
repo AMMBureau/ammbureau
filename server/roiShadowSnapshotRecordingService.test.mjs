@@ -44,11 +44,20 @@ function harness(seed = [], { commitFailure = false } = {}) {
     }
     static findOne(filter) {
       let sort = null;
+      let querySession = null;
       return {
+        select(projection) {
+          const expected = filter.inputHash === undefined
+            ? { snapshotVersion: 1 }
+            : { tenantId: 1, scenarioId: 1, formulaVersion: 1, inputHash: 1, resultHash: 1, snapshotVersion: 1 };
+          assert.deepEqual(projection, expected);
+          return this;
+        },
         sort(value) { sort = value; return this; },
         maxTimeMS(ms) { assert.equal(ms, 10_000); return this; },
-        session: async session => {
-          assert.equal(session.active, true);
+        session(session) { querySession = session; return this; },
+        async lean() {
+          assert.equal(querySession?.active, true);
           const matches = snapshots.filter(item =>
             item.tenantId === filter.tenantId &&
             item.scenarioId === filter.scenarioId &&
@@ -175,4 +184,15 @@ test("does not return ROI snapshot success when the tenant transaction fails at 
   assert.ok(h.events.includes("transaction:abort"));
   assert.equal(h.snapshots.length, 0, "aborted transaction must not leave a persisted snapshot");
   assert.equal(h.events.at(-1), "session:end");
+});
+
+
+test("fails closed when ROI snapshot replay or version lookup lacks lean query support", async () => {
+  const h = harness();
+  h.dependencies.RoiShadowSnapshot.findOne = () => ({
+    select() { return this; },
+    maxTimeMS() { return this; },
+    session() { return this; },
+  });
+  await assert.rejects(() => recordSyntheticRoiShadowSnapshot(input(), h.dependencies), /FMP_ROI_SNAPSHOT_QUERY_INVALID/);
 });

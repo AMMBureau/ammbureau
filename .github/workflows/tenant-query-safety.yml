@@ -41,6 +41,8 @@ on:
       - 'server/fmpContributionReconciliationRecordingService.test.mjs'
       - 'server/fmpContributionIntakeRecordingService.mjs'
       - 'server/fmpContributionIntakeRecordingService.test.mjs'
+      - 'server/roiShadowSnapshotRecordingService.test.mjs'
+      - 'server/roiShadowSnapshotRecordingService.mjs'
       - 'server/financeJournalRecordingService.mjs'
       - 'server/financeJournalRecordingService.test.mjs'
       - 'server/models/FmpContributionReconciliationDecision.ts'
@@ -131,6 +133,7 @@ jobs:
           scripts/demo-data-cleanup-inventory-tests.mjs
           server/fmpContributionReconciliationRecordingService.test.mjs
           server/fmpContributionIntakeRecordingService.test.mjs
+          server/roiShadowSnapshotRecordingService.test.mjs
           server/financeJournalRecordingService.test.mjs
           server/demoCleanupReceiptRecordingService.test.mjs
           scripts/data-rights-api-compatibility-tests.mjs
