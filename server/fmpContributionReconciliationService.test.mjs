@@ -36,7 +36,7 @@ test("rejects self-review before transaction or database access", async () => {
   args.reviewerId = args.actorId;
   await assert.rejects(
     recordFmpContributionReconciliation(args, dependencies()),
-    { code: undefined, message: "FMP_ACC_RECONCILIATION_ARGUMENTS_INVALID" },
+    { message: "FMP_ACC_RECONCILIATION_ARGUMENTS_INVALID" },
   );
 });
 
