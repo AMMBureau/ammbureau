@@ -6,13 +6,13 @@
 
 This register is a programme baseline, not a declaration that every market has been researched, every legal question has been answered, or every feature is production-ready. Update the evidence, jurisdiction, owner, source date, review date, and implementation status as work progresses.
 
-## Latest engineering checkpoint — Round886 — 2 January 2027
+## Latest engineering checkpoint — Round887 — 2 January 2027
 
-PR #1249 merged cooperative caller cancellation through notification outbox claim and worker authorization. Pre-aborted requests are rejected before database session acquisition; the signal is passed through the shared tenant transaction and authorization adapter; the record query is not started if cancellation is observed. The dispatcher forwards cancellation to claim only, preserving independent post-claim failure/complete transitions. No transaction is Promise-raced or forcibly interrupted. The 10-second record query bound and shared transaction commit bound remain in place.
+PR #1251 merged cooperative caller cancellation through tenant-scoped CP support-package version recording. Pre-aborted requests are rejected before database session acquisition; cancellation propagates through the shared tenant transaction and package-management authorization adapter; the package-version query/persistence does not start after cancellation is observed. Immutable version append, expected-version comparison, transactional audit and the 10-second query bound remain intact.
 
-Exact-head worker tests passed 92/92, frontend tests passed 1,330/1,330, tenant/privacy and recovery checks passed; all canonical-main post-merge checks passed. The current tree contains 1,253 entries: 778 docs paths, 92 frontend paths, 219 server paths and 36 integration paths. The latest completed unchanged-docs corpus scan is Round885 (771 text files; 745/745 catalogue entries; 1,096 local links; zero unresolved links; zero high-confidence credential-pattern findings; 24 public pages and four official destinations). This documentation update triggers a fresh scan.
+Exact-head FMP tests passed 136/136, frontend tests passed 1,330/1,330, tenant/privacy and recovery checks passed; all canonical-main post-merge checks passed. The current tree contains 1,254 entries: 779 docs paths, 92 frontend paths, 219 server paths and 36 integrations paths. The latest completed unchanged-docs scan is Round886 (772 text files; 746/746 catalogue entries; 1,099 local links; zero unresolved links; zero high-confidence credential-pattern findings; 24 public pages and four official destinations). This documentation update triggers a new scan.
 
-This is cooperative service-layer cancellation, not a complete authenticated backend runtime, full ingress-to-response deadline or measured performance acceptance. All 97 security requirements remain UNVERIFIED — NOT ACCEPTED. Main branch protection remains disabled. Production remains NO-GO. See [Round886](./ROUND886_BACKEND_OUTBOX_CLAIM_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+This is cooperative service-layer cancellation, not a completed CP publication/acceptance workflow, live contribution acceptance or measured backend performance. All 97 security requirements remain UNVERIFIED — NOT ACCEPTED. Main branch protection remains disabled. Production remains NO-GO. See [Round887](./ROUND887_CP_SUPPORT_PACKAGE_RECORDING_CANCELLATION_2027-01-02.md).
 
 ## 1. Global research scope
 

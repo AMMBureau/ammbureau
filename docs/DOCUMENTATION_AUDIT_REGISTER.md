@@ -1,3 +1,15 @@
+## Round887 — CP support-package recording cancellation — 2 January 2027
+
+PR #1251 merged cooperative caller AbortSignal propagation through the tenant-scoped CP support-package definition recording service. Pre-aborted calls are rejected before session acquisition; cancellation is passed through the shared tenant transaction and package-management authorization adapter; cancellation observed after authorization prevents the package-version query/persistence. Immutable versioning, expected-version compare, transactional audit and the existing 10-second query bound remain intact.
+
+Exact-head FMP tests passed 136/136, frontend tests passed 1,330/1,330, and tenant/privacy/recovery checks passed; all canonical-main post-merge checks passed. Round886 remains the latest completed unchanged-docs corpus scan; this Round887 documentation update triggers a fresh scan. This is not a full human legal/factual/privacy review of every historical document.
+
+CP publication/acceptance, ACC provider evidence, AROC entitlement, AROCC payable instructions and ADW settlement remain incomplete. Full ingress-to-response budgets, non-cooperative adapters and measured backend latency remain open. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.
+
+See [Round887](./ROUND887_CP_SUPPORT_PACKAGE_RECORDING_CANCELLATION_2027-01-02.md).
+
+---
+
 ## Round886 — backend outbox claim cancellation and transaction boundary — 2 January 2027
 
 PR #1249 merged caller AbortSignal propagation through the tenant-scoped notification outbox claim and worker authorization path. Pre-aborted work is rejected before session acquisition; cancellation is passed through the shared transaction and authorization adapter; cancellation observed after authorization prevents the outbox query. The dispatcher forwards the caller signal only to claim, preserving independent failure/complete transitions for lease release and durable delivery completion. No transaction is Promise-raced or forcibly interrupted.

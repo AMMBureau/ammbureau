@@ -1,6 +1,13 @@
 # AMMB Documentation Library
 
-## Latest Round886 update
+## Latest Round887 update
+
+- PR #1251 merged caller cancellation through tenant-scoped CP support-package version recording. Pre-aborted requests are rejected before database session acquisition; cancellation propagates through the shared tenant transaction and package-management authorization adapter; package query/persistence is not started after cancellation is observed.
+- Exact-head FMP tests passed 136/136; frontend tests passed 1,330/1,330; tenant/privacy and recovery checks passed. All canonical-main post-merge checks passed. This is cooperative service-layer cancellation, not full package publication, live contribution acceptance or end-to-end backend latency acceptance.
+- Round886 remains the latest completed unchanged-docs scan (772 files; 746/746 catalogue entries; 1,099 links; zero unresolved links; zero high-confidence secret findings; 24 public pages and four official destinations). This documentation PR triggers a new scan. Human semantic/legal/privacy review remains open. Production remains NO-GO.
+- The searchable catalogue will contain **747** indexed files after this report is included.
+
+## Previous Round886 update
 
 - PR #1249 merged caller cancellation through notification outbox claim and worker authorization; pre-aborted claims are rejected before database session acquisition, cancellation is passed into the shared tenant transaction and authorization adapter, and the outbox query is not started after cancellation is observed. The dispatcher only propagates the caller signal to claim; post-claim failure and completion remain independent for lease recovery and durable delivery completion.
 - Exact-head worker tests passed 92/92, frontend tests passed 1,330/1,330, tenant/privacy and recovery checks passed; all canonical-main post-merge checks passed. This remains cooperative cancellation, not full ingress-to-response deadlines or measured backend latency.
