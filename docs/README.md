@@ -1,6 +1,13 @@
 # AMMB Documentation Library
 
-## Latest Round885 update
+## Latest Round886 update
+
+- PR #1249 merged caller cancellation through notification outbox claim and worker authorization; pre-aborted claims are rejected before database session acquisition, cancellation is passed into the shared tenant transaction and authorization adapter, and the outbox query is not started after cancellation is observed. The dispatcher only propagates the caller signal to claim; post-claim failure and completion remain independent for lease recovery and durable delivery completion.
+- Exact-head worker tests passed 92/92, frontend tests passed 1,330/1,330, tenant/privacy and recovery checks passed; all canonical-main post-merge checks passed. This remains cooperative cancellation, not full ingress-to-response deadlines or measured backend latency.
+- Round886 updates the current source, inventory and parallel programme. The latest completed unchanged-docs scan is Round885 (771 files; 745/745 catalogue entries; 1,096 links; zero unresolved links; zero high-confidence secret findings; 24 public pages and four official destinations). This documentation PR triggers a new scan. Human semantic/legal/privacy review remains open. Production remains NO-GO.
+- The searchable catalogue will contain **746** indexed files after this report is included.
+
+## Previous Round885 update
 
 - PR #1247 merged bounded JSON response streaming as `904a8267dc3c975b2aafcb38e4bf78a1d1e91cc2`; exact-head frontend build/navigation, tenant/privacy, recovery documentation and Round118/Round123 artifact checks passed, as did all canonical-main post-merge checks. Native Fetch response streams are limited to 1 MB decoded bytes and cancelled on oversize. This is a transport safeguard, not complete server response limiting, authenticated frontend acceptance or end-to-end performance proof.
 - Round885 refreshes the tree inventory and corrects stale landing/index/implementation/audit/global-register pointers. The latest completed unchanged-docs scan remains Round884 (770 files; 744/744 catalogue entries; 1,093 links; zero unresolved links; zero high-confidence secret findings; 24 public pages and four official destinations); this documentation PR triggers a new scan. Human semantic/legal/privacy review remains open. Production remains NO-GO.

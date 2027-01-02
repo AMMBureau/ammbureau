@@ -1,3 +1,15 @@
+## Round886 — backend notification claim cancellation — 2 January 2027
+
+PR #1249 merged as `feea8355403d44839cc670cfd5634ae267d7b247`. Notification outbox transitions now accept an optional native AbortSignal, reject pre-aborted calls before session acquisition, pass cancellation through the shared tenant transaction and worker authorization adapter, and stop before the outbox query if cancellation is observed. The dispatcher forwards the caller signal to the claim transition only; failure/complete transitions remain independent so cancellation can release a claimed lease and successful remote delivery can be durably completed. The implementation does not Promise-race or forcibly interrupt a transaction. The 10-second record query bound and shared commit bound remain in place.
+
+Exact-head worker tests passed 92/92, frontend tests passed 1,330/1,330, tenant/privacy and recovery checks passed; all canonical-main post-merge checks passed. The latest completed unchanged-docs scan remains Round885 (771 files, 745/745 catalogue entries, 1,096 links, zero unresolved links and zero high-confidence secret findings); this documentation update triggers a new scan.
+
+The merged tree contains 1,253 entries (778 docs paths, 92 frontend paths, 219 server paths and 36 integrations paths). Full authenticated frontend/backend runtime, browser/device acceptance, end-to-end request deadlines and latency, non-cooperative adapters, database load/failover and uncertain commit reconciliation remain open. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Main branch protection remains disabled. Production remains NO-GO.
+
+See [Round886](./ROUND886_BACKEND_OUTBOX_CLAIM_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+
+---
+
 ## Round885 — bounded frontend JSON response consumption — 2 January 2027
 
 PR #1247 merged as `904a8267dc3c975b2aafcb38e4bf78a1d1e91cc2`. The frontend API client incrementally reads native Fetch JSON response streams and enforces a 1 MB decoded-byte ceiling before complete buffering/parsing, incrementally validates UTF-8, rejects malformed/oversized payloads, cancels oversized streams and preserves existing request deadline/caller cancellation behaviour. Exact-head frontend build/navigation, tenant/privacy, recovery documentation and Round118/Round123 artifact checks passed; all four canonical-main post-merge checks passed. This is a browser transport safeguard, not server-side response limiting, full authenticated journeys or end-to-end latency acceptance.
