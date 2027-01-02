@@ -1,3 +1,15 @@
+# Round874 — ACC caller-cancellation and semantic documentation checkpoint — 2 January 2027
+
+## Round874 — ACC caller-cancellation and documentation checkpoint — 2 January 2027
+
+Canonical `main` is `e03bc6a08ac70e7b5ab0b991d4ac7a6595c3887f`. PR #1218 adds caller AbortSignal cancellation to the ACC statement-evidence verifier, propagates abort to the adapter and prevents persistence of a new decision after cancellation. Exact-head tenant-query-safety, frontend build/tests and recovery-governance workflows passed. This bounds the verifier only; database reads, transaction callback, writes, audit/outbox, commit and session cleanup still need separate end-to-end deadline/cancellation acceptance.
+
+The recursive tree after indexing this report is expected to contain 1,242 entries / 1,205 files, including 762 docs files, 88 frontend files, 218 server files and 24 integration files. The searchable catalogue moves from 735 to 736 eligible entries when this report is indexed; documentation-integrity CI must verify the exact counts, byte sizes, links and credential-pattern scan. The frontend remains a preview shell; the backend remains selected foundations, not a verified authenticated production runtime. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Main branch protection remains disabled. Production remains **NO-GO**.
+
+See [Round874](docs/ROUND874_ACC_CALLER_CANCELLATION_AND_SEMANTIC_DOC_AUDIT_2027-01-02.md).
+
+---
+
 # Round873 — responsive drawer focus restoration and post-merge audit — 2 January 2027
 
 Canonical `main` is `0298a1a661db1cb0633520e782ae203bfc7ef4c3`. PR #1216 fixes a responsive accessibility defect: when the mobile drawer closes after the viewport crosses above 760px, focus now returns to the menu trigger only if it is visible; otherwise focus moves to the main content landmark. The responsive, accessibility and mobile-navigation source-contract tests cover both branches. Exact PR-head frontend build/tests passed with 1,291/1,291 tests; navigation and recovery checks passed. Canonical-main frontend build/tests and recovery governance passed. The recursive tree contains 1,240 entries, including 760 files under `docs/`; the searchable catalogue contains 734 eligible entries before this Round873 report is indexed. The Round872 documentation workflow scanned 760 files, validated 734/734 catalogue entries, and found zero unresolved local links and zero secret-pattern findings. Full browser/device and authenticated product acceptance remain open. Backend runtime, all 97 security requirement acceptances, full semantic/legal/privacy review and historical archive replay remain open. Production remains NO-GO. See [Round873](./ROUND873_RESPONSIVE_DRAWER_FOCUS_RESTORATION_AND_POSTMERGE_AUDIT_2027-01-02.md).
