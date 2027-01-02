@@ -63,19 +63,18 @@ function harness() {
     maxTimeMS(ms) { assert.equal(ms, 10_000); events.push("record:deadline"); return this; },
     session(used) {
       assert.equal(used, session);
-      return {
-        async lean() {
-          events.push("record:lookup:lean");
-          const found = records.find(record => record.tenantId === filter.tenantId &&
-            (filter.$or.some(condition => Object.entries(condition).every(([key, value]) => record[key] === value)))) ?? null;
-          return found ? {
-            tenantId: found.tenantId,
-            idempotencyKey: found.idempotencyKey,
-            contributionId: found.contributionId,
-            payloadHash: found.payloadHash,
-          } : null;
-        },
-      };
+      return this;
+    },
+    async lean() {
+      events.push("record:lookup:lean");
+      const found = records.find(record => record.tenantId === filter.tenantId &&
+        (filter.$or.some(condition => Object.entries(condition).every(([key, value]) => record[key] === value)))) ?? null;
+      return found ? {
+        tenantId: found.tenantId,
+        idempotencyKey: found.idempotencyKey,
+        contributionId: found.contributionId,
+        payloadHash: found.payloadHash,
+      } : null;
     },
   });
   const dependencies = {
