@@ -2,7 +2,7 @@
 
 ## Latest Round867 update
 
-- Round867 records PR #1196 merged at `09d98d815a0fe36ff7a9eb4ca76b910dc01878b9`: synthetic ROI snapshot replay and latest-version reads now use explicit projections and lean execution while retaining tenant filters, sort, transaction session and 10-second deadlines. Exact-head frontend, tenant-query, FMP and recovery checks passed; tenant-query executed 332/332 tests. No live performance or financial activation is claimed. See [Round867](./ROUND867_ROI_SHADOW_SNAPSHOT_QUERY_BOUNDS_2027-01-02.md).
+- Round867 records PR #1196 merged at `09d98d815a0fe36ff7a9eb4ca76b910dc01878b9`: synthetic ROI snapshot replay and latest-version reads now use explicit projections and lean execution while retaining tenant filters, sort, transaction session and 10-second deadlines. Exact-head frontend, tenant-query, FMP and recovery checks passed; tenant-query executed 332/332 tests. Post-merge documentation integrity also passed: 756 files scanned, 730/730 catalogue entries, 1,042 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official-link destinations. No live performance or financial activation is claimed. See [Round867](./ROUND867_ROI_SHADOW_SNAPSHOT_QUERY_BOUNDS_2027-01-02.md).
 
 ## Previous Round866 update
 
