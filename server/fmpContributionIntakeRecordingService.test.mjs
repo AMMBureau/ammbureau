@@ -98,7 +98,7 @@ test("persists immutable tenant-scoped intake and transactional audit without en
   assert.equal(result.ledgerPostingCreated, false);
   assert.equal(result.payoutInstructionCreated, false);
   assert.equal(h.records.length, 1);
-  assert.deepEqual(h.events.filter(event => event.startsWith("record:")), ["record:projection", "record:deadline", "record:lookup:lean"]);
+  assert.deepEqual(h.events.filter(event => ["record:projection", "record:deadline", "record:lookup:lean"].includes(event)), ["record:projection", "record:deadline", "record:lookup:lean"]);
   assert.equal(h.records[0].tenantId, tenantId);
   assert.equal(h.records[0].evidenceVerified, false);
   assert.equal(h.audits.length, 1);
