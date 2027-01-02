@@ -4,6 +4,10 @@ const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const COMMANDS = new Set(["start-review", "reject", "approve", "cancel"]);
 const DATA_RIGHTS_QUERY_MAX_TIME_MS = 10_000;
 
+function throwIfAborted(signal) {
+  if (signal?.aborted) throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+}
+
 function snapshotRecord(value, allowed, code, required = []) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(code);
@@ -92,6 +96,7 @@ export async function transitionDataRightsRequest(input, dependencies) {
         throw new TypeError("DATA_RIGHTS_QUERY_ADAPTER_INVALID");
       }
       const request = await boundedRequestQuery.session(session);
+      throwIfAborted(args.signal);
       if (!request) throw new Error("DATA_RIGHTS_REQUEST_NOT_FOUND");
       const subjectAccountId = String(request.accountId);
       if (!["start-review", "reject", "approve", "cancel"].includes(args.command)) {
@@ -110,7 +115,9 @@ export async function transitionDataRightsRequest(input, dependencies) {
       const authorized = await deps.authorizeDataRightsActor({
         session, tenantId, actorId, subjectAccountId, requestType: request.requestType,
         command: args.command, reviewerId: request.reviewedBy ? String(request.reviewedBy) : undefined,
+        signal: args.signal,
       });
+      throwIfAborted(args.signal);
       if (authorized !== true) throw new Error("DATA_RIGHTS_ACTOR_NOT_AUTHORIZED");
 
       if (args.command === "start-review") {
@@ -137,7 +144,9 @@ export async function transitionDataRightsRequest(input, dependencies) {
         request.status = "cancelled";
         request.resolutionNote = reason;
       }
+      throwIfAborted(args.signal);
       await request.save({ session });
+      throwIfAborted(args.signal);
       await deps.NotificationOutbox.create([{
         tenantId,
         recipientAccountId: subjectAccountId,
@@ -147,6 +156,7 @@ export async function transitionDataRightsRequest(input, dependencies) {
         actionUrl: "/settings/privacy",
         idempotencyKey: "data-rights:" + args.requestId + ":" + request.version + ":" + args.command,
       }], { session });
+      throwIfAborted(args.signal);
       return Object.freeze({
         requestId: String(request._id),
         status: request.status,
