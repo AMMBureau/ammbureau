@@ -1,6 +1,10 @@
 # AMMB Documentation Library
 
-## Latest Round860 update
+## Latest Round861 update
+
+- Round861 records PR #1187: the MAD demo-cleanup receipt idempotency lookup now projects tenantId, idempotencyKey and receiptHash and uses a lean read, retaining tenant scoping, transaction session and 10-second maxTimeMS. The service test is part of tenant-query CI. Exact-head tenant-query (310 tests), MAD (29 tests), frontend build, privacy and recovery checks passed. Live MongoDB/object-store cleanup acceptance remains open.
+
+## Previous Round860 update
 
 - Round860 records PR #1185: ACC reconciliation reads now use explicit projections and Mongoose lean results while retaining tenant filters, session and 10-second maxTimeMS. This reduces payload and hydration work on this path; no measured latency or ecosystem-wide responsiveness claim is made. Exact-head CI passed; live replica-set/load evidence remains open.
 
@@ -47,7 +51,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **723** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **724** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - **4.14 MiB** of indexed source content (4335743 bytes, approximately 4,234 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
