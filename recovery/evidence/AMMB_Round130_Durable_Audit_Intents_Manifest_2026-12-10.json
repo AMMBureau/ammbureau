@@ -1,0 +1,41 @@
+{
+  "round": "130",
+  "title": "Durable audit intents for selected privileged mutations",
+  "date": "2026-12-10",
+  "status": "isolated candidate patch; not integrated into canonical application source",
+  "base_candidate_commit": "a00c7c6fc69f0d8272fd16dd623cfac05c121dbc",
+  "prior_patch_dependency": {
+    "round": "129",
+    "sha256": "e2d735db1a7d55162078781b05fadbedbb639ad9c194f7f2744ec8cfe9fca7e0"
+  },
+  "patch": {
+    "file": "AMMB_Round130_Durable_Audit_Intents_2026-12-10.patch",
+    "size_bytes": 55521,
+    "sha256": "fee88248627b6d379c8843961f387be34713823b926f729ec3e20e8e011f81a7"
+  },
+  "verification": {
+    "offline_tests_passed": 284,
+    "offline_tests_failed": 0,
+    "syntax_checks": "passed",
+    "diff_check": "passed",
+    "sequential_replay": "Round129 then Round130 applied cleanly; trees byte-identical",
+    "build": "blocked at TS2688 missing vite/client",
+    "runtime_preflight": "0/15"
+  },
+  "scope": {
+    "audit_call_sites_in_baseline": 58,
+    "migrated_workflows": [
+      "tenant settings update",
+      "privileged MFA enrollment confirmation",
+      "privileged MFA disablement"
+    ],
+    "pending_intent_inspection_route": "GET /api/admin/audit-intents/pending"
+  },
+  "limitations": [
+    "Legacy shared audit helper still swallows AuditLog persistence errors.",
+    "Only three workflows have durable pre-mutation intents.",
+    "Mutation and intent completion are not in one MongoDB transaction.",
+    "Pending intent inspection does not automatically reconcile business state.",
+    "No live MongoDB, replica-set, API, browser, multi-tenant or crash-injection verification."
+  ]
+}
