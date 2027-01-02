@@ -133,6 +133,12 @@ body,#root{min-width:0;max-width:100%;overflow-x:clip}
 @media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 
+/* Dynamic viewport sizing follows mobile browser chrome while retaining 100vh fallback. */
+@supports (height:100dvh){
+ .app{min-height:100dvh}
+ @media(max-width:760px){.sidebar{height:100dvh;max-height:100dvh}}
+}
+
 /* Short landscape viewports: keep the fixed mobile drawer and dense country list usable. */
 .sidebar{min-height:0}
 .sidebar nav{min-height:0;overscroll-behavior:contain}
