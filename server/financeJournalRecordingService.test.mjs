@@ -39,7 +39,16 @@ function harness({ existing = null, authorized = true, periodOpen = true, commit
       findOne(filter) {
         assert.equal(filter.tenantId, tenantScope.tenantId);
         assert.equal(filter.idempotencyKey, "source:invoice:501");
-        return { maxTimeMS(ms) { assert.equal(ms, 10_000); return this; }, session: async () => stored };
+        const query = {
+          select(projection) {
+            assert.deepEqual(projection, { tenantId: 1, idempotencyKey: 1, payloadHash: 1, journalId: 1 });
+            return this;
+          },
+          maxTimeMS(ms) { assert.equal(ms, 10_000); return this; },
+          session(value) { assert.equal(value, session); return this; },
+          async lean() { return stored; },
+        };
+        return query;
       },
       async create(rows, options) {
         assert.equal(options.session, session);
@@ -132,4 +141,19 @@ test("rejects non-canonical dates and malformed source identifiers", async () =>
   await assert.rejects(() => recordShadowFinanceJournal(input({ effectiveAt: "2026-12-29" }), deps), /EFFECTIVE_AT_INVALID/);
   await assert.rejects(() => recordShadowFinanceJournal(input({ sourceId: "../bad" }), deps), /ARGUMENTS_INVALID/);
   assert.deepEqual(events, []);
+});
+
+
+test("fails closed when the idempotency query cannot provide a bounded projected lean read", async () => {
+  const { deps } = harness();
+  deps.FinanceJournal.findOne = (filter) => ({
+    select(projection) {
+      assert.equal(filter.tenantId, tenantScope.tenantId);
+      assert.deepEqual(projection, { tenantId: 1, idempotencyKey: 1, payloadHash: 1, journalId: 1 });
+      return this;
+    },
+    maxTimeMS() { return this; },
+    session() { return this; },
+  });
+  await assert.rejects(() => recordShadowFinanceJournal(input(), deps), /FMP_JOURNAL_IDEMPOTENCY_QUERY_INVALID/);
 });
