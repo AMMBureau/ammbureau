@@ -76,7 +76,7 @@ try {
 		}
 	);
 	if ( false === strpos( $one_output, 'href="https://portal-one.ammb.example/members"' ) ) {
-		throw new RuntimeException( 'Site one did not render its own AMMB portal setting.' );
+		throw new RuntimeException( 'Site one did not render its own AMMB portal setting. Output: ' . $one_output );
 	}
 
 	$two_before = $with_blog(
@@ -86,7 +86,7 @@ try {
 		}
 	);
 	if ( false !== strpos( $two_before, 'href=' ) ) {
-		throw new RuntimeException( 'Site two inherited site one AMMB portal settings.' );
+		throw new RuntimeException( 'Site two inherited site one AMMB portal settings. Site IDs: ' . $site_one . ',' . $site_two . '. Output: ' . $two_before . '. Option: ' . wp_json_encode( $with_blog( $site_two, function () use ( $option_name ) { return get_option( $option_name, null ); } ) ) );
 	}
 
 	$two_output = $with_blog(
@@ -98,7 +98,7 @@ try {
 	);
 	if ( false === strpos( $two_output, 'href="https://portal-two.ammb.example/members"' ) ||
 		false !== strpos( $two_output, 'portal-one.ammb.example' ) ) {
-		throw new RuntimeException( 'Site two did not render only its own AMMB portal setting.' );
+		throw new RuntimeException( 'Site two did not render only its own AMMB portal setting. Output: ' . $two_output );
 	}
 
 	$one_again = $with_blog(
@@ -109,7 +109,7 @@ try {
 	);
 	if ( false === strpos( $one_again, 'portal-one.ammb.example' ) ||
 		false !== strpos( $one_again, 'portal-two.ammb.example' ) ) {
-		throw new RuntimeException( 'Site one settings were contaminated by site two.' );
+		throw new RuntimeException( 'Site one settings were contaminated by site two. Output: ' . $one_again );
 	}
 
 	if ( false !== get_site_option( $option_name, false ) ) {
