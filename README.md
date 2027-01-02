@@ -2,7 +2,7 @@
 
 PR #1244 merged backend notification outbox caller-cancellation support as `50d2c4145bf3632fceef85eff35e4e76349a6517`. Exact-head notification-outbox-worker, frontend, tenant-isolation/privacy and recovery checks passed; canonical-main notification-outbox-worker (53327084064), frontend (53327084052) and recovery-governance (53327084228) passed. This is cooperative service-layer cancellation, not complete backend request-deadline or provider-runtime acceptance.
 
-The repository currently contains 1,251 recursive tree entries, including 769 docs paths, 218 server paths and 88 frontend paths. Round884 triggers a fresh whole-corpus documentation-integrity scan; Round881 remains the latest completed baseline until new CI evidence is available. Full semantic/legal/privacy review, physical-device/browser acceptance, all 97 security requirements and historical recovery remain open. **Production remains NO-GO.**
+The repository currently contains 1,251 recursive tree entries, including 769 docs paths, 218 server paths and 88 frontend paths. Round884 exact-head and canonical-main whole-corpus scans passed: 770 documentation files, 744/744 catalogue entries, 1,093 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated (runs 53327576452 and 53327674524). This automated result does not replace human semantic/legal/privacy review. Full semantic/legal/privacy review, physical-device/browser acceptance, all 97 security requirements and historical recovery remain open. **Production remains NO-GO.**
 
 See [Round884](docs/ROUND884_NOTIFICATION_DISPATCH_CANCELLATION_AND_CURRENT_MAIN_DOC_AUDIT_2027-01-02.md).
 

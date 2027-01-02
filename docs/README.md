@@ -2,7 +2,7 @@
 
 ## Latest Round884 update
 
-- PR #1244 merged cooperative caller cancellation through notification email message loading and provider transport; exact-head and canonical-main worker/frontend/tenant/recovery checks passed. The Round884 report records the current tree inventory and triggers a fresh full-corpus integrity workflow. Round881 remains the latest completed corpus scan until Round884 CI completes. Human semantic/legal/privacy review and complete backend/frontend runtime acceptance remain open. Production remains NO-GO.
+- PR #1244 merged cooperative caller cancellation through notification email message loading and provider transport; exact-head and canonical-main worker/frontend/tenant/recovery checks passed. The Round884 report records the current tree inventory and triggers a fresh full-corpus integrity workflow. Round884 exact-head and canonical-main corpus scans now pass: 770 files, 744/744 catalogue entries, 1,093 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations (runs 53327576452 and 53327674524). Human semantic/legal/privacy review and complete backend/frontend runtime acceptance remain open. Production remains NO-GO.
 - The searchable catalogue will contain **744** indexed files after this report is included.
 
 

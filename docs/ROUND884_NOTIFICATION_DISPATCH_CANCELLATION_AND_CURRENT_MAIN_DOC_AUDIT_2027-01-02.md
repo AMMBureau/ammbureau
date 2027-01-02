@@ -27,9 +27,12 @@ The non-truncated recursive Git tree at the canonical main commit contains 1,251
 
 ## 3. Whole-corpus documentation integrity run
 
-This report and the documentation entry-point/catalogue updates intentionally trigger `.github/workflows/docs-library-integrity.yml`. That workflow validates the complete eligible catalogue and file byte sizes, scans documentation text for configured high-confidence credential patterns, checks repository-relative links, and validates public-channel disclosures.
+The Round884 whole-corpus integrity workflow passed on the exact PR head and canonical main:
+- Exact PR-head documentation-integrity run [53327576452](https://github.com/AMMBureau/ammbureau/actions/runs/53327576452): 770 text files scanned; 744/744 eligible catalogue entries validated; 1,093 repository-relative links checked; zero unresolved links; zero high-confidence secret-pattern findings; 24 public pages and four official destinations validated.
+- Canonical-main documentation-integrity run [53327674524](https://github.com/AMMBureau/ammbureau/actions/runs/53327674524): the same 770-file, 744/744-entry, 1,093-link, zero-unresolved, zero-secret-finding result; 24 public pages and four official destinations validated.
+- Exact PR-head recovery documentation invariants and Round118/Round123 recovery artifact integrity passed in run 53327581758. Canonical-main recovery documentation invariants, Round118/Round123 artifact integrity and tenant isolation/privacy contract tests passed in run 53327674534.
 
-Record exact PR-head and canonical-main results only after the workflow completes. Until then, Round881 remains the latest completed whole-corpus baseline: 768 documentation files, 742/742 catalogue entries, 1,089 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated.
+The automated scan establishes catalogue, byte-size, configured credential-pattern, local-link and public-channel integrity only. It does not replace human semantic, factual, legal, privacy or security review of every document and historical archive. Historical source-archive replay and independent review remain separate workstreams.
 
 Automated integrity checks do not replace human semantic, factual, legal, privacy or security review of every document and historical archive. Historical source-archive replay and independent review remain separate workstreams.
 
