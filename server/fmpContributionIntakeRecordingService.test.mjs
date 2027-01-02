@@ -142,6 +142,53 @@ test("rejects non-intake states, invalid actors and malformed records before ope
   assert.equal(h.events.length, 0);
 });
 
+test("caller cancellation during intake save rolls back the record before audit", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected during intake save");
+  const OriginalRecord = h.dependencies.FmpContributionRecord;
+  function AbortDuringSaveRecord(value) {
+    const document = new OriginalRecord(value);
+    const save = document.save;
+    document.save = async options => {
+      await save(options);
+      controller.abort(abortError);
+    };
+    return document;
+  }
+  AbortDuringSaveRecord.findOne = OriginalRecord.findOne;
+  h.dependencies.FmpContributionRecord = AbortDuringSaveRecord;
+  await assert.rejects(
+    () => recordFmpContributionIntake(base({ signal: controller.signal }), h.dependencies),
+    error => error === abortError,
+  );
+  assert.equal(h.records.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("rejects a pre-aborted intake caller before opening a database session", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("already disconnected");
+  controller.abort(abortError);
+  await assert.rejects(
+    () => recordFmpContributionIntake(base({ signal: controller.signal }), h.dependencies),
+    error => error === abortError,
+  );
+  assert.deepEqual(h.events, []);
+});
+
+test("rejects non-AbortSignal intake cancellation values before opening a session", async () => {
+  const h = harness();
+  await assert.rejects(
+    () => recordFmpContributionIntake(base({ signal: { aborted: false } }), h.dependencies),
+    /FMP_ACC_RECORD_ARGUMENTS_INVALID/,
+  );
+  assert.deepEqual(h.events, []);
+});
+
 test("requires explicit grant restrictions and received evidence before database session", async () => {
   const h = harness();
   await assert.rejects(() => recordFmpContributionIntake(base({ restrictionCode: null }), h.dependencies), /FMP_ACC_GRANT_RESTRICTION_REQUIRED/);
