@@ -2,7 +2,7 @@
 
 ## Latest Round879 update
 
-- Round879 records PR #1232, merged caller-cancellation support for append-only MAD cleanup receipt recording, exact-head validation and remaining parallel release gates. It does not execute destructive cleanup. The latest whole-corpus scan remains Round878 (766 files, 740/740 catalogue entries, 1,081 local links, zero unresolved links and zero high-confidence secret-pattern findings); Round879 is awaiting the next corpus scan. See [Round879](./ROUND879_MAD_RECEIPT_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+- Round879 records PR #1232, merged caller-cancellation support for append-only MAD cleanup receipt recording, exact-head validation and remaining parallel release gates. It does not execute destructive cleanup. Round879 canonical-main documentation integrity passed in run [53301170229](https://github.com/AMMBureau/ammbureau/actions/runs/53301170229): 767 files, 741/741 catalogue entries, 1,085 local links, zero unresolved links, zero high-confidence secret-pattern findings, 24 public pages and four official destinations validated. Recovery governance run [53301170292](https://github.com/AMMBureau/ammbureau/actions/runs/53301170292) passed. See [Round879](./ROUND879_MAD_RECEIPT_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
 
 ## Latest Round878 update
 
