@@ -1,3 +1,11 @@
+## Round876 — responsive frontend, data-rights cancellation and parallel engineering checkpoint — 2 January 2027
+
+PR #1226 (data-rights caller cancellation) and PR #1225 (dynamic mobile viewport sizing) are merged. Current main is `ab8ece9cca7037e92524f01cac46d82c49ed7f1f`. Data-rights review transitions now propagate optional AbortSignal cancellation into the shared tenant transaction, with pre-abort/session and rollback/no-audit regressions. The mobile app shell and drawer now use `100dvh` where supported, retaining `100vh` fallback. Exact-head data-rights tenant, audit/privacy, frontend and recovery checks passed; exact-head responsive frontend, navigation and recovery checks passed. Browser/device acceptance and full HTTP/database/commit deadlines remain open. Production remains NO-GO.
+
+See [Round876](docs/ROUND876_RESPONSIVE_DATA_RIGHTS_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+
+---
+
 ## Round875 — tenant-transaction cancellation and ecosystem checkpoint — 2 January 2027
 
 PR #1221 (shared tenant transaction cancellation) and PR #1223 (ACC intake cancellation) are merged; current main is `e711d2497910552dfc4150bb5762e0d2439ccdf0`. The shared tenant transaction helper propagates caller cancellation through awaited domain, audit and outbox writes; ACC reconciliation and intake both pass the signal into this rollback-aware path. PR #1221 exact-head tenant-query-safety passed 355/355 tests; PR #1223 exact-head tenant-query and FMP tests passed, and canonical-main tenant-query, frontend, FMP and recovery checks passed. This is cooperative transaction-callback cancellation, not a hard kill of database commands or a complete request deadline. Production remains NO-GO.
