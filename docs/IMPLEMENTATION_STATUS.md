@@ -1,3 +1,15 @@
+# Round875 — tenant-transaction cancellation and ecosystem checkpoint — 2 January 2027
+
+**Canonical `main`:** `621e6357a3c6dce847dd1df2f767c6505c663c91`  
+**Application change:** PR [#1221](https://github.com/AMMBureau/ammbureau/pull/1221), merged.  
+**Merge commit:** `621e6357a3c6dce847dd1df2f767c6505c663c91`.
+
+PR #1221 adds cooperative caller cancellation through shared tenant mutation, audit and outbox persistence. Exact-head tenant query safety passed 355/355 tests; exact-head and canonical-main frontend and recovery checks passed. The full request/database/commit deadline remains incomplete.
+
+See [Round875](./ROUND875_TENANT_TRANSACTION_CANCELLATION_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
+
+---
+
 # Round874 — ACC caller-cancellation and semantic documentation checkpoint — 2 January 2027
 
 Current canonical `main` is `da37da0e04a45acf87d732fba0599b99707fb439`; PR #1218's ACC source commit is `e03bc6a08ac70e7b5ab0b991d4ac7a6595c3887f`, and documentation PR #1219 merged as `da37da0e04a45acf87d732fba0599b99707fb439`. Exact-main documentation-integrity run 53280111256 and recovery-governance run 53280111247 passed. PR #1218 adds caller AbortSignal cancellation to the ACC statement-evidence verifier, propagates abort to the adapter and prevents persistence of a new decision after cancellation. Exact-head tenant-query-safety, frontend build/tests and recovery-governance workflows passed. This bounds the verifier only; database reads, transaction callback, writes, audit/outbox, commit and session cleanup still need separate end-to-end deadline/cancellation acceptance.
