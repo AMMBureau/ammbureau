@@ -4,6 +4,8 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Latest audit and engineering checkpoint
 
+- FMP status authority now records PRs #1175–#1176: ACC policy and tenant-scoped immutable intake persistence are merged, with idempotency, append-only records, transactional audit and MAD retention disposition. Evidence verification, reconciliation persistence, authenticated routes and live funding remain outstanding.
+
 - Round856 integration also updates MAD's model cleanup registry: immutable FMP contribution intake records are explicitly retained as financial audit evidence, and the registry test now requires this disposition for every canonical Mongoose model.
 
 - Round856 adds tenant-scoped immutable ACC intake persistence with same-transaction audit, payload-hash idempotency, unique tenant indexes and bounded MongoDB replay lookup. It records an intake claim only; evidence verification, reconciliation, receipts, entitlements, ledger posting and payouts remain disabled.
@@ -30,7 +32,7 @@ The searchable web documentation portal is [index.html](./index.html).
 ## Inventory snapshot
 
 - **719** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
-- **4.12 MiB** of indexed source content (4324244 bytes, approximately 4,223 KiB).
+- **4.13 MiB** of indexed source content (4327135 bytes, approximately 4,226 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
 
