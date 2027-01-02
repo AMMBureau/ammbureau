@@ -1,8 +1,12 @@
 # AMMB Documentation Library
 
-## Latest Round867 update
+## Latest Round868 update
 
-- Round867 records PR #1196 merged at `09d98d815a0fe36ff7a9eb4ca76b910dc01878b9`: synthetic ROI snapshot replay and latest-version reads now use explicit projections and lean execution while retaining tenant filters, sort, transaction session and 10-second deadlines. Exact-head frontend, tenant-query, FMP and recovery checks passed; tenant-query executed 332/332 tests. Post-merge documentation integrity also passed: 756 files scanned, 730/730 catalogue entries, 1,042 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official-link destinations. No live performance or financial activation is claimed. See [Round867](./ROUND867_ROI_SHADOW_SNAPSHOT_QUERY_BOUNDS_2027-01-02.md).
+- Round868 records PR #1199 (tenant-query workflow trigger coverage) and PR #1200 (expanded Discover country-list height/scroll fix for short landscape). Exact-head tests passed; PR #1199 tenant-query safety passed 332/332 tests; PR #1200 frontend build/navigation and recovery checks passed, and canonical-main post-merge checks passed. Browser/device geometry and live backend runtime acceptance remain open. See [Round868](./ROUND868_RESPONSIVE_FRONTEND_AND_FINANCE_QUERY_CI_2027-01-02.md).
+
+## Previous Round867 update
+
+- Round867 records PR #1196 merged at `09d98d815a0fe36ff7a9eb4ca76b910dc01878b9`: synthetic ROI snapshot replay and latest-version reads use explicit projections and lean execution while retaining tenant filters, transaction session and 10-second deadlines. Exact-head frontend, tenant-query, FMP and recovery checks passed; tenant-query executed 332/332 tests. Post-merge documentation integrity passed: 756 files scanned, 730/730 catalogue entries, 1,042 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official-link destinations. No live performance or financial activation is claimed. See [Round867](./ROUND867_ROI_SHADOW_SNAPSHOT_QUERY_BOUNDS_2027-01-02.md).
 
 ## Previous Round866 update
 
