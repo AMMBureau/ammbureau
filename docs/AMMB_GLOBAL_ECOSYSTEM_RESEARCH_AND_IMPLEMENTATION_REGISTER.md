@@ -6,7 +6,15 @@
 
 This register is a programme baseline, not a declaration that every market has been researched, every legal question has been answered, or every feature is production-ready. Update the evidence, jurisdiction, owner, source date, review date, and implementation status as work progresses.
 
-## Latest engineering checkpoint — Round887 — 2 January 2027
+## Latest engineering checkpoint — Round888 — 2 January 2027
+
+PR #1253 merged as `854c19e8045d2466def0c52e9ea47e0da2690cf2`. ACC reconciliation now checks shared tenant-mutation cancellation before and after each bounded lookup, around evidence verification and after decision persistence. Two new regression tests prove cancellation after either lookup prevents later evidence verification and rolls back. All five exact-head and five canonical-main checks passed. This is cooperative service-layer cancellation, not a complete ACC lifecycle or measured end-to-end backend latency.
+
+At source merge the recursive tree contained 1,255 entries (780 `docs/` paths, 92 `frontend/` paths and 219 `server/` paths). The current whole-corpus baseline recorded by the documentation landing page is Round886 (772 text files, 746/746 catalogue entries, 1,099 local links, zero unresolved links and zero high-confidence credential-pattern findings); Round888 documentation changes trigger a new scan. Human semantic/legal/privacy review remains incomplete.
+
+Continue parallel delivery across frontend authenticated journeys/responsiveness/accessibility, backend request deadlines and measured performance, CP/ACC/AROC/AROCC/ADW, MAC/MAD, Developer Platform, WordPress/WooCommerce, privacy and cross-border controls, agent/Telegram, historical recovery and all 97 security requirements. Main branch protection remains disabled. Production remains NO-GO. See [Round888](./ROUND888_ACC_RECONCILIATION_CANCELLATION_CHECKPOINT_2027-01-02.md).
+
+## Previous engineering checkpoint — Round887 — 2 January 2027
 
 PR #1251 merged cooperative caller cancellation through tenant-scoped CP support-package version recording. Pre-aborted requests are rejected before database session acquisition; cancellation propagates through the shared tenant transaction and package-management authorization adapter; the package-version query/persistence does not start after cancellation is observed. Immutable version append, expected-version comparison, transactional audit and the 10-second query bound remain intact.
 
