@@ -1,5 +1,9 @@
 # AMMB Documentation Library
 
+## Latest Round865 update
+
+- Round865 records the post-merge acceptance of PR #1190 (short-landscape responsive drawer) and PR #1192 (ACC intake lean idempotency read), including exact-head and canonical-main workflow evidence. The latest whole-corpus scan covered 753 text files, 727/727 catalogue entries, 1,037 links, zero unresolved links and zero secret-pattern findings. Browser/device acceptance, measured backend load performance and full ecosystem operation remain open.
+
 ## Latest Round864 update
 
 - Round864 narrows the tenant-scoped ACC intake replay lookup to the four required fields and a lean result, retaining its 10-second deadline and transaction session. Exact projection/deadline/lean and fail-closed adapter tests are included in tenant-query CI; this is a query-path optimisation, not measured end-to-end latency.
