@@ -2,7 +2,7 @@
 
 **Date:** 2 January 2027  
 **Canonical repository:** https://github.com/AMMBureau/ammbureau  
-**Canonical main:** `423f918e6220e09c6a270e54762ce3d0ae5d316c`
+**Canonical main at the PR #1236 implementation checkpoint:** `423f918e6220e09c6a270e54762ce3d0ae5d316c`. PRs #1237 and #1238 subsequently merged the Round881 documentation and corpus-evidence reconciliation; the later canonical-main commit is `bcd214dc1e109df5c40c3a15552f46cf511f10e6`.
 
 ## 1. Backend responsiveness — data-rights transition cancellation
 
