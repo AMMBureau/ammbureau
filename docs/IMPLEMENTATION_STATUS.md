@@ -1,3 +1,10 @@
+## Round879 — MAD receipt caller cancellation — 2 January 2027
+
+PR #1232 merged as `b4c29c01490fd7f78b19b1ecca69eea4382d0613`. MAD cleanup receipt recording now accepts an optional native AbortSignal, rejects pre-aborted callers before database session acquisition and passes caller cancellation to the shared tenant mutation transaction. MAD cleanup inventory/receipt/model guards, tenant query safety, tenant/privacy contracts, frontend build and recovery checks passed on the exact PR head. Receipt recording remains append-only evidence only; destructive cleanup is not implemented. Latest whole-corpus scan is Round878 (766 files; 740/740 catalogue; 1,081 links; zero unresolved and zero high-confidence secret findings); Round879 is awaiting the next corpus scan. Main remains unprotected; all 97 security requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.
+
+See [Round879](ROUND879_MAD_RECEIPT_CALLER_CANCELLATION_AND_PARALLEL_ENGINEERING_2027-01-02.md).
+---
+
 ## Round878 — erasure-preview caller cancellation — 2 January 2027
 
 PR #1230 merged as `830e2805ad47e8d2e3bec04aea26733742a1d28f`. Optional caller AbortSignal now propagates through the erasure-preview tenant transaction into the trusted inventory collector; caller cancellation aborts the collector signal and prevents plan/audit persistence when the adapter cooperates. Exact-head tenant/privacy, audit/data-rights, frontend and recovery checks passed. This is not a full request/database/commit deadline and does not implement export, erasure, anonymization or retention execution. Latest whole-corpus scan is Round877 (765 files; 739/739 catalogue; 1,077 links; zero unresolved and zero high-confidence secret findings); Round878 is not yet included in a new corpus scan. Main remains unprotected; all 97 security requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.
