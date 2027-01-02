@@ -38,3 +38,15 @@ These are automated inventory, link, secret-pattern and public-destination check
 Continue the parallel programme across responsive browser/device E2E and authenticated frontend journeys; backend runtime composition, route/worker latency, MongoDB pool/queue/concurrency and p50/p95/p99 benchmarks; CP/ACC/AROC/AROCC/ADW lifecycle; Developer Platform; WordPress/WooCommerce; MAC/MAD; privacy export/erasure; jurisdiction enforcement; autonomous agent/Telegram integration; historical source recovery; and semantic documentation review.
 
 **Production remains NO-GO.** No real-device geometry, live MongoDB replica-set, provider sandbox, authenticated production journey, full server bootstrap or live funds/payout capability is claimed by this checkpoint.
+
+
+## 5. Round868 PR-head whole-corpus integrity scan
+
+The Round868 documentation workflow passed after the catalogue count correction:
+- **757** text files scanned.
+- **731/731** eligible repository files represented exactly once in the searchable catalogue; zero catalogue errors.
+- **1,044** local links checked; **zero** unresolved local links.
+- **Zero** secret-pattern findings.
+- **24** public pages and **4** official-link destinations validated; owner-supplied channel register and Metricool privacy redaction checks passed.
+
+This automated PR-head scan is not a full human semantic, legal, privacy or factual review of all files. The recovery governance workflow is separately required before merge.
