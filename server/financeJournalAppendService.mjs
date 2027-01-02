@@ -4,15 +4,58 @@ import { assertBalancedJournal } from "./financeLedgerPolicy.mjs";
 
 const INPUT_KEYS = [
   "tenantScope", "actorId", "journalId", "idempotencyKey", "effectiveAt",
-  "currency", "lines", "sourceType", "sourceId", "reversalOfJournalId", "reasonCode",
+  "currency", "lines", "sourceType", "sourceId", "reversalOfJournalId", "reasonCode", "signal",
 ];
 const DEPENDENCY_KEYS = [
   "connection", "runWithTenant", "AuditLog", "NotificationOutbox", "FinanceJournal",
-  "authorizeJournalPosting", "assertPeriodOpen",
+  "authorizeJournalPosting", "assertPeriodOpen", "verifierTimeoutMs",
 ];
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const IDEMPOTENCY = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,179}$/;
 const JOURNAL_QUERY_MAX_TIME_MS = 10_000;
+const DEFAULT_VERIFIER_TIMEOUT_MS = 10_000;
+const MAX_VERIFIER_TIMEOUT_MS = 30_000;
+
+function throwIfAborted(signal) {
+  if (signal?.aborted) throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+}
+
+async function runVerifierWithDeadline(verifier, context, timeoutMs, callerSignal) {
+  const controller = new AbortController();
+  const timeoutError = new Error("FMP_JOURNAL_VERIFIER_TIMEOUT");
+  let timedOut = false;
+  let timer;
+  let removeCallerAbort = () => {};
+  if (callerSignal?.aborted) throw callerSignal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+  const operation = Promise.resolve().then(() => verifier({ ...context, signal: controller.signal }));
+  const deadline = new Promise((resolve, reject) => {
+    timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort(timeoutError);
+      reject(timeoutError);
+    }, timeoutMs);
+  });
+  const callerAbort = new Promise((resolve, reject) => {
+    if (!callerSignal) return;
+    const onAbort = () => {
+      const reason = callerSignal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+      controller.abort(reason);
+      reject(reason);
+    };
+    callerSignal.addEventListener("abort", onAbort, { once: true });
+    removeCallerAbort = () => callerSignal.removeEventListener("abort", onAbort);
+    if (callerSignal.aborted) onAbort();
+  });
+  try {
+    return await Promise.race([operation, deadline, callerAbort]);
+  } catch (error) {
+    if (timedOut) throw timeoutError;
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    removeCallerAbort();
+  }
+}
 
 function findJournalWithinTransaction(model, filter, session) {
   const query = model.findOne(filter);
@@ -89,7 +132,9 @@ export async function appendShadowFinanceJournal(input, dependencies) {
     "tenantScope", "actorId", "journalId", "idempotencyKey", "effectiveAt",
     "currency", "lines", "sourceType", "sourceId",
   ], "FMP_JOURNAL_APPEND_INPUT_INVALID");
-  const deps = snapshot(dependencies, DEPENDENCY_KEYS, DEPENDENCY_KEYS, "FMP_JOURNAL_APPEND_DEPENDENCIES_INVALID");
+  const deps = snapshot(dependencies, DEPENDENCY_KEYS,
+    DEPENDENCY_KEYS.filter(key => key !== "verifierTimeoutMs"),
+    "FMP_JOURNAL_APPEND_DEPENDENCIES_INVALID");
 
   if (typeof args.actorId !== "string" || !/^[a-fA-F0-9]{24}$/.test(args.actorId) ||
       typeof args.journalId !== "string" || !IDENTIFIER.test(args.journalId) ||
@@ -99,9 +144,15 @@ export async function appendShadowFinanceJournal(input, dependencies) {
       typeof deps.FinanceJournal?.findOne !== "function" ||
       typeof deps.FinanceJournal?.prototype?.save !== "function" ||
       typeof deps.authorizeJournalPosting !== "function" ||
-      typeof deps.assertPeriodOpen !== "function") {
+      typeof deps.assertPeriodOpen !== "function" ||
+      (args.signal !== undefined && !(args.signal instanceof AbortSignal)) ||
+      (deps.verifierTimeoutMs !== undefined &&
+        (!Number.isSafeInteger(deps.verifierTimeoutMs) || deps.verifierTimeoutMs < 1 ||
+          deps.verifierTimeoutMs > MAX_VERIFIER_TIMEOUT_MS))) {
     throw new TypeError("FMP_JOURNAL_APPEND_ARGUMENTS_INVALID");
   }
+  throwIfAborted(args.signal);
+  const verifierTimeoutMs = deps.verifierTimeoutMs ?? DEFAULT_VERIFIER_TIMEOUT_MS;
 
   const effectiveAt = canonicalTimestamp(args.effectiveAt);
   const journal = assertBalancedJournal({
@@ -154,20 +205,26 @@ export async function appendShadowFinanceJournal(input, dependencies) {
       outcome: "appended_or_replayed",
     },
     notifications: [],
-    mutate: async ({ session, tenantId, actorId }) => {
-      const authorized = await deps.authorizeJournalPosting({
+    signal: args.signal,
+    mutate: async ({ session, tenantId, actorId, signal }) => {
+      throwIfAborted(signal);
+      const authorized = await runVerifierWithDeadline(deps.authorizeJournalPosting, {
         session, tenantId, actorId, sourceType: args.sourceType, sourceId: args.sourceId,
-      });
+      }, verifierTimeoutMs, signal);
+      throwIfAborted(signal);
       if (authorized !== true) throw new Error("FMP_JOURNAL_NOT_AUTHORIZED");
-      const periodOpen = await deps.assertPeriodOpen({
+      const periodOpen = await runVerifierWithDeadline(deps.assertPeriodOpen, {
         session, tenantId, currency: journal.currency, effectiveAt: new Date(effectiveAt),
-      });
+      }, verifierTimeoutMs, signal);
+      throwIfAborted(signal);
       if (periodOpen !== true) throw new Error("FMP_ACCOUNTING_PERIOD_CLOSED");
 
+      throwIfAborted(signal);
       const existing = await findJournalWithinTransaction(deps.FinanceJournal, {
         tenantId,
         idempotencyKey: args.idempotencyKey,
       }, session);
+      throwIfAborted(signal);
 
       if (existing) {
         if (existing.payloadHash !== payloadHash) {
@@ -187,12 +244,14 @@ export async function appendShadowFinanceJournal(input, dependencies) {
           tenantId,
           reversalOfJournalId: args.reversalOfJournalId,
         }, session);
+        throwIfAborted(signal);
         if (priorReversal) throw new Error("FMP_JOURNAL_ALREADY_REVERSED");
 
         const originalDocument = await findJournalWithinTransaction(deps.FinanceJournal, {
           tenantId,
           journalId: args.reversalOfJournalId,
         }, session);
+        throwIfAborted(signal);
         if (!originalDocument) throw new Error("FMP_JOURNAL_REVERSAL_ORIGINAL_NOT_FOUND");
         const original = assertBalancedJournal({
           journalId: originalDocument.journalId,
@@ -217,6 +276,7 @@ export async function appendShadowFinanceJournal(input, dependencies) {
         }
       }
 
+      throwIfAborted(signal);
       const document = new deps.FinanceJournal({
         tenantId,
         journalId: journal.journalId,
@@ -235,6 +295,7 @@ export async function appendShadowFinanceJournal(input, dependencies) {
         } : {}),
       });
       await document.save({ session });
+      throwIfAborted(signal);
       return Object.freeze({
         journalId: journal.journalId,
         payloadHash,

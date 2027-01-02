@@ -121,6 +121,71 @@ function harness(seed = [], { commitFailure = false } = {}) {
   return { dependencies, journals, audits, notifications, sessionEvents, queryBounds };
 }
 
+test("rejects a pre-aborted append request before acquiring a session", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected before append");
+  controller.abort(abortError);
+  await assert.rejects(() => appendShadowFinanceJournal(input({ signal: controller.signal }), h.dependencies),
+    error => error === abortError);
+  assert.deepEqual(h.sessionEvents, []);
+});
+
+test("rejects malformed caller signals and invalid verifier deadlines before acquiring a session", async () => {
+  const h = harness();
+  await assert.rejects(() => appendShadowFinanceJournal(input({ signal: { aborted: false } }), h.dependencies),
+    /FMP_JOURNAL_APPEND_ARGUMENTS_INVALID/);
+  for (const verifierTimeoutMs of [0, -1, 30_001, 1.5, "1000"]) {
+    const candidate = harness();
+    candidate.dependencies.verifierTimeoutMs = verifierTimeoutMs;
+    await assert.rejects(() => appendShadowFinanceJournal(input(), candidate.dependencies),
+      /FMP_JOURNAL_APPEND_ARGUMENTS_INVALID/);
+    assert.deepEqual(candidate.sessionEvents, []);
+  }
+  assert.deepEqual(h.sessionEvents, []);
+});
+
+test("caller cancellation during authorization aborts before period or journal lookup", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected during journal authorization");
+  let started;
+  const waiting = new Promise(resolve => { started = resolve; });
+  h.dependencies.authorizeJournalPosting = ({ signal }) => {
+    started();
+    return new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    });
+  };
+  const pending = appendShadowFinanceJournal(input({ signal: controller.signal }), h.dependencies);
+  await waiting;
+  controller.abort(abortError);
+  await assert.rejects(pending, error => error === abortError);
+  assert.deepEqual(h.queryBounds, []);
+  assert.equal(h.journals.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.deepEqual(h.sessionEvents, ["begin", "abort", "end"]);
+});
+
+test("verifier deadline aborts its cooperative signal and rolls back before journal lookup", async () => {
+  const h = harness();
+  h.dependencies.verifierTimeoutMs = 5;
+  let verifierSignal;
+  h.dependencies.authorizeJournalPosting = ({ signal }) => {
+    verifierSignal = signal;
+    return new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    });
+  };
+  await assert.rejects(() => appendShadowFinanceJournal(input(), h.dependencies),
+    /FMP_JOURNAL_VERIFIER_TIMEOUT/);
+  assert.equal(verifierSignal.aborted, true);
+  assert.deepEqual(h.queryBounds, []);
+  assert.equal(h.journals.length, 0);
+  assert.equal(h.audits.length, 0);
+  assert.deepEqual(h.sessionEvents, ["begin", "abort", "end"]);
+});
+
 test("appends a balanced immutable shadow journal and audit event transactionally", async () => {
   const h = harness();
   const result = await appendShadowFinanceJournal(input(), h.dependencies);
