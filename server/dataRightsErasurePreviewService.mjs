@@ -7,6 +7,31 @@ const MAX_CATEGORIES = 64;
 const MAX_HOLDS = 100;
 const MAX_BLOCKERS = 100;
 const ERASURE_PREVIEW_QUERY_MAX_TIME_MS = 10_000;
+const ERASURE_PREVIEW_INVENTORY_TIMEOUT_MS = 10_000;
+const ERASURE_PREVIEW_INVENTORY_TIMEOUT_MAX_MS = 30_000;
+
+async function collectInventoryWithDeadline(collector, context, timeoutMs) {
+  const controller = new AbortController();
+  const timeoutError = new Error("ERASURE_PREVIEW_INVENTORY_TIMEOUT");
+  let timedOut = false;
+  let timer;
+  const operation = Promise.resolve().then(() => collector({ ...context, signal: controller.signal }));
+  const deadline = new Promise((resolve, reject) => {
+    timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort(timeoutError);
+      reject(timeoutError);
+    }, timeoutMs);
+  });
+  try {
+    return await Promise.race([operation, deadline]);
+  } catch (error) {
+    if (timedOut) throw timeoutError;
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 function snapshotRecord(value, allowed, code, required = allowed) {
   try {
@@ -104,7 +129,7 @@ export async function createErasurePreview(input, dependencies) {
       typeof deps.ErasureLegalHold?.find !== "function" ||
       typeof deps.ErasurePlan?.create !== "function" ||
       typeof deps.authorizeErasurePreview !== "function" ||
-      typeof deps.collectErasureInventory !== "function") {
+      typeof deps.collectErasureInventory !== "function" ||\n      (deps.inventoryTimeoutMs !== undefined &&\n        (!Number.isSafeInteger(deps.inventoryTimeoutMs) || deps.inventoryTimeoutMs < 1 ||\n          deps.inventoryTimeoutMs > ERASURE_PREVIEW_INVENTORY_TIMEOUT_MAX_MS))) {
     throw new TypeError("ERASURE_PREVIEW_ARGUMENTS_INVALID");
   }
   const now = canonicalDate(args.now);
@@ -144,7 +169,7 @@ export async function createErasurePreview(input, dependencies) {
       if (authorized !== true) throw new Error("ERASURE_PREVIEW_ACTOR_NOT_AUTHORIZED");
 
       const inventory = snapshotRecord(
-        await deps.collectErasureInventory({ session, tenantId, subjectAccountId, requestId: args.requestId }),
+        await collectInventoryWithDeadline(deps.collectErasureInventory,\n          { session, tenantId, subjectAccountId, requestId: args.requestId },\n          deps.inventoryTimeoutMs ?? ERASURE_PREVIEW_INVENTORY_TIMEOUT_MS),
         ["categories", "complete", "blockers", "inventoryVersion"],
         "ERASURE_PREVIEW_INVENTORY_INVALID");
       if (typeof inventory.complete !== "boolean") throw new TypeError("ERASURE_PREVIEW_INVENTORY_INVALID");
