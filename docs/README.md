@@ -139,3 +139,7 @@ The portal is a discovery and presentation layer; it does not move or rename the
 ## Accessibility
 
 Semantic landmarks, labelled controls, keyboard-operable buttons, Escape-key dismissal, live search result counts, visible focus states, reduced-motion support and responsive navigation are included. Print layout is provided by the `@media print` stylesheet.
+
+## Current corpus scan note
+
+Round875 is the latest automated corpus-integrity checkpoint; semantic, legal and privacy review of historical material continues in separately tracked batches.
