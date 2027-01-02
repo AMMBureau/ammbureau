@@ -1,3 +1,13 @@
+## Round872 current-main and ACC responsiveness addendum — 2 January 2027
+
+Canonical `main` is `0f409f26bb4b8f6c0df2119a315a7460fed774e6`. PR #1213 merged the ACC evidence-verifier deadline and AbortSignal propagation at `6f5ea4696f5db7b015edac08be9cca58da031768`. Exact-head tenant query safety, frontend build/tests and recovery governance passed; post-merge tenant query safety, frontend build/tests and recovery governance passed (runs 53274806053, 53274805961 and 53274805940). PR #1212 merged Round871 documentation reconciliation at `0f409f26bb4b8f6c0df2119a315a7460fed774e6`. Its exact-head corpus scan reported 759 text files, 733/733 catalogue coverage, 1,050 local links, zero unresolved links and zero secret-pattern findings; 24 public pages and four official destinations were validated. Canonical-main documentation integrity passed (run 53274841268); main recovery governance was still running at this checkpoint.
+
+The recursive tree contains 1,239 entries: 759 docs paths, 218 server paths and 88 frontend paths. ACC remains a partial foundation; live funding, receipts, entitlements, ledger posting and payouts remain disabled. Full frontend/browser/runtime acceptance, all 97 requirement evidence bundles and historical semantic/legal/privacy review remain open.
+
+See [Round872](./ROUND872_ACC_EVIDENCE_VERIFIER_RESPONSIVENESS_2027-01-02.md).
+
+---
+
 ## Round871 current-main reconciliation addendum — 2 January 2027
 
 Canonical `main` is now `fd40fea58a595fcad9f00afe67eab10075197beb`, after the Round870 responsive transition acceptance. Exact-main documentation integrity (run 53274341441) and recovery governance (run 53274341482) passed. The recursive tree has 1,238 entries and 758 docs paths. The current searchable catalogue contains 732 eligible entries before the Round871 report; the report/index/README/implementation-ledger update brings the catalogue to 733 entries. PR-head CI passed with 759 text files scanned, 733/733 catalogue coverage, 1,050 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official destinations validated.
