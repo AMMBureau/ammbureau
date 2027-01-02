@@ -37,13 +37,21 @@ PR #1206 merged at `576655dc16a6e59c8c6e8811e19f9efa9b79c7cf`. The Help & suppor
 
 This is a focused preview-shell interaction correction, not browser/device geometry or complete authenticated frontend acceptance.
 
-## 4. Frontend and backend responsiveness boundary
+## 4. Frontend mobile-to-desktop transition
+
+PR #1209 merged at `904c89b7a860484be5e01b702c96a4f60ea72ce2`. When the viewport crossed above the 760px mobile breakpoint while the navigation drawer was open, the mobile React state previously remained active after the CSS hid the scrim and mobile menu affordance. This left desktop main content inert/aria-hidden and retained the mobile focus trap and document/body overflow lock.
+
+The app now clears mobile drawer state on resize above 760px and removes the resize listener on unmount. Regression contracts were added to both responsive test suites. Exact-head frontend build/typecheck/tests, navigation tests, tenant/privacy contracts and recovery governance passed. Canonical-main post-merge frontend build/tests and all recovery governance checks passed.
+
+This fixes the source-identified responsive state transition. It does not replace browser/device viewport, keyboard/screen-reader/zoom or authenticated journey acceptance.
+
+## 5. Frontend and backend responsiveness boundary
 
 The current frontend remains an interactive preview shell. Its mobile drawer, safe-area, country-list and source-level responsive regressions have targeted fixes, but real browser geometry, device emulation, accessibility/zoom and authenticated API journeys are not yet accepted. The complete recovered Round23 application is not integrated as the canonical product.
 
 The backend contains selected tenant-scoped models, policies, transaction-backed services and bounded query/worker operations. It is not a verified complete server bootstrap, route graph or production runtime. Query deadlines and unit tests do not establish p50/p95/p99 latency, MongoDB pool saturation, replica-set concurrency or live provider behavior.
 
-## 5. Parallel programme still open
+## 6. Parallel programme still open
 
 Continue in parallel:
 - Complete frontend recovery, authenticated API integration, browser/device E2E and accessibility.
@@ -55,7 +63,7 @@ Continue in parallel:
 - Autonomous agent/Telegram integration and historical source/archive recovery.
 - Full semantic, legal and privacy review of historical documentation and mapping of all 97 requirements to source and acceptance evidence.
 
-## 6. Documentation and release status
+## 7. Documentation and release status
 
 The Round869 PR-head whole-corpus integrity scan passed:
 - **758** text files scanned.
