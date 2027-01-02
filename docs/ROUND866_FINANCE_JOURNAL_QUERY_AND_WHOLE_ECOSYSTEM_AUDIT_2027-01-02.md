@@ -35,7 +35,7 @@ A fresh recursive `main` tree inventory at the merge commit contains **754 files
 - 2 CSV files
 - 1 patch file
 
-The preceding Round865 documentation-integrity scan recorded **728/728 catalogue entries**, **1,038 local links checked**, **zero unresolved local links** and **zero secret-pattern findings**. Those are automated inventory, link and pattern-scan results; they are not proof that every statement in every historical report is factually current, legally correct, or semantically consistent.
+The preceding Round865 documentation-integrity scan recorded **728/728 catalogue entries**, **1,038 local links checked**, **zero unresolved local links** and **zero secret-pattern findings**. After Round866's catalogue and README corrections, the Round866 PR-head scan covered **755 text files**, validated **729/729 catalogue entries**, checked **1,040 local links**, found **zero unresolved local links** and **zero secret-pattern findings**. It also validated 24 public pages and four official-link destinations. Those are automated inventory, link and pattern-scan results; they are not proof that every statement in every historical report is factually current, legally correct, or semantically consistent.
 
 The Round865 documentation-library opening section contained stale metrics (753 files / 727 catalogue entries). This closeout corrects that entry to the Round865 scan's recorded 754 files / 728 catalogue entries / 1,038 links.
 
