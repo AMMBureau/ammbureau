@@ -373,9 +373,16 @@ test("rejects oversized streamed JSON responses before buffering the complete bo
       ok: true,
       headers: { get: () => "application/json" },
       body: new ReadableStream({
-        start(controller) {
-          controller.enqueue(bytes.slice(0, 900_000));
-          controller.enqueue(bytes.slice(900_000));
+        pull(controller) {
+          if (!this.sentFirst) {
+            this.sentFirst = true;
+            controller.enqueue(bytes.slice(0, 900_000));
+          } else if (!this.sentSecond) {
+            this.sentSecond = true;
+            controller.enqueue(bytes.slice(900_000));
+          } else {
+            controller.close();
+          }
         },
         cancel() { cancelled = true; },
       }),
