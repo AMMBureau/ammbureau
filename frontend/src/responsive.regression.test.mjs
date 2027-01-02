@@ -67,3 +67,11 @@ test("expanded country results remain bounded and independently scrollable in sh
   const landscape = css.slice(css.lastIndexOf("@media (orientation:landscape) and (max-height:520px)"));
   assert.match(landscape, /\.country-list\.expanded\{max-height:min\(45dvh,280px\);overflow-y:auto;overscroll-behavior:contain\}/);
 });
+
+
+test("resizing an open mobile drawer to desktop width closes the modal state", () => {
+  assert.match(app, /const closeDrawerAtDesktopWidth=\(\)=>\{/);
+  assert.match(app, /if\(window\.innerWidth>760\) setMobile\(false\)/);
+  assert.match(app, /window\.addEventListener\("resize",closeDrawerAtDesktopWidth\)/);
+  assert.match(app, /window\.removeEventListener\("resize",closeDrawerAtDesktopWidth\)/);
+});

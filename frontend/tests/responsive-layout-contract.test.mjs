@@ -87,3 +87,10 @@ test("short landscape constrains both compact and expanded country result lists"
 test("mobile help-centre navigation closes the drawer after selecting the destination", () => {
   assert.match(app, /onClick=\{\(\)=>\{setArea\("Help & support"\);setMobile\(false\)\}\}/);
 });
+
+
+test("desktop breakpoint clears mobile drawer modal state after viewport resize", () => {
+  assert.match(app, /if\(window\.innerWidth>760\) setMobile\(false\)/);
+  assert.match(app, /window\.addEventListener\("resize",closeDrawerAtDesktopWidth\)/);
+  assert.match(app, /window\.removeEventListener\("resize",closeDrawerAtDesktopWidth\)/);
+});
