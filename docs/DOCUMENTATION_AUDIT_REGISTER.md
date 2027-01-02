@@ -1,3 +1,15 @@
+## Round874 ACC caller-cancellation and semantic documentation addendum — 2 January 2027
+
+Canonical `main` is `e03bc6a08ac70e7b5ab0b991d4ac7a6595c3887f`. PR #1218 adds optional caller cancellation to the ACC evidence verifier; exact-head tenant-query safety, frontend build/tests and recovery governance passed. The change cancels the verifier and prevents a new reconciliation decision from being persisted after cancellation. It does not bound the entire MongoDB transaction, audit/outbox persistence or commit lifecycle.
+
+The focused semantic batch reviewed the current README/docs entry points, global ecosystem register, 97-requirement traceability register and FMP five-component gap audit. The 97 requirements remain UNVERIFIED — NOT ACCEPTED; CP/ACC/AROC remain partial/incomplete, AROCC synthetic-only and ADW readiness-policy-only. The main branch is currently unprotected. The Round874 report adds one file; the post-index catalogue count is expected to be 736 and must be confirmed by docs-integrity CI.
+
+This batch is not a full human semantic/legal/privacy review of every historical document or archive member. Production remains NO-GO.
+
+See [Round874](./ROUND874_ACC_CALLER_CANCELLATION_AND_SEMANTIC_DOC_AUDIT_2027-01-02.md).
+
+---
+
 ## Round873 responsive focus restoration and current-main addendum — 2 January 2027
 
 Canonical `main` is `0298a1a661db1cb0633520e782ae203bfc7ef4c3`. PR #1216 fixes focus restoration after the mobile navigation drawer closes across the 760px desktop breakpoint: focus returns to the menu trigger only when it is visible, otherwise to the main content landmark. Responsive, accessibility and mobile-navigation source contracts now assert both branches. Exact-head frontend build/tests passed with 1,291/1,291 tests; navigation and recovery checks passed. Canonical-main frontend build/tests and recovery governance passed.

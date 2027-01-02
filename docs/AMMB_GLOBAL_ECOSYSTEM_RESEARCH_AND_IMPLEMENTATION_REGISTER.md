@@ -353,3 +353,10 @@ A commercial market-research publisher estimates the global online-dating market
 ## Round610 continuation — 25 December 2026
 
 The latest checkpoint is [Round610](./ROUND610_WHOLE_ECOSYSTEM_GLOBAL_RESEARCH_AND_AUTONOMOUS_REMEDIATION_2026-12-25.md). It preserves the 18-domain research and 16-track delivery baseline, records the latest observed PR #609 lifecycle `$rename` hardening and successful post-merge recovery-governance, tenant-query-safety and frontend build/test workflows, and reaffirms that focused source/CI evidence is not end-to-end acceptance. All 97 requirements remain UNVERIFIED — NOT ACCEPTED; production remains NO-GO.
+
+
+## Round874 continuation — 2 January 2027
+
+The current canonical checkpoint is [Round874](./ROUND874_ACC_CALLER_CANCELLATION_AND_SEMANTIC_DOC_AUDIT_2027-01-02.md), at main `e03bc6a08ac70e7b5ab0b991d4ac7a6595c3887f`. PR #1218 adds caller-cancellable ACC statement-evidence verification with passing tenant-query-safety, frontend build/test and recovery-governance checks. This is a bounded verifier improvement, not a complete ACC funds lifecycle or end-to-end database transaction deadline.
+
+Continue the ecosystem workstreams in parallel across frontend recovery/accessibility, backend runtime/deadlines, CP/ACC/AROC/AROCC/ADW, MAC/MAD, Developer Platform, WordPress/WooCommerce, privacy and cross-border enforcement, agent/Telegram, historical recovery and semantic documentation review. All 97 security requirements remain UNVERIFIED — NOT ACCEPTED; main branch protection remains disabled; production remains NO-GO.
