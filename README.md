@@ -1,6 +1,6 @@
 ## Round869 — bounded backend inventory operation and parallel programme — 2 January 2027
 
-Canonical `main` is at `576655dc16a6e59c8c6e8811e19f9efa9b79c7cf`.
+Round869 implementation baseline includes PR #1206 at `576655dc16a6e59c8c6e8811e19f9efa9b79c7cf`; the subsequent documentation-only closeout is PR #1207 at `5350f48dec659e589e503b9f4925692cf5284924`.
 
 - PR #1202 bounds trusted erasure inventory collection with a 10-second default, server-side 1–30-second configuration and AbortSignal cancellation. Timeout aborts the preview transaction before plan/audit persistence.
 - PR #1204 bounds all five FMP agreement authorization/governance/signature/evidence/activation verifier stages with a 10-second default per operation, server-side 1–30-second configuration and AbortSignal cancellation. Timeouts abort before agreement CAS/audit success.
