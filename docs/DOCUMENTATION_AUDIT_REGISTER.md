@@ -389,3 +389,18 @@ The Round888 report cross-checks the implementation status, FMP gap register and
 PR #1256 merged caller cancellation through the FMP agreement lifecycle. The service validates a native AbortSignal before session acquisition, propagates it to verifier stages, and checks cancellation after verifiers, the bounded agreement lookup and compare-and-set. Regression coverage verifies pre-abort, malformed signal, cancellation during authorization, after lookup and during CAS rollback. Exact-head FMP policy tests passed 141/141; frontend, tenant/privacy, recovery and all canonical-main post-merge checks passed.
 
 This remains cooperative service-level cancellation. In-flight MongoDB commands are bounded but not forcibly interrupted, and a non-cooperative read-only verifier may continue after request rejection. No full ingress-to-response deadline, live replica-set acceptance, legal approval or end-to-end latency measurement is established. Agreement signing, contribution acceptance, ledger posting, entitlements and payouts remain disabled/incomplete. See [Round889](./ROUND889_FMP_AGREEMENT_LIFECYCLE_CALLER_CANCELLATION_2027-01-02.md).
+
+
+### Round820 corpus scan rerun — exact PR-head evidence (30 December 2026)
+
+On exact branch head `dff9842a84e1e5edb8d931a274a46f468d6a5a53`, the documentation-integrity workflow completed successfully:
+
+- Text files scanned: **711**.
+- High-confidence credential-pattern findings: **0**.
+- Local Markdown/HTML link candidates checked: **959**.
+- Unresolved local links: **0**.
+- Catalogue entries / eligible repository documents / unique paths: **685 / 685 / 685**, with no validator errors.
+
+The first-run seven warnings were triaged. Two documentation links incorrectly prefixed a repository-relative path with `docs/`; these were corrected. The Round186 checksum link used an obsolete filename and was corrected to the actual rebuilt ZIP checksum artifact. The Round412 research report was described as a historical reference when that file was absent from the Round820 tree. The portal's dynamic `$2` replacement token was excluded as a non-path placeholder, and embedded relative references in historical `.patch` artifacts were no longer treated as live repository links. The scanner's local-link counter was corrected to count all repository-relative candidates, not only unresolved paths.
+
+This is historical Round820 integrity evidence, superseded in scope/count by Round889's current-main corpus scan. It is not proof that no secret of any form exists or that the content of all documents is accurate. The semantic reconciliation of every numbered Round report/manifest and every recovery archive member remains open.
