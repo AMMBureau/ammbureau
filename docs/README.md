@@ -3,7 +3,7 @@
 ## Latest Round866 update
 
 - Round866 records PR #1194 merged at `f6d1f45400330fcfc3fbe94d918dd393b29b94aa`: the tenant-scoped shadow finance journal replay lookup now projects four fields, retains the 10-second deadline and transaction session, uses lean execution, and fails closed if query capabilities are missing. Exact-head and post-merge frontend, tenant-query, FMP and recovery workflows passed. This is not a measured latency claim or live financial activation.
-- The live documentation tree contains 754 files (713 Markdown, 26 HTML, 12 JSON, 2 CSV and 1 patch). Round865's integrity scan recorded 728/728 catalogue entries, 1,038 local links, zero unresolved links and zero secret-pattern findings. Round866 corrects the stale 753/727 metrics in the prior library opening section. See [Round866](./ROUND866_FINANCE_JOURNAL_QUERY_AND_WHOLE_ECOSYSTEM_AUDIT_2027-01-02.md).
+- The live documentation tree contains 755 files (714 Markdown, 26 HTML, 12 JSON, 2 CSV and 1 patch), including this report. Round866's PR-head integrity scan validated 729/729 catalogue entries, 1,040 local links, zero unresolved links and zero secret-pattern findings; it also validated 24 public pages and four official-link destinations. Round866 corrects the stale 753/727 metrics in the prior library opening section. See [Round866](./ROUND866_FINANCE_JOURNAL_QUERY_AND_WHOLE_ECOSYSTEM_AUDIT_2027-01-02.md).
 
 ## Latest Round864 update
 
