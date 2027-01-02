@@ -1,5 +1,11 @@
 # AMMB Documentation Library
 
+## Latest Round871 update
+
+- Round871 reconciles canonical main `fd40fea58a595fcad9f00afe67eab10075197beb`, the exact-main passing documentation-integrity and recovery-governance workflows, the 1,238-entry tree/758 docs-path inventory, and a high-impact semantic batch. It corrects the implementation-ledger opening, supersedes the older Round869 source baseline, and preserves the incomplete FMP, 97-requirement, historical-recovery and production gates.
+
+## Previous Round870 update
+
 ## Latest Round870 update
 
 - PR #1209 fixes the mobile-to-desktop drawer transition: crossing above 760px now clears mobile modal state, releases the focus trap and restores document/body scrolling. Exact-head frontend build/tests, navigation tests, tenant/privacy and recovery checks passed; canonical-main frontend and recovery checks passed. Browser/device acceptance remains open. See [Round869](./ROUND869_ERASURE_INVENTORY_DEADLINE_AND_PARALLEL_ENGINEERING_2027-01-02.md).
