@@ -82,3 +82,10 @@ test("closing the mobile drawer restores focus to a visible trigger or the main 
   assert.match(app, /if\(trigger&&trigger\.getClientRects\(\)\.length>0\) trigger\.focus\(\)/);
   assert.match(app, /document\.getElementById\("main-content"\)\?\.focus\(\)/);
 });
+
+
+test("dynamic viewport sizing keeps the app and mobile drawer aligned with visible browser viewport", () => {
+  assert.match(css, /@supports \(height:100dvh\)\{\s*\.app\{min-height:100dvh\}\s*@media\(max-width:760px\)\{\.sidebar\{height:100dvh;max-height:100dvh\}\}\s*\}/);
+  assert.ok(css.indexOf("@supports (height:100dvh)") > css.indexOf(".sidebar{min-height:0}"));
+  assert.match(css, /\.sidebar\{position:fixed;inset:0 auto 0 0/);
+});
