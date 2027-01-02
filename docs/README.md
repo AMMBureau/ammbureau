@@ -1,5 +1,11 @@
 # AMMB Documentation Library
 
+## Latest Round870 update
+
+- Round870 records the verified canonical-main merge of PR #1209, successful post-merge frontend build/tests and recovery governance, the 1,238-entry recursive tree/758 docs-path inventory, and the Round869 automated corpus baseline. It corrects the implementation-ledger opening status with current evidence and preserves the distinction between automated integrity checks and full historical semantic review. Responsive browser/device, authenticated runtime, complete FMP, privacy, recovery and production gates remain open.
+
+## Previous Round869 update
+
 ## Latest Round869 update
 
 - Round869 records PR #1202 (erasure-inventory deadline), PR #1204 (FMP agreement verifier deadlines) and PR #1206 (mobile Help & support drawer dismissal). The backend services use a default 10-second per-operation deadline, bounded 1–30-second server-side configuration and AbortSignal cancellation. Exact-head and canonical-main post-merge audit/data-rights, FMP policy, frontend, tenant/privacy and recovery checks passed. The mobile navigation regression and frontend/recovery post-merge checks also passed. Trusted adapters must honor cancellation; live replica-set, production adapter, browser/device and entitlement acceptance remain open. Round869 whole-corpus integrity passed: 758 files scanned, 732/732 catalogue entries, 1,046 local links, zero unresolved links, zero secret-pattern findings, 24 public pages and four official-link destinations. See [Round869](./ROUND869_ERASURE_INVENTORY_DEADLINE_AND_PARALLEL_ENGINEERING_2027-01-02.md).
@@ -78,7 +84,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **732** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **733** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - Per-file byte sizes are maintained in the searchable catalogue; this aggregate is intentionally omitted until recomputed from the complete current corpus.
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
