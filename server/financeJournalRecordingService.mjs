@@ -5,13 +5,14 @@ import { commitTenantMutation } from "./tenantMutationTransaction.mjs";
 const OBJECT_ID = /^[a-fA-F0-9]{24}$/;
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const IDEMPOTENCY = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,179}$/;
-function snapshotRecord(value, allowed, code) {
+function snapshotRecord(value, allowed, code, optional = []) {
   try {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error();
     const proto = Object.getPrototypeOf(value);
     if (proto !== Object.prototype && proto !== null) throw new Error();
     const keys = Reflect.ownKeys(value);
-    if (keys.length !== allowed.length || keys.some((key) => typeof key !== "string" || !allowed.includes(key))) throw new Error();
+    if (keys.some((key) => typeof key !== "string" || !allowed.includes(key)) ||
+        allowed.some((key) => !optional.includes(key) && !keys.includes(key))) throw new Error();
     const output = Object.create(null);
     for (const key of keys) {
       const descriptor = Object.getOwnPropertyDescriptor(value, key);
@@ -21,6 +22,54 @@ function snapshotRecord(value, allowed, code) {
     return output;
   } catch { throw new TypeError(code); }
 }
+const DEFAULT_VERIFIER_TIMEOUT_MS = 10_000;
+const MAX_VERIFIER_TIMEOUT_MS = 30_000;
+
+function throwIfAborted(signal) {
+  if (signal?.aborted) {
+    throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+  }
+}
+
+async function runVerifierWithDeadline(verifier, context, timeoutMs, callerSignal) {
+  const controller = new AbortController();
+  const timeoutError = new Error("FMP_JOURNAL_VERIFIER_TIMEOUT");
+  let timedOut = false;
+  let timer;
+  let removeCallerAbort = () => {};
+  if (callerSignal?.aborted) {
+    throw callerSignal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+  }
+  const operation = Promise.resolve().then(() => verifier({ ...context, signal: controller.signal }));
+  const deadline = new Promise((resolve, reject) => {
+    timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort(timeoutError);
+      reject(timeoutError);
+    }, timeoutMs);
+  });
+  const callerAbort = new Promise((resolve, reject) => {
+    if (!callerSignal) return;
+    const onAbort = () => {
+      const reason = callerSignal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+      controller.abort(reason);
+      reject(reason);
+    };
+    callerSignal.addEventListener("abort", onAbort, { once: true });
+    removeCallerAbort = () => callerSignal.removeEventListener("abort", onAbort);
+    if (callerSignal.aborted) onAbort();
+  });
+  try {
+    return await Promise.race([operation, deadline, callerAbort]);
+  } catch (error) {
+    if (timedOut) throw timeoutError;
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    removeCallerAbort();
+  }
+}
+
 function canonicalDate(value) {
   if (typeof value !== "string") throw new TypeError("FMP_JOURNAL_EFFECTIVE_AT_INVALID");
   const milliseconds = Date.parse(value);
@@ -38,12 +87,12 @@ function canonicalDate(value) {
 export async function recordShadowFinanceJournal(input, dependencies) {
   const args = snapshotRecord(input, [
     "tenantScope", "actorId", "journalId", "idempotencyKey", "currency",
-    "lines", "sourceType", "sourceId", "effectiveAt",
-  ], "FMP_JOURNAL_RECORD_INPUT_INVALID");
+    "lines", "sourceType", "sourceId", "effectiveAt", "signal",
+  ], "FMP_JOURNAL_RECORD_INPUT_INVALID", ["signal"]);
   const deps = snapshotRecord(dependencies, [
     "connection", "runWithTenant", "AuditLog", "NotificationOutbox",
-    "FinanceJournal", "authorizeJournalPosting", "assertPeriodOpen",
-  ], "FMP_JOURNAL_RECORD_DEPENDENCIES_INVALID");
+    "FinanceJournal", "authorizeJournalPosting", "assertPeriodOpen", "verifierTimeoutMs",
+  ], "FMP_JOURNAL_RECORD_DEPENDENCIES_INVALID", ["verifierTimeoutMs"]);
   if (typeof args.actorId !== "string" || !OBJECT_ID.test(args.actorId) ||
       typeof args.journalId !== "string" || !IDENTIFIER.test(args.journalId) ||
       typeof args.idempotencyKey !== "string" || !IDEMPOTENCY.test(args.idempotencyKey) ||
@@ -52,9 +101,15 @@ export async function recordShadowFinanceJournal(input, dependencies) {
       !deps.FinanceJournal || typeof deps.FinanceJournal.findOne !== "function" ||
       typeof deps.FinanceJournal.create !== "function" ||
       typeof deps.authorizeJournalPosting !== "function" ||
-      typeof deps.assertPeriodOpen !== "function") {
+      typeof deps.assertPeriodOpen !== "function" ||
+      (args.signal !== undefined && !(typeof AbortSignal !== "undefined" && args.signal instanceof AbortSignal)) ||
+      (deps.verifierTimeoutMs !== undefined &&
+        (!Number.isSafeInteger(deps.verifierTimeoutMs) || deps.verifierTimeoutMs < 1 ||
+          deps.verifierTimeoutMs > MAX_VERIFIER_TIMEOUT_MS))) {
     throw new TypeError("FMP_JOURNAL_RECORD_ARGUMENTS_INVALID");
   }
+  throwIfAborted(args.signal);
+  const verifierTimeoutMs = deps.verifierTimeoutMs ?? DEFAULT_VERIFIER_TIMEOUT_MS;
   const effectiveAt = canonicalDate(args.effectiveAt);
   const journal = assertBalancedJournal({
     journalId: args.journalId, currency: args.currency, lines: args.lines,
@@ -88,14 +143,18 @@ export async function recordShadowFinanceJournal(input, dependencies) {
       ledgerMode: "shadow",
     },
     notifications: [],
-    mutate: async ({ session, tenantId, actorId }) => {
-      const authorized = await deps.authorizeJournalPosting({
+    signal: args.signal,
+    mutate: async ({ session, tenantId, actorId, signal }) => {
+      throwIfAborted(signal);
+      const authorized = await runVerifierWithDeadline(deps.authorizeJournalPosting, {
         session, tenantId, actorId, sourceType: args.sourceType, sourceId: args.sourceId,
-      });
+      }, verifierTimeoutMs, signal);
+      throwIfAborted(signal);
       if (authorized !== true) throw new Error("FMP_JOURNAL_NOT_AUTHORIZED");
-      const periodOpen = await deps.assertPeriodOpen({
+      const periodOpen = await runVerifierWithDeadline(deps.assertPeriodOpen, {
         session, tenantId, currency: journal.currency, effectiveAt,
-      });
+      }, verifierTimeoutMs, signal);
+      throwIfAborted(signal);
       if (periodOpen !== true) throw new Error("FMP_ACCOUNTING_PERIOD_CLOSED");
       const existingQuery = deps.FinanceJournal.findOne({
         tenantId, idempotencyKey: args.idempotencyKey,
@@ -106,11 +165,13 @@ export async function recordShadowFinanceJournal(input, dependencies) {
           typeof existingQuery.lean !== "function") {
         throw new TypeError("FMP_JOURNAL_IDEMPOTENCY_QUERY_INVALID");
       }
+      throwIfAborted(signal);
       const existing = await existingQuery
         .select({ tenantId: 1, idempotencyKey: 1, payloadHash: 1, journalId: 1 })
         .maxTimeMS(10_000)
         .session(session)
         .lean();
+      throwIfAborted(signal);
       if (existing) {
         if (existing.payloadHash !== payloadHash || existing.journalId !== journal.journalId) {
           throw new Error("FMP_JOURNAL_IDEMPOTENCY_CONFLICT");
@@ -124,6 +185,7 @@ export async function recordShadowFinanceJournal(input, dependencies) {
           payoutInstructionCreated: false,
         });
       }
+      throwIfAborted(signal);
       const [created] = await deps.FinanceJournal.create([{
         ...canonical,
         payloadHash,
@@ -131,6 +193,7 @@ export async function recordShadowFinanceJournal(input, dependencies) {
         effectiveAt,
         tenantId,
       }], { session });
+      throwIfAborted(signal);
       return Object.freeze({
         journalId: created.journalId,
         duplicate: false,

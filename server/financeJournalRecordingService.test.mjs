@@ -19,9 +19,10 @@ function harness({ existing = null, authorized = true, periodOpen = true, commit
   let stored = existing;
   const session = {
     async withTransaction(callback) {
+      const before = stored;
       events.push("transaction:start");
       try { const result = await callback(); if (commitFailure) throw new Error("transaction commit failed"); events.push("transaction:commit"); return result; }
-      catch (error) { events.push("transaction:abort"); throw error; }
+      catch (error) { stored = before; events.push("transaction:abort"); throw error; }
     },
     async endSession() { events.push("session:end"); },
   };
@@ -73,7 +74,7 @@ function harness({ existing = null, authorized = true, periodOpen = true, commit
       return periodOpen;
     },
   };
-  return { deps, events, session };
+  return { deps, events, session, get stored() { return stored; } };
 }
 
 test("records balanced journal evidence as shadow-only with transactional audit", async () => {
@@ -143,6 +144,145 @@ test("rejects non-canonical dates and malformed source identifiers", async () =>
   assert.deepEqual(events, []);
 });
 
+
+test("rejects a pre-aborted shadow journal request before session acquisition", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected before journal recording");
+  controller.abort(abortError);
+  await assert.rejects(
+    () => recordShadowFinanceJournal(input({ signal: controller.signal }), h.deps),
+    error => error === abortError,
+  );
+  assert.deepEqual(h.events, []);
+});
+
+test("rejects malformed caller signals before session acquisition", async () => {
+  const h = harness();
+  await assert.rejects(
+    () => recordShadowFinanceJournal(input({ signal: { aborted: false } }), h.deps),
+    /FMP_JOURNAL_RECORD_ARGUMENTS_INVALID/,
+  );
+  assert.deepEqual(h.events, []);
+});
+
+test("caller cancellation during journal authorization aborts before period or lookup work", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected during journal authorization");
+  let markStarted;
+  const started = new Promise(resolve => { markStarted = resolve; });
+  h.deps.authorizeJournalPosting = ({ signal }) => {
+    markStarted();
+    return new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    });
+  };
+  const pending = recordShadowFinanceJournal(input({ signal: controller.signal }), h.deps);
+  await started;
+  controller.abort(abortError);
+  await assert.rejects(pending, error => error === abortError);
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.ok(!h.events.includes("period"));
+  assert.ok(!h.events.includes("journal:create"));
+  assert.equal(h.stored, null);
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("caller cancellation after period verification stops before idempotency lookup", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected after period check");
+  h.deps.assertPeriodOpen = async () => {
+    controller.abort(abortError);
+    return true;
+  };
+  await assert.rejects(
+    () => recordShadowFinanceJournal(input({ signal: controller.signal }), h.deps),
+    error => error === abortError,
+  );
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.ok(!h.events.includes("journal:create"));
+  assert.equal(h.stored, null);
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("caller cancellation after idempotency lookup stops before shadow journal creation", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected after idempotency lookup");
+  h.deps.FinanceJournal.findOne = () => ({
+    select() { return this; },
+    maxTimeMS(ms) { assert.equal(ms, 10_000); return this; },
+    session() { return this; },
+    async lean() { controller.abort(abortError); return null; },
+  });
+  await assert.rejects(
+    () => recordShadowFinanceJournal(input({ signal: controller.signal }), h.deps),
+    error => error === abortError,
+  );
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.ok(!h.events.includes("journal:create"));
+  assert.equal(h.stored, null);
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("caller cancellation during shadow journal creation rolls back and skips audit", async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const abortError = new Error("caller disconnected during shadow journal create");
+  const original = h.deps.FinanceJournal.create;
+  h.deps.FinanceJournal.create = async (...args) => {
+    const created = await original(...args);
+    controller.abort(abortError);
+    return created;
+  };
+  await assert.rejects(
+    () => recordShadowFinanceJournal(input({ signal: controller.signal }), h.deps),
+    error => error === abortError,
+  );
+  assert.ok(h.events.includes("journal:create"));
+  assert.ok(h.events.includes("transaction:abort"));
+  assert.ok(!h.events.includes("audit"));
+  assert.equal(h.stored, null);
+  assert.equal(h.events.at(-1), "session:end");
+});
+
+test("bounds authorization and accounting-period verifiers and aborts their signals on timeout", async () => {
+  for (const dependency of ["authorizeJournalPosting", "assertPeriodOpen"]) {
+    const h = harness();
+    h.deps.verifierTimeoutMs = 5;
+    let verifierSignal;
+    h.deps[dependency] = async context => {
+      verifierSignal = context.signal;
+      return new Promise((resolve, reject) => {
+        verifierSignal.addEventListener("abort", () => reject(verifierSignal.reason), { once: true });
+      });
+    };
+    await assert.rejects(
+      () => recordShadowFinanceJournal(input(), h.deps),
+      /FMP_JOURNAL_VERIFIER_TIMEOUT/,
+      dependency,
+    );
+    assert.equal(verifierSignal.aborted, true, dependency);
+    assert.ok(h.events.includes("transaction:abort"), dependency);
+    assert.ok(!h.events.includes("journal:create"), dependency);
+    assert.equal(h.stored, null, dependency);
+    assert.equal(h.events.at(-1), "session:end", dependency);
+  }
+});
+
+test("rejects invalid journal verifier deadlines before opening a session", async () => {
+  for (const verifierTimeoutMs of [0, -1, 30_001, 1.5, "1000"]) {
+    const h = harness();
+    h.deps.verifierTimeoutMs = verifierTimeoutMs;
+    await assert.rejects(
+      () => recordShadowFinanceJournal(input(), h.deps),
+      /FMP_JOURNAL_RECORD_ARGUMENTS_INVALID/,
+    );
+    assert.deepEqual(h.events, []);
+  }
+});
 
 test("fails closed when the idempotency query cannot provide a bounded projected lean read", async () => {
   const { deps } = harness();
