@@ -150,3 +150,61 @@ test("rejects an accessor on the idempotency key without executing it", async ()
   assert.deepEqual(result, { delivered: false, retryScheduled: true });
   assert.equal(getterCalled, false);
 });
+
+
+test("rejects a pre-aborted caller signal before claiming an outbox record", async () => {
+  const { deps, calls } = harness();
+  const controller = new AbortController();
+  controller.abort();
+  await assert.rejects(
+    () => dispatchNotificationOutboxEmail({ ...input, signal: controller.signal }, deps),
+    error => error?.name === "AbortError",
+  );
+  assert.deepEqual(calls, []);
+});
+
+test("caller cancellation aborts message loading and releases the claimed lease as failed", async () => {
+  const controller = new AbortController();
+  let receivedSignal;
+  const { deps, calls } = harness({
+    load: async (_args, options) => {
+      receivedSignal = options.signal;
+      return new Promise((resolve, reject) => {
+        options.signal.addEventListener("abort", () => reject(options.signal.reason), { once: true });
+        controller.abort();
+      });
+    },
+  });
+  const result = await dispatchNotificationOutboxEmail({ ...input, signal: controller.signal }, deps);
+  assert.deepEqual(result, { delivered: false, retryScheduled: true });
+  assert.equal(receivedSignal.aborted, true);
+  assert.equal(calls.some(call => call.kind === "send"), false);
+  assert.equal(calls.at(-1).command.command, "fail");
+});
+
+test("caller cancellation during provider send aborts transport and records failure", async () => {
+  const controller = new AbortController();
+  let receivedSignal;
+  const { deps, calls } = harness({
+    send: async (_payload, options) => {
+      receivedSignal = options.signal;
+      return new Promise((resolve, reject) => {
+        options.signal.addEventListener("abort", () => reject(options.signal.reason), { once: true });
+        controller.abort();
+      });
+    },
+  });
+  const result = await dispatchNotificationOutboxEmail({ ...input, signal: controller.signal }, deps);
+  assert.deepEqual(result, { delivered: false, retryScheduled: true });
+  assert.equal(receivedSignal.aborted, true);
+  assert.equal(calls.at(-1).command.command, "fail");
+});
+
+test("rejects malformed caller cancellation signals before claiming", async () => {
+  const { deps, calls } = harness();
+  await assert.rejects(
+    () => dispatchNotificationOutboxEmail({ ...input, signal: {} }, deps),
+    /OUTBOX_DISPATCH_ARGUMENTS_INVALID/,
+  );
+  assert.deepEqual(calls, []);
+});
