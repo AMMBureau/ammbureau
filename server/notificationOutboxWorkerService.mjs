@@ -45,14 +45,15 @@ function canonicalDate(value) {
 export async function transitionNotificationOutboxEmail(input, dependencies) {
   const args = snapshotRecord(input, [
     "tenantScope", "workerId", "recordId", "expectedVersion", "command",
-    "leaseToken", "errorCode", "now", "leaseMs", "maxAttempts", "baseDelayMs", "maxDelayMs",
+    "leaseToken", "errorCode", "now", "leaseMs", "maxAttempts", "baseDelayMs", "maxDelayMs", "signal",
   ], "OUTBOX_SERVICE_INPUT_INVALID", [
     "tenantScope", "workerId", "recordId", "expectedVersion", "command", "leaseToken", "now",
   ]);
   const deps = snapshotRecord(dependencies, [
     "connection", "runWithTenant", "AuditLog", "NotificationOutbox", "authorizeOutboxWorker",
   ], "OUTBOX_SERVICE_DEPENDENCIES_INVALID");
-  if (typeof args.workerId !== "string" || args.workerId.trim() !== args.workerId ||
+  if ((args.signal !== undefined && !(typeof AbortSignal !== "undefined" && args.signal instanceof AbortSignal)) ||
+      typeof args.workerId !== "string" || args.workerId.trim() !== args.workerId ||
       args.workerId.length < 1 || args.workerId.length > 128 ||
       typeof args.recordId !== "string" || !OBJECT_ID.test(args.recordId) ||
       !Number.isSafeInteger(args.expectedVersion) || args.expectedVersion < 0 ||
@@ -63,6 +64,9 @@ export async function transitionNotificationOutboxEmail(input, dependencies) {
       typeof deps.NotificationOutbox?.findOne !== "function" ||
       typeof deps.authorizeOutboxWorker !== "function") {
     throw new TypeError("OUTBOX_SERVICE_ARGUMENTS_INVALID");
+  }
+  if (args.signal?.aborted) {
+    throw args.signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
   }
   const now = canonicalDate(args.now);
   const policyOptions = Object.create(null);
@@ -79,10 +83,12 @@ export async function transitionNotificationOutboxEmail(input, dependencies) {
     targetId: args.recordId,
     metadata: { workerId: args.workerId, command: args.command, expectedVersion: args.expectedVersion },
     notifications: [],
-    mutate: async ({ session, tenantId }) => {
+    signal: args.signal,
+    mutate: async ({ session, tenantId, signal }) => {
       const authorized = await deps.authorizeOutboxWorker({
-        session, tenantId, workerId: args.workerId, command: args.command,
+        session, tenantId, workerId: args.workerId, command: args.command, signal,
       });
+      if (signal?.aborted) throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
       if (authorized !== true) throw new Error("OUTBOX_WORKER_NOT_AUTHORIZED");
       const recordQuery = deps.NotificationOutbox.findOne({
         _id: args.recordId, tenantId,

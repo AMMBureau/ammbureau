@@ -37,6 +37,35 @@ function harness({ send = async () => true, complete = true, load = async () => 
 }
 
 
+test("propagates caller cancellation into the claim transaction before any message or provider work", async () => {
+  const controller = new AbortController();
+  let claimSignal;
+  let loaded = false;
+  let sent = false;
+  const { deps, calls } = harness({
+    load: async () => { loaded = true; return message; },
+    send: async () => { sent = true; return true; },
+  });
+  deps.transition = async command => {
+    calls.push({ kind: "transition", command });
+    if (command.command === "claim") {
+      claimSignal = command.signal;
+      controller.abort();
+      throw controller.signal.reason;
+    }
+    return { emailStatus: "failed", version: 6 };
+  };
+  await assert.rejects(
+    () => dispatchNotificationOutboxEmail({ ...input, signal: controller.signal }, deps),
+    error => error?.name === "AbortError",
+  );
+  assert.equal(claimSignal, controller.signal);
+  assert.equal(claimSignal.aborted, true);
+  assert.equal(loaded, false);
+  assert.equal(sent, false);
+  assert.equal(calls.length, 1);
+});
+
 test("provider delivery deadline aborts the adapter and records a retryable failure", async () => {
   let aborted = false;
   const { deps, calls } = harness({
