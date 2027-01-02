@@ -1,6 +1,10 @@
 # AMMB Documentation Library
 
-## Latest Round859 update
+## Latest Round860 update
+
+- Round860 records PR #1185: ACC reconciliation reads now use explicit projections and Mongoose lean results while retaining tenant filters, session and 10-second maxTimeMS. This reduces payload and hydration work on this path; no measured latency or ecosystem-wide responsiveness claim is made. Exact-head CI passed; live replica-set/load evidence remains open.
+
+## Previous Round859 update
 
 - Round859 adds a tenant-scoped append-only ACC reconciliation-decision model and transaction-backed recording service. It requires an independent reviewer, an exact linked evidence reference/version/digest verified through an injected verifier contract, and exact source/currency/minor-unit matching. The decision and audit are atomic; intake remains unchanged and receipts, entitlements, ledger posting and payouts remain disabled. Exact-head CI passed (303 tenant-query tests and 1,274 frontend contract tests). The full-corpus automated scan covered 748 text files, 722 catalogue entries and 1,031 local links with zero unresolved links or high-confidence credential findings. Production evidence-verifier/API/UI wiring, human semantic/legal review and live replica-set/provider tests remain open.
 
@@ -43,7 +47,7 @@ The searchable web documentation portal is [index.html](./index.html).
 
 ## Inventory snapshot
 
-- **722** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
+- **723** indexed files in the searchable library catalogue (excluding the portal and separately navigable HTML pages).
 - **4.14 MiB** of indexed source content (4335743 bytes, approximately 4,234 KiB).
 - Categories are computed from the current repository paths and document names. Every indexed file is included exactly once.
 - Existing physical directories: `architecture/`, `frontend/`, `marketing/`, `recovery/`, `recovery/patches/`, and `status/`, alongside the `docs/` root.
