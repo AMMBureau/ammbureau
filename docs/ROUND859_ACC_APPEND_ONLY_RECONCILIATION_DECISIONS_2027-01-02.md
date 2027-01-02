@@ -3,7 +3,7 @@
 **Date:** 2 January 2027  
 **Branch:** `feat/acc-append-only-reconciliation-decisions`  
 **PR:** [#1183](https://github.com/AMMBureau/ammbureau/pull/1183)  
-**Validated source head:** `32af238351728b36e6bb60c3c0c2fd2bb3d6a9f5`
+**Validated source head:** `dbf9921bdf94e309f71400ab634487e74a3c14c3`
 
 ## 1. Implemented in this slice
 
@@ -15,12 +15,12 @@
 
 ## 2. Validation evidence
 
-At source head `32af238351728b36e6bb60c3c0c2fd2bb3d6a9f5`:
-- Tenant query safety: 296 tests passed, zero failed.
+At exact PR head `dbf9921bdf94e309f71400ab634487e74a3c14c3`:
+- Tenant query safety: 303 tests passed, zero failed, including the new reconciliation recording service test.
 - Frontend build/contract suite: 1,274 tests passed, zero failed; frontend build job completed successfully.
 - Recovery documentation invariants, Round118/Round123 artifact integrity, tenant isolation/privacy contract tests and the MAD cleanup-policy job completed successfully.
 
-These checks validate the branch's contract and offline test suites. They do not prove live MongoDB replica-set behavior, provider sandbox evidence verification, API/UI composition, browser end-to-end flows or production operation.
+The same head passed frontend build/contract validation (1,274 tests, zero failures), MAD cleanup inventory validation, recovery documentation invariants, Round118/Round123 artifact integrity, tenant isolation/privacy contracts and documentation integrity. The exact-head corpus scan covered 748 text files, validated all 722 catalogue entries, checked 1,031 local links with zero unresolved links, found zero high-confidence credential patterns, and validated 24 public pages plus four official destinations. These are automated integrity and offline contract checks, not a human semantic/legal review. They do not prove live MongoDB replica-set behavior, provider sandbox evidence verification, API/UI composition, browser end-to-end flows or production operation.
 
 ## 3. Explicit integration boundary
 
