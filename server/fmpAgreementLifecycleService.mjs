@@ -9,7 +9,7 @@ const INPUT_KEYS = [
 const DEPENDENCY_KEYS = [
   "connection", "runWithTenant", "AuditLog", "NotificationOutbox", "FmpAgreement",
   "authorizeAgreementTransition", "verifyGovernanceDecision", "verifyCounterpartySignature",
-  "verifyEvidenceReference", "assertAgreementActivationEligible",
+  "verifyEvidenceReference", "assertAgreementActivationEligible", "verifierTimeoutMs",
 ];
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const DEFAULT_VERIFIER_TIMEOUT_MS = 10_000;
