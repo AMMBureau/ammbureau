@@ -1,3 +1,17 @@
+## Round892 — ACC intake and shadow journal responsiveness — 2 January 2027
+
+PR [#1261](https://github.com/AMMBureau/ammbureau/pull/1261) merged as `d9b9e6da29fecd4d1a33363f783de4e4111a768b`: ACC intake now checks caller cancellation before/after the bounded replay lookup and around persistence, rolling back intake plus audit when cancellation is observed during/after save. Exact-head FMP policy suite passed 151/151.
+
+PR [#1262](https://github.com/AMMBureau/ammbureau/pull/1262) merged as `d39637e9ae933766cada15a384f819b9c749c466`: shadow journal append/reversal now supports caller cancellation and bounded authorization/period verifiers (10-second default, 30-second maximum), with checkpoints around verifiers, bounded lookups and persistence. Corrected exact-head FMP policy suite passed 153/153. Frontend build, tenant/privacy, recovery and Round118/Round123 checks passed.
+
+Cancellation remains cooperative; bounded MongoDB lookups are not forcibly interrupted. ACC intake is not verified provider receipt, and journal append remains shadow-only. No live funds, entitlements, payable instructions, wallet transfers or payouts are enabled. See [Round892](docs/ROUND892_ACC_AND_SHADOW_JOURNAL_CANCELLATION_2027-01-02.md).
+
+The Round890 corpus scan remains the previous automated baseline: 776 text files, 750/750 catalogue entries, 1,118 local links, zero unresolved links, zero high-confidence credential-pattern findings; 24 public pages and four official destinations validated. This docs update triggers a fresh scan. Human semantic/legal/privacy/security review remains incomplete.
+
+All 97 security requirements remain UNVERIFIED — NOT ACCEPTED. Main branch protection remains disabled. Full authenticated frontend/runtime acceptance and end-to-end performance measurements remain open. **Production remains NO-GO.**
+
+---
+
 ## Round890 — shadow finance journal responsiveness — 2 January 2027
 
 PR [#1259](https://github.com/AMMBureau/ammbureau/pull/1259) merged as `c3df31ee02d2079cb6302c9e16a05e22a67b981a`. The shadow finance journal recorder now accepts caller cancellation, rejects malformed/pre-aborted signals before session acquisition, applies bounded deadlines (10-second default, 30-second maximum) to authorization and accounting-period verifiers, and checks cancellation before/after verifier stages, after the bounded idempotency lookup and after journal creation. A cancellation observed after creation rolls back the shadow record and skips audit success.
