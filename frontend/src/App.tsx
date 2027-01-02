@@ -128,6 +128,14 @@ function App(){
   };
  },[mobile]);
  useEffect(()=>{
+  const closeDrawerAtDesktopWidth=()=>{
+   if(window.innerWidth>760) setMobile(false);
+  };
+  window.addEventListener("resize",closeDrawerAtDesktopWidth);
+  closeDrawerAtDesktopWidth();
+  return ()=>window.removeEventListener("resize",closeDrawerAtDesktopWidth);
+ },[]);
+ useEffect(()=>{
   const syncFromLocation=()=>{
    setAreaState(readAreaFromHash());
   };
