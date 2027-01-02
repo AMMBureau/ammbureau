@@ -1,3 +1,13 @@
+## Round873 responsive focus restoration and current-main addendum — 2 January 2027
+
+Canonical `main` is `0298a1a661db1cb0633520e782ae203bfc7ef4c3`. PR #1216 fixes focus restoration after the mobile navigation drawer closes across the 760px desktop breakpoint: focus returns to the menu trigger only when it is visible, otherwise to the main content landmark. Responsive, accessibility and mobile-navigation source contracts now assert both branches. Exact-head frontend build/tests passed with 1,291/1,291 tests; navigation and recovery checks passed. Canonical-main frontend build/tests and recovery governance passed.
+
+The Round872 docs workflow validated 734/734 eligible catalogue entries and scanned 760 files, with zero unresolved local links and zero secret-pattern findings. This automated validation does not replace semantic/legal/privacy review of all 760 docs files, historical archives or public statements. Round873 adds one report and raises the eligible catalogue count to 735. The frontend remains a preview shell and the backend remains selected policy/model/service foundations. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains NO-GO.
+
+See [Round873](./ROUND873_RESPONSIVE_DRAWER_FOCUS_RESTORATION_AND_POSTMERGE_AUDIT_2027-01-02.md).
+
+---
+
 ## Round872 current-main and ACC evidence-verifier addendum — 2 January 2027
 
 Canonical `main` is `0f409f26bb4b8f6c0df2119a315a7460fed774e6`. The recursive tree contains 1,239 entries, including 759 files under `docs/`; the searchable catalogue contains 733 eligible entries before indexing the Round872 report. ACC evidence verification now has a 10-second default callback deadline, configurable to 1–30 seconds, AbortSignal propagation and fail-closed timeout handling before reconciliation/audit persistence. Tenant-query safety, frontend build/tests and recovery governance passed for the ACC commit; documentation integrity and recovery governance passed for the current main commit.
