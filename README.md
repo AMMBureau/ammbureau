@@ -1,4 +1,14 @@
-## Round889 — FMP agreement lifecycle caller cancellation — 2 January 2027
+## Round890 — shadow finance journal responsiveness — 2 January 2027
+
+PR [#1259](https://github.com/AMMBureau/ammbureau/pull/1259) merged as `c3df31ee02d2079cb6302c9e16a05e22a67b981a`. The shadow finance journal recorder now accepts caller cancellation, rejects malformed/pre-aborted signals before session acquisition, applies bounded deadlines (10-second default, 30-second maximum) to authorization and accounting-period verifiers, and checks cancellation before/after verifier stages, after the bounded idempotency lookup and after journal creation. A cancellation observed after creation rolls back the shadow record and skips audit success.
+
+Exact-head FMP policy tests passed 149/149; tenant-query safety, frontend build, tenant/privacy and recovery checks passed; all six canonical-main post-merge checks passed. This remains shadow-only and cooperative: the in-flight 10-second MongoDB lookup is not forcibly interrupted, and no end-to-end p50/p95/p99 latency acceptance is claimed. See [Round890](docs/ROUND890_SHADOW_JOURNAL_VERIFIER_DEADLINES_AND_CANCELLATION_2027-01-02.md).
+
+No live journal posting, partner payable instruction, ROI entitlement, wallet transfer or payout is enabled. Frontend authenticated journeys, full backend deadlines/runtime, all FMP lifecycle stages, all 97 security requirement acceptances, historical recovery and human semantic/legal/privacy review remain open. Main branch protection remains disabled. **Production remains NO-GO.**
+
+---
+
+## Previous Round889 — FMP agreement lifecycle caller cancellation — 2 January 2027
 
 PR [#1256](https://github.com/AMMBureau/ammbureau/pull/1256) merged as `a6f97bc6028ecc158a372d02503043c1645cce60`. The tenant-scoped agreement lifecycle now accepts a native caller AbortSignal, rejects malformed/pre-aborted signals before session acquisition, aborts the verifier signal on caller cancellation, and checks cancellation after verifiers, agreement lookup and compare-and-set. Five new regression cases cover pre-abort, malformed signal, verifier cancellation, post-lookup cancellation and CAS rollback.
 
