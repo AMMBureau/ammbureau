@@ -1,4 +1,14 @@
-## Round888 — ACC reconciliation cancellation checkpoints and parallel engineering — 2 January 2027
+## Round889 — FMP agreement lifecycle caller cancellation — 2 January 2027
+
+PR [#1256](https://github.com/AMMBureau/ammbureau/pull/1256) merged as `a6f97bc6028ecc158a372d02503043c1645cce60`. The tenant-scoped agreement lifecycle now accepts a native caller AbortSignal, rejects malformed/pre-aborted signals before session acquisition, aborts the verifier signal on caller cancellation, and checks cancellation after verifiers, agreement lookup and compare-and-set. Five new regression cases cover pre-abort, malformed signal, verifier cancellation, post-lookup cancellation and CAS rollback.
+
+Exact-head FMP policy tests passed 141/141; frontend build, tenant/privacy, recovery and Round118/Round123 checks passed. All five canonical-main post-merge checks passed. This remains cooperative service-level cancellation: the in-flight 10-second bounded MongoDB lookup is not forcibly interrupted, and non-cooperative read-only verifiers may continue after request rejection. No end-to-end p50/p95/p99 latency acceptance is claimed. See [Round889](docs/ROUND889_FMP_AGREEMENT_LIFECYCLE_CALLER_CANCELLATION_2027-01-02.md).
+
+Agreement lifecycle is still an injected foundation, not a mounted production API or legal approval, e-signature, contribution, ledger, entitlement or payout system. Frontend authenticated journeys, full backend deadlines/runtime, all FMP lifecycles, all 97 security requirement acceptances, historical recovery and human semantic/legal/privacy review remain open. Main branch protection remains disabled. **Production remains NO-GO.**
+
+---
+
+## Previous Round888 — ACC reconciliation cancellation checkpoints and parallel engineering — 2 January 2027
 
 PR [#1253](https://github.com/AMMBureau/ammbureau/pull/1253) merged as `854c19e8045d2466def0c52e9ea47e0da2690cf2`. ACC reconciliation now checks the shared tenant-mutation AbortSignal before and after the idempotency lookup and contribution lookup, around statement-evidence verification, and after decision persistence. Two regression tests verify cancellation after each lookup prevents later evidence verification and rolls back the transaction.
 
