@@ -6,7 +6,15 @@
 
 This register is a programme baseline, not a declaration that every market has been researched, every legal question has been answered, or every feature is production-ready. Update the evidence, jurisdiction, owner, source date, review date, and implementation status as work progresses.
 
-## Latest engineering checkpoint — Round888 — 2 January 2027
+## Latest engineering checkpoint — Round889 — 2 January 2027
+
+PR #1256 merged as `a6f97bc6028ecc158a372d02503043c1645cce60`. FMP agreement lifecycle transitions now accept native caller cancellation, reject pre-aborted/malformed signals before session acquisition, propagate cancellation to all verifier stages, and check cancellation after verifiers, tenant-scoped agreement lookup and compare-and-set. Five new regression cases were added; exact-head FMP tests passed 141/141 and all five canonical-main checks passed.
+
+This is cooperative service-level cancellation, not forced interruption of an in-flight MongoDB command, complete ingress-to-response deadline, or measured p50/p95/p99 latency. Round888 canonical documentation scan passed with 774 text files, 748/748 catalogue entries, 1,106 local links, zero unresolved links and zero high-confidence credential-pattern findings; 24 public pages and four official destinations validated. Human semantic/legal/privacy review remains incomplete.
+
+Continue parallel delivery across frontend authenticated journeys/responsiveness/accessibility, backend request deadlines and measured performance, CP/ACC/AROC/AROCC/ADW, MAC/MAD, Developer Platform, WordPress/WooCommerce, privacy and cross-border controls, agent/Telegram, historical recovery and all 97 security requirements. Main branch protection remains disabled. Production remains NO-GO. See [Round889](./ROUND889_FMP_AGREEMENT_LIFECYCLE_CALLER_CANCELLATION_2027-01-02.md).
+
+## Previous engineering checkpoint — Round888 — 2 January 2027
 
 PR #1253 merged as `854c19e8045d2466def0c52e9ea47e0da2690cf2`. ACC reconciliation now checks shared tenant-mutation cancellation before and after each bounded lookup, around evidence verification and after decision persistence. Two new regression tests prove cancellation after either lookup prevents later evidence verification and rolls back. All five exact-head and five canonical-main checks passed. This is cooperative service-layer cancellation, not a complete ACC lifecycle or measured end-to-end backend latency.
 
