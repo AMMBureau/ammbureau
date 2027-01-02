@@ -30,7 +30,7 @@ test('cleanup requires explicit demo provenance and exact tenant and batch scope
   assert.equal(evaluateDemoCleanupTarget({ model: 'Member', record, expectedTenantId: 'tenant-a', expectedBatchId: 'batch-8' }).code, 'DEMO_CLEANUP_BATCH_MISMATCH');
 });
 test('governance, tenant, token, and outbox records are not deleted by generic demo cleanup', () => {
-  for (const model of ['AuditLog', 'ConsentRecord', 'DataRightsRequest', 'ErasureLegalHold', 'ErasurePlan', 'ErasureReceipt', 'ModerationAppeal', 'ModerationCase', 'Report', 'Tenant', 'VerificationCase', 'AuthToken', 'Account', 'NotificationOutbox']) {
+  for (const model of ['AuditLog', 'ConsentRecord', 'DataRightsRequest', 'ErasureLegalHold', 'ErasurePlan', 'ErasureReceipt', 'FmpContributionRecord', 'ModerationAppeal', 'ModerationCase', 'Report', 'Tenant', 'VerificationCase', 'AuthToken', 'Account', 'NotificationOutbox']) {
     const result = evaluateDemoCleanupTarget({ model, record: { isDemoData: true, tenantId: 'tenant-a', demoBatchId: 'batch-7' }, expectedTenantId: 'tenant-a', expectedBatchId: 'batch-7' });
     assert.equal(result.allowed, false, model);
   }
