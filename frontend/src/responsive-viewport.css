@@ -13,3 +13,29 @@
     max-height: min(60dvh, 640px);
   }
 }
+
+/* Short landscape fallback for browsers without dynamic viewport units. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .country-list {
+    max-height: min(45vh, 280px);
+  }
+
+  .country-list.expanded {
+    max-height: min(45vh, 280px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Prefer the live viewport when the browser supports dynamic viewport units. */
+@supports (height: 100dvh) {
+  @media (orientation: landscape) and (max-height: 520px) {
+    .country-list {
+      max-height: min(45dvh, 280px);
+    }
+
+    .country-list.expanded {
+      max-height: min(45dvh, 280px);
+    }
+  }
+}
