@@ -1,3 +1,13 @@
+## Round872 — current-main ACC deadline and parallel engineering checkpoint — 2 January 2027
+
+Canonical `main` is `0f409f26bb4b8f6c0df2119a315a7460fed774e6`. ACC statement-evidence verification now has a 10-second default deadline, a 1–30 second server-side configuration range, AbortSignal propagation and fail-closed timeout handling before reconciliation/audit persistence. The ACC commit's tenant-query-safety, frontend build/tests and recovery workflows passed. Current-main documentation-integrity and recovery-governance workflows passed.
+
+The current tree contains 1,239 entries (759 docs files, 88 frontend files, 218 server files and 24 integration files). The searchable documentation catalogue has 733 eligible entries before this Round872 report is indexed. The frontend is still a preview shell and the backend is a collection of selected policy/model/service foundations rather than a verified complete authenticated production runtime. Full browser/device and accessibility acceptance, authenticated journeys, whole-request backend cancellation, database load/replica-set evidence, FMP lifecycle completion, MAC/MAD, Developer Platform, WordPress/WooCommerce, privacy/jurisdiction, agent/Telegram, historical recovery and semantic documentation review continue in parallel. All 97 requirements remain UNVERIFIED — NOT ACCEPTED. Production remains **NO-GO**.
+
+See [Round872](docs/ROUND872_CURRENT_MAIN_ACC_DEADLINE_AND_ECOSYSTEM_AUDIT_2027-01-02.md).
+
+---
+
 ## Round869 — bounded backend inventory operation and parallel programme — 2 January 2027
 
 Round870 implementation baseline includes PR #1209 at `904c89b7a860484be5e01b702c96a4f60ea72ce2`; PR #1208 corrected the Round869 source/documentation SHA distinction.
