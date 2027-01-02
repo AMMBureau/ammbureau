@@ -97,9 +97,20 @@ export async function recordShadowFinanceJournal(input, dependencies) {
         session, tenantId, currency: journal.currency, effectiveAt,
       });
       if (periodOpen !== true) throw new Error("FMP_ACCOUNTING_PERIOD_CLOSED");
-      const existing = await deps.FinanceJournal.findOne({
+      const existingQuery = deps.FinanceJournal.findOne({
         tenantId, idempotencyKey: args.idempotencyKey,
-      }).maxTimeMS(10_000).session(session);
+      });
+      if (!existingQuery || typeof existingQuery.select !== "function" ||
+          typeof existingQuery.maxTimeMS !== "function" ||
+          typeof existingQuery.session !== "function" ||
+          typeof existingQuery.lean !== "function") {
+        throw new TypeError("FMP_JOURNAL_IDEMPOTENCY_QUERY_INVALID");
+      }
+      const existing = await existingQuery
+        .select({ tenantId: 1, idempotencyKey: 1, payloadHash: 1, journalId: 1 })
+        .maxTimeMS(10_000)
+        .session(session)
+        .lean();
       if (existing) {
         if (existing.payloadHash !== payloadHash || existing.journalId !== journal.journalId) {
           throw new Error("FMP_JOURNAL_IDEMPOTENCY_CONFLICT");
