@@ -76,7 +76,7 @@ try {
 		}
 	);
 	if ( false === strpos( $one_output, 'href="https://portal-one.ammb.example/members"' ) ) {
-		throw new RuntimeException( 'Site one did not render its own AMMB portal setting.' );
+		throw new RuntimeException( 'Site one did not render its own AMMB portal setting. Output: ' . $one_output );
 	}
 
 	$two_before = $with_blog(
@@ -86,7 +86,7 @@ try {
 		}
 	);
 	if ( false !== strpos( $two_before, 'href=' ) ) {
-		throw new RuntimeException( 'Site two inherited site one AMMB portal settings.' );
+		throw new RuntimeException( 'Site two inherited site one AMMB portal settings. Site IDs: ' . $site_one . ',' . $site_two . '. Output: ' . $two_before . '. Option: ' . wp_json_encode( $with_blog( $site_two, function () use ( $option_name ) { return get_option( $option_name, null ); } ) ) );
 	}
 
 	$two_output = $with_blog(
@@ -98,7 +98,7 @@ try {
 	);
 	if ( false === strpos( $two_output, 'href="https://portal-two.ammb.example/members"' ) ||
 		false !== strpos( $two_output, 'portal-one.ammb.example' ) ) {
-		throw new RuntimeException( 'Site two did not render only its own AMMB portal setting.' );
+		throw new RuntimeException( 'Site two did not render only its own AMMB portal setting. Output: ' . $two_output );
 	}
 
 	$one_again = $with_blog(
@@ -109,7 +109,7 @@ try {
 	);
 	if ( false === strpos( $one_again, 'portal-one.ammb.example' ) ||
 		false !== strpos( $one_again, 'portal-two.ammb.example' ) ) {
-		throw new RuntimeException( 'Site one settings were contaminated by site two.' );
+		throw new RuntimeException( 'Site one settings were contaminated by site two. Output: ' . $one_again );
 	}
 
 	if ( false !== get_site_option( $option_name, false ) ) {
@@ -139,3 +139,36 @@ try {
 }
 
 echo "AMMB Connect multisite per-site settings isolation checks passed.\n";
+
+/* Verify network uninstall clears the plugin option on every site and preserves unrelated options. */
+$sentinel_name = 'ammb_connect_multisite_uninstall_sentinel';
+foreach ( array( $site_one, $site_two ) as $site_id ) {
+	$with_blog(
+		$site_id,
+		function () use ( $option_name, $sentinel_name ) {
+			update_option( $option_name, array( 'portal_url' => 'https://portal-one.ammb.example/members' ) );
+			update_option( $sentinel_name, 'preserve-this-site-option' );
+		}
+	);
+}
+
+if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+	define( 'WP_UNINSTALL_PLUGIN', true );
+}
+require WP_PLUGIN_DIR . '/ammb-connect/uninstall.php';
+
+foreach ( array( $site_one, $site_two ) as $site_id ) {
+	$with_blog(
+		$site_id,
+		function () use ( $option_name, $sentinel_name ) {
+			if ( false !== get_option( $option_name, false ) ) {
+				throw new RuntimeException( 'AMMB uninstall left its per-site configuration behind.' );
+			}
+			if ( 'preserve-this-site-option' !== get_option( $sentinel_name, false ) ) {
+				throw new RuntimeException( 'AMMB uninstall removed an unrelated per-site option.' );
+			}
+			delete_option( $sentinel_name );
+		}
+	);
+}
+
